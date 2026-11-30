@@ -5048,6 +5048,10 @@ msgstr "Din hija verżjoni ta' żvilupp tal-aħħar kodiċi, mhux rilaxx, għalh
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Dan il-LinDVB ġie mill-kodiċi sors jew minn pakkett tad-distribuzzjoni tiegħek, għalhekk ma jitqabbilx mar-rilaxxi."
 
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "Din hija paġna web, mhux lista ta’ stazzjonijiet. Uża l-indirizz tal-fajl innifsu (fuq GitHub dak wara l-buttuna “Raw”)."
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "Kuluri tal-OSD"

@@ -5048,6 +5048,10 @@ msgstr "To je razvojna različica najnovejše kode, ne izdaja, zato je ne primer
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Ta LinDVB izvira iz izvorne kode ali iz paketa vaše distribucije, zato ga ne primerjamo z izdajami."
 
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "To je spletna stran, ne seznam kanalov. Uporabite naslov same datoteke (na GitHubu tistega za gumbom »Raw«)."
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "Barve OSD"

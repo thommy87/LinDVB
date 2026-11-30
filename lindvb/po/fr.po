@@ -5048,6 +5048,10 @@ msgstr "Il s'agit d'une version de développement du code le plus récent, pas d
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Ce LinDVB provient de son code source ou d'un paquet de votre distribution, il n'est donc pas comparé aux publications."
 
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "Ceci est une page web, pas une liste de chaînes. Utilisez l’adresse du fichier lui-même (sur GitHub, celle du bouton « Raw »)."
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "Couleurs de l'OSD"

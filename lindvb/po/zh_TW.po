@@ -5404,6 +5404,10 @@ msgstr "這是基於最新程式碼的開發版本，不是正式發行版，因
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "此 LinDVB 來自原始碼或您所用發行版的套件，因此不會與發行版比較。"
 
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "這是網頁，不是頻道清單。請使用檔案本身的位址（在 GitHub 上即「Raw」按鈕後面的位址）。"
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "OSD 色彩"

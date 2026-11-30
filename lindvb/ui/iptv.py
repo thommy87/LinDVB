@@ -11,7 +11,7 @@ import urllib.request
 from gi.repository import Gio, GLib, Gtk
 
 from .. import iptvsources, listfilter, tvheadend
-from ..channels import download_name, import_data, import_file
+from ..channels import WebPageError, download_name, import_data, import_file, raw_url
 from ..config import CACHE_DIR
 from .common import dropdown, fill, make_column_view, message, selected
 from .favourites import ask_name
@@ -37,9 +37,18 @@ def _filters():
 
 
 def _download(url):
+    url = raw_url(url)                  # the file, not the page that shows it (GitHub …)
     req = urllib.request.Request(url, headers={"User-Agent": "LinDVB"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return import_data(r.read(), download_name(url), source=url)
+
+
+def _why(error):
+    """What the message says about a list that could not be read."""
+    if isinstance(error, WebPageError):
+        return _("This is a web page, not a channel list. Use the address of the file "
+                 "itself (on GitHub the one behind the “Raw” button).")
+    return str(error)
 
 
 def fetch_logos(app):
@@ -232,7 +241,7 @@ class IPTVPanel(Gtk.Box):
             chans = import_file(path)
         except (OSError, ValueError) as e:
             message(self.get_root(), _("Could not import {name}").format(
-                name=os.path.basename(path)), str(e))
+                name=os.path.basename(path)), _why(e))
             return
         if not chans:
             message(self.get_root(), _("Could not import {name}").format(
@@ -247,7 +256,7 @@ class IPTVPanel(Gtk.Box):
             return
         if "://" not in url:
             url = "https://" + url
-        self._load_url("url", url)
+        self._load_url("url", raw_url(url))
 
     def _xtream(self):
         server, user = self.xt_server.get_text().strip(), self.xt_user.get_text().strip()
@@ -319,7 +328,7 @@ class IPTVPanel(Gtk.Box):
                         pass
                 GLib.idle_add(self._downloaded, kind, url, chans, "", replace)
             except (OSError, ValueError) as e:
-                GLib.idle_add(self._downloaded, kind, url, None, str(e), replace)
+                GLib.idle_add(self._downloaded, kind, url, None, _why(e), replace)
         threading.Thread(target=work, daemon=True).start()
 
     def _downloaded(self, kind, url, chans, error, replace):

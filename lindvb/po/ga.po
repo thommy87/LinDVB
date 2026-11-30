@@ -5048,6 +5048,10 @@ msgstr "Leagan forbartha den chód is nuaí é seo, ní eisiúint, mar sin ní c
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Tháinig an LinDVB seo óna chód foinseach nó ó phacáiste de do dháileadh, mar sin ní chuirtear i gcomparáid leis na heisiúintí é."
 
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "Is leathanach gréasáin é seo, ní liosta cainéal. Úsáid seoladh an chomhaid féin (ar GitHub, an ceann taobh thiar den chnaipe “Raw”)."
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "Dathanna an OSD"
