@@ -5453,8 +5453,8 @@ msgid "No station lists"
 msgstr "სადგურების სიები არ არის"
 
 #: lindvb/ui/radiocatalog.py
-msgid "Station lists (by {author})"
-msgstr "სადგურების სიები (ავტორი {author})"
+msgid "Station lists by {author}"
+msgstr "სადგურების სიები: {author}"
 
 #: lindvb/ui/radiocatalog.py
 msgid "Loading the station lists…"

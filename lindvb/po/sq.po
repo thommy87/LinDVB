@@ -5426,8 +5426,8 @@ msgid "No station lists"
 msgstr "Nuk ka lista stacionesh"
 
 #: lindvb/ui/radiocatalog.py
-msgid "Station lists (by {author})"
-msgstr "Lista stacionesh (nga {author})"
+msgid "Station lists by {author}"
+msgstr "Lista stacionesh nga {author}"
 
 #: lindvb/ui/radiocatalog.py
 msgid "Loading the station lists…"

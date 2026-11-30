@@ -249,7 +249,7 @@ def test_the_window_ticks_lists_of_both_kinds(gtk):
 def test_the_window_credits_the_author_with_a_link(gtk):
     from lindvb.ui.radiocatalog import CatalogWindow
     win = CatalogWindow(None, set(), print, playlists=radiocatalog.parse(_index()))
-    assert win.credit.get_text() == "Station lists (by Alon Drilich)"
+    assert win.credit.get_text() == "Station lists by Alon Drilich"
     assert f'<a href="{radiocatalog.HOMEPAGE}">Alon Drilich</a>' in win.credit.get_label()
     from lindvb.credits import CREDITS
     assert any("Alon Drilich" in p and radiocatalog.HOMEPAGE in p

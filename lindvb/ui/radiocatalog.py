@@ -50,7 +50,7 @@ class CatalogWindow(Gtk.Window):
         link = '<a href="{}">{}</a>'.format(GLib.markup_escape_text(radiocatalog.HOMEPAGE),
                                             GLib.markup_escape_text(radiocatalog.AUTHOR))
         self.credit = Gtk.Label(
-            label=GLib.markup_escape_text(_("Station lists (by {author})")).format(author=link),
+            label=GLib.markup_escape_text(_("Station lists by {author}")).format(author=link),
             use_markup=True, xalign=0, wrap=True, css_classes=["lv-hint"])
         self.credit.set_tooltip_text(radiocatalog.HOMEPAGE)
         box.append(self.credit)

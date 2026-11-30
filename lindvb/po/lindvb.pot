@@ -6744,7 +6744,7 @@ msgid "No station lists"
 msgstr ""
 
 #: lindvb/ui/radiocatalog.py
-msgid "Station lists (by {author})"
+msgid "Station lists by {author}"
 msgstr ""
 
 #: lindvb/ui/radiocatalog.py

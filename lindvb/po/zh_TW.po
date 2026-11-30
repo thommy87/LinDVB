@@ -5453,8 +5453,8 @@ msgid "No station lists"
 msgstr "沒有電台清單"
 
 #: lindvb/ui/radiocatalog.py
-msgid "Station lists (by {author})"
-msgstr "電台清單（作者：{author}）"
+msgid "Station lists by {author}"
+msgstr "電台清單：{author}"
 
 #: lindvb/ui/radiocatalog.py
 msgid "Loading the station lists…"
