@@ -102,7 +102,11 @@ them.
   rippling water reflection), pulsar (a core bursting into spectrum-shaped
   colour flames with spokes, orbits and star dust), supernova (a white-hot core
   in a shell of glowing filaments), occasus solis (a sunset with rays between
-  drifting clouds), aurora borealis (northern lights over snowy mountains) and Goom HD (the original GOOM logic, drawn by
+  drifting clouds), aurora borealis (northern lights over snowy mountains) (modern);
+  op art (rings that move with the music), radio tower (radio waves over a
+  city skyline), station clock and world clock (the system time as on 1960s
+  television, the world clock over a turning world map with rays of light)
+  (1960s); spirograph and stripe fan (1970s); Goom HD (the original GOOM logic, drawn by
   shaders natively up to 4K), LED spectrum analyser, VU meters and oscilloscope (classic);
   plugins can add their own.
   A button at the bottom right of the control bar picks the visualisation; it

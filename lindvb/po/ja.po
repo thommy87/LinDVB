@@ -4361,6 +4361,24 @@ msgstr "夕日 Occasus solis（モダン）"
 msgid "Aurora borealis (modern)"
 msgstr "オーロラ（モダン）"
 
+msgid "Op art (1960s)"
+msgstr "オプ・アート（1960年代）"
+
+msgid "Radio tower (1960s)"
+msgstr "電波塔（1960年代）"
+
+msgid "Station clock (1960s)"
+msgstr "放送局の時計（1960年代）"
+
+msgid "World clock (1960s)"
+msgstr "世界時計（1960年代）"
+
+msgid "Spirograph (1970s)"
+msgstr "スピログラフ（1970年代）"
+
+msgid "Stripe fan (1970s)"
+msgstr "ストライプの扇（1970年代）"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

@@ -47,6 +47,7 @@ belong to their owners.
 | The radio station lists by country and genre (Preferences ▸ Internet ▸ Radio ▸ Station lists), downloaded when chosen, not part of LinDVB | [radio-playlists](https://alondrilich.github.io/radio-playlists/) by Alon Drilich ([GitHub](https://github.com/AlonDrilich/radio-playlists)), built from the [Radio Browser](https://www.radio-browser.info) directory | CC0-1.0 (the lists), public domain (Radio Browser's data) |
 | Adwaita and hicolor icon themes | [GNOME](https://gitlab.gnome.org/GNOME/adwaita-icon-theme) | LGPL-3.0-or-later or CC-BY-SA-3.0 |
 | Audio description symbol (`lindvb/icons/hicolor/scalable/actions/lindvb-audio-description-symbolic.svg`, the crossed-out eye of the German "Hörfilm" logo), redrawn as a symbolic icon from [File:Audiodeskriptio.svg](https://commons.wikimedia.org/wiki/File:Audiodeskriptio.svg) (SVG by CennoxX, logo from derdurchblick.at) | Wikimedia Commons | Public domain (PD-shape: simple geometric shapes, no copyright); credited here as a courtesy |
+| `lindvb/worldmap.py` (the land outlines of the world clock visualisation) | [Natural Earth](https://www.naturalearthdata.com) 1:50m land, rasterised and packed | Public domain |
 | Inspiration for the UI | [Juxtopposed](https://www.figma.com/de-de/community/file/1691465999134370980/vlc-redesign) |  CC-BY-4.0 |
 
 LinDVB's own icon, screenshots, test media and translations were made for

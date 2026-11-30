@@ -1889,6 +1889,24 @@ msgstr "Occasus solis (თანამედროვე)"
 msgid "Aurora borealis (modern)"
 msgstr "ჩრდილოეთის ციალი (თანამედროვე)"
 
+msgid "Op art (1960s)"
+msgstr "ოპ-არტი (1960-იანები)"
+
+msgid "Radio tower (1960s)"
+msgstr "რადიოანძა (1960-იანები)"
+
+msgid "Station clock (1960s)"
+msgstr "სადგურის საათი (1960-იანები)"
+
+msgid "World clock (1960s)"
+msgstr "მსოფლიო საათი (1960-იანები)"
+
+msgid "Spirograph (1970s)"
+msgstr "სპიროგრაფი (1970-იანები)"
+
+msgid "Stripe fan (1970s)"
+msgstr "ზოლების მარაო (1970-იანები)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

@@ -1889,6 +1889,24 @@ msgstr "Occasus solis (โมเดิร์น)"
 msgid "Aurora borealis (modern)"
 msgstr "แสงเหนือ (โมเดิร์น)"
 
+msgid "Op art (1960s)"
+msgstr "ออปอาร์ต (ทศวรรษ 1960)"
+
+msgid "Radio tower (1960s)"
+msgstr "หอส่งวิทยุ (ทศวรรษ 1960)"
+
+msgid "Station clock (1960s)"
+msgstr "นาฬิกาสถานี (ทศวรรษ 1960)"
+
+msgid "World clock (1960s)"
+msgstr "นาฬิกาโลก (ทศวรรษ 1960)"
+
+msgid "Spirograph (1970s)"
+msgstr "สไปโรกราฟ (ทศวรรษ 1970)"
+
+msgid "Stripe fan (1970s)"
+msgstr "พัดลายทาง (ทศวรรษ 1970)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

@@ -1898,6 +1898,24 @@ msgstr "Occasus solis (modern)"
 msgid "Aurora borealis (modern)"
 msgstr "Aurora borealis (modern)"
 
+msgid "Op art (1960s)"
+msgstr "Op-Art (1960er)"
+
+msgid "Radio tower (1960s)"
+msgstr "Funkturm (1960er)"
+
+msgid "Station clock (1960s)"
+msgstr "Senderuhr (1960er)"
+
+msgid "World clock (1960s)"
+msgstr "Weltuhr (1960er)"
+
+msgid "Spirograph (1970s)"
+msgstr "Spirograph (1970er)"
+
+msgid "Stripe fan (1970s)"
+msgstr "Streifenfächer (1970er)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

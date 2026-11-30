@@ -1889,6 +1889,24 @@ msgstr "Occasus solis（现代）"
 msgid "Aurora borealis (modern)"
 msgstr "北极光（现代）"
 
+msgid "Op art (1960s)"
+msgstr "欧普艺术（1960年代）"
+
+msgid "Radio tower (1960s)"
+msgstr "广播塔（1960年代）"
+
+msgid "Station clock (1960s)"
+msgstr "电视台时钟（1960年代）"
+
+msgid "World clock (1960s)"
+msgstr "世界时钟（1960年代）"
+
+msgid "Spirograph (1970s)"
+msgstr "繁花曲线（1970年代）"
+
+msgid "Stripe fan (1970s)"
+msgstr "条纹扇（1970年代）"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 
