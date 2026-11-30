@@ -5047,3 +5047,15 @@ msgstr "Це збірка для розробки з найновішого ко
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Цей LinDVB отримано з вихідного коду або з пакунка вашого дистрибутива, тому він не порівнюється з випусками."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Кольори OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Як колірна схема"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Інформація про передачу та номер каналу поверх зображення."

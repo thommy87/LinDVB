@@ -5047,3 +5047,15 @@ msgstr "Leagan forbartha den chód is nuaí é seo, ní eisiúint, mar sin ní c
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Tháinig an LinDVB seo óna chód foinseach nó ó phacáiste de do dháileadh, mar sin ní chuirtear i gcomparáid leis na heisiúintí é."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Dathanna an OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Cosúil leis an scéim dathanna"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Eolas an chláir agus uimhir an chainéil thar an bpictiúr."

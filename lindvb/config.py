@@ -299,6 +299,7 @@ DEFAULTS = {
     # user interface language ("" follows the desktop); see lindvb/i18n.py
     "language": "",
     "theme": "system",              # dark, light or system (lindvb.ui.theme.SCHEMES)
+    "osd_theme": "auto",            # OSD colours: auto (as the theme), light or dark
     "accent_mode": "default",
     "accent_custom": "#119CFF",
     # Channel editor sections that are unfolded.

@@ -61,8 +61,31 @@ def test_light_and_dark_schemes():
     assert CSS == dark and "@define-color lv_bg #0A0A0C;" in dark
     assert "@define-color lv_bg #F4F4F7;" in light and "@define-color lv_line black;" in light
     assert "alpha(white," not in dark.split(".osd")[0]       # lines follow the scheme
-    assert ".osd, .osd-num { background: alpha(#121215" in light   # the OSD stays dark
+    assert "@define-color lv_osd_bg #E4E4E9;" in light       # the OSD follows the scheme
+    assert "@define-color lv_osd_bg #121215;" in dark
     assert resolve_scheme({}) == "dark" and resolve_scheme({"theme": "light"}) == "light"
+
+
+def test_osd_colours_can_differ_from_the_scheme():
+    """The OSD follows the window's colour scheme unless set apart: a light
+    (translucent light grey, dark text and icons) or a dark OSD."""
+    from lindvb.ui.theme import OSD_PALETTES, _luminance, parse_hex, resolve_osd_scheme, theme_css
+    assert resolve_osd_scheme({}, "light") == "light"
+    assert resolve_osd_scheme({"osd_theme": "auto"}, "dark") == "dark"
+    assert resolve_osd_scheme({"osd_theme": "light"}, "dark") == "light"
+    assert resolve_osd_scheme({"osd_theme": "dark"}, "light") == "dark"
+    assert resolve_osd_scheme({"theme": "light"}) == "light"
+    css = theme_css("dark", "light")
+    assert "@define-color lv_bg #0A0A0C;" in css and "@define-color lv_osd_text #17171C;" in css
+    css = theme_css("light", "dark")
+    assert "@define-color lv_bg #F4F4F7;" in css and "@define-color lv_osd_text #F2F2F5;" in css
+    body = css.split("/* ---------- video & overlays")[1].split(".lv-keycap")[0]
+    assert "@lv_text" not in body and "@lv_surface" not in body and "@lv_line" not in body
+    for pal in OSD_PALETTES.values():   # text and icons readable on the OSD (4.5:1)
+        bg = _luminance(parse_hex(pal["lv_osd_bg"]))
+        for key in ("lv_osd_text", "lv_osd_dim", "lv_osd_hdr"):
+            fg = _luminance(parse_hex(pal[key]))
+            assert (max(bg, fg) + 0.05) / (min(bg, fg) + 0.05) >= 4.5, key
 
 
 def test_new_installation_follows_the_desktop(tmp_path, monkeypatch):

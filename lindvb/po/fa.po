@@ -5090,3 +5090,15 @@ msgstr "این یک نسخه توسعه از جدیدترین کد است، نه
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "این LinDVB از کد منبع یا از بسته توزیع شما آمده است، بنابراین با انتشارها مقایسه نمی‌شود."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "رنگ‌های OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "مانند طرح رنگ"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "اطلاعات برنامه و شماره کانال روی تصویر."

@@ -5714,3 +5714,15 @@ msgstr "Dies ist ein Entwicklungsstand des neuesten Codes und kein Release, dahe
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Dieses LinDVB stammt aus dem Quellcode oder aus einem Paket Ihrer Distribution, daher wird es nicht mit den Releases verglichen."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD-Farben"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Wie das Farbschema"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Die Sendungsinfo und die Kanalnummer über dem Bild."

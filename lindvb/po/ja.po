@@ -5331,3 +5331,15 @@ msgstr "これは最新コードの開発ビルドでありリリースではな
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "この LinDVB はソースコードまたはディストリビューションのパッケージから入手したものなので、リリースとは比較しません。"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD の配色"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "配色に合わせる"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "映像の上に表示される番組情報とチャンネル番号。"

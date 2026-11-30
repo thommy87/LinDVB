@@ -5047,3 +5047,15 @@ msgstr "Tai naujausio kodo kūrimo versija, o ne leidimas, todėl ji nelyginama 
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Šis LinDVB gautas iš pradinio kodo arba iš jūsų distribucijos paketo, todėl jis nelyginamas su leidimais."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD spalvos"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Kaip spalvų schema"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Laidos informacija ir kanalo numeris virš vaizdo."

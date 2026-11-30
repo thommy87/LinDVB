@@ -5047,3 +5047,15 @@ msgstr "To je razvojna različica najnovejše kode, ne izdaja, zato je ne primer
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Ta LinDVB izvira iz izvorne kode ali iz paketa vaše distribucije, zato ga ne primerjamo z izdajami."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Barve OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Kot barvna shema"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Podatki o oddaji in številka kanala čez sliko."

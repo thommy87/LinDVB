@@ -5047,3 +5047,15 @@ msgstr "Ez a legújabb kód fejlesztői változata, nem kiadás, ezért nem haso
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Ez a LinDVB a forráskódból vagy a disztribúció csomagjából származik, ezért nem hasonlítjuk össze a kiadásokkal."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD színei"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "A színsémához igazodva"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "A műsorinformáció és a csatornaszám a kép felett."

@@ -5376,3 +5376,15 @@ msgstr "นี่คือรุ่นพัฒนาจากโค้ดล่
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "LinDVB นี้มาจากซอร์สโค้ดหรือจากแพ็กเกจของดิสทริบิวชันของคุณ จึงไม่ถูกเปรียบเทียบกับรุ่นเผยแพร่"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "สีของ OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "ตามชุดสี"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "ข้อมูลรายการและหมายเลขช่องบนภาพ"

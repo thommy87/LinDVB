@@ -5047,3 +5047,15 @@ msgstr "Toto je vývojové sestavení nejnovějšího kódu, ne vydání, proto 
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Tento LinDVB pochází ze zdrojového kódu nebo z balíčku vaší distribuce, proto se neporovnává s vydáními."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Barvy OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Podle barevného schématu"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Informace o pořadu a číslo kanálu přes obraz."

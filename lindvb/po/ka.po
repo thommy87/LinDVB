@@ -5403,3 +5403,15 @@ msgstr "ეს უახლესი კოდის სადემონსტ
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "ეს LinDVB მიღებულია საწყისი კოდიდან ან თქვენი დისტრიბუტივის პაკეტიდან, ამიტომ გამოშვებებს არ ედარება."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD-ის ფერები"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "როგორც ფერთა სქემა"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "გადაცემის ინფორმაცია და არხის ნომერი გამოსახულების ზემოთ."

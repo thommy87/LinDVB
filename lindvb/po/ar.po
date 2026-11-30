@@ -5047,3 +5047,15 @@ msgstr "هذا إصدار تطويري من أحدث الشيفرة وليس إ�
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "جاء LinDVB هذا من شيفرته المصدرية أو من حزمة توزيعتك، لذا لا تتم مقارنته بالإصدارات."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "ألوان العرض على الشاشة"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "مثل نظام الألوان"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "معلومات البرنامج ورقم القناة فوق الصورة."

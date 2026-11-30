@@ -5047,3 +5047,15 @@ msgstr "Αυτή είναι μια έκδοση ανάπτυξης του νεό
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Αυτό το LinDVB προέρχεται από τον πηγαίο κώδικα ή από πακέτο της διανομής σας, οπότε δεν συγκρίνεται με τις εκδόσεις."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Χρώματα OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Όπως το χρωματικό σχήμα"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Οι πληροφορίες εκπομπής και ο αριθμός καναλιού πάνω στην εικόνα."

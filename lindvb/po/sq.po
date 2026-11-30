@@ -5376,3 +5376,15 @@ msgstr "Ky është një version zhvillimi i kodit më të ri, jo një botim, pra
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Ky LinDVB vjen nga kodi burim ose nga një paketë e shpërndarjes suaj, prandaj nuk krahasohet me botimet."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Ngjyrat e OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Si skema e ngjyrave"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Informacioni i programit dhe numri i kanalit mbi figurë."

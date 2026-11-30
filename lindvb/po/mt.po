@@ -5047,3 +5047,15 @@ msgstr "Din hija verżjoni ta' żvilupp tal-aħħar kodiċi, mhux rilaxx, għalh
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Dan il-LinDVB ġie mill-kodiċi sors jew minn pakkett tad-distribuzzjoni tiegħek, għalhekk ma jitqabbilx mar-rilaxxi."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Kuluri tal-OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Bħall-iskema tal-kuluri"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "L-informazzjoni tal-programm u n-numru tal-kanal fuq l-istampa."

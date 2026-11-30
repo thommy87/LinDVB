@@ -5403,3 +5403,15 @@ msgstr "这是基于最新代码的开发版本，不是正式发布版，因此
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "此 LinDVB 来自源代码或您所用发行版的软件包，因此不会与发布版比较。"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD 颜色"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "跟随配色方案"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "画面上显示的节目信息和频道号。"

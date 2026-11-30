@@ -5047,3 +5047,15 @@ msgstr "Това е версия за разработка на най-нови�
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Този LinDVB е от изходния код или от пакет на вашата дистрибуция, затова не се сравнява с изданията."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Цветове на OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Като цветовата схема"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Информацията за предаването и номерът на канала върху картината."
