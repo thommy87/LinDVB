@@ -80,3 +80,39 @@ def test_sources():
     assert not chansort.in_source(s1, "src:sat:1") and not chansort.in_source(cab, "src:sat")
     assert chansort.in_source(web, "src:iptv")
     assert chansort.source_kind(ch("T", delsys="dvb-t2")) == "terr"
+
+
+def test_source_icon_per_reception():
+    icon = chansort.source_icon
+    for delsys in ("dvb-t", "dvb-t2", "isdb-t", "atsc", "dtmb"):
+        assert icon(ch("T", delsys=delsys)) == "lindvb-source-terrestrial-symbolic"
+    for delsys in ("dvb-s", "dvb-s2", "turbo", "isdb-s"):
+        assert icon(ch("S", delsys=delsys)) == "lindvb-source-satellite-symbolic"
+    for delsys in ("dvb-c", "dvb-c-a", "dvb-c-b", "dvb-c2"):
+        assert icon(ch("C", delsys=delsys)) == "lindvb-source-cable-symbolic"
+    assert icon(ch("I", delsys="iptv", url="https://example.org/a.m3u8")) == \
+        "lindvb-source-iptv-symbolic"
+    assert icon(ch("R", delsys="iptv", radio=True, url="http://example.org/radio.mp3")) == \
+        "lindvb-source-iptv-symbolic"
+    assert icon(ch("H", delsys="iptv", tvh_server="tvh1", url="http://tvh:9981/stream/1")) == \
+        "lindvb-source-tvheadend-symbolic"
+    # Xtream: the archive is asked for with its API, or a /live/ stream address
+    assert icon(ch("X", delsys="iptv", url="http://p.example:8080/live/u/pw/123.ts")) == \
+        "lindvb-source-xtream-symbolic"
+    assert icon(ch("X", delsys="iptv", catchup="xc", url="http://p.example:8080/u/pw/123")) == \
+        "lindvb-source-xtream-symbolic"
+    # any other path of three parts is not taken for Xtream
+    assert icon(ch("I", delsys="iptv", url="http://cdn.example/hls/ch/123")) == \
+        "lindvb-source-iptv-symbolic"
+
+
+def test_source_icons_are_shipped():
+    from pathlib import Path
+    import lindvb
+    folder = Path(lindvb.__file__).parent / "icons/hicolor/scalable/actions"
+    names = [*chansort.SOURCE_ICONS.values(), chansort.TVHEADEND_ICON, chansort.XTREAM_ICON,
+             chansort.SATIP_ICON]
+    for name in names:
+        svg = (folder / f"{name}.svg").read_text()
+        # symbolic: one colour, fills only (GTK recolours fills, not strokes)
+        assert 'fill="#222222"' in svg and "stroke" not in svg

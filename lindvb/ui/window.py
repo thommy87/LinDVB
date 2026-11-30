@@ -953,9 +953,7 @@ class MainWindow(Gtk.ApplicationWindow):
             icon.set_pixel_size(32)
         else:
             icon.set_pixel_size(-1)
-            icon.set_from_icon_name("audio-x-generic-symbolic" if c.radio else
-                                    "network-wireless-symbolic" if c.is_iptv else
-                                    "video-display-symbolic")
+            icon.set_from_icon_name(chansort.source_icon(c))
 
     def _on_logo_ready(self, path, tex):
         """A logo came in from the background: show it in the rows that want it."""
@@ -2848,7 +2846,11 @@ class MainWindow(Gtk.ApplicationWindow):
         src = source_label(c, satip=satip_cap)
         if src:
             tip = system_label(c) if src == "SAT>IP" else None
-            self.osd_video.append(Gtk.Label(label=src, css_classes=["lv-osd-src"], tooltip_text=tip))
+            tag = Gtk.Box(spacing=4, css_classes=["lv-osd-src"], tooltip_text=tip)
+            tag.append(Gtk.Image(icon_name=chansort.SATIP_ICON if satip_cap
+                                 else chansort.source_icon(c), pixel_size=14))
+            tag.append(Gtk.Label(label=src))
+            self.osd_video.append(tag)
         sized = False
         if self.player.playbin and not c.radio:
             info = self.player.video_info()

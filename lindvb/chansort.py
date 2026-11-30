@@ -137,6 +137,41 @@ def source_kind(c):
     return "cable" if c.delsys.startswith("dvb-c") else "terr"
 
 
+# the symbol of a channel's reception in the channel list (issue #250):
+# antenna, dish, coax plug, network; Tvheadend and Xtream have their own
+SOURCE_ICONS = {"terr": "lindvb-source-terrestrial-symbolic",
+                "sat": "lindvb-source-satellite-symbolic",
+                "cable": "lindvb-source-cable-symbolic",
+                "iptv": "lindvb-source-iptv-symbolic"}
+TVHEADEND_ICON = "lindvb-source-tvheadend-symbolic"
+XTREAM_ICON = "lindvb-source-xtream-symbolic"
+SATIP_ICON = "lindvb-source-satip-symbolic"
+
+
+def is_xtream(c):
+    """An internet channel of an Xtream Codes provider: its archive is asked
+    for with the Xtream API, or its address is an Xtream live stream
+    (/live/<user>/<password>/<id>.ts)."""
+    if not c.is_iptv or c.tvh_server:
+        return False
+    if c.catchup == "xc":
+        return True
+    from .catchup import xtream_parts
+    url = c.url or ""
+    return bool(xtream_parts(url)) and "/live/" in url
+
+
+def source_icon(c):
+    """The icon name of where *c* comes from: a Tvheadend server, an Xtream
+    provider, or else its reception (see SOURCE_ICONS). SAT>IP channels are
+    tuner channels (the server is a tuner), they show their reception."""
+    if c.tvh_server:
+        return TVHEADEND_ICON
+    if is_xtream(c):
+        return XTREAM_ICON
+    return SOURCE_ICONS[source_kind(c)]
+
+
 def _kind_label(kind):
     return {"sat": _("Satellite"), "cable": _("Cable"), "terr": _("Terrestrial"),
             "iptv": _("Internet streams")}[kind]
