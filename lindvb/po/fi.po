@@ -5059,3 +5059,15 @@ msgstr "Tuo yksi tai useampi nettiradioasemien M3U-soittolista. Jokaisesta merki
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Nettiradioasemat kanavaluettelossasi: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD:n värit"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Kuten värimaailma"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Ohjelmatiedot ja kanavanumero kuvan päällä."

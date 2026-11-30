@@ -5343,3 +5343,15 @@ msgstr "インターネットラジオ局の M3U プレイリストを 1 つ以�
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "チャンネルリストのインターネットラジオ局: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD の配色"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "配色に合わせる"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "映像の上に表示される番組情報とチャンネル番号。"

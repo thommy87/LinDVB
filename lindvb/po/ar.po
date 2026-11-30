@@ -5059,3 +5059,15 @@ msgstr "استورد قائمة تشغيل M3U واحدة أو أكثر لمحط
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "محطات الراديو عبر الإنترنت في قائمة القنوات: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "ألوان العرض على الشاشة"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "مثل نظام الألوان"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "معلومات البرنامج ورقم القناة فوق الصورة."

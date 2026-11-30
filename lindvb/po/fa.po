@@ -5102,3 +5102,15 @@ msgstr "یک یا چند فهرست پخش M3U از ایستگاه‌های را
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "ایستگاه‌های رادیوی اینترنتی در فهرست کانال‌های شما: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "رنگ‌های OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "مانند طرح رنگ"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "اطلاعات برنامه و شماره کانال روی تصویر."

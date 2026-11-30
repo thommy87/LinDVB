@@ -5059,3 +5059,15 @@ msgstr "Εισαγάγετε μία ή περισσότερες λίστες M3U
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Διαδικτυακοί ραδιοφωνικοί σταθμοί στη λίστα καναλιών σας: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Χρώματα OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Όπως το χρωματικό σχήμα"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Οι πληροφορίες εκπομπής και ο αριθμός καναλιού πάνω στην εικόνα."

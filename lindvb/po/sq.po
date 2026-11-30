@@ -5388,3 +5388,15 @@ msgstr "Importoni një ose më shumë lista M3U me stacione radioje në internet
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Stacione radioje në internet në listën tuaj të kanaleve: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Ngjyrat e OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Si skema e ngjyrave"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Informacioni i programit dhe numri i kanalit mbi figurë."

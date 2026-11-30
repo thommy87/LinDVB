@@ -5059,3 +5059,15 @@ msgstr "Importige üks või mitu internetiraadiojaamade M3U-esitusloendit. Iga k
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Internetiraadiojaamad teie kanalite loendis: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD värvid"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Nagu värviskeem"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Saate teave ja kanali number pildi peal."

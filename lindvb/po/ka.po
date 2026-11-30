@@ -5415,3 +5415,15 @@ msgstr "შემოიტანეთ ინტერნეტ-რადიო�
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "ინტერნეტ-რადიოსადგურები თქვენს არხების სიაში: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD-ის ფერები"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "როგორც ფერთა სქემა"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "გადაცემის ინფორმაცია და არხის ნომერი გამოსახულების ზემოთ."

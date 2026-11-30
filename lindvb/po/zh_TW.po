@@ -5415,3 +5415,15 @@ msgstr "匯入一個或多個網路電台的 M3U 播放清單。每個項目都�
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "頻道清單中的網路電台：{n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD 色彩"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "跟隨配色方案"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "畫面上顯示的節目資訊和頻道號碼。"

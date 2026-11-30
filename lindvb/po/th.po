@@ -5388,3 +5388,15 @@ msgstr "นำเข้าเพลย์ลิสต์ M3U ของสถา�
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "สถานีวิทยุอินเทอร์เน็ตในรายการช่องของคุณ: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "สีของ OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "ตามชุดสี"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "ข้อมูลรายการและหมายเลขช่องบนภาพ"

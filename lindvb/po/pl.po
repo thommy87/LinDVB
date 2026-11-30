@@ -5059,3 +5059,15 @@ msgstr "Zaimportuj jedną lub więcej list M3U ze stacjami radia internetowego. 
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Stacje radia internetowego na liście kanałów: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Kolory OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Jak schemat kolorów"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Informacje o audycji i numer kanału nad obrazem."

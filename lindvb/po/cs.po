@@ -5059,3 +5059,15 @@ msgstr "Importujte jeden nebo více seznamů M3U s internetovými rozhlasovými 
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Internetové rozhlasové stanice ve vašem seznamu kanálů: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Barvy OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Podle barevného schématu"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Informace o pořadu a číslo kanálu přes obraz."

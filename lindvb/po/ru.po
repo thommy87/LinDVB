@@ -5059,3 +5059,15 @@ msgstr "Импортируйте один или несколько плейли
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Интернет-радиостанции в вашем списке каналов: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Цвета OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Как цветовая схема"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Информация о передаче и номер канала поверх изображения."

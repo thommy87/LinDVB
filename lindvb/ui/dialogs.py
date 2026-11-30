@@ -17,7 +17,7 @@ from ..recformat import (AUDIO_MODE_LABELS, AUDIO_MODES, EXTRA_LABELS, FORMAT_LA
                          RADIO_FORMATS, TV_FORMATS, audio_note, effective_format)
 from ..tuner import SegmentReader
 from .common import Row, dropdown, fill, scrolled, selected
-from .theme import ACCENT, ACCENT_MODES, SCHEMES, apply_accent, apply_theme, system_accent, to_hex
+from .theme import ACCENT, ACCENT_MODES, OSD_SCHEMES, SCHEMES, apply_accent, apply_theme, system_accent, to_hex
 from ..i18n import LANGUAGES as LANGUAGES_UI, C_, _
 
 DELSYS = ["dvb-s", "dvb-s2", "dvb-c-a", "dvb-c-b", "dvb-t", "dvb-t2", "atsc", "isdb-t", "dtmb", "iptv"]
@@ -184,9 +184,13 @@ class PrefsWindow(Gtk.Window):
             [_("Dark"), _("Light"), _("Same as the system")],
             SCHEMES.index(theme) if theme in SCHEMES else 0),
             _("The picture always keeps its dark frame."))
-        self._theme_drop.connect("notify::selected", lambda *_: apply_theme(
-            SCHEMES[self._theme_drop.get_selected()] if
-            SCHEMES[self._theme_drop.get_selected()] != "system" else {"theme": "system"}))
+        osd_theme = s.get("osd_theme", "auto")
+        self._osd_theme_drop = _row(g, _("OSD colours"), dropdown(
+            [_("Like the colour scheme"), _("Light"), _("Dark")],
+            OSD_SCHEMES.index(osd_theme) if osd_theme in OSD_SCHEMES else 0),
+            _("The programme info and the channel number over the picture."))
+        for drop in (self._theme_drop, self._osd_theme_drop):
+            drop.connect("notify::selected", lambda *_: apply_theme(self._theme_settings()))
         mode = s.get("accent_mode", "default")
         self._accent_drop = _row(g, _("Accent colour"), dropdown(
             ACCENT_LABELS, ACCENT_MODES.index(mode) if mode in ACCENT_MODES else 0),
@@ -756,6 +760,11 @@ class PrefsWindow(Gtk.Window):
                                        _("No desktop accent found, using LinDVB blue."))
         else:
             self._accent_hint.set_text(_("Current accent: {color}").format(color=color))
+
+    def _theme_settings(self):
+        """The colour scheme and the OSD colours chosen in the dialog."""
+        return {"theme": SCHEMES[self._theme_drop.get_selected()],
+                "osd_theme": OSD_SCHEMES[self._osd_theme_drop.get_selected()]}
 
     def _on_close(self, *_):
         if not self._saved:
@@ -1369,7 +1378,7 @@ class PrefsWindow(Gtk.Window):
         if hcode != s.get("hbbtv_country"):
             s["hbbtv_country"], s["hbbtv_country_set"] = hcode, True
         s.update(self._accent_settings())
-        s["theme"] = SCHEMES[self._theme_drop.get_selected()]
+        s.update(self._theme_settings())
         s.update(self._rec_values())
         s["subtitle_font"] = self._font_value()
         s["audio_prefer"] = self._aprefs[self._apref_drop.get_selected()]

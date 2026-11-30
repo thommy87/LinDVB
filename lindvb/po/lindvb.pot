@@ -6698,6 +6698,17 @@ msgstr ""
 
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
 msgstr ""
 
 #: lindvb/ui/iptv.py

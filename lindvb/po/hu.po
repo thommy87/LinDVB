@@ -5059,3 +5059,15 @@ msgstr "Importáljon egy vagy több M3U lejátszási listát internetes rádió�
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Internetes rádióállomások a csatornalistában: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD színei"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "A színsémához igazodva"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "A műsorinformáció és a csatornaszám a kép felett."

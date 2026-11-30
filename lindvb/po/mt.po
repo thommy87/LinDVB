@@ -5059,3 +5059,15 @@ msgstr "Importa playlist M3U waħda jew aktar ta’ stazzjonijiet tar-radju fuq 
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Stazzjonijiet tar-radju fuq l-internet fil-lista tiegħek: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Kuluri tal-OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Bħall-iskema tal-kuluri"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "L-informazzjoni tal-programm u n-numru tal-kanal fuq l-istampa."

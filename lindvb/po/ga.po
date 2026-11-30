@@ -5059,3 +5059,15 @@ msgstr "Iompórtáil seinmliosta M3U amháin nó níos mó de stáisiúin raidi�
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr "Stáisiúin raidió idirlín i do liosta cainéal: {n}"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Dathanna an OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Cosúil leis an scéim dathanna"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Eolas an chláir agus uimhir an chainéil thar an bpictiúr."
