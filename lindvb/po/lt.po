@@ -5051,3 +5051,15 @@ msgstr "Šis LinDVB gautas iš pradinio kodo arba iš jūsų distribucijos paket
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Tai tinklalapis, o ne kanalų sąrašas. Naudokite paties failo adresą (GitHub – esantį po mygtuku „Raw“)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD spalvos"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Kaip spalvų schema"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Laidos informacija ir kanalo numeris virš vaizdo."

@@ -5051,3 +5051,15 @@ msgstr "Šis LinDVB ir no pirmkoda vai no jūsu distribūcijas pakotnes, tāpēc
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Šī ir tīmekļa lapa, nevis kanālu saraksts. Izmantojiet paša faila adresi (GitHub – to, kas aiz pogas “Raw”)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD krāsas"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Kā krāsu shēma"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Raidījuma informācija un kanāla numurs virs attēla."

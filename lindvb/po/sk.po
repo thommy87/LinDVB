@@ -5051,3 +5051,15 @@ msgstr "Tento LinDVB pochádza zo zdrojového kódu alebo z balíka vašej distr
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Toto je webová stránka, nie zoznam kanálov. Použite adresu samotného súboru (na GitHube tú za tlačidlom „Raw“)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Farby OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Podľa farebnej schémy"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Informácie o relácii a číslo kanála cez obraz."

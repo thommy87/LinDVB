@@ -5051,3 +5051,15 @@ msgstr "Ez a LinDVB a forráskódból vagy a disztribúció csomagjából szárm
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Ez egy weboldal, nem csatornalista. Magának a fájlnak a címét használja (GitHubon a „Raw” gomb mögöttit)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD színei"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "A színsémához igazodva"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "A műsorinformáció és a csatornaszám a kép felett."

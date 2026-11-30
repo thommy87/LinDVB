@@ -5051,3 +5051,15 @@ msgstr "Dan il-LinDVB ġie mill-kodiċi sors jew minn pakkett tad-distribuzzjoni
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Din hija paġna web, mhux lista ta’ stazzjonijiet. Uża l-indirizz tal-fajl innifsu (fuq GitHub dak wara l-buttuna “Raw”)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Kuluri tal-OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Bħall-iskema tal-kuluri"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "L-informazzjoni tal-programm u n-numru tal-kanal fuq l-istampa."

@@ -5380,3 +5380,15 @@ msgstr "LinDVB นี้มาจากซอร์สโค้ดหรือ�
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "นี่คือหน้าเว็บ ไม่ใช่รายการช่อง ใช้ที่อยู่ของไฟล์โดยตรง (บน GitHub คือที่อยู่หลังปุ่ม “Raw”)"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "สีของ OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "ตามชุดสี"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "ข้อมูลรายการและหมายเลขช่องบนภาพ"

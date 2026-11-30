@@ -5407,3 +5407,15 @@ msgstr "ეს LinDVB მიღებულია საწყისი კო�
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "ეს ვებგვერდია და არა არხების სია. გამოიყენეთ თავად ფაილის მისამართი (GitHub-ზე „Raw“ ღილაკის უკან მყოფი)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD-ის ფერები"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "როგორც ფერთა სქემა"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "გადაცემის ინფორმაცია და არხის ნომერი გამოსახულების ზემოთ."

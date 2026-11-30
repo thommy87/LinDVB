@@ -5051,3 +5051,15 @@ msgstr "Този LinDVB е от изходния код или от пакет �
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Това е уеб страница, а не списък с канали. Използвайте адреса на самия файл (в GitHub този зад бутона „Raw“)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Цветове на OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Като цветовата схема"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Информацията за предаването и номерът на канала върху картината."

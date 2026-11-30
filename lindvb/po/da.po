@@ -5051,3 +5051,15 @@ msgstr "Denne LinDVB kommer fra kildekoden eller fra en pakke i din distribution
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Dette er en webside, ikke en kanalliste. Brug adressen på selve filen (på GitHub den bag knappen “Raw”)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD-farver"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Som farveskemaet"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Programinfo og kanalnummer over billedet."

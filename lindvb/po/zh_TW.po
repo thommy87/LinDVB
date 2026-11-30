@@ -5407,3 +5407,15 @@ msgstr "此 LinDVB 來自原始碼或您所用發行版的套件，因此不會�
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "這是網頁，不是頻道清單。請使用檔案本身的位址（在 GitHub 上即「Raw」按鈕後面的位址）。"
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "OSD 色彩"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "跟隨配色方案"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "畫面上顯示的節目資訊和頻道號碼。"

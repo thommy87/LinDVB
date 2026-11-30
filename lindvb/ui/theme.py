@@ -22,6 +22,18 @@ PALETTES = {
               "lv_rec": "#D70015", "lv_line": "black"},
 }
 
+# The OSD (programme info and channel number over the picture) has its own
+# colours: by default those of the colour scheme, but it can be set apart
+# (Preferences › General › Appearance), e.g. a light OSD on a dark window.
+# Light: a translucent light grey with dark text and icons.
+OSD_SCHEMES = ("auto", "light", "dark")
+OSD_PALETTES = {
+    "dark": {"lv_osd_bg": "#121215", "lv_osd_text": "#F2F2F5", "lv_osd_dim": "#A3A3AD",
+             "lv_osd_line": "white", "lv_osd_hdr": "#f0d27a", "lv_osd_hdr_line": "#d7b24a"},
+    "light": {"lv_osd_bg": "#E4E4E9", "lv_osd_text": "#17171C", "lv_osd_dim": "#45454F",
+              "lv_osd_line": "black", "lv_osd_hdr": "#7A5A00", "lv_osd_hdr_line": "#A8821E"},
+}
+
 CSS_BODY = """
 
 /* ---------- window & header ---------- */
@@ -102,8 +114,8 @@ paned.lv-paned > separator { background: transparent; min-width: 1px; }
 /* ---------- video & overlays ---------- */
 .video { background: black; }
 .osd {
-  background: alpha(@lv_surface, 0.86); color: @lv_text; border-radius: 14px;
-  padding: 14px 18px; border: 1px solid alpha(@lv_line, 0.08);
+  background: alpha(@lv_osd_bg, 0.86); color: @lv_osd_text; border-radius: 14px;
+  padding: 14px 18px; border: 1px solid alpha(@lv_osd_line, 0.08);
 }
 .osd .lv-osd-num {
   background: @lv_accent; color: @lv_on_accent; font-weight: 800; border-radius: 6px;
@@ -111,49 +123,49 @@ paned.lv-paned > separator { background: transparent; min-width: 1px; }
 }
 .osd .title { font-size: 1.35em; font-weight: 700; }
 .osd .lv-osd-now { font-size: 1.05em; }
-.osd .lv-osd-time { color: @lv_text_dim; font-feature-settings: "tnum"; }
-.osd .lv-osd-next { color: @lv_text_dim; }
-.osd .lv-osd-meta { color: @lv_text_dim; font-size: 0.85em; }
+.osd .lv-osd-time { color: @lv_osd_dim; font-feature-settings: "tnum"; }
+.osd .lv-osd-next { color: @lv_osd_dim; }
+.osd .lv-osd-meta { color: @lv_osd_dim; font-size: 0.85em; }
 .osd .lv-osd-tag {
-  color: @lv_text_dim; font-size: 0.75em; font-weight: 600; border-radius: 4px;
-  padding: 0 5px; border: 1px solid alpha(@lv_line, 0.22);
+  color: @lv_osd_dim; font-size: 0.75em; font-weight: 600; border-radius: 4px;
+  padding: 0 5px; border: 1px solid alpha(@lv_osd_line, 0.22);
 }
-.osd .lv-osd-tag.lv-current { color: @lv_text; border-color: @lv_accent; }
+.osd .lv-osd-tag.lv-current { color: @lv_osd_text; border-color: @lv_accent; }
 /* technical row: source, resolution, picture format | sound, languages, subtitles */
-.osd .lv-osd-tech { border-top: 1px solid alpha(@lv_line, 0.10); padding-top: 7px; margin-top: 2px; }
+.osd .lv-osd-tech { border-top: 1px solid alpha(@lv_osd_line, 0.10); padding-top: 7px; margin-top: 2px; }
 .osd .lv-osd-src {
-  color: @lv_text; background: alpha(@lv_accent, 0.28); font-size: 0.78em; font-weight: 700;
+  color: @lv_osd_text; background: alpha(@lv_accent, 0.28); font-size: 0.78em; font-weight: 700;
   border-radius: 4px; padding: 0 6px;
 }
-.osd .lv-osd-res { border: 1.5px solid alpha(@lv_text, 0.85); border-radius: 4px; padding: 0 5px; }
+.osd .lv-osd-res { border: 1.5px solid alpha(@lv_osd_text, 0.85); border-radius: 4px; padding: 0 5px; }
 .osd .lv-osd-res-class { font-size: 0.78em; font-weight: 800; }
-.osd .lv-osd-res-lines { font-size: 0.7em; font-weight: 600; color: @lv_text_dim; font-feature-settings: "tnum"; }
+.osd .lv-osd-res-lines { font-size: 0.7em; font-weight: 600; color: @lv_osd_dim; font-feature-settings: "tnum"; }
 .osd .lv-osd-ar { font-feature-settings: "tnum"; }
 .osd .lv-osd-hdr {
-  color: #f0d27a; font-size: 0.72em; font-weight: 700; border-radius: 4px; padding: 0 5px;
-  border: 1px solid #d7b24a;
+  color: @lv_osd_hdr; font-size: 0.72em; font-weight: 700; border-radius: 4px; padding: 0 5px;
+  border: 1px solid @lv_osd_hdr_line;
 }
 .osd .lv-osd-audio.lv-off { opacity: 0.55; }
 .osd .lv-osd-layout { font-size: 0.75em; font-weight: 700; }
 .osd .lv-osd-codec {
-  color: @lv_text_dim; font-size: 0.7em; font-weight: 600; font-family: monospace;
-  border-radius: 4px; padding: 0 4px; border: 1px solid alpha(@lv_line, 0.22);
+  color: @lv_osd_dim; font-size: 0.7em; font-weight: 600; font-family: monospace;
+  border-radius: 4px; padding: 0 4px; border: 1px solid alpha(@lv_osd_line, 0.22);
 }
-.osd .lv-osd-audio.lv-current .lv-osd-codec { color: @lv_text; border-color: @lv_accent; }
-.osd .lv-osd-icon { color: @lv_text_dim; }
+.osd .lv-osd-audio.lv-current .lv-osd-codec { color: @lv_osd_text; border-color: @lv_accent; }
+.osd .lv-osd-icon { color: @lv_osd_dim; }
 .osd .lv-osd-left { font-size: 0.85em; }
-.osd progressbar trough { min-height: 4px; border-radius: 2px; background: alpha(@lv_line, 0.12); }
+.osd progressbar trough { min-height: 4px; border-radius: 2px; background: alpha(@lv_osd_line, 0.12); }
 .osd progressbar progress { min-height: 4px; border-radius: 2px; background: @lv_accent; }
 /* signal quality strip: empty = no signal, then red, orange, yellow, green */
-.osd progressbar.lv-osd-quality trough { min-height: 3px; border-radius: 2px; background: alpha(@lv_line, 0.10); }
+.osd progressbar.lv-osd-quality trough { min-height: 3px; border-radius: 2px; background: alpha(@lv_osd_line, 0.10); }
 .osd progressbar.lv-osd-quality progress { min-height: 3px; border-radius: 2px; border: none; background: transparent; }
 .osd progressbar.lv-osd-quality.lv-q-bad progress { background: #e5484d; }
 .osd progressbar.lv-osd-quality.lv-q-poor progress { background: #f5891f; }
 .osd progressbar.lv-osd-quality.lv-q-fair progress { background: #f2cc0c; }
 .osd progressbar.lv-osd-quality.lv-q-good progress { background: #3fbf5f; }
 .osd-num {
-  background: alpha(@lv_surface, 0.86); color: @lv_text; font-size: 2.2em; font-weight: 800;
-  border-radius: 12px; padding: 6px 18px; border: 1px solid alpha(@lv_line, 0.08);
+  background: alpha(@lv_osd_bg, 0.86); color: @lv_osd_text; font-size: 2.2em; font-weight: 800;
+  border-radius: 12px; padding: 6px 18px; border: 1px solid alpha(@lv_osd_line, 0.08);
   font-feature-settings: "tnum";
 }
 .lv-keycap {
@@ -287,34 +299,21 @@ stacksidebar.lv-nav { background: alpha(@lv_line, 0.02); }
 stacksidebar.lv-nav row { padding: 8px 12px; border-radius: 8px; margin: 1px 6px; }
 """
 
-# The OSD sits on the picture, so it stays dark in the light scheme too.
 # Darker than the page in the light scheme too, but only a little.
 _LIGHT_DIALOGS = """
 .lv-tuner-section { background: alpha(black, 0.05); }
 """
 
-_LIGHT_OSD = """
-.osd, .osd-num { background: alpha(#121215, 0.86); color: #F2F2F5;
-                 border-color: alpha(white, 0.08); }
-.osd .lv-osd-time, .osd .lv-osd-next, .osd .lv-osd-meta, .osd .lv-osd-tag { color: #A3A3AD; }
-.osd .lv-osd-tag { border-color: alpha(white, 0.22); }
-.osd .lv-osd-tag.lv-current { color: #F2F2F5; border-color: @lv_accent; }
-.osd .lv-osd-tech { border-top-color: alpha(white, 0.10); }
-.osd .lv-osd-src { color: #F2F2F5; }
-.osd .lv-osd-res { border-color: alpha(#F2F2F5, 0.85); }
-.osd .lv-osd-res-lines, .osd .lv-osd-codec, .osd .lv-osd-icon { color: #A3A3AD; }
-.osd .lv-osd-codec { border-color: alpha(white, 0.22); }
-.osd .lv-osd-audio.lv-current .lv-osd-codec { color: #F2F2F5; }
-.osd progressbar trough { background: alpha(white, 0.12); }
-.osd progressbar.lv-osd-quality trough { background: alpha(white, 0.10); }
-"""
 
 
-def theme_css(scheme="dark"):
-    """The player's CSS in the colour scheme "dark" or "light"."""
-    pal = PALETTES["light" if scheme == "light" else "dark"]
+def theme_css(scheme="dark", osd=None):
+    """The player's CSS in the colour scheme "dark" or "light"; the OSD in
+    its own scheme `osd` ("dark" or "light"), by default the same one."""
+    scheme = "light" if scheme == "light" else "dark"
+    osd = scheme if osd is None else ("light" if osd == "light" else "dark")
+    pal = dict(PALETTES[scheme], **OSD_PALETTES[osd])
     defs = "".join(f"@define-color {k} {v};\n" for k, v in pal.items())
-    return defs + CSS_BODY + (_LIGHT_OSD + _LIGHT_DIALOGS if scheme == "light" else "")
+    return defs + CSS_BODY + (_LIGHT_DIALOGS if scheme == "light" else "")
 
 
 CSS = theme_css("dark")
@@ -408,6 +407,15 @@ def resolve_scheme(settings):
     return "light" if mode == "light" else "dark"
 
 
+def resolve_osd_scheme(settings, scheme=None):
+    """"light" or "dark" for the OSD: the setting "osd_theme", or with
+    "auto" (the default) the window's colour scheme `scheme`."""
+    mode = settings.get("osd_theme", "auto")
+    if mode in ("light", "dark"):
+        return mode
+    return scheme or resolve_scheme(settings)
+
+
 _theme_provider = None
 
 
@@ -415,11 +423,14 @@ def apply_theme(settings_or_scheme):
     """Install or replace the player's CSS in the chosen colour scheme."""
     global _theme_provider
     from gi.repository import Gdk, Gtk
-    scheme = settings_or_scheme if isinstance(settings_or_scheme, str) else \
-        resolve_scheme(settings_or_scheme)
+    if isinstance(settings_or_scheme, str):
+        scheme = osd = settings_or_scheme
+    else:
+        scheme = resolve_scheme(settings_or_scheme)
+        osd = resolve_osd_scheme(settings_or_scheme, scheme)
     Gtk.Settings.get_default().set_property("gtk-application-prefer-dark-theme",
                                             scheme != "light")
-    css = theme_css(scheme)
+    css = theme_css(scheme, osd)
     if _theme_provider is None:
         _theme_provider = Gtk.CssProvider()
         Gtk.StyleContext.add_provider_for_display(

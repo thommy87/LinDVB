@@ -5051,3 +5051,15 @@ msgstr "Ce LinDVB provient de son code source ou d'un paquet de votre distributi
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Ceci est une page web, pas une liste de chaînes. Utilisez l’adresse du fichier lui-même (sur GitHub, celle du bouton « Raw »)."
+
+#: lindvb/ui/dialogs.py
+msgid "OSD colours"
+msgstr "Couleurs de l'OSD"
+
+#: lindvb/ui/dialogs.py
+msgid "Like the colour scheme"
+msgstr "Comme le jeu de couleurs"
+
+#: lindvb/ui/dialogs.py
+msgid "The programme info and the channel number over the picture."
+msgstr "Les infos du programme et le numéro de chaîne sur l'image."
