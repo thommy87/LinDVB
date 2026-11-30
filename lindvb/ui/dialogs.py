@@ -430,7 +430,13 @@ class PrefsWindow(Gtk.Window):
                   "playlists. These settings apply at once."))
         pg.append(Gtk.Label(label="IPTV", xalign=0, css_classes=["lv-section-title"],
                             margin_top=4))
-        pg.append(IPTVPanel(app, _row))
+        tv = IPTVPanel(app, _row)
+        pg.append(tv)
+        pg.append(Gtk.Label(label=_("Radio"), xalign=0, css_classes=["lv-section-title"],
+                            margin_top=4))
+        radio = IPTVPanel(app, _row, radio=True)
+        pg.append(radio)
+        tv.peers = radio.peers = [tv, radio]
         pg.append(Gtk.Label(label="DVB-I", xalign=0, css_classes=["lv-section-title"],
                             margin_top=4))
         self._dvbi = DVBIPanel(app)

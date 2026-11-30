@@ -5051,3 +5051,11 @@ msgstr "Dan il-LinDVB ġie mill-kodiċi sors jew minn pakkett tad-distribuzzjoni
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Din hija paġna web, mhux lista ta’ stazzjonijiet. Uża l-indirizz tal-fajl innifsu (fuq GitHub dak wara l-buttuna “Raw”)."
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Importa playlist M3U waħda jew aktar ta’ stazzjonijiet tar-radju fuq l-internet. Kull entrata ssir stazzjon tar-radju. L-istazzjonijiet li diġà jinsabu fil-lista tiegħek jiġu aġġornati, l-oħrajn jiżdiedu."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Stazzjonijiet tar-radju fuq l-internet fil-lista tiegħek: {n}"

@@ -190,7 +190,10 @@ them.
 * Import: dvbv5 channel files, VDR `channels.conf`, Enigma2 `lamedb`, M3U (also
   m3u_plus / m3u8_plus), CSV and `*.ini` channel lists; IPTV playlists also from a
   web address or an Xtream Codes login (MPEG-TS or HLS, live channels only), each
-  list with its own name (Preferences ▸ Internet ▸ IPTV). A **Tvheadend** server is
+  list with its own name (Preferences ▸ Internet ▸ IPTV); internet radio playlists
+  apart from them (Preferences ▸ Internet ▸ Radio: every entry becomes a radio
+  station). The address of a playlist's page on GitHub, GitLab or Codeberg is read
+  from its raw file. A **Tvheadend** server is
   added there with its address, user name and password: LinDVB loads its channels
   (channel tags, radio apart from TV, the networks of the channels over HTSP on port
   9982 without admin rights; fetched again daily), logos and programme guide (XMLTV)

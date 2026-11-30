@@ -5375,3 +5375,11 @@ msgstr "Այս LinDVB-ն ստացվել է իր ելակոդից կամ ձեր �
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Սա վեբ էջ է, ոչ թե ալիքների ցանկ։ Օգտագործեք հենց ֆայլի հասցեն (GitHub-ում՝ «Raw» կոճակի հետևի հասցեն)։"
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Ներմուծեք ինտերնետային ռադիոկայանների մեկ կամ մի քանի M3U ցանկ։ Յուրաքանչյուր գրառում դառնում է ռադիոկայան։ Ձեր ցանկում արդեն եղած կայանները թարմացվում են, մյուսներն ավելացվում են։"
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Ինտերնետային ռադիոկայաններ ձեր ալիքների ցանկում՝ {n}"

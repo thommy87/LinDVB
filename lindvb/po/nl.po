@@ -5051,3 +5051,11 @@ msgstr "Deze LinDVB komt uit de broncode of uit een pakket van uw distributie, d
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Dit is een webpagina, geen zenderlijst. Gebruik het adres van het bestand zelf (op GitHub dat achter de knop ‘Raw’)."
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Importeer een of meer M3U-afspeellijsten met internetradiozenders. Elke regel wordt een radiozender. Zenders die al in uw lijst staan worden bijgewerkt, de andere toegevoegd."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Internetradiozenders in uw zenderlijst: {n}"

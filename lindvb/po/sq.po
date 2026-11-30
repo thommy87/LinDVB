@@ -5380,3 +5380,11 @@ msgstr "Ky LinDVB vjen nga kodi burim ose nga një paketë e shpërndarjes suaj,
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Kjo është një faqe interneti, jo një listë kanalesh. Përdorni adresën e vetë skedarit (në GitHub atë pas butonit “Raw”)."
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Importoni një ose më shumë lista M3U me stacione radioje në internet. Çdo hyrje bëhet stacion radioje. Stacionet që janë tashmë në listë përditësohen, të tjerat shtohen."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Stacione radioje në internet në listën tuaj të kanaleve: {n}"

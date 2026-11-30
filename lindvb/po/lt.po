@@ -5051,3 +5051,11 @@ msgstr "Šis LinDVB gautas iš pradinio kodo arba iš jūsų distribucijos paket
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Tai tinklalapis, o ne kanalų sąrašas. Naudokite paties failo adresą (GitHub – esantį po mygtuku „Raw“)."
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Importuokite vieną ar kelis interneto radijo stočių M3U grojaraščius. Kiekvienas įrašas tampa radijo stotimi. Jau sąraše esančios stotys atnaujinamos, kitos pridedamos."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Interneto radijo stotys jūsų kanalų sąraše: {n}"

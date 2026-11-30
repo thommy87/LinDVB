@@ -5407,3 +5407,11 @@ msgstr "ეს LinDVB მიღებულია საწყისი კო�
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "ეს ვებგვერდია და არა არხების სია. გამოიყენეთ თავად ფაილის მისამართი (GitHub-ზე „Raw“ ღილაკის უკან მყოფი)."
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "შემოიტანეთ ინტერნეტ-რადიოსადგურების ერთი ან რამდენიმე M3U სია. თითოეული ჩანაწერი რადიოსადგური ხდება. სიაში უკვე არსებული სადგურები განახლდება, დანარჩენი დაემატება."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "ინტერნეტ-რადიოსადგურები თქვენს არხების სიაში: {n}"

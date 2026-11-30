@@ -5051,3 +5051,11 @@ msgstr "Ovaj LinDVB potječe iz izvornog koda ili iz paketa vaše distribucije, 
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Ovo je web-stranica, a ne popis kanala. Koristite adresu same datoteke (na GitHubu onu iza gumba „Raw”)."
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Uvezite jedan ili više M3U popisa internetskih radijskih postaja. Svaki unos postaje radijska postaja. Postaje koje su već na vašem popisu ažuriraju se, ostale se dodaju."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Internetske radijske postaje na vašem popisu kanala: {n}"

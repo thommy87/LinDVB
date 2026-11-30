@@ -5407,3 +5407,11 @@ msgstr "此 LinDVB 来自源代码或您所用发行版的软件包，因此不�
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "这是网页，不是频道列表。请使用文件本身的地址（在 GitHub 上即“Raw”按钮后面的地址）。"
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "导入一个或多个网络电台的 M3U 播放列表。每个条目都会成为电台。列表中已有的电台会被更新，其他的会被添加。"
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "频道列表中的网络电台：{n}"

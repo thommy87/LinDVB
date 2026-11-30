@@ -5051,3 +5051,11 @@ msgstr "جاء LinDVB هذا من شيفرته المصدرية أو من حزم
 #: lindvb/ui/iptv.py
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "هذه صفحة ويب وليست قائمة قنوات. استخدم عنوان الملف نفسه (في GitHub العنوان خلف زر “Raw”)."
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "استورد قائمة تشغيل M3U واحدة أو أكثر لمحطات الراديو عبر الإنترنت. يصبح كل إدخال محطة راديو. تُحدَّث المحطات الموجودة في قائمتك وتُضاف الأخرى."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "محطات الراديو عبر الإنترنت في قائمة القنوات: {n}"
