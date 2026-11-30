@@ -5719,6 +5719,14 @@ msgstr "Dieses LinDVB stammt aus dem Quellcode oder aus einem Paket Ihrer Distri
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Das ist eine Webseite, keine Senderliste. Verwenden Sie die Adresse der Datei selbst (bei GitHub die hinter der Schaltfläche „Raw“)."
 
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Importieren Sie eine oder mehrere M3U-Playlisten mit Internetradiosendern. Jeder Eintrag wird ein Radiosender. Sender, die schon in Ihrer Liste sind, werden aktualisiert, die anderen hinzugefügt."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Internetradiosender in Ihrer Senderliste: {n}"
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "OSD-Farben"

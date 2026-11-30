@@ -113,6 +113,15 @@ def own_channels(channels, root):
     return [c for c in channels if c.is_iptv and not c.dvbi_id and c.root == root]
 
 
+def is_radio(channels, source):
+    """A list of radio stations: imported as one (Preferences › Internet ›
+    Radio), else most of its channels are radio stations."""
+    if "radio" in source:
+        return bool(source["radio"])
+    own = own_channels(channels, source.get("root", ""))
+    return bool(own) and 2 * sum(c.radio for c in own) > len(own)
+
+
 def replace(db, root, new):
     """Update the list *root* with the channels *new*: changed channels keep
     their favourite mark, number and guide match; channels no longer in the

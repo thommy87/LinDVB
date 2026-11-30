@@ -76,21 +76,31 @@ def fetch_logos(app):
 
 
 class IPTVPanel(Gtk.Box):
-    def __init__(self, app, row):
+    """The lists of internet TV channels; with *radio* those of internet
+    radio stations (iptvsources.is_radio): a station list's entries are
+    radio stations even when the playlist does not say so."""
+
+    def __init__(self, app, row, radio=False):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-group"])
         self.app = app
-        self.append(Gtk.Label(
-            label=_("Import one or more M3U playlists or other channel lists with internet "
-                  "streams. Channels that are already in your list are updated, the others "
-                  "are added."),
-            xalign=0, wrap=True, css_classes=["lv-hint"], margin_top=8, margin_bottom=4))
+        self.radio = radio
+        self.peers = [self]             # the panels showing the same lists (TV, radio)
+        hint = _("Import one or more M3U playlists of internet radio stations. Every entry "
+                 "becomes a radio station. Stations that are already in your list are "
+                 "updated, the others are added.") if radio else \
+            _("Import one or more M3U playlists or other channel lists with internet "
+              "streams. Channels that are already in your list are updated, the others "
+              "are added.")
+        self.append(Gtk.Label(label=hint, xalign=0, wrap=True, css_classes=["lv-hint"],
+                              margin_top=8, margin_bottom=4))
         files = Gtk.Button(label=_("Import Files…"))
         files.connect("clicked", lambda *_: self._pick_files())
         row(self, _("From files"), files,
             _("M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."),
             stacked=True)
         url_box = Gtk.Box(spacing=6, hexpand=True)
-        self.url = Gtk.Entry(placeholder_text="https://…/playlist.m3u", width_chars=28,
+        self.url = Gtk.Entry(placeholder_text="https://…/stations.m3u" if radio else
+                             "https://…/playlist.m3u", width_chars=28,
                              input_purpose=Gtk.InputPurpose.URL, hexpand=True)
         self.url.connect("activate", lambda *_: self._download())
         self.url_btn = Gtk.Button(label=_("Import"))
@@ -101,6 +111,13 @@ class IPTVPanel(Gtk.Box):
             _("The address of an M3U playlist, or of a single HLS stream (.m3u8)."),
             stacked=True)
 
+        self.xt_btn = self.th_btn = None
+        if not radio:
+            self._build_servers(row)
+        self._build_lists()
+
+    def _build_servers(self, row):
+        """Xtream Codes and Tvheadend: TV servers, in the TV section only."""
         # Xtream Codes: server, user name and password give the M3U address
         xt = Gtk.Box(spacing=6, hexpand=True)
         self.xt_server = Gtk.Entry(placeholder_text=_("Server"), width_chars=16,
@@ -139,6 +156,7 @@ class IPTVPanel(Gtk.Box):
               "not ask for them. The password is kept in the LinDVB settings."),
             stacked=True)
 
+    def _build_lists(self):
         # the imported lists
         self.append(Gtk.Label(label=_("Your lists"), xalign=0, css_classes=["heading"],
                               margin_top=10, margin_bottom=4))
@@ -187,25 +205,37 @@ class IPTVPanel(Gtk.Box):
             self.app.settings.save()
         except OSError:
             pass
-        self._refresh()
+        for panel in self.peers:          # a list can move between TV and radio
+            panel._refresh()
+            if panel is not self:
+                panel._count()
 
     def _refresh(self):
-        fill(self.store, self._sources())
+        chans = self.app.db.channels
+        fill(self.store, [s for s in self._sources()
+                          if iptvsources.is_radio(chans, s) == self.radio])
 
     def _count(self, text=""):
-        n = sum(1 for c in self.app.db.channels if c.is_iptv and not c.dvbi_id)
-        count = _("IPTV channels in your channel list: {n}").format(n=n)
+        n = sum(1 for c in self.app.db.channels
+                if c.is_iptv and not c.dvbi_id and c.radio == self.radio)
+        count = (_("Internet radio stations in your channel list: {n}") if self.radio else
+                 _("IPTV channels in your channel list: {n}")).format(n=n)
         self.status.set_text(f"{text}\n{count}" if text else count)
 
     def _busy(self, on, text=""):
         for b in (self.url_btn, self.xt_btn, self.th_btn, self.update_btn):
-            b.set_sensitive(not on)
+            if b is not None:
+                b.set_sensitive(not on)
         if text:
             self.status.set_text(text)
 
     def _apply(self, kind, location, chans, replace=False, **extra):
         """Merge a loaded list, remember it and show the result."""
         db = self.app.db
+        if self.radio:
+            for c in chans:
+                c.radio = True
+            extra["radio"] = True
         sources, a, u, gone = iptvsources.apply_list(db, self._sources(), kind, location, chans,
                                                      update=replace, **extra)
         db.save()

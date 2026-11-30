@@ -5052,6 +5052,14 @@ msgstr "Αυτό το LinDVB προέρχεται από τον πηγαίο κ�
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Αυτή είναι ιστοσελίδα, όχι λίστα καναλιών. Χρησιμοποιήστε τη διεύθυνση του ίδιου του αρχείου (στο GitHub αυτή πίσω από το κουμπί «Raw»)."
 
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Εισαγάγετε μία ή περισσότερες λίστες M3U με διαδικτυακούς ραδιοφωνικούς σταθμούς. Κάθε καταχώριση γίνεται ραδιοφωνικός σταθμός. Οι σταθμοί που υπάρχουν ήδη στη λίστα σας ενημερώνονται, οι άλλοι προστίθενται."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Διαδικτυακοί ραδιοφωνικοί σταθμοί στη λίστα καναλιών σας: {n}"
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "Χρώματα OSD"

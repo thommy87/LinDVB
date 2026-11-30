@@ -6710,3 +6710,11 @@ msgstr ""
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr ""
+
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr ""
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr ""

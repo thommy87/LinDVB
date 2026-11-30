@@ -5052,6 +5052,14 @@ msgstr "Tháinig an LinDVB seo óna chód foinseach nó ó phacáiste de do dhá
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "Is leathanach gréasáin é seo, ní liosta cainéal. Úsáid seoladh an chomhaid féin (ar GitHub, an ceann taobh thiar den chnaipe “Raw”)."
 
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "Iompórtáil seinmliosta M3U amháin nó níos mó de stáisiúin raidió idirlín. Déantar stáisiún raidió de gach iontráil. Nuashonraítear na stáisiúin atá i do liosta cheana, cuirtear na cinn eile leis."
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "Stáisiúin raidió idirlín i do liosta cainéal: {n}"
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "Dathanna an OSD"

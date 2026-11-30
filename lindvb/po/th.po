@@ -5381,6 +5381,14 @@ msgstr "LinDVB นี้มาจากซอร์สโค้ดหรือ�
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "นี่คือหน้าเว็บ ไม่ใช่รายการช่อง ใช้ที่อยู่ของไฟล์โดยตรง (บน GitHub คือที่อยู่หลังปุ่ม “Raw”)"
 
+#: lindvb/ui/iptv.py
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "นำเข้าเพลย์ลิสต์ M3U ของสถานีวิทยุอินเทอร์เน็ตหนึ่งรายการขึ้นไป ทุกรายการจะเป็นสถานีวิทยุ สถานีที่มีอยู่ในรายการแล้วจะได้รับการอัปเดต ส่วนที่เหลือจะถูกเพิ่ม"
+
+#: lindvb/ui/iptv.py
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "สถานีวิทยุอินเทอร์เน็ตในรายการช่องของคุณ: {n}"
+
 #: lindvb/ui/dialogs.py
 msgid "OSD colours"
 msgstr "สีของ OSD"
