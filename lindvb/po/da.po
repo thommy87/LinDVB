@@ -5071,3 +5071,63 @@ msgstr "Som farveskemaet"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Programinfo og kanalnummer over billedet."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Oversigten over stationslister kunne ikke læses."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Radiostationslister"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Efter land"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Efter genre"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Stationslister"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Ingen stationslister"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "Stationslister af {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Indlæser stationslisterne…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Stationslisterne kunne ikke indlæses: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Allerede på dine lister"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} stationer"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Valgte lister: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Vælg efter land eller genre…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Færdige lister med internetradiostationer, én pr. land og én pr. genre. Flere kan vælges på én gang."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "Radiostationslister"

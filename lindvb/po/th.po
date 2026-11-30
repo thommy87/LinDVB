@@ -5400,3 +5400,63 @@ msgstr "ตามชุดสี"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "ข้อมูลรายการและหมายเลขช่องบนภาพ"
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "ไม่สามารถอ่านดัชนีรายการสถานีได้"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "รายการสถานีวิทยุ"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "ตามประเทศ"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "ตามแนวเพลง"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "รายการสถานี"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "ไม่มีรายการสถานี"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "รายการสถานีโดย {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "กำลังโหลดรายการสถานี…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "ไม่สามารถโหลดรายการสถานีได้: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "อยู่ในรายการของคุณแล้ว"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} สถานี"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "รายการที่เลือก: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "เลือกตามประเทศหรือแนวเพลง…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "รายการสถานีวิทยุอินเทอร์เน็ตสำเร็จรูป หนึ่งรายการต่อประเทศและหนึ่งรายการต่อแนวเพลง เลือกได้หลายรายการพร้อมกัน"
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "รายการสถานีวิทยุ"

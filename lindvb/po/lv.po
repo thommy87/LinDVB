@@ -5071,3 +5071,63 @@ msgstr "Kā krāsu shēma"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Raidījuma informācija un kanāla numurs virs attēla."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Staciju sarakstu rādītāju neizdevās nolasīt."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Radio staciju saraksti"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Pēc valsts"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Pēc žanra"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Staciju saraksti"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Nav staciju sarakstu"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "Staciju saraksti: {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Ielādē staciju sarakstus…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Staciju sarakstus neizdevās ielādēt: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Jau jūsu sarakstos"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} stacijas"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Izvēlēti saraksti: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Izvēlēties pēc valsts vai žanra…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Gatavi interneta radio staciju saraksti, viens katrai valstij un viens katram žanram. Vienlaikus var izvēlēties vairākus."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "Radio staciju saraksti"

@@ -5071,3 +5071,63 @@ msgstr "مثل نظام الألوان"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "معلومات البرنامج ورقم القناة فوق الصورة."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "تعذّرت قراءة فهرس قوائم المحطات."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "قوائم المحطات الإذاعية"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "حسب البلد"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "حسب النوع"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "قوائم المحطات"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "لا توجد قوائم محطات"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "قوائم المحطات من {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "جارٍ تحميل قوائم المحطات…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "تعذّر تحميل قوائم المحطات: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "موجودة في قوائمك بالفعل"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} محطة"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "القوائم المختارة: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "اختيار حسب البلد أو النوع…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "قوائم جاهزة لمحطات الإذاعة عبر الإنترنت، واحدة لكل بلد وواحدة لكل نوع. يمكن اختيار عدة قوائم معًا."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "قوائم المحطات الإذاعية"

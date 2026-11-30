@@ -5071,3 +5071,63 @@ msgstr "Podle barevného schématu"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Informace o pořadu a číslo kanálu přes obraz."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Přehled seznamů stanic se nepodařilo načíst."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Seznamy rozhlasových stanic"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Podle země"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Podle žánru"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Seznamy stanic"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Žádné seznamy stanic"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "Seznamy stanic od {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Načítání seznamů stanic…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Seznamy stanic se nepodařilo načíst: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Již ve vašich seznamech"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "Stanic: {n}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Vybrané seznamy: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Vybrat podle země nebo žánru…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Hotové seznamy internetových rozhlasových stanic, jeden pro každou zemi a jeden pro každý žánr. Lze vybrat několik najednou."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "Seznamy rozhlasových stanic"

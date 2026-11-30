@@ -6718,3 +6718,63 @@ msgstr ""
 #: lindvb/ui/iptv.py
 msgid "Internet radio stations in your channel list: {n}"
 msgstr ""
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr ""
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr ""
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr ""
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr ""
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr ""
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr ""

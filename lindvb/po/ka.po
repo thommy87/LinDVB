@@ -5427,3 +5427,63 @@ msgstr "როგორც ფერთა სქემა"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "გადაცემის ინფორმაცია და არხის ნომერი გამოსახულების ზემოთ."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "სადგურების სიების ინდექსის წაკითხვა ვერ მოხერხდა."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "რადიოსადგურების სიები"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "ქვეყნის მიხედვით"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "ჟანრის მიხედვით"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "სადგურების სიები"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "სადგურების სიები არ არის"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "სადგურების სიები: {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "იტვირთება სადგურების სიები…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "სადგურების სიების ჩატვირთვა ვერ მოხერხდა: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "უკვე თქვენს სიებშია"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} სადგური"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "არჩეული სიები: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "აირჩიეთ ქვეყნის ან ჟანრის მიხედვით…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "ინტერნეტ-რადიოსადგურების მზა სიები, თითო ყოველი ქვეყნისა და ჟანრისთვის. შეიძლება რამდენიმის ერთად არჩევა."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "რადიოსადგურების სიები"

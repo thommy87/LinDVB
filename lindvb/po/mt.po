@@ -5071,3 +5071,63 @@ msgstr "Bħall-iskema tal-kuluri"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "L-informazzjoni tal-programm u n-numru tal-kanal fuq l-istampa."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "L-indiċi tal-listi tal-istazzjonijiet ma setax jinqara."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Listi ta’ stazzjonijiet tar-radju"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Skont il-pajjiż"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Skont il-ġeneru"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Listi ta’ stazzjonijiet"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "L-ebda lista ta’ stazzjonijiet"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "Listi ta’ stazzjonijiet minn {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Qed jitgħabbew il-listi tal-istazzjonijiet…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Il-listi tal-istazzjonijiet ma setgħux jitgħabbew: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Diġà fil-listi tiegħek"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} stazzjonijiet"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Listi magħżula: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Agħżel skont il-pajjiż jew il-ġeneru…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Listi lesti ta’ stazzjonijiet tar-radju fuq l-internet, waħda għal kull pajjiż u waħda għal kull ġeneru. Tista’ tagħżel diversi f’daqqa."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "Listi ta’ stazzjonijiet tar-radju"

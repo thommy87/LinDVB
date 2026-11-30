@@ -5071,3 +5071,63 @@ msgstr "Cosúil leis an scéim dathanna"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Eolas an chláir agus uimhir an chainéil thar an bpictiúr."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Níorbh fhéidir innéacs na liostaí stáisiún a léamh."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Liostaí stáisiún raidió"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "De réir tíre"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "De réir seánra"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Liostaí stáisiún"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Gan liostaí stáisiún"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "Liostaí stáisiún le {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Liostaí stáisiún á lódáil…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Níorbh fhéidir na liostaí stáisiún a lódáil: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "I do liostaí cheana"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} stáisiún"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Liostaí roghnaithe: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Roghnaigh de réir tíre nó seánra…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Liostaí réamhdhéanta de stáisiúin raidió idirlín, ceann in aghaidh na tíre agus ceann in aghaidh an tseánra. Is féidir roinnt a roghnú ag an am céanna."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "Liostaí stáisiún raidió"

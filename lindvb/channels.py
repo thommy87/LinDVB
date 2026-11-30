@@ -110,6 +110,10 @@ class Channel:
     catchup: str = ""                # "", "default", "append", "shift", "flussonic", "xc"
     catchup_days: int = 0
     catchup_source: str = ""         # the address template ("default" / "append")
+    # IPTV: the other imported lists (their names) that have the same stream;
+    # the channel is kept once, in the group ``root`` of the first of them
+    # (lindvb.iptvsources), and the list filter shows it under each
+    also_in: list = field(default_factory=list)
 
     @property
     def is_iptv(self):
@@ -385,8 +389,9 @@ class ChannelDB:
             if old:
                 fav, name, num = old.favourite, old.name, old.number
                 xid, xman = old.xmltv_id, old.xmltv_manual
-                seen, stype = old.seen_video, old.service_type
+                seen, stype, also = old.seen_video, old.service_type, old.also_in
                 old.__dict__.update(asdict(c))
+                old.also_in = c.also_in or also       # the other IPTV lists it is in
                 old.favourite, old.number = fav, num
                 # what was seen while watching stays, unless the service
                 # type changed (the channel went HD); so does a service type

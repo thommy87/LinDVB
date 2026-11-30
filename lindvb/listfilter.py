@@ -108,7 +108,7 @@ def area_keys(c, source):
     searched) with its station ("terr/stn:<major>:<group>", ATSC and ISDB-T
     channels numbered "7.1") or else its channel ("terr/mux:<kHz>:<group>");
     the networks of a Tvheadend channel's services; the group (list, network,
-    import) of the others."""
+    import) of the others, and of an internet stream the other lists it is in."""
     if source.startswith(TVH):
         return frozenset(f"{source}/net:{n}" for n in c.tvh_networks)
     if source == "sat":
@@ -125,7 +125,8 @@ def area_keys(c, source):
         child = f"terr/stn:{major}:{c.root}" if major is not None else \
             f"terr/mux:{c.frequency}:{c.root}"
         return frozenset({f"terr/root:{c.root}", child})
-    return frozenset({f"{source}/root:{c.root}"})
+    # an internet stream in several imported lists is in each (Channel.also_in)
+    return frozenset(f"{source}/root:{r}" for r in [c.root, *c.also_in] if r)
 
 
 def _major(vchannel):

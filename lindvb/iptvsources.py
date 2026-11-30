@@ -85,7 +85,10 @@ def rename(db, sources, location, name):
         return sources, src.get("root", "") if src else ""
     old = src.get("root", "")
     for c in own_channels(db.channels, old):
-        c.root = name
+        if c.root == old:
+            c.root = name
+        else:
+            c.also_in = [name if r == old else r for r in c.also_in]
     return [dict(s, root=name) if s is src else s for s in sources], name
 
 
@@ -109,8 +112,41 @@ def forget(sources, location):
 
 
 def own_channels(channels, root):
-    """The channels a list brought: internet streams in its group."""
-    return [c for c in channels if c.is_iptv and not c.dvbi_id and c.root == root]
+    """The channels a list brought: internet streams in its group, and those
+    that came with another list first (``also_in``)."""
+    return [c for c in channels if c.is_iptv and not c.dvbi_id
+            and (c.root == root or root in c.also_in)]
+
+
+def share(db, root, chans):
+    """Before *chans* of the list *root* are merged: a stream already in the
+    channel list from another list stays there once, in its group, and is in
+    *root* as well (``also_in``); one of *root* keeps the other lists it is in."""
+    index = {c.key: c for c in db.channels if c.is_iptv and not c.dvbi_id}
+    for c in chans:
+        old = index.get(c.key)
+        if old is None:
+            continue
+        others = [r for r in old.also_in if r != root]
+        if old.root and old.root != root:
+            c.root, others = old.root, others + [root]
+        c.also_in = others
+
+
+def _leave(db, root, chans):
+    """*chans* of the list *root* leave it: a channel that is in another list
+    too stays, in that one; the others are removed. Returns how many were removed."""
+    drop = set()
+    for c in chans:
+        if root in c.also_in:
+            c.also_in = [r for r in c.also_in if r != root]
+        elif c.also_in:
+            c.root, c.also_in = c.also_in[0], c.also_in[1:]
+        else:
+            drop.add(id(c))
+    if drop:
+        db.channels[:] = [c for c in db.channels if id(c) not in drop]
+    return len(drop)
 
 
 def is_radio(channels, source):
@@ -125,12 +161,10 @@ def is_radio(channels, source):
 def replace(db, root, new):
     """Update the list *root* with the channels *new*: changed channels keep
     their favourite mark, number and guide match; channels no longer in the
-    list are removed. Returns (added, updated, removed)."""
+    list leave it (see :func:`_leave`). Returns (added, updated, removed from the list)."""
     keep = {c.key for c in new}
     gone = [c for c in own_channels(db.channels, root) if c.key not in keep]
-    if gone:
-        drop = {id(c) for c in gone}
-        db.channels[:] = [c for c in db.channels if id(c) not in drop]
+    _leave(db, root, gone)
     added, updated = db.merge(new)
     return added, updated, len(gone)
 
@@ -152,6 +186,7 @@ def apply_list(db, sources, kind, location, chans, update=False, now=None, **ext
     root = root or unique_name(sources, default_name(kind, location, chans[0].root), location)
     for c in chans:
         c.root = root
+    share(db, root, chans)
     if update:
         added, updated, gone = replace(db, root, chans)
     else:
@@ -161,8 +196,8 @@ def apply_list(db, sources, kind, location, chans, update=False, now=None, **ext
 
 
 def remove(db, root):
-    """Remove the channels of the list *root*; returns how many."""
-    gone = {id(c) for c in own_channels(db.channels, root)}
-    db.channels[:] = [c for c in db.channels if id(c) not in gone]
+    """Remove the list *root*: its channels, but not those another list has
+    too; returns how many were removed."""
+    n = _leave(db, root, own_channels(db.channels, root))
     db.renumber()
-    return len(gone)
+    return n

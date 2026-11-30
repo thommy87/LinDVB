@@ -5071,3 +5071,63 @@ msgstr "Като цветовата схема"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Информацията за предаването и номерът на канала върху картината."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Индексът на списъците със станции не можа да бъде прочетен."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Списъци с радиостанции"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "По държава"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "По жанр"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Списъци със станции"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Няма списъци със станции"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "Списъци със станции от {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Зареждане на списъците със станции…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Списъците със станции не можаха да бъдат заредени: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Вече е във вашите списъци"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} станции"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Избрани списъци: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Избор по държава или жанр…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Готови списъци с интернет радиостанции, по един за всяка държава и за всеки жанр. Могат да се изберат няколко наведнъж."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "Списъци с радиостанции"

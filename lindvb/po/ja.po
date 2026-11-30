@@ -5355,3 +5355,63 @@ msgstr "配色に合わせる"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "映像の上に表示される番組情報とチャンネル番号。"
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "放送局リストの一覧を読み込めませんでした。"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "ラジオ局リスト"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "国別"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "ジャンル別"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "放送局リスト"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "放送局リストがありません"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Station lists by {author}"
+msgstr "放送局リスト: {author}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "放送局リストを読み込んでいます…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "放送局リストを読み込めませんでした: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "すでにリストにあります"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} 局"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "選択したリスト: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "国またはジャンルで選ぶ…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "インターネットラジオ局の既製リストです。国ごと、ジャンルごとに 1 つずつあります。一度に複数選べます。"
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "ラジオ局リスト"
