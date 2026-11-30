@@ -17,6 +17,8 @@ import cairo
 from .. import visuals
 from . import gl as G
 
+TAU = math.tau
+
 VERTEX = """
 in vec2 a_pos;
 out vec2 v_uv;
@@ -1090,6 +1092,220 @@ void main() {
 }
 """
 
+# --- Op art ----------------------------------------------------------------------------
+OPART = PRELUDE + """
+uniform int u_rings;
+uniform vec4 u_ring[24];     // radius, centre offset x, y, amplitude of the 7th harmonic
+uniform vec4 u_amp[24];      // amplitudes of the 2nd, 3rd, 4th and 5th harmonic
+uniform vec3 u_rcol[24];
+uniform vec4 u_phase;        // phases of the harmonics 2..5, and their twist from ring to ring
+uniform vec4 u_twist;
+uniform vec2 u_phase7;       // phase and twist of the 7th
+uniform vec4 u_moire;        // centre x, y, pitch, line width
+uniform float u_moires;
+uniform vec3 u_disc;         // radius, turn, pulse
+uniform vec3 u_cream, u_ink, u_dot;
+const float TAU = 6.2831853;
+void main() {
+    vec2 px = v_uv * u_res;
+    vec2 c = u_res * 0.5;
+    vec3 col = u_cream;
+    // the rings, outermost first, each over the ones outside it
+    for (int k = 23; k >= 0; k--) {
+        if (k >= u_rings) continue;
+        vec2 q = px - c - u_ring[k].yz;
+        float a = atan(q.y, q.x);
+        float fk = float(k);
+        vec4 ph = u_phase + u_twist * fk;
+        float d = 1.0 + u_amp[k].x * sin(2.0 * a + ph.x) + u_amp[k].y * sin(3.0 * a + ph.y)
+                + u_amp[k].z * sin(4.0 * a + ph.z) + u_amp[k].w * sin(5.0 * a + ph.w)
+                + u_ring[k].w * sin(7.0 * a + u_phase7.x + u_phase7.y * fk);
+        float e = length(q) - u_ring[k].x * d;
+        col = mix(col, u_rcol[k], clamp(0.5 - e, 0.0, 1.0));
+    }
+    // the moiré: thin black rings around a drifting centre
+    float dm = length(px - u_moire.xy);
+    if (dm < u_moire.z * (u_moires + 0.5)) {
+        float r = u_moire.z * max(1.0, floor(dm / u_moire.z + 0.5));
+        float line = clamp(u_moire.w * 0.5 - abs(dm - r) + 0.5, 0.0, 1.0);
+        col = mix(col, u_ink, 0.55 * line);
+    }
+    // the checkered disc in the middle
+    vec2 q = px - c;
+    float dd = length(q);
+    float rd = u_disc.x;
+    if (dd < rd + 1.0) {
+        float row = min(2.0, floor(dd / rd * 3.0));
+        float dir = mod(row, 2.0) > 0.5 ? 1.0 : -1.0;
+        float a = atan(q.y, q.x) / TAU - u_disc.y * dir;
+        float field = floor(fract(a) * 16.0);
+        bool dark = mod(field + row, 2.0) > 0.5;
+        float edge = clamp(rd - dd + 0.5, 0.0, 1.0);
+        col = mix(col, dark ? u_ink : u_cream, edge);
+        col = mix(col, u_dot, clamp(rd * 0.18 * (1.0 + u_disc.z) - dd + 0.5, 0.0, 1.0));
+    }
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
+
+# --- Radio tower: colour fields and radio waves ------------------------------------------
+TOWER = PRELUDE + """
+uniform vec3 u_ground;
+uniform vec4 u_field[3];     // x, y, radius
+uniform vec3 u_fcol[3];
+uniform vec2 u_tip;
+uniform int u_waves;
+uniform vec4 u_wave[64];     // radius, alpha, line width
+uniform vec3 u_cream;
+void main() {
+    vec2 px = v_uv * u_res;
+    vec3 col = u_ground;
+    for (int i = 0; i < 3; i++)
+        col = mix(col, u_fcol[i], clamp(u_field[i].z - length(px - u_field[i].xy) + 0.5, 0.0, 1.0));
+    float d = length(px - u_tip);
+    for (int i = 0; i < 64; i++) {
+        if (i >= u_waves) break;
+        vec4 wv = u_wave[i];
+        float line = clamp(wv.z * 0.5 - abs(d - wv.x) + 0.5, 0.0, 1.0);
+        col = mix(col, u_cream, wv.y * line);
+    }
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
+
+# --- Spirograph: the pens' lines, one instanced segment per pair of points ---------------
+TRAIL_VERTEX = """
+in vec2 a_corner;
+in vec2 a_p0;
+in vec2 a_p1;
+uniform vec2 u_res;
+uniform float u_half, u_flare, u_count;
+out vec2 v_px;
+flat out vec4 v_seg;
+flat out float v_age;
+void main() {
+    vec2 d = a_p1 - a_p0;
+    float len = length(d);
+    vec2 dir = len > 1e-4 ? d / len : vec2(1.0, 0.0);
+    vec2 nrm = vec2(-dir.y, dir.x);
+    float e = u_half * (1.0 + u_flare) + 1.0;
+    vec2 pos = a_p0 + dir * len * a_corner.x + nrm * e * (a_corner.y * 2.0 - 1.0);
+    v_px = pos;
+    v_seg = vec4(a_p0, a_p1);
+    v_age = float(gl_InstanceID) / u_count;      // 0: the newest point
+    vec2 ndc = pos / u_res * 2.0 - 1.0;
+    gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
+}
+"""
+
+TRAIL_FRAGMENT = """
+in vec2 v_px;
+flat in vec4 v_seg;
+flat in float v_age;
+out vec4 fragColor;
+uniform float u_half, u_alpha, u_flare;
+uniform vec3 u_pen, u_fresh;
+void main() {
+    vec2 ba = v_seg.zw - v_seg.xy;
+    float len = max(length(ba), 1e-4);
+    vec2 nrm = vec2(-ba.y, ba.x) / len;
+    float d = abs(dot(v_px - v_seg.xy, nrm));          // no round caps: no bright joints
+    float half_width = u_half * (1.0 + u_flare * (1.0 - v_age));
+    float a = u_alpha * pow(max(0.0, 1.0 - v_age), 1.6) * clamp(half_width - d + 0.5, 0.0, 1.0);
+    vec3 c = mix(u_fresh, u_pen, min(1.0, v_age * 3.0));
+    fragColor = vec4(c * a, a);
+}
+"""
+
+# --- Stripe fan --------------------------------------------------------------------------
+STRIPES = PRELUDE + """
+uniform vec3 u_night;
+uniform int u_stripes;
+uniform vec4 u_sa[15];       // side, r_in, r_out, gain
+uniform vec4 u_sb[15];       // l_in, l_out, end
+uniform vec3 u_scol[15];
+uniform vec4 u_geo;          // axis, knee, bend above, bend below
+uniform int u_streaks;
+uniform vec4 u_streak[64];   // stripe, x from, x to
+float edge(float x, vec4 a, float r, float l) {
+    float s = pow(max(0.0, (u_geo.y - x) / u_geo.y), a.x < 0.0 ? u_geo.z : u_geo.w);
+    float q = min(1.0, s / 0.7);
+    float blend = q * q * (3.0 - 2.0 * q);
+    return u_geo.x + a.x * (r + (l - r) * blend + l * s * a.w);
+}
+void main() {
+    vec2 px = v_uv * u_res;
+    vec3 col = u_night;
+    int hit = -1;
+    float best = 0.0;
+    for (int i = 0; i < 15; i++) {
+        if (i >= u_stripes) break;
+        vec4 a = u_sa[i], b = u_sb[i];
+        float y0 = edge(px.x, a, a.y, b.x), y1 = edge(px.x, a, a.z, b.y);
+        float lo = min(y0, y1), hi = max(y0, y1);
+        float fl = 1.0 + abs(dFdx(lo)), fh = 1.0 + abs(dFdx(hi));
+        float cov = clamp((px.y - lo) / fl + 0.5, 0.0, 1.0) * clamp((hi - px.y) / fh + 0.5, 0.0, 1.0)
+                  * clamp(b.z - px.x + 0.5, 0.0, 1.0);
+        col = mix(col, u_scol[i], cov);
+        if (cov > best) { best = cov; hit = i; }
+    }
+    if (hit >= 0) {
+        vec3 hi = mix(u_scol[hit], vec3(1.0), 0.55);
+        for (int k = 0; k < 64; k++) {
+            if (k >= u_streaks) break;
+            vec4 s = u_streak[k];
+            if (int(s.x + 0.5) == hit && px.x >= s.y && px.x <= s.z)
+                col = mix(col, hi, 0.8 * (px.x - s.y) / max(1.0, s.z - s.y) * best);
+        }
+    }
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
+
+# --- World clock: the turning relief map and the light rays -------------------------------
+WORLD = PRELUDE + """
+uniform sampler2D u_map;
+uniform vec4 u_geo;          // map offset x, top y, width, height
+uniform int u_rays;
+uniform vec4 u_ray[28];      // x, y, angle, half width
+uniform vec4 u_rlen[28];     // length, alpha, where the light starts, has faded to 45 % (0..1 of it)
+uniform vec4 u_halo;         // x, y, inner radius, alpha
+uniform vec3 u_vig;          // inner radius, outer radius, strength
+const float PI = 3.14159265;
+float along(float t, vec4 l) {
+    float peak = min(0.95, l.z + (1.0 - l.z) * 0.15);
+    if (t <= l.z || t >= 1.0) return 0.0;
+    if (t < peak) { float u = (t - l.z) / (peak - l.z); return u * u * (3.0 - 2.0 * u); }
+    if (t < l.w) return mix(1.0, 0.45, (t - peak) / (l.w - peak));
+    return mix(0.45, 0.0, (t - l.w) / (1.0 - l.w));
+}
+void main() {
+    vec2 px = v_uv * u_res;
+    vec2 m = vec2(fract((px.x - u_geo.x) / u_geo.z), clamp((px.y - u_geo.y) / u_geo.w, 0.0, 1.0));
+    vec3 col = texture(u_map, m).bgr;
+    float hd = length(px - u_halo.xy) / u_halo.z;
+    float light = 0.0;
+    if (hd > 0.9 && hd < 1.7) {
+        float t = (hd - 0.9) / 0.8;
+        light += u_halo.w * (t < 0.25 ? t / 0.25 : 1.0 - (t - 0.25) / 0.75);
+    }
+    for (int i = 0; i < 28; i++) {
+        if (i >= u_rays) break;
+        vec4 r = u_ray[i];
+        vec2 q = px - r.xy;
+        float d = max(1.0, length(q));
+        float f = along(d / u_rlen[i].x, u_rlen[i]) * u_rlen[i].y;
+        if (f <= 0.0) continue;
+        float da = abs(mod(atan(q.y, q.x) - r.z + PI, 2.0 * PI) - PI) / r.w;
+        light += f * exp(-1.6 * da * da);   // a soft, bell-shaped cross-section
+    }
+    col += light;                            // bright rays burn out to white
+    float v = clamp((length(px - u_res * 0.5) - u_vig.x) / (u_vig.y - u_vig.x), 0.0, 1.0);
+    col *= 1.0 - u_vig.z * v;
+    fragColor = vec4(min(col, 1.0) + dither(), 1.0);
+}
+"""
+
 FLOATS_PER_SHAPE = 20
 
 
@@ -1816,6 +2032,229 @@ class GoomRenderer(Renderer):
         self.gl.delete_texture(self.ytex)
 
 
+class OpArtRenderer(Renderer):
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        rings, moire, disc = st.params(f, w, h)
+        prog = ctx.program("opart", OPART).use()
+        prog.set_int("u_rings", len(rings))
+        prog.set_array("u_ring", [v for r in rings for v in (r[0], r[1], r[2], r[3][4])], 4)
+        prog.set_array("u_amp", [v for r in rings for v in r[3][:4]], 4)
+        prog.set_array("u_rcol", [c for r in rings for c in r[5]], 3)
+        prog.set("u_phase", *st.phases[:4])
+        prog.set("u_twist", *(wave[5] for wave in st.WAVES[:4]))
+        prog.set("u_phase7", st.phases[4], st.WAVES[4][5])
+        prog.set("u_moire", *moire)
+        prog.set("u_moires", st.MOIRE)
+        prog.set("u_disc", *disc)
+        prog.set("u_cream", *st.CREAM)
+        prog.set("u_ink", *st.INK)
+        prog.set("u_dot", *st.COLOURS[0])
+        ctx.fullscreen(prog)
+        if f.caption:
+            ctx.composite(ctx.layer("opart-label", f.caption,
+                                    lambda cr, w, h: visuals.light_footer(cr, w, h, f.caption)))
+
+
+class TowerRenderer(Renderer):
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        fields, waves, stars = st.params(f, w, h)
+        prog = ctx.program("tower", TOWER).use()
+        prog.set("u_ground", *st.ORANGE)
+        prog.set_array("u_field", [v for x, y, r, _c in fields for v in (x, y, r, 0.0)], 4)
+        prog.set_array("u_fcol", [c for *_p, col in fields for c in col], 3)
+        prog.set("u_tip", *st.tip(w, h))
+        prog.set_int("u_waves", len(waves))
+        if waves:
+            prog.set_array("u_wave", [v for r, a, lw in waves for v in (r, a, lw, 0.0)], 4)
+        prog.set("u_cream", *st.CREAM)
+        ctx.fullscreen(prog)
+        sh = Shapes()
+        lw = max(0.8, h / 900)
+        for x, y, s, a in stars:
+            sh.line(x - s, y, x + s, y, lw, (*st.CREAM, a))
+            sh.line(x, y - s, x, y + s, lw, (*st.CREAM, a))
+        ctx.draw_shapes(sh.data)
+        ctx.composite(ctx.layer("tower-front", f.caption,
+                                lambda cr, w, h: st.front(cr, w, h, f.caption)))
+        lx, ly, lr, la = st.light(w, h)
+        sh = Shapes()
+        sh.disc(lx, ly, lr, (1.0, 0.3, 0.2, la), (1.0, 0.3, 0.2, 0.0))
+        ctx.draw_shapes(sh.data)
+
+
+class ClockRenderer(Renderer):
+    """The clock only changes when a hand moves: it is drawn with cairo into a
+    texture, again only when the hands have moved."""
+
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        hands = st.hands()
+        key = (f.caption, tuple(round(v * 21600) for v in hands))
+        ctx.composite(ctx.layer("clock", key, lambda cr, w, h: (st.face(cr, w, h, f.caption),
+                                                               st.draw_hands(cr, w, h, *hands))))
+
+
+class WorldClockRenderer(Renderer):
+    """The map is uploaded once per size as a texture and turned in the shader,
+    which adds the rays and the vignette; the dial and the hands are drawn
+    with cairo into a layer, again only when a hand has moved."""
+
+    def __init__(self, ctx, style):
+        super().__init__(ctx, style)
+        self.map_tex = None
+        self.map_size = None
+
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        offset, top, (mw, mh), rays = st.params(f, w, h)
+        k = min(1.0, st.MAX_MAP / mw)
+        size = (max(1, int(mw * k)), max(1, int(mh * k)))
+        if self.map_tex is None:
+            self.map_tex = ctx.gl.texture()
+        if self.map_size != size:
+            relief = st.relief(*size)
+            ctx.gl.upload_rgba(self.map_tex, *size, relief.get_data())
+            st._map = None                 # the texture holds it now
+            self.map_size = size
+        prog = ctx.program("world", WORLD).use()
+        ctx.gl.bind_texture(0, self.map_tex)
+        prog.set_int("u_map", 0)
+        prog.set("u_geo", offset, top, mw, mh)
+        prog.set_int("u_rays", len(rays))
+        if rays:
+            prog.set_array("u_ray", [v for x, y, ang, half, *_r in rays for v in (x, y, ang, half)], 4)
+            rlen = []
+            for *_r, length, alpha, start in rays:
+                s0, _s1, s2 = st.ray_stops(start, length)
+                rlen += [length, alpha, s0, s2]
+            prog.set_array("u_rlen", rlen, 4)
+        prog.set("u_halo", w / 2, h / 2, st.dial_radius(w, h) * st.GAP, 0.12 + 0.25 * st.level)
+        prog.set("u_vig", min(w, h) * 0.45, math.hypot(w, h) * 0.6, 0.6)
+        ctx.fullscreen(prog)
+        hands = st.hands()
+        key = (f.caption, tuple(round(v * 21600) for v in hands))
+        ctx.composite(ctx.layer("worldclock", key, lambda cr, w, h: (st.face(cr, w, h, f.caption),
+                                                                    st.draw_hands(cr, w, h, *hands))))
+
+    def free(self):
+        if self.map_tex is not None:
+            self.ctx.gl.delete_texture(self.map_tex)
+            self.map_tex = None
+            self.map_size = None
+
+
+class SpirographRenderer(Renderer):
+    """The pens' lines are drawn straight from their points: one instanced
+    segment per pair of neighbouring points, its age (colour, fade) taken
+    from its place in the line, so the CPU only uploads the points."""
+
+    def __init__(self, ctx, style):
+        super().__init__(ctx, style)
+        gl = self.gl
+        self.vao = gl.vertex_array()
+        gl.glBindVertexArray(self.vao)
+        gl.glBindBuffer(G.ARRAY_BUFFER, ctx.quad_buf)
+        gl.glEnableVertexAttribArray(0)
+        gl.glVertexAttribPointer(0, 2, G.FLOAT, 0, 8, None)
+        self.buf = gl.buffer()
+        gl.glBindBuffer(G.ARRAY_BUFFER, self.buf)
+        for k in (1, 2):                 # this point and the next one
+            gl.glEnableVertexAttribArray(k)
+            gl.glVertexAttribPointer(k, 2, G.FLOAT, 0, 8, (k - 1) * 8)
+            gl.glVertexAttribDivisor(k, 1)
+        gl.glBindVertexArray(0)
+
+    def render(self, f):
+        ctx, st, gl = self.ctx, self.style, self.gl
+        w, h = ctx.width, ctx.height
+        st.params(f)
+        ctx.background(*st.BG)
+        cx, cy = w / 2, h / 2
+        R = min(w, h) * 0.44
+        sh = Shapes()
+        lw = max(1.0, R / 200)
+        teeth = 144
+        prev = None
+        for i in range(teeth + 1):
+            a = i / teeth * TAU + st.turn
+            r1 = R * (1.02 if i % 2 else 1.05)
+            p = (cx + math.cos(a) * r1, cy + math.sin(a) * r1)
+            if prev:
+                sh.line(*prev, *p, lw, (1, 0.85, 0.7, 0.10))
+            prev = p
+        ctx.draw_shapes(sh.data)
+        prog = ctx.program("spiro-trail", TRAIL_FRAGMENT, TRAIL_VERTEX, ("a_corner", "a_p0", "a_p1")).use()
+        prog.set("u_res", w, h)
+        prog.set("u_count", st.TRAIL)
+        prog.set("u_flare", 0.8 * st.pulse)
+        unit = max(1.0, R / 300)
+        gl.glBindVertexArray(self.vao)
+        gl.glBindBuffer(G.ARRAY_BUFFER, self.buf)
+        ctx.blend("add")
+        for k, pts in enumerate(st.trails):
+            if len(pts) < 2:
+                continue
+            data = array("f", [v for x, y in pts for v in (cx + x * R, cy + y * R)])
+            gl.glBufferData(G.ARRAY_BUFFER, len(data) * 4, data.buffer_info()[0], G.STREAM_DRAW)
+            prog.set("u_pen", *st.PENS[k])
+            prog.set("u_fresh", *st.FRESH[k])
+            for width, alpha in ((5.0, 0.07), (1.3, 0.85)):
+                prog.set("u_half", unit * width / 2)
+                prog.set("u_alpha", alpha)
+                gl.glDrawArraysInstanced(G.TRIANGLE_STRIP, 0, 4, len(pts) - 1)
+        ctx.blend(None)
+        gl.glBindVertexArray(0)
+        sh = Shapes()
+        for k, (gx, gy, r, px, py) in enumerate(st.gears(R)):
+            prev = None
+            for i in range(49):
+                a = i / 48 * TAU
+                p = (cx + gx + math.cos(a) * r, cy + gy + math.sin(a) * r)
+                if prev:
+                    sh.line(*prev, *p, max(1.0, R / 250), (*st.PENS[k], 0.12))
+                prev = p
+            sh.disc(cx + px, cy + py, R * 0.05, (1, 1, 1, 0.9), (*st.PENS[k], 0.0),
+                    middle=(*st.FRESH[k], 0.6), mid=0.2)
+        ctx.draw_shapes(sh.data, "add")
+        ctx.footer(f.caption)
+
+    def free(self):
+        self.gl.delete_buffer(self.buf)
+        self.gl.delete_vertex_array(self.vao)
+
+
+class StripesRenderer(Renderer):
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        axis, knee, stripes = st.params(f, w, h)
+        prog = ctx.program("stripes", STRIPES).use()
+        prog.set("u_night", *st.NIGHT)
+        prog.set_int("u_stripes", len(stripes))
+        prog.set_array("u_sa", [v for s in stripes for v in (s[2], s[3], s[4], s[7])], 4)
+        prog.set_array("u_sb", [v for s in stripes for v in (s[5], s[6], s[8], 0.0)], 4)
+        prog.set_array("u_scol", [c for s in stripes for c in s[1]], 3)
+        prog.set("u_geo", axis, knee, *st.BEND)
+        index = {s[0]: i for i, s in enumerate(stripes)}
+        x0 = -w * 0.02
+        streaks = []
+        for j, pos, _speed, length in st.streaks:
+            end = stripes[index[j]][8]
+            u0, u1 = max(0.0, pos - length), min(1.0, pos)
+            if u1 > u0:
+                streaks += [index[j], x0 + (end - x0) * u0, x0 + (end - x0) * u1, 0.0]
+        prog.set_int("u_streaks", len(streaks) // 4)
+        if streaks:
+            prog.set_array("u_streak", streaks, 4)
+        ctx.fullscreen(prog)
+        ctx.footer(f.caption)
+
+
 RENDERERS = {
     visuals.Blank: BlankRenderer,
     visuals.GlowWaves: GlowRenderer,
@@ -1828,6 +2267,12 @@ RENDERERS = {
     visuals.Supernova: SceneRenderer,
     visuals.OccasusSolis: SceneRenderer,
     visuals.AuroraBorealis: SceneRenderer,
+    visuals.OpArt: OpArtRenderer,
+    visuals.RadioTower: TowerRenderer,
+    visuals.StationClock: ClockRenderer,
+    visuals.WorldClock: WorldClockRenderer,
+    visuals.Spirograph: SpirographRenderer,
+    visuals.StripeFan: StripesRenderer,
     visuals.GoomHD: GoomRenderer,
 }
 

@@ -1889,6 +1889,24 @@ msgstr "Occasus solis (ժամանակակից)"
 msgid "Aurora borealis (modern)"
 msgstr "Հյուսիսափայլ (ժամանակակից)"
 
+msgid "Op art (1960s)"
+msgstr "Օպ-արտ (1960-ականներ)"
+
+msgid "Radio tower (1960s)"
+msgstr "Ռադիոաշտարակ (1960-ականներ)"
+
+msgid "Station clock (1960s)"
+msgstr "Կայանի ժամացույց (1960-ականներ)"
+
+msgid "World clock (1960s)"
+msgstr "Համաշխարհային ժամացույց (1960-ականներ)"
+
+msgid "Spirograph (1970s)"
+msgstr "Սպիրոգրաֆ (1970-ականներ)"
+
+msgid "Stripe fan (1970s)"
+msgstr "Գծավոր հովհար (1970-ականներ)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

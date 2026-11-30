@@ -10,6 +10,7 @@ style. Plugins can add their own styles the same way (see docs/PLUGINS.md).
 
 import math
 import random
+import time
 
 import cairo
 
@@ -1193,6 +1194,1127 @@ class AuroraBorealis(_Scene):
         cr.fill()
 
 
+def _ease(state, f, rate):
+    """Let ``state`` (bass, mid, treble) follow the frame at ``rate`` per second."""
+    for g, v in enumerate((f.bass, f.mid, f.treble)):
+        state[g] += (v - state[g]) * min(1.0, f.dt * rate)
+    return state
+
+
+def light_footer(cr, w, h, text):
+    """The station name on a light picture: a cream label with dark text."""
+    if not text:
+        return
+    cr.save()
+    cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    cr.set_font_size(max(11.0, h * 0.04))
+    ext = cr.text_extents(text)
+    bw, bh = ext.width + h * 0.05, h * 0.065
+    x, y = (w - bw) / 2, h - max(14.0, h * 0.05) - bh / 2
+    cr.set_source_rgba(0.95, 0.91, 0.82, 0.92)
+    _rounded(cr, x, y, bw, bh, bh / 2)
+    cr.fill()
+    cr.set_source_rgb(0.11, 0.10, 0.10)
+    cr.move_to(w / 2 - ext.width / 2 - ext.x_bearing, y + bh / 2 - ext.height / 2 - ext.y_bearing)
+    cr.show_text(text)
+    cr.restore()
+
+
+class _History:
+    """The smoothed spectrum of the last few seconds, sampled at a fixed rate,
+    so shapes further out can show what was heard a moment ago."""
+
+    RATE = 30.0
+
+    def __init__(self, length):
+        self.length = length
+        self.frames = []
+        self._acc = 0.0
+
+    def push(self, values, dt):
+        if not self.frames:
+            self.frames = [list(values)] * self.length
+        self._acc += dt
+        while self._acc >= 1 / self.RATE:
+            self._acc -= 1 / self.RATE
+            self.frames.insert(0, list(values))
+            del self.frames[self.length:]
+
+    def _frame(self, age):
+        return self.frames[min(len(self.frames) - 1, max(0, int(age)))] if self.frames else [0.0]
+
+    def at(self, age, m):
+        """Value ``age`` samples ago at ``m`` (0..1, 0: the lowest band)."""
+        v = self._frame(age)
+        x = max(0.0, min(1.0, m)) * (len(v) - 1)
+        i = int(x)
+        j = min(i + 1, len(v) - 1)
+        return v[i] + (v[j] - v[i]) * (x - i)
+
+    def group(self, age, lo, hi):
+        """Mean of the bands from ``lo`` to ``hi`` (0..1), ``age`` samples ago."""
+        v = self._frame(age)
+        a = int(lo * len(v))
+        b = max(a + 1, int(hi * len(v)))
+        return sum(v[a:b]) / (b - a)
+
+
+class OpArt(Style):
+    """1960s op art: black, orange, mustard and petrol rings on a cream ground.
+    Every sound starts in the middle and travels outwards as a ripple: each
+    ring shows the spectrum of a moment earlier, the further out the older.
+    Its outline is a mix of slow, soft waves whose strength comes from the
+    bass, mids and treble of that moment and whose phases drift only while
+    music plays, so the rings bend and breathe like a liquid; the coloured
+    rings swell with their own part of the spectrum. A second set of thin
+    rings drifts against them for the moiré, and the checkered disc in the
+    middle turns with the beat. In silence everything stands still."""
+    id, label = "opart", "Op art (1960s)"
+
+    CREAM, INK = rgb("#F2E8D0"), rgb("#1B1A1A")
+    COLOURS = (rgb("#E4572E"), rgb("#F3A712"), rgb("#2A7F7A"), rgb("#C8553D"), rgb("#F3A712"), rgb("#2A7F7A"))
+    RINGS = 24
+    LAG = 2.2             # history samples per ring: how fast a ripple travels outwards
+    # harmonic, band range (lo, hi), gain, drift speed, twist from ring to ring
+    WAVES = ((2, 0.00, 0.15, 0.090, 0.35, 0.21), (3, 0.05, 0.30, 0.060, -0.50, -0.17),
+             (4, 0.20, 0.50, 0.040, 0.65, 0.29), (5, 0.40, 0.70, 0.025, -0.80, -0.23),
+             (7, 0.60, 1.00, 0.018, 1.10, 0.31))
+    MOIRE = 41            # thin rings of the second set
+
+    def __init__(self):
+        self.spectrum = _Spectrum(rise=10.0, fall=2.0, blur=3)
+        self.history = _History(int(self.RINGS * self.LAG) + 4)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.turn = 0.0
+        self.clock = 0.0
+        self.phases = [k * 1.3 for k in range(len(self.WAVES))]
+
+    def ring_colour(self, k):
+        """Fill of ring ``k`` (0: innermost): coloured, black or cream."""
+        if k % 2:
+            return self.COLOURS[(k // 2) % len(self.COLOURS)]
+        return self.INK if k % 4 == 0 else self.CREAM
+
+    def params(self, f, w, h):
+        """Advance the state; returns the rings as [(radius, centre offset x, y,
+        amplitudes of WAVES, phases of WAVES, colour)], innermost first, and
+        the moiré and the disc in the middle, all in pixels."""
+        self.history.push(self.spectrum.update(f), f.dt)
+        _ease(self.energy, f, 5)
+        bass, mid, treble = self.energy
+        level = (bass + mid + treble) / 3
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 8)
+        pace = 0.0 if f.silent else 0.15 + 1.6 * level + 0.8 * self.pulse
+        self.clock += f.dt * pace
+        self.turn += f.dt * (0.6 * self.pulse + 0.05 * pace)
+        for k, wave in enumerate(self.WAVES):
+            self.phases[k] += f.dt * wave[4] * pace
+        hist = self.history
+        # ring widths: the coloured ones swell with their part of the spectrum
+        widths = [(1.0 + 1.4 * hist.at(k * self.LAG, (k // 2 % 6) / 5)) if k % 2 else 1.0
+                  for k in range(self.RINGS)]
+        scale = math.hypot(w, h) * 0.62 / sum(widths) * 0.94
+        r = min(w, h) * 0.06
+        rings = []
+        for k, wd in enumerate(widths):
+            r += wd * scale
+            age = k * self.LAG
+            amps = tuple(gain * (0.25 + 2.2 * hist.group(age, lo, hi)) * (0.4 + k / self.RINGS)
+                         for _n, lo, hi, gain, _s, _t in self.WAVES)
+            phases = tuple(self.phases[i] + wave[5] * k for i, wave in enumerate(self.WAVES))
+            b = hist.group(age, 0.0, 0.15)      # the centre wanders with the bass of its moment
+            ox = r * 0.06 * b * math.cos(self.clock * 0.7 + k * 0.4)
+            oy = r * 0.06 * b * math.sin(self.clock * 0.9 + k * 0.3)
+            rings.append((r, ox, oy, amps, phases, self.ring_colour(k)))
+        s = min(w, h)
+        moire = (w / 2 + math.sin(self.clock * 0.7) * w * 0.07, h / 2 + math.cos(self.clock * 0.5) * h * 0.07,
+                 s * 0.021, max(1.2, s / 220) * (1 + 0.6 * treble))
+        disc = (s * (0.09 + 0.04 * bass + 0.02 * self.pulse), self.turn, self.pulse)
+        return rings, moire, disc
+
+    def outline(self, cx, cy, ring, steps=160):
+        r, ox, oy, amps, phases, _col = ring
+        pts = []
+        for i in range(steps):
+            a = i / steps * TAU
+            d = 1.0
+            for (n, *_rest), amp, ph in zip(self.WAVES, amps, phases):
+                d += amp * math.sin(n * a + ph)
+            pts.append((cx + ox + math.cos(a) * r * d, cy + oy + math.sin(a) * r * d))
+        return pts
+
+    def disc(self, cr, cx, cy, rd, turn, pulse):
+        """The checkered disc in the middle: three rows of sixteen fields
+        turning in turns against each other, an orange dot in the centre."""
+        segs, rows = 16, 3
+        for j in range(rows):
+            r0, r1 = rd * j / rows, rd * (j + 1) / rows
+            for i in range(segs):
+                a0 = (i / segs + turn * (1 if j % 2 else -1)) * TAU
+                a1 = a0 + TAU / segs
+                cr.arc(cx, cy, r1, a0, a1)
+                cr.arc_negative(cx, cy, r0, a1, a0)
+                cr.close_path()
+                cr.set_source_rgb(*(self.INK if (i + j) % 2 else self.CREAM))
+                cr.fill()
+        cr.set_source_rgb(*self.COLOURS[0])
+        cr.arc(cx, cy, rd * 0.18 * (1 + pulse), 0, TAU)
+        cr.fill()
+
+    def draw(self, cr, w, h, f):
+        rings, (mx, my, pitch, lw), (rd, turn, pulse) = self.params(f, w, h)
+        cr.set_source_rgb(*self.CREAM)
+        cr.paint()
+        cx, cy = w / 2, h / 2
+        for ring in reversed(rings):
+            pts = self.outline(cx, cy, ring)
+            cr.move_to(*pts[0])
+            for p in pts[1:]:
+                cr.line_to(*p)
+            cr.close_path()
+            cr.set_source_rgb(*ring[5])
+            cr.fill()
+        cr.set_source_rgba(*self.INK, 0.55)
+        cr.set_line_width(lw)
+        for k in range(1, self.MOIRE + 1):
+            cr.new_sub_path()
+            cr.arc(mx, my, pitch * k, 0, TAU)
+        cr.stroke()
+        self.disc(cr, cx, cy, rd, turn, pulse)
+        light_footer(cr, w, h, f.caption)
+
+
+class RadioTower(Style):
+    """A 1960s poster: a black lattice radio tower with a platform halfway
+    up, a deck near the top and an aerial mast, standing behind the
+    high-rises of a big city. From the tip of the mast thin white circular
+    radio waves spread out over large flat colour fields (petrol, orange,
+    mustard) on grainy paper. Waves go out with the music, more of them the
+    louder it is, an extra one on every beat; each is as bright and as thick
+    as the sound at its birth and fades as it travels. The colour fields
+    breathe with bass and mids, small stars twinkle with the treble and the
+    warning light on the mast flashes on the beat. In silence no new waves
+    go out."""
+    id, label = "tower", "Radio tower (1960s)"
+
+    ORANGE, TEAL, MUSTARD = rgb("#D8622C"), rgb("#3F9AA6"), rgb("#E6B23A")
+    RED, INK, CREAM = rgb("#C23B22"), rgb("#141210"), rgb("#F6EBD4")
+    TIP = (0.17, 0.30)    # tip of the mast, 0..1 of the width and the height
+    WAVES = 64            # at most alive at once
+    STARS = 26
+
+    def __init__(self, seed=12):
+        self.seed = seed
+        self.spectrum = _Spectrum(rise=10.0, fall=2.5, blur=2)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.clock = 0.0
+        self.emit = 0.0
+        self.waves = []           # [radius (0..1 of the diagonal), strength, thickness]
+
+    def params(self, f, w, h):
+        """Advance the state; returns the colour fields [(x, y, radius, colour)],
+        the waves [(radius, alpha, line width)] and the stars [(x, y, size,
+        alpha)], all in pixels."""
+        self.spectrum.update(f)
+        _ease(self.energy, f, 5)
+        bass, mid, treble = self.energy
+        level = (bass + mid + treble) / 3
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 8)
+        if not f.silent:
+            self.clock += f.dt * (0.3 + level)
+            self.emit += f.dt * (0.8 + 4.0 * level)
+            if self.emit >= 1.0:
+                self.emit -= 1.0
+                self.waves.append([0.0, min(1.0, 0.25 + 1.3 * level), 0.6 + 1.4 * bass])
+            if f.beat > 0.95 and (not self.waves or self.waves[-1][0] > 0.02):
+                self.waves.append([0.0, 1.0, 2.5])
+        speed = 0.06 + 0.10 * level
+        for wv in self.waves:
+            wv[0] += f.dt * speed
+        self.waves = [wv for wv in self.waves if wv[0] < 1.2][-self.WAVES:]
+        tx, ty = self.tip(w, h)
+        fields = ((w * 0.80, h * 0.12, h * (0.48 + 0.05 * mid), self.MUSTARD),
+                  (w * 0.62, h * 1.25, h * (0.55 + 0.04 * mid), self.RED),
+                  (tx, ty, h * (0.52 + 0.06 * bass + 0.02 * self.pulse), self.TEAL))
+        diag = math.hypot(w, h)
+        waves = []
+        for r, strength, thick in self.waves:
+            alpha = 0.9 * strength * max(0.0, 1.0 - r / 1.2) ** 1.3 * min(1.0, r * 40)
+            if alpha >= 0.02:
+                waves.append((r * diag, alpha, max(0.8, h / 900) * thick))
+        rnd = random.Random(21)
+        stars = []
+        for _ in range(self.STARS):
+            x, y = rnd.random() * w, rnd.random() * h * 0.75
+            ph, sp = rnd.random() * TAU, 2 + 3 * rnd.random()
+            a = max(0.0, math.sin(self.clock * sp + ph)) * (0.2 + treble)
+            if a >= 0.05:
+                stars.append((x, y, h * 0.008 * (1 + a), min(1.0, a)))
+        return fields, waves, stars
+
+    def tip(self, w, h):
+        return w * self.TIP[0], h * self.TIP[1]
+
+    def light(self, w, h):
+        """The warning light at the tip: (x, y, radius, alpha)."""
+        tx, ty = self.tip(w, h)
+        return tx, ty, h * 0.03, 0.4 + 0.6 * self.pulse
+
+    # -- the parts that do not move ----------------------------------------------------
+    def paper(self, cr, w, h):
+        """Grain of the printed paper."""
+        rnd = random.Random(4)
+        for _ in range(int(w * h / 900)):
+            x, y = rnd.random() * w, rnd.random() * h
+            light = rnd.random() < 0.5
+            cr.set_source_rgba(*((1, 0.95, 0.85) if light else (0.1, 0.05, 0.0)), rnd.uniform(0.04, 0.14))
+            cr.arc(x, y, rnd.uniform(0.4, 1.6), 0, TAU)
+            cr.fill()
+
+    def tower(self, cr, w, h):
+        """The lattice tower, from the bottom edge up to the tip of the mast."""
+        tx, ty = self.tip(w, h)
+        base_y = h
+        mast_y = ty + (base_y - ty) * 0.13         # top of the lattice, the mast above it
+        half_base, half_top = h * 0.09, h * 0.012
+        lw = max(1.2, h / 380)
+
+        def half(y):
+            t = (y - mast_y) / (base_y - mast_y)
+            return half_top + (half_base - half_top) * t ** 1.15
+
+        cr.set_source_rgb(*self.INK)
+        cr.set_line_width(lw * 1.8)
+        for side in (-1, 1):
+            cr.move_to(tx + side * half_top, mast_y)
+            for i in range(1, 21):
+                y = mast_y + (base_y - mast_y) * i / 20
+                cr.line_to(tx + side * half(y), y)
+            cr.stroke()
+        # cross bracing, the panels getting taller towards the bottom
+        cr.set_line_width(lw)
+        y = mast_y
+        while y < base_y - 1:
+            y1 = min(base_y, y + max(4.0, half(y) * 1.1))
+            cr.move_to(tx - half(y), y)
+            cr.line_to(tx + half(y1), y1)
+            cr.move_to(tx + half(y), y)
+            cr.line_to(tx - half(y1), y1)
+            cr.move_to(tx - half(y1), y1)
+            cr.line_to(tx + half(y1), y1)
+            y = y1
+        cr.stroke()
+        # the platform halfway up and the deck near the top
+        for frac, wide, tall in ((0.40, 2.6, 0.022), (0.06, 3.2, 0.03)):
+            y = mast_y + (base_y - mast_y) * frac
+            hw = half(y) * wide if frac > 0.1 else half_top * wide * 2.2
+            cr.rectangle(tx - hw, y - h * tall / 2, 2 * hw, h * tall)
+            cr.fill()
+        # the aerial mast
+        cr.set_line_width(lw * 2.2)
+        cr.move_to(tx, mast_y)
+        cr.line_to(tx, ty)
+        cr.stroke()
+        cr.set_line_width(lw)
+        for k in range(3):
+            yy = ty + (mast_y - ty) * (0.3 + 0.25 * k)
+            cr.move_to(tx - half_top * 0.9, yy)
+            cr.line_to(tx + half_top * 0.9, yy)
+        cr.stroke()
+
+    def skyline(self, cr, w, h):
+        """A big-city skyline in front of the tower: high-rises with setbacks,
+        slabs and aerials, a few lit windows."""
+        rnd = random.Random(self.seed)
+        rects, x = [], 0.0
+        while x < w:
+            bw = rnd.uniform(0.018, 0.05) * w
+            kind = rnd.random()
+            if kind < 0.25:
+                bh = rnd.uniform(0.18, 0.30) * h        # high-rise
+            elif kind < 0.6:
+                bh = rnd.uniform(0.09, 0.17) * h
+            else:
+                bh = rnd.uniform(0.04, 0.09) * h
+            rects.append((x, h - bh, bw, bh, True))
+            if bh > 0.12 * h:
+                sw, sh = bw * rnd.uniform(0.5, 0.75), bh * rnd.uniform(0.08, 0.18)
+                rects.append((x + (bw - sw) / 2, h - bh - sh, sw, sh, False))
+                if rnd.random() < 0.5:
+                    rects.append((x + bw / 4 + (bw / 2 - sw / 2) / 2, h - bh - sh * 1.8, sw / 2, sh * 0.8, False))
+                if rnd.random() < 0.6:
+                    rects.append((x + bw / 2 - max(1.0, w / 900), h - bh - sh - h * 0.06,
+                                  max(2.0, w / 450), h * 0.06, False))
+            x += bw * rnd.uniform(0.9, 1.0)
+        cr.set_source_rgb(*self.INK)
+        for x, y, bw, bh, _main in rects:
+            cr.rectangle(x, y, bw, bh)
+        cr.fill()
+        cr.set_source_rgba(0.95, 0.80, 0.45, 0.55)
+        for x, y, bw, bh, main in rects:
+            if not main or bh < h * 0.15:
+                continue
+            for wy in range(int(bh / (h * 0.02))):
+                for wx in range(max(1, int(bw / (w * 0.008)))):
+                    if rnd.random() < 0.12:
+                        cr.rectangle(x + w * 0.003 + wx * w * 0.008, y + h * 0.01 + wy * h * 0.02,
+                                     w * 0.003, h * 0.008)
+        cr.fill()
+
+    def front(self, cr, w, h, text=""):
+        """Everything in front of the waves: paper grain, the tower, the city
+        and the station name."""
+        self.paper(cr, w, h)
+        self.tower(cr, w, h)
+        self.skyline(cr, w, h)
+        footer(cr, w, h, text)
+
+    def draw(self, cr, w, h, f):
+        fields, waves, stars = self.params(f, w, h)
+        cr.set_source_rgb(*self.ORANGE)
+        cr.paint()
+        for x, y, r, col in fields:
+            cr.set_source_rgb(*col)
+            cr.arc(x, y, r, 0, TAU)
+            cr.fill()
+        tx, ty = self.tip(w, h)
+        for r, alpha, lw in waves:
+            cr.set_source_rgba(*self.CREAM, alpha)
+            cr.set_line_width(lw)
+            cr.new_sub_path()
+            cr.arc(tx, ty, r, 0, TAU)
+            cr.stroke()
+        cr.set_line_width(max(0.8, h / 900))
+        for x, y, s, a in stars:
+            cr.set_source_rgba(*self.CREAM, a)
+            cr.move_to(x - s, y)
+            cr.line_to(x + s, y)
+            cr.move_to(x, y - s)
+            cr.line_to(x, y + s)
+            cr.stroke()
+        self.front(cr, w, h, f.caption)
+        lx, ly, lr, la = self.light(w, h)
+        g = cairo.RadialGradient(lx, ly, 0, lx, ly, lr)
+        g.add_color_stop_rgba(0, 1.0, 0.3, 0.2, la)
+        g.add_color_stop_rgba(1, 1.0, 0.3, 0.2, 0.0)
+        cr.set_source(g)
+        cr.arc(lx, ly, lr, 0, TAU)
+        cr.fill()
+
+
+class StationClock(Style):
+    """The station clock of 1960s black-and-white television: twelve white
+    bars on a black screen, all lying between an inner and an outer frame
+    (the ones at twelve, three, six and nine as plain bars, the others as
+    trapezoids pointing at the centre), a slim hour hand with a spear tip,
+    a long minute hand and a needle-thin second hand with a round
+    counterweight, slightly soft as on a tube screen. It shows the system
+    time and does not react to the music."""
+    id, label = "clock", "Station clock (1960s)"
+
+    WHITE = (0.93, 0.93, 0.90)
+
+    def __init__(self, clock=None):
+        self.now = clock or time.time
+
+    def hands(self):
+        """Angles (in turns) of the hour, minute and second hand."""
+        now = self.now()
+        t = time.localtime(now)
+        # the second hand jumps each second with a short, soft swing
+        sec = t.tm_sec + min(1.0, (now % 1.0) / 0.15) ** 0.5
+        return ((t.tm_hour % 12 + t.tm_min / 60 + t.tm_sec / 3600) / 12,
+                (t.tm_min + t.tm_sec / 60) / 60, sec / 60)
+
+    @staticmethod
+    def frames(w, h):
+        """Half sizes of the outer and the inner frame, and the bar width."""
+        oy = h * 0.46
+        ox = min(w * 0.46, oy * 1.36)
+        depth = min(w, h) * 0.12
+        return (ox, oy), (ox - depth, oy - depth), min(w, h) * 0.046
+
+    @staticmethod
+    def bar(cx, cy, i, outer, inner, width):
+        """Corners of bar ``i`` (0: twelve o'clock): a wedge pointing at the
+        centre, cut by the inner and the outer frame on the side it meets."""
+        a = i / 12 * TAU
+        dx, dy = math.sin(a), -math.cos(a)
+        ox, oy = outer
+        horizontal = abs(dy) * ox >= abs(dx) * oy     # meets the top or the bottom
+        dist = oy / abs(dy) if horizontal else ox / abs(dx)
+        half = math.atan2(width / 2, dist)
+        rows = []
+        for fx, fy in (outer, inner):
+            row = []
+            for edge in (a - half, a + half):
+                ex, ey = math.sin(edge), -math.cos(edge)
+                k = fy / abs(ey) if horizontal else fx / abs(ex)
+                row.append((cx + ex * k, cy + ey * k))
+            rows.append(row)
+        (o1, o2), (i1, i2) = rows
+        return [o1, o2, i2, i1]
+
+    def _soft(self, cr, path):
+        """Fill a white shape soft-edged, as on a tube: wide faint copies first."""
+        for grow, alpha in ((5.0, 0.05), (2.5, 0.12), (1.0, 0.35), (0.0, 1.0)):
+            path(grow)
+            cr.set_source_rgba(*self.WHITE, alpha)
+            cr.fill()
+
+    def face(self, cr, w, h, text=""):
+        """The black screen, the bars and the station name."""
+        cr.set_source_rgb(0, 0, 0)
+        cr.paint()
+        cx, cy = w / 2, h / 2
+        unit = min(w, h) / 700
+        outer, inner, width = self.frames(w, h)
+        for i in range(12):
+            corners = self.bar(cx, cy, i, outer, inner, width)
+
+            def path(grow, corners=corners):
+                mx = sum(p[0] for p in corners) / 4
+                my = sum(p[1] for p in corners) / 4
+                for k, (x, y) in enumerate(corners):
+                    d = math.hypot(x - mx, y - my) or 1.0
+                    (cr.move_to if k == 0 else cr.line_to)(x + (x - mx) / d * grow * unit,
+                                                           y + (y - my) / d * grow * unit)
+                cr.close_path()
+            self._soft(cr, path)
+        if text:
+            # small, between the centre and six o'clock, where it covers no bar
+            caption(cr, w, h, text, size=max(11.0, h * 0.035), alpha=0.45, y=cy + inner[1] * 0.6)
+
+    def draw_hands(self, cr, w, h, hours, minutes, seconds):
+        cx, cy = w / 2, h / 2
+        s = min(w, h)
+        unit = s / 700
+
+        def hand(turns, shape):
+            def path(grow):
+                cr.new_path()
+                cr.save()
+                cr.translate(cx, cy)
+                cr.rotate(turns * TAU)
+                shape(grow * unit)
+                cr.restore()
+            self._soft(cr, path)
+
+        def hour_shape(g):
+            L = s * 0.27
+            cr.move_to(-0.010 * s - g, 0.02 * s)
+            for x, y in ((-0.008, -0.58), (-0.024, -0.64), (-0.020, -0.86)):
+                cr.line_to(x * s - g, y * L)
+            cr.line_to(0, -L - g)
+            for x, y in ((0.020, -0.86), (0.024, -0.64), (0.008, -0.58)):
+                cr.line_to(x * s + g, y * L)
+            cr.line_to(0.010 * s + g, 0.02 * s)
+            cr.close_path()
+
+        def minute_shape(g):
+            L = s * 0.39
+            cr.move_to(-s * 0.016 - g, s * 0.02)
+            cr.line_to(-s * 0.004 - g, -L)
+            cr.line_to(s * 0.004 + g, -L - g)
+            cr.line_to(s * 0.016 + g, s * 0.02)
+            cr.close_path()
+
+        def second_shape(g):
+            L = s * 0.40
+            # a needle tapering to a point, with a short tail and a ball
+            cr.move_to(-s * 0.007 - g, s * 0.15)
+            cr.line_to(-s * 0.006 - g, 0)
+            cr.line_to(0, -L - g)
+            cr.line_to(s * 0.006 + g, 0)
+            cr.line_to(s * 0.007 + g, s * 0.15)
+            cr.close_path()
+            cr.new_sub_path()
+            cr.arc(0, s * 0.165, s * 0.027 + g, 0, TAU)
+
+        hand(hours, hour_shape)
+        hand(minutes, minute_shape)
+        hand(seconds, second_shape)
+
+        def cap(grow):
+            cr.new_sub_path()
+            cr.arc(cx, cy, s * 0.03 + grow * unit, 0, TAU)
+        self._soft(cr, cap)
+        # a soft vignette, as on a tube
+        g = cairo.RadialGradient(cx, cy, s * 0.4, cx, cy, math.hypot(w, h) * 0.6)
+        g.add_color_stop_rgba(0, 0, 0, 0, 0.0)
+        g.add_color_stop_rgba(1, 0, 0, 0, 0.55)
+        cr.set_source(g)
+        cr.paint()
+
+    def draw(self, cr, w, h, f):
+        self.face(cr, w, h, f.caption)
+        self.draw_hands(cr, w, h, *self.hands())
+
+
+class WorldClock(StationClock):
+    """A world clock of 1960s television in black and white: a relief map of
+    the world turns slowly from left to right and wanders up and down behind
+    a clock without a face, its sixty marks (bold bars for the hours) and
+    three white hands lying on the map and showing the system time. Bright
+    rays of light shine from behind the clock to the left and the right,
+    each ray a part of the spectrum (bass on the left, treble on the right),
+    brighter and longer the louder it is; they shimmer only while music
+    plays."""
+    id, label = "worldclock", "World clock (1960s)"
+
+    SEA, LAND, LIGHT, SHADE = (0.10, 0.10, 0.11), (0.66, 0.66, 0.65), (0.93, 0.93, 0.91), (0.03, 0.03, 0.035)
+    DIAL = (0.075, 0.075, 0.08)
+    TURN = 300.0          # seconds for the map to go round once
+    RAYS = 14             # on each side
+    # a ray in cairo: soft layers, wide and faint to narrow and bright, adding up
+    # to a bell-shaped cross-section (the shader draws the bell itself)
+    RAY_LAYERS = tuple((2.4 - 0.3 * i, 0.125) for i in range(8))
+    GAP = 1.12            # where the rays start, in clock radii
+    ZOOM = 1.85           # map height in screen heights
+    WANDER = 90.0         # seconds for the map to wander up and down once
+    SHADOW = 0.6          # under the marks and hands, so they read on the map
+
+    def __init__(self, clock=None):
+        super().__init__(clock)
+        self.spectrum = _Spectrum(rise=8.0, fall=2.0, blur=2)
+        self.shimmer = 0.0
+        self.scroll = 0.0         # map widths the map has turned
+        self.level = 0.0
+        self.drift = 0.0
+        self.alive = 0.0          # 0 in silence, 1 with music
+        rnd = self._rnd = random.Random(7)
+        # every ray: [angle in the fan, width, two speeds, two phases, lit]
+        self.beams = [self._beam(rnd, rnd.uniform(-1, 1)) for _ in range(2 * self.RAYS)]
+        self._map = None
+
+    @staticmethod
+    def _beam(rnd, where):
+        return [where * 0.8, rnd.uniform(0.012, 0.05), rnd.uniform(0.25, 0.7), rnd.uniform(0.6, 1.5),
+                rnd.uniform(0, TAU), rnd.uniform(0, TAU), False]
+
+    def params(self, f, w, h):
+        """Advance the state; returns the map offset x and top y and its size
+        (pixels), and the rays as [(x, y, angle, half width, length, alpha,
+        start)] in pixels, all coming from behind the clock."""
+        self.spectrum.update(f)
+        self.level += ((f.bass + f.mid + f.treble) / 3 - self.level) * min(1.0, f.dt * 3)
+        if not f.silent:
+            self.shimmer += f.dt * (0.3 + 1.5 * self.level)
+        self.scroll = (self.scroll + f.dt / self.TURN) % 1.0
+        self.drift += f.dt
+        mh = h * self.ZOOM
+        mw = 2 * mh
+        # the map wanders slowly up and down
+        top = (h - mh) / 2 + (mh - h) / 2 * 0.7 * math.sin(self.drift * TAU / self.WANDER)
+        cx, cy = w / 2, h / 2
+        start = self.dial_radius(w, h) * self.GAP
+        reach = math.hypot(w, h) / 2
+        self.alive += ((0.0 if f.silent else 1.0) - self.alive) * min(1.0, f.dt * 1.5)
+        rays = []
+        for k, beam in enumerate(self.beams):
+            side = -1 if k < self.RAYS else 1
+            t = (k % self.RAYS) / (self.RAYS - 1)
+            m = (0.05 + 0.40 * t) if side < 0 else (0.55 + 0.40 * t)
+            v = self.spectrum.at(m)
+            where, width, f1, f2, p1, p2, lit = beam
+            # each ray comes and goes on its own: dark for a while, then it
+            # brightens, sometimes to burnt-out white, and fades again
+            n = 0.6 * math.sin(self.shimmer * f1 + p1) + 0.4 * math.sin(self.shimmer * f2 * 1.7 + p2)
+            env = min(1.0, max(0.0, (n + 0.25) / 1.0)) ** 1.5
+            if env <= 0.0 and lit:           # gone: it comes back somewhere else
+                beam[:] = self._beam(self._rnd, self._rnd.uniform(-1, 1))
+                beam[4], beam[5] = p1, p2
+                where, width = beam[0], beam[1]
+            beam[6] = env > 0.0
+            alpha = env * (0.6 + 2.0 * v) * self.alive
+            if alpha <= 0.002:
+                continue
+            ang = (math.pi if side < 0 else 0.0) + where * -side
+            ang += 0.03 * math.sin(self.shimmer * 0.4 + p1)
+            half = width * (0.8 + 0.6 * v)
+            rays.append((cx, cy, ang, half, reach * (0.85 + 0.35 * v + 0.25 * env), alpha, start))
+        # Europe and Africa in the middle at the start, then the map turns to the right
+        return self.scroll * mw + w / 2 - mw / 2, top, (mw, mh), rays
+
+    # -- the map ----------------------------------------------------------------------
+    def relief(self, width, height):
+        """The map drawn in relief at ``width`` x ``height`` pixels: light land,
+        lit from the upper left, with a shadow on the sea and a stipple of dark
+        dots, as printed. Made once per size."""
+        if self._map and self._map[0] == (width, height):
+            return self._map[1]
+        from . import worldmap
+        bits = cairo.ImageSurface.create_for_data(bytearray(worldmap.land_alpha()), cairo.FORMAT_A8,
+                                                  worldmap.WIDTH, worldmap.HEIGHT, worldmap.WIDTH)
+        # halved with a box filter: soft, anti-aliased coasts when scaled up again
+        land = cairo.ImageSurface(cairo.FORMAT_A8, worldmap.WIDTH // 2, worldmap.HEIGHT // 2)
+        c = cairo.Context(land)
+        c.scale(0.5, 0.5)
+        c.set_source_surface(bits, 0, 0)
+        c.get_source().set_filter(cairo.FILTER_GOOD)
+        c.paint()
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, max(1, int(width)), max(1, int(height)))
+        cr = cairo.Context(surf)
+        cr.set_source_rgb(*self.SEA)
+        cr.paint()
+        kx, ky = width / land.get_width(), height / land.get_height()
+        d = width / 1400
+
+        def mask(source, dx=0.0, dy=0.0):
+            cr.save()
+            cr.set_source(source)
+            cr.translate(dx, dy)
+            cr.scale(kx, ky)
+            pattern = cairo.SurfacePattern(land)
+            pattern.set_filter(cairo.FILTER_BILINEAR)
+            cr.mask(pattern)
+            cr.restore()
+
+        mask(cairo.SolidPattern(*self.SHADE, 0.85), 3 * d, 3 * d)
+        mask(cairo.SolidPattern(*self.LIGHT), -d, -d)
+        mask(cairo.SolidPattern(*self.LAND))
+        # a stipple of dark dots on the land, as in the print
+        cr.push_group()
+        rnd = random.Random(2)
+        cr.set_source_rgba(*self.SHADE, 0.30)
+        for _ in range(int(width * height / 120)):
+            cr.arc(rnd.random() * width, rnd.random() * height, d * rnd.uniform(0.25, 0.7), 0, TAU)
+            cr.new_sub_path()
+        cr.fill()
+        mask(cr.pop_group())
+        surf.flush()
+        self._map = ((width, height), surf)
+        return surf
+
+    MAX_MAP = 4096        # widest relief drawn; scaled up beyond
+
+    def draw_map(self, cr, w, h, offset, top, size):
+        mw, mh = size
+        k = min(1.0, self.MAX_MAP / mw)
+        relief = self.relief(int(mw * k), int(mh * k))
+        x = offset % mw - mw
+        while x < w:
+            cr.save()
+            cr.translate(round(x), round(top))
+            cr.scale(1 / k, 1 / k)
+            cr.set_source_surface(relief, 0, 0)
+            cr.get_source().set_filter(cairo.FILTER_BILINEAR if k < 1 else cairo.FILTER_FAST)
+            cr.paint()
+            cr.restore()
+            x += mw
+
+    @staticmethod
+    def ray_stops(start, length):
+        """Where the light of a ray starts, peaks and fades, 0..1 of its length."""
+        s = min(0.9, start / length)
+        return s, min(0.95, s + (1 - s) * 0.15), min(0.97, s + (1 - s) * 0.45)
+
+    @classmethod
+    def draw_rays(cls, cr, rays, level, w, h):
+        cr.save()
+        cr.set_operator(cairo.OPERATOR_ADD)
+        x, y = w / 2, h / 2
+        start = cls.dial_radius(w, h) * cls.GAP
+        # a faint glow a little away from the clock, where the rays come from
+        g = cairo.RadialGradient(x, y, start * 0.9, x, y, start * 1.7)
+        g.add_color_stop_rgba(0, 1, 1, 1, 0.0)
+        g.add_color_stop_rgba(0.25, 1, 1, 1, 0.12 + 0.25 * level)
+        g.add_color_stop_rgba(1, 1, 1, 1, 0.0)
+        cr.set_source(g)
+        cr.arc(x, y, start * 1.7, 0, TAU)
+        cr.fill()
+        for x, y, ang, half, length, alpha, start in rays:
+            s0, s1, s2 = cls.ray_stops(start, length)
+            for spread, part in cls.RAY_LAYERS:
+                g = cairo.RadialGradient(x, y, 0, x, y, length)
+                g.add_color_stop_rgba(s0, 1, 1, 1, 0.0)
+                g.add_color_stop_rgba(s1, 1, 1, 1, min(1.0, alpha * part))
+                g.add_color_stop_rgba(s2, 1, 1, 1, min(1.0, alpha * part * 0.45))
+                g.add_color_stop_rgba(1, 1, 1, 1, 0.0)
+                cr.set_source(g)
+                cr.move_to(x, y)
+                cr.arc(x, y, length, ang - half * spread, ang + half * spread)
+                cr.close_path()
+                cr.fill()
+        cr.restore()
+
+    # -- the dial ---------------------------------------------------------------------
+    @staticmethod
+    def dial_radius(w, h):
+        return min(h * 0.41, w * 0.45)
+
+    def face(self, cr, w, h, text=""):
+        """The dark dial with its sixty marks (transparent around it)."""
+        cx, cy = w / 2, h / 2
+        R = self.dial_radius(w, h)
+        unit = self._unit = min(w, h) / 700
+        for i in range(60):
+            a = i / 60 * TAU
+            hour = i % 5 == 0
+            r0, r1 = R * (0.84 if hour else 0.87), R * 0.97
+            half = R * (0.026 if hour else 0.006)
+
+            def path(grow, a=a, r0=r0, r1=r1, half=half):
+                g = grow * unit
+                cr.save()
+                cr.translate(cx, cy)
+                cr.rotate(a)
+                cr.rectangle(-half - g, -r1 - g, 2 * (half + g), r1 - r0 + 2 * g)
+                cr.restore()
+            if hour:
+                self._soft(cr, path)
+            else:
+                self._shadow(cr, path, unit)
+                path(0)
+                cr.set_source_rgba(*self.WHITE, 0.85)
+                cr.fill()
+        footer(cr, w, h, text)
+
+    def _shadow(self, cr, path, unit):
+        """A soft dark shadow under a shape, so it reads on the bright map."""
+        for grow, alpha in ((3.0, 0.4), (1.2, 0.6)):
+            cr.save()
+            cr.translate(1.5 * unit, 2.0 * unit)
+            path(grow)
+            cr.restore()
+            cr.set_source_rgba(0, 0, 0, self.SHADOW * alpha)
+            cr.fill()
+
+    def _soft(self, cr, path):
+        self._shadow(cr, path, self._unit)
+        super()._soft(cr, path)
+
+    def draw_hands(self, cr, w, h, hours, minutes, seconds):
+        cx, cy = w / 2, h / 2
+        R = self.dial_radius(w, h)
+        unit = self._unit = min(w, h) / 700
+
+        def hand(turns, shape):
+            def path(grow):
+                cr.new_path()
+                cr.save()
+                cr.translate(cx, cy)
+                cr.rotate(turns * TAU)
+                shape(grow * unit)
+                cr.restore()
+            self._soft(cr, path)
+
+        def paddle(length, base, tip, tail):
+            def shape(g):
+                cr.move_to(-base - g, R * tail + g)
+                cr.line_to(-tip - g, -length - g)
+                cr.line_to(tip + g, -length - g)
+                cr.line_to(base + g, R * tail + g)
+                cr.close_path()
+            return shape
+
+        hand(hours, paddle(R * 0.55, R * 0.045, R * 0.028, 0.10))
+        hand(minutes, paddle(R * 0.86, R * 0.036, R * 0.016, 0.10))
+
+        def second(g):
+            cr.move_to(-R * 0.010 - g, R * 0.22)
+            cr.line_to(-R * 0.007 - g, 0)
+            cr.line_to(0, -R * 0.95 - g)
+            cr.line_to(R * 0.007 + g, 0)
+            cr.line_to(R * 0.010 + g, R * 0.22)
+            cr.close_path()
+        hand(seconds, second)
+
+        def cap(grow):
+            cr.new_path()
+            cr.arc(cx, cy, R * 0.045 + grow * unit, 0, TAU)
+        self._soft(cr, cap)
+        # the dark ring in the hub, as on the original hands
+        cr.set_source_rgb(*self.DIAL)
+        cr.set_line_width(R * 0.012)
+        cr.arc(cx, cy, R * 0.022, 0, TAU)
+        cr.stroke()
+
+    def vignette(self, cr, w, h):
+        g = cairo.RadialGradient(w / 2, h / 2, min(w, h) * 0.45, w / 2, h / 2, math.hypot(w, h) * 0.6)
+        g.add_color_stop_rgba(0, 0, 0, 0, 0.0)
+        g.add_color_stop_rgba(1, 0, 0, 0, 0.6)
+        cr.set_source(g)
+        cr.paint()
+
+    def draw(self, cr, w, h, f):
+        offset, top, size, rays = self.params(f, w, h)
+        self.draw_map(cr, w, h, offset, top, size)
+        self.draw_rays(cr, rays, self.level, w, h)
+        self.vignette(cr, w, h)
+        self.face(cr, w, h, f.caption)
+        self.draw_hands(cr, w, h, *self.hands())
+
+
+class Spirograph(Style):
+    """The drawing toy of the 1970s: three pens roll their gears inside a
+    toothed ring and draw glowing loops in orange, pink and turquoise on a
+    dark aubergine ground. Each pen belongs to a band (bass, mids, treble):
+    its loudness sets how fast the gear rolls and how far out the pen sits,
+    where the energy lies within its band slowly changes the gear, so the
+    flowers morph with the music. Old lines fade, a beat makes the pens
+    flare, in silence the pens stop."""
+    id, label = "spiro", "Spirograph (1970s)"
+
+    BG = (rgb("#2A1530"), rgb("#0E0611"))
+    PENS = (rgb("#FF8A3D"), rgb("#FF5E8A"), rgb("#3FD6C6"))
+    FRESH = (rgb("#FFC84A"), rgb("#FFB0C8"), rgb("#B6F0A0"))   # the newest part of each line
+    BANDS = ((0.0, 0.2), (0.2, 0.55), (0.55, 1.0))
+    TRAIL = 2600          # points per line
+    STEP = 0.03           # angle between points
+    CHUNK = 40            # points drawn with one colour and alpha
+
+    def __init__(self):
+        self.spectrum = _Spectrum(rise=6.0, fall=1.5, blur=3)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.angle = [0.0, 1.0, 2.0]
+        self.drawn = list(self.angle)
+        self.ratio = [0.14, 0.18, 0.22]
+        self.offset = [0.6, 0.6, 0.6]
+        self.trails = [[], [], []]       # newest first, in units of the ring radius
+        self.turn = 0.0
+
+    def point(self, k, t):
+        """Pen ``k`` at gear angle ``t``, in units of the ring radius."""
+        r = self.ratio[k]
+        d = r * self.offset[k]
+        x = (1 - r) * math.cos(t) + d * math.cos((1 - r) / r * t)
+        y = (1 - r) * math.sin(t) - d * math.sin((1 - r) / r * t)
+        c, s = math.cos(self.turn + k * 2.1), math.sin(self.turn + k * 2.1)
+        return x * c - y * s, x * s + y * c
+
+    def params(self, f):
+        """Advance the pens and add the points they drew since the last frame."""
+        self.spectrum.update(f)
+        _ease(self.energy, f, 4)
+        level = sum(self.energy) / 3
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 8)
+        for k, (lo, hi) in enumerate(self.BANDS):
+            e = self.energy[k]
+            seg = [self.spectrum.at(lo + (hi - lo) * i / 8) for i in range(9)]
+            centroid = sum(i * v for i, v in enumerate(seg)) / max(1e-3, sum(seg)) / 8
+            target = 0.10 + 0.15 * centroid + 0.04 * k
+            self.ratio[k] += (target - self.ratio[k]) * min(1.0, f.dt * 0.15)
+            self.offset[k] += ((0.65 + 0.35 * e) - self.offset[k]) * min(1.0, f.dt * 0.6)
+            if not f.silent:
+                self.angle[k] += f.dt * (1.2 + 10.0 * e + 4.0 * self.pulse)
+            a, end = self.drawn[k], self.angle[k]
+            steps = max(1, min(400, int((end - a) / self.STEP)))
+            pts = self.trails[k]
+            if end > a:
+                pts[:0] = [self.point(k, a + (end - a) * i / steps) for i in range(steps, 0, -1)]
+                del pts[self.TRAIL:]
+            self.drawn[k] = end
+        if not f.silent:
+            self.turn += f.dt * 0.05 * (1.0 + level)
+        return level
+
+    def lines(self, R):
+        """The lines to draw: [(points in pixels relative to the centre, colour,
+        alpha of the core line, glow width factor)] in chunks, newest first."""
+        out = []
+        for k in range(3):
+            pts = self.trails[k]
+            for c0 in range(0, len(pts) - 1, self.CHUNK):
+                age = c0 / self.TRAIL
+                fade = (1 - age) ** 1.6
+                colour = _mix(self.FRESH[k], self.PENS[k], min(1.0, age * 3))
+                out.append(([(x * R, y * R) for x, y in pts[c0:c0 + self.CHUNK + 1]], colour, fade,
+                            1 + 0.8 * self.pulse * (1 - age)))
+        return out
+
+    def gears(self, R):
+        """Each pen's gear: (centre x, centre y, radius, pen x, pen y), relative
+        to the centre, in pixels."""
+        out = []
+        for k in range(3):
+            r = R * self.ratio[k]
+            a = self.drawn[k] + self.turn + k * 2.1
+            px, py = self.trails[k][0] if self.trails[k] else self.point(k, self.drawn[k])
+            out.append(((R - r) * math.cos(a), (R - r) * math.sin(a), r, px * R, py * R))
+        return out
+
+    def ring(self, cr, cx, cy, R):
+        """The toothed ring, faint."""
+        cr.set_source_rgba(1, 0.85, 0.7, 0.10)
+        cr.set_line_width(max(1.0, R / 200))
+        teeth = 144
+        for i in range(teeth):
+            a = i / teeth * TAU + self.turn
+            r1 = R * (1.02 if i % 2 else 1.05)
+            (cr.move_to if i == 0 else cr.line_to)(cx + math.cos(a) * r1, cy + math.sin(a) * r1)
+        cr.close_path()
+        cr.stroke()
+
+    def draw(self, cr, w, h, f):
+        self.params(f)
+        g = cairo.RadialGradient(w / 2, h / 2, 0, w / 2, h / 2, max(w, h) * 0.7)
+        g.add_color_stop_rgb(0, *self.BG[0])
+        g.add_color_stop_rgb(1, *self.BG[1])
+        cr.set_source(g)
+        cr.paint()
+        cx, cy = w / 2, h / 2
+        R = min(w, h) * 0.44
+        self.ring(cr, cx, cy, R)
+        cr.set_operator(cairo.OPERATOR_ADD)
+        unit = max(1.0, R / 300)
+        for pts, colour, fade, flare in self.lines(R):
+            for width, alpha in ((5.0, 0.07), (1.3, 0.85)):
+                cr.set_line_width(unit * width * flare)
+                cr.set_source_rgba(*colour, alpha * fade)
+                cr.move_to(cx + pts[0][0], cy + pts[0][1])
+                for x, y in pts[1:]:
+                    cr.line_to(cx + x, cy + y)
+                cr.stroke()
+        for k, (gx, gy, r, px, py) in enumerate(self.gears(R)):
+            cr.set_source_rgba(*self.PENS[k], 0.12)
+            cr.set_line_width(max(1.0, R / 250))
+            cr.arc(cx + gx, cy + gy, r, 0, TAU)
+            cr.stroke()
+            gl = cairo.RadialGradient(cx + px, cy + py, 0, cx + px, cy + py, R * 0.05)
+            gl.add_color_stop_rgba(0, 1, 1, 1, 0.9)
+            gl.add_color_stop_rgba(0.2, *self.FRESH[k], 0.6)
+            gl.add_color_stop_rgba(1, *self.PENS[k], 0.0)
+            cr.set_source(gl)
+            cr.arc(cx + px, cy + py, R * 0.05, 0, TAU)
+            cr.fill()
+        cr.set_operator(cairo.OPERATOR_OVER)
+        footer(cr, w, h, f.caption)
+
+
+class StripeFan(Style):
+    """1970s stripes on a night-blue ground: a bundle of thin parallel stripes
+    on the right, the deep teal one in the middle reaching furthest and the
+    others ending one after the other towards the outside, that fans out to
+    the left and sweeps up in a wide curve, less so below. The colours run
+    from teal in the middle through mint, amber and orange to red outside.
+    Every stripe is one part of the spectrum (bass outside, treble in the
+    middle): it swells with it on the left and reaches further to the right
+    the louder it is; the bass bends the curve, the mids let the bundle
+    drift up and down, and bright streaks race along the stripes to their
+    ends, faster the louder the music, a burst of them on every beat."""
+    id, label = "stripes", "Stripe fan (1970s)"
+
+    NIGHT = rgb("#080C22")
+    # outermost first; mirrored above and below the middle stripe
+    COLOURS = (rgb("#B5261C"), rgb("#CF4A1D"), rgb("#E2731F"), rgb("#EFA22B"),
+               rgb("#A9DDCB"), rgb("#22A0A4"), rgb("#16798B"))
+    MIDDLE = rgb("#0F6275")
+    AXIS = 0.68           # height of the middle stripe on the right, 0..1
+    KNEE = 0.62           # where the fan starts to open, 0..1 of the width
+    BEND = (2.4, 1.7)     # how sharply the fan opens above and below
+    STREAKS = 64
+
+    def __init__(self, seed=5):
+        self.spectrum = _Spectrum(rise=10.0, fall=2.5, blur=2)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.clock = 0.0
+        self.streaks = []             # [stripe (signed, 0: middle), position 0..1, speed, length]
+        self.rng = random.Random(seed)
+
+    def params(self, f, w, h):
+        """Advance the state; returns (axis, knee, stripes) with the stripes as
+        [(signed index, colour, side, r_in, r_out, l_in, l_out, gain, end)]:
+        the offsets of the inner and outer edge from the axis on the right (r)
+        and on the left (l), how much the curve lifts them, and where they end,
+        all in pixels. See :meth:`edges`."""
+        self.spectrum.update(f)
+        _ease(self.energy, f, 4)
+        bass, mid, treble = self.energy
+        level = (bass + mid + treble) / 3
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 7)
+        n = len(self.COLOURS)
+        if not f.silent:
+            self.clock += f.dt * (0.2 + 1.5 * level + 0.8 * self.pulse)
+            births = f.dt * (1.5 + 10 * level) + (6 if f.beat > 0.95 else 0)
+            while births > 0:
+                if births >= 1 or self.rng.random() < births:
+                    self.streaks.append([self.rng.randint(-n, n), 0.0, self.rng.uniform(0.25, 0.6),
+                                         self.rng.uniform(0.08, 0.2)])
+                births -= 1
+        for s in self.streaks:
+            s[1] += f.dt * s[2] * (0.4 + 1.6 * level + self.pulse)
+        self.streaks = [s for s in self.streaks if s[1] - s[3] < 1.0][-self.STREAKS:]
+
+        axis = h * (self.AXIS + 0.025 * math.sin(self.clock * 0.5) * (0.3 + mid))
+        thin, gap, wide_gap = h * 0.011, h * 0.0075, h * 0.012
+
+        def band(j):
+            return self.spectrum.at(1.0 - abs(j) / n)
+
+        wide = {j: h * (0.018 + 0.026 * band(j)) for j in range(-n, n + 1)}
+        reach = {-1: h * (0.85 + 0.3 * bass + 0.08 * self.pulse), 1: h * (0.30 + 0.12 * bass)}
+        total = {side: sum(wide[side * i] + wide_gap for i in range(1, n + 1)) + wide[0] / 2
+                 for side in (-1, 1)}
+        stripes = []
+        for j in range(-n, n + 1):
+            k = abs(j)
+            side = -1 if j < 0 else 1
+            if k:
+                r_in = thin / 2 + gap + (k - 1) * (thin + gap)
+                r_out = r_in + thin
+                l_in = wide[0] / 2 + wide_gap + sum(wide[side * i] + wide_gap for i in range(1, k))
+                l_out = l_in + wide[j]
+                gain = reach[side] / total[side]
+                colour = self.COLOURS[n - k]
+                end = w * (0.95 - 0.028 * k - 0.05 * (1 - band(j)))
+            else:
+                r_in, r_out, l_in, l_out, gain = -thin / 2, thin / 2, -wide[0] / 2, wide[0] / 2, 0.0
+                colour = self.MIDDLE
+                end = w * (0.97 - 0.04 * (1 - band(0)))
+            stripes.append((j, colour, side, r_in, r_out, l_in, l_out, gain, end))
+        return axis, w * self.KNEE, stripes
+
+    def edges(self, axis, knee, stripe, x):
+        """y of the inner and the outer edge of ``stripe`` at x."""
+        _j, _col, side, r_in, r_out, l_in, l_out, gain, _end = stripe
+        s = max(0.0, (knee - x) / knee) ** self.BEND[0 if side < 0 else 1]
+        q = min(1.0, s / 0.7)
+        blend = q * q * (3 - 2 * q)
+        return (axis + side * (r_in + (l_in - r_in) * blend + l_in * s * gain),
+                axis + side * (r_out + (l_out - r_out) * blend + l_out * s * gain))
+
+    def draw(self, cr, w, h, f):
+        axis, knee, stripes = self.params(f, w, h)
+        cr.set_source_rgb(*self.NIGHT)
+        cr.paint()
+        x0 = -w * 0.02
+
+        def path(stripe, xa, xb, steps=90):
+            xs = [xa + (xb - xa) * i / steps for i in range(steps + 1)]
+            ys = [self.edges(axis, knee, stripe, x) for x in xs]
+            cr.move_to(xs[0], ys[0][0])
+            for x, (a, _b) in zip(xs[1:], ys[1:]):
+                cr.line_to(x, a)
+            for x, (_a, b) in zip(reversed(xs), reversed(ys)):
+                cr.line_to(x, b)
+            cr.close_path()
+
+        for stripe in stripes:
+            path(stripe, x0, stripe[8])
+            cr.set_source_rgb(*stripe[1])
+            cr.fill()
+        by_index = {s[0]: s for s in stripes}
+        for j, pos, _speed, length in self.streaks:
+            stripe = by_index[j]
+            u0, u1 = max(0.0, pos - length), min(1.0, pos)
+            if u1 <= u0:
+                continue
+            xa, xb = x0 + (stripe[8] - x0) * u0, x0 + (stripe[8] - x0) * u1
+            path(stripe, xa, xb, 24)
+            g = cairo.LinearGradient(xa, 0, xb, 0)
+            hi = _mix(stripe[1], (1, 1, 1), 0.55)
+            g.add_color_stop_rgba(0, *hi, 0.0)
+            g.add_color_stop_rgba(1, *hi, 0.8)
+            cr.set_source(g)
+            cr.fill()
+        footer(cr, w, h, f.caption)
+
+
 class GoomHD(Style):
     """GOOM 2k4 at the screen's own resolution.
 
@@ -1282,7 +2404,8 @@ class GoomHD(Style):
         footer(cr, w, h, f.caption)
 
 
-STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Supernova, OccasusSolis, AuroraBorealis, GoomHD,
+STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Supernova, OccasusSolis, AuroraBorealis,
+          OpArt, RadioTower, StationClock, WorldClock, Spirograph, StripeFan, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 
