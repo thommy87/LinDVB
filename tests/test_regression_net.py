@@ -291,7 +291,11 @@ def test_muxer_error_before_the_first_data_starts_again(monkeypatch):
     assert failed, "the muxer error was not raised"
     assert not errors, errors
     assert ipstream.looks_like_ts(data), f"{len(data)} bytes, restarts {r._mux_restarts}"
-    assert r._mux_restarts == 1
+    # The injected error starts the reader again once. Under CI load the new
+    # pipeline can meet the real race this test stands for (a sound linked
+    # as the muxer starts) and start again once more, which the reader is
+    # meant to do; so only the bounds are checked (CI, once: 2 restarts).
+    assert 1 <= r._mux_restarts <= ipstream.MUX_RESTARTS
 
 
 def test_buffer_holds_the_3sat_sounds(threesat):
