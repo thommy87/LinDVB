@@ -5047,3 +5047,7 @@ msgstr "Toto je vývojové zostavenie najnovšieho kódu, nie vydanie, preto sa 
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Tento LinDVB pochádza zo zdrojového kódu alebo z balíka vašej distribúcie, preto sa neporovnáva s vydaniami."
+
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "Toto je webová stránka, nie zoznam kanálov. Použite adresu samotného súboru (na GitHube tú za tlačidlom „Raw“)."

@@ -5047,3 +5047,7 @@ msgstr "See on uusima koodi arendusversioon, mitte väljalase, seega seda välja
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "See LinDVB pärineb lähtekoodist või teie distributsiooni paketist, seega seda väljalasetega ei võrrelda."
+
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "See on veebileht, mitte kanalite loend. Kasutage faili enda aadressi (GitHubis nupu „Raw“ taga olevat)."

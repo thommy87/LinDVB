@@ -5403,3 +5403,7 @@ msgstr "这是基于最新代码的开发版本，不是正式发布版，因此
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "此 LinDVB 来自源代码或您所用发行版的软件包，因此不会与发布版比较。"
+
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "这是网页，不是频道列表。请使用文件本身的地址（在 GitHub 上即“Raw”按钮后面的地址）。"

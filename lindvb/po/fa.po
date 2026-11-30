@@ -5090,3 +5090,7 @@ msgstr "این یک نسخه توسعه از جدیدترین کد است، نه
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "این LinDVB از کد منبع یا از بسته توزیع شما آمده است، بنابراین با انتشارها مقایسه نمی‌شود."
+
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "این یک صفحه وب است، نه فهرست کانال‌ها. از نشانی خود فایل استفاده کنید (در GitHub نشانی پشت دکمه «Raw»)."

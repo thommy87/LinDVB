@@ -5047,3 +5047,7 @@ msgstr "Αυτή είναι μια έκδοση ανάπτυξης του νεό
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Αυτό το LinDVB προέρχεται από τον πηγαίο κώδικα ή από πακέτο της διανομής σας, οπότε δεν συγκρίνεται με τις εκδόσεις."
+
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "Αυτή είναι ιστοσελίδα, όχι λίστα καναλιών. Χρησιμοποιήστε τη διεύθυνση του ίδιου του αρχείου (στο GitHub αυτή πίσω από το κουμπί «Raw»)."

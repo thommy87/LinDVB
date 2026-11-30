@@ -14,7 +14,7 @@ from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 from .. import (channelcontext, chansort, debuglog, dvbi, iptvsources, listfilter, logothumbs,
                progfeatures, satip, sourcestate)
 from .. import updatecheck
-from ..channels import import_file, is_lindvb_json, parse_lindvb_json
+from ..channels import import_file, is_lindvb_json, parse_lindvb_json, short_text
 from ..config import APP_NAME, CACHE_DIR, old_snap_folder
 from ..epg import details_line, programme_details
 from ..media_info import (aspect_label, audio_badges, audio_summary, is_audio_description, is_hdr,
@@ -96,6 +96,7 @@ def _short(text, n=90):
 # The channel list shows either TV or radio channels; the favourites lists mix both.
 RECEPTIONS = (("all", _("All")), ("fta", _("Free to air")), ("enc", _("Encrypted")))
 MODES = ("tv", "radio")
+STATUS_MAX = 500                 # characters at most of a status bar message
 # The list tabs: TV channels, radio stations, and the recordings on disk.
 TABS = MODES + ("favourites", "recordings")
 ZOOM = [(_("Fit"), Gtk.ContentFit.CONTAIN), (_("Fill (crop)"), Gtk.ContentFit.COVER),
@@ -3225,6 +3226,9 @@ class MainWindow(Gtk.ApplicationWindow):
         GLib.timeout_add(1200, lambda: self.numlabel.set_visible(False) or False)
 
     def set_status(self, text):
+        # a message with a stream's address in it: an address of a list read
+        # wrongly can be a whole line of a web page, too wide for any window
+        text = short_text(text, STATUS_MAX)
         if text:
             debuglog.write("Status", text)
         self.status.set_text(text)
