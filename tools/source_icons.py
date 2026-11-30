@@ -7,11 +7,10 @@ The icons are drawn as strokes (1.3 wide, as the stereo and original language
 rings) and turned into filled outlines: GTK recolours only the fills of a
 symbolic icon. Needs shapely (pip install shapely); not used at run time.
 
-    python3 tools/source_icons.py [output folder]
+    python3 tools/source_icons.py
 """
 import math
 import os
-import sys
 from shapely.geometry import LineString, Polygon, Point, box
 from shapely.ops import unary_union
 from shapely import affinity
@@ -165,10 +164,9 @@ ICONS = {
 }
 
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "..", "lindvb", "icons", "hicolor",
-        "scalable", "actions")
-    os.makedirs(out, exist_ok=True)
+    # always the package's icon folder: the tool takes no arguments
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lindvb", "icons",
+                       "hicolor", "scalable", "actions")
     for name, (fn, desc) in ICONS.items():
         g = fn()
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">\n'
