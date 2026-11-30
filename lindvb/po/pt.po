@@ -5071,3 +5071,59 @@ msgstr "Como o esquema de cores"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "As informações do programa e o número do canal sobre a imagem."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Não foi possível ler o índice das listas de estações."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Listas de estações de rádio"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Por país"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Por género"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Listas de estações"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Nenhuma lista de estações"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "As listas de radio-playlists (github.com/AlonDrilich/radio-playlists), criadas todas as semanas a partir do diretório Radio Browser: até 300 estações cada. Uma estação que está em várias listas é adicionada uma só vez."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "A carregar as listas de estações…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Não foi possível carregar as listas de estações: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Já está nas suas listas"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} estações"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Listas escolhidas: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Escolher por país ou género…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Listas prontas de estações de rádio na internet, uma por país e uma por género. Podem escolher-se várias de uma vez."

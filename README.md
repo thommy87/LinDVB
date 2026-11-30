@@ -192,7 +192,11 @@ them.
   web address or an Xtream Codes login (MPEG-TS or HLS, live channels only), each
   list with its own name (Preferences ▸ Internet ▸ IPTV); internet radio playlists
   apart from them (Preferences ▸ Internet ▸ Radio: every entry becomes a radio
-  station). The address of a playlist's page on GitHub, GitLab or Codeberg is read
+  station; ready-made station lists by country or genre, from
+  [radio-playlists](https://github.com/AlonDrilich/radio-playlists) and the Radio
+  Browser directory, are ticked and imported at once). An internet stream in several
+  lists is in the channel list once and in the list filter under each of its lists.
+  The address of a playlist's page on GitHub, GitLab or Codeberg is read
   from its raw file. A **Tvheadend** server is
   added there with its address, user name and password: LinDVB loads its channels
   (channel tags, radio apart from TV, the networks of the channels over HTSP on port

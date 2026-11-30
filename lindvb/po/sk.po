@@ -5071,3 +5071,59 @@ msgstr "Podľa farebnej schémy"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Informácie o relácii a číslo kanála cez obraz."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Prehľad zoznamov staníc sa nepodarilo načítať."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Zoznamy rozhlasových staníc"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Podľa krajiny"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Podľa žánru"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Zoznamy staníc"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Žiadne zoznamy staníc"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "Zoznamy z radio-playlists (github.com/AlonDrilich/radio-playlists), vytvárané každý týždeň z adresára Radio Browser: až 300 staníc v každom. Stanica, ktorá je vo viacerých zoznamoch, sa pridá raz."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Načítavajú sa zoznamy staníc…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Zoznamy staníc sa nepodarilo načítať: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Už vo vašich zoznamoch"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "Staníc: {n}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Vybrané zoznamy: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Vybrať podľa krajiny alebo žánru…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Hotové zoznamy internetových rozhlasových staníc, jeden pre každú krajinu a jeden pre každý žáner. Naraz ich možno vybrať viac."

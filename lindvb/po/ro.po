@@ -5071,3 +5071,59 @@ msgstr "Ca schema de culori"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Informațiile despre emisiune și numărul canalului peste imagine."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Indexul listelor de posturi nu a putut fi citit."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Liste de posturi de radio"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "După țară"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "După gen"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Liste de posturi"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Nicio listă de posturi"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "Listele radio-playlists (github.com/AlonDrilich/radio-playlists), create în fiecare săptămână din directorul Radio Browser: până la 300 de posturi fiecare. Un post aflat în mai multe liste este adăugat o singură dată."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Se încarcă listele de posturi…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Listele de posturi nu au putut fi încărcate: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Deja în listele dvs."
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} posturi"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Liste alese: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Alegeți după țară sau gen…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Liste gata făcute de posturi de radio pe internet, una pentru fiecare țară și una pentru fiecare gen. Se pot alege mai multe deodată."

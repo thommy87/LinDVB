@@ -5071,3 +5071,59 @@ msgstr "Как цветовая схема"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Информация о передаче и номер канала поверх изображения."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Не удалось прочитать перечень списков станций."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Списки радиостанций"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "По стране"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "По жанру"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Списки станций"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Нет списков станций"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "Списки radio-playlists (github.com/AlonDrilich/radio-playlists), которые каждую неделю составляются из каталога Radio Browser: до 300 станций в каждом. Станция, входящая в несколько списков, добавляется один раз."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Загрузка списков станций…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Не удалось загрузить списки станций: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Уже в ваших списках"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "Станций: {n}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Выбрано списков: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Выбрать по стране или жанру…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Готовые списки интернет-радиостанций, по одному на страну и на жанр. Можно выбрать несколько сразу."

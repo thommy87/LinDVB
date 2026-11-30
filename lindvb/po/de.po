@@ -5738,3 +5738,59 @@ msgstr "Wie das Farbschema"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Die Sendungsinfo und die Kanalnummer über dem Bild."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Die Übersicht der Senderlisten konnte nicht gelesen werden."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Radio-Senderlisten"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Nach Land"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Nach Genre"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Senderlisten"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Keine Senderlisten"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "Die Listen von radio-playlists (github.com/AlonDrilich/radio-playlists), jede Woche aus dem Verzeichnis Radio Browser erstellt: bis zu 300 Sender je Liste. Ein Sender, der in mehreren Listen steht, wird einmal angelegt."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Senderlisten werden geladen…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Die Senderlisten konnten nicht geladen werden: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Schon in Ihren Listen"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} Sender"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Gewählte Listen: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Nach Land oder Genre wählen…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Fertige Listen von Internetradiosendern, eine je Land und eine je Genre. Mehrere können auf einmal gewählt werden."

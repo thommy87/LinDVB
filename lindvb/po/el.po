@@ -5071,3 +5071,59 @@ msgstr "Όπως το χρωματικό σχήμα"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Οι πληροφορίες εκπομπής και ο αριθμός καναλιού πάνω στην εικόνα."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Δεν ήταν δυνατή η ανάγνωση του ευρετηρίου λιστών σταθμών."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Λίστες ραδιοφωνικών σταθμών"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Ανά χώρα"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Ανά είδος"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Λίστες σταθμών"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Δεν υπάρχουν λίστες σταθμών"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "Οι λίστες του radio-playlists (github.com/AlonDrilich/radio-playlists), που δημιουργούνται κάθε εβδομάδα από τον κατάλογο Radio Browser: έως 300 σταθμοί η καθεμία. Ένας σταθμός που υπάρχει σε πολλές λίστες προστίθεται μία φορά."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Φόρτωση λιστών σταθμών…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Δεν ήταν δυνατή η φόρτωση των λιστών σταθμών: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Υπάρχει ήδη στις λίστες σας"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} σταθμοί"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Επιλεγμένες λίστες: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Επιλογή ανά χώρα ή είδος…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Έτοιμες λίστες διαδικτυακών ραδιοφωνικών σταθμών, μία ανά χώρα και μία ανά είδος. Μπορείτε να επιλέξετε πολλές μαζί."

@@ -5400,3 +5400,59 @@ msgstr "Si skema e ngjyrave"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Informacioni i programit dhe numri i kanalit mbi figurë."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Treguesi i listave të stacioneve nuk mund të lexohej."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Lista stacionesh radioje"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Sipas vendit"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Sipas zhanrit"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Lista stacionesh"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Nuk ka lista stacionesh"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "Listat e radio-playlists (github.com/AlonDrilich/radio-playlists), të krijuara çdo javë nga drejtoria Radio Browser: deri në 300 stacione secila. Një stacion që gjendet në disa lista shtohet një herë."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Po ngarkohen listat e stacioneve…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Listat e stacioneve nuk mund të ngarkoheshin: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Tashmë në listat tuaja"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} stacione"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Lista të zgjedhura: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Zgjidhni sipas vendit ose zhanrit…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Lista të gatshme stacionesh radioje në internet, një për çdo vend dhe një për çdo zhanër. Mund të zgjidhen disa njëherësh."

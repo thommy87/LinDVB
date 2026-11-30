@@ -5427,3 +5427,59 @@ msgstr "跟隨配色方案"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "畫面上顯示的節目資訊和頻道號碼。"
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "無法讀取電台清單索引。"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "廣播電台清單"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "依國家"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "依類型"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "電台清單"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "沒有電台清單"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "來自 radio-playlists（github.com/AlonDrilich/radio-playlists）的清單，每週根據 Radio Browser 目錄產生：每份清單最多 300 個電台。出現在多份清單中的電台只會加入一次。"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "正在載入電台清單…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "無法載入電台清單：{error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "已在您的清單中"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "{n} 個電台"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "已選清單：{n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "依國家或類型選擇…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "現成的網路電台清單，每個國家和每種類型各一份。可以一次選擇多份。"

@@ -111,8 +111,14 @@ class IPTVPanel(Gtk.Box):
             _("The address of an M3U playlist, or of a single HLS stream (.m3u8)."),
             stacked=True)
 
-        self.xt_btn = self.th_btn = None
-        if not radio:
+        self.xt_btn = self.th_btn = self.cat_btn = None
+        if radio:
+            self.cat_btn = Gtk.Button(label=_("Choose by Country or Genre…"))
+            self.cat_btn.connect("clicked", lambda *_: self._catalog())
+            row(self, _("Station lists"), self.cat_btn,
+                _("Ready-made lists of internet radio stations, one per country and one per "
+                  "genre. Several can be chosen at once."), stacked=True)
+        else:
             self._build_servers(row)
         self._build_lists()
 
@@ -223,7 +229,7 @@ class IPTVPanel(Gtk.Box):
         self.status.set_text(f"{text}\n{count}" if text else count)
 
     def _busy(self, on, text=""):
-        for b in (self.url_btn, self.xt_btn, self.th_btn, self.update_btn):
+        for b in (self.url_btn, self.xt_btn, self.th_btn, self.cat_btn, self.update_btn):
             if b is not None:
                 b.set_sensitive(not on)
         if text:
@@ -231,17 +237,25 @@ class IPTVPanel(Gtk.Box):
 
     def _apply(self, kind, location, chans, replace=False, **extra):
         """Merge a loaded list, remember it and show the result."""
-        db = self.app.db
+        a, u, gone = self._merge(kind, location, chans, replace, **extra)
+        self._applied(a, u, gone)
+
+    def _merge(self, kind, location, chans, replace=False, **extra):
+        """Merge a loaded list and remember it; returns (added, updated, removed)."""
         if self.radio:
             for c in chans:
                 c.radio = True
             extra["radio"] = True
-        sources, a, u, gone = iptvsources.apply_list(db, self._sources(), kind, location, chans,
-                                                     update=replace, **extra)
-        db.save()
+        sources, a, u, gone = iptvsources.apply_list(self.app.db, self._sources(), kind,
+                                                     location, chans, update=replace, **extra)
         self._set_sources(sources)
-        text = _("Imported {total_a} new and {total_u} updated channels").format(
-            total_a=a, total_u=u)
+        return a, u, gone
+
+    def _applied(self, a, u, gone=0, text=""):
+        """Save the channel list and show what the import did."""
+        self.app.db.save()
+        text = (text + " " if text else "") + _(
+            "Imported {total_a} new and {total_u} updated channels").format(total_a=a, total_u=u)
         if gone:
             text += " " + _("{n} removed").format(n=gone)
         if self.app.window is not None:
@@ -340,6 +354,53 @@ class IPTVPanel(Gtk.Box):
         self.app.update_tvheadend_guide(
             done=lambda msg: (self._count(msg),
                               self.app.window and self.app.window.reload_channels()))
+        return False
+
+    # ------------------------------------------------------------------ station lists
+    def _catalog(self):
+        from .radiocatalog import CatalogWindow
+        have = {s.get("location") for s in self._sources()}
+        CatalogWindow(self.get_root(), have, self._load_playlists).present()
+
+    def _load_playlists(self, playlists):
+        """Download the station lists *playlists* (radiocatalog.Playlist) one
+        after the other, then import them together."""
+        self._busy(True, _("Downloading {url}…").format(url=playlists[0].label))
+
+        def work():
+            done = []
+            for i, p in enumerate(playlists):
+                if i:
+                    GLib.idle_add(self._busy, True, _("Downloading {url}…").format(
+                        url=f"{p.label} ({i + 1}/{len(playlists)})"))
+                try:
+                    done.append((p, _download(p.url), ""))
+                except (OSError, ValueError) as e:
+                    done.append((p, None, _why(e)))
+            GLib.idle_add(self._playlists_loaded, done)
+        threading.Thread(target=work, daemon=True).start()
+
+    def _playlists_loaded(self, done):
+        """[(playlist, channels or None, error)]: each list is named after its
+        country or genre."""
+        self._busy(False)
+        total, failed = [0, 0, 0], []
+        for p, chans, error in done:
+            if not chans:
+                failed.append(f"{p.label}: {error or _('The address has no channels.')}")
+                continue
+            for c in chans:
+                c.root = p.label
+            for i, n in enumerate(self._merge("url", p.url, chans)):
+                total[i] += n
+        if len(failed) < len(done):
+            self._applied(*total)
+        else:
+            self._count()
+        if failed:
+            message(self.get_root(), _("Could not import {name}").format(
+                name=", ".join(p.label for p, chans, _e in done if not chans)),
+                "\n".join(failed))
         return False
 
     def _load_url(self, kind, url, replace=False):

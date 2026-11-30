@@ -5071,3 +5071,59 @@ msgstr "Jak schemat kolorów"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Informacje o audycji i numer kanału nad obrazem."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Nie udało się odczytać spisu list stacji."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Listy stacji radiowych"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Według kraju"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Według gatunku"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Listy stacji"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Brak list stacji"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "Listy z radio-playlists (github.com/AlonDrilich/radio-playlists), tworzone co tydzień z katalogu Radio Browser: do 300 stacji każda. Stacja obecna na kilku listach jest dodawana raz."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Wczytywanie list stacji…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Nie udało się wczytać list stacji: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Już na Twoich listach"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "Stacje: {n}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Wybrane listy: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Wybierz według kraju lub gatunku…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Gotowe listy internetowych stacji radiowych, po jednej na kraj i na gatunek. Można wybrać kilka naraz."

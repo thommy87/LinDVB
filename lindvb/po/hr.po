@@ -5071,3 +5071,59 @@ msgstr "Kao shema boja"
 #: lindvb/ui/dialogs.py
 msgid "The programme info and the channel number over the picture."
 msgstr "Podaci o emisiji i broj kanala preko slike."
+
+#: lindvb/radiocatalog.py
+msgid "The list of station lists could not be read."
+msgstr "Popis popisa postaja nije moguće pročitati."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Radio Station Lists"
+msgstr "Popisi radijskih postaja"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By country"
+msgstr "Po državi"
+
+#: lindvb/ui/radiocatalog.py
+msgid "By genre"
+msgstr "Po žanru"
+
+#: lindvb/ui/iptv.py
+msgid "Station lists"
+msgstr "Popisi postaja"
+
+#: lindvb/ui/radiocatalog.py
+msgid "No station lists"
+msgstr "Nema popisa postaja"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
+msgstr "Popisi s radio-playlists (github.com/AlonDrilich/radio-playlists), izrađeni svaki tjedan iz imenika Radio Browser: do 300 postaja u svakom. Postaja koja je na više popisa dodaje se jednom."
+
+#: lindvb/ui/radiocatalog.py
+msgid "Loading the station lists…"
+msgstr "Učitavanje popisa postaja…"
+
+#: lindvb/ui/radiocatalog.py
+msgid "The station lists could not be loaded: {error}"
+msgstr "Popise postaja nije moguće učitati: {error}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Already in your lists"
+msgstr "Već na vašim popisima"
+
+#: lindvb/ui/radiocatalog.py
+msgid "{n} stations"
+msgstr "Postaja: {n}"
+
+#: lindvb/ui/radiocatalog.py
+msgid "Lists chosen: {n}"
+msgstr "Odabrani popisi: {n}"
+
+#: lindvb/ui/iptv.py
+msgid "Choose by Country or Genre…"
+msgstr "Odaberi po državi ili žanru…"
+
+#: lindvb/ui/iptv.py
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "Gotovi popisi internetskih radijskih postaja, jedan po državi i jedan po žanru. Može se odabrati više odjednom."
