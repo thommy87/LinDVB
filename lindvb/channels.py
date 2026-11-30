@@ -35,6 +35,18 @@ IPTV_TIMESHIFT = True
 SAT_SYSTEMS = ("dvb-s", "dvb-s2", "turbo", "isdb-s")
 
 
+TEXT_MAX = 200                   # characters at most of a channel's name, group or list
+
+
+def short_text(text, limit=TEXT_MAX):
+    """*text* cut to *limit* characters (with "…"), whitespace runs made one
+    space when it is longer."""
+    if not isinstance(text, str) or len(text) <= limit:
+        return text
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[:limit - 1].rstrip() + "…"
+
+
 @dataclass
 class Channel:
     name: str
@@ -121,6 +133,14 @@ class Channel:
             return False
         scheme = self.url.split("://", 1)[0].lower() if "://" in self.url else ""
         return scheme in ("http", "https", "udp", "rtp")
+
+    def __post_init__(self):
+        # a name of a list read wrongly (a web page taken for an M3U: a whole
+        # line of HTML) is drawn as wide as it is long, a million pixels and
+        # more: GTK cannot make the window's surface and crashes (28.11.2026)
+        self.name = short_text(self.name)
+        self.category = short_text(self.category)
+        self.root = short_text(self.root)
 
     @property
     def plays_url(self):
@@ -643,6 +663,39 @@ def _extinf(line):
     return attrs, title
 
 
+class WebPageError(ValueError):
+    """The list is a web page (HTML), not a channel list."""
+
+
+def is_web_page(text):
+    """True when *text* is HTML: a web page that shows a list (GitHub's page
+    of a file, say) and not the list itself."""
+    head = text.lstrip()[:512].lower()
+    return head.startswith(("<!doctype html", "<html")) or (
+        head.startswith("<") and "<html" in head and "#extm3u" not in head)
+
+
+def raw_url(url):
+    """The address of the file itself for the address of the page that
+    shows it on GitHub, GitLab or Codeberg ("…/blob/main/de.m3u"); any
+    other address as it is."""
+    parts = urllib.parse.urlsplit(url.strip())
+    host, path = parts.netloc.lower(), parts.path
+    seg = path.split("/")
+    if host in ("github.com", "www.github.com") and len(seg) > 5 and seg[3] == "blob":
+        # /owner/repo/blob/ref/path
+        return urllib.parse.urlunsplit(("https", "raw.githubusercontent.com",
+                                        "/".join(seg[:3] + seg[4:]), "", ""))
+    if host in ("gitlab.com", "www.gitlab.com") and "/-/blob/" in path:
+        return urllib.parse.urlunsplit(("https", "gitlab.com", path.replace("/-/blob/", "/-/raw/", 1),
+                                        "", ""))
+    if host == "codeberg.org" and len(seg) > 5 and seg[3] == "src":
+        # /owner/repo/src/branch|tag|commit/ref/path
+        return urllib.parse.urlunsplit(("https", "codeberg.org",
+                                        "/".join(seg[:3] + ["raw"] + seg[4:]), "", ""))
+    return url
+
+
 def is_m3u(text, name=""):
     """True when *text* (called *name*) is an M3U / m3u_plus channel list."""
     if name.lower().endswith(M3U_EXTENSIONS):
@@ -933,6 +986,8 @@ def import_data(raw, name, source=""):
     *name*) and return a list of channels. *source* is the web address or
     the file path it came from (needed for a single HLS stream)."""
     text = decode_text(raw)
+    if is_web_page(text):
+        raise WebPageError("This is a web page, not a channel list.")
     low = name.lower()
     stem = re.sub(r"^\d{4}_", "", name.rsplit("/", 1)[-1].rsplit(".", 1)[0])
     if is_hls_playlist(text):

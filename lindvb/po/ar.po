@@ -5047,3 +5047,7 @@ msgstr "هذا إصدار تطويري من أحدث الشيفرة وليس إ�
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "جاء LinDVB هذا من شيفرته المصدرية أو من حزمة توزيعتك، لذا لا تتم مقارنته بالإصدارات."
+
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "هذه صفحة ويب وليست قائمة قنوات. استخدم عنوان الملف نفسه (في GitHub العنوان خلف زر “Raw”)."

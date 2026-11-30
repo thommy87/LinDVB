@@ -135,7 +135,11 @@ def test_appimage_build_stamps_release_or_nightly(tmp_path):
     end = script.index('echo "== build stamp')
     (tmp_path / "lindvb").mkdir()
     version = uc.version_key(__version__) and __version__
-    for tag, channel in ((f"v{version}", "release"), ("", None), ("v0.0.1", "nightly")):
+    # a checkout of the release commit itself carries the tag: a release too
+    tags = subprocess.run(["git", "-C", str(ROOT), "tag", "--points-at", "HEAD"],
+                          capture_output=True, text=True).stdout.split()
+    other = "release" if f"v{version}" in tags else "nightly"
+    for tag, channel in ((f"v{version}", "release"), ("", None), ("v0.0.1", other)):
         subprocess.run(["bash", "-c", script[start:end]], check=True, env={
             "SRC": str(ROOT), "SITE": str(tmp_path), "RELEASE_TAG": tag, "PATH": "/usr/bin:/bin"})
         stamp = json.loads((tmp_path / "lindvb" / "_build.json").read_text())

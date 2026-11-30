@@ -5371,3 +5371,7 @@ msgstr "Սա վերջին կոդի մշակման տարբերակ է, ոչ թե
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Այս LinDVB-ն ստացվել է իր ելակոդից կամ ձեր բաշխման փաթեթից, ուստի այն չի համեմատվում թողարկումների հետ։"
+
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "Սա վեբ էջ է, ոչ թե ալիքների ցանկ։ Օգտագործեք հենց ֆայլի հասցեն (GitHub-ում՝ «Raw» կոճակի հետևի հասցեն)։"

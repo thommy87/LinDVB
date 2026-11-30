@@ -5119,3 +5119,7 @@ msgstr "Questa è una versione di sviluppo del codice più recente, non un rilas
 #: lindvb/updatecheck.py
 msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
 msgstr "Questo LinDVB proviene dal codice sorgente o da un pacchetto della tua distribuzione, quindi non viene confrontato con i rilasci."
+
+#: lindvb/ui/iptv.py
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "Questa è una pagina web, non un elenco di canali. Usa l’indirizzo del file stesso (su GitHub quello dietro il pulsante «Raw»)."
