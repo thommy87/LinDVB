@@ -246,6 +246,16 @@ def test_the_window_ticks_lists_of_both_kinds(gtk):
     assert [sorted(p.name for p in got[0])] == [["Christmas", "Germany"]]
 
 
+def test_the_window_credits_the_author_with_a_link(gtk):
+    from lindvb.ui.radiocatalog import CatalogWindow
+    win = CatalogWindow(None, set(), print, playlists=radiocatalog.parse(_index()))
+    assert win.credit.get_text() == "Station lists (by Alon Drilich)"
+    assert f'<a href="{radiocatalog.HOMEPAGE}">Alon Drilich</a>' in win.credit.get_label()
+    from lindvb.credits import CREDITS
+    assert any("Alon Drilich" in p and radiocatalog.HOMEPAGE in p
+               for _t, people in CREDITS for p in people)
+
+
 def test_the_lists_chosen_are_imported_under_their_names(gtk, tmp_path, monkeypatch):
     from lindvb.ui import iptv
 

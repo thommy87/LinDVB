@@ -46,11 +46,14 @@ class CatalogWindow(Gtk.Window):
         box.append(sw)
         self.status = Gtk.Label(xalign=0, wrap=True, css_classes=["lv-hint"])
         box.append(self.status)
-        box.append(Gtk.Label(
-            label=_("The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), "
-                    "made every week from the Radio Browser directory: up to 300 stations "
-                    "each. A station in several lists is added once."),
-            xalign=0, wrap=True, css_classes=["lv-hint"]))
+        # credit to the author of the lists, his name a link to their page
+        link = '<a href="{}">{}</a>'.format(GLib.markup_escape_text(radiocatalog.HOMEPAGE),
+                                            GLib.markup_escape_text(radiocatalog.AUTHOR))
+        self.credit = Gtk.Label(
+            label=GLib.markup_escape_text(_("Station lists (by {author})")).format(author=link),
+            use_markup=True, xalign=0, wrap=True, css_classes=["lv-hint"])
+        self.credit.set_tooltip_text(radiocatalog.HOMEPAGE)
+        box.append(self.credit)
         buttons = Gtk.Box(spacing=8, halign=Gtk.Align.END)
         cancel = Gtk.Button(label=_("Cancel"))
         cancel.connect("clicked", lambda *_a: self.close())

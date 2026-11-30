@@ -5097,8 +5097,8 @@ msgid "No station lists"
 msgstr "L-ebda lista ta’ stazzjonijiet"
 
 #: lindvb/ui/radiocatalog.py
-msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
-msgstr "Il-listi ta’ radio-playlists (github.com/AlonDrilich/radio-playlists), magħmula kull ġimgħa mid-direttorju Radio Browser: sa 300 stazzjon kull waħda. Stazzjon li jinsab f’diversi listi jiżdied darba biss."
+msgid "Station lists (by {author})"
+msgstr "Listi ta’ stazzjonijiet (minn {author})"
 
 #: lindvb/ui/radiocatalog.py
 msgid "Loading the station lists…"
@@ -5127,3 +5127,7 @@ msgstr "Agħżel skont il-pajjiż jew il-ġeneru…"
 #: lindvb/ui/iptv.py
 msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
 msgstr "Listi lesti ta’ stazzjonijiet tar-radju fuq l-internet, waħda għal kull pajjiż u waħda għal kull ġeneru. Tista’ tagħżel diversi f’daqqa."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "Listi ta’ stazzjonijiet tar-radju"

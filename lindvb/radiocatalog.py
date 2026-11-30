@@ -17,6 +17,8 @@ from dataclasses import dataclass
 from .channels import short_text
 from .i18n import _
 
+AUTHOR = "Alon Drilich"
+HOMEPAGE = "https://alondrilich.github.io/radio-playlists/"
 INDEX_URL = "https://raw.githubusercontent.com/AlonDrilich/radio-playlists/main/index.json"
 BASE = "https://raw.githubusercontent.com/AlonDrilich/radio-playlists/main/"
 FOLDERS = {"country": "countries/", "genre": "genres/"}

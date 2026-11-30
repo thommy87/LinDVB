@@ -27,6 +27,11 @@ CREDITS = (
         "libdvbcsa https://www.videolan.org/developers/libdvbcsa.html",
         "FFmpeg https://ffmpeg.org",
     )),
+    (N_("Radio station lists"), (
+        "radio-playlists by Alon Drilich, CC0-1.0 https://alondrilich.github.io/radio-playlists/",
+        "Radio Browser (the Radio Browser community), public domain "
+        "https://www.radio-browser.info",
+    )),
     (N_("Transponder lists"), (
         "dtv-scan-tables (the LinuxTV community), GPL-2.0 / LGPL-2.1 "
         "https://git.linuxtv.org/dtv-scan-tables.git",

@@ -5169,8 +5169,8 @@ msgid "No station lists"
 msgstr "Nessuna lista di stazioni"
 
 #: lindvb/ui/radiocatalog.py
-msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
-msgstr "Le liste di radio-playlists (github.com/AlonDrilich/radio-playlists), create ogni settimana dalla directory Radio Browser: fino a 300 stazioni ciascuna. Una stazione presente in più liste viene aggiunta una sola volta."
+msgid "Station lists (by {author})"
+msgstr "Liste di stazioni (di {author})"
 
 #: lindvb/ui/radiocatalog.py
 msgid "Loading the station lists…"
@@ -5199,3 +5199,7 @@ msgstr "Scegli per paese o genere…"
 #: lindvb/ui/iptv.py
 msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
 msgstr "Liste pronte di stazioni radio via internet, una per paese e una per genere. Se ne possono scegliere diverse alla volta."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "Liste di stazioni radio"

@@ -5453,8 +5453,8 @@ msgid "No station lists"
 msgstr "სადგურების სიები არ არის"
 
 #: lindvb/ui/radiocatalog.py
-msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
-msgstr "radio-playlists-ის სიები (github.com/AlonDrilich/radio-playlists), რომლებიც ყოველ კვირა დგება Radio Browser-ის კატალოგიდან: თითოში 300-მდე სადგური. სადგური, რომელიც რამდენიმე სიაშია, ერთხელ ემატება."
+msgid "Station lists (by {author})"
+msgstr "სადგურების სიები (ავტორი {author})"
 
 #: lindvb/ui/radiocatalog.py
 msgid "Loading the station lists…"
@@ -5483,3 +5483,7 @@ msgstr "აირჩიეთ ქვეყნის ან ჟანრის �
 #: lindvb/ui/iptv.py
 msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
 msgstr "ინტერნეტ-რადიოსადგურების მზა სიები, თითო ყოველი ქვეყნისა და ჟანრისთვის. შეიძლება რამდენიმის ერთად არჩევა."
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "რადიოსადგურების სიები"

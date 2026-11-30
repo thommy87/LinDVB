@@ -193,8 +193,8 @@ them.
   list with its own name (Preferences ▸ Internet ▸ IPTV); internet radio playlists
   apart from them (Preferences ▸ Internet ▸ Radio: every entry becomes a radio
   station; ready-made station lists by country or genre, from
-  [radio-playlists](https://github.com/AlonDrilich/radio-playlists) and the Radio
-  Browser directory, are ticked and imported at once). An internet stream in several
+  [radio-playlists](https://alondrilich.github.io/radio-playlists/) by Alon Drilich and
+  the Radio Browser directory, are ticked and imported at once). An internet stream in several
   lists is in the channel list once and in the list filter under each of its lists.
   The address of a playlist's page on GitHub, GitLab or Codeberg is read
   from its raw file. A **Tvheadend** server is

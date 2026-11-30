@@ -5426,8 +5426,8 @@ msgid "No station lists"
 msgstr "ไม่มีรายการสถานี"
 
 #: lindvb/ui/radiocatalog.py
-msgid "The lists of radio-playlists (github.com/AlonDrilich/radio-playlists), made every week from the Radio Browser directory: up to 300 stations each. A station in several lists is added once."
-msgstr "รายการจาก radio-playlists (github.com/AlonDrilich/radio-playlists) ที่สร้างทุกสัปดาห์จากไดเรกทอรี Radio Browser: รายการละไม่เกิน 300 สถานี สถานีที่อยู่ในหลายรายการจะถูกเพิ่มเพียงครั้งเดียว"
+msgid "Station lists (by {author})"
+msgstr "รายการสถานี (โดย {author})"
 
 #: lindvb/ui/radiocatalog.py
 msgid "Loading the station lists…"
@@ -5456,3 +5456,7 @@ msgstr "เลือกตามประเทศหรือแนวเพล
 #: lindvb/ui/iptv.py
 msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
 msgstr "รายการสถานีวิทยุอินเทอร์เน็ตสำเร็จรูป หนึ่งรายการต่อประเทศและหนึ่งรายการต่อแนวเพลง เลือกได้หลายรายการพร้อมกัน"
+
+#: lindvb/credits.py
+msgid "Radio station lists"
+msgstr "รายการสถานีวิทยุ"
