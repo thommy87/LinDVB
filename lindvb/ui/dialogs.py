@@ -885,14 +885,18 @@ class PrefsWindow(Gtk.Window):
                 away.append(g)
                 self._tuner_rows.append(self._tuner_block(g, prof, glob))
 
-        self._build_satip(self._tuner_section(pg, "SAT>IP"), s, net, glob)
+        self._build_satip(self._tuner_section(pg, "SAT>IP", chansort.SATIP_ICON), s, net, glob)
 
     @staticmethod
-    def _tuner_section(pg, title):
-        """A darker box with a heading that holds one kind of tuners."""
+    def _tuner_section(pg, title, icon=None):
+        """A darker box with a heading (and its symbol) that holds one kind of tuners."""
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10,
                       css_classes=["lv-tuner-section"])
-        box.append(Gtk.Label(label=title, xalign=0, css_classes=["lv-section-title"]))
+        head = Gtk.Box(spacing=6)
+        if icon:
+            head.append(Gtk.Image(icon_name=icon))
+        head.append(Gtk.Label(label=title, xalign=0, css_classes=["lv-section-title"]))
+        box.append(head)
         pg.append(box)
         return box
 
