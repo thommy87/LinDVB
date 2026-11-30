@@ -73,8 +73,8 @@ def dish(scale=1.0, dx=0.0, dy=0.0, stand=True):
     # drawn with the rim horizontal, the bowl hanging below, then turned
     e = Point(0, 0).buffer(1, 96)
     bowl = affinity.scale(e, 6.0, 4.0).intersection(box(-7, 0, 7, 5))   # filled bowl
-    arm = line([(0, 0.5), (0, -5.6)], w=1.1)
-    lnb = rbox(-1.1, -7.2, 1.1, -5.0, 0.45)
+    arm = line([(0, 0.5), (0, -4.2)], w=0.9)              # short, thin arm
+    lnb = Point(0, -4.6).buffer(0.85, 24)                 # small LNB head
     g = unary_union([bowl, arm, lnb])
     g = affinity.rotate(g, 40, origin=(0, 0))          # rim from lower right to upper left
     g = affinity.translate(g, 8.4, 7.6)
@@ -107,14 +107,12 @@ def cable():
 
 
 def iptv():
-    """Network: a computer on top, the cable down to a bus with two below."""
-    parts = [frame(5.0, 0.6, 11.0, 5.4, 0.8)]
-    parts.append(line([(8, 5.4), (8, 10.4)]))
-    parts.append(line([(2.6, 8.6), (13.4, 8.6)]))
-    parts.append(line([(2.6, 8.6 - 0.65), (2.6, 10.4)]))
-    parts.append(line([(13.4, 8.6 - 0.65), (13.4, 10.4)]))
-    for x in (0.4, 5.6, 10.8):
-        parts.append(rbox(x, 10.4, x + 4.8, 15.4, 0.8))
+    """Internet TV: the waves of the earlier (Wi-Fi like) symbol, drawn as the
+    other source symbols: a point with three arcs above it."""
+    cx, cy = 8.0, 14.2
+    parts = [Point(cx, cy).buffer(1.45, 32)]
+    for r in (4.6, 8.4, 12.2):
+        parts.append(line(arc(cx, cy, r, 232, 308, 48), cap="round", join="round"))
     return unary_union(parts)
 
 
@@ -160,7 +158,7 @@ ICONS = {
     "terrestrial": (terrestrial, "terrestrial reception (DVB-T/T2, ISDB-T, ATSC, DTMB): a 1960s roof antenna"),
     "satellite": (satellite, "satellite reception (DVB-S/S2, ISDB-S): a dish with its LNB"),
     "cable": (cable, "cable reception (DVB-C, ATSC cable / QAM): a coax plug on its cable"),
-    "iptv": (iptv, "internet TV / IPTV: a network"),
+    "iptv": (iptv, "internet TV / IPTV: waves, after the earlier Wi-Fi like symbol"),
     "tvheadend": (tvheadend, "a Tvheadend server: two rack units with an antenna"),
     "xtream": (xtream, "an Xtream Codes provider: a cloud with a play button"),
     "satip": (satip, "SAT>IP: a dish standing on the network"),
