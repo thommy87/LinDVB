@@ -1266,19 +1266,18 @@ void main() {
 WORLD = PRELUDE + """
 uniform sampler2D u_map;
 uniform vec4 u_geo;          // map offset x, top y, width, height
-uniform vec4 u_ray[18];      // x, y, angle, half width
-uniform vec4 u_rlen[18];     // length, alpha, where the light starts, has faded to 40 % (0..1 of it)
-uniform float u_halo_reach;  // in inner radii
+uniform int u_rays;
+uniform vec4 u_ray[28];      // x, y, angle, half width
+uniform vec4 u_rlen[28];     // length, alpha, where the light starts, has faded to 45 % (0..1 of it)
 uniform vec4 u_halo;         // x, y, inner radius, alpha
 uniform vec3 u_vig;          // inner radius, outer radius, strength
-uniform vec4 u_layers[2];    // width factor, share of the light
 const float PI = 3.14159265;
-float stops(float t, vec4 l) {
-    float peak = min(0.95, l.z + 0.06);
+float along(float t, vec4 l) {
+    float peak = min(0.95, l.z + (1.0 - l.z) * 0.15);
     if (t <= l.z || t >= 1.0) return 0.0;
-    if (t < peak) return (t - l.z) / (peak - l.z);
-    if (t < l.w) return mix(1.0, 0.4, (t - peak) / (l.w - peak));
-    return mix(0.4, 0.0, (t - l.w) / (1.0 - l.w));
+    if (t < peak) { float u = (t - l.z) / (peak - l.z); return u * u * (3.0 - 2.0 * u); }
+    if (t < l.w) return mix(1.0, 0.45, (t - peak) / (l.w - peak));
+    return mix(0.45, 0.0, (t - l.w) / (1.0 - l.w));
 }
 void main() {
     vec2 px = v_uv * u_res;
@@ -1286,21 +1285,21 @@ void main() {
     vec3 col = texture(u_map, m).bgr;
     float hd = length(px - u_halo.xy) / u_halo.z;
     float light = 0.0;
-    if (hd > 0.95 && hd < u_halo_reach) {
-        float t = (hd - 0.95) / (u_halo_reach - 0.95);
-        light += u_halo.w * (t < 0.08 ? t / 0.08 : 1.0 - (t - 0.08) / 0.92);
+    if (hd > 0.9 && hd < 1.7) {
+        float t = (hd - 0.9) / 0.8;
+        light += u_halo.w * (t < 0.25 ? t / 0.25 : 1.0 - (t - 0.25) / 0.75);
     }
-    for (int i = 0; i < 18; i++) {
+    for (int i = 0; i < 28; i++) {
+        if (i >= u_rays) break;
         vec4 r = u_ray[i];
         vec2 q = px - r.xy;
         float d = max(1.0, length(q));
-        float f = stops(d / u_rlen[i].x, u_rlen[i]) * u_rlen[i].y;
+        float f = along(d / u_rlen[i].x, u_rlen[i]) * u_rlen[i].y;
         if (f <= 0.0) continue;
-        float da = abs(mod(atan(q.y, q.x) - r.z + PI, 2.0 * PI) - PI);
-        for (int k = 0; k < 2; k++)
-            light += f * u_layers[k].y * clamp((r.w * u_layers[k].x - da) * d + 0.5, 0.0, 1.0);
+        float da = abs(mod(atan(q.y, q.x) - r.z + PI, 2.0 * PI) - PI) / r.w;
+        light += f * exp(-1.6 * da * da);   // a soft, bell-shaped cross-section
     }
-    col += light;
+    col += light;                            // bright rays burn out to white
     float v = clamp((length(px - u_res * 0.5) - u_vig.x) / (u_vig.y - u_vig.x), 0.0, 1.0);
     col *= 1.0 - u_vig.z * v;
     fragColor = vec4(min(col, 1.0) + dither(), 1.0);
@@ -2126,16 +2125,15 @@ class WorldClockRenderer(Renderer):
         ctx.gl.bind_texture(0, self.map_tex)
         prog.set_int("u_map", 0)
         prog.set("u_geo", offset, top, mw, mh)
-        prog.set_array("u_ray", [v for x, y, ang, half, *_r in rays for v in (x, y, ang, half)], 4)
-        rlen = []
-        for *_r, length, alpha, start in rays:
-            s0, _s1, s2 = st.ray_stops(start, length)
-            rlen += [length, alpha, s0, s2]
-        prog.set_array("u_rlen", rlen, 4)
-        x, y, start = rays[0][0], rays[0][1], rays[0][6]
-        prog.set("u_halo_reach", 1.6)
-        prog.set("u_halo", x, y, start, 0.25 + 0.35 * st.level)
-        prog.set_array("u_layers", [v for layer in st.RAY_LAYERS for v in (*layer, 0.0, 0.0)], 4)
+        prog.set_int("u_rays", len(rays))
+        if rays:
+            prog.set_array("u_ray", [v for x, y, ang, half, *_r in rays for v in (x, y, ang, half)], 4)
+            rlen = []
+            for *_r, length, alpha, start in rays:
+                s0, _s1, s2 = st.ray_stops(start, length)
+                rlen += [length, alpha, s0, s2]
+            prog.set_array("u_rlen", rlen, 4)
+        prog.set("u_halo", w / 2, h / 2, st.dial_radius(w, h) * st.GAP, 0.12 + 0.25 * st.level)
         prog.set("u_vig", min(w, h) * 0.45, math.hypot(w, h) * 0.6, 0.6)
         ctx.fullscreen(prog)
         hands = st.hands()

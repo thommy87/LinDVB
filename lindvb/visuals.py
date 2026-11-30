@@ -1767,8 +1767,11 @@ class WorldClock(StationClock):
     SEA, LAND, LIGHT, SHADE = (0.10, 0.10, 0.11), (0.66, 0.66, 0.65), (0.93, 0.93, 0.91), (0.03, 0.03, 0.035)
     DIAL = (0.075, 0.075, 0.08)
     TURN = 300.0          # seconds for the map to go round once
-    RAYS = 9              # on each side
-    RAY_LAYERS = ((1.6, 0.35), (0.7, 0.55))   # width factor, share of the light
+    RAYS = 14             # on each side
+    # a ray in cairo: soft layers, wide and faint to narrow and bright, adding up
+    # to a bell-shaped cross-section (the shader draws the bell itself)
+    RAY_LAYERS = tuple((2.4 - 0.3 * i, 0.125) for i in range(8))
+    GAP = 1.12            # where the rays start, in clock radii
     ZOOM = 1.85           # map height in screen heights
     WANDER = 90.0         # seconds for the map to wander up and down once
     SHADOW = 0.6          # under the marks and hands, so they read on the map
@@ -1780,7 +1783,16 @@ class WorldClock(StationClock):
         self.scroll = 0.0         # map widths the map has turned
         self.level = 0.0
         self.drift = 0.0
+        self.alive = 0.0          # 0 in silence, 1 with music
+        rnd = self._rnd = random.Random(7)
+        # every ray: [angle in the fan, width, two speeds, two phases, lit]
+        self.beams = [self._beam(rnd, rnd.uniform(-1, 1)) for _ in range(2 * self.RAYS)]
         self._map = None
+
+    @staticmethod
+    def _beam(rnd, where):
+        return [where * 0.8, rnd.uniform(0.012, 0.05), rnd.uniform(0.25, 0.7), rnd.uniform(0.6, 1.5),
+                rnd.uniform(0, TAU), rnd.uniform(0, TAU), False]
 
     def params(self, f, w, h):
         """Advance the state; returns the map offset x and top y and its size
@@ -1797,19 +1809,32 @@ class WorldClock(StationClock):
         # the map wanders slowly up and down
         top = (h - mh) / 2 + (mh - h) / 2 * 0.7 * math.sin(self.drift * TAU / self.WANDER)
         cx, cy = w / 2, h / 2
-        start = self.dial_radius(w, h) * 0.98
+        start = self.dial_radius(w, h) * self.GAP
         reach = math.hypot(w, h) / 2
+        self.alive += ((0.0 if f.silent else 1.0) - self.alive) * min(1.0, f.dt * 1.5)
         rays = []
-        for side in (-1, 1):
-            for i in range(self.RAYS):
-                t = i / (self.RAYS - 1)
-                m = (0.05 + 0.40 * t) if side < 0 else (0.55 + 0.40 * t)
-                v = self.spectrum.at(m)
-                ang = (math.pi if side < 0 else 0.0) + (t - 0.5) * 1.3 * -side
-                ang += 0.04 * math.sin(self.shimmer * (0.7 + 0.13 * i) + i * 1.7)
-                flick = 0.8 + 0.2 * math.sin(self.shimmer * (2.0 + 0.31 * i) + i)
-                alpha = (0.22 + 0.7 * v) * flick
-                rays.append((cx, cy, ang, 0.035 + 0.02 * v, reach * (0.75 + 0.35 * v), alpha, start))
+        for k, beam in enumerate(self.beams):
+            side = -1 if k < self.RAYS else 1
+            t = (k % self.RAYS) / (self.RAYS - 1)
+            m = (0.05 + 0.40 * t) if side < 0 else (0.55 + 0.40 * t)
+            v = self.spectrum.at(m)
+            where, width, f1, f2, p1, p2, lit = beam
+            # each ray comes and goes on its own: dark for a while, then it
+            # brightens, sometimes to burnt-out white, and fades again
+            n = 0.6 * math.sin(self.shimmer * f1 + p1) + 0.4 * math.sin(self.shimmer * f2 * 1.7 + p2)
+            env = min(1.0, max(0.0, (n + 0.25) / 1.0)) ** 1.5
+            if env <= 0.0 and lit:           # gone: it comes back somewhere else
+                beam[:] = self._beam(self._rnd, self._rnd.uniform(-1, 1))
+                beam[4], beam[5] = p1, p2
+                where, width = beam[0], beam[1]
+            beam[6] = env > 0.0
+            alpha = env * (0.6 + 2.0 * v) * self.alive
+            if alpha <= 0.002:
+                continue
+            ang = (math.pi if side < 0 else 0.0) + where * -side
+            ang += 0.03 * math.sin(self.shimmer * 0.4 + p1)
+            half = width * (0.8 + 0.6 * v)
+            rays.append((cx, cy, ang, half, reach * (0.85 + 0.35 * v + 0.25 * env), alpha, start))
         # Europe and Africa in the middle at the start, then the map turns to the right
         return self.scroll * mw + w / 2 - mw / 2, top, (mw, mh), rays
 
@@ -1884,29 +1909,29 @@ class WorldClock(StationClock):
     def ray_stops(start, length):
         """Where the light of a ray starts, peaks and fades, 0..1 of its length."""
         s = min(0.9, start / length)
-        return s, min(0.95, s + 0.06), min(0.97, s + (1 - s) * 0.45)
+        return s, min(0.95, s + (1 - s) * 0.15), min(0.97, s + (1 - s) * 0.45)
 
     @classmethod
-    def draw_rays(cls, cr, rays, level):
+    def draw_rays(cls, cr, rays, level, w, h):
         cr.save()
         cr.set_operator(cairo.OPERATOR_ADD)
-        x, y, start = rays[0][0], rays[0][1], rays[0][6]
-        # a halo around the clock, where the rays come from
-        g = cairo.RadialGradient(x, y, start * 0.95, x, y, start * 1.6)
+        x, y = w / 2, h / 2
+        start = cls.dial_radius(w, h) * cls.GAP
+        # a faint glow a little away from the clock, where the rays come from
+        g = cairo.RadialGradient(x, y, start * 0.9, x, y, start * 1.7)
         g.add_color_stop_rgba(0, 1, 1, 1, 0.0)
-        g.add_color_stop_rgba(0.08, 1, 1, 1, 0.25 + 0.35 * level)
+        g.add_color_stop_rgba(0.25, 1, 1, 1, 0.12 + 0.25 * level)
         g.add_color_stop_rgba(1, 1, 1, 1, 0.0)
         cr.set_source(g)
-        cr.arc(x, y, start * 1.6, 0, TAU)
+        cr.arc(x, y, start * 1.7, 0, TAU)
         cr.fill()
         for x, y, ang, half, length, alpha, start in rays:
             s0, s1, s2 = cls.ray_stops(start, length)
-            # each ray as soft layers: wide and faint, narrow and bright
             for spread, part in cls.RAY_LAYERS:
                 g = cairo.RadialGradient(x, y, 0, x, y, length)
                 g.add_color_stop_rgba(s0, 1, 1, 1, 0.0)
-                g.add_color_stop_rgba(s1, 1, 1, 1, alpha * part)
-                g.add_color_stop_rgba(s2, 1, 1, 1, alpha * part * 0.4)
+                g.add_color_stop_rgba(s1, 1, 1, 1, min(1.0, alpha * part))
+                g.add_color_stop_rgba(s2, 1, 1, 1, min(1.0, alpha * part * 0.45))
                 g.add_color_stop_rgba(1, 1, 1, 1, 0.0)
                 cr.set_source(g)
                 cr.move_to(x, y)
@@ -1916,7 +1941,8 @@ class WorldClock(StationClock):
         cr.restore()
 
     # -- the dial ---------------------------------------------------------------------
-    def dial_radius(self, w, h):
+    @staticmethod
+    def dial_radius(w, h):
         return min(h * 0.41, w * 0.45)
 
     def face(self, cr, w, h, text=""):
@@ -2016,7 +2042,7 @@ class WorldClock(StationClock):
     def draw(self, cr, w, h, f):
         offset, top, size, rays = self.params(f, w, h)
         self.draw_map(cr, w, h, offset, top, size)
-        self.draw_rays(cr, rays, self.level)
+        self.draw_rays(cr, rays, self.level, w, h)
         self.vignette(cr, w, h)
         self.face(cr, w, h, f.caption)
         self.draw_hands(cr, w, h, *self.hands())
