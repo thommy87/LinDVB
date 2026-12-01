@@ -1889,32 +1889,32 @@ msgstr "Lichtbänder (modern)"
 msgid "Pulsar (modern)"
 msgstr "Pulsar (modern)"
 
-msgid "Supernova (modern)"
-msgstr "Supernova (modern)"
+msgid "Supernova (opus)"
+msgstr "Supernova (opus)"
 
-msgid "Occasus solis (modern)"
-msgstr "Occasus solis (modern)"
+msgid "Occasus solis (opus)"
+msgstr "Occasus solis (opus)"
 
-msgid "Aurora borealis (modern)"
-msgstr "Aurora borealis (modern)"
+msgid "Aurora borealis (opus)"
+msgstr "Aurora borealis (opus)"
 
-msgid "Op art (1960s)"
-msgstr "Op-Art (1960er)"
+msgid "Op art (futura)"
+msgstr "Op-Art (futura)"
 
-msgid "Radio tower (1960s)"
-msgstr "Funkturm (1960er)"
+msgid "Radio tower (futura)"
+msgstr "Funkturm (futura)"
 
-msgid "Station clock (1960s)"
-msgstr "Senderuhr (1960er)"
+msgid "Station clock (futura)"
+msgstr "Senderuhr (futura)"
 
-msgid "World clock (1960s)"
-msgstr "Weltuhr (1960er)"
+msgid "World clock (futura)"
+msgstr "Weltuhr (futura)"
 
-msgid "Spirograph (1970s)"
-msgstr "Spirograph (1970er)"
+msgid "Spirograph (futura)"
+msgstr "Spirograph (futura)"
 
-msgid "Stripe fan (1970s)"
-msgstr "Streifenfächer (1970er)"
+msgid "Stripe fan (futura)"
+msgstr "Streifenfächer (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"

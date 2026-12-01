@@ -68,9 +68,23 @@ def _rounded(cr, x, y, w, h, r):
 class Style:
     id = ""
     label = ""
+    # the style draws the station name itself even when the now-playing
+    # overlay shows the logo or the song
+    keeps_caption = False
 
     def draw(self, cr, w, h, frame):
         raise NotImplementedError
+
+    def overlay_layout(self, w, h):
+        """Where the now-playing overlay puts its parts on this style, or None
+        for the usual places: a dict that may hold "logo" and "cover" as
+        (x, y, size) squares, "text" as (centre x, top y, width) for centred
+        song lines (with "align": "right", x is their right edge), "station"
+        to name the station above them, "text_scale" for their size and "ink"
+        (r, g, b) for dark text without a shadow, "backdrop" (x, y, radius)
+        for a soft dark disc behind them. Parts left out keep their usual
+        place."""
+        return None
 
 
 class Blank(Style):
@@ -859,7 +873,7 @@ class Supernova(_Scene):
     from the music of their birth, the spectrum sets their brightness around
     the star (bass at the top, treble at the bottom), the beat makes the
     core flare."""
-    id, label = "supernova", "Supernova (modern)"
+    id, label = "supernova", "Supernova (opus)"
 
     PACE = 0.10
     FADE_OUT = 10.0
@@ -965,7 +979,7 @@ class OccasusSolis(_Scene):
     it is loud and with a push on every beat; when the music stops no new
     clouds form, the ones there dissolve, the rays fade away and the sun
     slowly sets."""
-    id, label = "sunset", "Occasus solis (modern)"
+    id, label = "sunset", "Occasus solis (opus)"
 
     PACE = 0.40
     COLUMNS = 32          # cloud columns across the screen, as in the shader
@@ -1090,7 +1104,7 @@ class AuroraBorealis(_Scene):
     rays and the beat makes it flare. Nothing moves in silence; when the
     music stops the aurora fades away, the stars dim and the mountains sink
     until only the deep blue night sky with a few stars is left."""
-    id, label = "aurora", "Aurora borealis (modern)"
+    id, label = "aurora", "Aurora borealis (opus)"
 
     PACE = 0.40
     RIDGE = 48            # height points of the mountains, as in the shader
@@ -1269,7 +1283,7 @@ class OpArt(Style):
     rings swell with their own part of the spectrum. A second set of thin
     rings drifts against them for the moiré, and the checkered disc in the
     middle turns with the beat. In silence everything stands still."""
-    id, label = "opart", "Op art (1960s)"
+    id, label = "opart", "Op art (futura)"
 
     CREAM, INK = rgb("#F2E8D0"), rgb("#1B1A1A")
     COLOURS = (rgb("#E4572E"), rgb("#F3A712"), rgb("#2A7F7A"), rgb("#C8553D"), rgb("#F3A712"), rgb("#2A7F7A"))
@@ -1396,7 +1410,7 @@ class RadioTower(Style):
     breathe with bass and mids, small stars twinkle with the treble and the
     warning light on the mast flashes on the beat. In silence no new waves
     go out."""
-    id, label = "tower", "Radio tower (1960s)"
+    id, label = "tower", "Radio tower (futura)"
 
     ORANGE, TEAL, MUSTARD = rgb("#D8622C"), rgb("#3F9AA6"), rgb("#E6B23A")
     RED, INK, CREAM = rgb("#C23B22"), rgb("#141210"), rgb("#F6EBD4")
@@ -1454,6 +1468,39 @@ class RadioTower(Style):
                 stars.append((x, y, h * 0.008 * (1 + a), min(1.0, a)))
         return fields, waves, stars
 
+    def overlay_layout(self, w, h):
+        """Inside the mustard field at the top right: the station logo small at
+        its top left, the album cover large in its middle and the song lines
+        centred below, in ink."""
+        fx, fy, fr = w * 0.80, h * 0.12, h * 0.48
+        cover = h * 0.25
+        block = cover + h * 0.13              # the cover, a gap and about three lines
+        # centred in the part of the field on the screen
+        mid_y = (max(0.0, fy - fr) + fy + fr) / 2
+        half = math.sqrt(max(0.0, fr * fr - (mid_y - fy) ** 2))
+        mid_x = (max(0.0, fx - half) + min(w, fx + half)) / 2
+        top = mid_y - block / 2
+        logo = h * 0.085
+        return {"logo": (*self._orange_spot(w, h, logo), logo),
+                "cover": (mid_x - cover / 2, top, cover),
+                "text": (mid_x, top + cover + h * 0.02, fr * 1.15),
+                "text_scale": 0.62, "ink": self.INK}
+
+    def _orange_spot(self, w, h, size):
+        """Top left corner of a ``size`` square centred in the open orange
+        space between the three colour fields, above the skyline."""
+        tx, ty = self.tip(w, h)
+        circles = ((tx, ty, h * 0.52), (w * 0.80, h * 0.12, h * 0.48), (w * 0.62, h * 1.25, h * 0.55))
+        best, spot = -1e9, (w * 0.6, h * 0.5)
+        for i in range(1, 60):
+            for j in range(1, 40):
+                x, y = w * i / 60, h * 0.7 * j / 40
+                room = min(min(math.hypot(x - cx, y - cy) - r for cx, cy, r in circles),
+                           x, w - x, y, h * 0.7 - y)
+                if room > best:
+                    best, spot = room, (x, y)
+        return spot[0] - size / 2, spot[1] - size / 2
+
     def tip(self, w, h):
         return w * self.TIP[0], h * self.TIP[1]
 
@@ -1506,11 +1553,11 @@ class RadioTower(Style):
             cr.line_to(tx + half(y1), y1)
             y = y1
         cr.stroke()
-        # the platform halfway up and the deck near the top
-        for frac, wide, tall in ((0.40, 2.6, 0.022), (0.06, 3.2, 0.03)):
+        # the deck halfway up and a shorter, thinner one near the top
+        deck, tall = half_top * 7.04, h * 0.03
+        for frac, hw, th in ((0.40, deck, tall), (0.06, deck * 2 / 3, tall * 0.6)):
             y = mast_y + (base_y - mast_y) * frac
-            hw = half(y) * wide if frac > 0.1 else half_top * wide * 2.2
-            cr.rectangle(tx - hw, y - h * tall / 2, 2 * hw, h * tall)
+            cr.rectangle(tx - hw, y - th / 2, 2 * hw, th)
             cr.fill()
         # the aerial mast
         cr.set_line_width(lw * 2.2)
@@ -1612,7 +1659,7 @@ class StationClock(Style):
     a long minute hand and a needle-thin second hand with a round
     counterweight, slightly soft as on a tube screen. It shows the system
     time and does not react to the music."""
-    id, label = "clock", "Station clock (1960s)"
+    id, label = "clock", "Station clock (futura)"
 
     WHITE = (0.93, 0.93, 0.90)
 
@@ -1684,8 +1731,22 @@ class StationClock(Style):
                 cr.close_path()
             self._soft(cr, path)
         if text:
-            # small, between the centre and six o'clock, where it covers no bar
-            caption(cr, w, h, text, size=max(11.0, h * 0.035), alpha=0.45, y=cy + inner[1] * 0.6)
+            # small, below the second hand's counterweight and above six o'clock
+            caption(cr, w, h, text, size=max(11.0, h * 0.035), alpha=0.45, y=self.caption_y(w, h))
+
+    keeps_caption = True
+
+    @staticmethod
+    def caption_y(w, h):
+        return h / 2 + min(w, h) * 0.235
+
+    def overlay_layout(self, w, h):
+        """The station logo small under the station name, clear of the bar
+        at six o'clock."""
+        _outer, inner, _width = self.frames(w, h)
+        top = self.caption_y(w, h) + max(11.0, h * 0.035) * 0.8
+        size = max(16.0, min(h * 0.07, h / 2 + inner[1] - top - min(w, h) * 0.012))
+        return {"logo": (w / 2 - size / 2, top, size)}
 
     def draw_hands(self, cr, w, h, hours, minutes, seconds):
         cx, cy = w / 2, h / 2
@@ -1762,7 +1823,11 @@ class WorldClock(StationClock):
     each ray a part of the spectrum (bass on the left, treble on the right),
     brighter and longer the louder it is; they shimmer only while music
     plays."""
-    id, label = "worldclock", "World clock (1960s)"
+    id, label = "worldclock", "World clock (futura)"
+    keeps_caption = False
+
+    def overlay_layout(self, w, h):
+        return None
 
     SEA, LAND, LIGHT, SHADE = (0.10, 0.10, 0.11), (0.66, 0.66, 0.65), (0.93, 0.93, 0.91), (0.03, 0.03, 0.035)
     DIAL = (0.075, 0.075, 0.08)
@@ -2048,25 +2113,67 @@ class WorldClock(StationClock):
         self.draw_hands(cr, w, h, *self.hands())
 
 
+def spiro_point(kind, r, d, t):
+    """A point of the spirograph pattern ``kind`` at angle ``t``, inside the
+    unit circle; ``r`` is the gear's radius and ``d`` the pen's distance from
+    its centre, both in ring radii."""
+    if kind == "loops":           # the pen beyond the gear's rim: little loops
+        d = r * (1.3 + 0.9 * d / max(r, 1e-3))
+        kind = "hypo"
+    if kind == "hypo":            # a gear rolling inside the ring: flowers
+        k = (1 - r) / r
+        x = (1 - r) * math.cos(t) + d * math.cos(k * t)
+        y = (1 - r) * math.sin(t) - d * math.sin(k * t)
+        return x / (1 - r + d), y / (1 - r + d)
+    if kind == "epi":             # a gear rolling outside: petals pointing out
+        k = (1 + r) / r
+        x = (1 + r) * math.cos(t) - d * math.cos(k * t)
+        y = (1 + r) * math.sin(t) - d * math.sin(k * t)
+        return x / (1 + r + d), y / (1 + r + d)
+    if kind == "rose":            # a rose of petals round the centre
+        n = max(3, round(1 / r))
+        k = 0.35 + 0.65 * min(1.0, d / r)
+        rho = (1 - k) + k * abs(math.cos(n * t / 2))
+        return rho * math.cos(t), rho * math.sin(t)
+    # "wheels": three wheels turning on each other, n-fold symmetric
+    n = max(3, round(1 / r) % 9 + 3)
+    a, b = 0.22 * d / r, 0.3
+    x = math.cos(t) + a * math.cos((1 + n) * t) - b * math.sin((1 - 2 * n) * t)
+    y = math.sin(t) + a * math.sin((1 + n) * t) + b * math.cos((1 - 2 * n) * t)
+    return x / (1 + a + b), y / (1 + a + b)
+
+
 class Spirograph(Style):
-    """The drawing toy of the 1970s: three pens roll their gears inside a
-    toothed ring and draw glowing loops in orange, pink and turquoise on a
-    dark aubergine ground. Each pen belongs to a band (bass, mids, treble):
-    its loudness sets how fast the gear rolls and how far out the pen sits,
-    where the energy lies within its band slowly changes the gear, so the
-    flowers morph with the music. Old lines fade, a beat makes the pens
-    flare, in silence the pens stop."""
-    id, label = "spiro", "Spirograph (1970s)"
+    """The drawing toy of the 1970s: three pens draw glowing lines in orange,
+    pink and turquoise on a dark aubergine ground inside a toothed ring.
+    Each pen belongs to a band (bass, mids, treble): its loudness sets how
+    fast the pen moves and how far out it sits, where the energy lies within
+    the band slowly changes the gear. After a while the figure changes into
+    another one, flowing over: free figures that morph with the music take
+    turns with symmetric ones that close neatly (flowers, loops, petals
+    pointing out, roses, wheels on wheels). Left and right, mirrored, small
+    spirographs take turns with large halves at the edges. Old lines fade,
+    a beat makes the pens flare, in silence the pens stop."""
+    id, label = "spiro", "Spirograph (futura)"
 
     BG = (rgb("#2A1530"), rgb("#0E0611"))
     PENS = (rgb("#FF8A3D"), rgb("#FF5E8A"), rgb("#3FD6C6"))
     FRESH = (rgb("#FFC84A"), rgb("#FFB0C8"), rgb("#B6F0A0"))   # the newest part of each line
     BANDS = ((0.0, 0.2), (0.2, 0.55), (0.55, 1.0))
-    TRAIL = 2600          # points per line
-    STEP = 0.03           # angle between points
-    CHUNK = 40            # points drawn with one colour and alpha
+    TRAIL = 3900          # points per line
+    SIDE_TRAIL = 2600
+    STEP = 0.02           # angle between points
+    CHUNK = 40            # points drawn with one colour and alpha (cairo)
+    KINDS = ("hypo", "loops", "epi", "wheels", "rose")
+    # symmetric figures: gears whose size divides the ring, so the lines close
+    SYMMETRIC = (("hypo", 2 / 7), ("hypo", 3 / 8), ("loops", 1 / 6), ("loops", 1 / 8), ("epi", 1 / 5),
+                 ("epi", 2 / 9), ("rose", 1 / 6), ("wheels", 1 / 5))
+    CHANGE = 60.0         # seconds of music between two figures in the middle
+    MORPH = 6.0           # seconds the middle takes to flow into the next figure
+    SIDE_TURN = 75.0      # seconds between small pairs and halves at the edges
+    SIDE_FADE = 3.0
 
-    def __init__(self):
+    def __init__(self, seed=4):
         self.spectrum = _Spectrum(rise=6.0, fall=1.5, blur=3)
         self.energy = [0.0, 0.0, 0.0]
         self.pulse = 0.0
@@ -2076,15 +2183,83 @@ class Spirograph(Style):
         self.offset = [0.6, 0.6, 0.6]
         self.trails = [[], [], []]       # newest first, in units of the ring radius
         self.turn = 0.0
+        self.rnd = random.Random(seed)
+        self.kind = ["hypo"] * 3
+        self.prev = ["hypo"] * 3
+        self.fixed = None                # (kind, ratio) while a symmetric figure is drawn
+        self.mix = 1.0
+        self.clock = 0.0                 # seconds of music
+        self.next_change = self.CHANGE
+        self.sides = []
+        self.side_mode = "pairs"
+        self.next_turn = self.SIDE_TURN
+        self.next_side = 6.0
 
     def point(self, k, t):
-        """Pen ``k`` at gear angle ``t``, in units of the ring radius."""
+        """Pen ``k`` at angle ``t``, in units of the ring radius."""
         r = self.ratio[k]
         d = r * self.offset[k]
-        x = (1 - r) * math.cos(t) + d * math.cos((1 - r) / r * t)
-        y = (1 - r) * math.sin(t) - d * math.sin((1 - r) / r * t)
+        x, y = spiro_point(self.kind[k], r, d, t)
+        if self.mix < 1:
+            px, py = spiro_point(self.prev[k], r, d, t)
+            m = self.mix * self.mix * (3 - 2 * self.mix)
+            x, y = px + (x - px) * m, py + (y - py) * m
         c, s = math.cos(self.turn + k * 2.1), math.sin(self.turn + k * 2.1)
         return x * c - y * s, x * s + y * c
+
+    def _figure(self, f):
+        """Now and then the middle flows into another figure."""
+        if self.clock < self.next_change:
+            return
+        self.next_change += self.CHANGE
+        self.prev = list(self.kind)
+        if self.fixed is None and self.rnd.random() < 0.6:
+            self.fixed = self.rnd.choice(self.SYMMETRIC)
+            new = self.fixed[0]
+        else:
+            self.fixed = None
+            new = self.rnd.choice([k for k in self.KINDS if k != self.kind[0]])
+        self.kind, self.mix = [new] * 3, 0.0
+
+    def _sides(self, f):
+        """Mirrored figures left and right: two small pairs or one big half at
+        each edge, taking turns."""
+        if self.clock >= self.next_turn:
+            self.next_turn += self.SIDE_TURN
+            self.side_mode = "halves" if self.side_mode == "pairs" else "pairs"
+            for s in self.sides:
+                s["life"] = min(s["life"], s["age"] + self.SIDE_FADE)
+            self.next_side = self.clock + self.SIDE_FADE
+        mine = [s for s in self.sides if s["mode"] == self.side_mode]
+        if self.clock >= self.next_side and len(mine) < (2 if self.side_mode == "pairs" else 1):
+            self.next_side = self.clock + 8.0
+            if self.side_mode == "halves":
+                # a big, dense figure with many lobes that slowly fills
+                kind, ratio = self.rnd.choice(("hypo", "loops", "epi")), self.rnd.uniform(0.12, 0.19)
+                subs = (0.3, 0.65, 1.0)
+            else:
+                kind, ratio = self.rnd.choice(self.SYMMETRIC) if self.rnd.random() < 0.7 else \
+                    (self.rnd.choice(self.KINDS), self.rnd.uniform(0.18, 0.32))
+                subs = (None,)
+            self.sides.append({"kind": kind, "ratio": ratio, "angle": 0.0, "subs": subs,
+                               "trails": [[] for _ in subs], "age": 0.0, "life": 1e9,
+                               "pen": (len(mine) + 1 + (self.side_mode == "halves")) % 3,
+                               "slot": len(mine), "mode": self.side_mode})
+        for s in self.sides:
+            s["age"] += f.dt
+            if f.silent:
+                continue
+            e = self.energy[s["pen"]]
+            a0 = s["angle"]
+            s["angle"] += f.dt * (1.5 + 8.0 * e + 3.0 * self.pulse)
+            steps = max(1, min(400, int((s["angle"] - a0) / self.STEP)))
+            r = s["ratio"]
+            for n, (sub, trail) in enumerate(zip(s["subs"], s["trails"])):
+                d = r * (sub + 0.15 * e if sub else 0.6 + 0.4 * e)
+                trail[:0] = [spiro_point(s["kind"], r, d, a0 + n * 0.7 + (s["angle"] - a0) * i / steps)
+                             for i in range(steps, 0, -1)]
+                del trail[self.SIDE_TRAIL:]
+        self.sides = [s for s in self.sides if s["age"] < s["life"]]
 
     def params(self, f):
         """Advance the pens and add the points they drew since the last frame."""
@@ -2092,13 +2267,22 @@ class Spirograph(Style):
         _ease(self.energy, f, 4)
         level = sum(self.energy) / 3
         self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 8)
+        if not f.silent:
+            self.clock += f.dt
+        self._figure(f)
+        self.mix = min(1.0, self.mix + f.dt / self.MORPH)
         for k, (lo, hi) in enumerate(self.BANDS):
             e = self.energy[k]
-            seg = [self.spectrum.at(lo + (hi - lo) * i / 8) for i in range(9)]
-            centroid = sum(i * v for i, v in enumerate(seg)) / max(1e-3, sum(seg)) / 8
-            target = 0.10 + 0.15 * centroid + 0.04 * k
-            self.ratio[k] += (target - self.ratio[k]) * min(1.0, f.dt * 0.15)
-            self.offset[k] += ((0.65 + 0.35 * e) - self.offset[k]) * min(1.0, f.dt * 0.6)
+            if self.fixed is not None:
+                # a symmetric figure: the gears keep their size, the pens nest
+                self.ratio[k] += (self.fixed[1] - self.ratio[k]) * min(1.0, f.dt * 2.0)
+                self.offset[k] += ((0.45 + 0.25 * k + 0.2 * e) - self.offset[k]) * min(1.0, f.dt)
+            else:
+                seg = [self.spectrum.at(lo + (hi - lo) * i / 8) for i in range(9)]
+                centroid = sum(i * v for i, v in enumerate(seg)) / max(1e-3, sum(seg)) / 8
+                target = 0.10 + 0.15 * centroid + 0.04 * k
+                self.ratio[k] += (target - self.ratio[k]) * min(1.0, f.dt * 0.15)
+                self.offset[k] += ((0.65 + 0.35 * e) - self.offset[k]) * min(1.0, f.dt * 0.6)
             if not f.silent:
                 self.angle[k] += f.dt * (1.2 + 10.0 * e + 4.0 * self.pulse)
             a, end = self.drawn[k], self.angle[k]
@@ -2108,34 +2292,66 @@ class Spirograph(Style):
                 pts[:0] = [self.point(k, a + (end - a) * i / steps) for i in range(steps, 0, -1)]
                 del pts[self.TRAIL:]
             self.drawn[k] = end
+        self._sides(f)
         if not f.silent:
             self.turn += f.dt * 0.05 * (1.0 + level)
         return level
 
-    def lines(self, R):
-        """The lines to draw: [(points in pixels relative to the centre, colour,
-        alpha of the core line, glow width factor)] in chunks, newest first."""
-        out = []
-        for k in range(3):
-            pts = self.trails[k]
-            for c0 in range(0, len(pts) - 1, self.CHUNK):
-                age = c0 / self.TRAIL
-                fade = (1 - age) ** 1.6
-                colour = _mix(self.FRESH[k], self.PENS[k], min(1.0, age * 3))
-                out.append(([(x * R, y * R) for x, y in pts[c0:c0 + self.CHUNK + 1]], colour, fade,
-                            1 + 0.8 * self.pulse * (1 - age)))
+    def strokes(self, w, h):
+        """Every line to draw: [(points in pixels, newest first, pen index,
+        the line's full length in points, opacity, width factor)]."""
+        cx, cy = w / 2, h / 2
+        R = min(w, h) * 0.44
+        out = [([(cx + x * R, cy + y * R) for x, y in pts], k, self.TRAIL, 1.0, 1.0)
+               for k, pts in enumerate(self.trails)]
+        for s in self.sides:
+            x0, rs, ys, a = self.side_geometry(s, w, h, R)
+            if a <= 0.0:
+                continue
+            for n, pts in enumerate(s["trails"]):
+                for side in (-1, 1):
+                    for y0 in ys:
+                        # mirrored: the left one is the right one flipped
+                        out.append(([(cx + side * (x0 + x * rs), cy + y0 + y * rs) for x, y in pts],
+                                    (s["pen"] + n) % 3, self.SIDE_TRAIL, a, 0.8))
         return out
+
+    def side_geometry(self, s, w, h, R):
+        """Centre distance from the middle (the right one; the left one
+        mirrors it), radius, centre heights and opacity of a side figure."""
+        a = max(0.0, min(1.0, s["age"] / self.SIDE_FADE, (s["life"] - s["age"]) / self.SIDE_FADE))
+        room = w / 2 - R * 1.06
+        if s["mode"] == "halves":
+            return w / 2, min(R * 0.95, room * 0.92), (0.0,), a if room > R * 0.15 else 0.0
+        big = min(R * 0.42, room * 0.45)
+        x = R * 1.06 + room / 2
+        if s["slot"] == 0:
+            return x, big, (0.0,), a if big > R * 0.08 else 0.0
+        return x + big * 0.55, big * 0.48, (R * 0.78, -R * 0.78), a if big > R * 0.08 else 0.0
 
     def gears(self, R):
         """Each pen's gear: (centre x, centre y, radius, pen x, pen y), relative
-        to the centre, in pixels."""
+        to the centre, in pixels; the gear's radius is 0 where the figure is
+        not a gear rolling in the ring."""
         out = []
         for k in range(3):
-            r = R * self.ratio[k]
+            show = self.kind[k] in ("hypo", "loops") and self.mix >= 1
+            r = R * self.ratio[k] if show else 0.0
             a = self.drawn[k] + self.turn + k * 2.1
             px, py = self.trails[k][0] if self.trails[k] else self.point(k, self.drawn[k])
             out.append(((R - r) * math.cos(a), (R - r) * math.sin(a), r, px * R, py * R))
         return out
+
+    def overlay_layout(self, w, h):
+        """In the middle of the big spirograph, one centred column: the
+        station logo small, the album cover and the song lines below it."""
+        R = min(w, h) * 0.44
+        logo, cover = R * 0.13, R * 0.42
+        top = h / 2 - R * 0.47
+        return {"logo": (w / 2 - logo / 2, top, logo),
+                "cover": (w / 2 - cover / 2, top + logo + R * 0.04, cover),
+                "text": (w / 2, top + logo + cover + R * 0.08, R * 1.0), "text_scale": 0.45,
+                "backdrop": (w / 2, h / 2, R * 0.68)}
 
     def ring(self, cr, cx, cy, R):
         """The toothed ring, faint."""
@@ -2161,19 +2377,26 @@ class Spirograph(Style):
         self.ring(cr, cx, cy, R)
         cr.set_operator(cairo.OPERATOR_ADD)
         unit = max(1.0, R / 300)
-        for pts, colour, fade, flare in self.lines(R):
-            for width, alpha in ((5.0, 0.07), (1.3, 0.85)):
-                cr.set_line_width(unit * width * flare)
-                cr.set_source_rgba(*colour, alpha * fade)
-                cr.move_to(cx + pts[0][0], cy + pts[0][1])
-                for x, y in pts[1:]:
-                    cr.line_to(cx + x, cy + y)
-                cr.stroke()
+        for pts, k, count, opacity, thin in self.strokes(w, h):
+            for c0 in range(0, len(pts) - 1, self.CHUNK):
+                age = c0 / count
+                fade = (1 - age) ** 1.6 * opacity
+                colour = _mix(self.FRESH[k], self.PENS[k], min(1.0, age * 3))
+                flare = 1 + 0.8 * self.pulse * (1 - age)
+                for width, alpha in ((5.0, 0.07), (1.3, 0.85)):
+                    cr.set_line_width(unit * width * flare * thin)
+                    cr.set_source_rgba(*colour, alpha * fade)
+                    seg = pts[c0:c0 + self.CHUNK + 1]
+                    cr.move_to(*seg[0])
+                    for x, y in seg[1:]:
+                        cr.line_to(x, y)
+                    cr.stroke()
         for k, (gx, gy, r, px, py) in enumerate(self.gears(R)):
-            cr.set_source_rgba(*self.PENS[k], 0.12)
-            cr.set_line_width(max(1.0, R / 250))
-            cr.arc(cx + gx, cy + gy, r, 0, TAU)
-            cr.stroke()
+            if r > 0:
+                cr.set_source_rgba(*self.PENS[k], 0.12)
+                cr.set_line_width(max(1.0, R / 250))
+                cr.arc(cx + gx, cy + gy, r, 0, TAU)
+                cr.stroke()
             gl = cairo.RadialGradient(cx + px, cy + py, 0, cx + px, cy + py, R * 0.05)
             gl.add_color_stop_rgba(0, 1, 1, 1, 0.9)
             gl.add_color_stop_rgba(0.2, *self.FRESH[k], 0.6)
@@ -2192,11 +2415,12 @@ class StripeFan(Style):
     the left and sweeps up in a wide curve, less so below. The colours run
     from teal in the middle through mint, amber and orange to red outside.
     Every stripe is one part of the spectrum (bass outside, treble in the
-    middle): it swells with it on the left and reaches further to the right
-    the louder it is; the bass bends the curve, the mids let the bundle
+    middle) and swells with it on the left; on the right the ends of the
+    stripes are an equalizer, from the bass at the top to the treble at the
+    bottom, jumping with the music. The bass bends the curve, the mids let the bundle
     drift up and down, and bright streaks race along the stripes to their
     ends, faster the louder the music, a burst of them on every beat."""
-    id, label = "stripes", "Stripe fan (1970s)"
+    id, label = "stripes", "Stripe fan (futura)"
 
     NIGHT = rgb("#080C22")
     # outermost first; mirrored above and below the middle stripe
@@ -2215,6 +2439,8 @@ class StripeFan(Style):
         self.clock = 0.0
         self.streaks = []             # [stripe (signed, 0: middle), position 0..1, speed, length]
         self.rng = random.Random(seed)
+        # the ends of the stripes are an equalizer: quick up, a little slower down
+        self.meter = _Spectrum(rise=30.0, fall=7.0, blur=1)
 
     def params(self, f, w, h):
         """Advance the state; returns (axis, knee, stripes) with the stripes as
@@ -2223,6 +2449,7 @@ class StripeFan(Style):
         and on the left (l), how much the curve lifts them, and where they end,
         all in pixels. See :meth:`edges`."""
         self.spectrum.update(f)
+        self.meter.update(f)
         _ease(self.energy, f, 4)
         bass, mid, treble = self.energy
         level = (bass + mid + treble) / 3
@@ -2261,13 +2488,29 @@ class StripeFan(Style):
                 l_out = l_in + wide[j]
                 gain = reach[side] / total[side]
                 colour = self.COLOURS[n - k]
-                end = w * (0.95 - 0.028 * k - 0.05 * (1 - band(j)))
+                end = self.bar_end(w, j, n)
             else:
                 r_in, r_out, l_in, l_out, gain = -thin / 2, thin / 2, -wide[0] / 2, wide[0] / 2, 0.0
                 colour = self.MIDDLE
-                end = w * (0.97 - 0.04 * (1 - band(0)))
+                end = self.bar_end(w, 0, n)
             stripes.append((j, colour, side, r_in, r_out, l_in, l_out, gain, end))
         return axis, w * self.KNEE, stripes
+
+    def bar_end(self, w, j, n):
+        """Where stripe ``j`` ends: one bar of an equalizer, from the bass at
+        the top to the treble at the bottom, on the staggered ends."""
+        v = min(1.0, self.meter.at(0.04 + 0.92 * (j + n) / (2 * n)) * 1.25)
+        return w * (0.97 - 0.028 * abs(j) - 0.24 * (1 - v))
+
+    def overlay_layout(self, w, h):
+        """In the dark space at the top right, flush right: the station logo,
+        the station name, the album cover and the song lines."""
+        right = w - h * 0.045
+        logo, cover = h * 0.08, h * 0.2
+        return {"logo": (right - logo, h * 0.04, logo),
+                "cover": (right - cover, h * 0.14, cover),
+                "text": (right, h * 0.36, min(w * 0.36, h * 0.7)), "align": "right",
+                "text_scale": 0.6, "station": True}
 
     def edges(self, axis, knee, stripe, x):
         """y of the inner and the outer edge of ``stripe`` at x."""
@@ -2312,7 +2555,23 @@ class StripeFan(Style):
             g.add_color_stop_rgba(1, *hi, 0.8)
             cr.set_source(g)
             cr.fill()
-        footer(cr, w, h, f.caption)
+        self.name(cr, w, h, f.caption)
+
+    @staticmethod
+    def name(cr, w, h, text):
+        """The station name at the top right, flush right, where the
+        now-playing overlay puts its block."""
+        if not text:
+            return
+        size = max(11.0, h * 0.04)
+        cr.save()
+        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(size)
+        ext = cr.text_extents(text)
+        cr.move_to(w - h * 0.045 - ext.width - ext.x_bearing, h * 0.04 - ext.y_bearing)
+        cr.set_source_rgba(1, 1, 1, 0.7)
+        cr.show_text(text)
+        cr.restore()
 
 
 class GoomHD(Style):

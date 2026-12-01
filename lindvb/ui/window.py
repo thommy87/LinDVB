@@ -3095,8 +3095,6 @@ class MainWindow(Gtk.ApplicationWindow):
             audio_only = self.player.is_audio_only()
             name = self.get_title().removesuffix(f" – {APP_NAME}") if audio_only else ""
         self._update_nowplaying(audio_only, name)
-        if self.settings.get("vis_show_song") or self.settings.get("vis_show_logo"):
-            name = ""                   # the overlay names the station already
         vis_id = self.settings.get("visualizer", DEFAULT_STYLE)
         _label, kind, factory = self.visualizers.get(vis_id) or self.visualizers[DEFAULT_STYLE]
         # a GStreamer visualiser renders into the picture; the drawn ones overlay it
@@ -3111,6 +3109,10 @@ class MainWindow(Gtk.ApplicationWindow):
                 self.set_status(_("Visualisation failed: {e}").format(e=e))
                 self.vis.set_style(None)
             self._vis_id = vis_id
+        self.nowplaying.set_style(self.vis.style if drawn else None)
+        if (self.settings.get("vis_show_song") or self.settings.get("vis_show_logo")) \
+                and not (drawn and getattr(self.vis.style, "keeps_caption", False)):
+            name = ""                   # the overlay names the station already
         self.vis.set_caption(name)
         self.vis.set_visible(drawn)
         self.player.analyze = drawn

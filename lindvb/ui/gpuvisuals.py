@@ -2190,29 +2190,29 @@ class SpirographRenderer(Renderer):
         ctx.draw_shapes(sh.data)
         prog = ctx.program("spiro-trail", TRAIL_FRAGMENT, TRAIL_VERTEX, ("a_corner", "a_p0", "a_p1")).use()
         prog.set("u_res", w, h)
-        prog.set("u_count", st.TRAIL)
         prog.set("u_flare", 0.8 * st.pulse)
         unit = max(1.0, R / 300)
         gl.glBindVertexArray(self.vao)
         gl.glBindBuffer(G.ARRAY_BUFFER, self.buf)
         ctx.blend("add")
-        for k, pts in enumerate(st.trails):
+        for pts, k, count, opacity, thin in st.strokes(w, h):
             if len(pts) < 2:
                 continue
-            data = array("f", [v for x, y in pts for v in (cx + x * R, cy + y * R)])
+            data = array("f", [v for p in pts for v in p])
             gl.glBufferData(G.ARRAY_BUFFER, len(data) * 4, data.buffer_info()[0], G.STREAM_DRAW)
+            prog.set("u_count", count)
             prog.set("u_pen", *st.PENS[k])
             prog.set("u_fresh", *st.FRESH[k])
             for width, alpha in ((5.0, 0.07), (1.3, 0.85)):
-                prog.set("u_half", unit * width / 2)
-                prog.set("u_alpha", alpha)
+                prog.set("u_half", unit * width * thin / 2)
+                prog.set("u_alpha", alpha * opacity)
                 gl.glDrawArraysInstanced(G.TRIANGLE_STRIP, 0, 4, len(pts) - 1)
         ctx.blend(None)
         gl.glBindVertexArray(0)
         sh = Shapes()
         for k, (gx, gy, r, px, py) in enumerate(st.gears(R)):
             prev = None
-            for i in range(49):
+            for i in range(49 if r > 0 else 0):
                 a = i / 48 * TAU
                 p = (cx + gx + math.cos(a) * r, cy + gy + math.sin(a) * r)
                 if prev:
@@ -2252,7 +2252,9 @@ class StripesRenderer(Renderer):
         if streaks:
             prog.set_array("u_streak", streaks, 4)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        if f.caption:
+            ctx.composite(ctx.layer("stripes-name", f.caption,
+                                    lambda cr, w, h: st.name(cr, w, h, f.caption)))
 
 
 RENDERERS = {

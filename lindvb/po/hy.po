@@ -1880,32 +1880,32 @@ msgstr "Լուսային ժապավեններ (ժամանակակից)"
 msgid "Pulsar (modern)"
 msgstr "Պուլսար (ժամանակակից)"
 
-msgid "Supernova (modern)"
-msgstr "Գերնոր աստղ (ժամանակակից)"
+msgid "Supernova (opus)"
+msgstr "Գերնոր աստղ (opus)"
 
-msgid "Occasus solis (modern)"
-msgstr "Occasus solis (ժամանակակից)"
+msgid "Occasus solis (opus)"
+msgstr "Occasus solis (opus)"
 
-msgid "Aurora borealis (modern)"
-msgstr "Հյուսիսափայլ (ժամանակակից)"
+msgid "Aurora borealis (opus)"
+msgstr "Հյուսիսափայլ (opus)"
 
-msgid "Op art (1960s)"
-msgstr "Օպ-արտ (1960-ականներ)"
+msgid "Op art (futura)"
+msgstr "Օպ-արտ (futura)"
 
-msgid "Radio tower (1960s)"
-msgstr "Ռադիոաշտարակ (1960-ականներ)"
+msgid "Radio tower (futura)"
+msgstr "Ռադիոաշտարակ (futura)"
 
-msgid "Station clock (1960s)"
-msgstr "Կայանի ժամացույց (1960-ականներ)"
+msgid "Station clock (futura)"
+msgstr "Կայանի ժամացույց (futura)"
 
-msgid "World clock (1960s)"
-msgstr "Համաշխարհային ժամացույց (1960-ականներ)"
+msgid "World clock (futura)"
+msgstr "Համաշխարհային ժամացույց (futura)"
 
-msgid "Spirograph (1970s)"
-msgstr "Սպիրոգրաֆ (1970-ականներ)"
+msgid "Spirograph (futura)"
+msgstr "Սպիրոգրաֆ (futura)"
 
-msgid "Stripe fan (1970s)"
-msgstr "Գծավոր հովհար (1970-ականներ)"
+msgid "Stripe fan (futura)"
+msgstr "Գծավոր հովհար (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"

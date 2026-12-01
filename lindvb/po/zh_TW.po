@@ -1880,32 +1880,32 @@ msgstr "光帶（現代）"
 msgid "Pulsar (modern)"
 msgstr "脈衝星（現代）"
 
-msgid "Supernova (modern)"
-msgstr "超新星（現代）"
+msgid "Supernova (opus)"
+msgstr "超新星（opus）"
 
-msgid "Occasus solis (modern)"
-msgstr "Occasus solis（現代）"
+msgid "Occasus solis (opus)"
+msgstr "Occasus solis（opus）"
 
-msgid "Aurora borealis (modern)"
-msgstr "北極光（現代）"
+msgid "Aurora borealis (opus)"
+msgstr "北極光（opus）"
 
-msgid "Op art (1960s)"
-msgstr "歐普藝術（1960年代）"
+msgid "Op art (futura)"
+msgstr "歐普藝術（futura）"
 
-msgid "Radio tower (1960s)"
-msgstr "廣播塔（1960年代）"
+msgid "Radio tower (futura)"
+msgstr "廣播塔（futura）"
 
-msgid "Station clock (1960s)"
-msgstr "電視台時鐘（1960年代）"
+msgid "Station clock (futura)"
+msgstr "電視台時鐘（futura）"
 
-msgid "World clock (1960s)"
-msgstr "世界時鐘（1960年代）"
+msgid "World clock (futura)"
+msgstr "世界時鐘（futura）"
 
-msgid "Spirograph (1970s)"
-msgstr "繁花曲線（1970年代）"
+msgid "Spirograph (futura)"
+msgstr "繁花曲線（futura）"
 
-msgid "Stripe fan (1970s)"
-msgstr "條紋扇（1970年代）"
+msgid "Stripe fan (futura)"
+msgstr "條紋扇（futura）"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
