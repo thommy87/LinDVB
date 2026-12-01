@@ -95,6 +95,24 @@ def dvbsrc_properties(ch, settings, adapter, frontend, lnb=None):
     return p
 
 
+def drop_pids(data, drop):
+    """*data* (whole TS packets) without the packets of the PIDs in *drop*;
+    None when it has none of them (or is not aligned to whole packets)."""
+    n = len(data)
+    if not n or n % TS_PACKET or data[0] != 0x47:
+        return None
+    out, start, cut = [], 0, False
+    for off in range(0, n, TS_PACKET):
+        if ((data[off + 1] & 0x1F) << 8 | data[off + 2]) in drop:
+            if off > start:
+                out.append(data[start:off])
+            start, cut = off + TS_PACKET, True
+    if not cut:
+        return None
+    out.append(data[start:])
+    return b"".join(out)
+
+
 class SegmentStore:
     """Rolling TS segments written by multifilesink (seg00000.ts, seg00001.ts...)."""
 
@@ -303,6 +321,11 @@ class Capture(GObject.Object):
         self._limit_s = timeshift.limit_minutes(settings, radio=channel.radio) * 60
         self._time_limit = None
         self._trim_id = None
+        # what goes into the buffer beside the tracks that play (stage G)
+        self._extras = frozenset(timeshift.EXTRAS)
+        self._playing = None             # (audio PIDs, subtitle PIDs, teletext) that play
+        self._teletext_wanted = 0        # teletext windows open on this capture
+        self._drop = frozenset()         # PIDs not written into the buffer
         base = self.plan.dir
         try:
             base.mkdir(parents=True, exist_ok=True)
@@ -375,10 +398,22 @@ class Capture(GObject.Object):
         self._sink = sink
         sink.set_property("sync", False)
         sink.set_property("async", False)
-        for e in (src, parse, sink):
-            self.pipeline.add(e)
+        # only the tracks that play go into the buffer (lean profile, or extras
+        # switched off): a pass-through element whose output leaves the others out
+        self._extras = timeshift.extras(settings)
+        filt = None
+        if self._extras != frozenset(timeshift.EXTRAS):
+            filt = Gst.ElementFactory.make("identity", "tracks")
+        for e in (src, parse, filt, sink):
+            if e is not None:
+                self.pipeline.add(e)
         src.link(parse)
-        parse.link(sink)
+        if filt is not None:
+            parse.link(filt)
+            filt.link(sink)
+            self._probe(filt.get_static_pad("src"), self._drop_probe)
+        else:
+            parse.link(sink)
 
         if self.ca is not None:
             # Descramble the stream just before it is written to disk, so the
@@ -514,6 +549,65 @@ class Capture(GObject.Object):
             self._src.set_property("pids", self._pids)
             return True
         return False
+
+    # -- the tracks in the buffer (stage G) ------------------------------------------
+    def set_playing(self, audio=(), subtitles=(), teletext=False):
+        """The live view's tracks (main loop): the audio and subtitle PIDs that
+        play, and whether teletext subtitles show. With extras switched off
+        (lean profile), only these go into the buffer from now on; a track
+        chosen later is in it from the moment it was chosen. *audio* None:
+        not known (yet), everything is kept."""
+        self._playing = None if audio is None else \
+            (frozenset(audio), frozenset(subtitles), bool(teletext))
+        self._update_drop()
+
+    def want_teletext(self, on):
+        """A teletext window opened (on) or closed on this capture: while one
+        is open, teletext goes into the buffer even when it is left out."""
+        self._teletext_wanted = max(0, self._teletext_wanted + (1 if on else -1))
+        self._update_drop()
+
+    def _update_drop(self):
+        drop = set()
+        if self._playing is not None:
+            audio, subs, ttx = self._playing
+            keep = set()
+            for ch in self.channels.values():
+                keep |= {ch.pmt_pid, ch.pcr_pid, ch.video_pid, ch.ait_pid}
+                if "audio" not in self._extras:
+                    drop |= set(ch.audio_pids) - audio
+                if "subtitles" not in self._extras:
+                    drop |= set(ch.subtitle_pids) - subs
+                if "teletext" not in self._extras and not ttx and not self._teletext_wanted \
+                        and ch.teletext_pid:
+                    drop.add(ch.teletext_pid)
+            drop -= keep | {0}
+        drop = frozenset(p for p in drop if 0 < p < 8191)
+        if drop != self._drop:
+            debuglog.write("Timeshift", "left out of the buffer: "
+                           + (", ".join(map(str, sorted(drop))) or "nothing"))
+        self._drop = drop
+
+    def _drop_probe(self, pad, info):
+        """Streaming thread, on the src pad of the "tracks" element: send on a
+        copy of the buffer without the TS packets of self._drop (and drop the
+        original; the copy comes through here again, with nothing to leave
+        out). Only while the live view alone uses the capture: a recording
+        gets every track its settings ask for."""
+        drop = self._drop
+        if not drop or self.users != {"live"}:
+            return Gst.PadProbeReturn.OK
+        buf = info.get_buffer()
+        if buf is None:
+            return Gst.PadProbeReturn.OK
+        kept = drop_pids(buf.extract_dup(0, buf.get_size()), drop)
+        if kept is None:
+            return Gst.PadProbeReturn.OK
+        if kept:
+            out = Gst.Buffer.new_wrapped(kept)
+            out.pts, out.dts, out.duration = buf.pts, buf.dts, buf.duration
+            pad.push(out)
+        return Gst.PadProbeReturn.DROP
 
     def _epg_probe(self, pad, info):
         buf = info.get_buffer()

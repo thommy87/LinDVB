@@ -144,6 +144,18 @@ def value(settings, key, **probe):
         return PROFILE_VALUES["standard"][key]
 
 
+EXTRAS = ("audio", "subtitles", "teletext")
+
+
+def extras(settings, **probe):
+    """What goes into the buffer beside the tracks that play, as a set of
+    EXTRAS: the other audio tracks, the other subtitle tracks, teletext.
+    The lean profile keeps none of them: only what played can be replayed."""
+    if active_profile(settings, **probe) == "lean":
+        return frozenset()
+    return frozenset(e for e in EXTRAS if settings.get(f"timeshift_extra_{e}", True))
+
+
 def limit_minutes(settings, radio=False, **probe):
     """How far back the buffer reaches at most, in minutes (0 = no limit,
     only the size). Radio keeps RADIO_LIMIT_FACTOR times as long."""

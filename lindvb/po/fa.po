@@ -5237,3 +5237,19 @@ msgstr "فضای آزاد کم روی دیسک"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "بافر روی کارت SD یا eMMC است"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "دیگر ترک‌های صدا در بافر"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "علاوه بر صدای در حال پخش، دیگر ترک‌های صدای کانال هم وارد بافر می‌شوند تا هنگام برگشت بتوان ترک دیگری را انتخاب کرد. کم‌مصرف فقط آنچه پخش شده را نگه می‌دارد."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "دیگر ترک‌های زیرنویس در بافر"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "تله‌تکست در بافر"

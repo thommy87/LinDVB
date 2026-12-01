@@ -5541,3 +5541,19 @@ msgstr "pak hapësirë e lirë në disk"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "buferi është në kartë SD ose eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Pista të tjera audio në bufer"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Përveç zërit që luhet, në bufer hyjnë edhe pistat e tjera audio të kanalit, që të zgjidhet një tjetër kur kthehesh pas. I kursyer ruan vetëm atë që u luajt."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Pista të tjera titrash në bufer"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teleteksti në bufer"

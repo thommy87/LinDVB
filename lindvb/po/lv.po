@@ -5194,3 +5194,19 @@ msgstr "maz brīvas vietas diskā"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "buferis atrodas SD kartē vai eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Citi audio celiņi buferī"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Blakus atskaņotajai skaņai buferī nonāk arī citi kanāla audio celiņi, tāpēc, lecot atpakaļ, var izvēlēties citu. Taupīgs saglabā tikai to, kas tika atskaņots."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Citi subtitru celiņi buferī"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teleteksts buferī"

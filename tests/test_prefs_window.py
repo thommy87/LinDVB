@@ -146,3 +146,19 @@ def test_the_buffer_profile_shows_its_values_and_a_change_makes_them_own(prefs):
     prefs._ts_limit_drop.set_selected(prefs._ts_limits.index(60))
     prefs._save_ts_profile(s, before)
     assert s["timeshift_profile"] == "custom" and s["timeshift_minutes"] == 60
+
+
+def test_lean_switches_the_buffer_extras_off_and_keeps_the_own_choice(prefs):
+    s = prefs.app.settings
+    s["timeshift_extra_teletext"] = False
+    before = dict(s)
+    drop, profiles = prefs._ts_profile_drop, prefs._ts_profiles
+    sw = prefs.w["timeshift_extra_audio"][0]
+    drop.set_selected(profiles.index("standard"))
+    assert sw.get_active() and sw.get_parent().get_sensitive() or not prefs._ts_switch.get_active()
+    assert not prefs.w["timeshift_extra_teletext"][0].get_active()
+    drop.set_selected(profiles.index("lean"))
+    assert not sw.get_active() and not sw.get_parent().get_sensitive()
+    s["timeshift_extra_audio"] = sw.get_active()            # as on_save's loop does
+    prefs._save_ts_profile(s, before)
+    assert s["timeshift_extra_audio"] is True and s["timeshift_extra_teletext"] is False

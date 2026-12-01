@@ -5194,3 +5194,19 @@ msgstr "mało wolnego miejsca na dysku"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "bufor jest na karcie SD lub eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Inne ścieżki dźwiękowe w buforze"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Oprócz odtwarzanego dźwięku do bufora trafiają inne ścieżki dźwiękowe kanału, więc przy cofaniu można wybrać inną. Oszczędny zachowuje tylko to, co było odtwarzane."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Inne ścieżki napisów w buforze"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Telegazeta w buforze"

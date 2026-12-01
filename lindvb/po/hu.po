@@ -5194,3 +5194,19 @@ msgstr "kevés szabad lemezterület"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "a puffer SD-kártyán vagy eMMC-n van"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "További hangsávok a pufferben"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "A szóló hang mellett a csatorna többi hangsávja is a pufferbe kerül, így visszaugráskor másikat lehet választani. A Takarékos csak azt tartja meg, ami szólt."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "További feliratsávok a pufferben"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teletext a pufferben"
