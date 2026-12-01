@@ -308,20 +308,24 @@ class NowPlayingOverlay(Gtk.DrawingArea):
         st = self.settings
         s = max(0.35, min(w / 1920, h / 1080))
         margin = 32 * s
-        if st.get("vis_show_clock"):
-            layout, _lh = self._text(cr, _esc(time.strftime("%H:%M")), 0, 0, w, 76 * s, "Light")
-            layout.set_width(-1)
-            _ink, logical = layout.get_pixel_extents()
-            self._show(cr, layout, w - margin - logical.width, margin * 0.5, s)
-
-        cover = self.cover if st.get("vis_show_cover") else None
-        logo = st.get("vis_show_logo") and self.channel
         place = None
         if self.style is not None:
             try:
                 place = self.style.overlay_layout(w, h)
             except Exception:           # a plugin style's layout must not break the overlay
                 place = None
+        if st.get("vis_show_clock"):
+            layout, _lh = self._text(cr, _esc(time.strftime("%H:%M")), 0, 0, w, 76 * s, "Light")
+            layout.set_width(-1)
+            _ink, logical = layout.get_pixel_extents()
+            spot = (place or {}).get("clock")
+            if spot:                    # centred on the point the style asks for
+                self._show(cr, layout, spot[0] - logical.width / 2, spot[1] - logical.height / 2, s)
+            else:
+                self._show(cr, layout, w - margin - logical.width, margin * 0.5, s)
+
+        cover = self.cover if st.get("vis_show_cover") else None
+        logo = st.get("vis_show_logo") and self.channel
         if place:
             self._draw_placed(cr, w, h, s, margin, place, cover, logo)
             return
@@ -384,11 +388,13 @@ class NowPlayingOverlay(Gtk.DrawingArea):
                 song = self.song["artist"] or self.song["title"]
                 if place.get("station") and self.station and song:
                     lines.insert(0, self._text(cr, _esc(self.station), 0, 0, width, 40 * s * scale, "Bold"))
-                right = place.get("align") == "right"
+                align = place.get("align", "center")
+                shift = {"right": width, "left": 0}.get(align, width / 2)
                 for layout, lh in lines:
                     layout.set_width(int(width * Pango.SCALE))
-                    layout.set_alignment(Pango.Alignment.RIGHT if right else Pango.Alignment.CENTER)
-                    self._show(cr, layout, cx - (width if right else width / 2), y, s * scale, ink)
+                    layout.set_alignment({"right": Pango.Alignment.RIGHT,
+                                          "left": Pango.Alignment.LEFT}.get(align, Pango.Alignment.CENTER))
+                    self._show(cr, layout, cx - shift, y, s * scale, ink)
                     y += lh
                 lines = []
             else:

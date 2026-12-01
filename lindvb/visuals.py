@@ -1469,9 +1469,9 @@ class RadioTower(Style):
         return fields, waves, stars
 
     def overlay_layout(self, w, h):
-        """Inside the mustard field at the top right: the station logo small at
-        its top left, the album cover large in its middle and the song lines
-        centred below, in ink."""
+        """The station logo small in the top left corner; the album cover
+        large in the middle of the mustard field and the song lines centred
+        below it, in ink."""
         fx, fy, fr = w * 0.80, h * 0.12, h * 0.48
         cover = h * 0.25
         block = cover + h * 0.13              # the cover, a gap and about three lines
@@ -1481,25 +1481,10 @@ class RadioTower(Style):
         mid_x = (max(0.0, fx - half) + min(w, fx + half)) / 2
         top = mid_y - block / 2
         logo = h * 0.085
-        return {"logo": (*self._orange_spot(w, h, logo), logo),
+        return {"logo": (h * 0.035, h * 0.035, logo),
                 "cover": (mid_x - cover / 2, top, cover),
                 "text": (mid_x, top + cover + h * 0.02, fr * 1.15),
                 "text_scale": 0.62, "ink": self.INK}
-
-    def _orange_spot(self, w, h, size):
-        """Top left corner of a ``size`` square centred in the open orange
-        space between the three colour fields, above the skyline."""
-        tx, ty = self.tip(w, h)
-        circles = ((tx, ty, h * 0.52), (w * 0.80, h * 0.12, h * 0.48), (w * 0.62, h * 1.25, h * 0.55))
-        best, spot = -1e9, (w * 0.6, h * 0.5)
-        for i in range(1, 60):
-            for j in range(1, 40):
-                x, y = w * i / 60, h * 0.7 * j / 40
-                room = min(min(math.hypot(x - cx, y - cy) - r for cx, cy, r in circles),
-                           x, w - x, y, h * 0.7 - y)
-                if room > best:
-                    best, spot = room, (x, y)
-        return spot[0] - size / 2, spot[1] - size / 2
 
     def tip(self, w, h):
         return w * self.TIP[0], h * self.TIP[1]
@@ -1736,17 +1721,43 @@ class StationClock(Style):
 
     keeps_caption = True
 
-    @staticmethod
-    def caption_y(w, h):
-        return h / 2 + min(w, h) * 0.235
+    @classmethod
+    def label_block(cls, w, h):
+        """The block below the second hand's counterweight and above the bar
+        at six o'clock: the top and size of the station logo, and the centre
+        line of the station name below it."""
+        _outer, inner, _width = cls.frames(w, h)
+        text = max(11.0, h * 0.035)
+        top = h / 2 + min(w, h) * 0.235 - text * 0.6
+        logo = max(16.0, min(h * 0.07, h / 2 + inner[1] - top - text * 1.3 - min(w, h) * 0.012))
+        return top, logo, top + logo + text * 0.8
+
+    @classmethod
+    def caption_y(cls, w, h):
+        return cls.label_block(w, h)[2]
 
     def overlay_layout(self, w, h):
-        """The station logo small under the station name, clear of the bar
-        at six o'clock."""
-        _outer, inner, _width = self.frames(w, h)
-        top = self.caption_y(w, h) + max(11.0, h * 0.035) * 0.8
-        size = max(16.0, min(h * 0.07, h / 2 + inner[1] - top - min(w, h) * 0.012))
-        return {"logo": (w / 2 - size / 2, top, size)}
+        """The station logo small above the station name, clear of the bar
+        at six o'clock, and the digital time halfway between the bar at
+        twelve o'clock and the centre of the hands."""
+        top, logo, _name = self.label_block(w, h)
+        outer, inner, width = self.frames(w, h)
+        place = {"logo": (w / 2 - logo / 2, top, logo), "clock": (w / 2, h / 2 - inner[1] / 2)}
+        # cover and song lines small on the left, between the bars at nine
+        # and ten o'clock, as far from the edge as the overlay's margin
+        s = max(0.35, min(w / 1920, h / 1080))
+        gap = min(w, h) * 0.02
+        upper = max(y for _x, y in self.bar(w / 2, h / 2, 10, outer, inner, width)) + gap
+        lower = min(y for _x, y in self.bar(w / 2, h / 2, 9, outer, inner, width)) - gap
+        scale = 0.55
+        text = (60 + 36 + 46) * 1.25 * s * scale
+        cover = lower - upper - text - gap * 0.6
+        if cover >= 24:
+            x = 32 * s
+            place["cover"] = (x, upper, cover)
+            place["text"] = (x, upper + cover + gap * 0.6, min(w * 0.35, h * 0.7))
+            place["align"], place["text_scale"] = "left", scale
+        return place
 
     def draw_hands(self, cr, w, h, hours, minutes, seconds):
         cx, cy = w / 2, h / 2
@@ -2502,15 +2513,18 @@ class StripeFan(Style):
         v = min(1.0, self.meter.at(0.04 + 0.92 * (j + n) / (2 * n)) * 1.25)
         return w * (0.97 - 0.028 * abs(j) - 0.24 * (1 - v))
 
+    keeps_caption = True
+
     def overlay_layout(self, w, h):
-        """In the dark space at the top right, flush right: the station logo,
-        the station name, the album cover and the song lines."""
+        """Flush right: the album cover and the song lines in the dark space
+        at the top right, the station logo at the bottom right above the
+        station name (which the style draws itself)."""
         right = w - h * 0.045
         logo, cover = h * 0.08, h * 0.2
-        return {"logo": (right - logo, h * 0.04, logo),
-                "cover": (right - cover, h * 0.14, cover),
-                "text": (right, h * 0.36, min(w * 0.36, h * 0.7)), "align": "right",
-                "text_scale": 0.6, "station": True}
+        return {"logo": (right - logo, h - h * 0.04 - h * 0.04 - h * 0.025 - logo, logo),
+                "cover": (right - cover, h * 0.04, cover),
+                "text": (right, h * 0.26, min(w * 0.36, h * 0.7)), "align": "right",
+                "text_scale": 0.6}
 
     def edges(self, axis, knee, stripe, x):
         """y of the inner and the outer edge of ``stripe`` at x."""
@@ -2559,8 +2573,8 @@ class StripeFan(Style):
 
     @staticmethod
     def name(cr, w, h, text):
-        """The station name at the top right, flush right, where the
-        now-playing overlay puts its block."""
+        """The station name at the bottom right, flush right, under the
+        place of the station logo."""
         if not text:
             return
         size = max(11.0, h * 0.04)
@@ -2568,7 +2582,7 @@ class StripeFan(Style):
         cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
         cr.set_font_size(size)
         ext = cr.text_extents(text)
-        cr.move_to(w - h * 0.045 - ext.width - ext.x_bearing, h * 0.04 - ext.y_bearing)
+        cr.move_to(w - h * 0.045 - ext.width - ext.x_bearing, h - h * 0.04 - ext.height - ext.y_bearing)
         cr.set_source_rgba(1, 1, 1, 0.7)
         cr.show_text(text)
         cr.restore()
