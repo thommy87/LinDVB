@@ -8,7 +8,7 @@ from lindvb.timeshift import MB
 
 def settings(tmp_path, **kw):
     s = {"timeshift_dir": str(tmp_path / "ts"), "timeshift_max_mb": 4096,
-         "timeshift_ram_mb": 1024, "timeshift_mode": "disk"}
+         "timeshift_ram_mb": 1024, "timeshift_mode": "disk", "timeshift_profile": "custom"}
     s.update(kw)
     return s
 
@@ -146,3 +146,126 @@ def test_private_dir_refuses_a_symlink_and_tightens_the_mode(tmp_path):
     assert d.stat().st_mode & 0o777 == 0o700
     new = timeshift.private_dir(tmp_path / "fresh")
     assert new is not None and new.stat().st_mode & 0o777 == 0o700
+
+
+# -- profiles (stage G) -------------------------------------------------------------
+
+BIG = dict(_mem=(16000, 12000), _free=500_000, _mmc=False)
+
+
+def test_auto_is_standard_on_a_big_machine_and_lean_on_a_small_one(tmp_path):
+    s = settings(tmp_path, timeshift_profile="auto")
+    assert timeshift.auto_profile(s, **BIG) == ("standard", "")
+    assert timeshift.auto_profile(s, _mem=(3000, 2000), _free=500_000, _mmc=False)[0] == "lean"
+    assert timeshift.auto_profile(s, _mem=(16000, 12000), _free=8000, _mmc=False)[0] == "lean"
+    assert timeshift.auto_profile(s, _mem=(16000, 12000), _free=500_000, _mmc=True)[0] == "lean"
+    # the free disk and the SD card only count for a buffer on the disk
+    ram = settings(tmp_path, timeshift_profile="auto", timeshift_mode="ram")
+    assert timeshift.auto_profile(ram, _mem=(16000, 12000), _free=10, _mmc=True)[0] == "standard"
+
+
+def test_profile_values(tmp_path):
+    lean = settings(tmp_path, timeshift_profile="lean")
+    assert timeshift.max_mb(lean) == 2048
+    assert timeshift.limit_minutes(lean) == 30 and timeshift.limit_minutes(lean, radio=True) == 60
+    std = settings(tmp_path, timeshift_profile="standard", timeshift_max_mb=999)
+    assert timeshift.max_mb(std) == 4096 and timeshift.limit_minutes(std) == 0
+    gen = settings(tmp_path, timeshift_profile="generous", timeshift_mode="ram")
+    assert timeshift.max_mb(gen, _mem=(32000, 30000)) == 2048
+    assert timeshift.max_mb(gen, _mem=(8000, 6000)) == 1024
+    own = settings(tmp_path, timeshift_max_mb=777, timeshift_minutes=15)
+    assert timeshift.max_mb(own) == 777 and timeshift.limit_minutes(own) == 15
+
+
+def test_lean_writes_small_segments_and_records_into_the_small_buffer(tmp_path):
+    s = settings(tmp_path, timeshift_profile="lean")
+    p = timeshift.plan(s, _free=100_000)
+    assert p.full and p.segment_bytes == timeshift.SMALL_SEGMENT_BYTES and p.size_mb == 2048
+    assert not timeshift.plan(s, live=False, _free=100_000).full
+    std = settings(tmp_path, timeshift_profile="standard")
+    assert timeshift.plan(std, live=False, _free=100_000).full     # disk: as before
+
+
+def test_files_for_a_time_limit():
+    seg = 16 * MB
+    # 10 Mbit/s for 30 minutes: 2.25 GB, 135 segments, plus one
+    assert timeshift.files_for(1800, 10_000_000 / 8, seg, 1000) == 136
+    assert timeshift.files_for(1800, 10_000_000 / 8, seg, 100) == 100       # the size wins
+    assert timeshift.files_for(3600, 16_000, seg, 100) == 5                   # radio, 128 kbit/s
+    assert timeshift.files_for(0, 16_000, seg, 100) == 100
+
+
+def test_time_limit_follows_the_bitrate():
+    seg = 16 * MB
+    tl = timeshift.TimeLimit(1800, seg, 128)
+    assert tl.feed(0, 0) is None
+    assert tl.feed(10, 10 * 16_000) is None                    # too early to tell
+    assert tl.feed(20, 20 * 16_000) == 3                       # radio: two segments and one
+    rate = 10_000_000 // 8
+    tl = timeshift.TimeLimit(1800, seg, 128)
+    for t in range(0, 200, 5):
+        tl.feed(t, t * rate)
+    assert tl.files == 128                                      # the size limit stays
+
+
+def test_old_sizes_become_the_custom_profile(tmp_path, monkeypatch):
+    import json
+    from lindvb import config
+    path = tmp_path / "settings.json"
+    monkeypatch.setattr(config.Settings, "path", path)
+    old = {k: v for k, v in config.DEFAULTS.items()
+           if k not in ("timeshift_profile", "timeshift_minutes")}
+    path.write_text(json.dumps(dict(old, timeshift_max_mb=8000)))
+    assert config.Settings()["timeshift_profile"] == "custom"
+    path.write_text(json.dumps(old))
+    assert config.Settings()["timeshift_profile"] == "auto"
+
+
+def test_multifilesink_drops_the_oldest_segments_when_max_files_is_lowered(tmp_path):
+    """Capture._trim relies on it: a lower max-files takes effect at the next
+    segment and removes every segment beyond it, not only one."""
+    import pytest
+    gi = pytest.importorskip("gi")
+    gi.require_version("Gst", "1.0")
+    from gi.repository import Gst
+    Gst.init(None)
+    p = Gst.parse_launch(
+        "fakesrc sizetype=fixed sizemax=1000 filltype=zero num-buffers=400 ! "
+        f"multifilesink name=s location={tmp_path}/seg%05d.ts next-file=max-size "
+        "max-file-size=10000 max-files=20")
+    sink, count = p.get_by_name("s"), [0]
+
+    def probe(pad, info):
+        count[0] += 1
+        if count[0] == 300:
+            sink.set_property("max-files", 3)
+        return Gst.PadProbeReturn.OK
+    sink.get_static_pad("sink").add_probe(Gst.PadProbeType.BUFFER, probe)
+    p.set_state(Gst.State.PLAYING)
+    p.get_bus().timed_pop_filtered(10 * Gst.SECOND, Gst.MessageType.EOS)
+    p.set_state(Gst.State.NULL)
+    assert len(list(tmp_path.glob("seg*.ts"))) == 3
+
+
+def test_the_capture_sets_max_files_from_the_time_limit(monkeypatch):
+    import types
+    import pytest
+    pytest.importorskip("gi")
+    from lindvb import tuner
+    c = tuner.Capture.__new__(tuner.Capture)
+    written = [0]
+    c.store = types.SimpleNamespace(finished=False, bounds=lambda: (0, written[0]))
+    c.plan = timeshift.Plan("/tmp", timeshift.SMALL_SEGMENT_BYTES, 128)
+    c._limit_s = 3600
+    c._time_limit = timeshift.TimeLimit(3600, c.plan.segment_bytes, c.plan.max_files)
+    props = {}
+    c._sink = types.SimpleNamespace(set_property=lambda k, v: props.__setitem__(k, v))
+    now = [1000.0]
+    monkeypatch.setattr(tuner.time, "monotonic", lambda: now[0])
+    for _ in range(5):                       # radio, 128 kbit/s
+        assert c._trim()
+        now[0] += 5
+        written[0] += 5 * 16_000
+    assert props == {"max-files": 5}
+    c.store.finished = True
+    assert c._trim() is False

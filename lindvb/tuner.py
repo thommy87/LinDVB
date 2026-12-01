@@ -11,6 +11,7 @@ import random
 import shutil
 import tempfile
 import time
+import weakref
 from pathlib import Path
 
 import gi
@@ -298,6 +299,10 @@ class Capture(GObject.Object):
             self._atsc = AtscGuide(self.epg_language)
         # the buffer (lindvb.timeshift): disk, RAM or the small one
         self.plan = timeshift.plan(settings, live=live)
+        # the time limit of the buffer (stage G), on top of its size
+        self._limit_s = timeshift.limit_minutes(settings, radio=channel.radio) * 60
+        self._time_limit = None
+        self._trim_id = None
         base = self.plan.dir
         try:
             base.mkdir(parents=True, exist_ok=True)
@@ -659,6 +664,35 @@ class Capture(GObject.Object):
             return
         if self.pipeline.set_state(Gst.State.PLAYING) == Gst.StateChangeReturn.FAILURE:
             self.emit("error", f"Could not open DVB adapter {self.adapter}.")
+        self._start_time_limit()
+
+    TRIM_SECONDS = 5
+
+    def _start_time_limit(self):
+        """Keep the full buffer to the time limit: the segment count follows
+        the bitrate (a radio channel needs few, a whole transponder many)."""
+        if not self._limit_s or not self.plan.full or self._time_limit is not None:
+            return
+        self._time_limit = timeshift.TimeLimit(self._limit_s, self.plan.segment_bytes,
+                                               self.plan.max_files)
+        # through a weak reference, and removed in stop(): the timer must not
+        # keep a released capture (and its pipeline and files) alive
+        ref = weakref.ref(self)
+        self._trim_id = GLib.timeout_add_seconds(
+            self.TRIM_SECONDS, lambda: (lambda c: c is not None and c._trim())(ref()))
+
+    def _trim(self):
+        tl = self._time_limit
+        if self.store.finished or tl is None:
+            self._trim_id = None
+            return False
+        _, end = self.store.bounds()
+        n = tl.feed(time.monotonic(), end)
+        if n is not None:
+            self._sink.set_property("max-files", n)
+            debuglog.write("Timeshift", f"time limit {self._limit_s // 60} min: "
+                           f"{n} segments of {self.plan.segment_bytes // timeshift.MB} MB")
+        return True
 
     def _start_direct(self):
         """Single cable: open the frontend, send the command, tune the user band."""
@@ -905,8 +939,13 @@ class Capture(GObject.Object):
         self.plan = p
         self._sink.set_property("max-file-size", p.segment_bytes)
         self._sink.set_property("max-files", p.max_files)
+        self._start_time_limit()
 
     def stop(self):
+        if getattr(self, "_trim_id", None):
+            GLib.source_remove(self._trim_id)
+            self._trim_id = None
+        self._time_limit = None
         if self.ca is not None:
             self.ca.stop()
         self.pipeline.set_state(Gst.State.NULL)

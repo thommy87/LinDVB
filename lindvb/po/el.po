@@ -5131,3 +5131,66 @@ msgstr "Έτοιμες λίστες διαδικτυακών ραδιοφωνι�
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Λίστες ραδιοφωνικών σταθμών"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Προφίλ buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Οικονομικό: μικρότερο buffer έως 30 λεπτά, για λίγη μνήμη, μικρό δίσκο ή κάρτα SD. Γενναιόδωρο: μεγάλο buffer για μεγάλες παύσεις. Προσαρμοσμένο: οι τιμές παρακάτω."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Χρονικό όριο"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Πόσο πίσω φτάνει το buffer το πολύ· το ραδιόφωνο κρατιέται διπλάσιο χρόνο. Ισχύει επίσης το μέγεθος του buffer παραπάνω."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Χωρίς όριο"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} ώ"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Οικονομικό"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Τυπικό"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Γενναιόδωρο"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Προσαρμοσμένο"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Αυτόματα ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Η αυτόματη επιλογή σε αυτόν τον υπολογιστή είναι Οικονομικό: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "λίγη μνήμη"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "λίγος ελεύθερος χώρος στον δίσκο"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "το buffer βρίσκεται σε κάρτα SD ή eMMC"

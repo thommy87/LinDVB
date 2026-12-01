@@ -5131,3 +5131,66 @@ msgstr "Готови списъци с интернет радиостанции
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Списъци с радиостанции"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Профил на буфера"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Пестелив: по-малък буфер от най-много 30 минути, за малко памет, малък диск или SD карта. Щедър: голям буфер за дълги паузи. Собствени стойности: стойностите по-долу."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Времево ограничение"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Колко назад стига буферът най-много; радиото се пази два пъти по-дълго. Размерът на буфера по-горе също важи."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Без ограничение"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} ч"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Пестелив"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Стандартен"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Щедър"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Собствени стойности"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Автоматично ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Автоматично избира Пестелив на този компютър: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "малко памет"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "малко свободно място на диска"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "буферът е на SD карта или eMMC"

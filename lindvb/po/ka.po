@@ -5505,3 +5505,66 @@ msgstr "ინტერნეტ-რადიოსადგურების �
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "რადიოსადგურების სიები"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "ბუფერის პროფილი"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "ეკონომიური: უფრო მცირე ბუფერი მაქსიმუმ 30 წუთით, ცოტა მეხსიერების, პატარა დისკის ან SD ბარათისთვის. უხვი: დიდი ბუფერი ხანგრძლივი პაუზებისთვის. საკუთარი: ქვემოთ მოცემული მნიშვნელობები."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "დროის ლიმიტი"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "მაქსიმუმ რამდენად შორს უკან სწვდება ბუფერი; რადიო ორჯერ უფრო დიდხანს ინახება. ზემოთ მითითებული ბუფერის ზომაც მოქმედებს."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "ლიმიტის გარეშე"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} სთ"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "ეკონომიური"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "სტანდარტული"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "უხვი"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "საკუთარი"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "ავტომატური ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "ავტომატური ამ კომპიუტერზე ირჩევს ეკონომიურს: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "ცოტა მეხსიერება"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "დისკზე ცოტა თავისუფალი ადგილი"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "ბუფერი SD ბარათზე ან eMMC-ზეა"

@@ -5131,3 +5131,66 @@ msgstr "Listas ya preparadas de emisoras de radio por internet, una por país y 
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Listas de emisoras de radio"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Perfil del búfer"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Ahorro: un búfer más pequeño de 30 minutos como máximo, para poca memoria, un disco pequeño o una tarjeta SD. Amplio: un búfer grande para pausas largas. Personalizado: los valores de abajo."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Límite de tiempo"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Hasta dónde llega el búfer como máximo; la radio guarda el doble. El tamaño del búfer de arriba también se aplica."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Sin límite"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} h"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Ahorro"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Estándar"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Amplio"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Personalizado"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Automático ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Automático elige Ahorro en este ordenador: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "poca memoria"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "poco espacio libre en disco"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "el búfer está en una tarjeta SD o eMMC"

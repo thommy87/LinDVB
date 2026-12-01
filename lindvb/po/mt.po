@@ -5131,3 +5131,66 @@ msgstr "Listi lesti ta’ stazzjonijiet tar-radju fuq l-internet, waħda għal k
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Listi ta’ stazzjonijiet tar-radju"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Profil tal-buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Ekonomiku: buffer iżgħar ta' mhux aktar minn 30 minuta, għal ftit memorja, disk żgħir jew karta SD. Ġeneruż: buffer kbir għal pawżi twal. Personalizzat: il-valuri t'hawn taħt."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Limitu ta' ħin"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Kemm imur lura l-buffer l-aktar; ir-radju jinżamm id-doppju. Japplika wkoll id-daqs tal-buffer ta' hawn fuq."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Ebda limitu"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} siegħa"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Ekonomiku"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Standard"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Ġeneruż"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Personalizzat"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Awtomatiku ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Awtomatiku jagħżel Ekonomiku fuq dan il-kompjuter: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "ftit memorja"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "ftit spazju ħieles fuq id-disk"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "il-buffer jinsab fuq karta SD jew eMMC"

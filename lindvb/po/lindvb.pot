@@ -6778,3 +6778,66 @@ msgstr ""
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr ""
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr ""
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr ""
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr ""

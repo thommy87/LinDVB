@@ -15,6 +15,12 @@ all read from them. The "timeshift_mode" preference decides where they live:
 A capture that only records (nobody watches it) keeps the small buffer in
 RAM mode too, so a background recording does not take a second large share
 of the memory; it grows when the live view joins it (Capture.set_live).
+
+Profiles (stage G): the "timeshift_profile" preference picks the buffer
+sizes and the time limit as a bundle: "lean", "standard", "generous", or
+"custom" for the user's own values in the timeshift_* keys. "auto" (the
+default) takes "lean" on a small machine (little memory, little free disk,
+a buffer on an SD card or eMMC) and "standard" everywhere else.
 """
 
 import os
@@ -40,6 +46,23 @@ RAM_SHARE = 0.5                   # of the total memory
 DISK_RESERVE_MB = 2048            # left free on the disk (recordings)
 RAM_RESERVE_MB = 1024             # left of the available memory
 
+# profiles (stage G) --------------------------------------------------------------
+PROFILES = ("auto", "lean", "standard", "generous", "custom")
+PROFILE_KEYS = ("timeshift_max_mb", "timeshift_ram_mb", "timeshift_minutes")
+PROFILE_VALUES = {
+    "lean": {"timeshift_max_mb": 2048, "timeshift_ram_mb": 1024, "timeshift_minutes": 30},
+    "standard": {"timeshift_max_mb": DISK_DEFAULT_MB, "timeshift_ram_mb": RAM_DEFAULT_MB,
+                 "timeshift_minutes": 0},
+    "generous": {"timeshift_max_mb": 16384, "timeshift_ram_mb": 2048, "timeshift_minutes": 0},
+}
+GENEROUS_RAM_FROM_MB = 16 * 1024  # the generous RAM buffer only with this much memory
+LIMITS = (0, 15, 30, 60, 120)     # the time limits offered, minutes (0 = none)
+RADIO_LIMIT_FACTOR = 2            # radio keeps twice as long: it takes little room
+# "auto" takes the lean profile below these, or on an SD card / eMMC
+LEAN_MEMORY_MB = 4096
+LEAN_FREE_MB = 16384
+MMC_MAJOR = 179                   # block device major number of mmcblk
+
 STALE_SECONDS = 600               # a buffer nothing wrote to for so long is left over
 _BUFFER_DIR = re.compile(r"a\d+-\w+$")     # tempfile.mkdtemp(prefix="a<adapter>-")
 _SEGMENT = re.compile(r"seg\d+\.ts$")
@@ -63,14 +86,85 @@ def enabled(settings):
     return mode(settings) != "off"
 
 
-def max_mb(settings):
-    """The buffer size the user set for the current mode."""
-    key = "timeshift_ram_mb" if mode(settings) == "ram" else "timeshift_max_mb"
-    default = RAM_DEFAULT_MB if mode(settings) == "ram" else DISK_DEFAULT_MB
+def profile(settings):
+    """The profile chosen in the preferences (one of PROFILES)."""
+    p = settings.get("timeshift_profile", "auto")
+    return p if p in PROFILES else "auto"
+
+
+def _on_mmc(path):
+    p = Path(path)
+    while not p.exists() and p != p.parent:
+        p = p.parent
     try:
-        return max(MIN_MB, int(settings.get(key, default)))
+        return os.major(os.stat(p).st_dev) == MMC_MAJOR
+    except OSError:
+        return False
+
+
+def auto_profile(settings, _mem=None, _free=None, _mmc=None):
+    """(profile, reason) that "auto" stands for on this machine: "lean" with
+    a reason when the machine is small, else ("standard", "")."""
+    from .i18n import _
+    total = (_mem if _mem is not None else _meminfo())[0]
+    if total and total < LEAN_MEMORY_MB:
+        return "lean", _("little memory")
+    if store(settings) == "disk":
+        base = disk_dir(settings)
+        free = _free if _free is not None else _free_mb(base)
+        if free is not None and free < LEAN_FREE_MB:
+            return "lean", _("little free disk space")
+        if _mmc if _mmc is not None else _on_mmc(base):
+            return "lean", _("the buffer is on an SD card or eMMC")
+    return "standard", ""
+
+
+def active_profile(settings, **probe):
+    """The profile whose values apply now: "auto" resolved; "custom" stays."""
+    p = profile(settings)
+    return auto_profile(settings, **probe)[0] if p == "auto" else p
+
+
+def value(settings, key, **probe):
+    """A PROFILE_KEYS value as it applies: the profile's, or the user's own
+    for the custom profile."""
+    p = active_profile(settings, **probe)
+    if p == "custom":
+        from .config import DEFAULTS
+        v = settings.get(key, DEFAULTS.get(key, 0))
+    else:
+        v = PROFILE_VALUES[p][key]
+        if p == "generous" and key == "timeshift_ram_mb":
+            total = (probe.get("_mem") or _meminfo())[0]
+            if not total or total < GENEROUS_RAM_FROM_MB:
+                v = RAM_DEFAULT_MB
+    try:
+        return int(v)
     except (TypeError, ValueError):
-        return default
+        return PROFILE_VALUES["standard"][key]
+
+
+def limit_minutes(settings, radio=False, **probe):
+    """How far back the buffer reaches at most, in minutes (0 = no limit,
+    only the size). Radio keeps RADIO_LIMIT_FACTOR times as long."""
+    m = max(0, value(settings, "timeshift_minutes", **probe))
+    return m * RADIO_LIMIT_FACTOR if radio else m
+
+
+def max_mb(settings, **probe):
+    """The buffer size for the current mode, as the profile sets it."""
+    key = "timeshift_ram_mb" if mode(settings) == "ram" else "timeshift_max_mb"
+    return max(MIN_MB, value(settings, key, **probe))
+
+
+def files_for(limit_s, bytes_per_s, segment_bytes, most):
+    """The segment count that holds *limit_s* seconds at *bytes_per_s*, at
+    least 2 and at most *most* (the size limit). One segment more than the
+    time needs: the oldest is dropped only when a new one starts."""
+    if limit_s <= 0 or bytes_per_s <= 0:
+        return most
+    need = -(-int(limit_s * bytes_per_s) // segment_bytes) + 1
+    return max(2, min(most, need))
 
 
 def _meminfo():
@@ -175,12 +269,14 @@ def plan(settings, live=True, _mem=None, _free=None):
     from .i18n import _
     m = mode(settings)
     ram = ram_dir()
-    if m == "off" or (m == "ram" and not live):
+    lean = active_profile(settings, _mem=_mem, _free=_free) == "lean"
+    if m == "off" or (not live and (m == "ram" or lean)):
         return _small(ram or disk_dir(settings))
-    want = max_mb(settings)
+    want = max_mb(settings, _mem=_mem, _free=_free)
+    seg = SMALL_SEGMENT_BYTES if lean else SEGMENT_BYTES
     if m == "ram":
         if ram is None:
-            return _plan_disk(settings, want, _free)
+            return _plan_disk(settings, want, _free, seg)
         total, avail = _mem if _mem is not None else _meminfo()
         size, note = want, ""
         if total:
@@ -188,11 +284,11 @@ def plan(settings, live=True, _mem=None, _free=None):
         if avail is not None and avail - RAM_RESERVE_MB < size:
             size = avail - RAM_RESERVE_MB
             note = _("not enough free memory")
-        return _sized(ram, size, note)
-    return _plan_disk(settings, want, _free)
+        return _sized(ram, size, note, segment=seg)
+    return _plan_disk(settings, want, _free, seg)
 
 
-def _plan_disk(settings, want, _free=None):
+def _plan_disk(settings, want, _free=None, seg=SEGMENT_BYTES):
     from .i18n import _
     base = disk_dir(settings)
     free = _free if _free is not None else _free_mb(base)
@@ -200,10 +296,10 @@ def _plan_disk(settings, want, _free=None):
     if free is not None and free - DISK_RESERVE_MB < size:
         size = free - DISK_RESERVE_MB
         note = _("the disk is almost full")
-    return _sized(base, size, note, small_dir=ram_dir() or base)
+    return _sized(base, size, note, small_dir=ram_dir() or base, segment=seg)
 
 
-def _sized(directory, size, reason, small_dir=None):
+def _sized(directory, size, reason, small_dir=None, segment=SEGMENT_BYTES):
     """A full buffer of *size* MB, or the small one when that is too little;
     *reason* why it is smaller than set ("" if it is not)."""
     from .i18n import _
@@ -211,7 +307,7 @@ def _sized(directory, size, reason, small_dir=None):
         p = _small(small_dir or directory)
         p.note = _("Timeshift is off for this channel: {reason}").format(reason=reason)
         return p
-    p = Plan(directory, SEGMENT_BYTES, max(2, size * MB // SEGMENT_BYTES))
+    p = Plan(directory, segment, max(2, size * MB // segment))
     if reason:
         p.note = _("Timeshift buffer reduced to {mb} MB: {reason}").format(mb=p.size_mb,
                                                                           reason=reason)
@@ -263,3 +359,35 @@ def duration_hint(mb):
         return _("{m} min").format(m=int(m))
     return _("≈ {sd} SD · {hd} HD · {uhd} UHD").format(sd=fmt(mins(4)), hd=fmt(mins(10)),
                                                        uhd=fmt(mins(25)))
+
+
+class TimeLimit:
+    """The time limit of a running buffer: from the bytes written so far it
+    works out how many segments hold *limit_s* seconds and tells when that
+    count changes (Capture sets it as multifilesink's max-files, which takes
+    it at the next segment and then drops the oldest ones)."""
+
+    WINDOW = 60                       # seconds of writing the rate is taken over
+    FIRST = 15                        # seconds before the first estimate
+
+    def __init__(self, limit_s, segment_bytes, most):
+        self.limit_s = limit_s
+        self.segment_bytes = segment_bytes
+        self.most = most
+        self.files = most
+        self._samples = []            # (time, end offset)
+
+    def feed(self, now, end):
+        """A new (time, bytes written) sample; the new segment count when it
+        changed, else None."""
+        self._samples.append((now, end))
+        while len(self._samples) > 2 and now - self._samples[1][0] >= self.WINDOW:
+            self._samples.pop(0)
+        t0, e0 = self._samples[0]
+        if now - t0 < self.FIRST or end <= e0:
+            return None
+        n = files_for(self.limit_s, (end - e0) / (now - t0), self.segment_bytes, self.most)
+        if n == self.files:
+            return None
+        self.files = n
+        return n

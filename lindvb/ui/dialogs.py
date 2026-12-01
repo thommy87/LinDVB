@@ -1266,6 +1266,17 @@ class PrefsWindow(Gtk.Window):
               "On disk: the largest buffer."))
         self._ts_mode_drop.connect("notify::selected", lambda *_a: self._on_timeshift_mode())
         folder(g, "timeshift_dir", _("Timeshift folder"))
+        # the profile (stage G): sizes and time limit as a bundle, or the own values
+        self._ts_profiles = list(timeshift.PROFILES)
+        self._ts_profile_drop = _row(g, _("Buffer profile"), dropdown(
+            self._ts_profile_labels(s), self._ts_profiles.index(timeshift.profile(s))),
+            _("Lean: a smaller buffer of at most 30 minutes, for little memory, a small "
+              "disk or an SD card. Generous: a large buffer for long pauses. Custom: the "
+              "values below."))
+        self._ts_profile_hint = self._ts_profile_drop.get_parent().get_first_child() \
+            .get_last_child()
+        self._ts_profile_hint_base = self._ts_profile_hint.get_text()
+        self._ts_profile_drop.connect("notify::selected", lambda *_a: self._on_ts_profile())
         spin(g, "timeshift_max_mb", _("Timeshift buffer (MB)"), timeshift.MIN_MB,
              timeshift.DISK_MAX_MB, " ")
         ram_max = timeshift.ram_limit_mb()
@@ -1273,10 +1284,84 @@ class PrefsWindow(Gtk.Window):
                                     ram_max)
         spin(g, "timeshift_ram_mb", _("Timeshift buffer in memory (MB)"), timeshift.MIN_MB,
              ram_max, " ")
+        self._ts_limits = list(timeshift.LIMITS)
+        self._ts_limit_drop = _row(g, _("Time limit"), dropdown(
+            [self._ts_limit_label(m) for m in self._ts_limits], 0),
+            _("How far back the buffer reaches at most; radio keeps twice as long. The "
+              "buffer size above applies as well."))
+        self._ts_limit_drop.connect("notify::selected", lambda *_a: self._ts_own_values())
+        self._ts_profile_busy = False
+        self._ts_show_profile(s)
         for key in ("timeshift_max_mb", "timeshift_ram_mb"):
             sp = self.w[key][0]
-            sp.connect("value-changed", lambda w: self._ts_hint(w))
+            sp.connect("value-changed", lambda w: (self._ts_hint(w), self._ts_own_values()))
             self._ts_hint(sp)
+
+    @staticmethod
+    def _ts_limit_label(m):
+        if not m:
+            return _("No limit")
+        if m % 60 == 0:
+            return _("{h} h").format(h=m // 60)
+        return _("{m} min").format(m=m)
+
+    @staticmethod
+    def _ts_profile_labels(s):
+        from .. import timeshift
+        names = {"lean": _("Lean"), "standard": _("Standard"), "generous": _("Generous"),
+                 "custom": _("Custom")}
+        auto, _reason = timeshift.auto_profile(s)
+        return [_("Automatic ({profile})").format(profile=names[auto])] + \
+            [names[p] for p in timeshift.PROFILES[1:]]
+
+    def _ts_profile(self):
+        return self._ts_profiles[self._ts_profile_drop.get_selected()]
+
+    def _ts_show_profile(self, s):
+        """Show the values of the chosen profile in the size and limit rows
+        (the custom profile: the own values as saved)."""
+        from .. import timeshift
+        probe = dict(s, timeshift_profile=self._ts_profile(),
+                     timeshift_mode=self._timeshift_mode_for_profile(),
+                     timeshift_store=self._ts_modes[self._ts_mode_drop.get_selected()])
+        if self._ts_profile() == "custom":
+            probe.update({k: self.app.settings.get(k, s.get(k)) for k in timeshift.PROFILE_KEYS})
+        self._ts_profile_busy = True
+        try:
+            ram_max = int(self.w["timeshift_ram_mb"][0].get_adjustment().get_upper()) \
+                if "timeshift_ram_mb" in self.w else None
+            for key in ("timeshift_max_mb", "timeshift_ram_mb"):
+                if key in self.w:
+                    v = timeshift.value(probe, key)
+                    self.w[key][0].set_value(min(v, ram_max) if key == "timeshift_ram_mb" else v)
+            minutes = timeshift.value(probe, "timeshift_minutes")
+            self._ts_limit_drop.set_selected(
+                self._ts_limits.index(minutes) if minutes in self._ts_limits else 0)
+        finally:
+            self._ts_profile_busy = False
+        auto, reason = timeshift.auto_profile(probe)
+        hint = self._ts_profile_hint_base
+        if self._ts_profile() == "auto" and reason:
+            hint += "\n" + _("Automatic chooses Lean on this computer: {reason}.").format(
+                reason=reason)
+        self._ts_profile_hint.set_text(hint)
+
+    def _timeshift_mode_for_profile(self):
+        return self._ts_modes[self._ts_mode_drop.get_selected()]
+
+    def _on_ts_profile(self):
+        if not self._ts_profile_busy:
+            self._ts_show_profile(self.app.settings)
+
+    def _ts_own_values(self):
+        """A size or the limit changed by hand: these are the own values now."""
+        if self._ts_profile_busy or self._ts_profile() == "custom":
+            return
+        self._ts_profile_busy = True
+        try:
+            self._ts_profile_drop.set_selected(self._ts_profiles.index("custom"))
+        finally:
+            self._ts_profile_busy = False
 
     @staticmethod
     def _ts_hint_label(spin):
@@ -1349,7 +1434,10 @@ class PrefsWindow(Gtk.Window):
         self.w["timeshift_dir"][0].get_parent().set_visible(store == "disk")
         self.w["timeshift_max_mb"][0].get_parent().set_visible(store == "disk")
         self.w["timeshift_ram_mb"][0].get_parent().set_visible(store == "ram")
+        if getattr(self, "_ts_profile_busy", None) is False and self._ts_profile() != "custom":
+            self._ts_show_profile(self.app.settings)
         for row in [self._ts_mode_drop.get_parent(), self.w["timeshift_dir"][0].get_parent(),
+                    self._ts_profile_drop.get_parent(), self._ts_limit_drop.get_parent(),
                     self.w["timeshift_max_mb"][0].get_parent(),
                     self.w["timeshift_ram_mb"][0].get_parent()] + \
                 getattr(self, "_iptv_ts_rows", []):
@@ -1361,6 +1449,18 @@ class PrefsWindow(Gtk.Window):
         if self._ts_switch.get_active() and "subtitles_in_buffer" in self.w:
             self.w["subtitles_in_buffer"][0].set_active(True)
         self._on_timeshift_mode()
+
+    def _save_ts_profile(self, s, before):
+        """The profile; the own values only with the custom profile (the
+        rows show a profile's values otherwise, which are not the own ones)."""
+        from .. import timeshift
+        s["timeshift_profile"] = self._ts_profile()
+        if s["timeshift_profile"] == "custom":
+            s["timeshift_minutes"] = self._ts_limits[self._ts_limit_drop.get_selected()]
+        else:
+            for key in timeshift.PROFILE_KEYS:
+                if key in before:
+                    s[key] = before[key]
 
     def _on_iptv_timeshift(self):
         if self.w["iptv_timeshift"][0].get_active() and "subtitles_in_buffer" in self.w:
@@ -1402,6 +1502,7 @@ class PrefsWindow(Gtk.Window):
                 s[k] = int(w.get_value())
             else:
                 s[k] = w.get_text()
+        self._save_ts_profile(s, settings_before)
         self._save_satip(s)
         self._save_tuners(s)
         self._epg.save(s)

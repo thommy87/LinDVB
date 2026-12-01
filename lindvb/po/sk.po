@@ -5131,3 +5131,66 @@ msgstr "Hotové zoznamy internetových rozhlasových staníc, jeden pre každú 
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Zoznamy rozhlasových staníc"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Profil vyrovnávacej pamäte"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Úsporný: menšia vyrovnávacia pamäť najviac 30 minút, pre málo pamäte, malý disk alebo SD kartu. Veľkorysý: veľká vyrovnávacia pamäť na dlhé prestávky. Vlastné: hodnoty nižšie."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Časový limit"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Ako ďaleko späť vyrovnávacia pamäť najviac siaha; rádio sa uchováva dvakrát dlhšie. Veľkosť vyrovnávacej pamäte vyššie platí tiež."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Bez limitu"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} h"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Úsporný"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Štandardný"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Veľkorysý"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Vlastné"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Automaticky ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Automaticky volí na tomto počítači Úsporný: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "málo pamäte"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "málo voľného miesta na disku"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "vyrovnávacia pamäť je na SD karte alebo eMMC"

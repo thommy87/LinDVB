@@ -138,8 +138,13 @@ DEFAULTS = {
     # while timeshift is switched off, so switching it on again finds it
     "timeshift_store": "disk",
     "timeshift_dir": str(CACHE_DIR / "timeshift"),
+    # profile of the buffer sizes and time limit (lindvb.timeshift.PROFILES):
+    # "auto" (lean on a small machine, else standard), "lean", "standard",
+    # "generous", or "custom" for the three values below
+    "timeshift_profile": "auto",
     "timeshift_max_mb": 4096,
     "timeshift_ram_mb": 1024,
+    "timeshift_minutes": 0,             # how far back at most (0 = only the size)
     # internet TV channels through the timeshift buffer (lindvb.ipstream);
     # HLS/DASH quality there: "auto" (follows the connection) or "best"
     "iptv_timeshift": True,
@@ -434,6 +439,12 @@ class Settings(dict):
             saved["subtitles_in_buffer_set"] = True
         if saved.get("timeshift_mode") in ("ram", "disk"):
             saved["timeshift_store"] = saved["timeshift_mode"]
+        # buffer sizes chosen before the profiles (stage G) stay as they were:
+        # the custom profile; sizes still at the old default follow "auto"
+        if "timeshift_profile" not in saved and any(
+                k in saved and saved[k] != DEFAULTS[k] for k in ("timeshift_max_mb",
+                                                                 "timeshift_ram_mb")):
+            saved["timeshift_profile"] = "custom"
         self.update(saved)
 
     def save(self):

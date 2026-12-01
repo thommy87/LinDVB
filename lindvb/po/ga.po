@@ -5131,3 +5131,66 @@ msgstr "Liostaí réamhdhéanta de stáisiúin raidió idirlín, ceann in aghaid
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Liostaí stáisiún raidió"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Próifíl an mhaoláin"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Coigilteach: maolán níos lú de 30 nóiméad ar a mhéad, do bheagán cuimhne, diosca beag nó cárta SD. Flaithiúil: maolán mór do shosanna fada. Saincheaptha: na luachanna thíos."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Teorainn ama"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Cé chomh fada siar a théann an maolán ar a mhéad; coinníonn an raidió dhá oiread chomh fada. Baineann méid an mhaoláin thuas leis freisin."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Gan teorainn"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} u"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Coigilteach"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Caighdeánach"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Flaithiúil"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Saincheaptha"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Uathoibríoch ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Roghnaíonn Uathoibríoch Coigilteach ar an ríomhaire seo: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "beagán cuimhne"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "beagán spáis saor ar an diosca"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "tá an maolán ar chárta SD nó eMMC"

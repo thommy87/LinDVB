@@ -5131,3 +5131,66 @@ msgstr "Valmiita internetradioasemien luetteloita, yksi kutakin maata ja lajityy
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Radioasemaluettelot"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Puskuriprofiili"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Säästävä: pienempi, enintään 30 minuutin puskuri vähälle muistille, pienelle levylle tai SD-kortille. Runsas: suuri puskuri pitkiä taukoja varten. Omat arvot: alla olevat arvot."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Aikaraja"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Kuinka kauas taaksepäin puskuri enintään ulottuu; radio säilyttää kaksi kertaa pidempään. Yllä oleva puskurin koko pätee myös."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Ei rajaa"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} t"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Säästävä"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Vakio"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Runsas"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Omat arvot"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Automaattinen ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Automaattinen valitsee tällä tietokoneella Säästävän: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "vähän muistia"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "vähän vapaata levytilaa"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "puskuri on SD-kortilla tai eMMC:llä"
