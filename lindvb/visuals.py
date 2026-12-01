@@ -79,7 +79,8 @@ class Style:
         """Where the now-playing overlay puts its parts on this style, or None
         for the usual places: a dict that may hold "logo" and "cover" as
         (x, y, size) squares, "text" as (centre x, top y, width) for centred
-        song lines, "station" to name the station above them, "text_scale"
+        song lines (with "align": "right", x is their right edge), "station"
+        to name the station above them, "text_scale"
         for their size and "ink" (r, g, b) for dark text without a shadow. Parts left out keep their usual place."""
         return None
 
@@ -2342,13 +2343,13 @@ class StripeFan(Style):
         return w * (0.97 - 0.028 * abs(j) - 0.24 * (1 - v))
 
     def overlay_layout(self, w, h):
-        """In the dark space at the top right: the station logo, the station
-        name, the album cover and the song lines in one column."""
-        fx = w * 0.80
+        """In the dark space at the top right, flush right: the station logo,
+        the station name, the album cover and the song lines."""
+        right = w - h * 0.045
         logo, cover = h * 0.08, h * 0.2
-        return {"logo": (fx - logo / 2, h * 0.04, logo),
-                "cover": (fx - cover / 2, h * 0.14, cover),
-                "text": (fx, h * 0.36, min(w * 0.36, h * 0.7)),
+        return {"logo": (right - logo, h * 0.04, logo),
+                "cover": (right - cover, h * 0.14, cover),
+                "text": (right, h * 0.36, min(w * 0.36, h * 0.7)), "align": "right",
                 "text_scale": 0.6, "station": True}
 
     def edges(self, axis, knee, stripe, x):
