@@ -398,32 +398,36 @@ class Capture(GObject.Object):
         self._sink = sink
         sink.set_property("sync", False)
         sink.set_property("async", False)
+        # With a CA module or OSCam, the packets are descrambled on the src pad of
+        # an identity element in front of tsparse (see _ca_probe): tsparse drops
+        # the scrambled packets of the services in the PMT, so after it there
+        # was nothing left to descramble.
+        descr = Gst.ElementFactory.make("identity", "descramble") \
+            if self.ca is not None else None
         # only the tracks that play go into the buffer (lean profile, or extras
         # switched off): a pass-through element whose output leaves the others out
         self._extras = timeshift.extras(settings)
         filt = None
         if self._extras != frozenset(timeshift.EXTRAS):
             filt = Gst.ElementFactory.make("identity", "tracks")
-        for e in (src, parse, filt, sink):
-            if e is not None:
-                self.pipeline.add(e)
-        src.link(parse)
+        chain = [e for e in (src, descr, parse, filt, sink) if e is not None]
+        for e in chain:
+            self.pipeline.add(e)
+        for a, b in zip(chain, chain[1:]):
+            a.link(b)
         if filt is not None:
-            parse.link(filt)
-            filt.link(sink)
             self._probe(filt.get_static_pad("src"), self._drop_probe)
-        else:
-            parse.link(sink)
 
         if self.ca is not None:
-            # Descramble the stream just before it is written to disk, so the
-            # live view, timeshift and recordings all get the clear stream.
+            # Descramble the stream before it is parsed and written to disk, so
+            # the live view, timeshift, recordings and the EPG get the clear stream.
             from .ca import SectionAssembler
             self._pmt_asm = SectionAssembler()
             if not self._pmt_pid:
                 self._pat_asm = SectionAssembler()     # find the PMT PID in the PAT
             self.ca.start(channel)
-            self._probe(sink.get_static_pad("sink"), self._ca_probe)
+            self._ca_pushing = False
+            self._probe(descr.get_static_pad("src"), self._ca_probe)
 
         # EPG of other providers (MediaHighway 1/2, Freesat) on this transponder
         self.provider_epg = None
@@ -961,7 +965,13 @@ class Capture(GObject.Object):
         return True
 
     def _ca_probe(self, pad, info):
-        """Run the CA provider over every TS packet, descrambling in place."""
+        """Streaming thread, on the src pad of the "descramble" element (between
+        the source and tsparse): run the CA provider over every TS packet. A changed buffer goes on as a new
+        buffer and the original is dropped: the probe's buffer cannot be written
+        to from Python (PyGObject holds a reference of its own, so it is never
+        writable and gst_buffer_fill() failed; the stream stayed scrambled)."""
+        if self._ca_pushing:             # our own buffer, coming through again
+            return Gst.PadProbeReturn.OK
         buf = info.get_buffer()
         if buf is None:
             return Gst.PadProbeReturn.OK
@@ -969,12 +979,21 @@ class Capture(GObject.Object):
         if size < TS_PACKET:
             return Gst.PadProbeReturn.OK
         data = bytearray(buf.extract_dup(0, size))
-        if self._process_ts(data):
-            try:
-                buf.fill(0, bytes(data))
-            except Exception:
-                pass
-        return Gst.PadProbeReturn.OK
+        if not self._process_ts(data):
+            return Gst.PadProbeReturn.OK
+        out = Gst.Buffer.new_wrapped(bytes(data))
+        out.pts, out.dts, out.duration = buf.pts, buf.dts, buf.duration
+        out.offset, out.offset_end = buf.offset, buf.offset_end
+        try:
+            out.set_flags(buf.get_flags())
+        except (AttributeError, TypeError):
+            pass
+        self._ca_pushing = True
+        try:
+            pad.push(out)
+        finally:
+            self._ca_pushing = False
+        return Gst.PadProbeReturn.DROP
 
     def _process_ts(self, data):
         """Descramble the packets in ``data`` (a bytearray). Returns True if written."""
