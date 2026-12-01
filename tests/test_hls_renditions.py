@@ -11,6 +11,7 @@ play when the channel is opened directly with them."""
 import http.server
 import os
 import threading
+from pathlib import Path
 
 import pytest
 
@@ -337,3 +338,25 @@ def test_dash_audio_sets_as_renditions():
     pid = ipstream.rendition_pid("2")
     assert ipstream.rendition_for_pid(media, pid)["name"] == DASH_DESCRIPTION
     assert parse_dash_audio("not xml") == [] and parse_dash_audio("<MPD/>") == []
+
+
+def test_dash_sounds_of_ard_and_zdf_dvbi():
+    """The real manifests (01.12.2026): ARD's ONE HD names its sounds only
+    in the segment names (main, mul, ks), ZDF's 3sat HD has one sound."""
+    from lindvb.streaminfo import DASH_EASY, DASH_ORIGINAL, parse_dash_audio
+    from lindvb.trackcatalog import EASY, ORIGINAL, language_and_roles
+    data = Path(__file__).parent / "data" / "dash"
+    one = parse_dash_audio((data / "ard-one-dvbi.mpd").read_text())
+    assert [(m["stream"], m["name"], m["language"]) for m in one] == [
+        ("1", "", "de"), ("2", DASH_ORIGINAL, "mul"), ("3", DASH_EASY, "de")]
+    assert [language_and_roles(m["language"], m["name"], m["characteristics"])[1]
+            for m in one] == [set(), {ORIGINAL}, {EASY}]
+    # what the OSD shows for them (the DVB-I guide says nothing of the sound)
+    from lindvb import progfeatures
+    from lindvb.media_info import AudioTrack, audio_track_labels
+    tracks = [AudioTrack(language=m["language"], title=m["name"], channels=2) for m in one]
+    assert progfeatures.on_air(None, tracks) == {progfeatures.ORIGINAL,
+                                                 progfeatures.CLEAR_SPEECH}
+    assert audio_track_labels(tracks)[2].endswith("Clear speech, Stereo")
+    sat = parse_dash_audio((data / "zdf-3sat-dvbi.mpd").read_text())
+    assert [(m["stream"], m["name"], m["language"]) for m in sat] == [("1", "", "de")]

@@ -44,9 +44,9 @@ _DESCRIPTION_WORDS = ("audiodescription", "audiodeskription", "hörfilm", "audio
                       "audiodescrizione", "audiodescrição", "audiodescriptie",
                       "audiodeskripsjon", "syntolkning", "synstolkning", "kuvailutulkkaus")
 _EASY_WORDS = ("klaresprache", "leichtesprache", "einfachesprache", "easylanguage",
-               "easyread", "facilealire")
+               "easyread", "facilealire", "clearspeech")
 _ORIGINAL_WORDS = ("originalton", "originalversion", "originalsound", "versionoriginale",
-                   "versiónoriginal")
+                   "versiónoriginal", "originallanguage", "originalsprache")
 
 # HLS CHARACTERISTICS (RFC 8216 4.3.4.1, Apple's accessibility UTIs)
 _DESCRIBES_VIDEO = "public.accessibility.describes-video"

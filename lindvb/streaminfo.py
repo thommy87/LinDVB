@@ -293,8 +293,34 @@ def parse_mpd(text):
 # TV-Anytime AudioPurposeCS 1 = audio description, 2 = for the hard of hearing)
 _DASH_ROLE_SCHEME = "urn:mpeg:dash:role:2011"
 _AUDIO_PURPOSE_SCHEME = "urn:tva:metadata:cs:AudioPurposeCS:2007"
+# the names a sound gets from them: the OSD's own names for these features
+# (lindvb.progfeatures.LABELS), translated where the menu shows them
 DASH_DESCRIPTION = "Audio description"
-DASH_EASY = "Easy language"
+DASH_EASY = "Clear speech"
+DASH_ORIGINAL = "Original language"
+DASH_NAMES = (DASH_DESCRIPTION, DASH_EASY, DASH_ORIGINAL)
+# ARD's DVB-I manifests mark their sounds by neither Role nor Label, only in
+# the segment names ("manifest-B-ks-…", "-mul-", "-main-") and the language:
+# the words of those names that tell what a sound is
+_DASH_NAME_WORDS = {"ks": DASH_EASY, "klaresprache": DASH_EASY, "easy": DASH_EASY,
+                    "ad": DASH_DESCRIPTION, "audiodeskription": DASH_DESCRIPTION,
+                    "audiodescription": DASH_DESCRIPTION, "ov": DASH_ORIGINAL,
+                    "orig": DASH_ORIGINAL, "original": DASH_ORIGINAL}
+
+
+def _dash_name_hint(aset, reps, local):
+    """What the segment names of an adaptation set say it is, or ""."""
+    names = []
+    for el in [aset, *reps]:
+        for t in el:
+            if local(t.tag) == "SegmentTemplate":
+                names += [t.get("media", ""), t.get("initialization", "")]
+    for name in names:
+        base = name.rsplit("/", 1)[-1].lower()
+        for word in re.split(r"[^a-z0-9]+", base):
+            if word in _DASH_NAME_WORDS:
+                return _DASH_NAME_WORDS[word]
+    return ""
 
 
 def parse_dash_audio(text):
@@ -306,7 +332,7 @@ def parse_dash_audio(text):
     in the period (".../audio-2"), and the timeshift buffer puts each on the
     PID that name gives (lindvb.ipstream.rendition_pid): "stream" holds it.
     "name" is the set's Label, else what its Role or Accessibility says
-    ("Audio description", "Easy language"), else "". Without this the
+    (DASH_NAMES), else what its segment names say (ARD), else "". Without this the
     buffer of a DVB-I channel knew only languages, and the OSD and the
     menu could tell neither the audio description nor clear speech."""
     try:
@@ -341,8 +367,18 @@ def parse_dash_audio(text):
                 label = " ".join((el.text or "").split())
         described = "description" in roles or "1" in purposes
         easy = "enhanced-audio-intelligibility" in roles or "2" in purposes
-        name = label or (DASH_DESCRIPTION if described else DASH_EASY if easy else "")
         lang = aset.get("lang") or next((r.get("lang") for r in reps if r.get("lang")), "")
+        name = label or (DASH_DESCRIPTION if described else DASH_EASY if easy else "")
+        if not name and not roles - {"main"}:
+            # no Label and no role beyond "main": the segment names (ARD),
+            # else a sound in "mul" (several languages) next to others is
+            # the original sound (ARD's ONE: main, mul, ks)
+            name = _dash_name_hint(aset, reps, local)
+            if not name and lang.strip().lower() == "mul" and sum(
+                    1 for a in sets if "audio" in (a.get("contentType", "") +
+                                                   a.get("mimeType", ""))) > 1:
+                name = DASH_ORIGINAL
+            described = described or name == DASH_DESCRIPTION
         out.append({"type": "AUDIO", "name": name, "language": lang, "uri": "",
                     "characteristics": "public.accessibility.describes-video" if described else "",
                     "stream": str(index), "default": "main" in roles,
