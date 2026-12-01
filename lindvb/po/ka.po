@@ -5568,3 +5568,19 @@ msgstr "დისკზე ცოტა თავისუფალი ადგ
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "ბუფერი SD ბარათზე ან eMMC-ზეა"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "სხვა აუდიოტრეკები ბუფერში"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "მიმდინარე ხმის გარდა, არხის სხვა აუდიოტრეკებიც ხვდება ბუფერში, ასე რომ უკან გადახვევისას სხვა შეიძლება აირჩიოთ. ეკონომიური ინახავს მხოლოდ იმას, რაც დაიკრა."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "სხვა სუბტიტრების ტრეკები ბუფერში"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "ტელეტექსტი ბუფერში"

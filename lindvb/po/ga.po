@@ -5194,3 +5194,19 @@ msgstr "beagán spáis saor ar an diosca"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "tá an maolán ar chárta SD nó eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Rianta fuaime eile sa mhaolán"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Chomh maith leis an bhfuaim atá ag seinm, téann rianta fuaime eile an chainéil sa mhaolán, ionas gur féidir ceann eile a roghnú agus tú ag léim siar. Ní choinníonn Coigilteach ach an méid a seinneadh."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Rianta fotheideal eile sa mhaolán"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teilifís téacs sa mhaolán"

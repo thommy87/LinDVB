@@ -5194,3 +5194,19 @@ msgstr "málo voľného miesta na disku"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "vyrovnávacia pamäť je na SD karte alebo eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Ďalšie zvukové stopy vo vyrovnávacej pamäti"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Okrem prehrávaného zvuku idú do vyrovnávacej pamäte aj ďalšie zvukové stopy kanála, takže pri skoku späť sa dá zvoliť iná. Úsporný uchováva len to, čo hralo."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Ďalšie stopy titulkov vo vyrovnávacej pamäti"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teletext vo vyrovnávacej pamäti"

@@ -5536,3 +5536,19 @@ msgstr "սկավառակում քիչ ազատ տեղ"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "բուֆերը SD քարտի կամ eMMC-ի վրա է"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Այլ ձայնային ուղիներ բուֆերում"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Հնչող ձայնից բացի՝ ալիքի մյուս ձայնային ուղիները նույնպես մտնում են բուֆեր, որպեսզի հետ անցնելիս հնարավոր լինի ընտրել այլ ուղի։ Խնայողականը պահում է միայն այն, ինչ հնչել է։"
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Այլ ենթագրերի ուղիներ բուֆերում"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Տելետեքստ բուֆերում"

@@ -5194,3 +5194,19 @@ msgstr "malo prostega prostora na disku"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "medpomnilnik je na kartici SD ali eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Druge zvočne sledi v medpomnilniku"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Poleg predvajanega zvoka gredo v medpomnilnik tudi druge zvočne sledi kanala, tako da lahko ob skoku nazaj izberete drugo. Varčen hrani samo to, kar se je predvajalo."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Druge sledi podnapisov v medpomnilniku"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teletekst v medpomnilniku"
