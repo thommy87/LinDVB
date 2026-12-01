@@ -289,6 +289,67 @@ def parse_mpd(text):
             "segment_hint": root.get("maxSegmentDuration", "")}
 
 
+# DASH roles and accessibility (ISO 23009-1 5.8.5.5, DVB-DASH / HbbTV:
+# TV-Anytime AudioPurposeCS 1 = audio description, 2 = for the hard of hearing)
+_DASH_ROLE_SCHEME = "urn:mpeg:dash:role:2011"
+_AUDIO_PURPOSE_SCHEME = "urn:tva:metadata:cs:AudioPurposeCS:2007"
+DASH_DESCRIPTION = "Audio description"
+DASH_EASY = "Easy language"
+
+
+def parse_dash_audio(text):
+    """The audio adaptation sets of a DASH manifest as renditions, in the
+    form parse_hls gives EXT-X-MEDIA: {"type": "AUDIO", "name", "language",
+    "characteristics", "stream", "uri": ""}.
+
+    dashdemux2 names its streams after the position of the adaptation set
+    in the period (".../audio-2"), and the timeshift buffer puts each on the
+    PID that name gives (lindvb.ipstream.rendition_pid): "stream" holds it.
+    "name" is the set's Label, else what its Role or Accessibility says
+    ("Audio description", "Easy language"), else "". Without this the
+    buffer of a DVB-I channel knew only languages, and the OSD and the
+    menu could tell neither the audio description nor clear speech."""
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError:
+        return []
+
+    def local(tag):
+        return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
+
+    period = next((el for el in root if local(el.tag) == "Period"), None)
+    if period is None:
+        return []
+    sets = [el for el in period if local(el.tag) == "AdaptationSet"]
+    out = []
+    for index, aset in enumerate(sets):
+        reps = [el for el in aset if local(el.tag) == "Representation"]
+        kind = (aset.get("contentType") or aset.get("mimeType", "").split("/")[0] or
+                next((r.get("mimeType", "").split("/")[0] for r in reps
+                      if r.get("mimeType")), ""))
+        if kind != "audio":
+            continue
+        roles, purposes, label = set(), set(), ""
+        for el in aset:
+            tag = local(el.tag)
+            scheme, value = el.get("schemeIdUri", ""), (el.get("value") or "").strip()
+            if tag == "Role" and scheme == _DASH_ROLE_SCHEME:
+                roles.add(value.lower())
+            elif tag == "Accessibility" and scheme == _AUDIO_PURPOSE_SCHEME:
+                purposes.add(value)
+            elif tag == "Label" and not label:
+                label = " ".join((el.text or "").split())
+        described = "description" in roles or "1" in purposes
+        easy = "enhanced-audio-intelligibility" in roles or "2" in purposes
+        name = label or (DASH_DESCRIPTION if described else DASH_EASY if easy else "")
+        lang = aset.get("lang") or next((r.get("lang") for r in reps if r.get("lang")), "")
+        out.append({"type": "AUDIO", "name": name, "language": lang, "uri": "",
+                    "characteristics": "public.accessibility.describes-video" if described else "",
+                    "stream": str(index), "default": "main" in roles,
+                    "group": "", "channels": "", "instream_id": ""})
+    return out
+
+
 def probe(url, timeout=6):
     """Fetch *url* once; dict with status, latency and the parsed playlist (blocking)."""
     out = {"url": url}

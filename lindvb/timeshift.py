@@ -377,10 +377,19 @@ class TimeLimit:
     """The time limit of a running buffer: from the bytes written so far it
     works out how many segments hold *limit_s* seconds and tells when that
     count changes (Capture sets it as multifilesink's max-files, which takes
-    it at the next segment and then drops the oldest ones)."""
+    it at the next segment and then drops the oldest ones).
 
-    WINDOW = 60                       # seconds of writing the rate is taken over
-    FIRST = 15                        # seconds before the first estimate
+    Internet streams arrive in bursts (a HLS or DASH segment every few
+    seconds, faster after a start), so the rate is taken over minutes, and
+    the count only grows at once: a lower count deletes rewind time, so it
+    must hold for SHRINK_AFTER seconds first, and goes to the highest count
+    of that time. A tenth of headroom keeps small swings from changing it at
+    all (debug log of 01.12.: 42 to 73 segments within minutes)."""
+
+    WINDOW = 300                      # seconds of writing the rate is taken over
+    START = 15                        # the first seconds (a start fetches ahead) are left out
+    FIRST = 30                        # seconds of writing before the first estimate
+    SHRINK_AFTER = 120                # seconds a lower count must hold
 
     def __init__(self, limit_s, segment_bytes, most):
         self.limit_s = limit_s
@@ -388,17 +397,50 @@ class TimeLimit:
         self.most = most
         self.files = most
         self._samples = []            # (time, end offset)
+        self._born = None             # time of the first sample
+        self._estimated = False       # the first estimate is taken at once
+        self._low_since = None        # since when fewer segments would do
+        self._low_peak = 0            # the most of them in that time
+
+    def _with_headroom(self, n):
+        return min(self.most, n + n // 10)
 
     def feed(self, now, end):
         """A new (time, bytes written) sample; the new segment count when it
         changed, else None."""
+        if self._born is None:
+            self._born = now
+        if now - self._born < self.START:
+            self._samples = [(now, end)]
+            return None
         self._samples.append((now, end))
         while len(self._samples) > 2 and now - self._samples[1][0] >= self.WINDOW:
             self._samples.pop(0)
         t0, e0 = self._samples[0]
         if now - t0 < self.FIRST or end <= e0:
             return None
-        n = files_for(self.limit_s, (end - e0) / (now - t0), self.segment_bytes, self.most)
+        need = files_for(self.limit_s, (end - e0) / (now - t0), self.segment_bytes, self.most)
+        want = self._with_headroom(need)
+        if not self._estimated or need > self.files:
+            # the first estimate (the buffer is young, nothing to lose), or
+            # more time than the count holds: grow at once
+            self._estimated = True
+            self._low_since = None
+            return self._set(want)
+        if want >= self.files - self.files // 10:
+            # less than a tenth fewer: not worth deleting rewind time for
+            self._low_since = None
+            return None
+        if self._low_since is None:
+            self._low_since, self._low_peak = now, want
+            return None
+        self._low_peak = max(self._low_peak, want)
+        if now - self._low_since < self.SHRINK_AFTER:
+            return None
+        self._low_since = None
+        return self._set(self._low_peak)
+
+    def _set(self, n):
         if n == self.files:
             return None
         self.files = n

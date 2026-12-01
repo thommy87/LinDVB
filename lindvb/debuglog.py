@@ -125,6 +125,10 @@ def log_settings_changes(before, after):
 
 # -- writing -----------------------------------------------------------------
 
+def _stamp(t):
+    return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + f".{int(t * 1000) % 1000:03d}"
+
+
 def write(category, *parts):
     """Add a line to the log (nothing when debug mode is off)."""
     if not _on:
@@ -134,10 +138,47 @@ def write(category, *parts):
     except Exception:  # noqa: BLE001 - logging must never break LinDVB
         return
     t = time.time()
-    stamp = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)) + f".{int(t * 1000) % 1000:03d}"
     thread = threading.current_thread()
     where = "" if thread is threading.main_thread() else f" [{thread.name}]"
-    _emit(f"{stamp} {category}{where}: {scrub(msg)}")
+    with _lock:
+        _flush_repeats()
+        _emit(f"{_stamp(t)} {category}{where}: {scrub(msg)}")
+
+
+# -- the same GStreamer warning again and again ---------------------------------
+# h264parse warns once for every picture before the first parameter sets:
+# about 300 lines at each start of an internet stream, four fifths of a log
+# (debug log of 01.12.). Warnings from the same place in GStreamer that
+# follow each other are written once, and then one line with their number.
+
+_repeat = None      # {"key", "n" (more than the first), "t0", "t1", "last"}
+
+
+def _flush_repeats():
+    """With _lock held: the line that counts the repeated warning, if any."""
+    global _repeat
+    r, _repeat = _repeat, None
+    if r is None or not r["n"]:
+        return
+    _emit(f"{_stamp(r['t1'])} GStreamer: … ×{r['n'] + 1} within {r['t1'] - r['t0']:.1f} s, "
+          f"the last: {scrub(r['last'])}")
+
+
+def _gst_line(key, text):
+    """A GStreamer line: written, or counted when the line before it came
+    from the same place (*key*: level, category, function, line)."""
+    global _repeat
+    if not _on:
+        return
+    t = time.time()
+    with _lock:
+        r = _repeat
+        if r is not None and r["key"] == key:
+            r["n"] += 1
+            r["t1"], r["last"] = t, text
+            return
+        write("GStreamer", text)
+        _repeat = {"key": key, "n": 0, "t0": t, "t1": t, "last": text}
 
 
 def log(*parts):
@@ -326,8 +367,9 @@ def _rotate():
 
 def clear():
     """Delete the log files (a new one starts with the next line)."""
-    global _file
+    global _file, _repeat
     with _lock:
+        _repeat = None
         if _file is not None:
             try:
                 _file.close()
@@ -346,6 +388,7 @@ def clear():
 def save_as(target):
     """Copy the log (older file first) to *target*."""
     with _lock:
+        _flush_repeats()
         if _file is not None:
             try:
                 _file.flush()
@@ -518,8 +561,8 @@ def _gst_log(category, level, file, function, line, obj, message, *_user):
     try:
         text = message.get() if hasattr(message, "get") else str(message)
         # no obj.get_name(): GStreamer may log with the object's lock held
-        write("GStreamer", f"{level.value_nick.upper()} {category.get_name()} "
-                           f"{function}:{line} {text}")
+        head = f"{level.value_nick.upper()} {category.get_name()} {function}:{line}"
+        _gst_line(head, f"{head} {text}")
     except Exception:  # noqa: BLE001
         pass
 

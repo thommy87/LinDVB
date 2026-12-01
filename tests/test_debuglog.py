@@ -108,6 +108,26 @@ def test_gstreamer_warnings_land_in_the_log(log):
     assert "GStreamer" in text and "lindvb-test.ts" in text, text
 
 
+def test_the_same_gstreamer_warning_is_counted(log, monkeypatch):
+    """h264parse warned ~300 times at every stream start (log of 01.12.):
+    warnings from one place that follow each other become one line and a count."""
+    monkeypatch.setattr(debuglog, "_repeat", None)
+    debuglog.configure({"debug_mode": True}, log_path=log)
+    nal = "WARNING h264parse gst_h264_parse_handle_frame:1529"
+    for i in range(297):
+        debuglog._gst_line(nal, f"{nal} broken/invalid nal Type: 1 Slice, Size: {i} will be dropped")
+    debuglog._gst_line("WARNING bin gst_bin_do_latency_func:2770", "WARNING bin x")
+    debuglog._gst_line(nal, f"{nal} once more")
+    debuglog.write("Player", "playing")
+    lines = log.read_text(encoding="utf-8").splitlines()
+    gst = [ln.split(": ", 1)[1] for ln in lines if " GStreamer: " in ln]
+    assert len(gst) == 4, gst
+    assert gst[0].endswith("Size: 0 will be dropped")
+    assert gst[1].startswith("… ×297 within ") and gst[1].endswith("Size: 296 will be dropped")
+    assert gst[2] == "WARNING bin x" and gst[3].endswith("once more")
+    assert lines[-1].endswith("Player: playing")
+
+
 def test_hbbtv_diagnostic_log_becomes_debug_mode(tmp_path, monkeypatch):
     from lindvb import config
     path = tmp_path / "settings.json"

@@ -310,12 +310,16 @@ def rendition_pid(name, taken=()):
 
 
 def rendition_for_pid(media, pid):
-    """The rendition of *media* (EXT-X-MEDIA entries) put on *pid*, or None."""
+    """The rendition of *media* (EXT-X-MEDIA entries, or DASH adaptation
+    sets from streaminfo.parse_dash_audio, keyed by their "stream") put on
+    *pid*, or None."""
     if not RENDITION_PID_BASE <= pid < RENDITION_PID_BASE + RENDITION_PIDS:
         return None
     taken = set()
     for m in media:
-        p = rendition_pid(m.get("name", ""), taken)
+        if m.get("type", "AUDIO") != "AUDIO":
+            continue
+        p = rendition_pid(m.get("stream") or m.get("name", ""), taken)
         taken.add(p)
         if p == pid:
             return m

@@ -29,7 +29,7 @@ from pathlib import Path
 import pytest
 
 import streamkit as sk
-from lindvb import ipstream, sourcestate
+from lindvb import ipstream, sourcestate, streaminfo
 from lindvb.media_info import AudioTrack, is_audio_description, short_codec
 from lindvb.streaminfo import parse_hls
 
@@ -1313,6 +1313,28 @@ def test_dash_buffer_keeps_every_audio(dash):
     assert langs == ["deu", "eng"]
 
 
+def test_dash_buffer_knows_the_audio_description(dash):
+    """DVB-I (ONE HD, 3sat HD): the buffer holds every DASH sound on a PID of
+    its own, but the menu and the OSD knew only languages: the adaptation
+    set with Role "description" is found again by its PID, with its role."""
+    from lindvb.player import _describes_video
+    srv, folder = dash
+    media = streaminfo.parse_dash_audio((folder / "manifest-roles.mpd").read_text())
+    _r, data, errors = _read_all(ipstream.GstReader, srv.url("manifest-roles.mpd"),
+                                 retry=ipstream.Retry(delays=(5,), give_up=30))
+    assert not errors
+    found = {}
+    for pid, kind, lang in _pmt_streams(data):
+        if kind == "audio":
+            m = ipstream.rendition_for_pid(media, pid)
+            assert m is not None, (pid, media)
+            found[lang] = m
+    assert found["deu"]["name"] == "" and not _describes_video(found["deu"])
+    assert found["eng"]["name"] == streaminfo.DASH_DESCRIPTION
+    assert _describes_video(found["eng"])
+    assert is_audio_description(AudioTrack(title=found["eng"]["name"]))
+
+
 def test_dash_language_with_a_stray_character(dash, tmp_path):
     """NDR's DASH audio names its language "de`" in the MP4 header (log of
     25.11.2026): mpegtsmux knows no such code and warned about it dozens of
@@ -1354,7 +1376,8 @@ def test_dash_language_with_a_stray_character(dash, tmp_path):
 def _dash_direct(srv, player):  # noqa: F811
     player.settings["stream_engine"] = "playbin3"
     player.play_uri(srv.url("manifest-roles.mpd"))
-    _run(10, lambda: player._played and len(player.audio_tracks()[0]) == 2)
+    _run(10, lambda: player._played and len(player.audio_tracks()[0]) == 2
+         and player.uri in player.renditions)
     return player.audio_track_info()[0]
 
 
@@ -1364,7 +1387,6 @@ def test_dash_direct_lists_both_sounds(dash, player):  # noqa: F811
     assert [t.language for t in tracks] == ["deu", "eng"]
 
 
-@known_bug("ONE HD: Role 'description' in the manifest gives no AD icon")
 def test_dash_role_description_is_audio_description(dash, player):  # noqa: F811
     srv, _folder = dash
     tracks = _dash_direct(srv, player)

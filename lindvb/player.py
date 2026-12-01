@@ -67,7 +67,8 @@ SPECTRUM_INTERVAL = 33_333_333      # ns, 30 updates per second
 from .ipstream import (ADAPTIVE_DEMUX_SETTINGS, META_REPEAT, REFUSED_CODES, Retry,  # noqa: E402
                        fetch_manifest, find_meta, host_addresses, rendition_for_pid,
                        resolve_redirects, setup_http_source)
-from .streaminfo import handover_master, hls_stream_name, parse_hls, without_variant_sound  # noqa: E402
+from .streaminfo import (handover_master, hls_stream_name, parse_dash_audio, parse_hls,  # noqa: E402
+                         without_variant_sound)
 from . import i18n  # noqa: E402
 from .i18n import _  # noqa: E402
 
@@ -122,6 +123,10 @@ def _pid_of(stream_id):
 
 def _has_playbin3():
     return Gst.ElementFactory.find("playbin3") is not None
+
+
+def _is_dash_url(uri):
+    return ".mpd" in (uri or "").split("?")[0].lower()
 
 
 def _is_hls_url(uri):
@@ -2179,7 +2184,23 @@ class Player(GObject.Object):
             threading.Thread(target=self._probe_hls, args=(uri, self._token),
                              daemon=True).start()
         else:
+            if _is_dash_url(uri) and uri not in self.renditions:
+                threading.Thread(target=self._probe_dash, args=(uri,), daemon=True).start()
             self._start_uri(self._engine_pb3(uri))
+
+    def _probe_dash(self, uri):
+        """Thread: the audio adaptation sets of a DASH stream with their
+        labels and roles (dashdemux2 hands on only their languages)."""
+        try:
+            text, _final, _z = fetch_manifest(uri, 256 * 1024, 4)
+            media = parse_dash_audio(text)
+        except (OSError, ValueError):
+            return
+
+        def done():
+            self.renditions.setdefault(uri, media)
+            return False
+        GLib.idle_add(done)
 
     def _engine_pb3(self, uri):
         """True to open *uri* with playbin3."""
@@ -2699,9 +2720,15 @@ class Player(GObject.Object):
         if self._pb3:
             for i, st in enumerate(self._streams(Gst.StreamType.AUDIO)):
                 t = self._track_from(st.get_tags(), st.get_caps(), Gst.TAG_AUDIO_CODEC)
+                sname = self._stream_name(st.get_stream_id(), "audio")
                 if not t.title:
-                    t.title = self._stream_name(st.get_stream_id(), "audio")
+                    t.title = sname
                 m = next((m for m in self._media("AUDIO") if m.get("name") == t.title), None)
+                if m is None and sname:
+                    # a DASH adaptation set (dashdemux2 names it by position)
+                    m = next((m for m in self._media("AUDIO") if m.get("stream") == sname), None)
+                    if m is not None and t.title == sname:
+                        t.title = m.get("name", "")
                 t.description = _describes_video(m) or \
                     _pid_of(st.get_stream_id()) in self._ad_pids
                 tracks.append(t)
