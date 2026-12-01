@@ -1721,17 +1721,26 @@ class StationClock(Style):
 
     keeps_caption = True
 
-    @staticmethod
-    def caption_y(w, h):
-        return h / 2 + min(w, h) * 0.235
+    @classmethod
+    def label_block(cls, w, h):
+        """The block below the second hand's counterweight and above the bar
+        at six o'clock: the top and size of the station logo, and the centre
+        line of the station name below it."""
+        _outer, inner, _width = cls.frames(w, h)
+        text = max(11.0, h * 0.035)
+        top = h / 2 + min(w, h) * 0.235 - text * 0.6
+        logo = max(16.0, min(h * 0.07, h / 2 + inner[1] - top - text * 1.3 - min(w, h) * 0.012))
+        return top, logo, top + logo + text * 0.8
+
+    @classmethod
+    def caption_y(cls, w, h):
+        return cls.label_block(w, h)[2]
 
     def overlay_layout(self, w, h):
-        """The station logo small under the station name, clear of the bar
+        """The station logo small above the station name, clear of the bar
         at six o'clock."""
-        _outer, inner, _width = self.frames(w, h)
-        top = self.caption_y(w, h) + max(11.0, h * 0.035) * 0.8
-        size = max(16.0, min(h * 0.07, h / 2 + inner[1] - top - min(w, h) * 0.012))
-        return {"logo": (w / 2 - size / 2, top, size)}
+        top, logo, _name = self.label_block(w, h)
+        return {"logo": (w / 2 - logo / 2, top, logo)}
 
     def draw_hands(self, cr, w, h, hours, minutes, seconds):
         cx, cy = w / 2, h / 2
