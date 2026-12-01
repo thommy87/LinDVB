@@ -303,3 +303,37 @@ def test_captions_in_the_list_and_off(player):
     assert player.cc.service == 0 and player.subtitle_tracks()[1] == -1
     assert player._cc_draw is None
     assert player.cc.overlay is None or player.cc.overlay.get_property("silent")
+
+
+DASH_ARD = """<?xml version="1.0"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic"><Period id="p0">
+ <AdaptationSet id="10" contentType="video"/>
+ <AdaptationSet id="20" mimeType="audio/mp4" lang="de">
+  <Role schemeIdUri="urn:mpeg:dash:role:2011" value="main"/></AdaptationSet>
+ <AdaptationSet id="30" mimeType="audio/mp4" lang="de">
+  <Role schemeIdUri="urn:mpeg:dash:role:2011" value="alternate"/>
+  <Accessibility schemeIdUri="urn:tva:metadata:cs:AudioPurposeCS:2007" value="1"/></AdaptationSet>
+ <AdaptationSet id="40" contentType="audio" lang="mul">
+  <Accessibility schemeIdUri="urn:tva:metadata:cs:AudioPurposeCS:2007" value="2"/></AdaptationSet>
+ <AdaptationSet id="50" contentType="audio" lang="de"><Label>Klare Sprache</Label>
+  <Role schemeIdUri="urn:mpeg:dash:role:2011" value="enhanced-audio-intelligibility"/></AdaptationSet>
+ <AdaptationSet id="60" contentType="text" lang="de"/>
+</Period></MPD>"""
+
+
+def test_dash_audio_sets_as_renditions():
+    """DVB-I: the audio adaptation sets with their position (dashdemux2's
+    stream name, the PID in the buffer), language and role."""
+    from lindvb.streaminfo import DASH_DESCRIPTION, DASH_EASY, parse_dash_audio
+    from lindvb.trackcatalog import DESCRIPTION, EASY, language_and_roles
+    media = parse_dash_audio(DASH_ARD)
+    assert [(m["stream"], m["name"], m["language"]) for m in media] == [
+        ("1", "", "de"), ("2", DASH_DESCRIPTION, "de"), ("3", DASH_EASY, "mul"),
+        ("4", "Klare Sprache", "de")]
+    assert media[0]["default"] and not media[1]["default"]
+    roles = [language_and_roles(m["language"], m["name"], m["characteristics"])[1]
+             for m in media]
+    assert roles == [set(), {DESCRIPTION}, {EASY}, {EASY}]
+    pid = ipstream.rendition_pid("2")
+    assert ipstream.rendition_for_pid(media, pid)["name"] == DASH_DESCRIPTION
+    assert parse_dash_audio("not xml") == [] and parse_dash_audio("<MPD/>") == []

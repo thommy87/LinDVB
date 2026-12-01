@@ -199,13 +199,64 @@ def test_time_limit_follows_the_bitrate():
     seg = 16 * MB
     tl = timeshift.TimeLimit(1800, seg, 128)
     assert tl.feed(0, 0) is None
-    assert tl.feed(10, 10 * 16_000) is None                    # too early to tell
-    assert tl.feed(20, 20 * 16_000) == 3                       # radio: two segments and one
+    assert tl.feed(10, 10 * 16_000) is None                    # the start is left out
+    assert tl.feed(20, 20 * 16_000) is None                    # too early to tell
+    assert tl.feed(50, 50 * 16_000) == 3                       # radio: two segments and one
     rate = 10_000_000 // 8
     tl = timeshift.TimeLimit(1800, seg, 128)
     for t in range(0, 200, 5):
         tl.feed(t, t * rate)
     assert tl.files == 128                                      # the size limit stays
+
+
+def test_time_limit_holds_steady_on_a_bursty_stream():
+    """HLS arrives a segment at a time, faster after the start: the count
+    must not swing with it (debug log of 01.12.: 42 to 73 within minutes)."""
+    import random
+    rnd = random.Random(1)
+    seg = 16 * MB
+    rate = 5_000_000 // 8                        # 5 Mbit/s on average
+    tl = timeshift.TimeLimit(1800, seg, 1000)
+    changes, written, pending = [], 0, 0
+    for t in range(0, 1200, 5):
+        pending += 5 * rate
+        if t < 15:                               # the start: three segments at once
+            written, pending = written + 3 * 6 * rate, 0
+        elif rnd.random() < 0.6:                 # a 6 s segment, now or later
+            written, pending = written + pending, 0
+        n = tl.feed(t, written)
+        if n is not None:
+            changes.append((t, n))
+    assert len(changes) <= 3, changes
+    need = timeshift.files_for(1800, rate, seg, 1000)
+    assert need <= tl.files <= need + need // 10 + 2
+
+
+def test_time_limit_shrinks_only_when_the_lower_rate_lasts():
+    seg = 16 * MB
+    tl = timeshift.TimeLimit(1800, seg, 1000)
+    hi, lo = 6_000_000 // 8, 3_000_000 // 8
+    t, written = 0, 0
+    while t <= 400:
+        tl.feed(t, written)
+        t, written = t + 5, written + 5 * hi
+    big = tl.files
+    # a lower rate: nothing changes for SHRINK_AFTER seconds after the
+    # estimate falls, then the count follows it
+    first_lower = None
+    while t <= 1200:
+        n = tl.feed(t, written)
+        if n is not None:
+            first_lower = first_lower or t
+        t, written = t + 5, written + 5 * lo
+    assert tl.files < big
+    assert first_lower is not None and first_lower >= 400 + tl.SHRINK_AFTER
+    # more than the count holds again: it grows at once
+    n = None
+    for _ in range(80):
+        n = tl.feed(t, written) or n
+        t, written = t + 5, written + 5 * hi * 2
+    assert n is not None and tl.files > big
 
 
 def test_old_sizes_become_the_custom_profile(tmp_path, monkeypatch):
@@ -262,7 +313,7 @@ def test_the_capture_sets_max_files_from_the_time_limit(monkeypatch):
     c._sink = types.SimpleNamespace(set_property=lambda k, v: props.__setitem__(k, v))
     now = [1000.0]
     monkeypatch.setattr(tuner.time, "monotonic", lambda: now[0])
-    for _ in range(5):                       # radio, 128 kbit/s
+    for _ in range(11):                      # radio, 128 kbit/s: the start left out
         assert c._trim()
         now[0] += 5
         written[0] += 5 * 16_000

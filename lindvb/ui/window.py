@@ -2792,17 +2792,22 @@ class MainWindow(Gtk.ApplicationWindow):
     def _probe_renditions(self, c):
         """Buffered HLS channel: read its master playlist for the renditions
         (names of the audio renditions, subtitles the buffer cannot hold,
-        caption names)."""
+        caption names). A DASH channel (DVB-I): its audio adaptation sets,
+        with their labels and roles (audio description, clear speech)."""
+        from ..ipstream import stream_kind
         url = c.url
-        if not url or ".m3u8" not in url.lower() or url in self.player.renditions:
+        if not url or stream_kind(url) != "adaptive" or url in self.player.renditions:
             return
 
         def work():
             from ..ipstream import fetch_manifest
-            from ..streaminfo import parse_hls
+            from ..streaminfo import parse_dash_audio, parse_hls
             try:
                 text, _final, _z = fetch_manifest(url)
-                media = parse_hls(text).get("media", [])
+                if text.lstrip().startswith("#EXTM3U"):
+                    media = parse_hls(text).get("media", [])
+                else:
+                    media = parse_dash_audio(text)
             except (OSError, ValueError):
                 return
             GLib.idle_add(done, media)
