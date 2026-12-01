@@ -370,11 +370,16 @@ class NowPlayingOverlay(Gtk.DrawingArea):
                 cx, y, width = place["text"]
                 scale = place.get("text_scale", 1.0)
                 ink = place.get("ink")
-                for layout, lh in self._song_lines(cr, width, s * scale):
+                lines = self._song_lines(cr, width, s * scale)
+                song = self.song["artist"] or self.song["title"]
+                if place.get("station") and self.station and song:
+                    lines.insert(0, self._text(cr, _esc(self.station), 0, 0, width, 40 * s * scale, "Bold"))
+                for layout, lh in lines:
                     layout.set_width(int(width * Pango.SCALE))
                     layout.set_alignment(Pango.Alignment.CENTER)
                     self._show(cr, layout, cx - width / 2, y, s * scale, ink)
                     y += lh
+                lines = []
             else:
                 lines = self._song_lines(cr, min(w - 2 * margin, max(w * 0.6, 900 * s)), s)
         # whatever has no place of its own: bottom left, as usual

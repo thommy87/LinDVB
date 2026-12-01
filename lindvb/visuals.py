@@ -79,8 +79,8 @@ class Style:
         """Where the now-playing overlay puts its parts on this style, or None
         for the usual places: a dict that may hold "logo" and "cover" as
         (x, y, size) squares, "text" as (centre x, top y, width) for centred
-        song lines, "text_scale" for their size and "ink" (r, g, b) for dark
-        text without a shadow. Parts left out keep their usual place."""
+        song lines, "station" to name the station above them, "text_scale"
+        for their size and "ink" (r, g, b) for dark text without a shadow. Parts left out keep their usual place."""
         return None
 
 
@@ -2234,8 +2234,9 @@ class StripeFan(Style):
     the left and sweeps up in a wide curve, less so below. The colours run
     from teal in the middle through mint, amber and orange to red outside.
     Every stripe is one part of the spectrum (bass outside, treble in the
-    middle): it swells with it on the left and reaches further to the right
-    the louder it is; the bass bends the curve, the mids let the bundle
+    middle) and swells with it on the left; on the right the ends of the
+    stripes are an equalizer, from the bass at the top to the treble at the
+    bottom, jumping with the music. The bass bends the curve, the mids let the bundle
     drift up and down, and bright streaks race along the stripes to their
     ends, faster the louder the music, a burst of them on every beat."""
     id, label = "stripes", "Stripe fan (futura)"
@@ -2257,6 +2258,8 @@ class StripeFan(Style):
         self.clock = 0.0
         self.streaks = []             # [stripe (signed, 0: middle), position 0..1, speed, length]
         self.rng = random.Random(seed)
+        # the ends of the stripes are an equalizer: quick up, a little slower down
+        self.meter = _Spectrum(rise=30.0, fall=7.0, blur=1)
 
     def params(self, f, w, h):
         """Advance the state; returns (axis, knee, stripes) with the stripes as
@@ -2265,6 +2268,7 @@ class StripeFan(Style):
         and on the left (l), how much the curve lifts them, and where they end,
         all in pixels. See :meth:`edges`."""
         self.spectrum.update(f)
+        self.meter.update(f)
         _ease(self.energy, f, 4)
         bass, mid, treble = self.energy
         level = (bass + mid + treble) / 3
@@ -2303,13 +2307,29 @@ class StripeFan(Style):
                 l_out = l_in + wide[j]
                 gain = reach[side] / total[side]
                 colour = self.COLOURS[n - k]
-                end = w * (0.95 - 0.028 * k - 0.05 * (1 - band(j)))
+                end = self.bar_end(w, j, n)
             else:
                 r_in, r_out, l_in, l_out, gain = -thin / 2, thin / 2, -wide[0] / 2, wide[0] / 2, 0.0
                 colour = self.MIDDLE
-                end = w * (0.97 - 0.04 * (1 - band(0)))
+                end = self.bar_end(w, 0, n)
             stripes.append((j, colour, side, r_in, r_out, l_in, l_out, gain, end))
         return axis, w * self.KNEE, stripes
+
+    def bar_end(self, w, j, n):
+        """Where stripe ``j`` ends: one bar of an equalizer, from the bass at
+        the top to the treble at the bottom, on the staggered ends."""
+        v = min(1.0, self.meter.at(0.04 + 0.92 * (j + n) / (2 * n)) * 1.25)
+        return w * (0.97 - 0.028 * abs(j) - 0.24 * (1 - v))
+
+    def overlay_layout(self, w, h):
+        """In the dark space at the top right: the station logo, the station
+        name, the album cover and the song lines in one column."""
+        fx = w * 0.80
+        logo, cover = h * 0.08, h * 0.2
+        return {"logo": (fx - logo / 2, h * 0.04, logo),
+                "cover": (fx - cover / 2, h * 0.14, cover),
+                "text": (fx, h * 0.36, min(w * 0.36, h * 0.7)),
+                "text_scale": 0.6, "station": True}
 
     def edges(self, axis, knee, stripe, x):
         """y of the inner and the outer edge of ``stripe`` at x."""
