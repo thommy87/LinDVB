@@ -80,6 +80,7 @@ class Channel:
     tvg_name: str = ""
     xmltv_id: str = ""               # IPTV: matched XMLTV guide channel
     xmltv_manual: bool = False       # the match was chosen by the user
+    spi_id: str = ""                 # radio: matched RadioDNS SPI station (lindvb.radiodns)
     favourite: bool = False
     number: int = 0
     vchannel: str = ""               # ATSC virtual channel "7.1" (major.minor)
@@ -177,6 +178,8 @@ class Channel:
                 return "xmltv:" + self.xmltv_id
             if self.dvbi_id:
                 return "dvbi:" + self.dvbi_id
+            if self.spi_id:
+                return "spi:" + self.spi_id
             return "iptv:" + self.name.lower()
         return f"{self.tsid}:{self.sid}"
 
@@ -196,6 +199,8 @@ class Channel:
             keys.append("dvbi:" + self.dvbi_id)
         if self.xmltv_id:
             keys.append("xmltv:" + self.xmltv_id)
+        if self.spi_id:
+            keys.append("spi:" + self.spi_id)
         if self.tvh_server:
             # Tvheadend passes the service's own EIT; the capture keeps it under
             # the channel's own key, the stream's ids can be the same on all channels
@@ -250,6 +255,7 @@ def _keep_from(c, prev, block):
     c.favourite = prev.favourite
     if prev.xmltv_manual or not c.xmltv_id:
         c.xmltv_id, c.xmltv_manual = prev.xmltv_id, prev.xmltv_manual
+    c.spi_id = c.spi_id or prev.spi_id
     if not c.logo:
         c.logo = prev.logo
     c.seen_video = c.seen_video or prev.seen_video
@@ -388,7 +394,7 @@ class ChannelDB:
             old = index.get(c.key)
             if old:
                 fav, name, num = old.favourite, old.name, old.number
-                xid, xman = old.xmltv_id, old.xmltv_manual
+                xid, xman, spi = old.xmltv_id, old.xmltv_manual, old.spi_id
                 seen, stype, also = old.seen_video, old.service_type, old.also_in
                 old.__dict__.update(asdict(c))
                 old.also_in = c.also_in or also       # the other IPTV lists it is in
@@ -401,6 +407,7 @@ class ChannelDB:
                 old.service_type = c.service_type or stype
                 if xman or not c.xmltv_id:       # keep the guide match
                     old.xmltv_id, old.xmltv_manual = xid, xman
+                old.spi_id = old.spi_id or spi
                 if not update_names:
                     old.name = name
                 updated += 1

@@ -116,6 +116,9 @@ class LinDVBApp(Gtk.Application):
         GLib.timeout_add_seconds(20, lambda: (self.refresh_tvheadend_lists(
             done=self.update_tvheadend_guide), False)[1])
         GLib.timeout_add_seconds(GUIDE_INTERVAL, lambda: (self.update_tvheadend_guide(), True)[1])
+        # radio stations: their RadioDNS guide at the start and every few hours
+        self._radiodns_busy = False
+        GLib.timeout_add_seconds(30, self._radiodns_check)
         # programme reminders from the guide
         from .reminders import ReminderStore
         self.reminders = ReminderStore()
@@ -463,6 +466,82 @@ class LinDVBApp(Gtk.Application):
         if errors:
             msg += " (" + "; ".join(errors) + ")"
         if self.window is not None:
+            self.window.set_status(msg)
+        if done:
+            done(msg)
+        return False
+
+    # -- RadioDNS ----------------------------------------------------------------
+    def _radiodns_check(self):
+        import time
+        if time.time() - float(self.settings.get("radiodns_last") or 0) >= GUIDE_INTERVAL:
+            self.update_radiodns()
+        GLib.timeout_add_seconds(3600, self._radiodns_check)
+        return False
+
+    def update_radiodns(self, done=None):
+        """Match the radio channels to RadioDNS SPI stations and load their
+        programme (today and tomorrow) in the background."""
+        import time
+        from . import radiodns
+        if self._radiodns_busy or not self.settings.get("radiodns", True):
+            return False
+        radios = [c for c in self.db.channels if c.radio]
+        if not radios:
+            return False
+        self._radiodns_busy = True
+        self.settings["radiodns_last"] = time.time()
+        extra = list(self.settings.get("radiodns_hosts") or [])
+
+        def work():
+            cache = radiodns.load_cache()
+            try:
+                result = radiodns.update(radios, cache, extra)
+            except Exception as e:  # DNS, network and XML errors end in the status bar
+                result = ({}, {}, {}, [str(e) or type(e).__name__])
+            try:
+                radiodns.save_cache(cache)
+            except OSError:
+                pass
+            GLib.idle_add(self._apply_radiodns, result, done)
+        threading.Thread(target=work, daemon=True).start()
+        return True
+
+    def _apply_radiodns(self, result, done=None):
+        from . import radiodns
+        matched, guides, logos, errors = result
+        self._radiodns_busy = False
+        changed = logos_changed = False
+        own = str(radiodns.LOGO_DIR)
+        for c in self.db.channels:
+            s = matched.get(c.key) if c.radio else None
+            if s is None:
+                continue
+            if c.spi_id != s.ident:
+                c.spi_id, changed = s.ident, True
+            # the station's logo, unless the channel has one of its own
+            # (a picon in the logo folder still comes first)
+            logo = logos.get(s.ident, "")
+            if logo and c.logo != logo and (not c.logo or c.logo.startswith(own)
+                                            or not os.path.exists(c.logo)):
+                c.logo, changed, logos_changed = logo, True, True
+        count = 0
+        for ident, events in guides.items():
+            for ev in events:
+                self.epg.add("spi:" + ident, ev, "spi")
+            count += len(events)
+        if changed:
+            self.db.save()
+        if logos_changed and self.window is not None:
+            self.window.reload_channels()
+        self.epg.relink()
+        self.epg.notify()
+        self.epg.save()
+        msg = _("RadioDNS: {n} programmes for {m} radio stations").format(
+            n=count, m=sum(bool(e) for e in guides.values()))
+        if errors and not guides:
+            msg += " (" + "; ".join(errors[:3]) + ")"
+        if self.window is not None and (count or errors):
             self.window.set_status(msg)
         if done:
             done(msg)

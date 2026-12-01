@@ -355,6 +355,12 @@ DEFAULTS = {
     # guide servers (now/next and 7 days ahead, refreshed every 6 hours).
     "dvbi_guide": True,
     "dvbi_guide_last": 0,
+    # Load the programme guide of radio stations from their RadioDNS SPI
+    # servers (lindvb.radiodns), every 6 hours. radiodns_hosts: more SPI
+    # servers ("host" or "host:port") besides the known ones.
+    "radiodns": True,
+    "radiodns_last": 0,
+    "radiodns_hosts": [],
     # Tune satellite instances straight from the service list (frequency,
     # polarisation, symbol rate) when they are not in the channel list.
     # Used only when the channel list has satellite channels (a dish).
