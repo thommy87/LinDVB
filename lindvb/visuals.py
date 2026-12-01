@@ -2487,15 +2487,18 @@ class StripeFan(Style):
         v = min(1.0, self.meter.at(0.04 + 0.92 * (j + n) / (2 * n)) * 1.25)
         return w * (0.97 - 0.028 * abs(j) - 0.24 * (1 - v))
 
+    keeps_caption = True
+
     def overlay_layout(self, w, h):
-        """In the dark space at the top right, flush right: the station logo,
-        the station name, the album cover and the song lines."""
+        """Flush right: the album cover and the song lines in the dark space
+        at the top right, the station logo at the bottom right above the
+        station name (which the style draws itself)."""
         right = w - h * 0.045
         logo, cover = h * 0.08, h * 0.2
-        return {"logo": (right - logo, h * 0.04, logo),
-                "cover": (right - cover, h * 0.14, cover),
-                "text": (right, h * 0.36, min(w * 0.36, h * 0.7)), "align": "right",
-                "text_scale": 0.6, "station": True}
+        return {"logo": (right - logo, h - h * 0.04 - h * 0.04 - h * 0.025 - logo, logo),
+                "cover": (right - cover, h * 0.04, cover),
+                "text": (right, h * 0.26, min(w * 0.36, h * 0.7)), "align": "right",
+                "text_scale": 0.6}
 
     def edges(self, axis, knee, stripe, x):
         """y of the inner and the outer edge of ``stripe`` at x."""
@@ -2544,8 +2547,8 @@ class StripeFan(Style):
 
     @staticmethod
     def name(cr, w, h, text):
-        """The station name at the top right, flush right, where the
-        now-playing overlay puts its block."""
+        """The station name at the bottom right, flush right, under the
+        place of the station logo."""
         if not text:
             return
         size = max(11.0, h * 0.04)
@@ -2553,7 +2556,7 @@ class StripeFan(Style):
         cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
         cr.set_font_size(size)
         ext = cr.text_extents(text)
-        cr.move_to(w - h * 0.045 - ext.width - ext.x_bearing, h * 0.04 - ext.y_bearing)
+        cr.move_to(w - h * 0.045 - ext.width - ext.x_bearing, h - h * 0.04 - ext.height - ext.y_bearing)
         cr.set_source_rgba(1, 1, 1, 0.7)
         cr.show_text(text)
         cr.restore()
