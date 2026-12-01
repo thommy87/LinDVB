@@ -81,8 +81,9 @@ class Style:
         (x, y, size) squares, "text" as (centre x, top y, width) for centred
         song lines (with "align": "right", x is their right edge), "station"
         to name the station above them, "text_scale" for their size and "ink"
-        (r, g, b) for dark text without a shadow. Parts left out keep their
-        usual place."""
+        (r, g, b) for dark text without a shadow, "backdrop" (x, y, radius)
+        for a soft dark disc behind them. Parts left out keep their usual
+        place."""
         return None
 
 
@@ -2182,7 +2183,8 @@ class Spirograph(Style):
         R = min(w, h) * 0.44
         logo = R * 0.17
         return {"logo": (w / 2 - logo / 2, h / 2 - R * 0.3, logo),
-                "text": (w / 2, h / 2 - R * 0.08, R * 1.0), "text_scale": 0.5}
+                "text": (w / 2, h / 2 - R * 0.08, R * 1.0), "text_scale": 0.5,
+                "backdrop": (w / 2, h / 2 - R * 0.05, R * 0.55)}
 
     def lines(self, R):
         """The lines to draw: [(points in pixels relative to the centre, colour,

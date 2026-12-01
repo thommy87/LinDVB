@@ -355,6 +355,16 @@ class NowPlayingOverlay(Gtk.DrawingArea):
     def _draw_placed(self, cr, w, h, s, margin, place, cover, logo):
         """The parts where the visualisation wants them; the rest as usual."""
         st = self.settings
+        if "backdrop" in place and (logo or st.get("vis_show_song")):
+            # a soft dark disc, so the parts read over busy lines
+            x, y, r = place["backdrop"]
+            g = cairo.RadialGradient(x, y, 0, x, y, r)
+            g.add_color_stop_rgba(0, 0, 0, 0, 0.55)
+            g.add_color_stop_rgba(0.6, 0, 0, 0, 0.4)
+            g.add_color_stop_rgba(1, 0, 0, 0, 0.0)
+            cr.set_source(g)
+            cr.arc(x, y, r, 0, 6.2832)
+            cr.fill()
         if logo and "logo" in place:
             x, y, size = place["logo"]
             self._logo_tile(cr, x, y, size, s * size / 470)
