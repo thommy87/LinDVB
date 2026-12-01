@@ -5194,3 +5194,19 @@ msgstr "lidt ledig diskplads"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "bufferen ligger på et SD-kort eller eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Andre lydspor i bufferen"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Ud over den lyd, der spiller, kommer kanalens andre lydspor i bufferen, så et andet kan vælges, når man springer tilbage. Sparsom gemmer kun det, der har spillet."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Andre undertekstspor i bufferen"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Tekst-tv i bufferen"

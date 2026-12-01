@@ -5194,3 +5194,19 @@ msgstr "λίγος ελεύθερος χώρος στον δίσκο"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "το buffer βρίσκεται σε κάρτα SD ή eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Άλλα κομμάτια ήχου στο buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Εκτός από τον ήχο που παίζει, μπαίνουν στο buffer και τα άλλα κομμάτια ήχου του καναλιού, ώστε να μπορεί να επιλεγεί άλλο όταν πάτε πίσω. Το Οικονομικό κρατά μόνο ό,τι έπαιξε."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Άλλα κομμάτια υποτίτλων στο buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teletext στο buffer"

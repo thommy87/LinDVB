@@ -5194,3 +5194,19 @@ msgstr "vähe vaba kettaruumi"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "puhver on SD-kaardil või eMMC-l"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Teised helirajad puhvrisse"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Mängiva heli kõrval lähevad puhvrisse ka kanali teised helirajad, nii et tagasi hüpates saab valida teise. Säästlik hoiab ainult seda, mis mängis."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Teised subtiitrirajad puhvrisse"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teletekst puhvrisse"

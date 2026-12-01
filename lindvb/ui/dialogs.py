@@ -1290,6 +1290,18 @@ class PrefsWindow(Gtk.Window):
             _("How far back the buffer reaches at most; radio keeps twice as long. The "
               "buffer size above applies as well."))
         self._ts_limit_drop.connect("notify::selected", lambda *_a: self._ts_own_values())
+        # what goes into the buffer beside the tracks that play (not with Lean)
+        self._ts_extra_rows = []
+        for key, label, hint in (
+                ("timeshift_extra_audio", _("Other audio tracks in the buffer"),
+                 _("Beside the sound that plays, the channel's other audio tracks go into "
+                   "the buffer, so another one can be chosen when jumping back. Lean keeps "
+                   "only what played.")),
+                ("timeshift_extra_subtitles", _("Other subtitle tracks in the buffer"), None),
+                ("timeshift_extra_teletext", _("Teletext in the buffer"), None)):
+            sw = _row(g, label, Gtk.Switch(active=bool(s.get(key, True))), hint)
+            self.w[key] = (sw, bool)
+            self._ts_extra_rows.append(sw.get_parent())
         self._ts_profile_busy = False
         self._ts_show_profile(s)
         for key in ("timeshift_max_mb", "timeshift_ram_mb"):
@@ -1339,6 +1351,13 @@ class PrefsWindow(Gtk.Window):
                 self._ts_limits.index(minutes) if minutes in self._ts_limits else 0)
         finally:
             self._ts_profile_busy = False
+        lean = timeshift.active_profile(probe) == "lean"
+        on = self._ts_switch.get_active()
+        for key in ("timeshift_extra_audio", "timeshift_extra_subtitles",
+                    "timeshift_extra_teletext"):
+            if key in self.w:
+                self.w[key][0].set_active(False if lean else bool(self.app.settings.get(key, True)))
+                self.w[key][0].get_parent().set_sensitive(on and not lean)
         auto, reason = timeshift.auto_profile(probe)
         hint = self._ts_profile_hint_base
         if self._ts_profile() == "auto" and reason:
@@ -1442,6 +1461,13 @@ class PrefsWindow(Gtk.Window):
                     self.w["timeshift_ram_mb"][0].get_parent()] + \
                 getattr(self, "_iptv_ts_rows", []):
             row.set_sensitive(on)
+        if hasattr(self, "_ts_profile_drop"):
+            from .. import timeshift
+            probe = dict(self.app.settings, timeshift_profile=self._ts_profile(),
+                         timeshift_mode=store, timeshift_store=store)
+            lean = timeshift.active_profile(probe) == "lean"
+            for row in getattr(self, "_ts_extra_rows", []):
+                row.set_sensitive(on and not lean)
 
     def _on_timeshift_switch(self):
         """Timeshift switched on again: the subtitles in the buffer come
@@ -1459,6 +1485,12 @@ class PrefsWindow(Gtk.Window):
             s["timeshift_minutes"] = self._ts_limits[self._ts_limit_drop.get_selected()]
         else:
             for key in timeshift.PROFILE_KEYS:
+                if key in before:
+                    s[key] = before[key]
+        if timeshift.active_profile(s) == "lean":
+            # the switches show off under Lean; the own choice stays for later
+            for key in ("timeshift_extra_audio", "timeshift_extra_subtitles",
+                        "timeshift_extra_teletext"):
                 if key in before:
                     s[key] = before[key]
 
@@ -2482,6 +2514,10 @@ class TeletextWindow(Gtk.Window):
         super().__init__(title=_("Teletext – {name}").format(name=channel.name), transient_for=parent,
                          default_width=560, default_height=620)
         self.capture = capture
+        # teletext goes into the buffer while the window is open, also when
+        # the lean profile leaves it out (stage G)
+        if hasattr(capture, "want_teletext"):
+            capture.want_teletext(True)
         self.channel = channel
         self.page = 100
         self.history = []
@@ -2589,6 +2625,9 @@ class TeletextWindow(Gtk.Window):
         p.write_text(self.text.get_buffer().props.text)
 
     def _teardown(self):
+        if hasattr(self.capture, "want_teletext") and not getattr(self, "_ttx_released", False):
+            self._ttx_released = True
+            self.capture.want_teletext(False)
         if self.pipeline:
             self.feeder.stop()
             self.pipeline.set_state(Gst.State.NULL)

@@ -5194,3 +5194,19 @@ msgstr "malo slobodnog prostora na disku"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "međuspremnik je na SD kartici ili eMMC-u"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Ostali audiozapisi u međuspremniku"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Uz zvuk koji svira, u međuspremnik idu i ostali audiozapisi kanala, pa se pri skoku unatrag može odabrati drugi. Štedljiv čuva samo ono što je sviralo."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Ostali zapisi titlova u međuspremniku"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teletekst u međuspremniku"

@@ -644,6 +644,8 @@ class Player(GObject.Object):
         self._pb3 = False
         self._collection = None         # playbin3: Gst.StreamCollection
         self._selected = set()          # playbin3: ids of the selected streams
+        # the capture learns which tracks play (lean buffer, stage G)
+        self.connect("tracks", lambda *_a: self._tell_capture_tracks())
         self._token = 0                 # bumps on every play/stop, cancels stale probes
         self._hls_alt_audio = {}        # url -> master playlist has audio renditions
         self._hls_unpacked = {}         # url -> data: address of its compressed playlist
@@ -2584,6 +2586,48 @@ class Player(GObject.Object):
         if idx is None and start != cur:
             idx = start
         return idx
+
+    def tracks_in_use(self):
+        """(audio PIDs, subtitle PIDs, teletext subtitles on) of what plays
+        from a capture, or None when the audio track is not known yet."""
+        pb = self.playbin
+        if pb is None:
+            return None
+        audio, subs = set(), set()
+        kind, key = self._sub_choice or (None, None)
+        if self._pb3:
+            for st in self._streams(Gst.StreamType.AUDIO):
+                if st.get_stream_id() in self._selected:
+                    audio.add(_pid_of(st.get_stream_id()))
+            if kind == "text":
+                subs.add(_pid_of(key))
+        else:
+            pad = pb.emit("get-audio-pad", pb.get_property("current-audio"))
+            if pad is not None:
+                audio.add(_pid_of(pad.get_stream_id()))
+            if kind == "text" and isinstance(key, int):
+                tpad = pb.emit("get-text-pad", key)
+                if tpad is not None:
+                    subs.add(_pid_of(tpad.get_stream_id()))
+        audio.discard(-1)
+        subs.discard(-1)
+        if not audio:
+            return None
+        return audio, subs, kind == "ttx"
+
+    def _tell_capture_tracks(self):
+        cap = self.capture
+        if cap is None or not hasattr(cap, "set_playing"):
+            return
+        try:
+            t = self.tracks_in_use()
+        except Exception as e:           # never let this break the track menu
+            debuglog.write("Player", f"tracks in use: {e}")
+            return
+        if t is None:
+            cap.set_playing(None)
+        else:
+            cap.set_playing(*t)
 
     def _streams(self, stype):
         """playbin3: the streams of one type in the current collection."""

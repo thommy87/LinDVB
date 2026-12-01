@@ -5541,3 +5541,19 @@ msgstr "พื้นที่ว่างในดิสก์น้อย"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "บัฟเฟอร์อยู่บนการ์ด SD หรือ eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "แทร็กเสียงอื่นในบัฟเฟอร์"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "นอกจากเสียงที่กำลังเล่น แทร็กเสียงอื่นของช่องก็เข้าไปในบัฟเฟอร์ด้วย จึงเลือกแทร็กอื่นได้เมื่อย้อนกลับ ประหยัดเก็บเฉพาะสิ่งที่เล่นไปแล้ว"
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "แทร็กคำบรรยายอื่นในบัฟเฟอร์"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "เทเลเท็กซ์ในบัฟเฟอร์"

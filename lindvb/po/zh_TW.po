@@ -5568,3 +5568,19 @@ msgstr "磁碟可用空間少"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "緩衝區位於 SD 卡或 eMMC 上"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "緩衝區中的其他音軌"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "除正在播放的聲音外，頻道的其他音軌也進入緩衝區，倒退時可以選擇其他音軌。節省只保留播放過的內容。"
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "緩衝區中的其他字幕軌"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "緩衝區中的圖文電視"

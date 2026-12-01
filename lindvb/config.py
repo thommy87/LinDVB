@@ -145,6 +145,12 @@ DEFAULTS = {
     "timeshift_max_mb": 4096,
     "timeshift_ram_mb": 1024,
     "timeshift_minutes": 0,             # how far back at most (0 = only the size)
+    # what goes into the buffer beside the tracks that play (not with the
+    # lean profile, which keeps only those): the other audio tracks, the
+    # other subtitle tracks and teletext of broadcast channels
+    "timeshift_extra_audio": True,
+    "timeshift_extra_subtitles": True,
+    "timeshift_extra_teletext": True,
     # internet TV channels through the timeshift buffer (lindvb.ipstream);
     # HLS/DASH quality there: "auto" (follows the connection) or "best"
     "iptv_timeshift": True,

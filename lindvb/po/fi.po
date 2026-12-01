@@ -5194,3 +5194,19 @@ msgstr "vähän vapaata levytilaa"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "puskuri on SD-kortilla tai eMMC:llä"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "Muut ääniraidat puskuriin"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "Soivan äänen lisäksi kanavan muut ääniraidat menevät puskuriin, joten taaksepäin hypätessä voi valita toisen. Säästävä säilyttää vain sen, mikä soi."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "Muut tekstitysraidat puskuriin"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "Teksti-TV puskuriin"

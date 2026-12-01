@@ -5194,3 +5194,19 @@ msgstr "مساحة قرص حرة قليلة"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "المخزن على بطاقة SD أو eMMC"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "مسارات صوت أخرى في المخزن"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "إلى جانب الصوت المعروض، تدخل مسارات الصوت الأخرى للقناة إلى المخزن، فيمكن اختيار مسار آخر عند الرجوع. الاقتصادي يحتفظ فقط بما عُرض."
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "مسارات ترجمة أخرى في المخزن"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "النص التلفزيوني في المخزن"

@@ -5496,3 +5496,19 @@ msgstr "ディスクの空き容量が少ない"
 #: lindvb/timeshift.py
 msgid "the buffer is on an SD card or eMMC"
 msgstr "バッファーが SD カードまたは eMMC 上にある"
+
+#: lindvb/ui/dialogs.py
+msgid "Other audio tracks in the buffer"
+msgstr "他の音声トラックをバッファーに"
+
+#: lindvb/ui/dialogs.py
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "再生中の音声に加えて、チャンネルの他の音声トラックもバッファーに入るため、さかのぼったときに別のトラックを選べます。節約では再生したものだけを保持します。"
+
+#: lindvb/ui/dialogs.py
+msgid "Other subtitle tracks in the buffer"
+msgstr "他の字幕トラックをバッファーに"
+
+#: lindvb/ui/dialogs.py
+msgid "Teletext in the buffer"
+msgstr "文字放送をバッファーに"
