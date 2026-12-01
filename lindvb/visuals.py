@@ -1550,11 +1550,11 @@ class RadioTower(Style):
             cr.line_to(tx + half(y1), y1)
             y = y1
         cr.stroke()
-        # the platform halfway up and the deck near the top
-        for frac, wide, tall in ((0.40, 2.6, 0.022), (0.06, 3.2, 0.03)):
+        # the deck halfway up and a shorter one near the top, equally thick
+        deck, tall = half_top * 7.04, h * 0.03
+        for frac, hw in ((0.40, deck), (0.06, deck * 2 / 3)):
             y = mast_y + (base_y - mast_y) * frac
-            hw = half(y) * wide if frac > 0.1 else half_top * wide * 2.2
-            cr.rectangle(tx - hw, y - h * tall / 2, 2 * hw, h * tall)
+            cr.rectangle(tx - hw, y - tall / 2, 2 * hw, tall)
             cr.fill()
         # the aerial mast
         cr.set_line_width(lw * 2.2)
