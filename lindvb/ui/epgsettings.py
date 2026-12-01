@@ -77,6 +77,19 @@ class EPGPrefs:
                               css_classes=["lv-section-title"], margin_top=4))
         self.xmltv = XMLTVSources(app, row)
         page.append(self.xmltv)
+        g = group(page)
+        self.radiodns_sw = row(
+            g, _("Programme guide of radio stations (RadioDNS)"),
+            Gtk.Switch(active=bool(s.get("radiodns", True))),
+            _("Loads the programme of internet and DVB radio stations from the stations' own "
+              "RadioDNS servers (for example the ARD stations), refreshed every 6 hours. "
+              "Matched stations also get the station's logo."))
+        self.radiodns_hosts = row(
+            g, _("More RadioDNS servers"),
+            Gtk.Entry(text=", ".join(s.get("radiodns_hosts") or []), hexpand=True,
+                      placeholder_text="spi.example.org"),
+            _("SPI servers of further stations, separated by commas (host or host:port). "
+              "The ARD servers and those named in the stations' DNS are asked anyway."))
 
         page.append(Gtk.Label(label=_("MediaHighway / Freesat frequencies"), xalign=0,
                               css_classes=["lv-section-title"], margin_top=4))
@@ -158,6 +171,9 @@ class EPGPrefs:
         s["epg_tz_auto"] = self.tz_auto.get_active()
         s["epg_tz_offset"] = int(self.tz_spin.get_value())
         s["epg_provider_freqs"] = self.entries
+        s["radiodns"] = self.radiodns_sw.get_active()
+        s["radiodns_hosts"] = [h.strip() for h in self.radiodns_hosts.get_text().replace(";", ",").split(",")
+                               if h.strip()]
         self.priority.save(s)
 
     def apply(self, s):
@@ -166,6 +182,8 @@ class EPGPrefs:
         self.app.epg.persist = s["epg_save"]
         self.app.epg.save()
         self.app.epg.notify()
+        if s["radiodns"]:
+            self.app.update_radiodns()
 
 
 XMLTV_KINDS = {"url": _("Web address"), "file": _("File")}

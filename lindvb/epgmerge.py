@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Which EPG source wins: merging the guide of one channel from several sources.
 
-LinDVB reads the programme guide from up to four sources:
+LinDVB reads the programme guide from up to five sources:
 
   * ``eit``      -- the broadcast EIT of the tuned transponder (DVB and ATSC)
   * ``provider`` -- the private guide of a platform (MediaHighway 1/2, Freesat)
   * ``dvbi``     -- the DVB-I content guide from the internet
+  * ``spi``      -- the RadioDNS SPI guide of a radio station (lindvb.radiodns)
   * ``xmltv``    -- an XMLTV guide from the internet
 
 They often cover the same programmes with slightly different times, or one
@@ -16,7 +17,7 @@ sources depending on which one arrived last.
 Automatic priority (the default):
 
   1. Now and next come from the broadcast (EIT first, then the provider
-     guide, then DVB-I, then XMLTV): the signal is the first to know when a
+     guide, then DVB-I, RadioDNS, XMLTV): the signal is the first to know when a
      programme runs late or the schedule changes.
   2. Further ahead the most complete source wins: the one reaching the most
      days ahead, weighted by how many programmes have a description.
@@ -34,13 +35,14 @@ import time
 
 from .i18n import N_
 
-SOURCES = ("eit", "provider", "dvbi", "xmltv")
+SOURCES = ("eit", "provider", "dvbi", "spi", "xmltv")
 BROADCAST = ("eit", "provider")          # from the signal: first for now/next
 DEFAULT_ORDER = list(SOURCES)
 SOURCE_LABELS = {
     "eit": N_("Broadcast (EIT)"),
     "provider": N_("Provider EPG (MediaHighway / Freesat)"),
     "dvbi": N_("DVB-I content guide"),
+    "spi": N_("RadioDNS (internet radio)"),
     "xmltv": N_("XMLTV (internet)"),
 }
 
@@ -61,6 +63,8 @@ def source_for_key(key):
         return "xmltv"
     if key.startswith("dvbi:"):
         return "dvbi"
+    if key.startswith("spi:"):
+        return "spi"
     return "eit"
 
 
