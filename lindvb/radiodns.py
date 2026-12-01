@@ -225,7 +225,7 @@ def logo_file(url, folder=None):
     ext = os.path.splitext(urllib.parse.urlsplit(url).path)[1].lower()
     if ext not in (".png", ".jpg", ".jpeg", ".svg", ".webp", ".gif"):
         ext = ".png"
-    return os.path.join(str(folder or LOGO_DIR), hashlib.sha1(url.encode()).hexdigest()[:20] + ext)
+    return os.path.join(str(folder or LOGO_DIR), hashlib.sha256(url.encode()).hexdigest()[:24] + ext)
 
 
 def download_logo(url, get=None, folder=None, now=None):
