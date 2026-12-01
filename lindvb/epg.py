@@ -2,6 +2,7 @@
 """Electronic programme guide: DVB EIT parsing (via GstMpegts) and XMLTV import."""
 
 import gzip
+import html
 import json
 import os
 import re
@@ -91,8 +92,9 @@ class EPGStore:
             else:                       # LinDVB 0.6 and older: no sources
                 items = [(k, source_for_key(k), evs) for k, evs in data.items()]
             for key, src, evs in items:
-                bucket = {e["start"]: Event(**e) for e in evs
-                          if e["start"] + e["duration"] > now}
+                # guides cached before clean_text() existed may hold markup
+                bucket = {e["start"]: clean_event(Event(**e)) if src == "xmltv" else Event(**e)
+                          for e in evs if e["start"] + e["duration"] > now}
                 if bucket:
                     self.events.setdefault(key, {})[src] = bucket
         except (OSError, ValueError, TypeError, KeyError, AttributeError):
@@ -272,9 +274,58 @@ def _xmltv_time(s):
         return 0
 
 
-def _pick_text(elem, tag, language):
+# Some guides are scraped from web pages and carry the page's markup in their
+# texts ("ROCK ANTENNE am Abend<meta itemprop="endDate" …> <button …"), at
+# times escaped once more ("&lt;b&gt;", "&amp;amp;").
+_TAG_START = re.compile(r"<\s*/?\s*[A-Za-z][\w:.-]*(?=[\s/>])|<!--|<!\[CDATA\[")
+_TAG = re.compile(r"<!--.*?(?:-->|$)|<!\[CDATA\[|\]\]>|"
+                  r"<\s*/?\s*[A-Za-z][\w:.-]*(?:\s[^<>]*)?/?\s*(?:>|$)", re.S)
+_BLOCK = re.compile(r"<\s*(script|style|button|noscript|svg|select|template)\b[^>]*>.*?"
+                    r"(?:<\s*/\s*\1\s*>|$)", re.I | re.S)
+_BREAK = re.compile(r"<\s*(?:br|p|/p|div|/div|li|/li|h\d|/h\d|tr|/tr)\b[^<>]*>", re.I)
+
+
+def clean_text(text, single_line=False):
+    """*text* without HTML/XML markup, with entities decoded.
+
+    A title (*single_line*) never holds markup: what follows its first tag
+    is the rest of a scraped page, so it is cut there. Longer texts keep
+    their words; line breaks become new lines."""
+    if not text or ("<" not in text and "&" not in text):
+        return text
+    for _ in range(3):                  # "&amp;lt;" -> "&lt;" -> "<"
+        unescaped = html.unescape(text)
+        if unescaped == text:
+            break
+        text = unescaped
+    if _TAG_START.search(text):
+        m = _TAG_START.search(text) if single_line else None
+        head = text[:m.start()].strip() if m else ""
+        if head:
+            text = head
+        else:
+            text = _BLOCK.sub(" ", text)
+            text = _BREAK.sub("\n", text)
+            text = _TAG.sub(" ", text)
+    if single_line:
+        return " ".join(text.split())
+    lines = (" ".join(line.split()) for line in text.splitlines())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+
+def clean_event(ev):
+    """*ev* with the markup removed from its texts (see :func:`clean_text`)."""
+    ev.title = clean_text(ev.title, True)
+    ev.subtitle = clean_text(ev.subtitle, True)
+    ev.description = clean_text(ev.description)
+    ev.genre = clean_text(ev.genre, True)
+    return ev
+
+
+def _pick_text(elem, tag, language, single_line=False):
     from .epgsources import pick_language
-    opts = [(e.get("lang", ""), (e.text or "").strip()) for e in elem.findall(tag)]
+    opts = [(e.get("lang", ""), clean_text((e.text or "").strip(), single_line))
+            for e in elem.findall(tag)]
     return pick_language([o for o in opts if o[1]], language) or ""
 
 
@@ -301,9 +352,9 @@ def read_xmltv(data: bytes, language=""):
         date = (p.findtext("date") or "").strip()
         channels.setdefault(cid, [cid])
         items.append((cid, Event(
-            start, stop - start, _pick_text(p, "title", language),
-            _pick_text(p, "sub-title", language), _pick_text(p, "desc", language),
-            _pick_text(p, "category", language).strip(),
+            start, stop - start, _pick_text(p, "title", language, True),
+            _pick_text(p, "sub-title", language, True), _pick_text(p, "desc", language),
+            _pick_text(p, "category", language, True),
             country=(p.findtext("country") or "").strip(),
             year=int(date[:4]) if date[:4].isdigit() else 0,
             bw=(p.findtext("video/colour") or "").strip().lower() == "no",
