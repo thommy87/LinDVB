@@ -68,9 +68,20 @@ def _rounded(cr, x, y, w, h, r):
 class Style:
     id = ""
     label = ""
+    # the style draws the station name itself even when the now-playing
+    # overlay shows the logo or the song
+    keeps_caption = False
 
     def draw(self, cr, w, h, frame):
         raise NotImplementedError
+
+    def overlay_layout(self, w, h):
+        """Where the now-playing overlay puts its parts on this style, or None
+        for the usual places: a dict that may hold "logo" and "cover" as
+        (x, y, size) squares, "text" as (centre x, top y, width) for centred
+        song lines, "text_scale" for their size and "ink" (r, g, b) for dark
+        text without a shadow. Parts left out keep their usual place."""
+        return None
 
 
 class Blank(Style):
@@ -1454,6 +1465,19 @@ class RadioTower(Style):
                 stars.append((x, y, h * 0.008 * (1 + a), min(1.0, a)))
         return fields, waves, stars
 
+    def overlay_layout(self, w, h):
+        """Inside the mustard field at the top right: the station logo small at
+        its top left, the album cover large in its middle and the song lines
+        centred below, in ink."""
+        fx, fr = w * 0.80, h * 0.48
+        cover = h * 0.25
+        cy = h * 0.06
+        logo = h * 0.085
+        return {"logo": (fx - fr * 0.68, h * 0.035, logo),
+                "cover": (fx - cover / 2, cy, cover),
+                "text": (fx, cy + cover + h * 0.02, fr * 1.15),
+                "text_scale": 0.62, "ink": self.INK}
+
     def tip(self, w, h):
         return w * self.TIP[0], h * self.TIP[1]
 
@@ -1684,8 +1708,22 @@ class StationClock(Style):
                 cr.close_path()
             self._soft(cr, path)
         if text:
-            # small, between the centre and six o'clock, where it covers no bar
-            caption(cr, w, h, text, size=max(11.0, h * 0.035), alpha=0.45, y=cy + inner[1] * 0.6)
+            # small, below the second hand's counterweight and above six o'clock
+            caption(cr, w, h, text, size=max(11.0, h * 0.035), alpha=0.45, y=self.caption_y(w, h))
+
+    keeps_caption = True
+
+    @staticmethod
+    def caption_y(w, h):
+        return h / 2 + min(w, h) * 0.235
+
+    def overlay_layout(self, w, h):
+        """The station logo small under the station name, clear of the bar
+        at six o'clock."""
+        _outer, inner, _width = self.frames(w, h)
+        top = self.caption_y(w, h) + max(11.0, h * 0.035) * 0.8
+        size = max(16.0, min(h * 0.07, h / 2 + inner[1] - top - min(w, h) * 0.012))
+        return {"logo": (w / 2 - size / 2, top, size)}
 
     def draw_hands(self, cr, w, h, hours, minutes, seconds):
         cx, cy = w / 2, h / 2
@@ -1763,6 +1801,10 @@ class WorldClock(StationClock):
     brighter and longer the louder it is; they shimmer only while music
     plays."""
     id, label = "worldclock", "World clock (futura)"
+    keeps_caption = False
+
+    def overlay_layout(self, w, h):
+        return None
 
     SEA, LAND, LIGHT, SHADE = (0.10, 0.10, 0.11), (0.66, 0.66, 0.65), (0.93, 0.93, 0.91), (0.03, 0.03, 0.035)
     DIAL = (0.075, 0.075, 0.08)

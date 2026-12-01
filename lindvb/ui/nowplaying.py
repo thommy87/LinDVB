@@ -78,7 +78,13 @@ class NowPlayingOverlay(Gtk.DrawingArea):
         self._lookup_gen = 0
         self._scaled = {}               # (id(pixbuf), size) -> scaled pixbuf
         self._clock = ""
+        self.style = None               # the visualisation, which may place the parts
         self.set_draw_func(self._draw)
+
+    def set_style(self, style):
+        if style is not self.style:
+            self.style = style
+            self.queue_draw()
 
     # -- state ---------------------------------------------------------------
     def set_accent(self, hex_colour):
@@ -258,7 +264,12 @@ class NowPlayingOverlay(Gtk.DrawingArea):
         _ink, logical = layout.get_pixel_extents()
         return layout, logical.height
 
-    def _show(self, cr, layout, x, y, s):
+    def _show(self, cr, layout, x, y, s, ink=None):
+        if ink is not None:             # dark text on a light field
+            cr.move_to(x, y)
+            cr.set_source_rgba(*ink, 0.92)
+            PangoCairo.show_layout(cr, layout)
+            return
         cr.move_to(x + 2 * s, y + 2 * s)
         cr.set_source_rgba(0, 0, 0, 0.55)
         PangoCairo.show_layout(cr, layout)
@@ -305,6 +316,15 @@ class NowPlayingOverlay(Gtk.DrawingArea):
 
         cover = self.cover if st.get("vis_show_cover") else None
         logo = st.get("vis_show_logo") and self.channel
+        place = None
+        if self.style is not None:
+            try:
+                place = self.style.overlay_layout(w, h)
+            except Exception:           # a plugin style's layout must not break the overlay
+                place = None
+        if place:
+            self._draw_placed(cr, w, h, s, margin, place, cover, logo)
+            return
         tile = 470 * s
         lines = self._song_lines(cr, min(w - 2 * margin, max(w * 0.6, 900 * s)), s) \
             if st.get("vis_show_song") else []
@@ -330,4 +350,44 @@ class NowPlayingOverlay(Gtk.DrawingArea):
             self._logo_tile(cr, margin, margin, small, s)
         for layout, lh in lines:
             self._show(cr, layout, x, y, s)
+            y += lh
+
+    def _draw_placed(self, cr, w, h, s, margin, place, cover, logo):
+        """The parts where the visualisation wants them; the rest as usual."""
+        st = self.settings
+        if logo and "logo" in place:
+            x, y, size = place["logo"]
+            self._logo_tile(cr, x, y, size, s * size / 470)
+            logo = False
+        if cover is not None and "cover" in place:
+            x, y, size = place["cover"]
+            self._shadow(cr, x, y, size, s * size / 470)
+            self._image(cr, cover, x, y, size, fit_bg=(0, 0, 0, 1))
+            cover = None
+        lines = []
+        if st.get("vis_show_song"):
+            if "text" in place:
+                cx, y, width = place["text"]
+                scale = place.get("text_scale", 1.0)
+                ink = place.get("ink")
+                for layout, lh in self._song_lines(cr, width, s * scale):
+                    layout.set_width(int(width * Pango.SCALE))
+                    layout.set_alignment(Pango.Alignment.CENTER)
+                    self._show(cr, layout, cx - width / 2, y, s * scale, ink)
+                    y += lh
+            else:
+                lines = self._song_lines(cr, min(w - 2 * margin, max(w * 0.6, 900 * s)), s)
+        # whatever has no place of its own: bottom left, as usual
+        tile = min(300 * s, h * 0.3)
+        y = h - margin * 2 - sum(lh for _l, lh in lines)
+        if cover is not None or logo:
+            y -= tile + 20 * s
+            if cover is not None:
+                self._shadow(cr, margin, y, tile, s)
+                self._image(cr, cover, margin, y, tile, fit_bg=(0, 0, 0, 1))
+            else:
+                self._logo_tile(cr, margin, y, tile, s)
+            y += tile + 20 * s
+        for layout, lh in lines:
+            self._show(cr, layout, margin, y, s)
             y += lh
