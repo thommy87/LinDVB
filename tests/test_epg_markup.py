@@ -29,11 +29,17 @@ def test_titles():
     assert clean_text("&lt;b&gt;Live&lt;/b&gt; aus Berlin", True) == "Live aus Berlin"
     assert clean_text("Tagesschau", True) == "Tagesschau"
     assert clean_text("", True) == ""
+    # words in angle brackets are not markup
+    assert clean_text("Nachrichten <live>", True) == "Nachrichten <live>"
+    assert clean_text("Konzert &lt;unplugged&gt;", True) == "Konzert <unplugged>"
+    assert clean_text('Show<foo bar="1">rest', True) == "Show"
 
 
 def test_descriptions():
     assert clean_text("Teil 1<p>Teil 2</p><!-- x -->") == "Teil 1\nTeil 2"
     assert clean_text("a &amp;amp;lt; b") == "a < b"
+    assert clean_text("Nachrichten <live>") == "Nachrichten <live>"
+    assert clean_text("<P>Gro\u00df</P><BR>Klein") == "Gro\u00df\n\nKlein"
     assert clean_text("Zeile 1<br><br><br><br>Zeile 2") == "Zeile 1\n\nZeile 2"
     # texts without markup are left as they are
     assert clean_text("Zeile 1\n\n\nZeile 2") == "Zeile 1\n\n\nZeile 2"

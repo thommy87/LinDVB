@@ -277,9 +277,18 @@ def _xmltv_time(s):
 # Some guides are scraped from web pages and carry the page's markup in their
 # texts ("ROCK ANTENNE am Abend<meta itemprop="endDate" …> <button …"), at
 # times escaped once more ("&lt;b&gt;", "&amp;amp;").
-_TAG_START = re.compile(r"<\s*/?\s*[A-Za-z][\w:.-]*(?=[\s/>])|<!--|<!\[CDATA\[")
+# Only HTML's own tags or a tag with attributes count as markup: "<live>" or
+# "<3" in a guide text are words.
+_HTML_TAGS = (r"a|abbr|article|aside|b|big|blockquote|body|br|button|center|code|dd|div|dl|"
+              r"dt|em|figure|font|footer|form|h[1-6]|head|header|hr|html|i|iframe|img|"
+              r"input|label|li|link|main|meta|nav|noscript|ol|option|p|picture|pre|s|"
+              r"script|section|select|small|source|span|strong|style|sub|sup|svg|table|"
+              r"tbody|td|template|th|thead|time|tr|u|ul|video")
+_TAG_NAME = (r"(?:/?(?:" + _HTML_TAGS + r")(?=[\s/>]|$)"
+             r"|[A-Za-z][\w:.-]*\s+[A-Za-z][\w:.-]*\s*=)")
+_TAG_START = re.compile(r"<" + _TAG_NAME + r"|<!--|<!\[CDATA\[", re.I)
 _TAG = re.compile(r"<!--.*?(?:-->|$)|<!\[CDATA\[|\]\]>|"
-                  r"<\s*/?\s*[A-Za-z][\w:.-]*(?:\s[^<>]*)?/?\s*(?:>|$)", re.S)
+                  r"<" + _TAG_NAME + r"[^<>]*(?:>|$)", re.I | re.S)
 _BLOCK = re.compile(r"<\s*(script|style|button|noscript|svg|select|template)\b[^>]*>.*?"
                     r"(?:<\s*/\s*\1\s*>|$)", re.I | re.S)
 _BREAK = re.compile(r"<\s*(?:br|p|/p|div|/div|li|/li|h\d|/h\d|tr|/tr)\b[^<>]*>", re.I)
