@@ -7,6 +7,8 @@ the language lookup uses GStreamer's iso-codes tables when they are there.
 
 from dataclasses import dataclass
 
+from . import delivery
+
 # ISO 639 codes that do not name a real language
 _NO_LANGUAGE = {"", "und", "zxx", "nar", "unk"}
 # codes broadcasters use for special tracks
@@ -254,14 +256,6 @@ def hls_has_alternate_audio(playlist_text):
 
 # -- what the OSD's technical row shows (lindvb.ui.window) ------------------------
 
-_DELSYS_LABELS = {
-    "dvb-s": "DVB-S", "dvb-s2": "DVB-S2", "turbo": "DVB-S2", "isdb-s": "ISDB-S",
-    "dvb-c": "DVB-C", "dvb-c-a": "DVB-C", "dvb-c-c": "DVB-C", "dvb-c-b": "DVB-C",
-    "dvb-c2": "DVB-C2", "dvb-t": "DVB-T", "dvb-t2": "DVB-T2",
-    "atsc": "ATSC", "isdb-t": "ISDB-T", "dtmb": "DTMB",
-}
-
-
 def source_label(channel, satip=False):
     """Where a channel comes from, as the OSD shows it: 'DVB-I', 'TVHeadend',
     'SAT>IP', 'IPTV' (any other internet stream or playlist), or the delivery
@@ -276,13 +270,13 @@ def source_label(channel, satip=False):
     delsys = (getattr(channel, "delsys", "") or "").lower()
     if delsys == "iptv":
         return "IPTV"
-    return _DELSYS_LABELS.get(delsys, delsys.upper())
+    return (delivery.label(delsys) or delsys.upper())
 
 
 def system_label(channel):
     """The delivery system alone ('DVB-S2'), e.g. for the SAT>IP tooltip."""
     delsys = (getattr(channel, "delsys", "") or "").lower()
-    return _DELSYS_LABELS.get(delsys, delsys.upper()) if delsys != "iptv" else ""
+    return (delivery.label(delsys) or delsys.upper()) if delsys != "iptv" else ""
 
 
 def video_class(width, height, interlace=None):

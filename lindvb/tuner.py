@@ -21,7 +21,7 @@ from gi.repository import GLib, GObject, Gst  # noqa: E402
 from .epg import section_bytes  # noqa: E402
 from .tsanalysis import sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
-from . import debuglog, diseqc, directtune, ipstream, satip, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
+from . import debuglog, delivery, diseqc, directtune, ipstream, satip, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
 try:
     gi.require_version("GstMpegts", "1.0")
@@ -35,8 +35,6 @@ SEGMENT_BYTES = timeshift.SEGMENT_BYTES
 # and how often it is sent at most
 UNICABLE_LOCK_WAIT = 4
 UNICABLE_TRIES = 3
-# ATSC terrestrial (8VSB) and US cable (QAM annex B): the guide is in PSIP
-ATSC_SYSTEMS = ("atsc", "dvb-c-b")
 TS_PACKET = 188
 # seconds between the signal figures passed on from dvbsrc (see Capture._frontend_stats)
 STATS_INTERVAL = 0.5
@@ -84,7 +82,7 @@ def dvbsrc_properties(ch, settings, adapter, frontend, lnb=None):
         p["stream-id"] = ch.stream_id
     software_ca = ch.encrypted and settings.get("ca_provider", "none") not in ("none", "ci", "")
     # ATSC: the PSIP guide PIDs are only known from the MGT, so take the whole stream
-    if settings["full_transponder"] or not ch.pmt_pid or software_ca or ch.delsys in ATSC_SYSTEMS:
+    if settings["full_transponder"] or not ch.pmt_pid or software_ca or delivery.info(ch.delsys).full_ts:
         # whole transponder: also when a softcam descrambles, so that the ECM
         # PIDs (not in the channel list) reach it
         p["pids"] = "8192"
@@ -295,7 +293,7 @@ class Capture(GObject.Object):
         self.tsid = channel.tsid
         # ATSC carries its guide in PSIP tables instead of DVB EIT
         self._atsc = None
-        if channel.delsys in ATSC_SYSTEMS:
+        if delivery.info(channel.delsys).guide == "psip":
             from .atsc import AtscGuide
             self._atsc = AtscGuide(self.epg_language)
         # the buffer (lindvb.timeshift): disk, RAM or the small one
@@ -405,7 +403,7 @@ class Capture(GObject.Object):
         self._views = {}                 # channel key -> ServiceView (shared services)
         # (a Tvheadend or internet stream has one service: its id comes with the PAT)
         if settings.get("hbbtv_enabled", True) and (channel.sid or self._net is not None) and \
-                channel.delsys not in ATSC_SYSTEMS:
+                delivery.info(channel.delsys).hbbtv:
             from .ait import AitMonitor
             self.ait_monitor = AitMonitor(channel.sid, self._pmt_pid, self._on_ait, self._on_ait_pids)
             self._probe(parse.get_static_pad("src"), self._ait_probe)

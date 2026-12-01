@@ -72,6 +72,8 @@ Status: **Yes** = implemented in LinDVB, **Partly** = a simpler version exists,
 | Teletext with page search, copy, save | **Yes**: `teletextdec` (libzvbi) text pages, page navigation, find, copy, save; opened from the "TXT" button next to the guide button in the header bar (greyed out when the channel has no teletext) |
 | Teletext character sets | **Yes**: handled by libzvbi |
 | HbbTV | **In progress** (HbbTV 2.0.4): AIT signalling, red button, OIPF objects, application lifecycle, scaled broadcast video, MPEG-DASH videos with audio languages and TTML subtitles in WebKitGTK, DSM-CC object carousel and stream events, digital teletext on TXT, youth protection with PIN, companion screens (app to app, DIAL) and media synchronisation, linked applications of DVB-I internet channels; see [HBBTV.md](HBBTV.md) for what is still missing |
+| ISDB data broadcasting (BML, Japan) | **No** (backlog, before Ginga): the interactive data service of ISDB after ARIB STD-B24; the open-source BML browser web-bml is a possible starting point. ISDB channels do not look for HbbTV applications (lindvb.delivery) |
+| Ginga (interactive middleware of ISDB-Tb, Brazil) | **No** (backlog, after BML) |
 
 ## Recording
 
