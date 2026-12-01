@@ -208,11 +208,17 @@ def audio_track_labels(tracks):
 
     Tracks without a language fall back to 'Track N'. Labels that would come
     out the same are told apart by codec, then by number."""
+    from .streaminfo import DASH_NAMES
     base = []
     for i, t in enumerate(tracks):
         name = t.language_name
         if not _useless_title(t.title, t):
-            name = f"{name} – {t.title.strip()}" if name else t.title.strip()
+            title = t.title.strip()
+            if title in DASH_NAMES:
+                # the name LinDVB gave a DASH sound (streaminfo.parse_dash_audio)
+                from .i18n import _
+                title = _(title)
+            name = f"{name} – {title}" if name else title
         if not name:
             name = f"Track {i + 1}"
         base.append(", ".join(p for p in (name, t.layout) if p))

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MPD xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:mpeg:dash:schema:mpd:2011" xmlns:cenc="urn:mpeg:cenc:2013" xsi:schemaLocation="urn:mpeg:dash:schema:mpd:2011 http://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-DASH_schema_files/DASH-MPD.xsd" type="dynamic" publishTime="2026-12-01T19:47:32.924Z" minimumUpdatePeriod="PT30S" availabilityStartTime="2026-11-30T06:35:40.918Z" minBufferTime="PT2S" suggestedPresentationDelay="PT6S" timeShiftBufferDepth="PT2H0M0S" profiles="urn:hbbtv:dash:profile:isoff-live:2012,urn:mpeg:dash:profile:isoff-live:2011">
+  <Period start="PT0S" id="1">
+    <AdaptationSet mimeType="video/mp4" frameRate="50/1" segmentAlignment="true" subsegmentAlignment="true" startWithSAP="1" subsegmentStartsWithSAP="1" bitstreamSwitching="false">
+      <SegmentTemplate timescale="90000" duration="180000" startNumber="1"/>
+      <Representation id="1" width="1280" height="720" bandwidth="3200000" codecs="avc1.640020" scanType="progressive">
+        <SegmentTemplate duration="180000" startNumber="1" media="manifest-B-V1-20261130T063537-$Number$.mp4" initialization="manifest-B-V1-20261130T063537-init.mp4"/>
+      </Representation>
+      <Representation id="2" width="960" height="540" bandwidth="1600000" codecs="avc1.4d401f" scanType="progressive">
+        <SegmentTemplate duration="180000" startNumber="1" media="manifest-B-V2-20261130T063537-$Number$.mp4" initialization="manifest-B-V2-20261130T063537-init.mp4"/>
+      </Representation>
+      <Representation id="3" width="640" height="360" bandwidth="1200000" codecs="avc1.4d401f" scanType="progressive">
+        <SegmentTemplate duration="180000" startNumber="1" media="manifest-B-V3-20261130T063537-$Number$.mp4" initialization="manifest-B-V3-20261130T063537-init.mp4"/>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet mimeType="audio/mp4" lang="de" segmentAlignment="0" startWithSAP="1">
+      <SegmentTemplate timescale="48000" media="manifest-B-main-20261130T063537-$Number$.mp4" initialization="manifest-B-main-20261130T063537-init.mp4" duration="96000" startNumber="1"/>
+      <Representation id="4" bandwidth="128000" audioSamplingRate="48000" codecs="mp4a.40.2">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="2"/>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet mimeType="audio/mp4" lang="mul" segmentAlignment="0" startWithSAP="1">
+      <SegmentTemplate timescale="48000" media="manifest-B-mul-20261130T063537-$Number$.mp4" initialization="manifest-B-mul-20261130T063537-init.mp4" duration="96000" startNumber="1"/>
+      <Representation id="5" bandwidth="128000" audioSamplingRate="48000" codecs="mp4a.40.2">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="2"/>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet mimeType="audio/mp4" lang="de" segmentAlignment="0" startWithSAP="1">
+      <SegmentTemplate timescale="48000" media="manifest-B-ks-20261130T063537-$Number$.mp4" initialization="manifest-B-ks-20261130T063537-init.mp4" duration="96000" startNumber="1"/>
+      <Representation id="6" bandwidth="128000" audioSamplingRate="48000" codecs="mp4a.40.2">
+        <AudioChannelConfiguration schemeIdUri="urn:mpeg:dash:23003:3:audio_channel_configuration:2011" value="2"/>
+      </Representation>
+    </AdaptationSet>
+    <AdaptationSet mimeType="application/mp4" lang="de">
+      <Role schemeIdUri="urn:mpeg:dash:role" value="subtitle"/>
+      <SegmentTemplate timescale="90000" media="manifest-B-ebuttd-20261130T063537-$Number$.mp4" initialization="manifest-B-ebuttd-20261130T063537-init.mp4" duration="180000" startNumber="1"/>
+      <Representation id="7" bandwidth="256" codecs="stpp"/>
+    </AdaptationSet>
+  </Period>
+</MPD>
