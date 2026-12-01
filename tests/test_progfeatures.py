@@ -125,6 +125,7 @@ def test_osd_trusts_the_guide_over_a_track_on_air_all_day():
 
 def test_symbols_are_installed():
     from pathlib import Path
-    icons = Path(pf.__file__).parent / "icons" / "hicolor" / "scalable" / "actions"
+    icons = Path(pf.__file__).parent / "icons" / "hicolor"
     for name in pf.ICONS.values():
-        assert (icons / f"{name}.svg").is_file(), name
+        # scalable, or drawn per size (16x16, 24x24 and 32x32 for the ears)
+        assert any(icons.glob(f"*/actions/{name}.svg")), name
