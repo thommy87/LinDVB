@@ -1473,10 +1473,25 @@ class RadioTower(Style):
         cover = h * 0.25
         cy = h * 0.06
         logo = h * 0.085
-        return {"logo": (fx - fr * 0.68, h * 0.035, logo),
+        return {"logo": (*self._orange_spot(w, h, logo), logo),
                 "cover": (fx - cover / 2, cy, cover),
                 "text": (fx, cy + cover + h * 0.02, fr * 1.15),
                 "text_scale": 0.62, "ink": self.INK}
+
+    def _orange_spot(self, w, h, size):
+        """Top left corner of a ``size`` square centred in the open orange
+        space between the three colour fields, above the skyline."""
+        tx, ty = self.tip(w, h)
+        circles = ((tx, ty, h * 0.52), (w * 0.80, h * 0.12, h * 0.48), (w * 0.62, h * 1.25, h * 0.55))
+        best, spot = -1e9, (w * 0.6, h * 0.5)
+        for i in range(1, 60):
+            for j in range(1, 40):
+                x, y = w * i / 60, h * 0.7 * j / 40
+                room = min(min(math.hypot(x - cx, y - cy) - r for cx, cy, r in circles),
+                           x, w - x, y, h * 0.7 - y)
+                if room > best:
+                    best, spot = room, (x, y)
+        return spot[0] - size / 2, spot[1] - size / 2
 
     def tip(self, w, h):
         return w * self.TIP[0], h * self.TIP[1]
