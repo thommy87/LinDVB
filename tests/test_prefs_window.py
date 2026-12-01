@@ -151,6 +151,7 @@ def test_the_buffer_profile_shows_its_values_and_a_change_makes_them_own(prefs):
 def test_lean_switches_the_buffer_extras_off_and_keeps_the_own_choice(prefs):
     s = prefs.app.settings
     s["timeshift_extra_teletext"] = False
+    prefs.w["timeshift_extra_teletext"][0].set_active(False)   # the user's own choice
     before = dict(s)
     drop, profiles = prefs._ts_profile_drop, prefs._ts_profiles
     sw = prefs.w["timeshift_extra_audio"][0]
