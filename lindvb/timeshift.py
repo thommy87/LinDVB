@@ -18,9 +18,9 @@ of the memory; it grows when the live view joins it (Capture.set_live).
 
 Profiles (stage G): the "timeshift_profile" preference picks the buffer
 sizes and the time limit as a bundle: "lean", "standard", "generous", or
-"custom" for the user's own values in the timeshift_* keys. "auto" (the
-default) takes "lean" on a small machine (little memory, little free disk,
-a buffer on an SD card or eMMC) and "standard" everywhere else.
+"custom" for the user's own values in the timeshift_* keys; "standard" is
+the default. "auto" takes "lean" on a small machine (little memory, little
+free disk, a buffer on an SD card or eMMC) and "standard" everywhere else.
 """
 
 import os

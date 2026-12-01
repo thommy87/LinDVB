@@ -218,7 +218,7 @@ def test_old_sizes_become_the_custom_profile(tmp_path, monkeypatch):
     path.write_text(json.dumps(dict(old, timeshift_max_mb=8000)))
     assert config.Settings()["timeshift_profile"] == "custom"
     path.write_text(json.dumps(old))
-    assert config.Settings()["timeshift_profile"] == "auto"
+    assert config.Settings()["timeshift_profile"] == "standard"
 
 
 def test_multifilesink_drops_the_oldest_segments_when_max_files_is_lowered(tmp_path):
