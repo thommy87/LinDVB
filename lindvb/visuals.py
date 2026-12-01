@@ -1738,9 +1738,26 @@ class StationClock(Style):
 
     def overlay_layout(self, w, h):
         """The station logo small above the station name, clear of the bar
-        at six o'clock."""
+        at six o'clock, and the digital time halfway between the bar at
+        twelve o'clock and the centre of the hands."""
         top, logo, _name = self.label_block(w, h)
-        return {"logo": (w / 2 - logo / 2, top, logo)}
+        outer, inner, width = self.frames(w, h)
+        place = {"logo": (w / 2 - logo / 2, top, logo), "clock": (w / 2, h / 2 - inner[1] / 2)}
+        # cover and song lines small on the left, between the bars at nine
+        # and ten o'clock, as far from the edge as the overlay's margin
+        s = max(0.35, min(w / 1920, h / 1080))
+        gap = min(w, h) * 0.02
+        upper = max(y for _x, y in self.bar(w / 2, h / 2, 10, outer, inner, width)) + gap
+        lower = min(y for _x, y in self.bar(w / 2, h / 2, 9, outer, inner, width)) - gap
+        scale = 0.55
+        text = (60 + 36 + 46) * 1.25 * s * scale
+        cover = lower - upper - text - gap * 0.6
+        if cover >= 24:
+            x = 32 * s
+            place["cover"] = (x, upper, cover)
+            place["text"] = (x, upper + cover + gap * 0.6, min(w * 0.35, h * 0.7))
+            place["align"], place["text_scale"] = "left", scale
+        return place
 
     def draw_hands(self, cr, w, h, hours, minutes, seconds):
         cx, cy = w / 2, h / 2
