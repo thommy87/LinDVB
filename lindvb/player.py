@@ -2198,6 +2198,10 @@ class Player(GObject.Object):
             return
 
         def done():
+            from .streaminfo import dash_audio_log_lines
+            if uri not in self.renditions:
+                for line in dash_audio_log_lines(media):
+                    debuglog.write("Player", line)
             self.renditions.setdefault(uri, media)
             return False
         GLib.idle_add(done)
