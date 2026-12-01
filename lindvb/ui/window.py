@@ -2813,6 +2813,9 @@ class MainWindow(Gtk.ApplicationWindow):
             GLib.idle_add(done, media)
 
         def done(media):
+            from ..streaminfo import dash_audio_log_lines
+            for line in dash_audio_log_lines(media):
+                debuglog.write("Stream", f"{c.name}: {line}")
             self.player.renditions[url] = media
             self._rebuild_track_menus()
             return False

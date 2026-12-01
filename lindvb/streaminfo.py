@@ -369,21 +369,38 @@ def parse_dash_audio(text):
         easy = "enhanced-audio-intelligibility" in roles or "2" in purposes
         lang = aset.get("lang") or next((r.get("lang") for r in reps if r.get("lang")), "")
         name = label or (DASH_DESCRIPTION if described else DASH_EASY if easy else "")
+        how = "label" if label else "role" if name else ""
         if not name and not roles - {"main"}:
             # no Label and no role beyond "main": the segment names (ARD),
             # else a sound in "mul" (several languages) next to others is
             # the original sound (ARD's ONE: main, mul, ks)
             name = _dash_name_hint(aset, reps, local)
+            how = "segment name" if name else ""
             if not name and lang.strip().lower() == "mul" and sum(
                     1 for a in sets if "audio" in (a.get("contentType", "") +
                                                    a.get("mimeType", ""))) > 1:
-                name = DASH_ORIGINAL
+                name, how = DASH_ORIGINAL, "language mul"
             described = described or name == DASH_DESCRIPTION
+        segment = next((t.get("media", "") for el in [aset, *reps] for t in el
+                        if local(t.tag) == "SegmentTemplate" and t.get("media")), "")
+        # for the debug log: what the manifest said, and what was made of it
+        evidence = (f"lang={lang or '-'} roles={','.join(sorted(roles)) or '-'} "
+                    f"accessibility={','.join(sorted(purposes)) or '-'} "
+                    f"label={label or '-'} segments={segment.rsplit('/', 1)[-1] or '-'}")
         out.append({"type": "AUDIO", "name": name, "language": lang, "uri": "",
                     "characteristics": "public.accessibility.describes-video" if described else "",
                     "stream": str(index), "default": "main" in roles,
+                    "evidence": evidence, "found_by": how or "nothing",
                     "group": "", "channels": "", "instream_id": ""})
     return out
+
+
+def dash_audio_log_lines(media):
+    """One debug log line per DASH sound: what it was taken for and why
+    (to see how a broadcaster marks its sounds, from a user's log)."""
+    return [f"DASH sound {m.get('stream')}: {m.get('name') or 'no role'} "
+            f"(by {m.get('found_by', '?')}; {m.get('evidence', '')})"
+            for m in media if m.get("stream") is not None]
 
 
 def probe(url, timeout=6):

@@ -360,3 +360,13 @@ def test_dash_sounds_of_ard_and_zdf_dvbi():
     assert audio_track_labels(tracks)[2].endswith("Clear speech, Stereo")
     sat = parse_dash_audio((data / "zdf-3sat-dvbi.mpd").read_text())
     assert [(m["stream"], m["name"], m["language"]) for m in sat] == [("1", "", "de")]
+
+
+def test_dash_sounds_are_explained_in_the_debug_log():
+    from lindvb.streaminfo import dash_audio_log_lines, parse_dash_audio
+    data = Path(__file__).parent / "data" / "dash"
+    lines = dash_audio_log_lines(parse_dash_audio((data / "ard-one-dvbi.mpd").read_text()))
+    assert lines[0].startswith("DASH sound 1: no role (by nothing; lang=de roles=-")
+    assert lines[1].startswith("DASH sound 2: Original language (by language mul;")
+    assert lines[2].startswith("DASH sound 3: Clear speech (by segment name;")
+    assert "segments=manifest-B-ks-" in lines[2]
