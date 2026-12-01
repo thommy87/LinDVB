@@ -80,8 +80,9 @@ class Style:
         for the usual places: a dict that may hold "logo" and "cover" as
         (x, y, size) squares, "text" as (centre x, top y, width) for centred
         song lines (with "align": "right", x is their right edge), "station"
-        to name the station above them, "text_scale"
-        for their size and "ink" (r, g, b) for dark text without a shadow. Parts left out keep their usual place."""
+        to name the station above them, "text_scale" for their size and "ink"
+        (r, g, b) for dark text without a shadow. Parts left out keep their
+        usual place."""
         return None
 
 
