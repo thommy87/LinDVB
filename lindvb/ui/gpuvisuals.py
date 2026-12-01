@@ -2252,7 +2252,9 @@ class StripesRenderer(Renderer):
         if streaks:
             prog.set_array("u_streak", streaks, 4)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        if f.caption:
+            ctx.composite(ctx.layer("stripes-name", f.caption,
+                                    lambda cr, w, h: st.name(cr, w, h, f.caption)))
 
 
 RENDERERS = {

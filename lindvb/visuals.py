@@ -2176,6 +2176,14 @@ class Spirograph(Style):
             self.turn += f.dt * 0.05 * (1.0 + level)
         return level
 
+    def overlay_layout(self, w, h):
+        """In the middle of the big spirograph: the station logo small, the
+        song lines below it."""
+        R = min(w, h) * 0.44
+        logo = R * 0.17
+        return {"logo": (w / 2 - logo / 2, h / 2 - R * 0.3, logo),
+                "text": (w / 2, h / 2 - R * 0.08, R * 1.0), "text_scale": 0.5}
+
     def lines(self, R):
         """The lines to draw: [(points in pixels relative to the centre, colour,
         alpha of the core line, glow width factor)] in chunks, newest first."""
@@ -2396,7 +2404,23 @@ class StripeFan(Style):
             g.add_color_stop_rgba(1, *hi, 0.8)
             cr.set_source(g)
             cr.fill()
-        footer(cr, w, h, f.caption)
+        self.name(cr, w, h, f.caption)
+
+    @staticmethod
+    def name(cr, w, h, text):
+        """The station name at the top right, flush right, where the
+        now-playing overlay puts its block."""
+        if not text:
+            return
+        size = max(11.0, h * 0.04)
+        cr.save()
+        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(size)
+        ext = cr.text_extents(text)
+        cr.move_to(w - h * 0.045 - ext.width - ext.x_bearing, h * 0.04 - ext.y_bearing)
+        cr.set_source_rgba(1, 1, 1, 0.7)
+        cr.show_text(text)
+        cr.restore()
 
 
 class GoomHD(Style):
