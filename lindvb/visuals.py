@@ -1469,13 +1469,18 @@ class RadioTower(Style):
         """Inside the mustard field at the top right: the station logo small at
         its top left, the album cover large in its middle and the song lines
         centred below, in ink."""
-        fx, fr = w * 0.80, h * 0.48
+        fx, fy, fr = w * 0.80, h * 0.12, h * 0.48
         cover = h * 0.25
-        cy = h * 0.06
+        block = cover + h * 0.13              # the cover, a gap and about three lines
+        # centred in the part of the field on the screen
+        mid_y = (max(0.0, fy - fr) + fy + fr) / 2
+        half = math.sqrt(max(0.0, fr * fr - (mid_y - fy) ** 2))
+        mid_x = (max(0.0, fx - half) + min(w, fx + half)) / 2
+        top = mid_y - block / 2
         logo = h * 0.085
         return {"logo": (*self._orange_spot(w, h, logo), logo),
-                "cover": (fx - cover / 2, cy, cover),
-                "text": (fx, cy + cover + h * 0.02, fr * 1.15),
+                "cover": (mid_x - cover / 2, top, cover),
+                "text": (mid_x, top + cover + h * 0.02, fr * 1.15),
                 "text_scale": 0.62, "ink": self.INK}
 
     def _orange_spot(self, w, h, size):
