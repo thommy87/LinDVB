@@ -1880,32 +1880,32 @@ msgstr "ริบบิ้นแสง (โมเดิร์น)"
 msgid "Pulsar (modern)"
 msgstr "พัลซาร์ (โมเดิร์น)"
 
-msgid "Supernova (modern)"
-msgstr "ซูเปอร์โนวา (โมเดิร์น)"
+msgid "Supernova (opus)"
+msgstr "ซูเปอร์โนวา (opus)"
 
-msgid "Occasus solis (modern)"
-msgstr "Occasus solis (โมเดิร์น)"
+msgid "Occasus solis (opus)"
+msgstr "Occasus solis (opus)"
 
-msgid "Aurora borealis (modern)"
-msgstr "แสงเหนือ (โมเดิร์น)"
+msgid "Aurora borealis (opus)"
+msgstr "แสงเหนือ (opus)"
 
-msgid "Op art (1960s)"
-msgstr "ออปอาร์ต (ทศวรรษ 1960)"
+msgid "Op art (futura)"
+msgstr "ออปอาร์ต (futura)"
 
-msgid "Radio tower (1960s)"
-msgstr "หอส่งวิทยุ (ทศวรรษ 1960)"
+msgid "Radio tower (futura)"
+msgstr "หอส่งวิทยุ (futura)"
 
-msgid "Station clock (1960s)"
-msgstr "นาฬิกาสถานี (ทศวรรษ 1960)"
+msgid "Station clock (futura)"
+msgstr "นาฬิกาสถานี (futura)"
 
-msgid "World clock (1960s)"
-msgstr "นาฬิกาโลก (ทศวรรษ 1960)"
+msgid "World clock (futura)"
+msgstr "นาฬิกาโลก (futura)"
 
-msgid "Spirograph (1970s)"
-msgstr "สไปโรกราฟ (ทศวรรษ 1970)"
+msgid "Spirograph (futura)"
+msgstr "สไปโรกราฟ (futura)"
 
-msgid "Stripe fan (1970s)"
-msgstr "พัดลายทาง (ทศวรรษ 1970)"
+msgid "Stripe fan (futura)"
+msgstr "พัดลายทาง (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"

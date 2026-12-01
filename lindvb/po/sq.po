@@ -1880,32 +1880,32 @@ msgstr "Shirita drite (moderne)"
 msgid "Pulsar (modern)"
 msgstr "Pulsar (modern)"
 
-msgid "Supernova (modern)"
-msgstr "Supernova (modern)"
+msgid "Supernova (opus)"
+msgstr "Supernova (opus)"
 
-msgid "Occasus solis (modern)"
-msgstr "Occasus solis (modern)"
+msgid "Occasus solis (opus)"
+msgstr "Occasus solis (opus)"
 
-msgid "Aurora borealis (modern)"
-msgstr "Aurora borealis (modern)"
+msgid "Aurora borealis (opus)"
+msgstr "Aurora borealis (opus)"
 
-msgid "Op art (1960s)"
-msgstr "Op art (vitet 1960)"
+msgid "Op art (futura)"
+msgstr "Op art (futura)"
 
-msgid "Radio tower (1960s)"
-msgstr "Kulla e radios (vitet 1960)"
+msgid "Radio tower (futura)"
+msgstr "Kulla e radios (futura)"
 
-msgid "Station clock (1960s)"
-msgstr "Ora e stacionit (vitet 1960)"
+msgid "Station clock (futura)"
+msgstr "Ora e stacionit (futura)"
 
-msgid "World clock (1960s)"
-msgstr "Ora botërore (vitet 1960)"
+msgid "World clock (futura)"
+msgstr "Ora botërore (futura)"
 
-msgid "Spirograph (1970s)"
-msgstr "Spirograf (vitet 1970)"
+msgid "Spirograph (futura)"
+msgstr "Spirograf (futura)"
 
-msgid "Stripe fan (1970s)"
-msgstr "Freskore me vija (vitet 1970)"
+msgid "Stripe fan (futura)"
+msgstr "Freskore me vija (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"

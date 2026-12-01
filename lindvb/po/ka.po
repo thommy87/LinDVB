@@ -1880,32 +1880,32 @@ msgstr "სინათლის ლენტები (თანამედრ
 msgid "Pulsar (modern)"
 msgstr "პულსარი (თანამედროვე)"
 
-msgid "Supernova (modern)"
-msgstr "სუპერნოვა (თანამედროვე)"
+msgid "Supernova (opus)"
+msgstr "სუპერნოვა (opus)"
 
-msgid "Occasus solis (modern)"
-msgstr "Occasus solis (თანამედროვე)"
+msgid "Occasus solis (opus)"
+msgstr "Occasus solis (opus)"
 
-msgid "Aurora borealis (modern)"
-msgstr "ჩრდილოეთის ციალი (თანამედროვე)"
+msgid "Aurora borealis (opus)"
+msgstr "ჩრდილოეთის ციალი (opus)"
 
-msgid "Op art (1960s)"
-msgstr "ოპ-არტი (1960-იანები)"
+msgid "Op art (futura)"
+msgstr "ოპ-არტი (futura)"
 
-msgid "Radio tower (1960s)"
-msgstr "რადიოანძა (1960-იანები)"
+msgid "Radio tower (futura)"
+msgstr "რადიოანძა (futura)"
 
-msgid "Station clock (1960s)"
-msgstr "სადგურის საათი (1960-იანები)"
+msgid "Station clock (futura)"
+msgstr "სადგურის საათი (futura)"
 
-msgid "World clock (1960s)"
-msgstr "მსოფლიო საათი (1960-იანები)"
+msgid "World clock (futura)"
+msgstr "მსოფლიო საათი (futura)"
 
-msgid "Spirograph (1970s)"
-msgstr "სპიროგრაფი (1970-იანები)"
+msgid "Spirograph (futura)"
+msgstr "სპიროგრაფი (futura)"
 
-msgid "Stripe fan (1970s)"
-msgstr "ზოლების მარაო (1970-იანები)"
+msgid "Stripe fan (futura)"
+msgstr "ზოლების მარაო (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"

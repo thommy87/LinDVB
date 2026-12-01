@@ -859,7 +859,7 @@ class Supernova(_Scene):
     from the music of their birth, the spectrum sets their brightness around
     the star (bass at the top, treble at the bottom), the beat makes the
     core flare."""
-    id, label = "supernova", "Supernova (modern)"
+    id, label = "supernova", "Supernova (opus)"
 
     PACE = 0.10
     FADE_OUT = 10.0
@@ -965,7 +965,7 @@ class OccasusSolis(_Scene):
     it is loud and with a push on every beat; when the music stops no new
     clouds form, the ones there dissolve, the rays fade away and the sun
     slowly sets."""
-    id, label = "sunset", "Occasus solis (modern)"
+    id, label = "sunset", "Occasus solis (opus)"
 
     PACE = 0.40
     COLUMNS = 32          # cloud columns across the screen, as in the shader
@@ -1090,7 +1090,7 @@ class AuroraBorealis(_Scene):
     rays and the beat makes it flare. Nothing moves in silence; when the
     music stops the aurora fades away, the stars dim and the mountains sink
     until only the deep blue night sky with a few stars is left."""
-    id, label = "aurora", "Aurora borealis (modern)"
+    id, label = "aurora", "Aurora borealis (opus)"
 
     PACE = 0.40
     RIDGE = 48            # height points of the mountains, as in the shader
@@ -1269,7 +1269,7 @@ class OpArt(Style):
     rings swell with their own part of the spectrum. A second set of thin
     rings drifts against them for the moiré, and the checkered disc in the
     middle turns with the beat. In silence everything stands still."""
-    id, label = "opart", "Op art (1960s)"
+    id, label = "opart", "Op art (futura)"
 
     CREAM, INK = rgb("#F2E8D0"), rgb("#1B1A1A")
     COLOURS = (rgb("#E4572E"), rgb("#F3A712"), rgb("#2A7F7A"), rgb("#C8553D"), rgb("#F3A712"), rgb("#2A7F7A"))
@@ -1396,7 +1396,7 @@ class RadioTower(Style):
     breathe with bass and mids, small stars twinkle with the treble and the
     warning light on the mast flashes on the beat. In silence no new waves
     go out."""
-    id, label = "tower", "Radio tower (1960s)"
+    id, label = "tower", "Radio tower (futura)"
 
     ORANGE, TEAL, MUSTARD = rgb("#D8622C"), rgb("#3F9AA6"), rgb("#E6B23A")
     RED, INK, CREAM = rgb("#C23B22"), rgb("#141210"), rgb("#F6EBD4")
@@ -1612,7 +1612,7 @@ class StationClock(Style):
     a long minute hand and a needle-thin second hand with a round
     counterweight, slightly soft as on a tube screen. It shows the system
     time and does not react to the music."""
-    id, label = "clock", "Station clock (1960s)"
+    id, label = "clock", "Station clock (futura)"
 
     WHITE = (0.93, 0.93, 0.90)
 
@@ -1762,7 +1762,7 @@ class WorldClock(StationClock):
     each ray a part of the spectrum (bass on the left, treble on the right),
     brighter and longer the louder it is; they shimmer only while music
     plays."""
-    id, label = "worldclock", "World clock (1960s)"
+    id, label = "worldclock", "World clock (futura)"
 
     SEA, LAND, LIGHT, SHADE = (0.10, 0.10, 0.11), (0.66, 0.66, 0.65), (0.93, 0.93, 0.91), (0.03, 0.03, 0.035)
     DIAL = (0.075, 0.075, 0.08)
@@ -2056,7 +2056,7 @@ class Spirograph(Style):
     where the energy lies within its band slowly changes the gear, so the
     flowers morph with the music. Old lines fade, a beat makes the pens
     flare, in silence the pens stop."""
-    id, label = "spiro", "Spirograph (1970s)"
+    id, label = "spiro", "Spirograph (futura)"
 
     BG = (rgb("#2A1530"), rgb("#0E0611"))
     PENS = (rgb("#FF8A3D"), rgb("#FF5E8A"), rgb("#3FD6C6"))
@@ -2196,7 +2196,7 @@ class StripeFan(Style):
     the louder it is; the bass bends the curve, the mids let the bundle
     drift up and down, and bright streaks race along the stripes to their
     ends, faster the louder the music, a burst of them on every beat."""
-    id, label = "stripes", "Stripe fan (1970s)"
+    id, label = "stripes", "Stripe fan (futura)"
 
     NIGHT = rgb("#080C22")
     # outermost first; mirrored above and below the middle stripe
