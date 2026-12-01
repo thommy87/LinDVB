@@ -5174,3 +5174,66 @@ msgstr "فهرست‌های آمادهٔ ایستگاه‌های رادیوی ا
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "فهرست‌های ایستگاه‌های رادیویی"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "نمایه بافر"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "کم‌مصرف: بافری کوچک‌تر با حداکثر ۳۰ دقیقه، برای حافظه کم، دیسک کوچک یا کارت SD. سخاوتمند: بافری بزرگ برای مکث‌های طولانی. سفارشی: مقادیر زیر."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "محدودیت زمانی"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "حداکثر تا کجا بافر به عقب می‌رود؛ رادیو دو برابر بیشتر نگه داشته می‌شود. اندازه بافر بالا نیز اعمال می‌شود."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "بدون محدودیت"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} ساعت"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "کم‌مصرف"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "استاندارد"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "سخاوتمند"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "سفارشی"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "خودکار ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "حالت خودکار در این رایانه کم‌مصرف را انتخاب می‌کند: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "حافظه کم"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "فضای آزاد کم روی دیسک"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "بافر روی کارت SD یا eMMC است"

@@ -5131,3 +5131,66 @@ msgstr "Kész internetes rádióállomás-listák, országonként és műfajonk�
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Rádióállomás-listák"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Pufferprofil"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Takarékos: kisebb, legfeljebb 30 perces puffer kevés memóriához, kis lemezhez vagy SD-kártyához. Bőkezű: nagy puffer hosszú szünetekhez. Egyéni: az alábbi értékek."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Időkorlát"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Legfeljebb milyen messzire nyúlik vissza a puffer; a rádiót kétszer olyan hosszan tartja meg. A fenti pufferméret is érvényes."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Nincs korlát"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} óra"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Takarékos"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Normál"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Bőkezű"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Egyéni"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Automatikus ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Az automatikus ezen a számítógépen a Takarékost választja: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "kevés memória"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "kevés szabad lemezterület"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "a puffer SD-kártyán vagy eMMC-n van"

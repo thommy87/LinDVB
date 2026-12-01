@@ -119,3 +119,30 @@ def _labels(widget):
         out.extend(_labels(child))
         child = child.get_next_sibling()
     return out
+
+
+def test_the_buffer_profile_shows_its_values_and_a_change_makes_them_own(prefs):
+    """Stage G: a profile fills the size and limit rows; changing one of
+    them by hand chooses the custom profile; only that saves own values."""
+    from lindvb import timeshift
+    s = prefs.app.settings
+    s["timeshift_max_mb"], s["timeshift_minutes"] = 3333, 15
+    before = dict(s)
+    drop, profiles = prefs._ts_profile_drop, prefs._ts_profiles
+    drop.set_selected(profiles.index("lean"))
+    assert int(prefs.w["timeshift_max_mb"][0].get_value()) == 2048
+    assert prefs._ts_limits[prefs._ts_limit_drop.get_selected()] == 30
+    drop.set_selected(profiles.index("standard"))
+    assert int(prefs.w["timeshift_max_mb"][0].get_value()) == timeshift.DISK_DEFAULT_MB
+    s["timeshift_max_mb"] = int(prefs.w["timeshift_max_mb"][0].get_value())  # as on_save does
+    prefs._save_ts_profile(s, before)
+    assert s["timeshift_profile"] == "standard" and s["timeshift_max_mb"] == 3333
+    drop.set_selected(profiles.index("custom"))
+    assert int(prefs.w["timeshift_max_mb"][0].get_value()) == 3333        # the own values
+    assert prefs._ts_limits[prefs._ts_limit_drop.get_selected()] == 15
+    drop.set_selected(profiles.index("generous"))
+    prefs.w["timeshift_max_mb"][0].set_value(5000)
+    assert profiles[drop.get_selected()] == "custom"
+    prefs._ts_limit_drop.set_selected(prefs._ts_limits.index(60))
+    prefs._save_ts_profile(s, before)
+    assert s["timeshift_profile"] == "custom" and s["timeshift_minutes"] == 60

@@ -5473,3 +5473,66 @@ msgstr "Ինտերնետ ռադիոկայանների պատրաստի ցուց�
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Ռադիոկայանների ցուցակներ"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Բուֆերի պրոֆիլ"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Խնայողական՝ ավելի փոքր բուֆեր՝ առավելագույնը 30 րոպե, քիչ հիշողության, փոքր սկավառակի կամ SD քարտի համար։ Առատ՝ մեծ բուֆեր երկար դադարների համար։ Անհատական՝ ստորև նշված արժեքները։"
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Ժամանակի սահմանաչափ"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Որքան հետ է հասնում բուֆերը առավելագույնը․ ռադիոն պահվում է երկու անգամ ավելի երկար։ Վերևում նշված բուֆերի չափը նույնպես գործում է։"
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Առանց սահմանաչափի"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} ժ"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Խնայողական"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Ստանդարտ"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Առատ"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Անհատական"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Ավտոմատ ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Ավտոմատը այս համակարգչում ընտրում է Խնայողականը՝ {reason}։"
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "քիչ հիշողություն"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "սկավառակում քիչ ազատ տեղ"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "բուֆերը SD քարտի կամ eMMC-ի վրա է"

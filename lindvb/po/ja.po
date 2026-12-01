@@ -5433,3 +5433,66 @@ msgstr "インターネットラジオ局の既製リストです。国ごと、
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "ラジオ局リスト"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "バッファーのプロファイル"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "節約: メモリが少ない、ディスクが小さい、SD カードの場合向けの最大 30 分の小さなバッファー。大容量: 長い一時停止向けの大きなバッファー。カスタム: 下の値。"
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "時間の上限"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "バッファーがさかのぼれる最大の長さ。ラジオは 2 倍の長さを保持します。上のバッファーサイズも適用されます。"
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "上限なし"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} 時間"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "節約"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "標準"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "大容量"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "カスタム"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "自動 ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "このコンピューターでは自動で節約が選ばれます: {reason}。"
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "メモリが少ない"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "ディスクの空き容量が少ない"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "バッファーが SD カードまたは eMMC 上にある"

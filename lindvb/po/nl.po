@@ -5131,3 +5131,66 @@ msgstr "Kant-en-klare lijsten met internetradiozenders, één per land en één 
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Radiozenderlijsten"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Bufferprofiel"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Zuinig: een kleinere buffer van hoogstens 30 minuten, voor weinig geheugen, een kleine schijf of een SD-kaart. Ruim: een grote buffer voor lange pauzes. Eigen waarden: de waarden hieronder."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Tijdslimiet"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Hoe ver de buffer hoogstens teruggaat; radio bewaart twee keer zo lang. De buffergrootte hierboven geldt ook."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Geen limiet"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} u"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Zuinig"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Standaard"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Ruim"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Eigen waarden"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Automatisch ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Automatisch kiest op deze computer Zuinig: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "weinig geheugen"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "weinig vrije schijfruimte"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "de buffer staat op een SD-kaart of eMMC"

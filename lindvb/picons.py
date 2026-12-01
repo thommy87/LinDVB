@@ -19,6 +19,7 @@ import os
 import re
 import unicodedata
 
+from . import delivery
 from .nowplaying import logo_names
 
 EXTS = (".png", ".svg", ".jpg", ".jpeg", ".webp", ".gif")
@@ -48,9 +49,9 @@ def orbital_position(text):
 def namespace(channel):
     """The upper 16 bits of the channel's Enigma2 namespace, or None if unknown."""
     d = channel.delsys or ""
-    if d.startswith("dvb-c"):
+    if delivery.family(d) == "cab":
         return NS_CABLE
-    if d.startswith("dvb-t") or d in ("isdb-t", "atsc", "dtmb"):
+    if delivery.family(d) == "ter":
         return NS_TERRESTRIAL
     if channel.is_sat:
         return orbital_position(f"{channel.root} {channel.category}")

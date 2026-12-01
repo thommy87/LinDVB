@@ -5478,3 +5478,66 @@ msgstr "Lista të gatshme stacionesh radioje në internet, një për çdo vend d
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Lista stacionesh radioje"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Profili i buferit"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "I kursyer: bufer më i vogël deri në 30 minuta, për pak memorie, disk të vogël ose kartë SD. Bujar: bufer i madh për pushime të gjata. Vlera vetjake: vlerat më poshtë."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Kufi kohor"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Sa larg pas shkon buferi më së shumti; radioja ruhet dyfish më gjatë. Vlen edhe madhësia e buferit më sipër."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Pa kufi"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} orë"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "I kursyer"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Standard"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Bujar"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Vlera vetjake"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Automatike ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Automatikja zgjedh I kursyer në këtë kompjuter: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "pak memorie"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "pak hapësirë e lirë në disk"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "buferi është në kartë SD ose eMMC"

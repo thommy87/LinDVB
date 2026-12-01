@@ -5131,3 +5131,66 @@ msgstr "Gotovi popisi internetskih radijskih postaja, jedan po državi i jedan p
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Popisi radijskih postaja"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Profil međuspremnika"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Štedljiv: manji međuspremnik od najviše 30 minuta, za malo memorije, mali disk ili SD karticu. Izdašan: veliki međuspremnik za duge stanke. Vlastite vrijednosti: vrijednosti ispod."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Vremensko ograničenje"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Koliko najviše unatrag seže međuspremnik; radio se čuva dvostruko dulje. Veličina međuspremnika iznad također vrijedi."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Bez ograničenja"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} h"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Štedljiv"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Standardni"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Izdašan"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Vlastite vrijednosti"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Automatski ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Automatski na ovom računalu bira Štedljiv: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "malo memorije"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "malo slobodnog prostora na disku"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "međuspremnik je na SD kartici ili eMMC-u"

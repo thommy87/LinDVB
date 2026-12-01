@@ -5131,3 +5131,66 @@ msgstr "Paruošti interneto radijo stočių sąrašai, po vieną kiekvienai šal
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "Radijo stočių sąrašai"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "Buferio profilis"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "Taupus: mažesnis, ne ilgesnis kaip 30 minučių buferis mažai atminčiai, mažam diskui ar SD kortelei. Dosnus: didelis buferis ilgoms pauzėms. Savi nustatymai: žemiau esančios reikšmės."
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "Laiko riba"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "Kiek daugiausia atgal siekia buferis; radijas laikomas dvigubai ilgiau. Viršuje nurodytas buferio dydis taip pat galioja."
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "Be ribos"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} val."
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "Taupus"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "Standartinis"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "Dosnus"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "Savi nustatymai"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "Automatinis ({profile})"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "Automatinis šiame kompiuteryje parenka Taupų: {reason}."
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "mažai atminties"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "mažai laisvos vietos diske"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "buferis yra SD kortelėje arba eMMC"

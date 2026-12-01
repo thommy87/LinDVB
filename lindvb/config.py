@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Settings and file locations (XDG base directories)."""
 
+import copy
 import json
 import os
 from pathlib import Path
@@ -137,8 +138,13 @@ DEFAULTS = {
     # while timeshift is switched off, so switching it on again finds it
     "timeshift_store": "disk",
     "timeshift_dir": str(CACHE_DIR / "timeshift"),
+    # profile of the buffer sizes and time limit (lindvb.timeshift.PROFILES):
+    # "auto" (lean on a small machine, else standard), "lean", "standard",
+    # "generous", or "custom" for the three values below
+    "timeshift_profile": "auto",
     "timeshift_max_mb": 4096,
     "timeshift_ram_mb": 1024,
+    "timeshift_minutes": 0,             # how far back at most (0 = only the size)
     # internet TV channels through the timeshift buffer (lindvb.ipstream);
     # HLS/DASH quality there: "auto" (follows the connection) or "best"
     "iptv_timeshift": True,
@@ -372,11 +378,33 @@ DEFAULTS = {
 }
 
 
+# Saved even when they have the default value (Settings.save): the folders,
+# whose default follows the desktop's user directories and should not move
+# under existing recordings and screenshots; and the theme, whose absence
+# marks a settings file from before the colour scheme could be chosen.
+ALWAYS_SAVED = frozenset({"recording_dir", "screenshot_dir", "theme"})
+
+
+def changed(settings):
+    """The settings that differ from DEFAULTS (plus ALWAYS_SAVED and keys
+    DEFAULTS does not know, e.g. from plugins): what settings.json keeps."""
+    return {k: v for k, v in settings.items()
+            if k in ALWAYS_SAVED or k not in DEFAULTS or v != DEFAULTS[k]}
+
+
 class Settings(dict):
+    """DEFAULTS with the user's changes from settings.json on top.
+
+    Only the changes are saved (stage G1): a default improved in a later
+    version reaches everybody who never changed that setting. Files of
+    older versions held every key; a value equal to today's default reads the
+    same either way and is dropped on the next save."""
+
     path = CONFIG_DIR / "settings.json"
 
     def __init__(self):
-        super().__init__(DEFAULTS)
+        # a copy: lists and dicts of DEFAULTS must not change with the settings
+        super().__init__(copy.deepcopy(DEFAULTS))
         try:
             saved = json.loads(self.path.read_text())
         except (OSError, ValueError):
@@ -411,10 +439,16 @@ class Settings(dict):
             saved["subtitles_in_buffer_set"] = True
         if saved.get("timeshift_mode") in ("ram", "disk"):
             saved["timeshift_store"] = saved["timeshift_mode"]
+        # buffer sizes chosen before the profiles (stage G) stay as they were:
+        # the custom profile; sizes still at the old default follow "auto"
+        if "timeshift_profile" not in saved and any(
+                k in saved and saved[k] != DEFAULTS[k] for k in ("timeshift_max_mb",
+                                                                 "timeshift_ram_mb")):
+            saved["timeshift_profile"] = "custom"
         self.update(saved)
 
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self, indent=2))
+        tmp.write_text(json.dumps(changed(self), indent=2))
         tmp.replace(self.path)

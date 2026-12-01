@@ -5505,3 +5505,66 @@ msgstr "现成的网络电台列表，每个国家和每种流派各一个。可
 #: lindvb/credits.py
 msgid "Radio station lists"
 msgstr "广播电台列表"
+
+#: lindvb/ui/dialogs.py
+msgid "Buffer profile"
+msgstr "缓冲区配置"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "节省：最多 30 分钟的较小缓冲区，适用于内存少、磁盘小或 SD 卡。充裕：用于长时间暂停的大缓冲区。自定义：下面的值。"
+
+#: lindvb/ui/dialogs.py
+msgid "Time limit"
+msgstr "时间限制"
+
+#: lindvb/ui/dialogs.py
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "缓冲区最多能回溯多久；广播保留两倍时长。上面的缓冲区大小同样适用。"
+
+#: lindvb/ui/dialogs.py
+msgid "No limit"
+msgstr "无限制"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{h} h"
+msgstr "{h} 小时"
+
+#: lindvb/ui/dialogs.py
+msgid "Lean"
+msgstr "节省"
+
+#: lindvb/ui/dialogs.py
+msgid "Standard"
+msgstr "标准"
+
+#: lindvb/ui/dialogs.py
+msgid "Generous"
+msgstr "充裕"
+
+#: lindvb/ui/dialogs.py
+msgid "Custom"
+msgstr "自定义"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic ({profile})"
+msgstr "自动（{profile}）"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "在这台电脑上自动选择节省：{reason}。"
+
+#: lindvb/timeshift.py
+msgid "little memory"
+msgstr "内存少"
+
+#: lindvb/timeshift.py
+msgid "little free disk space"
+msgstr "磁盘可用空间少"
+
+#: lindvb/timeshift.py
+msgid "the buffer is on an SD card or eMMC"
+msgstr "缓冲区位于 SD 卡或 eMMC 上"
