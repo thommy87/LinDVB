@@ -43,7 +43,8 @@ HOST_MAX_AGE = 7 * 24 * 3600             # SRV lookups of stream domains
 DAYS = 2                                 # today and tomorrow
 
 # SPI servers asked for every radio channel: the RadioDNS servers of the ARD
-# stations (checked 01.12.2026) and of the UK stations listed on
+# stations (checked 01.12.2026), of German private stations and of the UK
+# stations listed on
 # https://www.radiodns.uk/authorities (02.12.2026, the SRV records of their
 # authorities; the BBC is left out, its programmes need an agreement).
 KNOWN_HOSTS = tuple(f"de{a}.radiodns.ard.de:443" for a in
@@ -71,6 +72,15 @@ KNOWN_HOSTS = tuple(f"de{a}.radiodns.ard.de:443" for a in
     "radioplayer.marlowfm.co.uk:80",
     "selectradioapp.com:443",
     "media.funkycorner.it:443",
+) + (
+    # German private stations, found by their FM ids (02.12.2026); some only
+    # list their stations, streams and logos, without programmes
+    "www.antenne.de:80",                     # ANTENNE BAYERN and its web radios
+    "www.rockantenne.de:80",
+    "www.ffh.de:80",                         # HIT RADIO FFH
+    "www.planetradio.de:80",
+    "epg.die-neue-welle.de:80",
+    "c276.radioplayer.org:443",              # Radioplayer Deutschland
 )
 
 
@@ -222,8 +232,10 @@ def parse_si(data, host):
         names = [(c.text or "").strip() for c in svc
                  if _local(c.tag) in ("longName", "mediumName", "shortName") and (c.text or "").strip()]
         bearers = [b.get("id", "") for b in svc if _local(b.tag) == "bearer" and b.get("id")]
+        # a <multimedia> without type is a logo too (ANTENNE BAYERN gives none)
         logos = [m for m in svc.iter() if _local(m.tag) == "multimedia" and m.get("url")
-                 and (m.get("type") or "").startswith("logo")]
+                 and (m.get("type") or "logo").startswith("logo")
+                 and (m.get("mimeValue") or "image/").startswith("image/")]
         out.append(Service(host, rdns.get("fqdn"), rdns.get("serviceIdentifier"),
                            list(dict.fromkeys(names)), bearers, pick_logo(logos)))
     return out

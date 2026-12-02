@@ -87,6 +87,9 @@ def test_pick_logo():
                                mm(type="logo_unrestricted", url="s3000", width=3000, height=3000)]) == "s600"
     assert radiodns.pick_logo([mm(type="logo_colour_rectangle", url="r112")]) == "r112"
     assert radiodns.pick_logo([]) == ""
+    # ANTENNE BAYERN gives its logos no type
+    assert radiodns.pick_logo([mm(url="a32", width=32, height=32), mm(url="a600", width=600, height=600),
+                               mm(url="a320", width=320, height=240)]) == "a600"
     assert radiodns.download_logo("data:x") == ""
 
 
