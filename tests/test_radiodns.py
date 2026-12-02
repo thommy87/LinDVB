@@ -305,7 +305,7 @@ def test_tool_reads_servers_of_an_issue():
     assert tool.entries_of("x.example\n" * 50) == ["x.example"]
 
 
-def test_tool_add_and_check(tmp_path):
+def test_tool_add_and_check(tmp_path, monkeypatch):
     from datetime import date, timedelta
     tool = _tool()
     path = tmp_path / "list.json"
@@ -331,7 +331,7 @@ def test_tool_add_and_check(tmp_path):
     tool.save(doc, path)
     assert tool.load(path) == doc
 
-    tool.time.sleep = lambda s: None
+    monkeypatch.setattr(tool.time, "sleep", lambda s: None)   # no pause between tries
     alive.discard("old.example")
     tool.run_check(doc, today, get=get, lookup=lookup)
     assert doc["servers"][0]["failed_since"] == "2026-12-07"
