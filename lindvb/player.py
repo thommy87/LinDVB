@@ -2861,6 +2861,11 @@ class Player(GObject.Object):
             cur = text_cur
         return labels, cur
 
+    def has_subtitles(self):
+        """Subtitles other than closed captions are offered: text and DVB
+        subtitle streams, teletext subtitle pages, subtitle renditions."""
+        return any(kind != "cc" for kind, _key, _lab in self._subtitle_entries())
+
     def has_closed_captions(self):
         """The video of the current stream carries closed captions LinDVB
         offers (CEA-708, or CEA-608 alone)."""

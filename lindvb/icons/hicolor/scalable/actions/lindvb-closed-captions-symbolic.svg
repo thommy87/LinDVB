@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <!-- closed captions: "CC" in the frame of the subtitle symbol -->
+  <path fill="#222222" fill-rule="evenodd" d="M0.5 0.5h15v15h-15ZM1.7 1.7v12.6h12.6v-12.6Z"/>
+  <path fill="#222222" d="M7.65 5.47A2.75 3.3 0 1 0 7.65 10.53L6.78 9.49A1.40 1.95 0 1 1 6.78 6.51ZM12.87 5.47A2.75 3.3 0 1 0 12.87 10.53L12.00 9.49A1.40 1.95 0 1 1 12.00 6.51Z"/>
+</svg>

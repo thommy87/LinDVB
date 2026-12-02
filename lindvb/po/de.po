@@ -5072,6 +5072,10 @@ msgstr "Dienst {n}"
 msgid "Closed captions ({tag})"
 msgstr "Untertitel für Hörgeschädigte ({tag})"
 
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Untertitel für Hörgeschädigte"
+
 #: lindvb/player.py
 msgid "The subtitles of this stream hold the picture back, so they were switched off."
 msgstr "Die Untertitel dieses Streams halten das Bild an, darum wurden sie abgeschaltet."
