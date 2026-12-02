@@ -11,9 +11,10 @@ server of their own:
   * ``https://<host>/radiodns/spi/3.1/id/<fqdn>/<serviceIdentifier>/<YYYYMMDD>_PI.xml``
     is the programme of one station for one day.
 
-A server is found by the DNS SRV record ``_radiospi._tcp.<domain>``. For an
-internet radio there is no DAB or FM id to look up, so LinDVB asks the
-servers it knows (:data:`KNOWN_HOSTS`) and the domain of the channel's stream,
+A server is found by the DNS SRV record ``_radiospi._tcp.<domain>`` (or the
+older ``_radioepg._tcp.<domain>``). For an internet radio there is no DAB or
+FM id to look up, so LinDVB asks the server named by the domain of the
+channel's stream and the servers in the setting ``radiodns_hosts``,
 and matches a channel to a station by its stream address, else by name.
 No GTK: the app runs :func:`update` in a thread.
 """
@@ -41,48 +42,6 @@ LOGO_MAX_AGE = 7 * 24 * 3600
 SI_MAX_AGE = 24 * 3600                   # the service lists change rarely
 HOST_MAX_AGE = 7 * 24 * 3600             # SRV lookups of stream domains
 DAYS = 2                                 # today and tomorrow
-
-# SPI servers asked for every radio channel: the RadioDNS servers of the ARD
-# stations (checked 01.12.2026), of German private stations and of the UK
-# stations listed on
-# https://www.radiodns.uk/authorities (02.12.2026, the SRV records of their
-# authorities; the BBC is left out, its programmes need an agreement).
-KNOWN_HOSTS = tuple(f"de{a}.radiodns.ard.de:443" for a in
-                    ("br", "hr", "mdr", "ndr", "rb", "rbb", "sr", "swr", "wdr")) + (
-    "epg.aiir.net:80",                       # Aiir
-    "listenapi.planetradio.co.uk:80",        # Bauer Radio
-    "epg.betastream.net:80",                 # BetaStream
-    "spi.bristoldigitalradio.org:443",
-    "deanradio.co.uk:80",
-    "epg.atmosphere.radio:80",               # Four Frequency
-    "epg.musicradio.com:80",                 # Global
-    "spi.muxnet.uk:443",
-    "wireless.radiodns.metadata.radio:80",   # News Broadcasting
-    "outreachradio.uk:80",
-    "www.pbhr.org.uk:443",
-    "rdns.weloveradio.co.uk:443",
-    "rdns.radiobroadcast.co.uk:443",         # YorkMix
-    "bfbsuknetwork.bfbs.radiodns.radiomanager.io:80",
-    "epg.cambridge.radio:80",
-    "rdns.digris.net:80",
-    "hospitalradioplymouth.org.uk:443",
-    "mail.hellasradio.uk:443",
-    "rdns.pointblankradio.com:80",
-    "pumpradio.net:443",
-    "radioplayer.marlowfm.co.uk:80",
-    "selectradioapp.com:443",
-    "media.funkycorner.it:443",
-) + (
-    # German private stations, found by their FM ids (02.12.2026); some only
-    # list their stations, streams and logos, without programmes
-    "www.antenne.de:80",                     # ANTENNE BAYERN and its web radios
-    "www.rockantenne.de:80",
-    "www.ffh.de:80",                         # HIT RADIO FFH
-    "www.planetradio.de:80",
-    "epg.die-neue-welle.de:80",
-    "c276.radioplayer.org:443",              # Radioplayer Deutschland
-)
-
 
 @dataclass
 class Service:
@@ -411,12 +370,12 @@ def fetch(url, timeout=20):
         return r.read()
 
 
-def hosts_for(channels, cache, extra=(), lookup=srv, now=None):
-    """The SPI servers to ask: the known ones, *extra* (setting
-    ``radiodns_hosts``) and those of the stream domains of the radio channels."""
+def hosts_for(channels, cache, servers=(), lookup=srv, now=None):
+    """The SPI servers to ask: *servers* (setting ``radiodns_hosts``) and
+    those the stream domains of the radio channels name in DNS."""
     now = now or time.time()
     found = cache.setdefault("domains", {})
-    hosts = list(KNOWN_HOSTS) + [h if ":" in h else h + ":443" for h in extra if h]
+    hosts = [h if ":" in h else h + ":443" for h in servers if h]
     for c in channels:
         if not (getattr(c, "radio", False) and getattr(c, "is_iptv", False) and c.url):
             continue
@@ -467,14 +426,14 @@ def programmes(service, get=fetch, now=None, days=DAYS):
     return events
 
 
-def update(channels, cache, extra=(), get=fetch, lookup=srv, now=None, workers=4,
+def update(channels, cache, servers=(), get=fetch, lookup=srv, now=None, workers=4,
            logo_dir=None):
     """Match the radio *channels* and load their guides and logos.
 
     Returns ({channel.key: service}, {service.ident: [Event]},
     {service.ident: logo file}, errors)."""
     from concurrent.futures import ThreadPoolExecutor
-    hosts = hosts_for(channels, cache, extra, lookup, now)
+    hosts = hosts_for(channels, cache, servers, lookup, now)
     found, errors = services(hosts, cache, get, now)
     matched = match(channels, found)
     wanted = list({s.ident: s for s in matched.values()}.values())

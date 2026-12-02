@@ -10,6 +10,7 @@ import time
 
 from gi.repository import Gio, GLib, Gtk
 
+from ..config import DEFAULTS
 from ..epg import apply_timezone
 from ..epgmerge import DEFAULT_ORDER, SOURCE_LABELS, normalize_order
 from ..epgsources import DEFAULT_PROVIDER_FREQS, LANGUAGES, PROVIDER_TYPES
@@ -84,12 +85,16 @@ class EPGPrefs:
             _("Loads the programme of internet and DVB radio stations from the stations' own "
               "RadioDNS servers, refreshed every 6 hours. "
               "Matched stations also get the station's logo."))
-        self.radiodns_hosts = row(
-            g, _("More RadioDNS servers"),
-            Gtk.Entry(text=", ".join(s.get("radiodns_hosts") or []), hexpand=True,
-                      placeholder_text="spi.example.org"),
-            _("SPI servers of further stations, separated by commas (host or host:port). "
-              "The known servers and those named in the stations' DNS are asked anyway."))
+        self.radiodns_hosts = Gtk.TextView(monospace=True, hexpand=True,
+                                           wrap_mode=Gtk.WrapMode.NONE)
+        self.radiodns_hosts.get_buffer().set_text("\n".join(s.get("radiodns_hosts") or []))
+        hosts_sw = Gtk.ScrolledWindow(hexpand=True, min_content_height=110,
+                                      min_content_width=260)
+        hosts_sw.set_child(self.radiodns_hosts)
+        row(g, _("RadioDNS servers"), hosts_sw,
+            _("One per line (host:port, port 80 = http). Internet streams carry no FM or DAB "
+              "id to find their station's server by, so these servers are asked as well as "
+              "the one the stream's domain names in DNS. Empty: the default list."))
 
         page.append(Gtk.Label(label=_("MediaHighway / Freesat frequencies"), xalign=0,
                               css_classes=["lv-section-title"], margin_top=4))
@@ -172,8 +177,10 @@ class EPGPrefs:
         s["epg_tz_offset"] = int(self.tz_spin.get_value())
         s["epg_provider_freqs"] = self.entries
         s["radiodns"] = self.radiodns_sw.get_active()
-        s["radiodns_hosts"] = [h.strip() for h in self.radiodns_hosts.get_text().replace(";", ",").split(",")
-                               if h.strip()]
+        buf = self.radiodns_hosts.get_buffer()
+        text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
+        hosts = [h.strip() for h in text.replace(",", "\n").replace(";", "\n").split() if h.strip()]
+        s["radiodns_hosts"] = list(dict.fromkeys(hosts)) or list(DEFAULTS["radiodns_hosts"])
         self.priority.save(s)
 
     def apply(self, s):

@@ -148,8 +148,9 @@ def test_dns_srv():
     assert radiodns.spi_host("x.de", lambda n: []) == ""
     assert radiodns.spi_host("x.de", lambda n: [(0, 1, 80, "epg.x.de")] if "epg" in n else []) == \
         "epg.x.de:80"
-    assert len(set(radiodns.KNOWN_HOSTS)) == len(radiodns.KNOWN_HOSTS)
-    assert all(h.rsplit(":", 1)[1] in ("80", "443") for h in radiodns.KNOWN_HOSTS)
+    from lindvb.config import DEFAULTS
+    hosts = DEFAULTS["radiodns_hosts"]
+    assert len(set(hosts)) == len(hosts) and all(h.rsplit(":", 1)[1] in ("80", "443") for h in hosts)
 
 
 def test_stream_domains():
@@ -182,19 +183,20 @@ def test_update_uses_and_fills_the_cache(tmp_path):
                     url="https://dispatcher.rndfnk.com/br/br3/live/mp3/mid")
     cache = {}
     now = int(time.time())
-    matched, guides, logos, errors = radiodns.update([radio], cache, get=get, lookup=lookup, now=now,
-                                                     logo_dir=tmp_path)
+    servers = [HOST, "dead.example:80"]
+    matched, guides, logos, errors = radiodns.update([radio], cache, servers, get=get, lookup=lookup,
+                                                     now=now, logo_dir=tmp_path)
     ident = matched[radio.key].ident
     assert list(guides) == [ident] and len(guides[ident]) == 4      # 2 programmes, 2 days
     assert open(logos[ident], "rb").read() == b"\x89PNG logo"
-    assert len(errors) == len(radiodns.KNOWN_HOSTS) - 1
+    assert errors == ["dead.example:80: 404"]
     assert lookups == ["_radiospi._tcp.dispatcher.rndfnk.com", "_radioepg._tcp.dispatcher.rndfnk.com",
                        "_radiospi._tcp.rndfnk.com", "_radioepg._tcp.rndfnk.com"]
     si_calls = sum(u.endswith("SI.xml") for u in calls)
     # a second run within a day: the lists and lookups come from the cache
     calls.clear()
     lookups.clear()
-    radiodns.update([radio], cache, get=get, lookup=lookup, now=now + 3600, logo_dir=tmp_path)
+    radiodns.update([radio], cache, servers, get=get, lookup=lookup, now=now + 3600, logo_dir=tmp_path)
     assert not lookups
     assert not any(u.endswith(".png") for u in calls)               # the logo is kept a week
     assert sum(u.endswith("SI.xml") for u in calls) == si_calls - 1   # only the failed ones again

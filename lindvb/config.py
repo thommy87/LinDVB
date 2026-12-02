@@ -355,12 +355,54 @@ DEFAULTS = {
     # guide servers (now/next and 7 days ahead, refreshed every 6 hours).
     "dvbi_guide": True,
     "dvbi_guide_last": 0,
-    # Load the programme guide of radio stations from their RadioDNS SPI
-    # servers (lindvb.radiodns), every 6 hours. radiodns_hosts: more SPI
-    # servers ("host" or "host:port") besides the known ones.
+    # Load the programme guide and logos of radio stations from their
+    # RadioDNS SPI servers (lindvb.radiodns), every 6 hours. Besides the
+    # server the domain of a station's stream names in DNS, the servers of
+    # radiodns_hosts ("host:port", 80 = http) are asked: an internet stream
+    # has no FM or DAB id to look its server up by. The defaults were found by
+    # the FM ids of German stations and the list on radiodns.uk (02.12.2026).
     "radiodns": True,
     "radiodns_last": 0,
-    "radiodns_hosts": [],
+    "radiodns_hosts": [
+        "debr.radiodns.ard.de:443",
+        "dehr.radiodns.ard.de:443",
+        "demdr.radiodns.ard.de:443",
+        "dendr.radiodns.ard.de:443",
+        "derb.radiodns.ard.de:443",
+        "derbb.radiodns.ard.de:443",
+        "desr.radiodns.ard.de:443",
+        "deswr.radiodns.ard.de:443",
+        "dewdr.radiodns.ard.de:443",
+        "epg.aiir.net:80",
+        "listenapi.planetradio.co.uk:80",
+        "epg.betastream.net:80",
+        "spi.bristoldigitalradio.org:443",
+        "deanradio.co.uk:80",
+        "epg.atmosphere.radio:80",
+        "epg.musicradio.com:80",
+        "spi.muxnet.uk:443",
+        "wireless.radiodns.metadata.radio:80",
+        "outreachradio.uk:80",
+        "www.pbhr.org.uk:443",
+        "rdns.weloveradio.co.uk:443",
+        "rdns.radiobroadcast.co.uk:443",
+        "bfbsuknetwork.bfbs.radiodns.radiomanager.io:80",
+        "epg.cambridge.radio:80",
+        "rdns.digris.net:80",
+        "hospitalradioplymouth.org.uk:443",
+        "mail.hellasradio.uk:443",
+        "rdns.pointblankradio.com:80",
+        "pumpradio.net:443",
+        "radioplayer.marlowfm.co.uk:80",
+        "selectradioapp.com:443",
+        "media.funkycorner.it:443",
+        "www.antenne.de:80",
+        "www.rockantenne.de:80",
+        "www.ffh.de:80",
+        "www.planetradio.de:80",
+        "epg.die-neue-welle.de:80",
+        "c276.radioplayer.org:443",
+    ],
     # Tune satellite instances straight from the service list (frequency,
     # polarisation, symbol rate) when they are not in the channel list.
     # Used only when the channel list has satellite channels (a dish).

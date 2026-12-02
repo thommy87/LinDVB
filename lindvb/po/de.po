@@ -5909,12 +5909,12 @@ msgid "Loads the programme of internet and DVB radio stations from the stations'
 msgstr "Lädt das Programm von Internet- und DVB-Radiosendern von den RadioDNS-Servern der Sender selbst, alle 6 Stunden neu. Erkannte Sender bekommen auch ihr Senderlogo."
 
 #: lindvb/ui/epgsettings.py
-msgid "More RadioDNS servers"
-msgstr "Weitere RadioDNS-Server"
+msgid "RadioDNS servers"
+msgstr "RadioDNS-Server"
 
 #: lindvb/ui/epgsettings.py
-msgid "SPI servers of further stations, separated by commas (host or host:port). The known servers and those named in the stations' DNS are asked anyway."
-msgstr "SPI-Server weiterer Sender, durch Kommas getrennt (Host oder Host:Port). Die bekannten Server und die im DNS der Sender genannten werden ohnehin gefragt."
+msgid "One per line (host:port, port 80 = http). Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the one the stream's domain names in DNS. Empty: the default list."
+msgstr "Einer pro Zeile (Host:Port, Port 80 = http). Internetstreams haben keine UKW- oder DAB-Kennung, über die sich der Server ihres Senders finden ließe. Deshalb werden diese Server gefragt, zusätzlich zu dem, den die Domain des Streams im DNS nennt. Leer: die Standardliste."
 
 #: lindvb/app.py
 msgid "RadioDNS: {n} programmes for {m} radio stations"

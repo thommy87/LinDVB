@@ -491,12 +491,12 @@ class LinDVBApp(Gtk.Application):
             return False
         self._radiodns_busy = True
         self.settings["radiodns_last"] = time.time()
-        extra = list(self.settings.get("radiodns_hosts") or [])
+        servers = list(self.settings.get("radiodns_hosts") or [])
 
         def work():
             cache = radiodns.load_cache()
             try:
-                result = radiodns.update(radios, cache, extra)
+                result = radiodns.update(radios, cache, servers)
             except Exception as e:  # DNS, network and XML errors end in the status bar
                 result = ({}, {}, {}, [str(e) or type(e).__name__])
             try:
