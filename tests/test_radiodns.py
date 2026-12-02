@@ -143,6 +143,10 @@ def test_dns_srv():
     assert radiodns.parse_srv(data, qid + 1 & 0xFFFF) == []        # not our answer
     assert radiodns.spi_host("x.de", lambda n: [(0, 1, 443, "spi.x.de")]) == "spi.x.de:443"
     assert radiodns.spi_host("x.de", lambda n: []) == ""
+    assert radiodns.spi_host("x.de", lambda n: [(0, 1, 80, "epg.x.de")] if "epg" in n else []) == \
+        "epg.x.de:80"
+    assert len(set(radiodns.KNOWN_HOSTS)) == len(radiodns.KNOWN_HOSTS)
+    assert all(h.rsplit(":", 1)[1] in ("80", "443") for h in radiodns.KNOWN_HOSTS)
 
 
 def test_stream_domains():
@@ -181,7 +185,8 @@ def test_update_uses_and_fills_the_cache(tmp_path):
     assert list(guides) == [ident] and len(guides[ident]) == 4      # 2 programmes, 2 days
     assert open(logos[ident], "rb").read() == b"\x89PNG logo"
     assert len(errors) == len(radiodns.KNOWN_HOSTS) - 1
-    assert lookups == ["_radiospi._tcp.dispatcher.rndfnk.com", "_radiospi._tcp.rndfnk.com"]
+    assert lookups == ["_radiospi._tcp.dispatcher.rndfnk.com", "_radioepg._tcp.dispatcher.rndfnk.com",
+                       "_radiospi._tcp.rndfnk.com", "_radioepg._tcp.rndfnk.com"]
     si_calls = sum(u.endswith("SI.xml") for u in calls)
     # a second run within a day: the lists and lookups come from the cache
     calls.clear()

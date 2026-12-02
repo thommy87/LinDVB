@@ -13,7 +13,7 @@ server of their own:
 
 A server is found by the DNS SRV record ``_radiospi._tcp.<domain>``. For an
 internet radio there is no DAB or FM id to look up, so LinDVB asks the
-servers it knows (the ARD stations) and the domain of the channel's stream,
+servers it knows (:data:`KNOWN_HOSTS`) and the domain of the channel's stream,
 and matches a channel to a station by its stream address, else by name.
 No GTK: the app runs :func:`update` in a thread.
 """
@@ -42,10 +42,36 @@ SI_MAX_AGE = 24 * 3600                   # the service lists change rarely
 HOST_MAX_AGE = 7 * 24 * 3600             # SRV lookups of stream domains
 DAYS = 2                                 # today and tomorrow
 
-# SPI servers known to answer without an agreement (checked 01.12.2026):
-# the RadioDNS servers of the ARD stations
+# SPI servers asked for every radio channel: the RadioDNS servers of the ARD
+# stations (checked 01.12.2026) and of the UK stations listed on
+# https://www.radiodns.uk/authorities (02.12.2026, the SRV records of their
+# authorities; the BBC is left out, its programmes need an agreement).
 KNOWN_HOSTS = tuple(f"de{a}.radiodns.ard.de:443" for a in
-                    ("br", "hr", "mdr", "ndr", "rb", "rbb", "sr", "swr", "wdr"))
+                    ("br", "hr", "mdr", "ndr", "rb", "rbb", "sr", "swr", "wdr")) + (
+    "epg.aiir.net:80",                       # Aiir
+    "listenapi.planetradio.co.uk:80",        # Bauer Radio
+    "epg.betastream.net:80",                 # BetaStream
+    "spi.bristoldigitalradio.org:443",
+    "deanradio.co.uk:80",
+    "epg.atmosphere.radio:80",               # Four Frequency
+    "epg.musicradio.com:80",                 # Global
+    "spi.muxnet.uk:443",
+    "wireless.radiodns.metadata.radio:80",   # News Broadcasting
+    "outreachradio.uk:80",
+    "www.pbhr.org.uk:443",
+    "rdns.weloveradio.co.uk:443",
+    "rdns.radiobroadcast.co.uk:443",         # YorkMix
+    "bfbsuknetwork.bfbs.radiodns.radiomanager.io:80",
+    "epg.cambridge.radio:80",
+    "rdns.digris.net:80",
+    "hospitalradioplymouth.org.uk:443",
+    "mail.hellasradio.uk:443",
+    "rdns.pointblankradio.com:80",
+    "pumpradio.net:443",
+    "radioplayer.marlowfm.co.uk:80",
+    "selectradioapp.com:443",
+    "media.funkycorner.it:443",
+)
 
 
 @dataclass
@@ -146,10 +172,12 @@ def srv(name, timeout=3.0):
 
 
 def spi_host(domain, lookup=srv):
-    """"host:port" of the SPI server of *domain*, or ""."""
-    for _prio, _w, port, target in lookup("_radiospi._tcp." + domain):
-        if target:
-            return f"{target}:{port}"
+    """"host:port" of the SPI server of *domain* (or of its older RadioEPG
+    server, which serves the same files), or ""."""
+    for service in ("_radiospi._tcp.", "_radioepg._tcp."):
+        for _prio, _w, port, target in lookup(service + domain):
+            if target:
+                return f"{target}:{port}"
     return ""
 
 
@@ -389,22 +417,29 @@ def hosts_for(channels, cache, extra=(), lookup=srv, now=None):
     return list(dict.fromkeys(hosts))
 
 
-def services(hosts, cache, get=fetch, now=None):
+def services(hosts, cache, get=fetch, now=None, workers=8):
     """The stations of all *hosts*, from the cache while it is fresh."""
+    from concurrent.futures import ThreadPoolExecutor
     now = now or time.time()
     lists = cache.setdefault("si", {})
-    out, errors = [], []
+    stale = [h for h in hosts if now - lists.get(h, {}).get("date", 0) > SI_MAX_AGE]
+
+    def load(host):
+        try:
+            return host, [vars(s) for s in parse_si(get(si_url(host)), host)], ""
+        except Exception as e:  # network and XML errors: keep the old list a while
+            return host, None, f"{host}: {e}"
+
+    errors = []
+    with ThreadPoolExecutor(workers) as pool:
+        for host, found, error in pool.map(load, stale):
+            if found is not None:
+                lists[host] = {"date": now, "services": found}
+            else:
+                errors.append(error)
+    out = []
     for host in hosts:
-        entry = lists.get(host)
-        if not entry or now - entry.get("date", 0) > SI_MAX_AGE:
-            try:
-                found = [vars(s) for s in parse_si(get(si_url(host)), host)]
-                entry = lists[host] = {"date": now, "services": found}
-            except Exception as e:  # network and XML errors: keep the old list a while
-                errors.append(f"{host}: {e}")
-                if not entry:
-                    continue
-        out += [Service(**s) for s in entry.get("services", [])]
+        out += [Service(**s) for s in lists.get(host, {}).get("services", [])]
     return out, errors
 
 
