@@ -11,9 +11,10 @@ server of their own:
   * ``https://<host>/radiodns/spi/3.1/id/<fqdn>/<serviceIdentifier>/<YYYYMMDD>_PI.xml``
     is the programme of one station for one day.
 
-A server is found by the DNS SRV record ``_radiospi._tcp.<domain>``. For an
-internet radio there is no DAB or FM id to look up, so LinDVB asks the
-servers it knows (the ARD stations) and the domain of the channel's stream,
+A server is found by the DNS SRV record ``_radiospi._tcp.<domain>`` (or the
+older ``_radioepg._tcp.<domain>``). For an internet radio there is no DAB or
+FM id to look up, so LinDVB asks the server named by the domain of the
+channel's stream and the servers in the setting ``radiodns_hosts``,
 and matches a channel to a station by its stream address, else by name.
 No GTK: the app runs :func:`update` in a thread.
 """
@@ -41,12 +42,6 @@ LOGO_MAX_AGE = 7 * 24 * 3600
 SI_MAX_AGE = 24 * 3600                   # the service lists change rarely
 HOST_MAX_AGE = 7 * 24 * 3600             # SRV lookups of stream domains
 DAYS = 2                                 # today and tomorrow
-
-# SPI servers known to answer without an agreement (checked 01.12.2026):
-# the RadioDNS servers of the ARD stations
-KNOWN_HOSTS = tuple(f"de{a}.radiodns.ard.de:443" for a in
-                    ("br", "hr", "mdr", "ndr", "rb", "rbb", "sr", "swr", "wdr"))
-
 
 @dataclass
 class Service:
@@ -146,10 +141,12 @@ def srv(name, timeout=3.0):
 
 
 def spi_host(domain, lookup=srv):
-    """"host:port" of the SPI server of *domain*, or ""."""
-    for _prio, _w, port, target in lookup("_radiospi._tcp." + domain):
-        if target:
-            return f"{target}:{port}"
+    """"host:port" of the SPI server of *domain* (or of its older RadioEPG
+    server, which serves the same files), or ""."""
+    for service in ("_radiospi._tcp.", "_radioepg._tcp."):
+        for _prio, _w, port, target in lookup(service + domain):
+            if target:
+                return f"{target}:{port}"
     return ""
 
 
@@ -194,8 +191,10 @@ def parse_si(data, host):
         names = [(c.text or "").strip() for c in svc
                  if _local(c.tag) in ("longName", "mediumName", "shortName") and (c.text or "").strip()]
         bearers = [b.get("id", "") for b in svc if _local(b.tag) == "bearer" and b.get("id")]
+        # a <multimedia> without type is a logo too (ANTENNE BAYERN gives none)
         logos = [m for m in svc.iter() if _local(m.tag) == "multimedia" and m.get("url")
-                 and (m.get("type") or "").startswith("logo")]
+                 and (m.get("type") or "logo").startswith("logo")
+                 and (m.get("mimeValue") or "image/").startswith("image/")]
         out.append(Service(host, rdns.get("fqdn"), rdns.get("serviceIdentifier"),
                            list(dict.fromkeys(names)), bearers, pick_logo(logos)))
     return out
@@ -371,40 +370,55 @@ def fetch(url, timeout=20):
         return r.read()
 
 
-def hosts_for(channels, cache, extra=(), lookup=srv, now=None):
-    """The SPI servers to ask: the known ones, *extra* (setting
-    ``radiodns_hosts``) and those of the stream domains of the radio channels."""
+def hosts_for(channels, cache, servers=(), lookup=srv, now=None):
+    """The SPI servers to ask: *servers* (setting ``radiodns_hosts``) and
+    those the stream domains of the radio channels name in DNS."""
     now = now or time.time()
     found = cache.setdefault("domains", {})
-    hosts = list(KNOWN_HOSTS) + [h if ":" in h else h + ":443" for h in extra if h]
+
+    def lookup_domain(d):
+        entry = found.get(d)
+        if not entry or now - entry.get("date", 0) > HOST_MAX_AGE:
+            entry = found[d] = {"host": spi_host(d, lookup), "date": now}
+        return entry["host"]
+
+    # "host:port" is an SPI server; a name without a port is a RadioDNS
+    # authority (as the lists of radiodns.uk or recnet.com name them), whose
+    # server DNS names, else the name itself over http
+    hosts = [h if ":" in h else (lookup_domain(h) or h + ":80") for h in servers if h]
     for c in channels:
         if not (getattr(c, "radio", False) and getattr(c, "is_iptv", False) and c.url):
             continue
         for d in stream_domains(c.url):
-            entry = found.get(d)
-            if not entry or now - entry.get("date", 0) > HOST_MAX_AGE:
-                entry = found[d] = {"host": spi_host(d, lookup), "date": now}
-            if entry["host"]:
-                hosts.append(entry["host"])
+            host = lookup_domain(d)
+            if host:
+                hosts.append(host)
     return list(dict.fromkeys(hosts))
 
 
-def services(hosts, cache, get=fetch, now=None):
+def services(hosts, cache, get=fetch, now=None, workers=8):
     """The stations of all *hosts*, from the cache while it is fresh."""
+    from concurrent.futures import ThreadPoolExecutor
     now = now or time.time()
     lists = cache.setdefault("si", {})
-    out, errors = [], []
+    stale = [h for h in hosts if now - lists.get(h, {}).get("date", 0) > SI_MAX_AGE]
+
+    def load(host):
+        try:
+            return host, [vars(s) for s in parse_si(get(si_url(host)), host)], ""
+        except Exception as e:  # network and XML errors: keep the old list a while
+            return host, None, f"{host}: {e}"
+
+    errors = []
+    with ThreadPoolExecutor(workers) as pool:
+        for host, found, error in pool.map(load, stale):
+            if found is not None:
+                lists[host] = {"date": now, "services": found}
+            else:
+                errors.append(error)
+    out = []
     for host in hosts:
-        entry = lists.get(host)
-        if not entry or now - entry.get("date", 0) > SI_MAX_AGE:
-            try:
-                found = [vars(s) for s in parse_si(get(si_url(host)), host)]
-                entry = lists[host] = {"date": now, "services": found}
-            except Exception as e:  # network and XML errors: keep the old list a while
-                errors.append(f"{host}: {e}")
-                if not entry:
-                    continue
-        out += [Service(**s) for s in entry.get("services", [])]
+        out += [Service(**s) for s in lists.get(host, {}).get("services", [])]
     return out, errors
 
 
@@ -420,14 +434,14 @@ def programmes(service, get=fetch, now=None, days=DAYS):
     return events
 
 
-def update(channels, cache, extra=(), get=fetch, lookup=srv, now=None, workers=4,
+def update(channels, cache, servers=(), get=fetch, lookup=srv, now=None, workers=4,
            logo_dir=None):
     """Match the radio *channels* and load their guides and logos.
 
     Returns ({channel.key: service}, {service.ident: [Event]},
     {service.ident: logo file}, errors)."""
     from concurrent.futures import ThreadPoolExecutor
-    hosts = hosts_for(channels, cache, extra, lookup, now)
+    hosts = hosts_for(channels, cache, servers, lookup, now)
     found, errors = services(hosts, cache, get, now)
     matched = match(channels, found)
     wanted = list({s.ident: s for s in matched.values()}.values())

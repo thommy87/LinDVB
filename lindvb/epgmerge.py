@@ -20,7 +20,8 @@ Automatic priority (the default):
      guide, then DVB-I, RadioDNS, XMLTV): the signal is the first to know when a
      programme runs late or the schedule changes.
   2. Further ahead the most complete source wins: the one reaching the most
-     days ahead, weighted by how many programmes have a description.
+     days ahead, weighted by how many programmes have a description. The
+     RadioDNS guide of a radio station never goes before its broadcast EIT.
   3. Gaps are filled from the other sources, and programmes of the winning
      source without description, genre, year etc. take them from the same
      programme in another source.
@@ -89,9 +90,17 @@ def completeness(events, now):
     return round(days * (1 + detail) * 2) / 2
 
 
+# Sources that never go before the broadcast's own guide, however complete:
+# a radio station's EIT over DVB beats its RadioDNS programme (Alex, 02.12.2026).
+AFTER_BROADCAST = ("spi",)
+
+
 def auto_order(buckets, now):
-    """Sources by completeness, ties in the default order."""
-    return sorted(buckets, key=lambda s: (-completeness(buckets[s], now),
+    """Sources by completeness, ties in the default order; RadioDNS after the
+    broadcast guide whenever there is one."""
+    broadcast = any(buckets.get(s) for s in BROADCAST)
+    return sorted(buckets, key=lambda s: (broadcast and s in AFTER_BROADCAST,
+                                          -completeness(buckets[s], now),
                                           DEFAULT_ORDER.index(s) if s in DEFAULT_ORDER else 99))
 
 

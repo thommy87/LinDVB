@@ -87,6 +87,9 @@ def test_pick_logo():
                                mm(type="logo_unrestricted", url="s3000", width=3000, height=3000)]) == "s600"
     assert radiodns.pick_logo([mm(type="logo_colour_rectangle", url="r112")]) == "r112"
     assert radiodns.pick_logo([]) == ""
+    # ANTENNE BAYERN gives its logos no type
+    assert radiodns.pick_logo([mm(url="a32", width=32, height=32), mm(url="a600", width=600, height=600),
+                               mm(url="a320", width=320, height=240)]) == "a600"
     assert radiodns.download_logo("data:x") == ""
 
 
@@ -143,6 +146,22 @@ def test_dns_srv():
     assert radiodns.parse_srv(data, qid + 1 & 0xFFFF) == []        # not our answer
     assert radiodns.spi_host("x.de", lambda n: [(0, 1, 443, "spi.x.de")]) == "spi.x.de:443"
     assert radiodns.spi_host("x.de", lambda n: []) == ""
+    assert radiodns.spi_host("x.de", lambda n: [(0, 1, 80, "epg.x.de")] if "epg" in n else []) == \
+        "epg.x.de:80"
+    from lindvb.config import DEFAULTS
+    hosts = DEFAULTS["radiodns_hosts"]
+    assert len(set(hosts)) == len(hosts)
+    assert all(h.rsplit(":", 1)[1] in ("80", "443") for h in hosts if ":" in h)
+
+
+def test_servers_by_name_are_looked_up():
+    def lookup(name):
+        return [(0, 1, 443, "spi.example.org")] if name == "_radiospi._tcp.rdns.example.org" else []
+    cache = {}
+    hosts = radiodns.hosts_for([], cache, ["a.example:443", "rdns.example.org", "epg.other.org"],
+                               lookup=lookup, now=1000)
+    assert hosts == ["a.example:443", "spi.example.org:443", "epg.other.org:80"]
+    assert cache["domains"]["rdns.example.org"]["host"] == "spi.example.org:443"
 
 
 def test_stream_domains():
@@ -175,18 +194,20 @@ def test_update_uses_and_fills_the_cache(tmp_path):
                     url="https://dispatcher.rndfnk.com/br/br3/live/mp3/mid")
     cache = {}
     now = int(time.time())
-    matched, guides, logos, errors = radiodns.update([radio], cache, get=get, lookup=lookup, now=now,
-                                                     logo_dir=tmp_path)
+    servers = [HOST, "dead.example:80"]
+    matched, guides, logos, errors = radiodns.update([radio], cache, servers, get=get, lookup=lookup,
+                                                     now=now, logo_dir=tmp_path)
     ident = matched[radio.key].ident
     assert list(guides) == [ident] and len(guides[ident]) == 4      # 2 programmes, 2 days
     assert open(logos[ident], "rb").read() == b"\x89PNG logo"
-    assert len(errors) == len(radiodns.KNOWN_HOSTS) - 1
-    assert lookups == ["_radiospi._tcp.dispatcher.rndfnk.com", "_radiospi._tcp.rndfnk.com"]
+    assert errors == ["dead.example:80: 404"]
+    assert lookups == ["_radiospi._tcp.dispatcher.rndfnk.com", "_radioepg._tcp.dispatcher.rndfnk.com",
+                       "_radiospi._tcp.rndfnk.com", "_radioepg._tcp.rndfnk.com"]
     si_calls = sum(u.endswith("SI.xml") for u in calls)
     # a second run within a day: the lists and lookups come from the cache
     calls.clear()
     lookups.clear()
-    radiodns.update([radio], cache, get=get, lookup=lookup, now=now + 3600, logo_dir=tmp_path)
+    radiodns.update([radio], cache, servers, get=get, lookup=lookup, now=now + 3600, logo_dir=tmp_path)
     assert not lookups
     assert not any(u.endswith(".png") for u in calls)               # the logo is kept a week
     assert sum(u.endswith("SI.xml") for u in calls) == si_calls - 1   # only the failed ones again
