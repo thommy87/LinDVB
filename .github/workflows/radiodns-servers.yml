@@ -12,7 +12,7 @@ name: RadioDNS servers
 #
 # The list is committed straight to main with the workflow token (pushes
 # with it start no other workflows, so no packages are built). The issue text
-# is passed to the script as a file and only searched for host names.
+# is passed to the script on stdin and only searched for host names.
 on:
   schedule:
     - cron: "41 3 * * 1"         # Mondays, 03:41 UTC
@@ -20,9 +20,7 @@ on:
     types: [opened, edited, reopened]
   workflow_dispatch:
 
-permissions:
-  contents: write
-  issues: write
+permissions: {}               # each job asks for what it needs
 
 concurrency:
   group: radiodns-servers      # one change of the list at a time
@@ -31,12 +29,14 @@ concurrency:
 jobs:
   check:
     if: github.event_name != 'issues'
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Check every server
-        run: python3 tools/radiodns_servers.py check --report "$RUNNER_TEMP/report.md"
+        run: python3 tools/radiodns_servers.py check > "$RUNNER_TEMP/report.md"
       - name: Commit the list
         run: |
           cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
@@ -52,6 +52,9 @@ jobs:
 
   add:
     if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'RadioDNS server') && github.event.issue.state == 'open'
+    permissions:
+      contents: write
+      issues: write
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -61,9 +64,8 @@ jobs:
           BODY: ${{ github.event.issue.body }}
           ISSUE: ${{ github.event.issue.number }}
         run: |
-          printf '%s' "$BODY" > "$RUNNER_TEMP/body.txt"
-          python3 tools/radiodns_servers.py add "$RUNNER_TEMP/body.txt" --issue "$ISSUE" \
-            --report "$RUNNER_TEMP/report.md"
+          printf '%s' "$BODY" | python3 tools/radiodns_servers.py add --issue "$ISSUE" \
+            > "$RUNNER_TEMP/report.md"
       - name: Commit the list
         env:
           ISSUE: ${{ github.event.issue.number }}

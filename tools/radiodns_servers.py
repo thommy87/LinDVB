@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Keep the community list of RadioDNS servers (lindvb/radiodns-servers.json).
 
-    python3 tools/radiodns_servers.py check [--report FILE]
-    python3 tools/radiodns_servers.py add ISSUE_BODY_FILE [--issue N] [--report FILE]
+    python3 tools/radiodns_servers.py check > report.md
+    python3 tools/radiodns_servers.py add [--issue N] < issue-body.txt > report.md
 
 ``check`` asks every server for its service list (SI.xml). A server that does
 not answer with at least one station gets ``failed_since``; one that has
@@ -15,7 +15,7 @@ nothing is removed then.
 community", the form .github/ISSUE_TEMPLATE/radiodns-server.yml), checks
 each the same way and adds those that answer with stations.
 
-Both write a Markdown report (for the job summary and the issue comment).
+Both write a Markdown report to stdout (for the job summary and the issue comment).
 The workflow .github/workflows/radiodns-servers.yml runs them and commits
 the list when it changed. The text of an issue is only searched for host
 names; nothing in it is run.
@@ -95,7 +95,7 @@ def entries_of(text):
     """The server entries in the text of an issue: host names, "host:port" and
     SI.xml addresses, lowercase, at most MAX_PER_ISSUE."""
     # an issue from the form: only the answer under "### Servers"
-    section = re.search(r"^###\s*Servers\s*$(.*?)(?=^###\s|\Z)", text or "", re.M | re.S)
+    section = re.search(r"^###\s*Servers\s*$(.*?)(?=(?:^###\s)|\Z)", text or "", re.M | re.S)
     if section:
         text = section.group(1)
     out = []
@@ -190,25 +190,20 @@ def run_add(doc, text, today, issue=None, get=fetch, lookup=radiodns.srv):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    c = sub.add_parser("check")
-    c.add_argument("--report")
+    sub.add_parser("check")
     a = sub.add_parser("add")
-    a.add_argument("body")
     a.add_argument("--issue", type=int)
-    a.add_argument("--report")
-    for p in (c, a):
-        p.add_argument("--list", default=str(LIST))
     args = ap.parse_args(argv)
-    doc = load(args.list)
+    # no paths from the command line: the list is always LIST, the issue
+    # text comes from stdin and the report goes to stdout
+    doc = load()
     today = date.today()
     if args.cmd == "check":
         report = run_check(doc, today)
     else:
-        report, _n = run_add(doc, Path(args.body).read_text(errors="replace"), today, args.issue)
-    save(doc, args.list)
-    print(report)
-    if args.report:
-        Path(args.report).write_text(report)
+        report, _n = run_add(doc, sys.stdin.read(), today, args.issue)
+    save(doc)
+    sys.stdout.write(report)
     return 0
 
 
