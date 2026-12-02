@@ -359,8 +359,10 @@ DEFAULTS = {
     # RadioDNS SPI servers (lindvb.radiodns), every 6 hours. Besides the
     # server the domain of a station's stream names in DNS, the servers of
     # radiodns_hosts ("host:port", 80 = http) are asked: an internet stream
-    # has no FM or DAB id to look its server up by. The defaults were found by
-    # the FM ids of German stations and the list on radiodns.uk (02.12.2026).
+    # has no FM or DAB id to look its server up by. A name without a port is
+    # a RadioDNS authority whose server is looked up in DNS. The defaults were
+    # found by the FM ids of German stations and the lists of radiodns.uk and
+    # recnet.com (02.12.2026).
     "radiodns": True,
     "radiodns_last": 0,
     "radiodns_hosts": [
@@ -402,6 +404,16 @@ DEFAULTS = {
         "www.planetradio.de:80",
         "epg.die-neue-welle.de:80",
         "c276.radioplayer.org:443",
+        # the larger US providers on recnet.com/radiodns-epg (02.12.2026),
+        # by name: their server is looked up in DNS
+        "epg.iheart.com",
+        "radiodns.emfeng.com",
+        "radiodns.prss.org",
+        "radiodns.hubbardradio.com",
+        "vcy_america.radiodns.metadata.radio",
+        "pub.lkradio.net",
+        "rdns.mylpfm.com",
+        "www.radiopeople.com",
     ],
     # Tune satellite instances straight from the service list (frequency,
     # polarisation, symbol rate) when they are not in the channel list.

@@ -150,7 +150,18 @@ def test_dns_srv():
         "epg.x.de:80"
     from lindvb.config import DEFAULTS
     hosts = DEFAULTS["radiodns_hosts"]
-    assert len(set(hosts)) == len(hosts) and all(h.rsplit(":", 1)[1] in ("80", "443") for h in hosts)
+    assert len(set(hosts)) == len(hosts)
+    assert all(h.rsplit(":", 1)[1] in ("80", "443") for h in hosts if ":" in h)
+
+
+def test_servers_by_name_are_looked_up():
+    def lookup(name):
+        return [(0, 1, 443, "spi.example.org")] if name == "_radiospi._tcp.rdns.example.org" else []
+    cache = {}
+    hosts = radiodns.hosts_for([], cache, ["a.example:443", "rdns.example.org", "epg.other.org"],
+                               lookup=lookup, now=1000)
+    assert hosts == ["a.example:443", "spi.example.org:443", "epg.other.org:80"]
+    assert cache["domains"]["rdns.example.org"]["host"] == "spi.example.org:443"
 
 
 def test_stream_domains():

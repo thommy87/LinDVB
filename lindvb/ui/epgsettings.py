@@ -92,9 +92,10 @@ class EPGPrefs:
                                       min_content_width=260)
         hosts_sw.set_child(self.radiodns_hosts)
         row(g, _("RadioDNS servers"), hosts_sw,
-            _("One per line (host:port, port 80 = http). Internet streams carry no FM or DAB "
-              "id to find their station's server by, so these servers are asked as well as "
-              "the one the stream's domain names in DNS. Empty: the default list."))
+            _("One per line: a server as host:port (port 80 = http), or the name of a "
+              "RadioDNS provider, whose server is looked up in DNS. Internet streams carry no "
+              "FM or DAB id to find their station's server by, so these servers are asked as "
+              "well as the one the stream's domain names in DNS. Empty: the default list."))
 
         page.append(Gtk.Label(label=_("MediaHighway / Freesat frequencies"), xalign=0,
                               css_classes=["lv-section-title"], margin_top=4))

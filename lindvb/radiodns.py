@@ -375,16 +375,24 @@ def hosts_for(channels, cache, servers=(), lookup=srv, now=None):
     those the stream domains of the radio channels name in DNS."""
     now = now or time.time()
     found = cache.setdefault("domains", {})
-    hosts = [h if ":" in h else h + ":443" for h in servers if h]
+
+    def lookup_domain(d):
+        entry = found.get(d)
+        if not entry or now - entry.get("date", 0) > HOST_MAX_AGE:
+            entry = found[d] = {"host": spi_host(d, lookup), "date": now}
+        return entry["host"]
+
+    # "host:port" is an SPI server; a name without a port is a RadioDNS
+    # authority (as the lists of radiodns.uk or recnet.com name them), whose
+    # server DNS names, else the name itself over http
+    hosts = [h if ":" in h else (lookup_domain(h) or h + ":80") for h in servers if h]
     for c in channels:
         if not (getattr(c, "radio", False) and getattr(c, "is_iptv", False) and c.url):
             continue
         for d in stream_domains(c.url):
-            entry = found.get(d)
-            if not entry or now - entry.get("date", 0) > HOST_MAX_AGE:
-                entry = found[d] = {"host": spi_host(d, lookup), "date": now}
-            if entry["host"]:
-                hosts.append(entry["host"])
+            host = lookup_domain(d)
+            if host:
+                hosts.append(host)
     return list(dict.fromkeys(hosts))
 
 

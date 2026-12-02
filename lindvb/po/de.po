@@ -5913,8 +5913,8 @@ msgid "RadioDNS servers"
 msgstr "RadioDNS-Server"
 
 #: lindvb/ui/epgsettings.py
-msgid "One per line (host:port, port 80 = http). Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the one the stream's domain names in DNS. Empty: the default list."
-msgstr "Einer pro Zeile (Host:Port, Port 80 = http). Internetstreams haben keine UKW- oder DAB-Kennung, über die sich der Server ihres Senders finden ließe. Deshalb werden diese Server gefragt, zusätzlich zu dem, den die Domain des Streams im DNS nennt. Leer: die Standardliste."
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the one the stream's domain names in DNS. Empty: the default list."
+msgstr "Einer pro Zeile: ein Server als Host:Port (Port 80 = http) oder der Name eines RadioDNS-Anbieters, dessen Server im DNS nachgeschlagen wird. Internetstreams haben keine UKW- oder DAB-Kennung, über die sich der Server ihres Senders finden ließe. Deshalb werden diese Server gefragt, zusätzlich zu dem, den die Domain des Streams im DNS nennt. Leer: die Standardliste."
 
 #: lindvb/app.py
 msgid "RadioDNS: {n} programmes for {m} radio stations"
