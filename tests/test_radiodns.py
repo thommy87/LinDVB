@@ -148,9 +148,10 @@ def test_dns_srv():
     assert radiodns.spi_host("x.de", lambda n: []) == ""
     assert radiodns.spi_host("x.de", lambda n: [(0, 1, 80, "epg.x.de")] if "epg" in n else []) == \
         "epg.x.de:80"
-    from lindvb.config import DEFAULTS
-    hosts = DEFAULTS["radiodns_hosts"]
-    assert len(set(hosts)) == len(hosts)
+    import json
+    raw = [e["host"] for e in json.loads(radiodns.COMMUNITY_FILE.read_text())["servers"]]
+    hosts = radiodns.bundled_servers()
+    assert hosts == raw and len(set(hosts)) == len(hosts) > 20     # all valid, none twice
     assert all(h.rsplit(":", 1)[1] in ("80", "443") for h in hosts if ":" in h)
 
 
@@ -195,8 +196,9 @@ def test_update_uses_and_fills_the_cache(tmp_path):
     cache = {}
     now = int(time.time())
     servers = [HOST, "dead.example:80"]
-    matched, guides, logos, errors = radiodns.update([radio], cache, servers, get=get, lookup=lookup,
-                                                     now=now, logo_dir=tmp_path)
+    matched, guides, logos, errors, new = radiodns.update([radio], cache, servers, get=get,
+                                                          lookup=lookup, now=now, logo_dir=tmp_path)
+    assert new == [HOST]                     # it answered and is on no community list
     ident = matched[radio.key].ident
     assert list(guides) == [ident] and len(guides[ident]) == 4      # 2 programmes, 2 days
     assert open(logos[ident], "rb").read() == b"\x89PNG logo"
@@ -211,3 +213,141 @@ def test_update_uses_and_fills_the_cache(tmp_path):
     assert not lookups
     assert not any(u.endswith(".png") for u in calls)               # the logo is kept a week
     assert sum(u.endswith("SI.xml") for u in calls) == si_calls - 1   # only the failed ones again
+
+
+def test_valid_host():
+    for ok in ("epg.example.com:443", "radiodns.prss.org", "vcy_america.radiodns.metadata.radio",
+               "a.b.co.uk:8080"):
+        assert radiodns.valid_host(ok), ok
+    for bad in ("", "localhost", "localhost:80", "192.168.1.2:80", "10.0.0.1", "x.de:0",
+                "x.de:70000", "http://x.de", "x.de/path", "-x.de", "x..de", "x.de:"):
+        assert not radiodns.valid_host(bad), bad
+
+
+def test_community_list_download_cache_and_fallback(tmp_path):
+    bundled = tmp_path / "list.json"
+    bundled.write_text('{"version": 1, "servers": [{"host": "a.example:443"}, {"host": "127.0.0.1:80"}]}')
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        return b'{"version": 1, "servers": [{"host": "B.example"}, {"host": "c.example:80"}, "junk"]}'
+
+    cache = {}
+    T = 1e9
+    assert radiodns.community_servers(cache, get, now=T, path=bundled) == ["b.example", "c.example:80"]
+    assert calls == [radiodns.COMMUNITY_URL]
+    # within a day from the cache
+    assert radiodns.community_servers(cache, get, now=T + 1000, path=bundled) == ["b.example", "c.example:80"]
+    assert len(calls) == 1
+
+    def offline(url):
+        raise OSError("offline")
+    # a day later and offline: the last download stays
+    assert radiodns.community_servers(cache, offline, now=T + 2 * 86400, path=bundled) == \
+        ["b.example", "c.example:80"]
+    # never downloaded: the copy LinDVB ships with (the address left out)
+    assert radiodns.community_servers({}, offline, now=T, path=bundled) == ["a.example:443"]
+    assert radiodns.community_servers({}, lambda u: b"<html>", now=T, path=bundled) == ["a.example:443"]
+
+
+def test_share_url():
+    import urllib.parse
+    url = radiodns.share_url(["epg.example.com:443", "rockantenne.de"])
+    assert url.startswith("https://github.com/thommy87/LinDVB/issues/new?")
+    q = dict(urllib.parse.parse_qsl(url.split("?", 1)[1]))
+    assert q["template"] == "radiodns-server.yml"
+    assert q["title"] == "RadioDNS server: epg.example.com:443 (+1)"
+    assert q["servers"] == "epg.example.com:443\nrockantenne.de"
+
+
+def test_new_servers_are_offered_unless_listed(tmp_path):
+    def get(url):
+        if url.endswith("SI.xml"):
+            return SI
+        return PI if url.endswith("_PI.xml") else b"png"
+
+    def lookup(name):
+        return {"_radiospi._tcp.rndfnk.com": [(0, 1, 443, "spi.rndfnk.com")],
+                "_radiospi._tcp.listed.example": [(0, 1, 443, "listed-spi.example")]}.get(name, [])
+
+    radio = Channel(name="BR3", radio=True, delsys="iptv",
+                    url="https://dispatcher.rndfnk.com/br/br3/live/mp3/mid")
+    cache = {}
+    *_, new = radiodns.update([radio], cache, ["own.example:80", "listed-spi.example:443"],
+                              get=get, lookup=lookup, now=1e9, logo_dir=tmp_path,
+                              community=["listed.example", "debr.radiodns.ard.de:443"])
+    # the user's own server and the stream's domain; not the community ones,
+    # nor a server that an entry of the list names in DNS
+    assert new == ["own.example:80", "rndfnk.com"]
+    *_, new = radiodns.update([radio], cache, ["own.example:80"], get=get, lookup=lookup,
+                              now=1e9, logo_dir=tmp_path, known=["own.example:80", "rndfnk.com"])
+    assert new == []
+
+
+def _tool():
+    import importlib.util
+    from pathlib import Path
+    path = Path(__file__).resolve().parent.parent / "tools" / "radiodns_servers.py"
+    spec = importlib.util.spec_from_file_location("radiodns_servers", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_tool_reads_servers_of_an_issue():
+    tool = _tool()
+    body = ("### Servers\n\nepg.Example.com:443\nhttps://spi.example.org/radiodns/spi/3.1/SI.xml\n"
+            "http://old.example.net/x, radiodns.prss.org\nlocalhost:80 10.0.0.1 nodot\n"
+            "epg.example.com:443\n\n### Notes\n\nsee github.com")
+    assert tool.entries_of(body) == ["epg.example.com:443", "spi.example.org:443",
+                                     "old.example.net:80", "radiodns.prss.org"]
+    assert tool.entries_of("x.example\n" * 50) == ["x.example"]
+
+
+def test_tool_add_and_check(tmp_path):
+    from datetime import date, timedelta
+    tool = _tool()
+    path = tmp_path / "list.json"
+    path.write_text('{"version": 1, "servers": [{"host": "old.example:80", "added": "2026-01-01"}]}')
+    doc = tool.load(path)
+    alive = {"good.example", "old.example"}
+
+    def get(url):
+        if urllib_host(url) in alive:
+            return SI
+        raise OSError("timed out")
+
+    def lookup(name):
+        return []
+
+    today = date(2026, 12, 7)
+    report, n = tool.run_add(doc, "### Servers\n\ngood.example:443\nbad.example:80\nold.example:80\n",
+                             today, issue=12, get=get, lookup=lookup)
+    assert n == 1 and "`good.example:443` (2 stations, BAYERN 3)" in report
+    assert "`bad.example:80`" in report and "Already on the list" in report
+    assert doc["servers"][-1] == {"host": "good.example:443", "name": "BAYERN 3",
+                                  "added": "2026-12-07", "issue": 12}
+    tool.save(doc, path)
+    assert tool.load(path) == doc
+
+    tool.time.sleep = lambda s: None
+    alive.discard("old.example")
+    tool.run_check(doc, today, get=get, lookup=lookup)
+    assert doc["servers"][0]["failed_since"] == "2026-12-07"
+    # half of the servers fail: still removed after two weeks
+    tool.run_check(doc, today + timedelta(days=14), get=get, lookup=lookup)
+    assert [s["host"] for s in doc["servers"]] == ["good.example:443"]
+    # all fail at once: the runner's network, nothing removed
+    alive.clear()
+    doc["servers"][0]["failed_since"] = "2026-01-01"
+    report = tool.run_check(doc, today, get=get, lookup=lookup)
+    assert len(doc["servers"]) == 1 and "Nothing was removed" in report
+    alive.add("good.example")
+    report = tool.run_check(doc, today, get=get, lookup=lookup)
+    assert "failed_since" not in doc["servers"][0] and "Working again" in report
+
+
+def urllib_host(url):
+    import urllib.parse
+    return urllib.parse.urlsplit(url).hostname

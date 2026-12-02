@@ -1,0 +1,22 @@
+name: RadioDNS server for the community list
+description: A working RadioDNS server that LinDVB should ask for everybody (normally opened from LinDVB, Preferences > EPG > Share with the community)
+title: "RadioDNS server: "
+labels: ["radiodns-server"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sending this issue adds the servers below to LinDVB's community list of RadioDNS servers
+        (`lindvb/radiodns-servers.json`). A workflow asks each server for its service list (SI.xml)
+        and adds those that answer with stations; it comments with the result and closes the issue.
+        Every LinDVB downloads the list once a day. Keep the title starting with "RadioDNS server".
+  - type: textarea
+    id: servers
+    attributes:
+      label: Servers
+      description: One per line, as host:port (port 80 = http) or as the name of a RadioDNS provider whose server is found in DNS.
+      placeholder: |
+        epg.example.com:443
+        radiodns.example.org
+    validations:
+      required: true

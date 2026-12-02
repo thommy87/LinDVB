@@ -5909,12 +5909,40 @@ msgid "Loads the programme of internet and DVB radio stations from the stations'
 msgstr "Lädt das Programm von Internet- und DVB-Radiosendern von den RadioDNS-Servern der Sender selbst, alle 6 Stunden neu. Erkannte Sender bekommen auch ihr Senderlogo."
 
 #: lindvb/ui/epgsettings.py
-msgid "RadioDNS servers"
-msgstr "RadioDNS-Server"
+msgid "Use the community list of RadioDNS servers"
+msgstr "Community-Liste der RadioDNS-Server verwenden"
 
 #: lindvb/ui/epgsettings.py
-msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the one the stream's domain names in DNS. Empty: the default list."
-msgstr "Einer pro Zeile: ein Server als Host:Port (Port 80 = http) oder der Name eines RadioDNS-Anbieters, dessen Server im DNS nachgeschlagen wird. Internetstreams haben keine UKW- oder DAB-Kennung, über die sich der Server ihres Senders finden ließe. Deshalb werden diese Server gefragt, zusätzlich zu dem, den die Domain des Streams im DNS nennt. Leer: die Standardliste."
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Eine öffentliche Liste funktionierender RadioDNS-Server im LinDVB-Repository auf GitHub, einmal am Tag geladen. Die Server werden jede Woche geprüft, nicht mehr erreichbare entfernt. Aus: nur die eigenen Server und die, die die Domains der Streams nennen."
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Eigene RadioDNS-Server"
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Einer pro Zeile: ein Server als Host:Port (Port 80 = http) oder der Name eines RadioDNS-Anbieters, dessen Server im DNS nachgeschlagen wird. Internetstreams haben keine UKW- oder DAB-Kennung, über die sich der Server ihres Senders finden ließe. Deshalb werden diese Server gefragt, zusätzlich zur Community-Liste und zu dem, den die Domain des Streams im DNS nennt."
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Mit der Community teilen"
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this opens a prefilled issue on GitHub in the browser. After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Findet LinDVB einen funktionierenden RadioDNS-Server, der noch nicht auf der Community-Liste steht, öffnet dies ein vorausgefülltes Issue auf GitHub im Browser. Nach dem Absenden wird der Server geprüft und für alle in die Liste aufgenommen. Von selbst wird nichts gesendet."
+
+#: lindvb/ui/epgsettings.py
+msgid "Share ({n})…"
+msgstr "Teilen ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Keine neuen Server"
+
+#: lindvb/app.py
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Neue RadioDNS-Server für die Community-Liste: {n} (Einstellungen, EPG)"
 
 #: lindvb/app.py
 msgid "RadioDNS: {n} programmes for {m} radio stations"

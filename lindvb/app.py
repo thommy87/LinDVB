@@ -118,6 +118,7 @@ class LinDVBApp(Gtk.Application):
         GLib.timeout_add_seconds(GUIDE_INTERVAL, lambda: (self.update_tvheadend_guide(), True)[1])
         # radio stations: their RadioDNS guide at the start and every few hours
         self._radiodns_busy = False
+        self.radiodns_new = []      # working servers not on the community list (to share)
         GLib.timeout_add_seconds(30, self._radiodns_check)
         # programme reminders from the guide
         from .reminders import ReminderStore
@@ -492,13 +493,19 @@ class LinDVBApp(Gtk.Application):
         self._radiodns_busy = True
         self.settings["radiodns_last"] = time.time()
         servers = list(self.settings.get("radiodns_hosts") or [])
+        use_list = bool(self.settings.get("radiodns_community", True))
 
         def work():
             cache = radiodns.load_cache()
             try:
-                result = radiodns.update(radios, cache, servers)
+                # the community list from the repository; switched off, the
+                # copy LinDVB ships with only says which servers are known
+                listed = (radiodns.community_servers(cache) if use_list
+                          else radiodns.bundled_servers())
+                result = radiodns.update(radios, cache, servers,
+                                         community=listed if use_list else (), known=listed)
             except Exception as e:  # DNS, network and XML errors end in the status bar
-                result = ({}, {}, {}, [str(e) or type(e).__name__])
+                result = ({}, {}, {}, [str(e) or type(e).__name__], [])
             try:
                 radiodns.save_cache(cache)
             except OSError:
@@ -509,8 +516,10 @@ class LinDVBApp(Gtk.Application):
 
     def _apply_radiodns(self, result, done=None):
         from . import radiodns
-        matched, guides, logos, errors = result
+        matched, guides, logos, errors, new = result
         self._radiodns_busy = False
+        shared = set(self.settings.get("radiodns_shared") or [])
+        self.radiodns_new = [e for e in new if e not in shared]
         changed = logos_changed = False
         own = str(radiodns.LOGO_DIR)
         for c in self.db.channels:
@@ -541,11 +550,26 @@ class LinDVBApp(Gtk.Application):
             n=count, m=sum(bool(e) for e in guides.values()))
         if errors and not guides:
             msg += " (" + "; ".join(errors[:3]) + ")"
-        if self.window is not None and (count or errors):
+        if self.radiodns_new:
+            msg += " · " + _("New RadioDNS servers for the community list: {n} "
+                             "(Preferences, EPG)").format(n=len(self.radiodns_new))
+        if self.window is not None and (count or errors or self.radiodns_new):
             self.window.set_status(msg)
         if done:
             done(msg)
         return False
+
+    def share_radiodns(self, parent=None):
+        """Open the prefilled GitHub issue that sends the new RadioDNS servers
+        to the community list; they are not offered again."""
+        from . import radiodns
+        if not self.radiodns_new:
+            return
+        Gtk.UriLauncher.new(radiodns.share_url(self.radiodns_new)).launch(parent, None, None)
+        shared = list(self.settings.get("radiodns_shared") or [])
+        self.settings["radiodns_shared"] = list(dict.fromkeys(shared + self.radiodns_new))
+        self.settings.save()
+        self.radiodns_new = []
 
     # -- DVB-I -----------------------------------------------------------------
     def dvbi_updater(self, block=None):
