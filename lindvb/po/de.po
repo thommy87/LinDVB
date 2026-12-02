@@ -5905,16 +5905,16 @@ msgid "Programme guide of radio stations (RadioDNS)"
 msgstr "Programm der Radiosender (RadioDNS)"
 
 #: lindvb/ui/epgsettings.py
-msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers (for example the ARD stations), refreshed every 6 hours. Matched stations also get the station's logo."
-msgstr "Lädt das Programm von Internet- und DVB-Radiosendern von den RadioDNS-Servern der Sender selbst (zum Beispiel der ARD-Sender), alle 6 Stunden neu. Erkannte Sender bekommen auch ihr Senderlogo."
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Lädt das Programm von Internet- und DVB-Radiosendern von den RadioDNS-Servern der Sender selbst, alle 6 Stunden neu. Erkannte Sender bekommen auch ihr Senderlogo."
 
 #: lindvb/ui/epgsettings.py
 msgid "More RadioDNS servers"
 msgstr "Weitere RadioDNS-Server"
 
 #: lindvb/ui/epgsettings.py
-msgid "SPI servers of further stations, separated by commas (host or host:port). The ARD servers and those named in the stations' DNS are asked anyway."
-msgstr "SPI-Server weiterer Sender, durch Kommas getrennt (Host oder Host:Port). Die ARD-Server und die im DNS der Sender genannten werden ohnehin gefragt."
+msgid "SPI servers of further stations, separated by commas (host or host:port). The known servers and those named in the stations' DNS are asked anyway."
+msgstr "SPI-Server weiterer Sender, durch Kommas getrennt (Host oder Host:Port). Die bekannten Server und die im DNS der Sender genannten werden ohnehin gefragt."
 
 #: lindvb/app.py
 msgid "RadioDNS: {n} programmes for {m} radio stations"

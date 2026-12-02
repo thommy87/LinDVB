@@ -82,14 +82,14 @@ class EPGPrefs:
             g, _("Programme guide of radio stations (RadioDNS)"),
             Gtk.Switch(active=bool(s.get("radiodns", True))),
             _("Loads the programme of internet and DVB radio stations from the stations' own "
-              "RadioDNS servers (for example the ARD stations), refreshed every 6 hours. "
+              "RadioDNS servers, refreshed every 6 hours. "
               "Matched stations also get the station's logo."))
         self.radiodns_hosts = row(
             g, _("More RadioDNS servers"),
             Gtk.Entry(text=", ".join(s.get("radiodns_hosts") or []), hexpand=True,
                       placeholder_text="spi.example.org"),
             _("SPI servers of further stations, separated by commas (host or host:port). "
-              "The ARD servers and those named in the stations' DNS are asked anyway."))
+              "The known servers and those named in the stations' DNS are asked anyway."))
 
         page.append(Gtk.Label(label=_("MediaHighway / Freesat frequencies"), xalign=0,
                               css_classes=["lv-section-title"], margin_top=4))
