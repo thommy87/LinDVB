@@ -150,3 +150,19 @@ def test_channel_links():
     dvb.dvbi_guide = {"schedule": "https://example.org/cg"}
     dvb.xmltv_id = "daserste.de"
     assert dvb.epg_links == ["1101:28106", "dvbi:tag:ard", "xmltv:daserste.de"]
+
+
+def test_radio_eit_beats_a_more_complete_radiodns_guide():
+    """A radio station's EIT over DVB wins over RadioDNS, even when RadioDNS
+    reaches further ahead and has descriptions; RadioDNS fills the gaps."""
+    now = T0 + 0.5 * H
+    buckets = {
+        "eit": [ev(0, 60, "EIT now"), ev(1, 60, "EIT next"), ev(2, 60, "EIT later")],
+        "spi": [ev(0, 60, "SPI now", "d"), ev(1, 60, "SPI next", "d"), ev(2, 60, "SPI later", "d"),
+                ev(3, 60, "SPI evening", "d"), ev(30, 60, "SPI tomorrow", "d")],
+    }
+    out = epgmerge.merge(buckets, now=now)
+    assert titles(out) == ["EIT now", "EIT next", "EIT later", "SPI evening", "SPI tomorrow"]
+    assert out[2].description == "d"                    # details still borrowed
+    # without a broadcast guide RadioDNS is ranked like any other source
+    assert epgmerge.auto_order({"spi": buckets["spi"], "xmltv": [ev(0, 60, "x")]}, now)[0] == "spi"
