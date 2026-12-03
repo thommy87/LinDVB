@@ -10,7 +10,6 @@ import time
 
 from gi.repository import Gio, GLib, Gtk
 
-from ..config import DEFAULTS
 from ..epg import apply_timezone
 from ..epgmerge import DEFAULT_ORDER, SOURCE_LABELS, normalize_order
 from ..epgsources import DEFAULT_PROVIDER_FREQS, LANGUAGES, PROVIDER_TYPES
@@ -85,17 +84,31 @@ class EPGPrefs:
             _("Loads the programme of internet and DVB radio stations from the stations' own "
               "RadioDNS servers, refreshed every 6 hours. "
               "Matched stations also get the station's logo."))
+        self.radiodns_list_sw = row(
+            g, _("Use the community list of RadioDNS servers"),
+            Gtk.Switch(active=bool(s.get("radiodns_community", True))),
+            _("A public list of working RadioDNS servers in the LinDVB repository on GitHub, "
+              "downloaded once a day. Servers are checked every week; dead ones are removed. "
+              "Off: only your own servers and those named by the streams' domains."))
         self.radiodns_hosts = Gtk.TextView(monospace=True, hexpand=True,
                                            wrap_mode=Gtk.WrapMode.NONE)
         self.radiodns_hosts.get_buffer().set_text("\n".join(s.get("radiodns_hosts") or []))
-        hosts_sw = Gtk.ScrolledWindow(hexpand=True, min_content_height=110,
+        hosts_sw = Gtk.ScrolledWindow(hexpand=True, min_content_height=80,
                                       min_content_width=260)
         hosts_sw.set_child(self.radiodns_hosts)
-        row(g, _("RadioDNS servers"), hosts_sw,
+        row(g, _("Own RadioDNS servers"), hosts_sw,
             _("One per line: a server as host:port (port 80 = http), or the name of a "
               "RadioDNS provider, whose server is looked up in DNS. Internet streams carry no "
               "FM or DAB id to find their station's server by, so these servers are asked as "
-              "well as the one the stream's domain names in DNS. Empty: the default list."))
+              "well as the community list and the one the stream's domain names in DNS."))
+        self.share_btn = Gtk.Button(valign=Gtk.Align.CENTER)
+        self.share_btn.connect("clicked", lambda _b: self.on_share())
+        row(g, _("Share with the community"), self.share_btn,
+            _("When LinDVB finds a working RadioDNS server that is not on the community list "
+              "yet, this prepares an e-mail to the LinDVB project (no account needed). After "
+              "you send it, the server is checked and added to the list for everybody. "
+              "Nothing is sent by itself."))
+        self._update_share()
 
         page.append(Gtk.Label(label=_("MediaHighway / Freesat frequencies"), xalign=0,
                               css_classes=["lv-section-title"], margin_top=4))
@@ -168,6 +181,16 @@ class EPGPrefs:
         self.entries = copy.deepcopy(DEFAULT_PROVIDER_FREQS)
         fill(self.store, self.entries)
 
+    def _update_share(self):
+        new = list(getattr(self.app, "radiodns_new", []) or [])
+        self.share_btn.set_label(_("Share ({n})…").format(n=len(new)) if new
+                                 else _("No new servers"))
+        self.share_btn.set_sensitive(bool(new))
+        self.share_btn.set_tooltip_text("\n".join(new) or None)
+
+    def on_share(self):
+        self.app.share_radiodns(self.window, self._update_share)
+
     def save(self, s):
         """Write the page into settings *s* and apply it (the caller saves)."""
         s["epg_save"] = self.save_sw.get_active()
@@ -181,7 +204,8 @@ class EPGPrefs:
         buf = self.radiodns_hosts.get_buffer()
         text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
         hosts = [h.strip() for h in text.replace(",", "\n").replace(";", "\n").split() if h.strip()]
-        s["radiodns_hosts"] = list(dict.fromkeys(hosts)) or list(DEFAULTS["radiodns_hosts"])
+        s["radiodns_hosts"] = list(dict.fromkeys(hosts))
+        s["radiodns_community"] = self.radiodns_list_sw.get_active()
         self.priority.save(s)
 
     def apply(self, s):

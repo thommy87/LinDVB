@@ -1,0 +1,90 @@
+name: RadioDNS servers
+
+# Keeps the community list of RadioDNS servers, lindvb/radiodns-servers.json,
+# with tools/radiodns_servers.py. LinDVB downloads the list from main once a
+# day, so a change reaches everybody without a release.
+#
+#   * weekly: every server is asked for its service list; one failing for two
+#     weeks is removed (nothing is removed when more than half fail at once)
+#   * an issue whose title starts with "RadioDNS server": the servers in it are
+#     checked, the working ones added; the issue gets the result and is closed.
+#     LinDVB (Preferences > EPG > Share with the community) prepares an e-mail
+#     to the feedback address; tools/radiodns-mail-intake.gs in that mailbox
+#     opens the issue. People with a GitHub account can also use the form.
+#
+# The list is committed straight to main with the workflow token (pushes
+# with it start no other workflows, so no packages are built). The issue text
+# is passed to the script on stdin and only searched for host names.
+on:
+  schedule:
+    - cron: "41 3 * * 1"         # Mondays, 03:41 UTC
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+
+permissions: {}               # each job asks for what it needs
+
+concurrency:
+  group: radiodns-servers      # one change of the list at a time
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name != 'issues'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every server
+        run: python3 tools/radiodns_servers.py check > "$RUNNER_TEMP/report.md"
+      - name: Commit the list
+        run: |
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet -- lindvb/radiodns-servers.json; then
+            echo "The list did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "RadioDNS servers: weekly check" -- lindvb/radiodns-servers.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+  add:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, 'RadioDNS server') && github.event.issue.state == 'open'
+    permissions:
+      contents: write
+      issues: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and add the servers
+        env:
+          BODY: ${{ github.event.issue.body }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          printf '%s' "$BODY" | python3 tools/radiodns_servers.py add --issue "$ISSUE" \
+            > "$RUNNER_TEMP/report.md"
+      - name: Commit the list
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          if git diff --quiet -- lindvb/radiodns-servers.json; then
+            echo "The list did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "RadioDNS servers: add the servers of #$ISSUE" -- lindvb/radiodns-servers.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Answer and close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/report.md"
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"
