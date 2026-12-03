@@ -6032,6 +6032,10 @@ msgstr ""
 msgid "Closed captions ({tag})"
 msgstr ""
 
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr ""
+
 #: lindvb/player.py
 msgid "The subtitles of this stream hold the picture back, so they were switched off."
 msgstr ""

@@ -84,6 +84,7 @@ def test_teletext_subtitles_end_to_end(player, teletext_ts):
     labels, cur = player.subtitle_tracks()
     assert len(labels) == 1 and str(TTX_PAGE) in labels[0], labels
     assert cur == -1 and player.has_teletext()
+    assert player.has_subtitles() and not player.has_closed_captions()  # the OSD's ear, no CC
     _run(1.5)
     assert not [t for t in player.shown if t]           # off: nothing is shown
     player.select_subtitle(0)
@@ -106,6 +107,20 @@ def test_teletext_subtitles_end_to_end(player, teletext_ts):
         reports = [ln for ln in player.log if ln.startswith("Teletext renderer (shadow")]
         assert len(reports) == 1, player.log
         assert reports[0].endswith("the same texts") and f"ttx:{TTX_PAGE}" in reports[0], reports
+
+
+def test_closed_captions_are_not_subtitles():
+    """The OSD shows the CC symbol for closed captions and the subtitle
+    symbol only for the other subtitles: a channel with closed captions
+    alone has no subtitles."""
+    from types import SimpleNamespace
+    pytest.importorskip("gi")
+    from lindvb.player import Player
+    def has(*kinds):
+        return Player.has_subtitles(SimpleNamespace(
+            _subtitle_entries=lambda: [(k, i, str(i)) for i, k in enumerate(kinds)]))
+    assert not has() and not has("cc", "cc")
+    assert has("ttx") and has("text") and has("cue") and has("cc", "ttx")
 
 
 @pytest.fixture(scope="module")

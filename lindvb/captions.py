@@ -31,7 +31,7 @@ and old captions flashed up when they were switched on again.
 
 The caption pad of ccextractor appears with the first frame that carries
 captions, so ``CaptionOverlay.present`` (and with it Subtitles › Closed
-Captions and the OSD's subtitle icon) is only true for a channel that really
+Captions and the OSD's CC symbol) is only true for a channel that really
 sends them. The CEA-708 (DTVCC) services are offered; a stream with nothing
 but CEA-608 captions offers the CEA-608 channels that carry captions
 (:func:`caption_channels_608`), decoded by LinDVB's CEA-608 renderer. With
