@@ -115,6 +115,12 @@ def test_match_by_stream_and_name():
     m = radiodns.match([by_url, by_name, tv, other], found)
     assert m[by_url.key].sid == "ebu357debr" and m[by_name.key].sid == "ebu357debr"
     assert tv.key not in m and other.key not in m
+    # the same station from a second server still matches by name; a name
+    # two different stations carry matches neither
+    again = radiodns.parse_si(SI, "other.example:80")
+    assert radiodns.match([by_name], found + again)[by_name.key].sid == "ebu357debr"
+    clash = radiodns.Service("x:80", "radio.example", "s1", ["Bayern 3"])
+    assert radiodns.match([by_url, by_name], found + [clash]) == {by_url.key: m[by_url.key]}
 
 
 def test_channel_keys():

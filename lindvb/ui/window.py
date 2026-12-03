@@ -210,6 +210,9 @@ class MainWindow(Gtk.ApplicationWindow):
         self.player.connect("caption-text", self._on_caption_text)
         # DVB-I pop-up channels come and go with their availability windows
         GLib.timeout_add_seconds(60, self._availability_tick)
+        # the song on air on stations whose programme API names it (lindvb.stationapis)
+        self._song_poll = {"key": None, "next": 0.0, "busy": False, "cover": ("", b"")}
+        GLib.timeout_add_seconds(5, self._song_api_tick)
         self._update_teletext()
         self.player.connect("eos", self._on_eos)
         self.player.connect("state", lambda _p, s: self._update_transport())
@@ -3142,6 +3145,54 @@ class MainWindow(Gtk.ApplicationWindow):
                            logo=self._channel_logo(self.current) if self.current is not None else "")
             np.tick()
         np.set_visible(show)
+
+    def _song_api_tick(self):
+        self._poll_song()
+        return True                      # a timer for as long as the window lives
+
+    def _poll_song(self):
+        """Ask the station's programme API for the song on air while one of its
+        channels plays (a RadioDNS guide from lindvb.stationapis): again when
+        the song ends, else every 30 seconds."""
+        from .. import stationapis
+        poll = self._song_poll
+        ch = self.current
+        ident = getattr(ch, "spi_id", "") if ch is not None and ch.radio else ""
+        pid, code = stationapis.station_of(ident)
+        token = self.player._token
+        # the stream's own song tags come first: then the API is not asked
+        if not code or self.player.playbin is None or not self.settings.get("radiodns", True) \
+                or pid in (self.settings.get("radio_apis_off") or []) \
+                or getattr(self.player, "own_titles", False):
+            poll["key"] = None
+            return
+        key = (code, token)
+        if poll["busy"] or (key == poll["key"] and time.time() < poll["next"]):
+            return
+        poll["key"], poll["busy"] = key, True
+
+        def work():
+            song = stationapis.now_playing(ident)
+            url, data = poll["cover"]
+            if song.get("cover") and song["cover"] != url:
+                try:
+                    data = stationapis.fetch(song["cover"], timeout=10)
+                    poll["cover"] = (song["cover"], data)
+                except Exception:  # no cover then; the overlay may look one up
+                    data = b""
+            GLib.idle_add(done, song, data if song.get("cover") else b"")
+
+        def done(song, cover):
+            poll["busy"] = False
+            end = song.get("end") or 0
+            poll["next"] = min(end + 2, time.time() + 120) if end > time.time() else time.time() + 30
+            if song.get("title"):
+                new = {"title": song["title"], "artist": song["artist"]}
+                if cover:
+                    new["image"] = cover
+                self.player._update_metadata(new, token, source="api")
+            return False
+        threading.Thread(target=work, daemon=True).start()
 
     def _on_metadata(self, _player, meta):
         self.nowplaying.set_metadata(meta)

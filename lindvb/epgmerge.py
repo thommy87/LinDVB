@@ -1,13 +1,15 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Which EPG source wins: merging the guide of one channel from several sources.
 
-LinDVB reads the programme guide from up to five sources:
+LinDVB reads the programme guide from up to six sources:
 
   * ``eit``      -- the broadcast EIT of the tuned transponder (DVB and ATSC)
   * ``provider`` -- the private guide of a platform (MediaHighway 1/2, Freesat)
   * ``dvbi``     -- the DVB-I content guide from the internet
   * ``spi``      -- the RadioDNS SPI guide of a radio station (lindvb.radiodns)
   * ``xmltv``    -- an XMLTV guide from the internet
+  * ``api``      -- the programme a broadcaster without RadioDNS publishes for
+                    its own apps (lindvb.stationapis)
 
 They often cover the same programmes with slightly different times, or one
 of them has gaps. Each source is kept on its own in the store and merged for
@@ -17,11 +19,12 @@ sources depending on which one arrived last.
 Automatic priority (the default):
 
   1. Now and next come from the broadcast (EIT first, then the provider
-     guide, then DVB-I, RadioDNS, XMLTV): the signal is the first to know when a
+     guide, then DVB-I, XMLTV, RadioDNS): the signal is the first to know when a
      programme runs late or the schedule changes.
-  2. Further ahead the most complete source wins: the one reaching the most
-     days ahead, weighted by how many programmes have a description. The
-     RadioDNS guide of a radio station never goes before its broadcast EIT.
+  2. Further ahead the most complete of the channel's own sources wins (EIT,
+     provider guide, DVB-I, XMLTV): the one reaching the most days ahead,
+     weighted by how many programmes have a description. RadioDNS comes after
+     them and the broadcaster APIs last, however complete they are.
   3. Gaps are filled from the other sources, and programmes of the winning
      source without description, genre, year etc. take them from the same
      programme in another source.
@@ -36,7 +39,7 @@ import time
 
 from .i18n import N_
 
-SOURCES = ("eit", "provider", "dvbi", "spi", "xmltv")
+SOURCES = ("eit", "provider", "dvbi", "xmltv", "spi", "api")
 BROADCAST = ("eit", "provider")          # from the signal: first for now/next
 DEFAULT_ORDER = list(SOURCES)
 SOURCE_LABELS = {
@@ -45,6 +48,7 @@ SOURCE_LABELS = {
     "dvbi": N_("DVB-I content guide"),
     "spi": N_("RadioDNS (internet radio)"),
     "xmltv": N_("XMLTV (internet)"),
+    "api": N_("Broadcaster data (internet radio)"),
 }
 
 # A programme of a lower source fits into a gap when it overlaps the ones
@@ -64,6 +68,8 @@ def source_for_key(key):
         return "xmltv"
     if key.startswith("dvbi:"):
         return "dvbi"
+    if key.startswith("spi:stationapi/"):
+        return "api"
     if key.startswith("spi:"):
         return "spi"
     return "eit"
@@ -90,17 +96,17 @@ def completeness(events, now):
     return round(days * (1 + detail) * 2) / 2
 
 
-# Sources that never go before the broadcast's own guide, however complete:
-# a radio station's EIT over DVB beats its RadioDNS programme (Alex, 02.12.2026).
-AFTER_BROADCAST = ("spi",)
+# The data a channel brings itself comes first: the broadcast's guide over
+# DVB, the DVB-I and XMLTV guides named with the channel list. Then RadioDNS
+# and at the end the programme APIs of single broadcasters (lindvb.stationapis),
+# however complete these are (Alex, 03.12.2026). Lower sources fill the gaps.
+LAST = {"spi": 1, "api": 2}
 
 
 def auto_order(buckets, now):
-    """Sources by completeness, ties in the default order; RadioDNS after the
-    broadcast guide whenever there is one."""
-    broadcast = any(buckets.get(s) for s in BROADCAST)
-    return sorted(buckets, key=lambda s: (broadcast and s in AFTER_BROADCAST,
-                                          -completeness(buckets[s], now),
+    """The channel's own sources by completeness (ties in the default order),
+    then RadioDNS, then the broadcaster APIs."""
+    return sorted(buckets, key=lambda s: (LAST.get(s, 0), -completeness(buckets[s], now),
                                           DEFAULT_ORDER.index(s) if s in DEFAULT_ORDER else 99))
 
 

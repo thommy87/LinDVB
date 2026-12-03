@@ -494,6 +494,7 @@ class LinDVBApp(Gtk.Application):
         self.settings["radiodns_last"] = time.time()
         servers = list(self.settings.get("radiodns_hosts") or [])
         use_list = bool(self.settings.get("radiodns_community", True))
+        apis_off = list(self.settings.get("radio_apis_off") or [])
 
         def work():
             cache = radiodns.load_cache()
@@ -504,6 +505,15 @@ class LinDVBApp(Gtk.Application):
                           else radiodns.bundled_servers())
                 result = radiodns.update(radios, cache, servers,
                                          community=listed if use_list else (), known=listed)
+                # stations without RadioDNS whose broadcaster has a programme
+                # API of its own (lindvb.stationapis), shown as RadioDNS guides
+                from . import stationapis
+                matched, guides, logos, errors, new = result
+                rest = [c for c in radios if c.key not in matched]
+                more, more_guides, more_logos, more_errors = stationapis.update(
+                    rest, cache, off=apis_off)
+                result = ({**matched, **more}, {**guides, **more_guides}, {**logos, **more_logos},
+                          errors + more_errors, new)
             except Exception as e:  # DNS, network and XML errors end in the status bar
                 result = ({}, {}, {}, [str(e) or type(e).__name__], [])
             try:
@@ -515,12 +525,12 @@ class LinDVBApp(Gtk.Application):
         return True
 
     def _apply_radiodns(self, result, done=None):
-        from . import radiodns
+        from . import radiodns, stationapis
         matched, guides, logos, errors, new = result
         self._radiodns_busy = False
         shared = set(self.settings.get("radiodns_shared") or [])
         self.radiodns_new = [e for e in new if e not in shared]
-        changed = logos_changed = False
+        changed = logos_changed = own_logos = False
         own = str(radiodns.LOGO_DIR)
         for c in self.db.channels:
             s = matched.get(c.key) if c.radio else None
@@ -528,21 +538,30 @@ class LinDVBApp(Gtk.Application):
                 continue
             if c.spi_id != s.ident:
                 c.spi_id, changed = s.ident, True
-            # the station's logo, unless the channel has one of its own
-            # (a picon in the logo folder still comes first)
+            # the station's logo, unless the channel has one of its own: a
+            # picon in the logo folder, or the logo its playlist names
+            # (tvg-logo, downloaded by fetch_logos)
             logo = logos.get(s.ident, "")
-            if logo and c.logo != logo and (not c.logo or c.logo.startswith(own)
-                                            or not os.path.exists(c.logo)):
+            if c.logo_url:
+                if c.logo.startswith(own):          # ours from before: make way
+                    c.logo, changed, logos_changed, own_logos = "", True, True, True
+            elif logo and c.logo != logo and (not c.logo or c.logo.startswith(own)
+                                              or not os.path.exists(c.logo)):
                 c.logo, changed, logos_changed = logo, True, True
         count = 0
         for ident, events in guides.items():
+            # a broadcaster's own API ranks after RadioDNS (epgmerge.LAST)
+            src = "api" if ident.startswith(stationapis.HOST + "/") else "spi"
             for ev in events:
-                self.epg.add("spi:" + ident, ev, "spi")
+                self.epg.add("spi:" + ident, ev, src)
             count += len(events)
         if changed:
             self.db.save()
         if logos_changed and self.window is not None:
             self.window.reload_channels()
+        if own_logos and self.window is not None:
+            from .ui.iptv import fetch_logos
+            fetch_logos(self)
         self.epg.relink()
         self.epg.notify()
         self.epg.save()
