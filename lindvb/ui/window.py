@@ -3147,6 +3147,10 @@ class MainWindow(Gtk.ApplicationWindow):
         np.set_visible(show)
 
     def _song_api_tick(self):
+        self._poll_song()
+        return True                      # a timer for as long as the window lives
+
+    def _poll_song(self):
         """Ask the station's programme API for the song on air while one of its
         channels plays (a RadioDNS guide from lindvb.orfaudio): again when the
         song ends, else every 30 seconds."""
@@ -3157,10 +3161,10 @@ class MainWindow(Gtk.ApplicationWindow):
         token = self.player._token
         if not code or self.player.playbin is None or not self.settings.get("radiodns", True):
             poll["key"] = None
-            return True
+            return
         key = (code, token)
         if poll["busy"] or (key == poll["key"] and time.time() < poll["next"]):
-            return True
+            return
         poll["key"], poll["busy"] = key, True
 
         def work():
@@ -3185,7 +3189,6 @@ class MainWindow(Gtk.ApplicationWindow):
                 self.player._update_metadata(new, token)
             return False
         threading.Thread(target=work, daemon=True).start()
-        return True
 
     def _on_metadata(self, _player, meta):
         self.nowplaying.set_metadata(meta)
