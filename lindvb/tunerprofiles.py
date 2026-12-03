@@ -209,10 +209,12 @@ def no_tuner_reason(env=None, dvb_dir="/dev/dvb"):
     """Why no tuner is seen: "snap" (the dvb interface is not connected),
     "driver" (no /dev/dvb: driver or firmware missing) or "" (unknown)."""
     env = os.environ if env is None else env
+    if not os.path.isdir(dvb_dir):
+        # the snap sees the host's /dev too, so a missing /dev/dvb is the driver
+        # there as well (dvb connects automatically from the Snap Store)
+        return "driver"
     if env.get("SNAP_NAME") or env.get("SNAP"):
         return "snap"
-    if not os.path.isdir(dvb_dir):
-        return "driver"
     return ""
 
 
