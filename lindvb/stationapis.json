@@ -55,6 +55,15 @@
     {"sid": "npo-3fm", "names": ["NPO 3FM"]},
     {"sid": "npo-radio-5", "names": ["NPO Radio 5"]},
     {"sid": "npo-funx", "names": ["NPO FunX", "FunX"]}
-   ]}
+   ]},
+  {"id": "antenne", "label": "ANTENNE BAYERN, ROCK ANTENNE, OLDIE ANTENNE (songs)",
+   "_comment": "RadioDNS of antenne.de has the stations but no programme; this adds the song on air with its cover",
+   "list": "https://www.antenne.de/api/channels",
+   "live": "https://www.antenne.de/api/metadata/now/{sid}",
+   "stream_hosts": ["stream.antenne.de", "play.antenne.de"],
+   "cover_size": "600x600",
+   "names_strip": [],
+   "aliases": {"antenne": ["ANTENNE BAYERN"], "rockantenne": ["ROCK ANTENNE"],
+               "oldie-antenne": ["OLDIE ANTENNE"]}}
  ]
 }
