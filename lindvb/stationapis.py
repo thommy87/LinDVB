@@ -162,22 +162,27 @@ def stations(p, cache=None, get=fetch, now=None):
 def match(channels, found):
     """{channel.key: Service} for the radio *channels* that are stations of
     *found* ([(provider, [Service])], in order): by the station in the
-    address of the channel's stream, else by name."""
+    address of the channel's stream, else by name when exactly one station
+    of all broadcasters carries it."""
     out = {}
     for c in channels:
         if not getattr(c, "radio", False) or c.key in out:
             continue
         url = (getattr(c, "url", "") or "").lower() if getattr(c, "is_iptv", False) else ""
-        for p, services in found:
-            s = _by_stream(p, services, url) if url else None
-            if s is None:
+        s = next((s for p, services in found if url
+                  for s in [_by_stream(p, services, url)] if s is not None), None)
+        if s is None:
+            # by name only when exactly one station of all broadcasters fits
+            hits = {}
+            for p, services in found:
                 strip = p.get("names_strip") or []
                 name = norm_name(c.name, strip)
-                s = next((s for s in services if name and
-                          any(norm_name(n, strip) == name for n in s.names)), None)
-            if s is not None:
-                out[c.key] = s
-                break
+                for svc in services:
+                    if name and any(norm_name(n, strip) == name for n in svc.names):
+                        hits[svc.ident] = svc
+            s = next(iter(hits.values())) if len(hits) == 1 else None
+        if s is not None:
+            out[c.key] = s
     return out
 
 

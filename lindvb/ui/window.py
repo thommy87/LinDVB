@@ -3160,8 +3160,10 @@ class MainWindow(Gtk.ApplicationWindow):
         ident = getattr(ch, "spi_id", "") if ch is not None and ch.radio else ""
         pid, code = stationapis.station_of(ident)
         token = self.player._token
+        # the stream's own song tags come first: then the API is not asked
         if not code or self.player.playbin is None or not self.settings.get("radiodns", True) \
-                or pid in (self.settings.get("radio_apis_off") or []):
+                or pid in (self.settings.get("radio_apis_off") or []) \
+                or getattr(self.player, "own_titles", False):
             poll["key"] = None
             return
         key = (code, token)
@@ -3188,7 +3190,7 @@ class MainWindow(Gtk.ApplicationWindow):
                 new = {"title": song["title"], "artist": song["artist"]}
                 if cover:
                     new["image"] = cover
-                self.player._update_metadata(new, token)
+                self.player._update_metadata(new, token, source="api")
             return False
         threading.Thread(target=work, daemon=True).start()
 

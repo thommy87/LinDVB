@@ -87,7 +87,7 @@ def test_provider_epg_beats_dvbi_for_now_next():
 
 def test_normalize_order():
     assert epgmerge.normalize_order(["xmltv", "bogus", "xmltv"]) == \
-        ["xmltv", "eit", "provider", "dvbi", "spi"]
+        ["xmltv", "eit", "provider", "dvbi", "spi", "api"]
     assert epgmerge.normalize_order(None) == epgmerge.DEFAULT_ORDER
 
 
@@ -164,5 +164,9 @@ def test_radio_eit_beats_a_more_complete_radiodns_guide():
     out = epgmerge.merge(buckets, now=now)
     assert titles(out) == ["EIT now", "EIT next", "EIT later", "SPI evening", "SPI tomorrow"]
     assert out[2].description == "d"                    # details still borrowed
-    # without a broadcast guide RadioDNS is ranked like any other source
-    assert epgmerge.auto_order({"spi": buckets["spi"], "xmltv": [ev(0, 60, "x")]}, now)[0] == "spi"
+    # an internet station's own XMLTV guide goes first too; the broadcaster
+    # APIs come after RadioDNS
+    assert epgmerge.auto_order({"api": buckets["spi"], "spi": buckets["spi"],
+                                "xmltv": [ev(0, 60, "x")]}, now) == ["xmltv", "spi", "api"]
+    assert epgmerge.source_for_key("spi:stationapi/orf/oe3") == "api"
+    assert epgmerge.source_for_key("spi:debr.radiodns.ard.de/x") == "spi"

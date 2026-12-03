@@ -160,6 +160,9 @@ def test_match():
     assert m[bbc1.key].sid == "bbc_radio_one"
     for c in (one_dance, plain, other_host, tv):
         assert c.key not in m, c.name
+    # a name two broadcasters' stations carry matches neither
+    twin = sa._service("npo", "x", ["ORF Hitradio Ö3"])
+    assert sa.match([by_name], found + [(P["npo"], [twin])]) == {}
     assert sa.station_of("stationapi/srg/srf:dd0fa1ba") == ("srg", "srf:dd0fa1ba")
     assert sa.station_of("debr.radiodns.ard.de:443/x/y") == ("", "")
 
@@ -259,3 +262,24 @@ def test_update(tmp_path):
     assert errors == []
     matched, *_ = sa.update([oe3, r2], cache, off=["bbc"], get=get, now=now, logo_dir=tmp_path)
     assert list(matched) == [oe3.key]
+
+
+def test_the_streams_own_song_comes_first():
+    """ICY StreamTitle or RDS RadioText of the stream win over the API song."""
+    import types
+
+    import pytest
+    player = pytest.importorskip("lindvb.player")          # needs GStreamer
+    shown = []
+    p = types.SimpleNamespace(_token=1, metadata={}, own_titles=False,
+                              emit=lambda _sig, md: shown.append(md))
+    upd = player.Player._update_metadata
+    upd(p, {"title": "API song", "artist": "A"}, 1, source="api")
+    assert p.metadata["title"] == "API song" and not p.own_titles
+    upd(p, {"organization": "Radio X"}, 1)                 # no song: the API may go on
+    assert not p.own_titles
+    upd(p, {"title": "Stream song"}, 1)
+    assert p.own_titles and p.metadata == {"title": "Stream song", "organization": "Radio X"}
+    upd(p, {"title": "API song 2", "artist": "B"}, 1, source="api")
+    assert p.metadata["title"] == "Stream song"
+    assert len(shown) == 3

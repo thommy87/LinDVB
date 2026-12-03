@@ -406,18 +406,30 @@ def norm_name(name):
     return re.sub(r"[\W_]+", "", (name or "").casefold())
 
 
+def _station(s):
+    """The same station on two servers has the same RadioDNS id."""
+    return (s.fqdn, s.sid) if s.fqdn and s.sid else s.ident
+
+
 def match(channels, services):
     """{channel.key: service} for the radio *channels* that one of the
-    *services* is: the same stream address first, else the same name."""
-    by_url, by_name = {}, {}
+    *services* is: the same stream address first, else the same name. A name
+    two different stations carry matches neither (only clear matches)."""
+    by_url, by_name, twice = {}, {}, set()
     for s in services:
         for b in s.bearers:
             u = norm_url(b)
             if u:
                 by_url.setdefault(u, s)
         for n in s.names:
-            if len(norm_name(n)) >= 3:
-                by_name.setdefault(norm_name(n), s)
+            key = norm_name(n)
+            if len(key) < 3:
+                continue
+            other = by_name.setdefault(key, s)
+            if _station(other) != _station(s):
+                twice.add(key)
+    for key in twice:
+        del by_name[key]
     out = {}
     for c in channels:
         if not getattr(c, "radio", False):
