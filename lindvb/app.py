@@ -559,6 +559,8 @@ class LinDVBApp(Gtk.Application):
             self.db.save()
         if logos_changed and self.window is not None:
             self.window.reload_channels()
+        if self.window is not None:      # stations may have changed: look again
+            self.window._song_poll.get("idents", {}).clear()
         if own_logos and self.window is not None:
             from .ui.iptv import fetch_logos
             fetch_logos(self)

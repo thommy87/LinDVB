@@ -94,12 +94,30 @@ NPO = json.dumps({"data": {
                                   "radioTracks": {"coverUrl": "https://i.scdn.co/image/x"}}]}}}).encode()
 
 
+ANT_LIST = json.dumps({"success": True, "data": [
+    {"channelkey": "live", "title": "ANTENNE BAYERN Live",
+     "stream": {"mountpoint": "antenne", "mp3": "https://stream.antenne.de/antenne/stream/mp3"},
+     "logo": [{"size": "150x150", "url": "https://www.antenne.de/media/a/1.webp"},
+              {"size": "300x300", "url": "https://www.antenne.de/media/a/2.jpg"}]},
+    {"channelkey": "oldie", "title": "OLDIE ANTENNE",
+     "stream": {"mountpoint": "oldie-antenne"}, "logo": []},
+    {"title": "kaputt"}]}).encode()
+ANT_NOW = json.dumps({"success": True, "data": {
+    "mountpoint": "antenne", "artist": "Lady Gaga", "title": "Hold My Hand", "class": "Music",
+    "starttime": "2026-12-03T20:21:18.800+01:00",
+    "cover": {"baseurl": "https://www.antenne.de/cover/", "filename": "292442",
+              "sizes": ["200x200", "300x300", "600x600"]}}}).encode()
+ANT_PROMO = json.dumps({"success": True, "data": {
+    "mountpoint": "antenne", "artist": "", "title": "Geheimes Weihnachtsgeräusch",
+    "class": "PROMOTION", "cover": None}}).encode()
+
+
 # -- tests --------------------------------------------------------------------------------
 
 def test_data_file():
-    assert list(P) == ["orf", "srg", "bbc", "rai", "cro", "npo"]
+    assert list(P) == ["orf", "srg", "bbc", "rai", "cro", "npo", "antenne"]
     assert all(p.get("label") for p in P.values())
-    assert [p["id"] for p in sa.providers(off=["bbc", "npo"])] == ["orf", "srg", "rai", "cro"]
+    assert [p["id"] for p in sa.providers(off=["bbc", "npo"])] == ["orf", "srg", "rai", "cro", "antenne"]
 
 
 def test_names():
@@ -237,6 +255,34 @@ def test_songs_on_air():
     assert live("stationapi/npo/npo-radio-2", NPO, t + 3600) == {}      # that song is over
     assert live("stationapi/rai/rai-radio-2", b"{}", 0) == {}           # RAI names no songs
     assert live("stationapi/orf/oe3", b"junk", 0) == {}
+
+
+def test_antenne_songs_also_for_radiodns_stations():
+    """ANTENNE BAYERN: RadioDNS knows the stations but has no programme; the
+    song on air comes from antenne.de, also for channels RadioDNS matched."""
+    cache = {}
+    found = sa.stations(P["antenne"], cache, lambda u: ANT_LIST, now=1e9)
+    assert [s.sid for s in found] == ["antenne", "oldie-antenne"]
+    assert found[0].names == ["ANTENNE BAYERN Live", "ANTENNE BAYERN"]
+    assert found[0].logo == "https://www.antenne.de/media/a/2.jpg"
+    stream = radio("Antenne Bayern", "https://stream.antenne.de/oldie-antenne/stream/mp3")
+    stream.spi_id = "www.antenne.de:80/antenne.de/oldieantenne"      # matched by RadioDNS
+    dvb = radio("ANTENNE BAYERN")
+    dvb.spi_id = "www.antenne.de:80/antenne.de/antenne"
+    other = radio("Bayern 3")
+    assert sa.song_station(stream, cache) == "stationapi/antenne/oldie-antenne"
+    assert sa.song_station(dvb, cache) == "stationapi/antenne/antenne"
+    assert sa.song_station(other, cache) == ""
+    assert sa.song_station(dvb, {}) == ""                  # no list yet: no network
+    own = radio("x")
+    own.spi_id = "stationapi/orf/oe3"
+    assert sa.song_station(own, {}) == "stationapi/orf/oe3"
+    assert sa.now_playing("stationapi/antenne/antenne", get=lambda u: ANT_NOW) == {
+        "artist": "Lady Gaga", "title": "Hold My Hand",
+        "cover": "https://www.antenne.de/cover/600x600/292442.jpg", "end": 0}
+    assert sa.now_playing("stationapi/antenne/antenne", get=lambda u: ANT_PROMO) == {}
+    s = sa.Service(sa.HOST, "antenne", "antenne")
+    assert sa.programmes(P["antenne"], s, get=lambda u: 1 / 0) == ([], "")
 
 
 def test_update(tmp_path):

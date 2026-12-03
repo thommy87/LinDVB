@@ -3151,28 +3151,42 @@ class MainWindow(Gtk.ApplicationWindow):
         return True                      # a timer for as long as the window lives
 
     def _poll_song(self):
-        """Ask the station's programme API for the song on air while one of its
-        channels plays (a RadioDNS guide from lindvb.stationapis): again when
-        the song ends, else every 30 seconds."""
-        from .. import stationapis
+        """Ask a broadcaster's API for the song on air while one of its
+        stations plays (lindvb.stationapis), unless the stream names its
+        songs itself: again when the song ends, else every 30 seconds."""
+        from .. import radiodns, stationapis
         poll = self._song_poll
         ch = self.current
-        ident = getattr(ch, "spi_id", "") if ch is not None and ch.radio else ""
-        pid, code = stationapis.station_of(ident)
         token = self.player._token
         # the stream's own song tags come first: then the API is not asked
-        if not code or self.player.playbin is None or not self.settings.get("radiodns", True) \
-                or pid in (self.settings.get("radio_apis_off") or []) \
+        if ch is None or not ch.radio or self.player.playbin is None \
+                or not self.settings.get("radiodns", True) \
                 or getattr(self.player, "own_titles", False):
             poll["key"] = None
             return
-        key = (code, token)
+        idents = poll.setdefault("idents", {})
+        ident = idents.get(ch.key)
+        pid, _sid = stationapis.station_of(ident or "")
+        if ident == "" or pid in (self.settings.get("radio_apis_off") or []):
+            poll["key"] = None           # no API names this station's songs
+            return
+        key = (ch.key, token)
         if poll["busy"] or (key == poll["key"] and time.time() < poll["next"]):
             return
         poll["key"], poll["busy"] = key, True
+        off = list(self.settings.get("radio_apis_off") or [])
 
         def work():
-            song = stationapis.now_playing(ident)
+            found = ident
+            if found is None:            # first time: which API, if any
+                try:
+                    found = stationapis.song_station(ch, radiodns.load_cache())
+                except Exception:
+                    found = ""
+                idents[ch.key] = found
+            song = {}
+            if found and stationapis.station_of(found)[0] not in off:
+                song = stationapis.now_playing(found)
             url, data = poll["cover"]
             if song.get("cover") and song["cover"] != url:
                 try:

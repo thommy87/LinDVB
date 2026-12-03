@@ -12,6 +12,8 @@ addresses that need no key:
   * Český rozhlas (api.rozhlas.cz, its open data API): programme, songs with
     covers, logos
   * NPO Radio (nporadio2.nl): the programme on air and next, songs with covers
+  * ANTENNE BAYERN (antenne.de): only the song on air with its cover; its
+    RadioDNS server names the stations but has no programme
 
 Addresses, fixed station lists and the words left out when names are
 compared are data (``stationapis.json``); reading each broadcaster's answer
@@ -132,7 +134,21 @@ def _list_cro(p, get):
             for s in doc.get("data", []) if isinstance(s, dict) and s.get("id") and s.get("name")]
 
 
-_LISTS = {"srg": _list_srg, "bbc": _list_bbc, "rai": _list_rai, "cro": _list_cro}
+def _list_antenne(p, get):
+    out = []
+    aliases = p.get("aliases") or {}
+    for c in json.loads(get(p["list"])).get("data", []):
+        mount = ((c.get("stream") or {}).get("mountpoint") or "") if isinstance(c, dict) else ""
+        if not mount or not c.get("title"):
+            continue
+        logos = [lg.get("url", "") for lg in c.get("logo") or [] if isinstance(lg, dict)]
+        logo = next((u for u in logos if u.endswith((".jpg", ".png"))), "")
+        out.append(_service(p["id"], mount, [c["title"], *aliases.get(mount, [])], logo))
+    return out
+
+
+_LISTS = {"srg": _list_srg, "bbc": _list_bbc, "rai": _list_rai, "cro": _list_cro,
+          "antenne": _list_antenne}
 
 
 def stations(p, cache=None, get=fetch, now=None):
@@ -193,11 +209,11 @@ def _by_stream(p, services, url):
     if hosts and not any(host == h or host.endswith("." + h) for h in hosts):
         return None
     text = parts.path + "?" + parts.query
-    for s in services:
+    for s in sorted(services, key=lambda s: -len(s.sid)):    # "oldie-antenne" before "antenne"
         sid = s.sid.lower()
         # ORF: "oe3" in orf-live.ors-shoutcast.at/oe3-q2a; BBC: its ids are in
         # every stream address (…/bbc_radio_two/…)
-        if (hosts or "_" in sid) and re.search(rf"(?<![a-z0-9_]){re.escape(sid)}(?![a-z0-9_])", text):
+        if (hosts or "_" in sid) and re.search(rf"(?<![a-z0-9_-]){re.escape(sid)}(?![a-z0-9_])", text):
             return s
     return None
 
@@ -437,8 +453,39 @@ def _live_cro(p, data, now):
             "title": d["track"], "cover": cover.replace("http://", "https://", 1), "end": 0}
 
 
+def _live_antenne(p, data, now):
+    d = json.loads(data).get("data") or {}
+    if not isinstance(d, dict) or d.get("class") != "Music" or not d.get("title"):
+        return {}                        # news, promotion, jingles
+    cover, c = "", d.get("cover") or {}
+    if c.get("baseurl") and c.get("filename"):
+        sizes = c.get("sizes") or []
+        size = p.get("cover_size") if p.get("cover_size") in sizes else (sizes or [""])[-1]
+        if size:
+            cover = f"{c['baseurl']}{size}/{c['filename']}.jpg"
+    return {"artist": d.get("artist") or "", "title": d["title"], "cover": cover, "end": 0}
+
+
 _LIVE = {"orf": _live_orf, "srg": _live_srg, "bbc": _live_bbc, "cro": _live_cro,
-         "npo": _live_npo}
+         "npo": _live_npo, "antenne": _live_antenne}
+
+
+def _offline(url):
+    raise OSError("no network here")
+
+
+def song_station(channel, cache=None, data=None):
+    """The station whose song on air the API of a broadcaster names for
+    *channel*, as an ident ("stationapi/…"), or "". Also for channels that
+    RadioDNS matched (ANTENNE BAYERN: RadioDNS without songs). Uses the
+    station lists of *cache* only, never the network."""
+    ident = getattr(channel, "spi_id", "") or ""
+    if ident.startswith(HOST + "/"):
+        return ident
+    found = [(p, stations(p, cache, _offline)) for p in providers(data)
+             if p.get("live") and p["id"] in _LIVE]
+    s = match([channel], [f for f in found if f[1]]).get(channel.key)
+    return s.ident if s is not None else ""
 
 
 def now_playing(ident, get=fetch, now=None, data=None):
