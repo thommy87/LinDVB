@@ -1262,12 +1262,9 @@ class Player(GObject.Object):
         Songs from a broadcaster's API (*source* "api", lindvb.stationapis)
         only count while the stream itself names none: its own tags (ICY
         StreamTitle, RDS RadioText) come first (Alex, 03.12.2026)."""
-        if token != self._token:
+        if token != self._token or (source == "api" and self.own_titles):
             return False
-        if source == "api":
-            if self.own_titles:
-                return False
-        elif "title" in new or "radiotext" in new:
+        if source != "api" and ("title" in new or "radiotext" in new):
             self.own_titles = True
         md = dict(self.metadata)
         if "title" in new and new["title"] != md.get("title"):
