@@ -5967,3 +5967,31 @@ msgstr "Neue RadioDNS-Server für die Community-Liste: {n} (Einstellungen, EPG)"
 #: lindvb/app.py
 msgid "RadioDNS: {n} programmes for {m} radio stations"
 msgstr "RadioDNS: {n} Sendungen für {m} Radiosender"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "RadioDNS-Server und Senderdaten"
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "Die Community-Liste und eigene RadioDNS-Server, neue Server teilen und die Programmdaten, die manche Sender selbst veröffentlichen."
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Weitere Einstellungen…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Programmführer der Radiosender"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Programmdaten der Sender"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Sender ohne RadioDNS, deren eigene Apps Programm, laufenden Titel und Senderlogos veröffentlichen. Wird für die Radiosender genutzt, die RadioDNS nicht kennt."

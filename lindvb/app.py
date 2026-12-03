@@ -494,6 +494,7 @@ class LinDVBApp(Gtk.Application):
         self.settings["radiodns_last"] = time.time()
         servers = list(self.settings.get("radiodns_hosts") or [])
         use_list = bool(self.settings.get("radiodns_community", True))
+        apis_off = list(self.settings.get("radio_apis_off") or [])
 
         def work():
             cache = radiodns.load_cache()
@@ -505,12 +506,13 @@ class LinDVBApp(Gtk.Application):
                 result = radiodns.update(radios, cache, servers,
                                          community=listed if use_list else (), known=listed)
                 # stations without RadioDNS whose broadcaster has a programme
-                # API of its own (lindvb.orfaudio), shown as RadioDNS guides
-                from . import orfaudio
+                # API of its own (lindvb.stationapis), shown as RadioDNS guides
+                from . import stationapis
                 matched, guides, logos, errors, new = result
                 rest = [c for c in radios if c.key not in matched]
-                more, more_guides, more_errors = orfaudio.update(rest)
-                result = ({**matched, **more}, {**guides, **more_guides}, logos,
+                more, more_guides, more_logos, more_errors = stationapis.update(
+                    rest, cache, off=apis_off)
+                result = ({**matched, **more}, {**guides, **more_guides}, {**logos, **more_logos},
                           errors + more_errors, new)
             except Exception as e:  # DNS, network and XML errors end in the status bar
                 result = ({}, {}, {}, [str(e) or type(e).__name__], [])

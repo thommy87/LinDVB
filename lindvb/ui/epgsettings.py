@@ -84,31 +84,12 @@ class EPGPrefs:
             _("Loads the programme of internet and DVB radio stations from the stations' own "
               "RadioDNS servers, refreshed every 6 hours. "
               "Matched stations also get the station's logo."))
-        self.radiodns_list_sw = row(
-            g, _("Use the community list of RadioDNS servers"),
-            Gtk.Switch(active=bool(s.get("radiodns_community", True))),
-            _("A public list of working RadioDNS servers in the LinDVB repository on GitHub, "
-              "downloaded once a day. Servers are checked every week; dead ones are removed. "
-              "Off: only your own servers and those named by the streams' domains."))
-        self.radiodns_hosts = Gtk.TextView(monospace=True, hexpand=True,
-                                           wrap_mode=Gtk.WrapMode.NONE)
-        self.radiodns_hosts.get_buffer().set_text("\n".join(s.get("radiodns_hosts") or []))
-        hosts_sw = Gtk.ScrolledWindow(hexpand=True, min_content_height=80,
-                                      min_content_width=260)
-        hosts_sw.set_child(self.radiodns_hosts)
-        row(g, _("Own RadioDNS servers"), hosts_sw,
-            _("One per line: a server as host:port (port 80 = http), or the name of a "
-              "RadioDNS provider, whose server is looked up in DNS. Internet streams carry no "
-              "FM or DAB id to find their station's server by, so these servers are asked as "
-              "well as the community list and the one the stream's domain names in DNS."))
-        self.share_btn = Gtk.Button(valign=Gtk.Align.CENTER)
-        self.share_btn.connect("clicked", lambda _b: self.on_share())
-        row(g, _("Share with the community"), self.share_btn,
-            _("When LinDVB finds a working RadioDNS server that is not on the community list "
-              "yet, this prepares an e-mail to the LinDVB project (no account needed). After "
-              "you send it, the server is checked and added to the list for everybody. "
-              "Nothing is sent by itself."))
-        self._update_share()
+        self._group, self._row, self._radio_win = group, row, None
+        more = Gtk.Button(label=_("More settings…"), valign=Gtk.Align.CENTER)
+        more.connect("clicked", lambda _b: self.show_radio_settings())
+        row(g, _("RadioDNS servers and broadcaster data"), more,
+            _("The community list and your own RadioDNS servers, sharing new servers, and "
+              "the programme data some broadcasters publish themselves."))
 
         page.append(Gtk.Label(label=_("MediaHighway / Freesat frequencies"), xalign=0,
                               css_classes=["lv-section-title"], margin_top=4))
@@ -181,7 +162,72 @@ class EPGPrefs:
         self.entries = copy.deepcopy(DEFAULT_PROVIDER_FREQS)
         fill(self.store, self.entries)
 
+    # -- "More settings" of the radio guide ---------------------------------------
+    def show_radio_settings(self):
+        """The window with the RadioDNS servers and the broadcaster APIs; its
+        settings are saved with the preferences."""
+        if self._radio_win is not None:
+            self._update_share()
+            self._radio_win.present()
+            return
+        from .. import stationapis
+        s, group, row = self.app.settings, self._group, self._row
+        win = Gtk.Window(title=_("Programme guide of radio stations"), modal=True,
+                         transient_for=self.window, default_width=620, default_height=640,
+                         hide_on_close=True)
+        page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin_top=16,
+                       margin_bottom=16, margin_start=16, margin_end=16)
+        g = group(page, _("RadioDNS"))
+        self.radiodns_list_sw = row(
+            g, _("Use the community list of RadioDNS servers"),
+            Gtk.Switch(active=bool(s.get("radiodns_community", True))),
+            _("A public list of working RadioDNS servers in the LinDVB repository on GitHub, "
+              "downloaded once a day. Servers are checked every week; dead ones are removed. "
+              "Off: only your own servers and those named by the streams' domains."))
+        self.radiodns_hosts = Gtk.TextView(monospace=True, hexpand=True,
+                                           wrap_mode=Gtk.WrapMode.NONE)
+        self.radiodns_hosts.get_buffer().set_text("\n".join(s.get("radiodns_hosts") or []))
+        hosts_sw = Gtk.ScrolledWindow(hexpand=True, min_content_height=80,
+                                      min_content_width=260)
+        hosts_sw.set_child(self.radiodns_hosts)
+        row(g, _("Own RadioDNS servers"), hosts_sw,
+            _("One per line: a server as host:port (port 80 = http), or the name of a "
+              "RadioDNS provider, whose server is looked up in DNS. Internet streams carry no "
+              "FM or DAB id to find their station's server by, so these servers are asked as "
+              "well as the community list and the one the stream's domain names in DNS."))
+        self.share_btn = Gtk.Button(valign=Gtk.Align.CENTER)
+        self.share_btn.connect("clicked", lambda _b: self.on_share())
+        row(g, _("Share with the community"), self.share_btn,
+            _("When LinDVB finds a working RadioDNS server that is not on the community list "
+              "yet, this prepares an e-mail to the LinDVB project (no account needed). After "
+              "you send it, the server is checked and added to the list for everybody. "
+              "Nothing is sent by itself."))
+        self._update_share()
+
+        g = group(page, _("Programme data of broadcasters"))
+        page.insert_child_after(Gtk.Label(
+            label=_("Broadcasters without RadioDNS whose own apps publish their programme, the "
+                    "song on air and the station logos. Used for the radio stations RadioDNS "
+                    "does not know."),
+            xalign=0, wrap=True, css_classes=["lv-hint"]), g.get_prev_sibling())
+        off = set(s.get("radio_apis_off") or [])
+        self.api_checks = {}
+        for p in stationapis.providers():
+            chk = Gtk.CheckButton(active=p["id"] not in off, valign=Gtk.Align.CENTER)
+            self.api_checks[p["id"]] = row(g, p.get("label") or p["id"], chk)
+
+        close = Gtk.Button(label=_("Close"), halign=Gtk.Align.END)
+        close.connect("clicked", lambda _b: win.close())
+        page.append(close)
+        sw = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
+        sw.set_child(page)
+        win.set_child(sw)
+        self._radio_win = win
+        win.present()
+
     def _update_share(self):
+        if not hasattr(self, "share_btn"):
+            return
         new = list(getattr(self.app, "radiodns_new", []) or [])
         self.share_btn.set_label(_("Share ({n})…").format(n=len(new)) if new
                                  else _("No new servers"))
@@ -201,11 +247,17 @@ class EPGPrefs:
         s["epg_tz_offset"] = int(self.tz_spin.get_value())
         s["epg_provider_freqs"] = self.entries
         s["radiodns"] = self.radiodns_sw.get_active()
-        buf = self.radiodns_hosts.get_buffer()
-        text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
-        hosts = [h.strip() for h in text.replace(",", "\n").replace(";", "\n").split() if h.strip()]
-        s["radiodns_hosts"] = list(dict.fromkeys(hosts))
-        s["radiodns_community"] = self.radiodns_list_sw.get_active()
+        if self._radio_win is not None:  # "More settings" was opened
+            buf = self.radiodns_hosts.get_buffer()
+            text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
+            hosts = [h.strip() for h in text.replace(",", "\n").replace(";", "\n").split()
+                     if h.strip()]
+            s["radiodns_hosts"] = list(dict.fromkeys(hosts))
+            s["radiodns_community"] = self.radiodns_list_sw.get_active()
+            s["radio_apis_off"] = [pid for pid, chk in self.api_checks.items()
+                                   if not chk.get_active()]
+            self._radio_win.destroy()
+            self._radio_win = None
         self.priority.save(s)
 
     def apply(self, s):

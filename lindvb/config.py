@@ -368,6 +368,9 @@ DEFAULTS = {
     "radiodns_hosts": [],
     # servers already sent to the community list (not offered again)
     "radiodns_shared": [],
+    # broadcaster programme APIs (lindvb.stationapis, e.g. "orf", "bbc") not
+    # to use; all are used by default
+    "radio_apis_off": [],
     # Tune satellite instances straight from the service list (frequency,
     # polarisation, symbol rate) when they are not in the channel list.
     # Used only when the channel list has satellite channels (a dish).

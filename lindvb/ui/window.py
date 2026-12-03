@@ -210,7 +210,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.player.connect("caption-text", self._on_caption_text)
         # DVB-I pop-up channels come and go with their availability windows
         GLib.timeout_add_seconds(60, self._availability_tick)
-        # the song on air on stations whose programme API names it (lindvb.orfaudio)
+        # the song on air on stations whose programme API names it (lindvb.stationapis)
         self._song_poll = {"key": None, "next": 0.0, "busy": False, "cover": ("", b"")}
         GLib.timeout_add_seconds(5, self._song_api_tick)
         self._update_teletext()
@@ -3152,14 +3152,16 @@ class MainWindow(Gtk.ApplicationWindow):
 
     def _poll_song(self):
         """Ask the station's programme API for the song on air while one of its
-        channels plays (a RadioDNS guide from lindvb.orfaudio): again when the
-        song ends, else every 30 seconds."""
-        from .. import orfaudio
+        channels plays (a RadioDNS guide from lindvb.stationapis): again when
+        the song ends, else every 30 seconds."""
+        from .. import stationapis
         poll = self._song_poll
         ch = self.current
-        code = orfaudio.code_of(getattr(ch, "spi_id", "")) if ch is not None and ch.radio else ""
+        ident = getattr(ch, "spi_id", "") if ch is not None and ch.radio else ""
+        pid, code = stationapis.station_of(ident)
         token = self.player._token
-        if not code or self.player.playbin is None or not self.settings.get("radiodns", True):
+        if not code or self.player.playbin is None or not self.settings.get("radiodns", True) \
+                or pid in (self.settings.get("radio_apis_off") or []):
             poll["key"] = None
             return
         key = (code, token)
@@ -3168,11 +3170,11 @@ class MainWindow(Gtk.ApplicationWindow):
         poll["key"], poll["busy"] = key, True
 
         def work():
-            song = orfaudio.now_playing(code)
+            song = stationapis.now_playing(ident)
             url, data = poll["cover"]
             if song.get("cover") and song["cover"] != url:
                 try:
-                    data = orfaudio.fetch(song["cover"], timeout=10)
+                    data = stationapis.fetch(song["cover"], timeout=10)
                     poll["cover"] = (song["cover"], data)
                 except Exception:  # no cover then; the overlay may look one up
                     data = b""
