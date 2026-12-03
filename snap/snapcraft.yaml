@@ -8,8 +8,9 @@ description: |
   HbbTV, several tuners at once including Unicable/JESS, channel search and a
   channel editor.
 
-  To use a DVB tuner, connect the dvb interface:
-    sudo snap connect lindvb:dvb
+  The dvb interface for the tuners connects automatically. For standby or
+  power-off after recordings, connect the shutdown interface:
+    sudo snap connect lindvb:shutdown
 license: GPL-2.0-or-later
 icon: data/lindvb.svg
 adopt-info: lindvb
@@ -34,11 +35,8 @@ apps:
       - audio-playback
       - home             # recordings in ~/Videos
       - removable-media  # recordings on external drives
-    # No "shutdown" plug: it is a super-privileged interface, so every revision
-    # that asks for it goes into the Snap Store's manual review and cannot be
-    # released. Standby or power-off after a recording therefore does nothing in
-    # the snap (recorder.power_action logs the refused D-Bus call); the Flatpak
-    # and the AppImage still do it. See docs/STORES.md.
+      - shutdown         # standby/power off after recordings; the store allows it,
+                         # but only connected by hand (see docs/STORES.md)
     environment:
       # HbbTV: WebKitGTK 6 is staged below (the GNOME content snap only has
       # webkit2gtk-4.1 for GTK 3). Its bubblewrap sandbox cannot run inside the

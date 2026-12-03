@@ -54,17 +54,17 @@ releases nothing.
 A snap that asks for a **super-privileged** interface is reviewed by hand, and
 until that review is finished the store refuses to release it
 (`resource-not-ready: Snap cannot be published due to inconsistent state.`) and
-keeps the public page hidden. `shutdown` is such an interface, so the snap does
-not ask for it: standby or power-off after a recording does nothing in the snap,
-while the Flatpak and the AppImage still do it. To bring it back, ask for the
-privilege in the
-[Snapcraft forum](https://forum.snapcraft.io/c/privileged-interfaces/39) and add
-`- shutdown` back to the `plugs` list once it is granted.
+keeps the public page hidden. The store has granted LinDVB:
 
-Two more requests are worth making in the
-[forum](https://forum.snapcraft.io/c/store-requests/19), but neither blocks a
-release: the `dvb` interface connecting automatically, so users need not run
-`snap connect lindvb:dvb`, and `removable-media` the same.
+- `dvb`: connects automatically, so users need not run `snap connect lindvb:dvb`.
+- `shutdown`: allowed, but only connected by hand
+  (`sudo snap connect lindvb:shutdown`). Without it, standby or power-off after
+  a recording does nothing in the snap (recorder.power_action logs the refused
+  D-Bus call).
+
+Asking for any further interface, or for `removable-media` to connect
+automatically, goes through the
+[Snapcraft forum](https://forum.snapcraft.io/c/store-requests/19).
 
 ## AUR (`AUR_SSH_PRIVATE_KEY`)
 

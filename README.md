@@ -326,13 +326,13 @@ decoding comes from the runtime's codecs extension, which Flatpak installs with 
 
 ```sh
 sudo snap install lindvb
-sudo snap connect lindvb:dvb          # access to /dev/dvb tuners
 sudo snap connect lindvb:shutdown     # optional: standby/power off after recordings
 lindvb
 ```
 
-The snap comes from the [Snap Store](https://snapcraft.io/lindvb), for amd64 and arm64, and
-updates itself. `sudo snap install --channel=edge lindvb` installs the current development
+The `dvb` interface for the tuners connects automatically; only `shutdown`, for standby or
+power-off after recordings, has to be connected by hand. The snap comes from the
+[Snap Store](https://snapcraft.io/lindvb), for amd64 and arm64, and updates itself. `sudo snap install --channel=edge lindvb` installs the current development
 state instead. To build it yourself: `snapcraft` in the source tree.
 
 ### Debian package (Ubuntu 24.04 LTS and newer, Debian 13)

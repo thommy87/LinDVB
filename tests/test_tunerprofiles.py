@@ -282,5 +282,6 @@ def test_is_placeholder():
 
 def test_no_tuner_reason(tmp_path):
     assert tp.no_tuner_reason({"SNAP_NAME": "lindvb"}, str(tmp_path)) == "snap"
+    assert tp.no_tuner_reason({"SNAP_NAME": "lindvb"}, str(tmp_path / "missing")) == "driver"
     assert tp.no_tuner_reason({}, str(tmp_path / "missing")) == "driver"
     assert tp.no_tuner_reason({}, str(tmp_path)) == ""
