@@ -210,6 +210,9 @@ class MainWindow(Gtk.ApplicationWindow):
         self.player.connect("caption-text", self._on_caption_text)
         # DVB-I pop-up channels come and go with their availability windows
         GLib.timeout_add_seconds(60, self._availability_tick)
+        # the song on air on stations whose programme API names it (lindvb.orfaudio)
+        self._song_poll = {"key": None, "next": 0.0, "busy": False, "cover": ("", b"")}
+        GLib.timeout_add_seconds(5, self._song_api_tick)
         self._update_teletext()
         self.player.connect("eos", self._on_eos)
         self.player.connect("state", lambda _p, s: self._update_transport())
@@ -3142,6 +3145,47 @@ class MainWindow(Gtk.ApplicationWindow):
                            logo=self._channel_logo(self.current) if self.current is not None else "")
             np.tick()
         np.set_visible(show)
+
+    def _song_api_tick(self):
+        """Ask the station's programme API for the song on air while one of its
+        channels plays (a RadioDNS guide from lindvb.orfaudio): again when the
+        song ends, else every 30 seconds."""
+        from .. import orfaudio
+        poll = self._song_poll
+        ch = self.current
+        code = orfaudio.code_of(getattr(ch, "spi_id", "")) if ch is not None and ch.radio else ""
+        token = self.player._token
+        if not code or self.player.playbin is None or not self.settings.get("radiodns", True):
+            poll["key"] = None
+            return True
+        key = (code, token)
+        if poll["busy"] or (key == poll["key"] and time.time() < poll["next"]):
+            return True
+        poll["key"], poll["busy"] = key, True
+
+        def work():
+            song = orfaudio.now_playing(code)
+            url, data = poll["cover"]
+            if song.get("cover") and song["cover"] != url:
+                try:
+                    data = orfaudio.fetch(song["cover"], timeout=10)
+                    poll["cover"] = (song["cover"], data)
+                except Exception:  # no cover then; the overlay may look one up
+                    data = b""
+            GLib.idle_add(done, song, data if song.get("cover") else b"")
+
+        def done(song, cover):
+            poll["busy"] = False
+            end = song.get("end") or 0
+            poll["next"] = min(end + 2, time.time() + 120) if end > time.time() else time.time() + 30
+            if song.get("title"):
+                new = {"title": song["title"], "artist": song["artist"]}
+                if cover:
+                    new["image"] = cover
+                self.player._update_metadata(new, token)
+            return False
+        threading.Thread(target=work, daemon=True).start()
+        return True
 
     def _on_metadata(self, _player, meta):
         self.nowplaying.set_metadata(meta)

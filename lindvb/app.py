@@ -504,6 +504,14 @@ class LinDVBApp(Gtk.Application):
                           else radiodns.bundled_servers())
                 result = radiodns.update(radios, cache, servers,
                                          community=listed if use_list else (), known=listed)
+                # stations without RadioDNS whose broadcaster has a programme
+                # API of its own (lindvb.orfaudio), shown as RadioDNS guides
+                from . import orfaudio
+                matched, guides, logos, errors, new = result
+                rest = [c for c in radios if c.key not in matched]
+                more, more_guides, more_errors = orfaudio.update(rest)
+                result = ({**matched, **more}, {**guides, **more_guides}, logos,
+                          errors + more_errors, new)
             except Exception as e:  # DNS, network and XML errors end in the status bar
                 result = ({}, {}, {}, [str(e) or type(e).__name__], [])
             try:
