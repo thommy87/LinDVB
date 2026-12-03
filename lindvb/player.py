@@ -1263,7 +1263,7 @@ class Player(GObject.Object):
         only count while the stream itself names none: its own tags (ICY
         StreamTitle, RDS RadioText) come first (Alex, 03.12.2026)."""
         if token != self._token or (source == "api" and self.own_titles):
-            return False
+            return                  # also an idle callback: None ends it
         if source != "api" and ("title" in new or "radiotext" in new):
             self.own_titles = True
         md = dict(self.metadata)
@@ -1274,7 +1274,6 @@ class Player(GObject.Object):
         if md != self.metadata:
             self.metadata = md
             self.emit("metadata", dict(md))
-        return False
 
     def _on_demux_audio_pad(self, _demux, pad):
         """Read the RDS RadioText that DVB radio sends with MPEG audio."""
