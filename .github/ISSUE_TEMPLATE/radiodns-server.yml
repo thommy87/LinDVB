@@ -1,5 +1,5 @@
 name: RadioDNS server for the community list
-description: A working RadioDNS server that LinDVB should ask for everybody (normally opened from LinDVB, Preferences > EPG > Share with the community)
+description: A working RadioDNS server that LinDVB should ask for everybody
 title: "RadioDNS server: "
 labels: ["radiodns-server"]
 body:

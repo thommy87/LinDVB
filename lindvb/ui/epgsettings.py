@@ -105,9 +105,9 @@ class EPGPrefs:
         self.share_btn.connect("clicked", lambda _b: self.on_share())
         row(g, _("Share with the community"), self.share_btn,
             _("When LinDVB finds a working RadioDNS server that is not on the community list "
-              "yet, this opens a prefilled issue on GitHub in the browser. After you send it, "
-              "the server is checked and added to the list for everybody. Nothing is sent "
-              "by itself."))
+              "yet, this prepares an e-mail to the LinDVB project (no account needed). After "
+              "you send it, the server is checked and added to the list for everybody. "
+              "Nothing is sent by itself."))
         self._update_share()
 
         page.append(Gtk.Label(label=_("MediaHighway / Freesat frequencies"), xalign=0,
@@ -189,8 +189,7 @@ class EPGPrefs:
         self.share_btn.set_tooltip_text("\n".join(new) or None)
 
     def on_share(self):
-        self.app.share_radiodns(self.window)
-        self._update_share()
+        self.app.share_radiodns(self.window, self._update_share)
 
     def save(self, s):
         """Write the page into settings *s* and apply it (the caller saves)."""

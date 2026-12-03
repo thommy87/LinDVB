@@ -5929,8 +5929,24 @@ msgid "Share with the community"
 msgstr "Mit der Community teilen"
 
 #: lindvb/ui/epgsettings.py
-msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this opens a prefilled issue on GitHub in the browser. After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
-msgstr "Findet LinDVB einen funktionierenden RadioDNS-Server, der noch nicht auf der Community-Liste steht, öffnet dies ein vorausgefülltes Issue auf GitHub im Browser. Nach dem Absenden wird der Server geprüft und für alle in die Liste aufgenommen. Von selbst wird nichts gesendet."
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Findet LinDVB einen funktionierenden RadioDNS-Server, der noch nicht auf der Community-Liste steht, bereitet dies eine E-Mail an das LinDVB-Projekt vor (kein Konto nötig). Nach dem Absenden wird der Server geprüft und für alle in die Liste aufgenommen. Von selbst wird nichts gesendet."
+
+#: lindvb/app.py
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "{n} RadioDNS-Server mit der Community teilen"
+
+#: lindvb/app.py
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Dein E-Mail-Programm öffnet sich mit einer vorbereiteten Nachricht an {address}. Wenn du sie absendest, werden die Server geprüft und für alle in die Community-Liste aufgenommen. LinDVB selbst sendet nichts.\n\nOhne E-Mail-Programm: den Text kopieren und mit dem Betreff „{subject}“ an diese Adresse schicken.\n\n{servers}"
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Text kopieren"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "E-Mail öffnen"
 
 #: lindvb/ui/epgsettings.py
 msgid "Share ({n})…"

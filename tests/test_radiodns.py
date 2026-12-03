@@ -251,14 +251,18 @@ def test_community_list_download_cache_and_fallback(tmp_path):
     assert radiodns.community_servers({}, lambda u: b"<html>", now=T, path=bundled) == ["a.example:443"]
 
 
-def test_share_url():
+def test_share_mail():
     import urllib.parse
-    url = radiodns.share_url(["epg.example.com:443", "rockantenne.de"])
-    assert url.startswith("https://github.com/thommy87/LinDVB/issues/new?")
+    address, subject, text = radiodns.share_mail(["epg.example.com:443", "rockantenne.de"], "0.24.0")
+    assert address == "lindvb.feedback@gmail.com"
+    assert subject == "RadioDNS server: epg.example.com:443 (+1)"
+    assert text.startswith("### Servers\n\nepg.example.com:443\nrockantenne.de\n\n(LinDVB 0.24.0")
+    url = radiodns.mailto(address, subject, text)
+    assert url.startswith("mailto:lindvb.feedback@gmail.com?subject=RadioDNS%20server")
     q = dict(urllib.parse.parse_qsl(url.split("?", 1)[1]))
-    assert q["template"] == "radiodns-server.yml"
-    assert q["title"] == "RadioDNS server: epg.example.com:443 (+1)"
-    assert q["servers"] == "epg.example.com:443\nrockantenne.de"
+    assert q == {"subject": subject, "body": text}
+    # what the workflow reads from the issue the mailbox script opens
+    assert _tool().entries_of(text) == ["epg.example.com:443", "rockantenne.de"]
 
 
 def test_new_servers_are_offered_unless_listed(tmp_path):

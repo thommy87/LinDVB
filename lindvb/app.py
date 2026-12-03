@@ -559,17 +559,47 @@ class LinDVBApp(Gtk.Application):
             done(msg)
         return False
 
-    def share_radiodns(self, parent=None):
-        """Open the prefilled GitHub issue that sends the new RadioDNS servers
-        to the community list; they are not offered again."""
+    def share_radiodns(self, parent=None, done=None):
+        """Offer the new RadioDNS servers for the community list as a prepared
+        e-mail to the project (the mail program, or the text to copy); nothing
+        is sent by LinDVB itself. Shared servers are not offered again."""
         from . import radiodns
-        if not self.radiodns_new:
+        from . import __version__
+        new = list(self.radiodns_new)
+        if not new:
             return
-        Gtk.UriLauncher.new(radiodns.share_url(self.radiodns_new)).launch(parent, None, None)
-        shared = list(self.settings.get("radiodns_shared") or [])
-        self.settings["radiodns_shared"] = list(dict.fromkeys(shared + self.radiodns_new))
-        self.settings.save()
-        self.radiodns_new = []
+        address, subject, text = radiodns.share_mail(new, __version__)
+        dlg = Gtk.AlertDialog(
+            message=_("Share {n} RadioDNS servers with the community").format(n=len(new)),
+            detail=_("Your e-mail program opens with a prepared message to {address}. "
+                     "When you send it, the servers are checked and added to the community "
+                     "list for everybody. LinDVB sends nothing by itself.\n\n"
+                     "Without an e-mail program: copy the text and send it to that address "
+                     "with the subject \"{subject}\".\n\n{servers}").format(
+                         address=address, subject=subject, servers="\n".join(new)),
+            buttons=[_("Cancel"), _("Copy text"), _("Open e-mail")],
+            cancel_button=0, default_button=2)
+
+        def answered(d, res):
+            try:
+                choice = d.choose_finish(res)
+            except GLib.Error:
+                return
+            if choice == 1:
+                from gi.repository import Gdk
+                display = parent.get_display() if parent is not None else Gdk.Display.get_default()
+                display.get_clipboard().set(f"{address}\n{subject}\n\n{text}")
+            elif choice == 2:
+                Gtk.UriLauncher.new(radiodns.mailto(address, subject, text)).launch(parent, None, None)
+            else:
+                return
+            shared = list(self.settings.get("radiodns_shared") or [])
+            self.settings["radiodns_shared"] = list(dict.fromkeys(shared + new))
+            self.settings.save()
+            self.radiodns_new = [e for e in self.radiodns_new if e not in new]
+            if done:
+                done()
+        dlg.choose(parent, None, answered)
 
     # -- DVB-I -----------------------------------------------------------------
     def dvbi_updater(self, block=None):

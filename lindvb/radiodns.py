@@ -21,9 +21,11 @@ its stream address, else by name.
 The community list (``radiodns-servers.json``) lives in the repository: LinDVB
 downloads it from the main branch once a day and keeps the copy it ships with
 as a fallback. A workflow checks every server weekly and drops dead ones;
-servers LinDVB finds by itself can be sent in by a prefilled GitHub issue
-(:func:`share_url`), which the workflow checks and adds. Nothing is sent
-without the user pressing the button.
+servers LinDVB finds by itself can be sent in by a prepared e-mail to the
+project's feedback address (:func:`share_mail`). A script in that mailbox
+(tools/radiodns-mail-intake.gs) turns such mails into GitHub issues, which
+the workflow checks and adds. Nothing is sent without the user sending the
+mail.
 No GTK: the app runs :func:`update` in a thread.
 """
 
@@ -52,11 +54,11 @@ SI_MAX_AGE = 24 * 3600                   # the service lists change rarely
 HOST_MAX_AGE = 7 * 24 * 3600             # SRV lookups of stream domains
 DAYS = 2                                 # today and tomorrow
 
-REPO = "https://github.com/thommy87/LinDVB"
+FEEDBACK_MAIL = "lindvb.feedback@gmail.com"
 COMMUNITY_FILE = Path(__file__).with_name("radiodns-servers.json")
 COMMUNITY_URL = "https://raw.githubusercontent.com/thommy87/LinDVB/main/lindvb/radiodns-servers.json"
 COMMUNITY_MAX_AGE = 24 * 3600
-SHARE_TITLE = "RadioDNS server"          # the workflow takes issues whose title starts so
+SHARE_TITLE = "RadioDNS server"          # mail script and workflow take subjects starting so
 
 @dataclass
 class Service:
@@ -225,14 +227,21 @@ def community_servers(cache, get=None, now=None, path=None):
     return list(entry.get("servers") or []) or bundled_servers(path)
 
 
-def share_url(entries):
-    """The address of a new GitHub issue that sends *entries* to the community
-    list (the form .github/ISSUE_TEMPLATE/radiodns-server.yml)."""
+def share_mail(entries, version=""):
+    """(address, subject, text) of the e-mail that sends *entries* to the
+    community list: the servers under "### Servers", one per line."""
     entries = list(entries)
-    title = f"{SHARE_TITLE}: {entries[0]}" + (f" (+{len(entries) - 1})" if len(entries) > 1 else "")
-    query = urllib.parse.urlencode({"template": "radiodns-server.yml", "title": title,
-                                    "servers": "\n".join(entries)})
-    return f"{REPO}/issues/new?{query}"
+    subject = f"{SHARE_TITLE}: {entries[0]}" + (f" (+{len(entries) - 1})" if len(entries) > 1 else "")
+    sender = f"LinDVB {version}".strip()
+    text = ("### Servers\n\n" + "\n".join(entries) + "\n\n"
+            + f"({sender}: RadioDNS servers for the community list)\n")
+    return FEEDBACK_MAIL, subject, text
+
+
+def mailto(address, subject, text):
+    """A mailto: address that opens the mail program with this message."""
+    q = urllib.parse.urlencode({"subject": subject, "body": text}, quote_via=urllib.parse.quote)
+    return f"mailto:{address}?{q}"
 
 
 # -- service lists and programmes -------------------------------------------------

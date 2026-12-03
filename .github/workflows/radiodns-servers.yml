@@ -6,9 +6,11 @@ name: RadioDNS servers
 #
 #   * weekly: every server is asked for its service list; one failing for two
 #     weeks is removed (nothing is removed when more than half fail at once)
-#   * an issue whose title starts with "RadioDNS server" (opened from LinDVB,
-#     Preferences > EPG > Share with the community): the servers in it are
-#     checked, the working ones added; the issue gets the result and is closed
+#   * an issue whose title starts with "RadioDNS server": the servers in it are
+#     checked, the working ones added; the issue gets the result and is closed.
+#     LinDVB (Preferences > EPG > Share with the community) prepares an e-mail
+#     to the feedback address; tools/radiodns-mail-intake.gs in that mailbox
+#     opens the issue. People with a GitHub account can also use the form.
 #
 # The list is committed straight to main with the workflow token (pushes
 # with it start no other workflows, so no packages are built). The issue text
