@@ -1315,6 +1315,77 @@ void main() {
 }
 """
 
+# --- Guilloché: the frame's wavy lines and the bands of threads --------------------------
+GUILLOCHE = PRELUDE + """
+uniform vec3 u_ground;
+uniform vec2 u_centre;
+uniform vec4 u_frame;        // half width, half height, power, line width
+uniform vec4 u_fcol;         // colour, opacity
+uniform int u_lines;
+uniform vec4 u_line[24];     // lobes, centre, depth, phase
+uniform float u_mod[24];     // phase of the slow modulation
+uniform int u_layers;
+uniform vec4 u_la[5];        // radius, inner, sides, roundness
+uniform vec4 u_lb[5];        // turn, twist, threads, brightness
+uniform vec3 u_lc[5];
+uniform float u_light;
+const float TAU = 6.2831853;
+float shape(float a, float sides, float roundness) {
+    float seg = TAU / sides;
+    float poly = cos(seg * 0.5) / cos(mod(a, seg) - seg * 0.5);
+    return mix(poly, 1.0, roundness);
+}
+void main() {
+    vec2 px = v_uv * u_res;
+    vec2 q = px - u_centre;
+    vec3 col = u_ground;
+    float rho = length(q);
+    float ang = atan(q.y, q.x);
+    // the frame: wavy lines in the frame's own coordinate (1: its edge)
+    float fq = pow(pow(abs(q.x / u_frame.x), u_frame.z) + pow(abs(q.y / u_frame.y), u_frame.z), 1.0 / u_frame.z);
+    for (int i = 0; i < 24; i++) {
+        if (i >= u_lines) break;
+        vec4 l = u_line[i];
+        float d = fq - (l.y + l.z * sin(l.x * ang + l.w) * (0.75 + 0.25 * sin(3.0 * ang + u_mod[i])));
+        float fw = max(fwidth(d), 1e-6);
+        col = mix(col, u_fcol.rgb, u_fcol.a * clamp(u_frame.w * 0.5 - abs(d) / fw + 0.5, 0.0, 1.0));
+    }
+    // the bands, innermost first: the first one that holds the pixel draws it
+    for (int k = 4; k >= 0; k--) {
+        if (k >= u_layers) continue;
+        vec4 la = u_la[k], lb = u_lb[k];
+        float a = ang - lb.x;
+        float rout = la.x * shape(mod(a, TAU), la.z, la.w);
+        float edge = clamp(rout - rho + 0.5, 0.0, 1.0);
+        if (edge <= 0.0) continue;
+        float rin = rout * la.y;
+        if (rho < rin - 0.5) { col = u_ground; break; }
+        vec3 c = u_lc[k];
+        // threads: from the outer edge (t = 0) to the inner edge (t = 1), turning by twist
+        float t = clamp((1.0 - rho / rout) / (1.0 - la.y), 0.0, 1.0);
+        float a0 = a - lb.y * t;
+        float phase = a0 / TAU * lb.z;
+        // its change per pixel, worked out here: derivatives are not defined in this loop
+        float fw = lb.z / TAU * length(vec2(1.0 / max(rho, 1.0), lb.y / (rout * (1.0 - la.y)))) * 1.4;
+        float dist = abs(fract(phase + 0.5) - 0.5) / fw;
+        float cov = clamp(0.45 - dist + 0.5, 0.0, 1.0);
+        cov = mix(min(1.0, 0.9 * fw), cov, smoothstep(0.25, 0.5, 1.0 / fw / 2.0));
+        float seg = TAU / la.z;
+        float ah = mod(a0 + lb.y * 0.5, TAU);
+        float facet = (floor(ah / seg) + 0.5) * seg;
+        float shade = 0.65 + 0.35 * cos(facet + (ah - facet) * la.w + lb.x + u_light);
+        vec3 band = mix(u_ground, c, 0.12 * lb.w);
+        band = mix(band, c, min(1.0, 0.75 * lb.w * shade) * cov);
+        float rim = clamp(1.3 * u_frame.w - (rout - rho) + 0.5, 0.0, 1.0);
+        band = mix(band, c, min(1.0, 0.75 * lb.w) * rim);
+        float hole = clamp(rho - rin + 0.5, 0.0, 1.0);
+        col = mix(col, mix(u_ground, band, hole), edge);
+        break;
+    }
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
+
 # --- World clock: the turning relief map and the light rays -------------------------------
 WORLD = PRELUDE + """
 uniform sampler2D u_map;
@@ -2333,6 +2404,29 @@ class MagnetRenderer(Renderer):
         ctx.footer(f.caption)
 
 
+class GuillocheRenderer(Renderer):
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        layers, (hw, hh, power, _band, lines, fcol, fbright, lw) = st.params(f, w, h)
+        prog = ctx.program("guilloche", GUILLOCHE).use()
+        prog.set("u_ground", *st.GROUND)
+        prog.set("u_centre", *st.centre(w, h))
+        prog.set("u_frame", hw, hh, power, lw)
+        prog.set("u_fcol", *fcol, min(1.0, 0.55 * fbright))
+        lines = lines[:24]
+        prog.set_int("u_lines", len(lines))
+        prog.set_array("u_line", [v for line in lines for v in line[:4]], 4)
+        prog.set_array("u_mod", [line[4] for line in lines])
+        prog.set_int("u_layers", len(layers))
+        prog.set_array("u_la", [v for ly in layers for v in (ly[0], ly[1], ly[2], ly[3])], 4)
+        prog.set_array("u_lb", [v for ly in layers for v in (ly[4], ly[5], ly[6], ly[8])], 4)
+        prog.set_array("u_lc", [c for ly in layers for c in ly[7]], 3)
+        prog.set("u_light", st.LIGHT)
+        ctx.fullscreen(prog)
+        ctx.footer(f.caption)
+
+
 RENDERERS = {
     visuals.Blank: BlankRenderer,
     visuals.GlowWaves: GlowRenderer,
@@ -2352,6 +2446,7 @@ RENDERERS = {
     visuals.WorldClock: WorldClockRenderer,
     visuals.Spirograph: SpirographRenderer,
     visuals.StripeFan: StripesRenderer,
+    visuals.Guilloche: GuillocheRenderer,
     visuals.GoomHD: GoomRenderer,
 }
 

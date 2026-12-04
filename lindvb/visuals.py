@@ -2812,7 +2812,7 @@ class Guilloche(Style):
         twist, threads, colour, brightness)]; frame: (half width, half height,
         power, band, [(lobes, centre, amplitude, phase, modulation phase)] of
         every line, colour, brightness, line width)."""
-        bands = self.spectrum.update(f)
+        self.spectrum.update(f)
         _ease(self.energy, f, 5)
         bass, mid, treble = self.energy
         self.level += ((bass + mid + treble) / 3 - self.level) * min(1.0, f.dt * 4)
