@@ -8,6 +8,7 @@ caps, needles, particles); a new instance is made whenever the user picks a
 style. Plugins can add their own styles the same way (see docs/PLUGINS.md).
 """
 
+import colorsys
 import math
 import random
 import time
@@ -2759,6 +2760,190 @@ class MagneticField(Style):
         footer(cr, w, h, f.caption)
 
 
+def _hsv(h, s, v):
+    return colorsys.hsv_to_rgb(h % 1.0, max(0.0, min(1.0, s)), max(0.0, min(1.0, v)))
+
+
+class Guilloche(Style):
+    """Nested shapes of fine lines in a guilloché frame, after 1970s
+    television idents. In the middle five bands sit inside each other, each
+    woven from a few dozen straight threads that run slanted from its outer
+    to its inner edge, so the threads draw facets of light and shade and
+    moiré where they meet. Every band slowly changes between a polygon (a
+    heptagon, pentagon, nonagon, hexagon) and a circle and turns, the outer
+    ones one way, the inner ones the other. Each band follows its part of
+    the spectrum, bass outside, treble inside: it grows, brightens and gets
+    more threads with it; the music shifts their colours through cyan, blue,
+    violet and green, and every beat flashes them brighter and lets the
+    whole figure jump. Around the picture runs a frame of two sets of wavy
+    guilloché lines, as on a banknote, drifting against each other; the bass
+    deepens their waves, the loudness brightens them. In silence everything
+    stands still."""
+    id, label = "guilloche", "Guilloché (futura)"
+
+    GROUND = rgb("#03050A")
+    SIDES = (7, 5, 9, 6, 7)        # outermost first
+    SIZES = (0.35, 0.27, 0.205, 0.15, 0.10)   # outer radius, 0..1 of the shorter side
+    INNER = 0.70                   # inner edge of a band, 0..1 of its outer edge
+    HUES = (0.53, 0.56, 0.50, 0.60, 0.54)
+    THREADS = (168, 140, 126, 108, 84)
+    # the frame: (lobes, lines, amplitude, drift speed) of the two sets of lines
+    FAMILIES = ((26, 10, 0.30, 0.35), (19, 10, 0.34, -0.27))
+    LIGHT = 2.36                   # the light comes from the top left
+    FRAME = 0.17                   # width of the frame, in the frame's own units (1: its edge)
+    POWER = 5.0                    # how square the frame is
+
+    def __init__(self):
+        self.spectrum = _Spectrum(rise=12.0, fall=2.5, blur=2)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.level = 0.0
+        self.clock = 0.0
+        self.hue = 0.0
+        self.turns = [0.4 * k for k in range(len(self.SIDES))]
+        self.drift = [0.0, 1.3]
+
+    def centre(self, w, h):
+        return w / 2, h / 2
+
+    def params(self, f, w, h):
+        """Advance the state; returns (layers, frame), in pixels. layers,
+        outermost first: [(radius, inner 0..1, sides, roundness 0..1, turn,
+        twist, threads, colour, brightness)]; frame: (half width, half height,
+        power, band, [(lobes, centre, amplitude, phase, modulation phase)] of
+        every line, colour, brightness, line width)."""
+        bands = self.spectrum.update(f)
+        _ease(self.energy, f, 5)
+        bass, mid, treble = self.energy
+        self.level += ((bass + mid + treble) / 3 - self.level) * min(1.0, f.dt * 4)
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 9)
+        pace = 0.0 if f.silent else 0.2 + 1.3 * self.level + 0.6 * self.pulse
+        self.clock += f.dt * pace
+        self.hue += f.dt * pace * (0.012 + 0.05 * mid)
+        s = min(w, h)
+        n = len(self.SIDES)
+        layers = []
+        for k in range(n):
+            v = min(1.0, self.spectrum.at(k / (n - 1)) * 1.2)
+            self.turns[k] += f.dt * pace * (0.10 + 0.04 * k) * (1 if k % 2 else -1)
+            radius = s * self.SIZES[k] * (0.86 + 0.30 * v + 0.07 * self.pulse)
+            roundness = 0.5 + 0.5 * math.sin(self.clock * (0.21 + 0.05 * k) + 1.7 * k)
+            twist = (0.35 + 0.5 * mid) * (TAU / self.SIDES[k]) * (1 if k % 2 else -1)
+            hue = self.HUES[k] + 0.12 * math.sin(self.hue * TAU + k * 0.9) + 0.06 * v
+            bright = 0.45 + 0.55 * v + 0.25 * self.pulse
+            colour = _hsv(hue, 0.70 - 0.35 * self.pulse, 1.0)
+            layers.append((radius, self.INNER, self.SIDES[k], roundness, self.turns[k], twist,
+                           self.THREADS[k], colour, bright))
+        lines = []
+        for i, (lobes, count, amp, speed) in enumerate(self.FAMILIES):
+            self.drift[i] += f.dt * pace * speed
+            depth = amp * (0.55 + 0.9 * bass)
+            for j in range(count):
+                lines.append((lobes, 1 - self.FRAME / 2, self.FRAME / 2 * depth * (0.6 + 0.4 * (j % 2)),
+                              self.drift[i] * lobes + j * TAU / count, self.drift[i] * 3 + j * 0.5))
+        frame_colour = _hsv(0.55 + 0.1 * math.sin(self.hue * TAU * 0.7 + 2.0), 0.55, 1.0)
+        frame = (w / 2 * 0.975, h / 2 * 0.965, self.POWER, self.FRAME, lines, frame_colour,
+                 0.35 + 0.5 * self.level + 0.2 * self.pulse, max(1.0, s / 620))
+        return layers, frame
+
+    @staticmethod
+    def shape(a, sides, roundness):
+        """Radius of a band's outline at angle a (radians, from its turn),
+        1 at the corners of the polygon; ``roundness`` 1 is a circle."""
+        seg = TAU / sides
+        poly = math.cos(seg / 2) / math.cos((a % seg) - seg / 2)
+        return poly + (1.0 - poly) * roundness
+
+    def shade(self, a, sides, roundness, turn):
+        """Light on a band at angle a: its facets are lit from the top left."""
+        seg = TAU / sides
+        facet = (math.floor(a / seg) + 0.5) * seg
+        return 0.65 + 0.35 * math.cos(facet + (a - facet) * roundness + turn + self.LIGHT)
+
+    def threads(self, cx, cy, layer, steps=8):
+        """The threads of one band: [(points, shade)], each from the outer
+        edge to the inner edge, turning by ``twist`` on the way."""
+        radius, inner, sides, roundness, turn, twist, count, _c, _b = layer
+        out = []
+        for i in range(count):
+            a0 = i / count * TAU
+            pts = []
+            for k in range(steps + 1):
+                t = k / steps
+                a = a0 + twist * t
+                r = radius * self.shape(a, sides, roundness) * (1 - t * (1 - inner))
+                pts.append((cx + math.cos(a + turn) * r, cy + math.sin(a + turn) * r))
+            out.append((pts, self.shade(a0 + twist / 2, sides, roundness, turn)))
+        return out
+
+    @staticmethod
+    def frame_point(cx, cy, hw, hh, power, q, a):
+        """The point at angle a whose frame coordinate is q (1: the frame's edge)."""
+        c, s = math.cos(a), math.sin(a)
+        unit = (abs(c / hw) ** power + abs(s / hh) ** power) ** (1 / power)
+        return cx + c * q / unit, cy + s * q / unit
+
+    @staticmethod
+    def frame_q(line, a):
+        """Frame coordinate of a guilloché line at angle a."""
+        lobes, centre, depth, phase, mod = line
+        return centre + depth * math.sin(lobes * a + phase) * (0.75 + 0.25 * math.sin(3 * a + mod))
+
+    def draw(self, cr, w, h, f):
+        layers, (hw, hh, power, band, lines, fcol, fbright, lw) = self.params(f, w, h)
+        cx, cy = self.centre(w, h)
+        cr.set_source_rgb(*self.GROUND)
+        cr.paint()
+        # the frame
+        cr.set_line_width(lw)
+        cr.set_source_rgba(*fcol, min(1.0, 0.55 * fbright))
+        steps = 480
+        for line in lines:
+            for i in range(steps + 1):
+                a = i / steps * TAU
+                p = self.frame_point(cx, cy, hw, hh, power, self.frame_q(line, a), a)
+                (cr.line_to if i else cr.move_to)(*p)
+            cr.close_path()
+            cr.stroke()
+        # the bands, outermost first, each over the ones outside it
+        for layer in layers:
+            radius, inner, sides, roundness, turn, _tw, _n, colour, bright = layer
+            outline = []
+            for i in range(97):
+                a = i / 96 * TAU
+                r = radius * self.shape(a, sides, roundness)
+                outline.append((cx + math.cos(a + turn) * r, cy + math.sin(a + turn) * r))
+            for p in outline:
+                cr.line_to(*p)
+            cr.close_path()
+            cr.set_source_rgb(*self.GROUND)
+            cr.fill_preserve()
+            cr.set_source_rgba(*colour, 0.12 * bright)
+            cr.fill()
+            cr.set_line_width(lw * 0.9)
+            for pts, shade in self.threads(cx, cy, layer):
+                cr.move_to(*pts[0])
+                for p in pts[1:]:
+                    cr.line_to(*p)
+                cr.set_source_rgba(*colour, min(1.0, 0.75 * bright * shade))
+                cr.stroke()
+            cr.set_line_width(lw * 1.6)
+            cr.set_source_rgba(*colour, min(1.0, 0.75 * bright))
+            for p in outline:
+                cr.line_to(*p)
+            cr.close_path()
+            cr.stroke()
+            # the hole in the middle of the band
+            for i in range(97):
+                a = i / 96 * TAU
+                r = radius * inner * self.shape(a, sides, roundness)
+                cr.line_to(cx + math.cos(a + turn) * r, cy + math.sin(a + turn) * r)
+            cr.close_path()
+            cr.set_source_rgb(*self.GROUND)
+            cr.fill()
+        footer(cr, w, h, f.caption)
+
+
 class GoomHD(Style):
     """GOOM 2k4 at the screen's own resolution.
 
@@ -2849,7 +3034,8 @@ class GoomHD(Style):
 
 
 STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, MagneticField, Supernova, OccasusSolis, AuroraBorealis,
-          OpArt, RadioTower, StationClock, WorldClock, Spirograph, StripeFan, GoomHD,
+          OpArt, RadioTower, StationClock, WorldClock, Spirograph, StripeFan, Guilloche,
+          GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 
