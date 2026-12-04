@@ -2811,9 +2811,9 @@ class Guilloche(Style):
     GROUND = rgb("#03050A")
     # sides, size (0..1 of the shorter side), lobes of the two blended waves
     # and of the rope (as multiples of the sides), lines, hue; outermost first
-    RINGS = ((7, 0.33, 2, 3, 1, 64, 0.53), (5, 0.255, 3, 2, 2, 56, 0.58),
-             (9, 0.19, 1, 2, 1, 48, 0.49), (6, 0.135, 2, 4, 1, 40, 0.62),
-             (7, 0.085, 1, 3, 1, 32, 0.54))
+    RINGS = ((7, 0.37, 2, 3, 1, 64, 0.53), (7, 0.26, 3, 2, 2, 56, 0.58),
+             (6, 0.185, 1, 2, 1, 48, 0.49), (7, 0.13, 2, 3, 1, 40, 0.62))
+    WIDTH = 0.3                    # width of a ring, 0..1 of its radius
     # the frame: (lobes, lines, amplitude, drift speed) of the two sets of lines
     FAMILIES = ((26, 10, 0.30, 0.35), (19, 10, 0.34, -0.27))
     FRAME = 0.17                   # width of the frame, in the frame's own units (1: its edge)
@@ -2830,6 +2830,7 @@ class Guilloche(Style):
         n = len(self.RINGS)
         self.turns = [0.4 * k for k in range(n)]
         self.phases = [[0.7 * k, 1.9 * k] for k in range(n)]
+        self.morphs = [1.7 * k for k in range(n)]
         self.hues = [0.0] * n
         self.drift = [0.0, 1.3]
 
@@ -2866,15 +2867,22 @@ class Guilloche(Style):
             # every ring goes round the colour wheel at its own pace, faster with its music
             self.hues[k] += f.dt * pace * (0.025 + 0.012 * k + 0.08 * v) * (1 if k % 2 else 0.8)
             hue = hue + self.hues[k] + 0.08 * v
+            # the shape changes faster the louder its part of the music, with a kick on every beat
+            self.morphs[k] += f.dt * pace * (0.35 + 0.05 * k + 0.9 * v) + (0.25 if f.beat > 0.95 else 0.0) * pace
+            morph = self.morphs[k]
+            seg = TAU / sides
             rings.append({
-                "radius": s * size * (0.84 + 0.32 * v + 0.07 * self.pulse),
+                "radius": s * size * (0.86 + 0.26 * v + 0.07 * self.pulse),
                 "sides": sides,
-                "roundness": 0.1 + 0.9 * math.sin(self.clock * (0.19 + 0.04 * k) + 1.7 * k),
+                "roundness": 0.25 + 0.7 * math.sin(morph) + 0.15 * math.sin(2.3 * morph),
                 "turn": self.turns[k],
+                "width": self.WIDTH * (0.85 + 0.3 * math.sin(0.7 * morph + k)),
+                # each line inside the ring is the shape turned a little further, as in string art
+                "twist": seg * (0.3 + 0.45 * mid + 0.25 * self.pulse + 0.2 * math.sin(0.9 * morph)) * sign,
                 "lobes": (sides * m1, sides * m2, sides * m3),
-                "blend": 0.5 + 0.5 * math.sin(self.clock * (0.13 + 0.03 * k) + 0.8 * k + 2.0 * mid),
-                "a1": 0.012 + 0.06 * lo + 0.015 * self.pulse, "p1": self.phases[k][0],
-                "a2": 0.008 + 0.04 * hi, "p2": self.phases[k][1],
+                "blend": 0.5 + 0.5 * math.sin(0.6 * morph + 0.8 * k + 2.0 * mid),
+                "a1": 0.004 + 0.022 * lo + 0.008 * self.pulse, "p1": self.phases[k][0],
+                "a2": 0.003 + 0.014 * hi, "p2": self.phases[k][1],
                 "lines": lines,
                 "colours": (_hsv(hue, 0.70 - 0.35 * self.pulse, 1.0),
                             _hsv(hue + 0.09, 0.55 - 0.3 * self.pulse, 1.0)),
@@ -2903,13 +2911,18 @@ class Guilloche(Style):
 
     @classmethod
     def ring_radius(cls, ring, a, j):
-        """Radius of line ``j`` of a ring at angle a (radians, from its turn)."""
+        """Radius of line ``j`` of a ring at angle a (radians, from its turn):
+        line 0 is the outer edge, each further one a little smaller and
+        turned by ``twist`` over the width of the ring, all with the same
+        waves, each a little further on."""
         n1, n2, n3 = ring["lobes"]
-        d = TAU * j / ring["lines"]
+        u = j / max(1, ring["lines"] - 1)
+        d = math.pi * j / ring["lines"]
         x = ring["blend"]
         wave = ring["a1"] * ((1 - x) * math.sin(n1 * a + ring["p1"] + d) + x * math.sin(n2 * a + ring["p1"] + d)) \
             + ring["a2"] * math.sin(n3 * a + ring["p2"] - 2 * d)
-        return ring["radius"] * cls.shape(a, ring["sides"], ring["roundness"]) * (1 + wave)
+        return ring["radius"] * (1 - ring["width"] * u) \
+            * cls.shape(a - ring["twist"] * u, ring["sides"], ring["roundness"]) * (1 + wave)
 
     @staticmethod
     def frame_point(cx, cy, hw, hh, power, q, a):
@@ -2946,7 +2959,7 @@ class Guilloche(Style):
         steps = 240
         for ring in rings:
             turn = ring["turn"]
-            alpha = min(1.0, 0.4 * ring["bright"] * math.sqrt(self.CAIRO_STEP))
+            alpha = min(1.0, 0.45 * ring["bright"] * math.sqrt(self.CAIRO_STEP))
             for j in range(0, ring["lines"], self.CAIRO_STEP):
                 for i in range(steps):
                     a = i / steps * TAU

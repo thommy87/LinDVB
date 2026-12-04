@@ -1329,7 +1329,7 @@ uniform int u_rings;
 uniform vec4 u_ra[5];        // radius, sides, roundness, turn
 uniform vec4 u_rb[5];        // lobes n1, n2, n3, blend
 uniform vec4 u_rc[5];        // depth a1, phase p1, depth a2, phase p2
-uniform vec4 u_rd[5];        // lines, opacity
+uniform vec4 u_rd[5];        // lines, opacity, width, twist
 uniform vec3 u_c0[5], u_c1[5];
 const float TAU = 6.2831853;
 float shape(float a, float sides, float roundness) {
@@ -1358,16 +1358,17 @@ void main() {
         if (k >= u_rings) break;
         vec4 ra = u_ra[k], rb = u_rb[k], rc = u_rc[k];
         float depth = rc.x + rc.z;
-        if (rho < ra.x * 0.6 * (1.0 - depth) - 2.0 || rho > ra.x * (1.0 + depth) + 2.0) continue;
+        float width = u_rd[k].z, twist = u_rd[k].w;
+        if (rho < ra.x * (1.0 - width) * 0.55 * (1.0 - depth) - 2.0 || rho > ra.x * (1.0 + depth) + 2.0) continue;
         float a = mod(ang - ra.w, TAU);
-        float base = ra.x * shape(a, ra.y, ra.z);
-        float slope = ra.x * (shape(a + 0.002, ra.y, ra.z) - shape(a - 0.002, ra.y, ra.z)) / 0.004;
+        float seg = TAU / ra.y;
         // the three waves as rotating (sin, cos) pairs
         vec2 w1 = vec2(sin(rb.x * a + rc.y), cos(rb.x * a + rc.y));
         vec2 w2 = vec2(sin(rb.y * a + rc.y), cos(rb.y * a + rc.y));
         vec2 w3 = vec2(sin(rb.z * a + rc.w), cos(rb.z * a + rc.w));
         int n = int(u_rd[k].x + 0.5);
-        float dd = TAU / u_rd[k].x;
+        float dd = 3.1415927 / u_rd[k].x;
+        float du = 1.0 / max(1.0, u_rd[k].x - 1.0);
         vec2 r1 = vec2(sin(dd), cos(dd));
         vec2 r3 = vec2(sin(-2.0 * dd), cos(-2.0 * dd));
         vec2 light = vec2(0.0);
@@ -1375,6 +1376,12 @@ void main() {
             if (j >= n) break;
             float wave = rc.x * mix(w1.x, w2.x, rb.w) + rc.z * w3.x;
             float dwave = rc.x * mix(rb.x * w1.y, rb.y * w2.y, rb.w) + rc.z * rb.z * w3.y;
+            // line j: smaller by width and turned by twist over the ring
+            float u = float(j) * du;
+            float x = mod(a - twist * u, seg) - seg * 0.5;
+            float poly = cos(seg * 0.5) / cos(x);
+            float base = ra.x * (1.0 - width * u) * mix(poly, 1.0, ra.z);
+            float slope = ra.x * (1.0 - width * u) * (1.0 - ra.z) * poly * tan(x);
             float r = base * (1.0 + wave);
             float dr = slope * (1.0 + wave) + base * dwave;
             float dist = abs(rho - r) / sqrt(1.0 + dr * dr / max(rho * rho, 1.0));
@@ -2428,7 +2435,7 @@ class GuillocheRenderer(Renderer):
         prog.set_array("u_ra", [v for r in rings for v in (r["radius"], r["sides"], r["roundness"], r["turn"])], 4)
         prog.set_array("u_rb", [v for r in rings for v in (*r["lobes"], r["blend"])], 4)
         prog.set_array("u_rc", [v for r in rings for v in (r["a1"], r["p1"], r["a2"], r["p2"])], 4)
-        prog.set_array("u_rd", [v for r in rings for v in (min(64, r["lines"]), min(1.0, 0.4 * r["bright"]), 0.0, 0.0)], 4)
+        prog.set_array("u_rd", [v for r in rings for v in (min(64, r["lines"]), min(1.0, 0.45 * r["bright"]), r["width"], r["twist"])], 4)
         prog.set_array("u_c0", [c for r in rings for c in r["colours"][0]], 3)
         prog.set_array("u_c1", [c for r in rings for c in r["colours"][1]], 3)
         ctx.fullscreen(prog)
