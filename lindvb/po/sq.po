@@ -1907,6 +1907,12 @@ msgstr "Spirograf (futura)"
 msgid "Stripe fan (futura)"
 msgstr "Freskore me vija (futura)"
 
+msgid "Magnetic field (modern)"
+msgstr "Fushë magnetike (modern)"
+
+msgid "Guilloché (futura)"
+msgstr "Guilloché (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

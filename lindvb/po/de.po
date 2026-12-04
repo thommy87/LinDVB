@@ -1916,6 +1916,12 @@ msgstr "Spirograph (futura)"
 msgid "Stripe fan (futura)"
 msgstr "Streifenfächer (futura)"
 
+msgid "Magnetic field (modern)"
+msgstr "Magnetfeld (modern)"
+
+msgid "Guilloché (futura)"
+msgstr "Guilloché (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

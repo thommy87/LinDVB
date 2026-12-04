@@ -1907,6 +1907,12 @@ msgstr "Սպիրոգրաֆ (futura)"
 msgid "Stripe fan (futura)"
 msgstr "Գծավոր հովհար (futura)"
 
+msgid "Magnetic field (modern)"
+msgstr "Մագնիսական դաշտ (ժամանակակից)"
+
+msgid "Guilloché (futura)"
+msgstr "Գիլյոշ (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

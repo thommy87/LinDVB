@@ -1907,6 +1907,12 @@ msgstr "สไปโรกราฟ (futura)"
 msgid "Stripe fan (futura)"
 msgstr "พัดลายทาง (futura)"
 
+msgid "Magnetic field (modern)"
+msgstr "สนามแม่เหล็ก (โมเดิร์น)"
+
+msgid "Guilloché (futura)"
+msgstr "กิโยเช (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

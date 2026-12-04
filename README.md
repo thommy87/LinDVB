@@ -100,13 +100,15 @@ them.
 * Radio visualisations, drawn on the graphics card (OpenGL) at full resolution:
   glow waves, nebula particles, light ribbons (threads of light over a
   rippling water reflection), pulsar (a core bursting into spectrum-shaped
-  colour flames with spokes, orbits and star dust) (modern); supernova (a white-hot core
+  colour flames with spokes, orbits and star dust), magnetic field (rays and the loops of a
+  magnet's field lines that follow spectrum and bass) (modern); supernova (a white-hot core
   in a shell of glowing filaments), occasus solis (a sunset with rays between
   drifting clouds), aurora borealis (northern lights over snowy mountains) (opus);
   op art (rings that move with the music), radio tower (radio waves over a
   city skyline), station clock and world clock (the system time as on 1960s
   television, the world clock over a turning world map with rays of light),
-  spirograph and stripe fan, in the style of the 1960s and 1970s (futura); Goom HD (the original GOOM logic, drawn by
+  spirograph, stripe fan and guilloché (nested bands of fine threads changing between
+  polygons and circles, in a frame of moving wavy lines), in the style of the 1960s and 1970s (futura); Goom HD (the original GOOM logic, drawn by
   shaders natively up to 4K), LED spectrum analyser, VU meters and oscilloscope (classic);
   plugins can add their own.
   A button at the bottom right of the control bar picks the visualisation; it

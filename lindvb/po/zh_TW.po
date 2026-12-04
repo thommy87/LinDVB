@@ -1907,6 +1907,12 @@ msgstr "繁花曲線（futura）"
 msgid "Stripe fan (futura)"
 msgstr "條紋扇（futura）"
 
+msgid "Magnetic field (modern)"
+msgstr "磁場（現代）"
+
+msgid "Guilloché (futura)"
+msgstr "扭索紋（futura）"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 
