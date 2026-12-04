@@ -2598,9 +2598,12 @@ class MagneticField(Style):
     towards the sides) and shines brighter and further out the louder its
     part is. The loops are as wide as the bass: each loop shows the bass of a
     moment earlier, the further out the older, so a kick drum rolls outwards
-    through them, and every beat sends a bright field line from the core out
-    past the loops to the edges. The mids tilt the magnet a little to and
-    fro; the core's halo glows with the loudness. In silence the rays and
+    through them. Field lines erupt from the core all the time while music
+    plays and travel past the loops to the edges: a bright one on every beat
+    and every rise of the bass, fainter ones in a steady stream as fast as
+    the music is loud. The mids tilt the magnet a little to and
+    fro; the core's halo glows with the loudness. The loops' colours run
+    round the colour wheel from the inside out, faster the louder it is. In silence the rays and
     loops dim to a faint, still picture."""
     id, label = "magnet", "Magnetic field (modern)"
 
@@ -2608,9 +2611,9 @@ class MagneticField(Style):
     LINE = rgb("#3F82BC")          # rays and loops at rest
     HOT = rgb("#A9DBFF")           # what they turn towards when loud
     RAYS = 120
-    LOOPS = 8
-    LAG = 2.5                      # history samples per loop: how fast the bass rolls outwards
-    PULSES = 8
+    LOOPS = 16
+    LAG = 1.25                     # history samples per loop: how fast the bass rolls outwards
+    PULSES = 14
     CENTRE = 0.44                  # height of the core, 0..1
     SHADE = 0.5                    # how dark the inside of the loops is
 
@@ -2622,7 +2625,10 @@ class MagneticField(Style):
         self.level = 0.0
         self.clock = 0.0
         self.pulses = []            # [field line size 0..1 of the way out, strength]
+        self.hue = 0.0
         self._cool = 0.0
+        self._slow = 0.0            # slow average of the bass, for its onsets
+        self._due = 0.0             # time to the next field line of the steady stream
 
     def centre(self, w, h):
         return w / 2, h * self.CENTRE
@@ -2631,9 +2637,9 @@ class MagneticField(Style):
         """Advance the state; returns a dict, sizes in pixels: "core" radius,
         "halo" brightness, "tilt" of the magnet's axis (radians from the
         vertical), "rays" as [(brightness 0..1, reach)] going round from the
-        top clockwise, "loops" as [(size, brightness)] from the inside out
-        (a loop reaches ``size`` from the core at the sides), "shadow" the
-        size of the dark inside, "pulses" as [(size, brightness)]."""
+        top clockwise, "loops" as [(size, brightness, colour)] from the inside
+        out (a loop reaches ``size`` from the core at the sides), "shadow" the
+        size of the dark inside, "pulses" as [(size, brightness, colour)]."""
         bands = self.spectrum.update(f)
         self.history.push([sum(bands[:max(1, len(bands) // 6)]) / max(1, len(bands) // 6)], f.dt)
         _ease(self.energy, f, 5)
@@ -2642,15 +2648,28 @@ class MagneticField(Style):
         self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 9)
         if not f.silent:
             self.clock += f.dt * (0.3 + 1.2 * mid)
+            self.hue += f.dt * (0.02 + 0.1 * self.level + 0.08 * self.pulse)
         s = min(w, h)
         far = math.hypot(w, h)
-        # a beat sends a field line outwards
+        # field lines erupt from the core all the time while music plays: a
+        # strong one on every beat and every rise of the bass, weaker ones in
+        # a steady stream as fast as the music is loud
+        raw = f.bands[:max(1, len(f.bands) // 6)]
+        low = sum(raw) / len(raw)
+        self._slow += (low - self._slow) * min(1.0, f.dt * 2.5)
         self._cool = max(0.0, self._cool - f.dt)
-        if not f.silent and f.beat > 0.9 and self._cool <= 0.0:
-            self.pulses.append([0.0, 0.5 + 0.5 * min(1.0, bass * 1.4)])
-            self._cool = 0.22
+        self._due -= f.dt
+        if not f.silent:
+            onset = low - self._slow
+            if self._cool <= 0.0 and (f.beat > 0.9 or onset > 0.08):
+                self.pulses.append([0.0, 0.6 + 0.4 * min(1.0, low * 1.3)])
+                self._cool = 0.16
+                self._due = max(self._due, 0.12)
+            elif self._due <= 0.0:
+                self.pulses.append([0.0, 0.25 + 0.35 * self.level])
+                self._due = 1.0 / (1.2 + 5.0 * self.level)
         for p in self.pulses:
-            p[0] += f.dt * (0.35 + 0.5 * self.level)
+            p[0] += f.dt * (0.28 + 0.35 * self.level)
         self.pulses = [p for p in self.pulses if p[0] < 1.0][-self.PULSES:]
         tilt = 0.09 * math.sin(self.clock * 0.37) + 0.04 * math.sin(self.clock * 0.91)
         rays = []
@@ -2666,15 +2685,24 @@ class MagneticField(Style):
             b = hist.at(k * self.LAG, 0.0)
             u = k / (self.LOOPS - 1)
             size = big * (0.16 + 0.84 * u ** 1.15) * (0.92 + 0.22 * b)
-            loops.append((size, 0.18 + 0.55 * b + 0.15 * (1 - u)))
+            v = 0.18 + 0.55 * b + 0.15 * (1 - u)
+            # the colours run through the loops from the inside out, faster with the music
+            hue = 0.58 + self.hue - 0.35 * u + 0.08 * b
+            loops.append((size, v, self.lit(_hsv(hue, 0.62, 0.95), v)))
         core = s * (0.036 + 0.008 * self.pulse)
         pulses = []
         for pos, strength in self.pulses:
             size = core * 2 + (far * 1.4) * pos ** 1.3
-            pulses.append((size, strength * (1 - pos) ** 1.5))
+            v = strength * (1 - pos) ** 1.5
+            pulses.append((size, v, self.lit(_hsv(0.58 + self.hue, 0.35, 1.0), v)))
         return {"core": core, "halo": 0.25 + 0.6 * self.level + 0.4 * self.pulse, "tilt": tilt,
                 "rays": rays, "loops": loops, "shadow": loops[-1][0] * 1.06, "pulses": pulses,
                 "level": self.level}
+
+    @staticmethod
+    def lit(colour, v):
+        """A loop's colour at brightness v: towards white when loud."""
+        return _mix(colour, (1.0, 1.0, 1.0), 0.45 * max(0.0, min(1.0, (v - 0.35) / 0.65)) ** 1.5)
 
     def colour(self, v):
         """Line colour at brightness v (0..1)."""
@@ -2736,10 +2764,9 @@ class MagneticField(Style):
         cr.set_source_rgba(*self.OUTER, self.SHADE)
         cr.fill()
         # the loops and the beat's field lines
-        lines = list(p["loops"]) + [(size, a) for size, a in p["pulses"]]
-        for size, v in lines:
-            cr.set_line_width(lw * (1.4 + 1.2 * v))
-            cr.set_source_rgba(*self.colour(v), self.loop_alpha(v))
+        for size, v, colour in list(p["loops"]) + list(p["pulses"]):
+            cr.set_line_width(lw * (0.7 + 0.6 * v))
+            cr.set_source_rgba(*colour, self.loop_alpha(v))
             for side in (1, -1):
                 pts = self.loop_points(cx, cy, size, tilt, side)
                 cr.move_to(*pts[0])
@@ -2765,33 +2792,36 @@ def _hsv(h, s, v):
 
 
 class Guilloche(Style):
-    """Nested shapes of fine lines in a guilloché frame, after 1970s
-    television idents. In the middle five bands sit inside each other, each
-    woven from a few dozen straight threads that run slanted from its outer
-    to its inner edge, so the threads draw facets of light and shade and
-    moiré where they meet. Every band slowly changes between a polygon (a
-    heptagon, pentagon, nonagon, hexagon) and a circle and turns, the outer
-    ones one way, the inner ones the other. Each band follows its part of
-    the spectrum, bass outside, treble inside: it grows, brightens and gets
-    more threads with it; the music shifts their colours through cyan, blue,
-    violet and green, and every beat flashes them brighter and lets the
-    whole figure jump. Around the picture runs a frame of two sets of wavy
-    guilloché lines, as on a banknote, drifting against each other; the bass
-    deepens their waves, the loudness brightens them. In silence everything
-    stands still."""
+    """Rings woven from hundreds of wavy lines in a guilloché frame, after
+    1970s television idents and the engraving on banknotes. In the middle
+    five rings sit inside each other. Each ring is made of dozens of closed
+    lines that run once round a shape, a polygon (heptagon, pentagon,
+    nonagon, hexagon), a circle or a star, and wave around it: every line
+    is the same wave a little further on, so together they weave a ribbon
+    with ropes, crossings and moiré. The music changes everything all the
+    time: each ring follows its part of the spectrum (bass outside, treble
+    inside), which sets its size and how deep its two waves are; the waves
+    blend between different numbers of lobes, the shape between polygon,
+    circle and star, and the rings turn against each other, so the figure
+    never takes the same shape twice. Every ring goes round the colour wheel
+    at its own pace, faster the louder its part of the spectrum, and every
+    beat flashes the colours and lets the figure jump.
+    Around the picture runs a frame of two sets of wavy lines drifting
+    against each other; the bass deepens their waves, the loudness
+    brightens them. In silence everything stands still."""
     id, label = "guilloche", "Guilloché (futura)"
 
     GROUND = rgb("#03050A")
-    SIDES = (7, 5, 9, 6, 7)        # outermost first
-    SIZES = (0.35, 0.27, 0.205, 0.15, 0.10)   # outer radius, 0..1 of the shorter side
-    INNER = 0.70                   # inner edge of a band, 0..1 of its outer edge
-    HUES = (0.53, 0.56, 0.50, 0.60, 0.54)
-    THREADS = (168, 140, 126, 108, 84)
+    # sides, size (0..1 of the shorter side), lobes of the two blended waves
+    # and of the rope (as multiples of the sides), lines, hue; outermost first
+    RINGS = ((7, 0.33, 2, 3, 1, 64, 0.53), (5, 0.255, 3, 2, 2, 56, 0.58),
+             (9, 0.19, 1, 2, 1, 48, 0.49), (6, 0.135, 2, 4, 1, 40, 0.62),
+             (7, 0.085, 1, 3, 1, 32, 0.54))
     # the frame: (lobes, lines, amplitude, drift speed) of the two sets of lines
     FAMILIES = ((26, 10, 0.30, 0.35), (19, 10, 0.34, -0.27))
-    LIGHT = 2.36                   # the light comes from the top left
     FRAME = 0.17                   # width of the frame, in the frame's own units (1: its edge)
     POWER = 5.0                    # how square the frame is
+    CAIRO_STEP = 4                 # without OpenGL only every 4th line of a ring is drawn
 
     def __init__(self):
         self.spectrum = _Spectrum(rise=12.0, fall=2.5, blur=2)
@@ -2800,18 +2830,23 @@ class Guilloche(Style):
         self.level = 0.0
         self.clock = 0.0
         self.hue = 0.0
-        self.turns = [0.4 * k for k in range(len(self.SIDES))]
+        n = len(self.RINGS)
+        self.turns = [0.4 * k for k in range(n)]
+        self.phases = [[0.7 * k, 1.9 * k] for k in range(n)]
+        self.hues = [0.0] * n
         self.drift = [0.0, 1.3]
 
     def centre(self, w, h):
         return w / 2, h / 2
 
     def params(self, f, w, h):
-        """Advance the state; returns (layers, frame), in pixels. layers,
-        outermost first: [(radius, inner 0..1, sides, roundness 0..1, turn,
-        twist, threads, colour, brightness)]; frame: (half width, half height,
-        power, band, [(lobes, centre, amplitude, phase, modulation phase)] of
-        every line, colour, brightness, line width)."""
+        """Advance the state; returns (rings, frame), in pixels. rings,
+        outermost first, as dicts: radius, sides, roundness (1: circle, 0:
+        polygon, below 0: star), turn, lobes (n1, n2, n3), blend of the waves
+        n1 and n2, their depth a1 and phase p1, depth a2 and phase p2 of the
+        rope n3, lines, colours (two), brightness. frame: (half width, half
+        height, power, band, [(lobes, centre, depth, phase, modulation
+        phase)] of every line, colour, brightness, line width)."""
         self.spectrum.update(f)
         _ease(self.energy, f, 5)
         bass, mid, treble = self.energy
@@ -2821,19 +2856,33 @@ class Guilloche(Style):
         self.clock += f.dt * pace
         self.hue += f.dt * pace * (0.012 + 0.05 * mid)
         s = min(w, h)
-        n = len(self.SIDES)
-        layers = []
-        for k in range(n):
-            v = min(1.0, self.spectrum.at(k / (n - 1)) * 1.2)
-            self.turns[k] += f.dt * pace * (0.10 + 0.04 * k) * (1 if k % 2 else -1)
-            radius = s * self.SIZES[k] * (0.86 + 0.30 * v + 0.07 * self.pulse)
-            roundness = 0.5 + 0.5 * math.sin(self.clock * (0.21 + 0.05 * k) + 1.7 * k)
-            twist = (0.35 + 0.5 * mid) * (TAU / self.SIDES[k]) * (1 if k % 2 else -1)
-            hue = self.HUES[k] + 0.12 * math.sin(self.hue * TAU + k * 0.9) + 0.06 * v
-            bright = 0.45 + 0.55 * v + 0.25 * self.pulse
-            colour = _hsv(hue, 0.70 - 0.35 * self.pulse, 1.0)
-            layers.append((radius, self.INNER, self.SIDES[k], roundness, self.turns[k], twist,
-                           self.THREADS[k], colour, bright))
+        n = len(self.RINGS)
+        rings = []
+        for k, (sides, size, m1, m2, m3, lines, hue) in enumerate(self.RINGS):
+            lo = self.spectrum.at(k / n)
+            hi = self.spectrum.at((k + 1) / n)
+            v = min(1.0, (lo + hi) * 0.6)
+            sign = 1 if k % 2 else -1
+            self.turns[k] += f.dt * pace * (0.08 + 0.03 * k) * sign
+            self.phases[k][0] += f.dt * pace * (0.5 + 0.8 * lo) * sign
+            self.phases[k][1] -= f.dt * pace * (0.4 + 1.0 * hi) * sign
+            # every ring goes round the colour wheel at its own pace, faster with its music
+            self.hues[k] += f.dt * pace * (0.025 + 0.012 * k + 0.08 * v) * (1 if k % 2 else 0.8)
+            hue = hue + self.hues[k] + 0.08 * v
+            rings.append({
+                "radius": s * size * (0.84 + 0.32 * v + 0.07 * self.pulse),
+                "sides": sides,
+                "roundness": 0.1 + 0.9 * math.sin(self.clock * (0.19 + 0.04 * k) + 1.7 * k),
+                "turn": self.turns[k],
+                "lobes": (sides * m1, sides * m2, sides * m3),
+                "blend": 0.5 + 0.5 * math.sin(self.clock * (0.13 + 0.03 * k) + 0.8 * k + 2.0 * mid),
+                "a1": 0.012 + 0.06 * lo + 0.015 * self.pulse, "p1": self.phases[k][0],
+                "a2": 0.008 + 0.04 * hi, "p2": self.phases[k][1],
+                "lines": lines,
+                "colours": (_hsv(hue, 0.70 - 0.35 * self.pulse, 1.0),
+                            _hsv(hue + 0.09, 0.55 - 0.3 * self.pulse, 1.0)),
+                "bright": 0.45 + 0.55 * v + 0.3 * self.pulse,
+            })
         lines = []
         for i, (lobes, count, amp, speed) in enumerate(self.FAMILIES):
             self.drift[i] += f.dt * pace * speed
@@ -2844,37 +2893,26 @@ class Guilloche(Style):
         frame_colour = _hsv(0.55 + 0.1 * math.sin(self.hue * TAU * 0.7 + 2.0), 0.55, 1.0)
         frame = (w / 2 * 0.975, h / 2 * 0.965, self.POWER, self.FRAME, lines, frame_colour,
                  0.35 + 0.5 * self.level + 0.2 * self.pulse, max(1.0, s / 620))
-        return layers, frame
+        return rings, frame
 
     @staticmethod
     def shape(a, sides, roundness):
-        """Radius of a band's outline at angle a (radians, from its turn),
-        1 at the corners of the polygon; ``roundness`` 1 is a circle."""
+        """Radius of a ring's shape at angle a (radians, from its turn), 1 at
+        the corners of the polygon; ``roundness`` 1 is a circle, below 0 the
+        sides bend in to a star."""
         seg = TAU / sides
         poly = math.cos(seg / 2) / math.cos((a % seg) - seg / 2)
         return poly + (1.0 - poly) * roundness
 
-    def shade(self, a, sides, roundness, turn):
-        """Light on a band at angle a: its facets are lit from the top left."""
-        seg = TAU / sides
-        facet = (math.floor(a / seg) + 0.5) * seg
-        return 0.65 + 0.35 * math.cos(facet + (a - facet) * roundness + turn + self.LIGHT)
-
-    def threads(self, cx, cy, layer, steps=8):
-        """The threads of one band: [(points, shade)], each from the outer
-        edge to the inner edge, turning by ``twist`` on the way."""
-        radius, inner, sides, roundness, turn, twist, count, _c, _b = layer
-        out = []
-        for i in range(count):
-            a0 = i / count * TAU
-            pts = []
-            for k in range(steps + 1):
-                t = k / steps
-                a = a0 + twist * t
-                r = radius * self.shape(a, sides, roundness) * (1 - t * (1 - inner))
-                pts.append((cx + math.cos(a + turn) * r, cy + math.sin(a + turn) * r))
-            out.append((pts, self.shade(a0 + twist / 2, sides, roundness, turn)))
-        return out
+    @classmethod
+    def ring_radius(cls, ring, a, j):
+        """Radius of line ``j`` of a ring at angle a (radians, from its turn)."""
+        n1, n2, n3 = ring["lobes"]
+        d = TAU * j / ring["lines"]
+        x = ring["blend"]
+        wave = ring["a1"] * ((1 - x) * math.sin(n1 * a + ring["p1"] + d) + x * math.sin(n2 * a + ring["p1"] + d)) \
+            + ring["a2"] * math.sin(n3 * a + ring["p2"] - 2 * d)
+        return ring["radius"] * cls.shape(a, ring["sides"], ring["roundness"]) * (1 + wave)
 
     @staticmethod
     def frame_point(cx, cy, hw, hh, power, q, a):
@@ -2890,11 +2928,12 @@ class Guilloche(Style):
         return centre + depth * math.sin(lobes * a + phase) * (0.75 + 0.25 * math.sin(3 * a + mod))
 
     def draw(self, cr, w, h, f):
-        layers, (hw, hh, power, band, lines, fcol, fbright, lw) = self.params(f, w, h)
+        rings, (hw, hh, power, _band, lines, fcol, fbright, lw) = self.params(f, w, h)
         cx, cy = self.centre(w, h)
         cr.set_source_rgb(*self.GROUND)
         cr.paint()
-        # the frame
+        cr.save()
+        cr.set_operator(cairo.OPERATOR_ADD)
         cr.set_line_width(lw)
         cr.set_source_rgba(*fcol, min(1.0, 0.55 * fbright))
         steps = 480
@@ -2905,42 +2944,22 @@ class Guilloche(Style):
                 (cr.line_to if i else cr.move_to)(*p)
             cr.close_path()
             cr.stroke()
-        # the bands, outermost first, each over the ones outside it
-        for layer in layers:
-            radius, inner, sides, roundness, turn, _tw, _n, colour, bright = layer
-            outline = []
-            for i in range(97):
-                a = i / 96 * TAU
-                r = radius * self.shape(a, sides, roundness)
-                outline.append((cx + math.cos(a + turn) * r, cy + math.sin(a + turn) * r))
-            for p in outline:
-                cr.line_to(*p)
-            cr.close_path()
-            cr.set_source_rgb(*self.GROUND)
-            cr.fill_preserve()
-            cr.set_source_rgba(*colour, 0.12 * bright)
-            cr.fill()
-            cr.set_line_width(lw * 0.9)
-            for pts, shade in self.threads(cx, cy, layer):
-                cr.move_to(*pts[0])
-                for p in pts[1:]:
-                    cr.line_to(*p)
-                cr.set_source_rgba(*colour, min(1.0, 0.75 * bright * shade))
+        # the rings: every line is the same wave a little further on
+        cr.set_line_width(lw * 0.8)
+        steps = 240
+        for ring in rings:
+            turn = ring["turn"]
+            alpha = min(1.0, 0.4 * ring["bright"] * math.sqrt(self.CAIRO_STEP))
+            for j in range(0, ring["lines"], self.CAIRO_STEP):
+                for i in range(steps):
+                    a = i / steps * TAU
+                    r = self.ring_radius(ring, a, j)
+                    p = (cx + math.cos(a + turn) * r, cy + math.sin(a + turn) * r)
+                    (cr.line_to if i else cr.move_to)(*p)
+                cr.close_path()
+                cr.set_source_rgba(*ring["colours"][(j // self.CAIRO_STEP) % 2], alpha)
                 cr.stroke()
-            cr.set_line_width(lw * 1.6)
-            cr.set_source_rgba(*colour, min(1.0, 0.75 * bright))
-            for p in outline:
-                cr.line_to(*p)
-            cr.close_path()
-            cr.stroke()
-            # the hole in the middle of the band
-            for i in range(97):
-                a = i / 96 * TAU
-                r = radius * inner * self.shape(a, sides, roundness)
-                cr.line_to(cx + math.cos(a + turn) * r, cy + math.sin(a + turn) * r)
-            cr.close_path()
-            cr.set_source_rgb(*self.GROUND)
-            cr.fill()
+        cr.restore()
         footer(cr, w, h, f.caption)
 
 

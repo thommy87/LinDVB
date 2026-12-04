@@ -1269,7 +1269,8 @@ uniform vec4 u_geo;          // centre x, y, tilt, core radius
 uniform float u_rv[120];     // brightness of each ray, from the top clockwise
 uniform float u_rr[120];     // and how far out it reaches
 uniform int u_loops;
-uniform vec4 u_loop[16];     // size, brightness, line width
+uniform vec4 u_loop[32];     // size, brightness, line width
+uniform vec3 u_lcol[32];
 uniform vec4 u_look;         // shadow size, shade, halo, ray width
 const float TAU = 6.2831853;
 const int RAYS = 120;
@@ -1299,11 +1300,11 @@ void main() {
     float fw = max(fwidth(g), 1e-12);
     col = mix(col, u_outer, u_look.y * clamp((g - 1.0 / u_look.x) / (fw * 3.0) + 0.5, 0.0, 1.0));
     // the loops and the beat's field lines
-    for (int k = 0; k < 16; k++) {
+    for (int k = 0; k < 32; k++) {
         if (k >= u_loops) break;
         vec4 l = u_loop[k];
         float line = clamp(l.z * 0.5 - abs(g - 1.0 / l.x) / fw + 0.5, 0.0, 1.0);
-        col = mix(col, tint(l.y), line * min(1.0, 0.2 + 0.65 * l.y));
+        col = mix(col, u_lcol[k], line * min(1.0, 0.2 + 0.65 * l.y));
     }
     // the core: a black disc in a blue halo
     float t = clamp((r - core) / (core * 1.4), 0.0, 1.0);
@@ -1315,7 +1316,7 @@ void main() {
 }
 """
 
-# --- Guilloché: the frame's wavy lines and the bands of threads --------------------------
+# --- Guilloché: the frame's wavy lines and the rings of wavy lines -----------------------
 GUILLOCHE = PRELUDE + """
 uniform vec3 u_ground;
 uniform vec2 u_centre;
@@ -1324,11 +1325,12 @@ uniform vec4 u_fcol;         // colour, opacity
 uniform int u_lines;
 uniform vec4 u_line[24];     // lobes, centre, depth, phase
 uniform float u_mod[24];     // phase of the slow modulation
-uniform int u_layers;
-uniform vec4 u_la[5];        // radius, inner, sides, roundness
-uniform vec4 u_lb[5];        // turn, twist, threads, brightness
-uniform vec3 u_lc[5];
-uniform float u_light;
+uniform int u_rings;
+uniform vec4 u_ra[5];        // radius, sides, roundness, turn
+uniform vec4 u_rb[5];        // lobes n1, n2, n3, blend
+uniform vec4 u_rc[5];        // depth a1, phase p1, depth a2, phase p2
+uniform vec4 u_rd[5];        // lines, opacity
+uniform vec3 u_c0[5], u_c1[5];
 const float TAU = 6.2831853;
 float shape(float a, float sides, float roundness) {
     float seg = TAU / sides;
@@ -1348,41 +1350,43 @@ void main() {
         vec4 l = u_line[i];
         float d = fq - (l.y + l.z * sin(l.x * ang + l.w) * (0.75 + 0.25 * sin(3.0 * ang + u_mod[i])));
         float fw = max(fwidth(d), 1e-6);
-        col = mix(col, u_fcol.rgb, u_fcol.a * clamp(u_frame.w * 0.5 - abs(d) / fw + 0.5, 0.0, 1.0));
+        col += u_fcol.rgb * u_fcol.a * clamp(u_frame.w * 0.5 - abs(d) / fw + 0.5, 0.0, 1.0);
     }
-    // the bands, innermost first: the first one that holds the pixel draws it
-    for (int k = 4; k >= 0; k--) {
-        if (k >= u_layers) continue;
-        vec4 la = u_la[k], lb = u_lb[k];
-        float a = ang - lb.x;
-        float rout = la.x * shape(mod(a, TAU), la.z, la.w);
-        float edge = clamp(rout - rho + 0.5, 0.0, 1.0);
-        if (edge <= 0.0) continue;
-        float rin = rout * la.y;
-        if (rho < rin - 0.5) { col = u_ground; break; }
-        vec3 c = u_lc[k];
-        // threads: from the outer edge (t = 0) to the inner edge (t = 1), turning by twist
-        float t = clamp((1.0 - rho / rout) / (1.0 - la.y), 0.0, 1.0);
-        float a0 = a - lb.y * t;
-        float phase = a0 / TAU * lb.z;
-        // its change per pixel, worked out here: derivatives are not defined in this loop
-        float fw = lb.z / TAU * length(vec2(1.0 / max(rho, 1.0), lb.y / (rout * (1.0 - la.y)))) * 1.4;
-        float dist = abs(fract(phase + 0.5) - 0.5) / fw;
-        float cov = clamp(0.45 - dist + 0.5, 0.0, 1.0);
-        cov = mix(min(1.0, 0.9 * fw), cov, smoothstep(0.25, 0.5, 1.0 / fw / 2.0));
-        float seg = TAU / la.z;
-        float ah = mod(a0 + lb.y * 0.5, TAU);
-        float facet = (floor(ah / seg) + 0.5) * seg;
-        float shade = 0.65 + 0.35 * cos(facet + (ah - facet) * la.w + lb.x + u_light);
-        vec3 band = mix(u_ground, c, 0.12 * lb.w);
-        band = mix(band, c, min(1.0, 0.75 * lb.w * shade) * cov);
-        float rim = clamp(1.3 * u_frame.w - (rout - rho) + 0.5, 0.0, 1.0);
-        band = mix(band, c, min(1.0, 0.75 * lb.w) * rim);
-        float hole = clamp(rho - rin + 0.5, 0.0, 1.0);
-        col = mix(col, mix(u_ground, band, hole), edge);
-        break;
+    // the rings: line j of a ring is the same wave, TAU * j / lines further on
+    float half_w = u_frame.w * 0.4;
+    for (int k = 0; k < 5; k++) {
+        if (k >= u_rings) break;
+        vec4 ra = u_ra[k], rb = u_rb[k], rc = u_rc[k];
+        float depth = rc.x + rc.z;
+        if (rho < ra.x * 0.6 * (1.0 - depth) - 2.0 || rho > ra.x * (1.0 + depth) + 2.0) continue;
+        float a = mod(ang - ra.w, TAU);
+        float base = ra.x * shape(a, ra.y, ra.z);
+        float slope = ra.x * (shape(a + 0.002, ra.y, ra.z) - shape(a - 0.002, ra.y, ra.z)) / 0.004;
+        // the three waves as rotating (sin, cos) pairs
+        vec2 w1 = vec2(sin(rb.x * a + rc.y), cos(rb.x * a + rc.y));
+        vec2 w2 = vec2(sin(rb.y * a + rc.y), cos(rb.y * a + rc.y));
+        vec2 w3 = vec2(sin(rb.z * a + rc.w), cos(rb.z * a + rc.w));
+        int n = int(u_rd[k].x + 0.5);
+        float dd = TAU / u_rd[k].x;
+        vec2 r1 = vec2(sin(dd), cos(dd));
+        vec2 r3 = vec2(sin(-2.0 * dd), cos(-2.0 * dd));
+        vec2 light = vec2(0.0);
+        for (int j = 0; j < 64; j++) {
+            if (j >= n) break;
+            float wave = rc.x * mix(w1.x, w2.x, rb.w) + rc.z * w3.x;
+            float dwave = rc.x * mix(rb.x * w1.y, rb.y * w2.y, rb.w) + rc.z * rb.z * w3.y;
+            float r = base * (1.0 + wave);
+            float dr = slope * (1.0 + wave) + base * dwave;
+            float dist = abs(rho - r) / sqrt(1.0 + dr * dr / max(rho * rho, 1.0));
+            float cov = clamp(half_w - dist + 0.5, 0.0, 1.0);
+            if ((j & 1) == 0) light.x += cov; else light.y += cov;
+            w1 = vec2(w1.x * r1.y + w1.y * r1.x, w1.y * r1.y - w1.x * r1.x);
+            w2 = vec2(w2.x * r1.y + w2.y * r1.x, w2.y * r1.y - w2.x * r1.x);
+            w3 = vec2(w3.x * r3.y + w3.y * r3.x, w3.y * r3.y - w3.x * r3.x);
+        }
+        col += (u_c0[k] * light.x + u_c1[k] * light.y) * u_rd[k].y;
     }
-    fragColor = vec4(col + dither(), 1.0);
+    fragColor = vec4(min(col, vec3(1.0)) + dither(), 1.0);
 }
 """
 
@@ -2396,9 +2400,10 @@ class MagnetRenderer(Renderer):
         prog.set("u_geo", cx, cy, p["tilt"], p["core"])
         prog.set_array("u_rv", [v for v, _r in p["rays"]])
         prog.set_array("u_rr", [r for _v, r in p["rays"]])
-        loops = (list(p["loops"]) + list(p["pulses"]))[:16]
+        loops = (list(p["loops"]) + list(p["pulses"]))[:32]
         prog.set_int("u_loops", len(loops))
-        prog.set_array("u_loop", [x for size, v in loops for x in (size, v, lw * (1.4 + 1.2 * v), 0.0)], 4)
+        prog.set_array("u_loop", [x for size, v, _c in loops for x in (size, v, lw * (0.7 + 0.6 * v), 0.0)], 4)
+        prog.set_array("u_lcol", [c for _s, _v, col in loops for c in col], 3)
         prog.set("u_look", p["shadow"], st.SHADE, p["halo"], lw)
         ctx.fullscreen(prog)
         ctx.footer(f.caption)
@@ -2408,7 +2413,7 @@ class GuillocheRenderer(Renderer):
     def render(self, f):
         ctx, st = self.ctx, self.style
         w, h = ctx.width, ctx.height
-        layers, (hw, hh, power, _band, lines, fcol, fbright, lw) = st.params(f, w, h)
+        rings, (hw, hh, power, _band, lines, fcol, fbright, lw) = st.params(f, w, h)
         prog = ctx.program("guilloche", GUILLOCHE).use()
         prog.set("u_ground", *st.GROUND)
         prog.set("u_centre", *st.centre(w, h))
@@ -2418,11 +2423,14 @@ class GuillocheRenderer(Renderer):
         prog.set_int("u_lines", len(lines))
         prog.set_array("u_line", [v for line in lines for v in line[:4]], 4)
         prog.set_array("u_mod", [line[4] for line in lines])
-        prog.set_int("u_layers", len(layers))
-        prog.set_array("u_la", [v for ly in layers for v in (ly[0], ly[1], ly[2], ly[3])], 4)
-        prog.set_array("u_lb", [v for ly in layers for v in (ly[4], ly[5], ly[6], ly[8])], 4)
-        prog.set_array("u_lc", [c for ly in layers for c in ly[7]], 3)
-        prog.set("u_light", st.LIGHT)
+        rings = rings[:5]
+        prog.set_int("u_rings", len(rings))
+        prog.set_array("u_ra", [v for r in rings for v in (r["radius"], r["sides"], r["roundness"], r["turn"])], 4)
+        prog.set_array("u_rb", [v for r in rings for v in (*r["lobes"], r["blend"])], 4)
+        prog.set_array("u_rc", [v for r in rings for v in (r["a1"], r["p1"], r["a2"], r["p2"])], 4)
+        prog.set_array("u_rd", [v for r in rings for v in (min(64, r["lines"]), min(1.0, 0.4 * r["bright"]), 0.0, 0.0)], 4)
+        prog.set_array("u_c0", [c for r in rings for c in r["colours"][0]], 3)
+        prog.set_array("u_c1", [c for r in rings for c in r["colours"][1]], 3)
         ctx.fullscreen(prog)
         ctx.footer(f.caption)
 
