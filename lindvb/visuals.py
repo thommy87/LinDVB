@@ -2601,8 +2601,8 @@ class MagneticField(Style):
     through them. Field lines erupt from the core all the time while music
     plays and travel past the loops to the edges: a bright one on every beat
     and every rise of the bass, fainter ones in a steady stream as fast as
-    the music is loud. The mids tilt the magnet a little to and
-    fro; the core's halo glows with the loudness. The loops' colours run
+    the music is loud. The magnet itself stays upright and still
+    in the middle of the picture; the core's halo glows with the loudness. The loops' colours run
     round the colour wheel from the inside out, faster the louder it is. In silence the rays and
     loops dim to a faint, still picture."""
     id, label = "magnet", "Magnetic field (modern)"
@@ -2614,7 +2614,6 @@ class MagneticField(Style):
     LOOPS = 16
     LAG = 1.25                     # history samples per loop: how fast the bass rolls outwards
     PULSES = 14
-    CENTRE = 0.44                  # height of the core, 0..1
     SHADE = 0.5                    # how dark the inside of the loops is
 
     def __init__(self):
@@ -2623,7 +2622,6 @@ class MagneticField(Style):
         self.energy = [0.0, 0.0, 0.0]
         self.pulse = 0.0
         self.level = 0.0
-        self.clock = 0.0
         self.pulses = []            # [field line size 0..1 of the way out, strength]
         self.hue = 0.0
         self._cool = 0.0
@@ -2631,7 +2629,7 @@ class MagneticField(Style):
         self._due = 0.0             # time to the next field line of the steady stream
 
     def centre(self, w, h):
-        return w / 2, h * self.CENTRE
+        return w / 2, h / 2
 
     def params(self, f, w, h):
         """Advance the state; returns a dict, sizes in pixels: "core" radius,
@@ -2647,7 +2645,6 @@ class MagneticField(Style):
         self.level += ((bass + mid + treble) / 3 - self.level) * min(1.0, f.dt * 4)
         self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 9)
         if not f.silent:
-            self.clock += f.dt * (0.3 + 1.2 * mid)
             self.hue += f.dt * (0.02 + 0.1 * self.level + 0.08 * self.pulse)
         s = min(w, h)
         far = math.hypot(w, h)
@@ -2671,7 +2668,7 @@ class MagneticField(Style):
         for p in self.pulses:
             p[0] += f.dt * (0.28 + 0.35 * self.level)
         self.pulses = [p for p in self.pulses if p[0] < 1.0][-self.PULSES:]
-        tilt = 0.09 * math.sin(self.clock * 0.37) + 0.04 * math.sin(self.clock * 0.91)
+        tilt = 0.0                  # the magnet stands upright and still in the middle
         rays = []
         for j in range(self.RAYS):
             a = j / self.RAYS                      # turns from the axis
