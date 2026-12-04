@@ -1262,6 +1262,59 @@ void main() {
 }
 """
 
+# --- Magnetic field: rays, the dark inside of the loops, the loops and the core -----------
+MAGNET = PRELUDE + """
+uniform vec3 u_inner, u_outer, u_line, u_hot;
+uniform vec4 u_geo;          // centre x, y, tilt, core radius
+uniform float u_rv[120];     // brightness of each ray, from the top clockwise
+uniform float u_rr[120];     // and how far out it reaches
+uniform int u_loops;
+uniform vec4 u_loop[16];     // size, brightness, line width
+uniform vec4 u_look;         // shadow size, shade, halo, ray width
+const float TAU = 6.2831853;
+const int RAYS = 120;
+vec3 tint(float v) { return mix(u_line, u_hot, pow(clamp((v - 0.35) / 0.65, 0.0, 1.0), 1.5)); }
+void main() {
+    vec2 px = v_uv * u_res;
+    vec3 col = bg(u_inner, u_outer);
+    vec2 q = px - u_geo.xy;
+    float ca = cos(u_geo.z), sa = sin(u_geo.z);
+    vec2 m = vec2(q.x * ca + q.y * sa, -q.x * sa + q.y * ca);    // in the magnet's frame
+    float r = length(q);
+    float core = u_geo.w;
+    // the rays
+    float a = fract(atan(m.x, -m.y) / TAU) * float(RAYS);
+    int j = int(floor(a + 0.5)) % RAYS;
+    float spacing = TAU * r / float(RAYS);
+    float dpx = abs(a - floor(a + 0.5)) * spacing;
+    float cov = clamp(u_look.w * 0.5 - dpx + 0.5, 0.0, 1.0);
+    cov = mix(min(1.0, u_look.w / max(spacing, 1e-3)), cov, smoothstep(1.5, 3.0, spacing));
+    float v = u_rv[j];
+    float d = max(0.0, r - core * 1.3);
+    float alpha = min(1.0, 0.06 + 0.6 * v * exp(-d / u_rr[j]));
+    col = mix(col, tint(v), cov * alpha * step(core * 1.3, r));
+    // the dark inside of the loops: a field line r = size * sin^2(theta) has x^2 / r^3 = 1 / size
+    // (in this form the distance to it stays right near the axis, where no line runs)
+    float g = m.x * m.x / max(r * r * r, 1e-6);
+    float fw = max(fwidth(g), 1e-12);
+    col = mix(col, u_outer, u_look.y * clamp((g - 1.0 / u_look.x) / (fw * 3.0) + 0.5, 0.0, 1.0));
+    // the loops and the beat's field lines
+    for (int k = 0; k < 16; k++) {
+        if (k >= u_loops) break;
+        vec4 l = u_loop[k];
+        float line = clamp(l.z * 0.5 - abs(g - 1.0 / l.x) / fw + 0.5, 0.0, 1.0);
+        col = mix(col, tint(l.y), line * min(1.0, 0.2 + 0.65 * l.y));
+    }
+    // the core: a black disc in a blue halo
+    float t = clamp((r - core) / (core * 1.4), 0.0, 1.0);
+    vec3 hc = t < 0.25 ? mix(u_hot, u_line, t / 0.25) : u_line;
+    float ha = t < 0.25 ? mix(0.55, 0.45, t / 0.25) : mix(0.45, 0.0, (t - 0.25) / 0.75);
+    col = mix(col, hc, min(1.0, ha * u_look.z) * step(core, r) * step(r, core * 2.4));
+    col = mix(col, vec3(0.0, 0.0, 0.01), clamp(core - r + 0.5, 0.0, 1.0));
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
+
 # --- World clock: the turning relief map and the light rays -------------------------------
 WORLD = PRELUDE + """
 uniform sampler2D u_map;
@@ -2257,6 +2310,29 @@ class StripesRenderer(Renderer):
                                     lambda cr, w, h: st.name(cr, w, h, f.caption)))
 
 
+class MagnetRenderer(Renderer):
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        p = st.params(f, w, h)
+        cx, cy = st.centre(w, h)
+        lw = max(1.0, min(w, h) / 650)
+        prog = ctx.program("magnet", MAGNET).use()
+        prog.set("u_inner", *st.INNER)
+        prog.set("u_outer", *st.OUTER)
+        prog.set("u_line", *st.LINE)
+        prog.set("u_hot", *st.HOT)
+        prog.set("u_geo", cx, cy, p["tilt"], p["core"])
+        prog.set_array("u_rv", [v for v, _r in p["rays"]])
+        prog.set_array("u_rr", [r for _v, r in p["rays"]])
+        loops = (list(p["loops"]) + list(p["pulses"]))[:16]
+        prog.set_int("u_loops", len(loops))
+        prog.set_array("u_loop", [x for size, v in loops for x in (size, v, lw * (1.4 + 1.2 * v), 0.0)], 4)
+        prog.set("u_look", p["shadow"], st.SHADE, p["halo"], lw)
+        ctx.fullscreen(prog)
+        ctx.footer(f.caption)
+
+
 RENDERERS = {
     visuals.Blank: BlankRenderer,
     visuals.GlowWaves: GlowRenderer,
@@ -2266,6 +2342,7 @@ RENDERERS = {
     visuals.VUMeters: VURenderer,
     visuals.LightRibbons: RibbonsRenderer,
     visuals.Pulsar: PulsarRenderer,
+    visuals.MagneticField: MagnetRenderer,
     visuals.Supernova: SceneRenderer,
     visuals.OccasusSolis: SceneRenderer,
     visuals.AuroraBorealis: SceneRenderer,

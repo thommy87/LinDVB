@@ -2588,6 +2588,177 @@ class StripeFan(Style):
         cr.restore()
 
 
+class MagneticField(Style):
+    """Field lines of a magnet on a night-blue ground: fine rays fan out from
+    a small black core to the edges, and on either side of it the closed
+    loops of a dipole field nest inside each other, dark inside, like iron
+    filings around a bar magnet seen end-on. Every ray is one part of the
+    spectrum (bass along the magnet's axis above and below the core, treble
+    towards the sides) and shines brighter and further out the louder its
+    part is. The loops are as wide as the bass: each loop shows the bass of a
+    moment earlier, the further out the older, so a kick drum rolls outwards
+    through them, and every beat sends a bright field line from the core out
+    past the loops to the edges. The mids tilt the magnet a little to and
+    fro; the core's halo glows with the loudness. In silence the rays and
+    loops dim to a faint, still picture."""
+    id, label = "magnet", "Magnetic field (modern)"
+
+    INNER, OUTER = rgb("#0B1A36"), rgb("#02050E")
+    LINE = rgb("#3F82BC")          # rays and loops at rest
+    HOT = rgb("#A9DBFF")           # what they turn towards when loud
+    RAYS = 120
+    LOOPS = 8
+    LAG = 2.5                      # history samples per loop: how fast the bass rolls outwards
+    PULSES = 8
+    CENTRE = 0.44                  # height of the core, 0..1
+    SHADE = 0.5                    # how dark the inside of the loops is
+
+    def __init__(self):
+        self.spectrum = _Spectrum(rise=12.0, fall=2.8, blur=2)
+        self.history = _History(int(self.LOOPS * self.LAG) + 4)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.level = 0.0
+        self.clock = 0.0
+        self.pulses = []            # [field line size 0..1 of the way out, strength]
+        self._cool = 0.0
+
+    def centre(self, w, h):
+        return w / 2, h * self.CENTRE
+
+    def params(self, f, w, h):
+        """Advance the state; returns a dict, sizes in pixels: "core" radius,
+        "halo" brightness, "tilt" of the magnet's axis (radians from the
+        vertical), "rays" as [(brightness 0..1, reach)] going round from the
+        top clockwise, "loops" as [(size, brightness)] from the inside out
+        (a loop reaches ``size`` from the core at the sides), "shadow" the
+        size of the dark inside, "pulses" as [(size, brightness)]."""
+        bands = self.spectrum.update(f)
+        self.history.push([sum(bands[:max(1, len(bands) // 6)]) / max(1, len(bands) // 6)], f.dt)
+        _ease(self.energy, f, 5)
+        bass, mid, treble = self.energy
+        self.level += ((bass + mid + treble) / 3 - self.level) * min(1.0, f.dt * 4)
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 9)
+        if not f.silent:
+            self.clock += f.dt * (0.3 + 1.2 * mid)
+        s = min(w, h)
+        far = math.hypot(w, h)
+        # a beat sends a field line outwards
+        self._cool = max(0.0, self._cool - f.dt)
+        if not f.silent and f.beat > 0.9 and self._cool <= 0.0:
+            self.pulses.append([0.0, 0.5 + 0.5 * min(1.0, bass * 1.4)])
+            self._cool = 0.22
+        for p in self.pulses:
+            p[0] += f.dt * (0.35 + 0.5 * self.level)
+        self.pulses = [p for p in self.pulses if p[0] < 1.0][-self.PULSES:]
+        tilt = 0.09 * math.sin(self.clock * 0.37) + 0.04 * math.sin(self.clock * 0.91)
+        rays = []
+        for j in range(self.RAYS):
+            a = j / self.RAYS                      # turns from the axis
+            m = 1.0 - abs(1.0 - 4.0 * (a % 0.5))   # 0 along the axis, 1 at the sides
+            v = min(1.0, self.spectrum.at(m) * 1.15)
+            rays.append((0.12 + 0.88 * v, s * (0.30 + 1.1 * v)))
+        hist = self.history
+        big = s * (0.40 + 0.14 * bass)
+        loops = []
+        for k in range(self.LOOPS):
+            b = hist.at(k * self.LAG, 0.0)
+            u = k / (self.LOOPS - 1)
+            size = big * (0.16 + 0.84 * u ** 1.15) * (0.92 + 0.22 * b)
+            loops.append((size, 0.18 + 0.55 * b + 0.15 * (1 - u)))
+        core = s * (0.036 + 0.008 * self.pulse)
+        pulses = []
+        for pos, strength in self.pulses:
+            size = core * 2 + (far * 1.4) * pos ** 1.3
+            pulses.append((size, strength * (1 - pos) ** 1.5))
+        return {"core": core, "halo": 0.25 + 0.6 * self.level + 0.4 * self.pulse, "tilt": tilt,
+                "rays": rays, "loops": loops, "shadow": loops[-1][0] * 1.06, "pulses": pulses,
+                "level": self.level}
+
+    def colour(self, v):
+        """Line colour at brightness v (0..1)."""
+        return _mix(self.LINE, self.HOT, max(0.0, min(1.0, (v - 0.35) / 0.65)) ** 1.5)
+
+    @staticmethod
+    def ray_alpha(v, reach, d):
+        """Opacity of a ray of brightness v at distance d from the core."""
+        return min(1.0, 0.06 + 0.6 * v * math.exp(-d / reach))
+
+    @staticmethod
+    def loop_alpha(v):
+        return min(1.0, 0.2 + 0.65 * v)
+
+    @staticmethod
+    def loop_points(cx, cy, size, tilt, side, steps=72):
+        """One loop of a dipole field line, r = size * sin²θ (θ from the axis),
+        on the right (side 1) or the left (side -1) of the core."""
+        pts = []
+        for i in range(steps + 1):
+            th = i / steps * math.pi
+            r = size * math.sin(th) ** 2
+            x, y = side * r * math.sin(th), -r * math.cos(th)
+            ca, sa = math.cos(tilt), math.sin(tilt)
+            pts.append((cx + x * ca - y * sa, cy + x * sa + y * ca))
+        return pts
+
+    def draw(self, cr, w, h, f):
+        p = self.params(f, w, h)
+        cx, cy = self.centre(w, h)
+        background(cr, w, h, self.INNER, self.OUTER)
+        s = min(w, h)
+        far = math.hypot(w, h)
+        lw = max(1.0, s / 650)
+        core, tilt = p["core"], p["tilt"]
+        # the rays, fading outwards; brighter ones reach further
+        cr.set_line_width(lw)
+        for j, (v, reach) in enumerate(p["rays"]):
+            a = j / self.RAYS * TAU + tilt
+            dx, dy = math.sin(a), -math.cos(a)
+            x0, y0 = cx + dx * core * 1.3, cy + dy * core * 1.3
+            x1, y1 = cx + dx * far, cy + dy * far
+            g = cairo.LinearGradient(x0, y0, x1, y1)
+            col = self.colour(v)
+            for t in (0.0, 0.15, 0.35, 0.7, 1.0):
+                d = t * far
+                g.add_color_stop_rgba(t, *col, self.ray_alpha(v, reach, d))
+            cr.set_source(g)
+            cr.move_to(x0, y0)
+            cr.line_to(x1, y1)
+            cr.stroke()
+        # the dark inside of the loops, over the rays
+        for side in (1, -1):
+            pts = self.loop_points(cx, cy, p["shadow"], tilt, side)
+            cr.move_to(*pts[0])
+            for q in pts[1:]:
+                cr.line_to(*q)
+            cr.close_path()
+        cr.set_source_rgba(*self.OUTER, self.SHADE)
+        cr.fill()
+        # the loops and the beat's field lines
+        lines = list(p["loops"]) + [(size, a) for size, a in p["pulses"]]
+        for size, v in lines:
+            cr.set_line_width(lw * (1.4 + 1.2 * v))
+            cr.set_source_rgba(*self.colour(v), self.loop_alpha(v))
+            for side in (1, -1):
+                pts = self.loop_points(cx, cy, size, tilt, side)
+                cr.move_to(*pts[0])
+                for q in pts[1:]:
+                    cr.line_to(*q)
+            cr.stroke()
+        # the core: a black disc in a blue halo
+        g = cairo.RadialGradient(cx, cy, core, cx, cy, core * 2.4)
+        g.add_color_stop_rgba(0, *self.HOT, min(1.0, 0.55 * p["halo"]))
+        g.add_color_stop_rgba(0.25, *self.LINE, min(1.0, 0.45 * p["halo"]))
+        g.add_color_stop_rgba(1, *self.LINE, 0.0)
+        cr.set_source(g)
+        cr.arc(cx, cy, core * 2.4, 0, TAU)
+        cr.fill()
+        cr.set_source_rgb(0.0, 0.0, 0.01)
+        cr.arc(cx, cy, core, 0, TAU)
+        cr.fill()
+        footer(cr, w, h, f.caption)
+
+
 class GoomHD(Style):
     """GOOM 2k4 at the screen's own resolution.
 
@@ -2677,7 +2848,7 @@ class GoomHD(Style):
         footer(cr, w, h, f.caption)
 
 
-STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Supernova, OccasusSolis, AuroraBorealis,
+STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, MagneticField, Supernova, OccasusSolis, AuroraBorealis,
           OpArt, RadioTower, StationClock, WorldClock, Spirograph, StripeFan, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
