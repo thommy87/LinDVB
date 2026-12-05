@@ -329,3 +329,35 @@ def test_sunset_clouds_drift_right_and_grow_from_the_music():
     assert len(loud.clouds) == OccasusSolis.COLUMNS + 8 and 0.0 <= loud.cfrac < 1.0
     assert loud.drift > 0.5 > 0.05 > quiet.drift      # music: over half a screen in 30 s; silence: still
     assert sum(loud.clouds[:16]) > sum(quiet.clouds[:16])   # newest (left) columns: louder, cloudier
+
+
+@pytest.mark.parametrize("style_id", ["resonance", "kaleidoscope", "tiles"])
+def test_new_styles_follow_the_music_and_rest_in_silence(style_id):
+    """Resonance, kaleidoscope and tile flight move with the music and stand
+    still in silence."""
+    cairo = pytest.importorskip("cairo")
+    from lindvb.visuals import style_by_id
+
+    def pictures(loud):
+        an, sm, style = AudioAnalysis(), Smoother(), style_by_id(style_id)()
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 160, 90)
+        out = []
+        for k in range(60):
+            now = 1000.0 + k / 30
+            if loud:
+                amp = 0.8 if k % 8 < 2 else 0.3
+                an.feed_buffer(struct.pack("<2048f", *_sine(freq=80, amp=amp)), "F32LE", 2, 48000)
+                an.feed_spectrum([(-10.0 if k % 8 < 2 else -25.0) - j * 0.1 for j in range(256)])
+                an.stamp = now
+            style.draw(cairo.Context(surf), 160, 90, sm.update(an, now=now))
+            if k in (50, 59):
+                out.append(bytes(surf.get_data()))
+        return out
+
+    def diff(a, b):
+        return sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+
+    music, silence = pictures(True), pictures(False)
+    assert diff(music[1], silence[1]) > 3
+    assert diff(music[0], music[1]) > 0.5        # it moves
+    assert diff(silence[0], silence[1]) == 0     # and stands still in silence

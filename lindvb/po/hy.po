@@ -1907,6 +1907,15 @@ msgstr "Սպիրոգրաֆ (futura)"
 msgid "Stripe fan (futura)"
 msgstr "Գծավոր հովհար (futura)"
 
+msgid "Resonance (futura)"
+msgstr "Ռեզոնանս (futura)"
+
+msgid "Kaleidoscope (futura)"
+msgstr "Կալեիդոսկոպ (futura)"
+
+msgid "Tile flight (futura)"
+msgstr "Սալիկների թռիչք (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

@@ -1907,6 +1907,15 @@ msgstr "繁花曲線（futura）"
 msgid "Stripe fan (futura)"
 msgstr "條紋扇（futura）"
 
+msgid "Resonance (futura)"
+msgstr "共振（futura）"
+
+msgid "Kaleidoscope (futura)"
+msgstr "萬花筒（futura）"
+
+msgid "Tile flight (futura)"
+msgstr "飛舞的磁磚（futura）"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 
