@@ -2811,8 +2811,8 @@ class Guilloche(Style):
     GROUND = rgb("#03050A")
     # sides, size (0..1 of the shorter side), lobes of the two blended waves
     # and of the rope (as multiples of the sides), lines, hue; outermost first
-    RINGS = ((7, 0.37, 2, 3, 1, 64, 0.53), (7, 0.26, 3, 2, 2, 56, 0.58),
-             (6, 0.185, 1, 2, 1, 48, 0.49), (7, 0.13, 2, 3, 1, 40, 0.62))
+    RINGS = ((7, 0.37, 2, 3, 1, 51, 0.53), (7, 0.26, 3, 2, 2, 45, 0.58),
+             (6, 0.185, 1, 2, 1, 38, 0.49), (7, 0.13, 2, 3, 1, 32, 0.62))
     WIDTH = 0.3                    # width of a ring, 0..1 of its radius
     # the frame: (lobes, lines, amplitude, drift speed) of the two sets of lines
     FAMILIES = ((26, 10, 0.30, 0.35), (19, 10, 0.34, -0.27))
