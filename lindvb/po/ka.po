@@ -1913,6 +1913,9 @@ msgstr "რეზონანსი (futura)"
 msgid "Kaleidoscope (futura)"
 msgstr "კალეიდოსკოპი (futura)"
 
+msgid "Tile flight (futura)"
+msgstr "ფილების ფრენა (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

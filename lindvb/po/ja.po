@@ -4385,6 +4385,9 @@ msgstr "レゾナンス（futura）"
 msgid "Kaleidoscope (futura)"
 msgstr "万華鏡（futura）"
 
+msgid "Tile flight (futura)"
+msgstr "タイルの飛行（futura）"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

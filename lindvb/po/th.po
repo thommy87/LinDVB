@@ -1913,6 +1913,9 @@ msgstr "เรโซแนนซ์ (futura)"
 msgid "Kaleidoscope (futura)"
 msgstr "คาไลโดสโคป (futura)"
 
+msgid "Tile flight (futura)"
+msgstr "กระเบื้องบิน (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

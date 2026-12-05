@@ -1922,6 +1922,9 @@ msgstr "Resonanz (futura)"
 msgid "Kaleidoscope (futura)"
 msgstr "Kaleidoskop (futura)"
 
+msgid "Tile flight (futura)"
+msgstr "Kachelflug (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

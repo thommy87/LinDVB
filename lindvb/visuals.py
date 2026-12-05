@@ -2971,6 +2971,208 @@ class Kaleidoscope(Style):
         footer(cr, w, h, f.caption)
 
 
+class TileFlight(Style):
+    """A 1970s television ident in space: stars twinkle on a deep blue-black
+    ground, in the middle a stylised eye of thin wire rings watches, and from
+    behind the viewer glowing tiles, square slabs in orange, yellow, cyan and
+    blue, fly past into the eye, large and blurred with light close by and
+    ever smaller until its pupil swallows them. The music steers the flight:
+    every part of the spectrum sends tiles from its own direction (bass from
+    below, treble from above), as many and as large as it is loud, in its
+    own colour (orange for the bass, yellow, cyan, blue for the treble);
+    every beat sends a burst of them, the loudness sets their speed. The
+    eye opens wider the louder it is, its iris breathes with the bass and
+    shifts its colour with the music, and its pupil widens on every beat.
+    In silence everything stands still."""
+    id, label = "tiles", "Tile flight (futura)"
+
+    GROUND = (rgb("#0A1024"), rgb("#010205"))
+    WIRE = rgb("#C9D6E8")
+    # bass to treble
+    COLOURS = (rgb("#E8873A"), rgb("#F0B13A"), rgb("#F2D24A"), rgb("#5FC8E8"), rgb("#3F9BE0"), rgb("#2F6FD0"))
+    SECTORS = 24
+    MAX = 180
+    NEAR, FAR = 0.32, 14.0         # depth where tiles appear and where they vanish
+    STARS = 140
+
+    def __init__(self, seed=7):
+        self.spectrum = _Spectrum(rise=14.0, fall=3.0, blur=1)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.level = 0.0
+        self.clock = 0.0
+        self.open = 0.5
+        self.hue = 0.0
+        self.tiles = []            # [angle, inner radius, length, half width, depth, thickness, colour, size]
+        self.rng = random.Random(seed)
+        self._beat_ready = True
+
+    def centre(self, w, h):
+        return w / 2, h / 2
+
+    def band_of(self, angle):
+        """Where in the spectrum the direction ``angle`` lies: 0 (bass) below,
+        1 (treble) above, the same on the left and the right."""
+        a = (angle - TAU / 4) % TAU                 # 0: straight down
+        return 1.0 - abs(a - TAU / 2) / (TAU / 2)
+
+    def colour_of(self, m):
+        x = max(0.0, min(1.0, m)) * (len(self.COLOURS) - 1)
+        i = min(int(x), len(self.COLOURS) - 2)
+        return _mix(self.COLOURS[i], self.COLOURS[i + 1], x - i)
+
+    def spawn(self, angle, v):
+        rng = self.rng
+        m = self.band_of(angle)
+        size = 0.75 + 0.6 * v
+        self.tiles.append([angle, rng.uniform(0.3, 0.75), rng.uniform(0.09, 0.16) * size,
+                           rng.uniform(0.04, 0.07) * size, rng.uniform(self.NEAR, self.NEAR * 2.0),
+                           rng.uniform(0.1, 0.22), self.colour_of(m + rng.uniform(-0.08, 0.08)), size])
+
+    def params(self, f, w, h):
+        """Advance the state; returns (eye, tiles), in pixels. eye: dict with
+        the half width and the opening of the lids, the iris radius and
+        colour, the pupil radius and the turn of the wire rings; tiles, the
+        furthest first: [(front quad, inner quad, colour, opacity, glow)]
+        with the quads as four (x, y) corners."""
+        self.spectrum.update(f)
+        _ease(self.energy, f, 5)
+        bass, mid, treble = self.energy
+        self.level += ((bass + mid + treble) / 3 - self.level) * min(1.0, f.dt * 4)
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 9)
+        pace = 0.0 if f.silent else 0.25 + 1.5 * self.level + 0.6 * self.pulse
+        self.clock += f.dt * pace
+        self.hue += f.dt * pace * (0.03 + 0.08 * mid)
+        self.open += ((0.45 + 0.55 * min(1.0, self.level * 1.6)) - self.open) * min(1.0, f.dt * 3)
+        if not f.silent:
+            for i in range(self.SECTORS):
+                angle = (i + self.rng.random()) / self.SECTORS * TAU
+                v = self.spectrum.at(self.band_of(angle))
+                if self.rng.random() < f.dt * (0.06 + 2.6 * v * v + 0.7 * self.level):
+                    self.spawn(angle, v)
+            if f.beat > 0.9 and self._beat_ready:
+                for _ in range(4 + int(6 * bass)):
+                    angle = self.rng.uniform(0, TAU)
+                    self.spawn(angle, self.spectrum.at(self.band_of(angle)))
+                self._beat_ready = False
+            elif f.beat < 0.5:
+                self._beat_ready = True
+        speed = pace * 2.2
+        for t in self.tiles:
+            t[4] *= 1.0 + f.dt * speed * 0.9      # the same share of the way each moment: a steady flight
+            t[0] += f.dt * pace * 0.05            # and a slow swirl
+        self.tiles = [t for t in self.tiles if t[4] < self.FAR][-self.MAX:]
+        s = min(w, h)
+        cx, cy = self.centre(w, h)
+        foc = s * 0.5
+
+        def proj(r, a, z):
+            return cx + foc * r * math.cos(a) / z, cy + foc * r * math.sin(a) / z
+
+        out = []
+        for a, r0, length, half, z, depth, colour, _size in sorted(self.tiles, key=lambda t: -t[4]):
+            r1 = r0 + length
+            da = half / r0
+            front = [proj(r0, a - da, z), proj(r1, a - da, z), proj(r1, a + da, z), proj(r0, a + da, z)]
+            inner = [proj(r0, a - da, z), proj(r0, a + da, z), proj(r0, a + da, z + depth), proj(r0, a - da, z + depth)]
+            near = 1.0 - math.log(z / self.NEAR) / math.log(self.FAR / self.NEAR)      # 1 close by, 0 in the eye
+            alpha = min(1.0, near * 2.5) * min(1.0, (1 - near) * 12 + 0.2)
+            out.append((front, inner, colour, alpha, foc * 0.05 * near ** 2 / max(z, 0.2) * (1 + self.pulse)))
+        eye = {"width": s * 0.24 * (1 + 0.04 * self.pulse), "open": self.open,
+               "iris": s * 0.055 * (0.85 + 0.35 * bass), "pupil": s * 0.022 * (1 + 0.6 * self.pulse),
+               "iris_colour": _hsv(0.55 + self.hue, 0.55, 1.0), "turn": self.clock * 0.3,
+               "glow": 0.25 + 0.5 * self.level}
+        return eye, out
+
+    def star_field(self, w, h):
+        """The stars: [(x, y, radius, brightness)], at fixed places, each
+        lighting up and fading with the clock."""
+        rnd = random.Random(4)
+        t = self.clock * 2 + 3
+        out = []
+        for _ in range(self.STARS):
+            x, y = rnd.random() * w, rnd.random() * h
+            ph, sp, r = rnd.random() * TAU, 0.5 + rnd.random(), 1.0 + rnd.random()
+            a = max(0.0, math.sin(t * sp + ph)) ** 2
+            if a > 0.02:
+                out.append((x, y, r, a))
+        return out
+
+    def eye_rings(self, cx, cy, eye, steps=72):
+        """The wire rings of the eye: the lids (top and bottom) and three
+        tilted rings round the iris, as lists of points."""
+        wd, op = eye["width"], eye["open"]
+        rings = []
+        for k in range(3):
+            pts = []
+            tilt = eye["turn"] + k * TAU / 6
+            ax, ay = wd * (0.62 - 0.08 * k), wd * (0.28 + 0.1 * k) * op
+            for i in range(steps + 1):
+                t = i / steps * TAU
+                x, y = ax * math.cos(t), ay * math.sin(t)
+                ct, st = math.cos(tilt * 0.3), math.sin(tilt * 0.3)
+                pts.append((cx + x * ct - y * st, cy + x * st + y * ct))
+            rings.append(pts)
+        for side in (-1, 1):                    # the lids: an almond
+            pts = []
+            for i in range(steps + 1):
+                t = i / steps
+                x = (t * 2 - 1) * wd
+                y = side * wd * 0.55 * op * math.sin(t * math.pi) ** 1.3
+                pts.append((cx + x, cy + y))
+            rings.append(pts)
+        return rings
+
+    def draw(self, cr, w, h, f):
+        eye, tiles = self.params(f, w, h)
+        cx, cy = self.centre(w, h)
+        background(cr, w, h, *self.GROUND)
+        for x, y, r, a in self.star_field(w, h):
+            cr.set_source_rgba(1, 1, 1, 0.8 * a)
+            cr.arc(x, y, r, 0, TAU)
+            cr.fill()
+        s = min(w, h)
+        lw = max(1.0, s / 500)
+        # the eye
+        _glow(cr, cx, cy, eye["width"] * 1.3, ((0, self.WIRE, 0.18 * eye["glow"]), (1, self.WIRE, 0.0)))
+        cr.set_line_width(lw)
+        cr.set_source_rgba(*self.WIRE, 0.75)
+        for pts in self.eye_rings(cx, cy, eye):
+            cr.move_to(*pts[0])
+            for p in pts[1:]:
+                cr.line_to(*p)
+            cr.stroke()
+        _glow(cr, cx, cy, eye["iris"], ((0, eye["iris_colour"], 0.9), (0.7, eye["iris_colour"], 0.6),
+                                         (1, eye["iris_colour"], 0.0)))
+        cr.set_source_rgb(0.0, 0.0, 0.0)
+        cr.arc(cx, cy, eye["pupil"], 0, TAU)
+        cr.fill()
+        # the tiles, the furthest first
+        cr.set_line_join(cairo.LINE_JOIN_ROUND)
+        for front, inner, colour, alpha, glow in tiles:
+            if glow > 1.5:
+                cr.move_to(*front[0])
+                for p in front[1:]:
+                    cr.line_to(*p)
+                cr.close_path()
+                cr.save()
+                cr.set_operator(cairo.OPERATOR_ADD)
+                for k in (1.0, 0.6, 0.3):
+                    cr.set_line_width(glow * 2 * k)
+                    cr.set_source_rgba(*_mix(colour, (1, 1, 1), 0.3), 0.07 * alpha)
+                    cr.stroke_preserve()
+                cr.new_path()
+                cr.restore()
+            for quad, shade in ((inner, 1.25), (front, 1.0)):
+                cr.move_to(*quad[0])
+                for p in quad[1:]:
+                    cr.line_to(*p)
+                cr.close_path()
+                cr.set_source_rgba(*(min(1.0, c * shade) for c in colour), alpha)
+                cr.fill()
+        footer(cr, w, h, f.caption)
+
+
 class GoomHD(Style):
     """GOOM 2k4 at the screen's own resolution.
 
@@ -3062,7 +3264,7 @@ class GoomHD(Style):
 
 STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Supernova, OccasusSolis, AuroraBorealis,
           OpArt, RadioTower, StationClock, WorldClock, Spirograph, StripeFan, Resonance,
-          Kaleidoscope, GoomHD,
+          Kaleidoscope, TileFlight, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 

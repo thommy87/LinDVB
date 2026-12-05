@@ -1397,6 +1397,59 @@ void main() {
 }
 """
 
+# --- Tile flight: tiles as instanced quads with a glow around them -----------------------
+QUAD_VERTEX = """
+in vec2 a_corner;
+in vec4 a_q0;                // corners 0 and 1
+in vec4 a_q1;                // corners 2 and 3
+in vec4 a_col;               // colour, opacity
+in vec4 a_glow;              // glow width, glow strength
+uniform vec2 u_res;
+out vec2 v_px;
+flat out vec4 v_q0;
+flat out vec4 v_q1;
+flat out vec4 v_col;
+flat out vec4 v_glow;
+void main() {
+    vec2 lo = min(min(a_q0.xy, a_q0.zw), min(a_q1.xy, a_q1.zw)) - a_glow.x * 2.0 - 1.0;
+    vec2 hi = max(max(a_q0.xy, a_q0.zw), max(a_q1.xy, a_q1.zw)) + a_glow.x * 2.0 + 1.0;
+    vec2 pos = mix(lo, hi, a_corner);
+    v_px = pos; v_q0 = a_q0; v_q1 = a_q1; v_col = a_col; v_glow = a_glow;
+    vec2 ndc = pos / u_res * 2.0 - 1.0;
+    gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
+}
+"""
+
+QUAD_FRAGMENT = """
+in vec2 v_px;
+flat in vec4 v_q0;
+flat in vec4 v_q1;
+flat in vec4 v_col;
+flat in vec4 v_glow;
+out vec4 fragColor;
+// distance to a convex quad, negative inside
+float edge(vec2 p, vec2 a, vec2 b, float s) {
+    vec2 e = b - a;
+    float l = max(length(e), 1e-4);
+    return s * (e.x * (p.y - a.y) - e.y * (p.x - a.x)) / l;
+}
+float quad(vec2 p) {
+    vec2 c0 = v_q0.xy, c1 = v_q0.zw, c2 = v_q1.xy, c3 = v_q1.zw;
+    vec2 e = c1 - c0, g = c2 - c0;
+    float s = (e.x * g.y - e.y * g.x) > 0.0 ? -1.0 : 1.0;    // either winding
+    return max(max(edge(p, c0, c1, s), edge(p, c1, c2, s)), max(edge(p, c2, c3, s), edge(p, c3, c0, s)));
+}
+void main() {
+    float d = quad(v_px);
+    float fill = clamp(0.5 - d, 0.0, 1.0);
+    float glow = v_glow.x > 0.5 ? v_glow.y * exp(-3.0 * max(d, 0.0) / v_glow.x) * (1.0 - fill) : 0.0;
+    vec3 gc = mix(v_col.rgb, vec3(1.0), 0.3);
+    float a = v_col.a;
+    // premultiplied: the tile over what lies behind, its glow added
+    fragColor = vec4(v_col.rgb * fill * a + gc * glow * a, fill * a);
+}
+"""
+
 # --- World clock: the turning relief map and the light rays -------------------------------
 WORLD = PRELUDE + """
 uniform sampler2D u_map;
@@ -1472,6 +1525,7 @@ class Context:
             gl.glVertexAttribPointer(1 + k, 4, G.FLOAT, 0, FLOATS_PER_SHAPE * 4, k * 16)
             gl.glVertexAttribDivisor(1 + k, 1)
         gl.glBindVertexArray(0)
+        self.quads_vao = self.quads_buf = None    # made on first use (draw_quads)
         self.layers = {}                 # name -> [key, texture]
         self.width = self.height = 1
         self.fbo = 0
@@ -1571,6 +1625,36 @@ class Context:
         gl.glDrawArraysInstanced(G.TRIANGLE_STRIP, 0, 4, n)
         self.blend(None)
 
+    def draw_quads(self, data):
+        """Draw instanced convex quads, 16 floats each: four corners, colour
+        and opacity, glow width and strength, two unused (see QUAD_VERTEX)."""
+        n = len(data) // 16
+        if not n:
+            return
+        gl = self.gl
+        if self.quads_vao is None:
+            self.quads_vao = gl.vertex_array()
+            gl.glBindVertexArray(self.quads_vao)
+            gl.glBindBuffer(G.ARRAY_BUFFER, self.quad_buf)
+            gl.glEnableVertexAttribArray(0)
+            gl.glVertexAttribPointer(0, 2, G.FLOAT, 0, 8, None)
+            self.quads_buf = gl.buffer()
+            gl.glBindBuffer(G.ARRAY_BUFFER, self.quads_buf)
+            for k in range(4):
+                gl.glEnableVertexAttribArray(1 + k)
+                gl.glVertexAttribPointer(1 + k, 4, G.FLOAT, 0, 64, k * 16)
+                gl.glVertexAttribDivisor(1 + k, 1)
+        prog = self.program("quads", QUAD_FRAGMENT, QUAD_VERTEX,
+                            ("a_corner", "a_q0", "a_q1", "a_col", "a_glow")).use()
+        prog.set("u_res", self.width, self.height)
+        gl.glBindVertexArray(self.quads_vao)
+        gl.glBindBuffer(G.ARRAY_BUFFER, self.quads_buf)
+        gl.glBufferData(G.ARRAY_BUFFER, len(data) * 4, data.buffer_info()[0], G.STREAM_DRAW)
+        self.blend("over")
+        gl.glDrawArraysInstanced(G.TRIANGLE_STRIP, 0, 4, n)
+        self.blend(None)
+        gl.glBindVertexArray(0)
+
     def free(self):
         gl = self.gl
         for prog in self._programs.values():
@@ -1581,6 +1665,10 @@ class Context:
         gl.delete_buffer(self.shape_buf)
         gl.delete_vertex_array(self.quad_vao)
         gl.delete_vertex_array(self.shape_vao)
+        if self.quads_vao is not None:
+            gl.delete_buffer(self.quads_buf)
+            gl.delete_vertex_array(self.quads_vao)
+            self.quads_vao = self.quads_buf = None
         self._programs, self.layers = {}, {}
 
 
@@ -2442,6 +2530,43 @@ class KaleidoscopeRenderer(Renderer):
         ctx.footer(f.caption)
 
 
+class TilesRenderer(Renderer):
+    """Stars, the eye's wire rings and its iris as instanced shapes; the tiles
+    as instanced quads, the furthest first, each with its glow."""
+
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        eye, tiles = st.params(f, w, h)
+        cx, cy = st.centre(w, h)
+        s = min(w, h)
+        ctx.background(*st.GROUND)
+        sh = Shapes()
+        for x, y, r, a in st.star_field(w, h):
+            sh.disc(x, y, r, (1, 1, 1, 0.8 * a))
+        sh.glow(cx, cy, eye["width"] * 1.3, (*st.WIRE, 0.18 * eye["glow"]))
+        ctx.draw_shapes(sh.data)
+        sh = Shapes()                    # the wire rings: "max", so the joints do not add up
+        lw = max(1.0, s / 500)
+        for pts in st.eye_rings(cx, cy, eye):
+            for p, q in zip(pts, pts[1:]):
+                sh.line(*p, *q, lw, (*st.WIRE, 0.75))
+        ctx.draw_shapes(sh.data, "max")
+        sh = Shapes()
+        ic = eye["iris_colour"]
+        sh.disc(cx, cy, eye["iris"], (*ic, 0.9), (*ic, 0.0), middle=(*ic, 0.6), mid=0.7)
+        sh.disc(cx, cy, eye["pupil"], (0, 0, 0, 1))
+        ctx.draw_shapes(sh.data)
+        data = array("f")
+        for front, inner, colour, alpha, glow in tiles:
+            lit = tuple(min(1.0, c * 1.25) for c in colour)
+            data.extend((*inner[0], *inner[1], *inner[2], *inner[3], *lit, alpha, 0.0, 0.0, 0.0, 0.0))
+            data.extend((*front[0], *front[1], *front[2], *front[3], *colour, alpha,
+                         glow if glow > 1.5 else 0.0, 0.35, 0.0, 0.0))
+        ctx.draw_quads(data)
+        ctx.footer(f.caption)
+
+
 RENDERERS = {
     visuals.Blank: BlankRenderer,
     visuals.GlowWaves: GlowRenderer,
@@ -2462,6 +2587,7 @@ RENDERERS = {
     visuals.StripeFan: StripesRenderer,
     visuals.Resonance: ResonanceRenderer,
     visuals.Kaleidoscope: KaleidoscopeRenderer,
+    visuals.TileFlight: TilesRenderer,
     visuals.GoomHD: GoomRenderer,
 }
 

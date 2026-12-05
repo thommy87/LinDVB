@@ -1913,6 +1913,9 @@ msgstr "共振（futura）"
 msgid "Kaleidoscope (futura)"
 msgstr "万花筒（futura）"
 
+msgid "Tile flight (futura)"
+msgstr "飞舞的瓷砖（futura）"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

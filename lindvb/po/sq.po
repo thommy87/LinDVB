@@ -1913,6 +1913,9 @@ msgstr "Rezonancë (futura)"
 msgid "Kaleidoscope (futura)"
 msgstr "Kaleidoskop (futura)"
 
+msgid "Tile flight (futura)"
+msgstr "Fluturim pllakash (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

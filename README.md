@@ -108,8 +108,9 @@ them.
   television, the world clock over a turning world map with rays of light),
   spirograph, stripe fan, resonance (rays and the loops of a magnet's field lines, with
   field lines erupting from the core) and kaleidoscope (twisted rings of fine lines changing
-  between polygons, circles and stars, in a guilloché frame of moving wavy lines), in the
-  style of the 1960s and 1970s (futura); Goom HD (the original GOOM logic, drawn by
+  between polygons, circles and stars, in a guilloché frame of moving wavy lines) and tile
+  flight (glowing tiles flying into a stylised eye in space), in the style of the 1960s and
+  1970s (futura); Goom HD (the original GOOM logic, drawn by
   shaders natively up to 4K), LED spectrum analyser, VU meters and oscilloscope (classic);
   plugins can add their own.
   A button at the bottom right of the control bar picks the visualisation; it
