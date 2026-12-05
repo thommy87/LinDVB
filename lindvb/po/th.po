@@ -1907,11 +1907,11 @@ msgstr "สไปโรกราฟ (futura)"
 msgid "Stripe fan (futura)"
 msgstr "พัดลายทาง (futura)"
 
-msgid "Magnetic field (modern)"
-msgstr "สนามแม่เหล็ก (โมเดิร์น)"
+msgid "Resonance (futura)"
+msgstr "เรโซแนนซ์ (futura)"
 
-msgid "Guilloché (futura)"
-msgstr "กิโยเช (futura)"
+msgid "Kaleidoscope (futura)"
+msgstr "คาไลโดสโคป (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"

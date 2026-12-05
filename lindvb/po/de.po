@@ -1916,11 +1916,11 @@ msgstr "Spirograph (futura)"
 msgid "Stripe fan (futura)"
 msgstr "Streifenfächer (futura)"
 
-msgid "Magnetic field (modern)"
-msgstr "Magnetfeld (modern)"
+msgid "Resonance (futura)"
+msgstr "Resonanz (futura)"
 
-msgid "Guilloché (futura)"
-msgstr "Guilloché (futura)"
+msgid "Kaleidoscope (futura)"
+msgstr "Kaleidoskop (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"

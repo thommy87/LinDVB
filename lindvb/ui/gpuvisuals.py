@@ -1262,8 +1262,8 @@ void main() {
 }
 """
 
-# --- Magnetic field: rays, the dark inside of the loops, the loops and the core -----------
-MAGNET = PRELUDE + """
+# --- Resonance: rays, the dark inside of the loops, the loops and the core -----------
+RESONANCE = PRELUDE + """
 uniform vec3 u_inner, u_outer, u_line, u_hot;
 uniform vec4 u_geo;          // centre x, y, tilt, core radius
 uniform float u_rv[120];     // brightness of each ray, from the top clockwise
@@ -1316,8 +1316,8 @@ void main() {
 }
 """
 
-# --- Guilloché: the frame's wavy lines and the rings of wavy lines -----------------------
-GUILLOCHE = PRELUDE + """
+# --- Kaleidoscope: the frame's wavy lines and the rings of wavy lines -----------------------
+KALEIDOSCOPE = PRELUDE + """
 uniform vec3 u_ground;
 uniform vec2 u_centre;
 uniform vec4 u_frame;        // half width, half height, power, line width
@@ -2392,14 +2392,14 @@ class StripesRenderer(Renderer):
                                     lambda cr, w, h: st.name(cr, w, h, f.caption)))
 
 
-class MagnetRenderer(Renderer):
+class ResonanceRenderer(Renderer):
     def render(self, f):
         ctx, st = self.ctx, self.style
         w, h = ctx.width, ctx.height
         p = st.params(f, w, h)
         cx, cy = st.centre(w, h)
         lw = max(1.0, min(w, h) / 650)
-        prog = ctx.program("magnet", MAGNET).use()
+        prog = ctx.program("resonance", RESONANCE).use()
         prog.set("u_inner", *st.INNER)
         prog.set("u_outer", *st.OUTER)
         prog.set("u_line", *st.LINE)
@@ -2416,12 +2416,12 @@ class MagnetRenderer(Renderer):
         ctx.footer(f.caption)
 
 
-class GuillocheRenderer(Renderer):
+class KaleidoscopeRenderer(Renderer):
     def render(self, f):
         ctx, st = self.ctx, self.style
         w, h = ctx.width, ctx.height
         rings, (hw, hh, power, _band, lines, fcol, fbright, lw) = st.params(f, w, h)
-        prog = ctx.program("guilloche", GUILLOCHE).use()
+        prog = ctx.program("kaleidoscope", KALEIDOSCOPE).use()
         prog.set("u_ground", *st.GROUND)
         prog.set("u_centre", *st.centre(w, h))
         prog.set("u_frame", hw, hh, power, lw)
@@ -2451,7 +2451,6 @@ RENDERERS = {
     visuals.VUMeters: VURenderer,
     visuals.LightRibbons: RibbonsRenderer,
     visuals.Pulsar: PulsarRenderer,
-    visuals.MagneticField: MagnetRenderer,
     visuals.Supernova: SceneRenderer,
     visuals.OccasusSolis: SceneRenderer,
     visuals.AuroraBorealis: SceneRenderer,
@@ -2461,7 +2460,8 @@ RENDERERS = {
     visuals.WorldClock: WorldClockRenderer,
     visuals.Spirograph: SpirographRenderer,
     visuals.StripeFan: StripesRenderer,
-    visuals.Guilloche: GuillocheRenderer,
+    visuals.Resonance: ResonanceRenderer,
+    visuals.Kaleidoscope: KaleidoscopeRenderer,
     visuals.GoomHD: GoomRenderer,
 }
 

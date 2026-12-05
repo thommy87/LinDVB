@@ -4379,11 +4379,11 @@ msgstr "スピログラフ（futura）"
 msgid "Stripe fan (futura)"
 msgstr "ストライプの扇（futura）"
 
-msgid "Magnetic field (modern)"
-msgstr "磁場（モダン）"
+msgid "Resonance (futura)"
+msgstr "レゾナンス（futura）"
 
-msgid "Guilloché (futura)"
-msgstr "ギョーシェ（futura）"
+msgid "Kaleidoscope (futura)"
+msgstr "万華鏡（futura）"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"

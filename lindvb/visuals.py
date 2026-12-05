@@ -2589,7 +2589,7 @@ class StripeFan(Style):
         cr.restore()
 
 
-class MagneticField(Style):
+class Resonance(Style):
     """Field lines of a magnet on a night-blue ground: fine rays fan out from
     a small black core to the edges, and on either side of it the closed
     loops of a dipole field nest inside each other, dark inside, like iron
@@ -2605,7 +2605,7 @@ class MagneticField(Style):
     in the middle of the picture; the core's halo glows with the loudness. The loops' colours run
     round the colour wheel from the inside out, faster the louder it is. In silence the rays and
     loops dim to a faint, still picture."""
-    id, label = "magnet", "Magnetic field (modern)"
+    id, label = "resonance", "Resonance (futura)"
 
     INNER, OUTER = rgb("#0B1A36"), rgb("#02050E")
     LINE = rgb("#3F82BC")          # rays and loops at rest
@@ -2788,7 +2788,7 @@ def _hsv(h, s, v):
     return colorsys.hsv_to_rgb(h % 1.0, max(0.0, min(1.0, s)), max(0.0, min(1.0, v)))
 
 
-class Guilloche(Style):
+class Kaleidoscope(Style):
     """Rings of fine lines in a guilloché frame, after 1970s television
     idents and the engraving on banknotes. In the middle four wide rings sit
     inside each other. Each ring is woven from a few dozen closed lines, each
@@ -2804,7 +2804,7 @@ class Guilloche(Style):
     the spectrum. Around the picture runs a frame of two sets of wavy lines
     drifting against each other; the bass deepens their waves, the loudness
     brightens them. In silence everything stands still."""
-    id, label = "guilloche", "Guilloché (futura)"
+    id, label = "kaleidoscope", "Kaleidoscope (futura)"
 
     GROUND = rgb("#03050A")
     # sides, size (0..1 of the shorter side), lobes of the two blended waves
@@ -3060,9 +3060,9 @@ class GoomHD(Style):
         footer(cr, w, h, f.caption)
 
 
-STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, MagneticField, Supernova, OccasusSolis, AuroraBorealis,
-          OpArt, RadioTower, StationClock, WorldClock, Spirograph, StripeFan, Guilloche,
-          GoomHD,
+STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Supernova, OccasusSolis, AuroraBorealis,
+          OpArt, RadioTower, StationClock, WorldClock, Spirograph, StripeFan, Resonance,
+          Kaleidoscope, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 

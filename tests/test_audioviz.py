@@ -331,9 +331,9 @@ def test_sunset_clouds_drift_right_and_grow_from_the_music():
     assert sum(loud.clouds[:16]) > sum(quiet.clouds[:16])   # newest (left) columns: louder, cloudier
 
 
-@pytest.mark.parametrize("style_id", ["magnet", "guilloche"])
+@pytest.mark.parametrize("style_id", ["resonance", "kaleidoscope"])
 def test_new_styles_follow_the_music_and_rest_in_silence(style_id):
-    """The magnetic field and the guilloché move with the music and stand
+    """Resonance and kaleidoscope move with the music and stand
     still in silence."""
     cairo = pytest.importorskip("cairo")
     from lindvb.visuals import style_by_id

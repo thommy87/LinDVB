@@ -1907,11 +1907,11 @@ msgstr "სპიროგრაფი (futura)"
 msgid "Stripe fan (futura)"
 msgstr "ზოლების მარაო (futura)"
 
-msgid "Magnetic field (modern)"
-msgstr "მაგნიტური ველი (თანამედროვე)"
+msgid "Resonance (futura)"
+msgstr "რეზონანსი (futura)"
 
-msgid "Guilloché (futura)"
-msgstr "გილოში (futura)"
+msgid "Kaleidoscope (futura)"
+msgstr "კალეიდოსკოპი (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
