@@ -2979,7 +2979,9 @@ class TileFlight(Style):
     ever smaller until its pupil swallows them. The music steers the flight:
     every part of the spectrum sends tiles from its own direction (bass from
     below, treble from above), as many and as large as it is loud, in its
-    own colour (orange for the bass, yellow, cyan, blue for the treble);
+    own colour (orange for the bass, yellow, cyan, blue for the treble),
+    and all colours drift round the colour wheel, faster the louder it is
+    and with a jump on every beat;
     every beat sends a burst of them, the loudness sets their speed. The
     eye opens wider the louder it is, its iris breathes with the bass and
     shifts its colour with the music, and its pupil widens on every beat.
@@ -3003,7 +3005,8 @@ class TileFlight(Style):
         self.clock = 0.0
         self.open = 0.5
         self.hue = 0.0
-        self.tiles = []            # [angle, inner radius, length, half width, depth, thickness, colour, size]
+        self.shift = 0.0
+        self.tiles = []            # [angle, inner radius, length, half width, depth, thickness, spectrum position, size]
         self.rng = random.Random(seed)
         self._beat_ready = True
 
@@ -3017,9 +3020,12 @@ class TileFlight(Style):
         return 1.0 - abs(a - TAU / 2) / (TAU / 2)
 
     def colour_of(self, m):
+        """Colour of a tile from spectrum position ``m``: the palette, turned
+        round the colour wheel by the drifting ``shift``."""
         x = max(0.0, min(1.0, m)) * (len(self.COLOURS) - 1)
         i = min(int(x), len(self.COLOURS) - 2)
-        return _mix(self.COLOURS[i], self.COLOURS[i + 1], x - i)
+        h, sat, val = colorsys.rgb_to_hsv(*_mix(self.COLOURS[i], self.COLOURS[i + 1], x - i))
+        return _hsv(h + self.shift, sat, val)
 
     def spawn(self, angle, v):
         rng = self.rng
@@ -3027,7 +3033,7 @@ class TileFlight(Style):
         size = 0.75 + 0.6 * v
         self.tiles.append([angle, rng.uniform(0.3, 0.75), rng.uniform(0.09, 0.16) * size,
                            rng.uniform(0.04, 0.07) * size, rng.uniform(self.NEAR, self.NEAR * 2.0),
-                           rng.uniform(0.1, 0.22), self.colour_of(m + rng.uniform(-0.08, 0.08)), size])
+                           rng.uniform(0.1, 0.22), m + rng.uniform(-0.08, 0.08), size])
 
     def params(self, f, w, h):
         """Advance the state; returns (eye, tiles), in pixels. eye: dict with
@@ -3043,6 +3049,8 @@ class TileFlight(Style):
         pace = 0.0 if f.silent else 0.25 + 1.5 * self.level + 0.6 * self.pulse
         self.clock += f.dt * pace
         self.hue += f.dt * pace * (0.03 + 0.08 * mid)
+        # the tiles' colours drift round the colour wheel, faster the louder, a jump on every beat
+        self.shift += f.dt * pace * (0.03 + 0.12 * self.level) + (0.04 if f.beat > 0.95 else 0.0) * pace
         if not f.silent:
             self.open += ((0.45 + 0.55 * min(1.0, self.level * 1.6)) - self.open) * min(1.0, f.dt * 3)
         if not f.silent:
@@ -3071,13 +3079,14 @@ class TileFlight(Style):
             return cx + foc * r * math.cos(a) / z, cy + foc * r * math.sin(a) / z
 
         out = []
-        for a, r0, length, half, z, depth, colour, _size in sorted(self.tiles, key=lambda t: -t[4]):
+        for a, r0, length, half, z, depth, m, _size in sorted(self.tiles, key=lambda t: -t[4]):
             r1 = r0 + length
             da = half / r0
             front = [proj(r0, a - da, z), proj(r1, a - da, z), proj(r1, a + da, z), proj(r0, a + da, z)]
             inner = [proj(r0, a - da, z), proj(r0, a + da, z), proj(r0, a + da, z + depth), proj(r0, a - da, z + depth)]
             near = 1.0 - math.log(z / self.NEAR) / math.log(self.FAR / self.NEAR)      # 1 close by, 0 in the eye
             alpha = min(1.0, near * 2.5) * min(1.0, (1 - near) * 12 + 0.2)
+            colour = self.colour_of(m)
             out.append((front, inner, colour, alpha, foc * 0.05 * near ** 2 / max(z, 0.2) * (1 + self.pulse)))
         eye = {"width": s * 0.24 * (1 + 0.04 * self.pulse), "open": self.open,
                "iris": s * 0.055 * (0.85 + 0.35 * bass), "pupil": s * 0.022 * (1 + 0.6 * self.pulse),
