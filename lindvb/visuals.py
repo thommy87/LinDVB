@@ -2789,22 +2789,20 @@ def _hsv(h, s, v):
 
 
 class Guilloche(Style):
-    """Rings woven from hundreds of wavy lines in a guilloché frame, after
-    1970s television idents and the engraving on banknotes. In the middle
-    five rings sit inside each other. Each ring is made of dozens of closed
-    lines that run once round a shape, a polygon (heptagon, pentagon,
-    nonagon, hexagon), a circle or a star, and wave around it: every line
-    is the same wave a little further on, so together they weave a ribbon
-    with ropes, crossings and moiré. The music changes everything all the
-    time: each ring follows its part of the spectrum (bass outside, treble
-    inside), which sets its size and how deep its two waves are; the waves
-    blend between different numbers of lobes, the shape between polygon,
-    circle and star, and the rings turn against each other, so the figure
-    never takes the same shape twice. Every ring goes round the colour wheel
-    at its own pace, faster the louder its part of the spectrum, and every
-    beat flashes the colours and lets the figure jump.
-    Around the picture runs a frame of two sets of wavy lines drifting
-    against each other; the bass deepens their waves, the loudness
+    """Rings of fine lines in a guilloché frame, after 1970s television
+    idents and the engraving on banknotes. In the middle four wide rings sit
+    inside each other. Each ring is woven from a few dozen closed lines, each
+    the ring's shape (mostly a heptagon) again, a little smaller and turned a
+    little further, as in string art, so the ring shows twisted facets of
+    light and shade; fine waves run along the lines, each a little further
+    on, for the moiré. The music changes everything all the time: each ring
+    follows its part of the spectrum (bass outside, treble inside), which
+    sets its size and how deep its waves are, and changes its shape between
+    polygon, circle and star, the faster the louder, with a kick on every
+    beat; the mids and the beat twist the lines further. Every ring goes
+    round the colour wheel at its own pace, faster the louder its part of
+    the spectrum. Around the picture runs a frame of two sets of wavy lines
+    drifting against each other; the bass deepens their waves, the loudness
     brightens them. In silence everything stands still."""
     id, label = "guilloche", "Guilloché (futura)"
 
