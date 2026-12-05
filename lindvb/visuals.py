@@ -3043,7 +3043,8 @@ class TileFlight(Style):
         pace = 0.0 if f.silent else 0.25 + 1.5 * self.level + 0.6 * self.pulse
         self.clock += f.dt * pace
         self.hue += f.dt * pace * (0.03 + 0.08 * mid)
-        self.open += ((0.45 + 0.55 * min(1.0, self.level * 1.6)) - self.open) * min(1.0, f.dt * 3)
+        if not f.silent:
+            self.open += ((0.45 + 0.55 * min(1.0, self.level * 1.6)) - self.open) * min(1.0, f.dt * 3)
         if not f.silent:
             for i in range(self.SECTORS):
                 angle = (i + self.rng.random()) / self.SECTORS * TAU
