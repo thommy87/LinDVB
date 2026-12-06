@@ -120,6 +120,10 @@ class Style:
     # sets ``show_time`` while the overlay would show the time.
     draws_time = False
     show_time = False
+    # a style with hands (``draw_front``) leaves them out of its own picture
+    # while the window draws them in a layer above the now-playing overlay,
+    # so the hands pass in front of logo, cover and song lines
+    hands_in_front = False
     # the font family of the style's own text and of the now-playing overlay
     font = "Sans"
 
@@ -1884,17 +1888,30 @@ class StationClock(Style):
             cr.new_sub_path()
             cr.arc(cx, cy, s * 0.03 + grow * unit, 0, TAU)
         self._soft(cr, cap)
-        # a soft vignette, as on a tube
-        g = cairo.RadialGradient(cx, cy, s * 0.4, cx, cy, math.hypot(w, h) * 0.6)
+
+    def tube(self, cr, w, h):
+        """A soft vignette, as on a tube."""
+        s = min(w, h)
+        g = cairo.RadialGradient(w / 2, h / 2, s * 0.4, w / 2, h / 2, math.hypot(w, h) * 0.6)
         g.add_color_stop_rgba(0, 0, 0, 0, 0.0)
         g.add_color_stop_rgba(1, 0, 0, 0, 0.55)
         cr.set_source(g)
         cr.paint()
 
+    def hands_key(self):
+        """Changes whenever a hand moves visibly (a 21600th of a turn)."""
+        return tuple(round(v * 21600) for v in self.hands())
+
+    def draw_front(self, cr, w, h):
+        """The hands alone, on a transparent layer above everything else."""
+        self.draw_hands(cr, w, h, *self.hands())
+
     def draw(self, cr, w, h, f):
         self.face(cr, w, h, f.caption)
         self.draw_time(cr, w, h, self.time_text())
-        self.draw_hands(cr, w, h, *self.hands())
+        self.tube(cr, w, h)
+        if not self.hands_in_front:
+            self.draw_hands(cr, w, h, *self.hands())
 
 
 class WorldClock(StationClock):
@@ -2197,6 +2214,9 @@ class WorldClock(StationClock):
         cr.arc(cx, cy, R * 0.022, 0, TAU)
         cr.stroke()
 
+    def tube(self, cr, w, h):
+        """The world clock has its own vignette, below the dial."""
+
     def vignette(self, cr, w, h):
         g = cairo.RadialGradient(w / 2, h / 2, min(w, h) * 0.45, w / 2, h / 2, math.hypot(w, h) * 0.6)
         g.add_color_stop_rgba(0, 0, 0, 0, 0.0)
@@ -2211,7 +2231,8 @@ class WorldClock(StationClock):
         self.vignette(cr, w, h)
         self.face(cr, w, h, f.caption)
         self.draw_time(cr, w, h, self.time_text())
-        self.draw_hands(cr, w, h, *self.hands())
+        if not self.hands_in_front:
+            self.draw_hands(cr, w, h, *self.hands())
 
 
 def spiro_point(kind, r, d, t):

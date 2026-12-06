@@ -420,3 +420,37 @@ class NowPlayingOverlay(Gtk.DrawingArea):
         for layout, lh in lines:
             self._show(cr, layout, margin, y, s)
             y += lh
+
+
+class HandsLayer(Gtk.DrawingArea):
+    """The hands of a clock visualisation, above the now-playing overlay, so
+    they pass in front of logo, cover and song lines. Redrawn only when a
+    hand has moved."""
+
+    def __init__(self):
+        super().__init__(hexpand=True, vexpand=True, can_target=False)
+        self.style = None
+        self._key = None
+        self.set_draw_func(self._draw)
+        self.add_tick_callback(self._tick)
+
+    def set_style(self, style):
+        if style is not self.style:
+            self.style = style
+            self._key = None
+            self.queue_draw()
+
+    def _tick(self, _widget, _clock):
+        if self.style is not None and self.get_visible():
+            key = self.style.hands_key()
+            if key != self._key:
+                self._key = key
+                self.queue_draw()
+        return True
+
+    def _draw(self, _area, cr, w, h):
+        if self.style is not None:
+            try:
+                self.style.draw_front(cr, w, h)
+            except Exception:           # a drawing error must not break the window
+                pass

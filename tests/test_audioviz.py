@@ -361,3 +361,34 @@ def test_new_styles_follow_the_music_and_rest_in_silence(style_id):
     assert diff(music[1], silence[1]) > 3
     assert diff(music[0], music[1]) > 0.5        # it moves
     assert diff(silence[0], silence[1]) == 0     # and stands still in silence
+
+
+def test_clock_hands_can_move_to_the_front_layer():
+    """With hands_in_front the clocks leave their hands out, and draw_front
+    draws only the hands on a transparent layer."""
+    import cairo
+
+    from lindvb import visuals
+    from lindvb.audioviz import Frame
+
+    w, h = 320, 200
+    for cls in (visuals.StationClock, visuals.WorldClock):
+        def centre(front):
+            st = cls(clock=lambda: 1765013773.0)
+            st.level = 0.0
+            st.hands_in_front = front
+            surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+            st.draw(cairo.Context(surf), w, h, Frame())
+            surf.flush()
+            data = surf.get_data()
+            i = (h // 2) * surf.get_stride() + (w // 2) * 4
+            return bytes(data[i:i + 4])
+        assert centre(False) != centre(True)     # the hub of the hands is gone
+        st = cls(clock=lambda: 1765013773.0)
+        layer = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
+        st.draw_front(cairo.Context(layer), w, h)
+        layer.flush()
+        data = layer.get_data()
+        assert data[3] == 0                       # transparent in the corner
+        i = (h // 2) * layer.get_stride() + (w // 2) * 4
+        assert data[i + 3] > 200                  # the hub is drawn
