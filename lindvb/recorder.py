@@ -425,6 +425,19 @@ class TimerManager(GObject.Object):
             GLib.idle_add(lambda: (self.app.show_timers(t), False)[1])
         return t
 
+    def timer_for(self, channel_key, start, end):
+        """The enabled timer that records the programme *start*..*end* on the
+        channel, if any: it must cover at least half of the programme, so the
+        lead and follow time of a neighbouring timer do not count."""
+        need = max(1, (end - start) / 2)
+        for t in self.timers:
+            if t.channel_key != channel_key or not t.enabled or not t.records or \
+                    t.status not in ("Scheduled", "Recording"):
+                continue
+            if min(t.end, end) - max(t.start, start) >= need:
+                return t
+        return None
+
     def remove(self, timer):
         if timer.id in self.active:
             self._stop(timer.id)
