@@ -1811,6 +1811,46 @@ msgstr "Nema signala"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "od {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "mjerač vremena do {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Mjerač vremena prekida se ranije; dosad snimljena datoteka ostaje sačuvana."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Zaustaviti snimanje „{name}”?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Zaustavi snimanje"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Zaustavi snimanje (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Prebaci na ovaj kanal"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Zaustavi ovo snimanje"
+
 msgid "Live"
 msgstr "Uživo"
 

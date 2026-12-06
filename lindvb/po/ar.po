@@ -1811,6 +1811,46 @@ msgstr "لا توجد إشارة"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "منذ {time} ({n} دقيقة)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "المؤقت حتى {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "يتوقف المؤقت مبكرًا؛ ويُحتفظ بالملف المسجّل حتى الآن."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "إيقاف تسجيل «{name}»؟"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "إيقاف التسجيل"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "إيقاف التسجيل (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "التبديل إلى هذه القناة"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "إيقاف هذا التسجيل"
+
 msgid "Live"
 msgstr "مباشر"
 

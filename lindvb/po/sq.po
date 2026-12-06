@@ -1802,6 +1802,46 @@ msgstr "Nuk ka sinjal"
 msgid "● REC {n}"
 msgstr "● REG {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "që nga {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "kohëmatës deri në {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Kohëmatësi ndalet më herët; skedari i regjistruar deri tani ruhet."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Të ndalet regjistrimi i “{name}”?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Ndalo regjistrimin"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Ndalo regjistrimin (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Kalo te ky kanal"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Ndalo këtë regjistrim"
+
 msgid "Live"
 msgstr "Drejtpërdrejt"
 

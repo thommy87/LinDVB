@@ -113,6 +113,20 @@ class Timer:
             self.status = N_("Scheduled")
 
 
+def _same_station(a, b):
+    """Two channel entries for the same station (same key or same EPG source)."""
+    if a is b:
+        return True
+    try:
+        if a.key == b.key:
+            return True
+        ea, eb = a.epg_key, b.epg_key
+    except AttributeError:
+        return False
+    return bool(ea) and ea == eb and bool(getattr(a, "radio", False)) == \
+        bool(getattr(b, "radio", False))
+
+
 @dataclass
 class SeriesRule:
     title: str
@@ -494,8 +508,49 @@ class TimerManager(GObject.Object):
         return True
 
     def is_recording(self, channel):
-        return ("manual:" + channel.key) in self.active or any(
-            t.channel_key == channel.key and t.id in self.active for t in self.timers)
+        return bool(self.recordings_of(channel))
+
+    def timer_of(self, key):
+        """The timer behind an active recording key (None: manual recording)."""
+        return next((t for t in self.timers if t.id == key), None)
+
+    def running(self):
+        """The active recordings, oldest first: (key, Recording, Timer or None)."""
+        items = [(k, rec, self.timer_of(k)) for k, (rec, _cap) in self.active.items()]
+        return sorted(items, key=lambda i: getattr(i[1], "started", 0))
+
+    def recordings_of(self, channel):
+        """Keys of the active recordings of *channel*, manual or by timer.
+
+        The recording's own channel decides, not only the timer's channel key:
+        the same station can sit in several lists (an IPTV entry from a second
+        playlist, a DVB-I service) and an Internet stream's key follows its
+        address, so the key alone can miss a running timer recording.
+        """
+        if channel is None:
+            return []
+        keys = []
+        for key, (rec, _cap) in self.active.items():
+            rch = getattr(rec, "channel", None)
+            timer = self.timer_of(key)
+            if key == "manual:" + channel.key or \
+                    (timer is not None and timer.channel_key == channel.key) or \
+                    (rch is not None and _same_station(rch, channel)):
+                keys.append(key)
+        return keys
+
+    def stop_recording(self, key):
+        """Stop one active recording; a timer is done (or moves to its next day)."""
+        if key not in self.active:
+            return
+        self._stop(key)
+        timer = self.timer_of(key)
+        if timer is not None:
+            timer.status = N_("Done")
+            if timer.days:
+                timer.next_occurrence(time.time() + timer.rec_end - timer.rec_start)
+            self.save()
+        self.emit("message", "Recording stopped")
 
     def stop_after(self, channel, seconds):
         """Schedule the end of a manual recording (sleep-recording)."""

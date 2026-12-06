@@ -1811,6 +1811,46 @@ msgstr "L-ebda sinjal"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "minn {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "timer sa {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "It-timer jieqaf qabel; il-fajl irreġistrat s’issa jinżamm."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Twaqqaf ir-reġistrazzjoni ta’ “{name}”?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Waqqaf ir-reġistrazzjoni"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Waqqaf ir-reġistrazzjoni (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Aqleb għal dan l-istazzjon"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Waqqaf din ir-reġistrazzjoni"
+
 msgid "Live"
 msgstr "Dirett"
 

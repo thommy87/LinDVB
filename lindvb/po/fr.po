@@ -1811,6 +1811,46 @@ msgstr "Pas de signal"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "depuis {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "programmation jusqu’à {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "La programmation s’arrête plus tôt ; le fichier déjà enregistré est conservé."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Arrêter l’enregistrement de « {name} » ?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Arrêter l’enregistrement"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Arrêter l’enregistrement (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Passer à cette chaîne"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Arrêter cet enregistrement"
+
 msgid "Live"
 msgstr "Direct"
 

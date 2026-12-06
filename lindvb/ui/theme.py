@@ -241,6 +241,9 @@ paned.lv-paned > separator { background: transparent; min-width: 1px; }
   font-feature-settings: "tnum";
 }
 .rec { color: @lv_rec; font-weight: bold; }
+button.lv-rec-status { padding: 0 6px; min-height: 0; border-radius: 5px; }
+button.lv-rec-status:hover { background: alpha(@lv_rec, 0.12); }
+.lv-rec-row { padding: 4px 6px; border-radius: 6px; }
 .lv-signal { color: @lv_text_dim; }
 
 /* ---------- menus ---------- */

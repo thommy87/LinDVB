@@ -1802,6 +1802,46 @@ msgstr "ไม่มีสัญญาณ"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "ตั้งแต่ {time} ({n} นาที)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "ตัวตั้งเวลาถึง {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "ตัวตั้งเวลาจะหยุดก่อนกำหนด ไฟล์ที่บันทึกไว้แล้วจะยังคงอยู่"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "หยุดบันทึก “{name}” หรือไม่?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "หยุดบันทึก"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "หยุดบันทึก (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "เปลี่ยนไปช่องนี้"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "หยุดการบันทึกนี้"
+
 msgid "Live"
 msgstr "สด"
 
