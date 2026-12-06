@@ -5318,3 +5318,55 @@ msgstr "منبع: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun هر بسامد فهرست را خودش تنظیم می‌کند."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "لغو ضبط سریال…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "توقف ضبط در حال انجام"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "رد کردن این قسمت"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "فقط این قسمت ضبط نمی‌شود؛ ضبط سریال باقی می‌ماند."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "لغو ضبط"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "حذف زمان‌سنج این برنامه"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "این قسمت ضبط نخواهد شد: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "ضبط لغو شد: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "ضبط از قبل برنامه‌ریزی شده است: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "ضبط سریال «{title}» لغو شود؟"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "همه قسمت‌های برنامه‌ریزی‌شده حذف می‌شوند. ضبط در حال انجام ادامه می‌یابد."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "حذف سریال"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "ضبط سریال لغو شد: {title}"

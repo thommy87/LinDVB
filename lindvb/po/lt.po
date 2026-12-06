@@ -5275,3 +5275,55 @@ msgstr "Šaltinis: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun pats suderina kiekvieną sąrašo dažnį."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Atšaukti serialo įrašymą…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Sustabdyti vykstantį įrašymą"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Praleisti šią seriją"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Neįrašoma tik ši serija; serialo įrašymas lieka."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Atšaukti įrašymą"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Pašalinti šios laidos laikmatį"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "Serija nebus įrašyta: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Įrašymas atšauktas: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Įrašymas jau suplanuotas: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Atšaukti serialo „{title}“ įrašymą?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Visos suplanuotos serijos pašalinamos. Vykstantis įrašymas tęsiamas."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Pašalinti serialą"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Serialo įrašymas atšauktas: {title}"

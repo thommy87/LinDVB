@@ -5275,3 +5275,55 @@ msgstr "Πηγή: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "Το HDHomeRun συντονίζει μόνο του κάθε συχνότητα της λίστας."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Ακύρωση εγγραφής σειράς…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Διακοπή της τρέχουσας εγγραφής"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Παράλειψη αυτού του επεισοδίου"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Μόνο αυτό το επεισόδιο δεν εγγράφεται· η εγγραφή της σειράς παραμένει."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Ακύρωση εγγραφής"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Αφαίρεση του χρονοδιακόπτη για αυτή την εκπομπή"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "Το επεισόδιο δεν θα εγγραφεί: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Η εγγραφή ακυρώθηκε: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Η εγγραφή έχει ήδη προγραμματιστεί: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Ακύρωση της εγγραφής της σειράς «{title}»;"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Όλα τα προγραμματισμένα επεισόδια αφαιρούνται. Μια τρέχουσα εγγραφή συνεχίζεται."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Αφαίρεση σειράς"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Η εγγραφή της σειράς ακυρώθηκε: {title}"

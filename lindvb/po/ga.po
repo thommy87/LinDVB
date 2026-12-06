@@ -5275,3 +5275,55 @@ msgstr "Foinse: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "Tiúnann an HDHomeRun gach minicíocht den liosta é féin."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Cealaigh taifeadadh na sraithe…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Stop an taifeadadh atá ar siúl"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Scipeáil an eipeasóid seo"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Ní thaifeadtar ach an eipeasóid seo; fanann taifeadadh na sraithe."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Cealaigh an taifeadadh"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Bain an t-amadóir don chlár seo"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "Ní thaifeadfar an eipeasóid: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Taifeadadh cealaithe: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Taifeadadh pleanáilte cheana: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "An bhfuil tú ag iarraidh taifeadadh na sraithe “{title}” a chealú?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Baintear gach eipeasóid phleanáilte. Leanann taifeadadh atá ar siúl ar aghaidh."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Bain an tsraith"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Taifeadadh na sraithe cealaithe: {title}"

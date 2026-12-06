@@ -5275,3 +5275,55 @@ msgstr "Sors: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "L-HDHomeRun jintona kull frekwenza tal-lista waħdu."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Ikkanċella r-reġistrazzjoni tas-serje…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Waqqaf ir-reġistrazzjoni li għaddejja"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Aqbeż dan l-episodju"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Dan l-episodju biss mhux se jiġi rreġistrat; ir-reġistrazzjoni tas-serje tibqa’."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Ikkanċella r-reġistrazzjoni"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Neħħi t-timer għal dan il-programm"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "L-episodju mhux se jiġi rreġistrat: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Reġistrazzjoni kkanċellata: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Reġistrazzjoni diġà ppjanata: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Tikkanċella r-reġistrazzjoni tas-serje “{title}”?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "L-episodji ppjanati kollha jitneħħew. Reġistrazzjoni li għaddejja tkompli."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Neħħi s-serje"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Reġistrazzjoni tas-serje kkanċellata: {title}"

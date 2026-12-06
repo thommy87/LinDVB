@@ -5275,3 +5275,55 @@ msgstr "Källa: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun ställer själv in varje frekvens i listan."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Avbryt serieinspelning…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Stoppa den pågående inspelningen"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Hoppa över detta avsnitt"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Bara detta avsnitt spelas inte in; serieinspelningen finns kvar."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Avbryt inspelning"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Ta bort timern för detta program"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "Avsnittet spelas inte in: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Inspelning avbruten: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Inspelning redan planerad: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Avbryta serieinspelningen ”{title}”?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Alla planerade avsnitt tas bort. En pågående inspelning fortsätter."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Ta bort serie"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Serieinspelning avbruten: {title}"

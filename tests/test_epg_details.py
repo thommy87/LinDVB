@@ -108,3 +108,76 @@ def test_details_show_the_series_symbol_for_a_series_recording(tmp_path, monkeyp
         assert "epg-rec-series" in rec.get_first_child().get_css_classes()
     finally:
         win.destroy()
+
+
+def _rec_window(tmp_path, monkeypatch):
+    from lindvb.recorder import TimerManager
+    from lindvb.ui.epg import EPGWindow
+    monkeypatch.setattr(TimerManager, "path", tmp_path / "timers.json")
+    app = headless_app()
+    app.reminders = types.SimpleNamespace(has=lambda *a: False)
+    asked = []
+    app.window = types.SimpleNamespace(
+        set_status=lambda text: None,
+        _confirm_stop_recordings=lambda keys, parent=None: asked.append((keys, parent)))
+    return app, EPGWindow(app, None), asked
+
+
+def test_record_button_cancels_a_planned_timer(tmp_path, monkeypatch):
+    app, win, _asked = _rec_window(tmp_path, monkeypatch)
+    try:
+        ch = Channel(name="3sat HD", delsys="dvb-s2", frequency=11954000, polarity="h", sid=2)
+        ev = Event(int(time.time()) + 3600, 1500, "Vorboten des Christkinds")
+        win._select((ch, ev))
+        assert win.rec_btn.label.get_text() == _("Record")
+        win.on_record_button()
+        assert len(app.timers.timers) == 1
+        assert win.rec_btn.label.get_text() == _("Cancel Recording")
+        win.on_record()                     # a double click sets no second timer
+        assert len(app.timers.timers) == 1
+        win.on_record_button()
+        assert app.timers.timers == []
+        assert win.rec_btn.label.get_text() == _("Record")
+        assert (None, "Rec") not in _chips(win.chips)
+    finally:
+        win.destroy()
+
+
+def test_record_button_skips_one_episode_of_a_series(tmp_path, monkeypatch):
+    app, win, _asked = _rec_window(tmp_path, monkeypatch)
+    try:
+        ch = Channel(name="ZDF HD", delsys="dvb-s2", frequency=11361000, polarity="h", sid=3)
+        ev = Event(int(time.time()) + 3600, 5400, "Der Bergdoktor")
+        app.timers.add_series("Der Bergdoktor", ch.key)
+        t = app.timers.add_from_event(ch, ev, series=True)
+        win._select((ch, ev))
+        assert win.rec_btn.label.get_text() == _("Skip This Episode")
+        assert win.cancel_series_action.get_enabled()
+        win.on_record_button()
+        # the episode stays, switched off, so the series rule does not set it again
+        assert app.timers.timers == [t] and not t.enabled and app.timers.rules
+        assert win.rec_btn.label.get_text() == _("Record")
+        assert not win.cancel_series_action.get_enabled()
+        win.on_record_button()              # recorded again after all
+        assert app.timers.timers == [t] and t.enabled
+    finally:
+        win.destroy()
+
+
+def test_record_button_stops_a_running_recording_after_asking(tmp_path, monkeypatch):
+    app, win, asked = _rec_window(tmp_path, monkeypatch)
+    try:
+        ch = Channel(name="3sat HD", delsys="dvb-s2", frequency=11954000, polarity="h", sid=2)
+        now = int(time.time())
+        ev = Event(now - 600, 1800, "Kulturzeit")
+        t = app.timers.add_from_event(ch, ev, edit=False)
+        t.status = "Recording"
+        app.timers.active[t.id] = (types.SimpleNamespace(channel=ch, title=ev.title), None)
+        win._select((ch, ev))
+        assert win.rec_btn.label.get_text() == _("Stop Recording")
+        win.on_record_button()
+        assert asked == [([t.id], win)]
+        assert app.timers.timers == [t]     # nothing stopped before the answer
+        app.timers.active.clear()
+    finally:
+        win.destroy()

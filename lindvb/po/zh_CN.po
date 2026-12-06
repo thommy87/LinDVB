@@ -5664,3 +5664,55 @@ msgstr "来源：HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun 会自行调谐列表中的每个频率。"
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "取消系列录制…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "停止正在进行的录制"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "跳过本集"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "仅本集不录制；系列录制保留。"
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "取消录制"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "删除此节目的定时器"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "本集将不会录制：{title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "已取消录制：{title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "录制已预约：{title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "取消系列录制“{title}”？"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "所有已预约的剧集都将被删除。正在进行的录制会继续。"
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "删除系列"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "已取消系列录制：{title}"

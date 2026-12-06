@@ -2638,14 +2638,16 @@ class MainWindow(Gtk.ApplicationWindow):
         if key in self.app.timers.active:
             self._confirm_stop_recordings([key])
 
-    def _confirm_stop_recordings(self, keys):
-        """Ask before stopping the recording(s) of the channel on screen."""
+    def _confirm_stop_recordings(self, keys, parent=None):
+        """Ask before stopping the recording(s) of the channel on screen (or
+        of the programme chosen in the guide, *parent*)."""
         tm = self.app.timers
         items = [i for i in tm.running() if i[0] in keys]
         if not items:
             return
         _key, rec, timer = items[0]
-        name = getattr(getattr(rec, "channel", None), "name", "") or self.current.name
+        name = getattr(getattr(rec, "channel", None), "name", "") or \
+            getattr(self.current, "name", "") or "?"
         detail = "\n".join(self._recording_line(r, t) for _k, r, t in items)
         if any(t is not None for _k, _r, t in items):
             detail += "\n\n" + _("The timer is stopped early; the file recorded so far is kept.")
@@ -2663,7 +2665,7 @@ class MainWindow(Gtk.ApplicationWindow):
                     tm.stop_recording(k)
             self._update_transport()
 
-        dlg.choose(self, None, done)
+        dlg.choose(parent or self, None, done)
 
     def on_record_options(self):
         """Choose format and tracks for one manual recording, then start it."""

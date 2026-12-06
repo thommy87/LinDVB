@@ -5275,3 +5275,55 @@ msgstr "Forrás: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "A HDHomeRun maga hangolja be a lista minden frekvenciáját."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Sorozatfelvétel törlése…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "A folyamatban lévő felvétel leállítása"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Ennek a résznek a kihagyása"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Csak ez a rész nem kerül felvételre; a sorozatfelvétel megmarad."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Felvétel törlése"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "A műsor időzítőjének eltávolítása"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "A rész nem kerül felvételre: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Felvétel törölve: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "A felvétel már be van ütemezve: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Törli a(z) „{title}” sorozatfelvételt?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Minden ütemezett rész eltávolításra kerül. A folyamatban lévő felvétel folytatódik."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Sorozat eltávolítása"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Sorozatfelvétel törölve: {title}"
