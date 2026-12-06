@@ -5566,3 +5566,28 @@ msgstr "แทร็กคำบรรยายอื่นในบัฟเฟ
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "เทเลเท็กซ์ในบัฟเฟอร์"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "ค้นหาจูนเนอร์ HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "จูนเนอร์เครือข่ายของ SiliconDust สำหรับเสาอากาศ (DVB-T/T2, ATSC) หรือเคเบิล (DVB-C) จูนเนอร์ของอุปกรณ์จะแสดงด้านล่างเมื่อบันทึกค่ากำหนดและเปิดใหม่อีกครั้ง"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "ยังไม่ได้เพิ่ม HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "ไม่มี HDHomeRun ตอบกลับ เพิ่มด้วยที่อยู่ด้านล่าง"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "แหล่งที่มา: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun จูนแต่ละความถี่ในรายการเอง"

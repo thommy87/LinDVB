@@ -5210,3 +5210,28 @@ msgstr "Andere ondertitelsporen in de buffer"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletekst in de buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun-tuners zoeken"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Netwerktuners van SiliconDust voor antenne (DVB-T/T2, ATSC) of kabel (DVB-C). Hun tuners verschijnen hieronder zodra de voorkeuren zijn opgeslagen en opnieuw geopend."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Geen HDHomeRun toegevoegd."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Geen enkele HDHomeRun antwoordde. Voeg hem hieronder toe met zijn adres."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Bron: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "De HDHomeRun stemt elke frequentie van de lijst zelf af."

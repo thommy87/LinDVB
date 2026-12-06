@@ -5210,3 +5210,28 @@ msgstr "Rianta fotheideal eile sa mhaolán"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teilifís téacs sa mhaolán"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Aimsigh tiúnóirí HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Tiúnóirí líonra ó SiliconDust le haghaidh aeróige (DVB-T/T2, ATSC) nó cábla (DVB-C). Taispeántar a dtiúnóirí thíos nuair a shábháiltear na sainroghanna agus nuair a osclaítear arís iad."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Níor cuireadh aon HDHomeRun leis."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Níor fhreagair aon HDHomeRun. Cuir leis é thíos de réir a sheolta."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Foinse: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "Tiúnann an HDHomeRun gach minicíocht den liosta é féin."

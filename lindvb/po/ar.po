@@ -5210,3 +5210,28 @@ msgstr "مسارات ترجمة أخرى في المخزن"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "النص التلفزيوني في المخزن"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "البحث عن موالفات HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "موالفات شبكية من SiliconDust للهوائي (DVB-T/T2، ATSC) أو الكابل (DVB-C). تظهر موالفاتها أدناه بعد حفظ التفضيلات وفتحها من جديد."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "لم تتم إضافة أي HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "لم يستجب أي HDHomeRun. أضِفه بعنوانه أدناه."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "المصدر: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "يضبط HDHomeRun كل تردد في القائمة بنفسه."

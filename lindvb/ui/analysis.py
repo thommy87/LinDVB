@@ -2014,6 +2014,8 @@ class AnalysisWindow(Gtk.Window):
             if satip.is_satip(getattr(cap, "tuner", None)):
                 src = _("Source: SAT>IP server {host}").format(host=cap.tuner.get("host", ""))
                 src += " · " + _("SAT>IP signal report (RTCP)")
+            elif getattr(cap, "tuner", None) and cap.tuner.get("type") == "hdhomerun":
+                src = _("Source: HDHomeRun {host}").format(host=cap.tuner.get("host", ""))
             else:
                 src = _("Source: DVB adapter {a}, frontend {f}").format(a=cap.adapter, f=self.app.settings.get("frontend", 0))
                 src += " · " + (_("DVB API v5 statistics")

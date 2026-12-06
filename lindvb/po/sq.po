@@ -5566,3 +5566,28 @@ msgstr "Pista të tjera titrash në bufer"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teleteksti në bufer"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Gjej sintonizues HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Sintonizues rrjeti nga SiliconDust për antenë (DVB-T/T2, ATSC) ose kabllo (DVB-C). Sintonizuesit e tyre shfaqen më poshtë pasi parapëlqimet të ruhen dhe të hapen sërish."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nuk është shtuar asnjë HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Asnjë HDHomeRun nuk u përgjigj. Shtojeni më poshtë me adresën e tij."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Burimi: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun e sintonizon vetë çdo frekuencë të listës."

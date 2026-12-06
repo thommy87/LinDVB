@@ -5210,3 +5210,28 @@ msgstr "Άλλα κομμάτια υποτίτλων στο buffer"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletext στο buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Εύρεση δεκτών HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Δικτυακοί δέκτες της SiliconDust για κεραία (DVB-T/T2, ATSC) ή καλώδιο (DVB-C). Οι δέκτες τους εμφανίζονται παρακάτω μόλις αποθηκευτούν οι προτιμήσεις και ανοίξουν ξανά."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Δεν έχει προστεθεί HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Κανένα HDHomeRun δεν απάντησε. Προσθέστε το με τη διεύθυνσή του παρακάτω."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Πηγή: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "Το HDHomeRun συντονίζει μόνο του κάθε συχνότητα της λίστας."

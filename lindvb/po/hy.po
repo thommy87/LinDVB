@@ -5561,3 +5561,28 @@ msgstr "Այլ ենթագրերի ուղիներ բուֆերում"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Տելետեքստ բուֆերում"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Գտնել HDHomeRun թյուներներ"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "SiliconDust-ի ցանցային թյուներներ ալեհավաքի (DVB-T/T2, ATSC) կամ մալուխի (DVB-C) համար։ Դրանց թյուներները ներքևում կերևան՝ կարգավորումները պահելուց և նորից բացելուց հետո։"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "HDHomeRun ավելացված չէ։"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Ոչ մի HDHomeRun չպատասխանեց։ Ավելացրեք այն ներքևում՝ իր հասցեով։"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Աղբյուր՝ HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun-ը ցանկի յուրաքանչյուր հաճախականություն ինքն է լարում։"

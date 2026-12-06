@@ -5210,3 +5210,28 @@ msgstr "Kiti subtitrų takeliai buferyje"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletekstas buferyje"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Rasti HDHomeRun imtuvus"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "SiliconDust tinklo imtuvai antenai (DVB-T/T2, ATSC) arba kabeliui (DVB-C). Jų imtuvai parodomi žemiau, kai nuostatos įrašomos ir atveriamos iš naujo."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nepridėta jokio HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Neatsakė joks HDHomeRun. Pridėkite jį žemiau pagal adresą."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Šaltinis: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun pats suderina kiekvieną sąrašo dažnį."

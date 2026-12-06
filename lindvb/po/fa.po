@@ -5253,3 +5253,28 @@ msgstr "دیگر ترک‌های زیرنویس در بافر"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "تله‌تکست در بافر"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "یافتن گیرنده‌های HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "گیرنده‌های شبکه‌ای SiliconDust برای آنتن (DVB-T/T2، ATSC) یا کابل (DVB-C). گیرنده‌های آن‌ها پس از ذخیره و باز کردن دوباره‌ی ترجیحات در زیر نمایش داده می‌شوند."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "هیچ HDHomeRun افزوده نشده است."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "هیچ HDHomeRun پاسخ نداد. آن را با نشانی‌اش در زیر بیفزایید."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "منبع: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun هر بسامد فهرست را خودش تنظیم می‌کند."

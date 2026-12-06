@@ -5210,3 +5210,28 @@ msgstr "Inne ścieżki napisów w buforze"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Telegazeta w buforze"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Znajdź tunery HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Tunery sieciowe firmy SiliconDust do anteny (DVB-T/T2, ATSC) lub kablówki (DVB-C). Ich tunery pojawią się poniżej po zapisaniu i ponownym otwarciu ustawień."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nie dodano żadnego HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Żaden HDHomeRun nie odpowiedział. Dodaj go poniżej według adresu."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Źródło: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun sam dostraja każdą częstotliwość z listy."

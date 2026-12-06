@@ -5210,3 +5210,28 @@ msgstr "Інші доріжки субтитрів у буфері"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Телетекст у буфері"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Знайти тюнери HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Мережеві тюнери SiliconDust для антени (DVB-T/T2, ATSC) або кабелю (DVB-C). Їхні тюнери з'являться нижче, коли налаштування буде збережено й відкрито знову."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "HDHomeRun не додано."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Жоден HDHomeRun не відповів. Додайте його нижче за адресою."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Джерело: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun сам налаштовується на кожну частоту списку."

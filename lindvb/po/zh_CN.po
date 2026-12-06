@@ -5593,3 +5593,28 @@ msgstr "缓冲区中的其他字幕轨"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "缓冲区中的图文电视"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "查找 HDHomeRun 调谐器"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "SiliconDust 的网络调谐器，用于天线 (DVB-T/T2、ATSC) 或有线 (DVB-C)。保存并重新打开首选项后，其调谐器会显示在下方。"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "未添加 HDHomeRun。"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "没有 HDHomeRun 应答。请在下方按地址添加。"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "来源：HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun 会自行调谐列表中的每个频率。"

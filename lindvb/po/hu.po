@@ -5210,3 +5210,28 @@ msgstr "További feliratsávok a pufferben"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletext a pufferben"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun tunerek keresése"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "A SiliconDust hálózati tunerei antennához (DVB-T/T2, ATSC) vagy kábelhez (DVB-C). A tunereik lent jelennek meg, miután a beállításokat mentette és újra megnyitotta."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nincs HDHomeRun hozzáadva."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Egyetlen HDHomeRun sem válaszolt. Adja hozzá lent a címével."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Forrás: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "A HDHomeRun maga hangolja be a lista minden frekvenciáját."
