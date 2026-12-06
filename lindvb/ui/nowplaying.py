@@ -81,6 +81,10 @@ class NowPlayingOverlay(Gtk.DrawingArea):
         self.style = None               # the visualisation, which may place the parts
         self.set_draw_func(self._draw)
 
+    def family(self):
+        """The font family of the visualisation (Jost for the futura ones)."""
+        return getattr(self.style, "font", None) or "Sans"
+
     def set_style(self, style):
         if style is not self.style:
             self.style = style
@@ -243,12 +247,12 @@ class NowPlayingOverlay(Gtk.DrawingArea):
         longest = max(name.split(), key=len)
         for _i in range(12):
             probe.set_font_description(
-                Pango.FontDescription.from_string(f"Sans Bold {fsize:.1f}px"))
+                Pango.FontDescription.from_string(f"{self.family()}, Bold {fsize:.1f}px"))
             probe.set_text(longest, -1)
             if probe.get_pixel_extents()[1].width <= size * 0.84:
                 break
             fsize *= 0.9
-        layout.set_font_description(Pango.FontDescription.from_string(f"Sans Bold {fsize:.1f}px"))
+        layout.set_font_description(Pango.FontDescription.from_string(f"{self.family()}, Bold {fsize:.1f}px"))
         layout.set_text(name, -1)
         _ink, logical = layout.get_pixel_extents()
         cr.move_to(x + size * 0.08, y + (size - logical.height) / 2)
@@ -257,7 +261,7 @@ class NowPlayingOverlay(Gtk.DrawingArea):
 
     def _text(self, cr, markup, x, y, width, px, weight="Light"):
         layout = PangoCairo.create_layout(cr)
-        layout.set_font_description(Pango.FontDescription.from_string(f"Sans {weight} {px:.1f}px"))
+        layout.set_font_description(Pango.FontDescription.from_string(f"{self.family()}, {weight} {px:.1f}px"))
         layout.set_width(int(width * Pango.SCALE))
         layout.set_ellipsize(Pango.EllipsizeMode.END)
         layout.set_markup(markup, -1)

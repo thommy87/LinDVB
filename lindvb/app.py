@@ -880,8 +880,9 @@ def main():
     if "--va-test" in sys.argv[1:]:      # graphics buffers without LinDVB, see vatest.py
         from . import vatest
         return vatest.run()
-    from . import fdlimit, watchdog
+    from . import fdlimit, fonts, watchdog
     from .config import CACHE_DIR
+    fonts.register()                # Jost and Josefin Sans for the visualisations
     fdlimit.raise_limit()           # safety net for buffers held below LinDVB, see fdlimit
     watchdog.start(CACHE_DIR / "hang.log")
     return LinDVBApp().run(sys.argv)
