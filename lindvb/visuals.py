@@ -2354,14 +2354,16 @@ class Spirograph(Style):
         return out
 
     def overlay_layout(self, w, h):
-        """In the middle of the big spirograph, one centred column: the
-        station logo small, the album cover and the song lines below it."""
+        """The station logo small in the top left corner; in the middle of
+        the big spirograph, one centred column: the album cover and the song
+        lines below it."""
         R = min(w, h) * 0.44
-        logo, cover = R * 0.13, R * 0.42
-        top = h / 2 - R * 0.47
-        return {"logo": (w / 2 - logo / 2, top, logo),
-                "cover": (w / 2 - cover / 2, top + logo + R * 0.04, cover),
-                "text": (w / 2, top + logo + cover + R * 0.08, R * 1.0), "text_scale": 0.45,
+        cover = R * 0.42
+        top = h / 2 - R * 0.385
+        logo = h * 0.085
+        return {"logo": (h * 0.035, h * 0.035, logo),
+                "cover": (w / 2 - cover / 2, top, cover),
+                "text": (w / 2, top + cover + R * 0.08, R * 1.0), "text_scale": 0.45,
                 "backdrop": (w / 2, h / 2, R * 0.68)}
 
     def ring(self, cr, cx, cy, R):
