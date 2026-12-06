@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
 """The fonts LinDVB brings along (``lindvb/fonts``, SIL Open Font License):
 Jost for the retro visualisations named (futura), Josefin Sans for single
 ones. ``register()`` adds the folder to fontconfig as application fonts, so

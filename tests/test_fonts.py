@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
 """The bundled fonts: present with their licences and known to fontconfig."""
 
 from lindvb import fonts, visuals
