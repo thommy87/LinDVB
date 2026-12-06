@@ -3134,6 +3134,46 @@ msgstr "سیگنال {v0}%"
 msgid "● REC {n}"
 msgstr "● ضبط {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "از {time} ({n} دقیقه)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "زمان‌سنج تا {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "زمان‌سنج زودتر متوقف می‌شود؛ پرونده‌ای که تاکنون ضبط شده نگه داشته می‌شود."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "ضبط «{name}» متوقف شود؟"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "توقف ضبط"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "توقف ضبط (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "رفتن به این کانال"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "توقف این ضبط"
+
 msgid "Live"
 msgstr "زنده"
 

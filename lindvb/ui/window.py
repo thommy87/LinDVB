@@ -754,8 +754,16 @@ class MainWindow(Gtk.ApplicationWindow):
         self.status = Gtk.Label(xalign=0, hexpand=True, ellipsize=Pango.EllipsizeMode.END)
         self.signal_label = Gtk.Label(css_classes=["lv-signal"])
         self.ts_label = Gtk.Label()
-        self.rec_label = Gtk.Label(css_classes=["rec"])
-        for w in (self.status, self.ts_label, self.rec_label, self.signal_label):
+        # running recordings: “● REC 3sat HD” (+N more), a click lists them all
+        self.rec_label = Gtk.Label(css_classes=["rec"], max_width_chars=22,
+                                   ellipsize=Pango.EllipsizeMode.END)
+        self.rec_status = Gtk.Button(child=self.rec_label, css_classes=["flat", "lv-rec-status"],
+                                     visible=False, valign=Gtk.Align.CENTER)
+        self.rec_popover = Gtk.Popover(position=Gtk.PositionType.TOP,
+                                       css_classes=["lv-rec-list"])
+        self.rec_popover.set_parent(self.rec_status)
+        self.rec_status.connect("clicked", lambda _b: self._show_rec_list())
+        for w in (self.status, self.ts_label, self.rec_status, self.signal_label):
             self.statusbar.append(w)
         # a newer release (lindvb.updatecheck): a quiet link until clicked or closed
         self.update_box = Gtk.Box(spacing=2, visible=False)
@@ -2537,12 +2545,118 @@ class MainWindow(Gtk.ApplicationWindow):
             self.set_status(_("Nothing to record"))
             self.rec_btn.set_active(False)
             return
+        keys = self.app.timers.recordings_of(self.current)
+        if keys:
+            # running (by hand or by a timer): stop it, after asking
+            self.rec_btn.set_active(True)
+            self._confirm_stop_recordings(keys)
+            return
         title = ""
         now, _unused = self.app.epg.now_next(self.current.epg_key)
         if now:
             title = now.title
         self.app.timers.record_now(self.current, self.capture, title)
         self._update_transport()
+
+    def _recording_line(self, rec, timer):
+        """“ZIB · since 09:00 (4 min) · timer until 09:30” for one recording."""
+        started = getattr(rec, "started", time.time())
+        mins = max(0, int(time.time() - started) // 60)
+        parts = []
+        title = getattr(rec, "title", "")
+        ch = getattr(rec, "channel", None)
+        if title and title != getattr(ch, "name", None):
+            parts.append(title)
+        parts.append(_("since {time} ({n} min)").format(
+            time=time.strftime("%H:%M", time.localtime(started)), n=mins))
+        if timer is not None:
+            parts.append(_("timer until {time}").format(
+                time=time.strftime("%H:%M", time.localtime(timer.rec_end))))
+        return " · ".join(parts)
+
+    def _update_rec_status(self):
+        """“● REC 3sat HD”, or “● REC 3sat HD +2” with more recordings running."""
+        items = self.app.timers.running()
+        self.rec_status.set_visible(bool(items))
+        if not items:
+            if self.rec_popover.get_visible():
+                self.rec_popover.popdown()
+            return
+        names = [getattr(getattr(r, "channel", None), "name", "") or "?" for _k, r, _t in items]
+        if len(items) == 1:
+            self.rec_label.set_text(_("● REC {name}").format(name=names[0]))
+        else:
+            self.rec_label.set_text(_("● REC {name} +{n}").format(name=names[0],
+                                                                  n=len(items) - 1))
+        self.rec_status.set_tooltip_text("\n".join(
+            f"{n} · {self._recording_line(r, t)}" for n, (_k, r, t) in zip(names, items)))
+        if self.rec_popover.get_visible():
+            self._fill_rec_list(items)
+
+    def _show_rec_list(self):
+        self._fill_rec_list(self.app.timers.running())
+        self.rec_popover.popup()
+
+    def _fill_rec_list(self, items):
+        """One row per running recording: channel, programme, switch to, stop."""
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        tm = self.app.timers
+        for key, rec, timer in items:
+            ch = getattr(rec, "channel", None)
+            row = Gtk.Box(spacing=8, css_classes=["lv-rec-row"])
+            row.append(Gtk.Label(label="●", css_classes=["rec"], valign=Gtk.Align.CENTER))
+            text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
+            text.append(Gtk.Label(label=getattr(ch, "name", "") or "?", xalign=0,
+                                  css_classes=["heading"], ellipsize=Pango.EllipsizeMode.END,
+                                  max_width_chars=28))
+            text.append(Gtk.Label(label=self._recording_line(rec, timer), xalign=0,
+                                  css_classes=["dim-label", "caption"],
+                                  ellipsize=Pango.EllipsizeMode.END, max_width_chars=40))
+            row.append(text)
+            go = Gtk.Button(icon_name="media-playback-start-symbolic", css_classes=["flat"],
+                            valign=Gtk.Align.CENTER, tooltip_text=_("Switch to this channel"),
+                            sensitive=ch is not None)
+            go.connect("clicked", lambda _b, c=ch: (self.rec_popover.popdown(),
+                                                     self.zap(c) if c is not None else None))
+            stop = Gtk.Button(icon_name="media-playback-stop-symbolic", css_classes=["flat"],
+                              valign=Gtk.Align.CENTER, tooltip_text=_("Stop this recording"))
+            stop.connect("clicked", lambda _b, k=key: self._confirm_stop_key(k))
+            row.append(go)
+            row.append(stop)
+            box.append(row)
+        self.rec_popover.set_child(box)
+
+    def _confirm_stop_key(self, key):
+        self.rec_popover.popdown()
+        if key in self.app.timers.active:
+            self._confirm_stop_recordings([key])
+
+    def _confirm_stop_recordings(self, keys):
+        """Ask before stopping the recording(s) of the channel on screen."""
+        tm = self.app.timers
+        items = [i for i in tm.running() if i[0] in keys]
+        if not items:
+            return
+        _key, rec, timer = items[0]
+        name = getattr(getattr(rec, "channel", None), "name", "") or self.current.name
+        detail = "\n".join(self._recording_line(r, t) for _k, r, t in items)
+        if any(t is not None for _k, _r, t in items):
+            detail += "\n\n" + _("The timer is stopped early; the file recorded so far is kept.")
+        dlg = Gtk.AlertDialog(message=_("Stop recording “{name}”?").format(name=name),
+                              detail=detail, buttons=[_("Cancel"), _("Stop Recording")],
+                              cancel_button=0, default_button=0)
+
+        def done(d, res):
+            try:
+                stop = d.choose_finish(res) == 1
+            except GLib.Error:
+                stop = False
+            if stop:
+                for k in keys:
+                    tm.stop_recording(k)
+            self._update_transport()
+
+        dlg.choose(self, None, done)
 
     def on_record_options(self):
         """Choose format and tracks for one manual recording, then start it."""
@@ -3440,8 +3554,9 @@ class MainWindow(Gtk.ApplicationWindow):
         rec = self._is_recording()
         if self.rec_btn.get_active() != rec:
             self.rec_btn.set_active(rec)
-        n = len(self.app.timers.active)
-        self.rec_label.set_text(_("● REC {n}").format(n=n) if n else "")
+        self.rec_btn.set_tooltip_text(_("Stop recording (Ctrl+R)") if rec
+                                      else _("Record current channel (Ctrl+R)"))
+        self._update_rec_status()
         if self.controls_revealer.get_parent() is self.overlay and self.player.paused:
             self._show_controls()
 

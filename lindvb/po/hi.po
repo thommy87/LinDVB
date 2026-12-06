@@ -5294,6 +5294,46 @@ msgstr "सिग्नल {v0}%"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "{time} से ({n} मिनट)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "टाइमर {time} तक"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "टाइमर पहले ही रोक दिया जाता है; अब तक रिकॉर्ड की गई फ़ाइल रखी जाती है।"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "“{name}” की रिकॉर्डिंग रोकें?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "रिकॉर्डिंग रोकें"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "रिकॉर्डिंग रोकें (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "इस चैनल पर जाएँ"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "यह रिकॉर्डिंग रोकें"
+
 msgid "Live"
 msgstr "लाइव"
 

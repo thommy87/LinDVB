@@ -1802,6 +1802,46 @@ msgstr "Ազդանշան չկա"
 msgid "● REC {n}"
 msgstr "● ՁԱՅՆ. {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "{time}-ից ({n} րոպե)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "ժամաչափ մինչև {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Ժամաչափը կանգ է առնում ավելի վաղ. մինչ այժմ ձայնագրված ֆայլը պահպանվում է։"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Դադարեցնե՞լ «{name}»-ի ձայնագրումը"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Դադարեցնել ձայնագրումը"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Դադարեցնել ձայնագրումը (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Անցնել այս ալիքին"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Դադարեցնել այս ձայնագրումը"
+
 msgid "Live"
 msgstr "Ուղիղ"
 

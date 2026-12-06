@@ -1811,6 +1811,46 @@ msgstr "Nav signāla"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "kopš {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "taimeris līdz {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Taimeris tiek apturēts agrāk; līdz šim ierakstītais fails tiek saglabāts."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Apturēt kanāla “{name}” ierakstīšanu?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Apturēt ierakstīšanu"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Apturēt ierakstīšanu (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Pārslēgties uz šo kanālu"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Apturēt šo ierakstu"
+
 msgid "Live"
 msgstr "Tiešraide"
 

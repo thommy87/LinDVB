@@ -1811,6 +1811,46 @@ msgstr "Nėra signalo"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "nuo {time} ({n} min.)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "laikmatis iki {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Laikmatis sustabdomas anksčiau; iki šiol įrašytas failas išlieka."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Sustabdyti „{name}“ įrašymą?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Stabdyti įrašymą"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Stabdyti įrašymą (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Perjungti į šį kanalą"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Stabdyti šį įrašą"
+
 msgid "Live"
 msgstr "Tiesiogiai"
 

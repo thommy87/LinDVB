@@ -1802,6 +1802,46 @@ msgstr "სიგნალი არ არის"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "{time}-დან ({n} წთ)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "ტაიმერი {time}-მდე"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "ტაიმერი ადრე ჩერდება; აქამდე ჩაწერილი ფაილი შენარჩუნდება."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "შეწყდეს „{name}“-ის ჩაწერა?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "ჩაწერის შეწყვეტა"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "ჩაწერის შეწყვეტა (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "ამ არხზე გადართვა"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "ამ ჩანაწერის შეწყვეტა"
+
 msgid "Live"
 msgstr "პირდაპირ"
 

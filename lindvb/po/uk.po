@@ -1811,6 +1811,46 @@ msgstr "Немає сигналу"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "з {time} ({n} хв)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "таймер до {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Таймер завершиться достроково; уже записаний файл збережеться."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Зупинити запис «{name}»?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Зупинити запис"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Зупинити запис (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Перемкнутися на цей канал"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Зупинити цей запис"
+
 msgid "Live"
 msgstr "Ефір"
 

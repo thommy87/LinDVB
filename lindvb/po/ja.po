@@ -4208,6 +4208,46 @@ msgstr "信号 {v0}%"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "{time} から（{n} 分）"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "タイマー {time} まで"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "タイマーを早めに終了します。ここまで録画したファイルは残ります。"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "「{name}」の録画を停止しますか?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "録画を停止"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "録画を停止 (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "このチャンネルに切り替え"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "この録画を停止"
+
 msgid "Live"
 msgstr "ライブ"
 

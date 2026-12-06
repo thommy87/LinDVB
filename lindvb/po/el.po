@@ -1811,6 +1811,46 @@ msgstr "Χωρίς σήμα"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "από {time} ({n} λεπτά)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "χρονοδιακόπτης έως {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Ο χρονοδιακόπτης σταματά νωρίτερα· το αρχείο που έχει εγγραφεί μέχρι τώρα διατηρείται."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Διακοπή εγγραφής του «{name}»;"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Διακοπή εγγραφής"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Διακοπή εγγραφής (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Μετάβαση σε αυτό το κανάλι"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Διακοπή αυτής της εγγραφής"
+
 msgid "Live"
 msgstr "Ζωντανά"
 

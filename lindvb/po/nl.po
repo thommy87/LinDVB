@@ -1811,6 +1811,46 @@ msgstr "Geen signaal"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "sinds {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "timer tot {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "De timer stopt eerder; het tot nu toe opgenomen bestand blijft bewaard."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Opname van ‘{name}’ stoppen?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Opname stoppen"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Opname stoppen (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Naar deze zender overschakelen"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Deze opname stoppen"
+
 msgid "Live"
 msgstr "Live"
 

@@ -1802,6 +1802,46 @@ msgstr "沒有訊號"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "自 {time} 起（{n} 分鐘）"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "定時至 {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "定時將提前結束；已錄製的檔案會保留。"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "停止錄製「{name}」？"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "停止錄製"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "停止錄製 (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "切換到此頻道"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "停止此錄製"
+
 msgid "Live"
 msgstr "直播"
 
