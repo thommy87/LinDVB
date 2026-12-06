@@ -31,6 +31,7 @@ class VisualizerArea(Gtk.Box):
         self.smoother = Smoother()
         self.style = Blank()
         self.caption = ""
+        self.song = ""
         self.accent = rgb(ACCENT)
         self._last_draw = 0.0
         self._failed = False
@@ -86,6 +87,10 @@ class VisualizerArea(Gtk.Box):
         self.caption = text or ""
         self._queue()
 
+    def set_song(self, text):
+        """The song on air, for styles that change with every new song."""
+        self.song = text or ""
+
     # -- internals --------------------------------------------------------------------
     def _gpu_possible(self, style):
         if self.gl_area is None or not self._gpu_wanted or self.gpu_error:
@@ -109,6 +114,7 @@ class VisualizerArea(Gtk.Box):
         frame = self.smoother.update(self.analysis, time.monotonic())
         frame.accent = self.accent
         frame.caption = self.caption
+        frame.song = self.song
         return frame
 
     def _tick(self, _widget, clock):

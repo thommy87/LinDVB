@@ -1266,6 +1266,69 @@ void main() {
 }
 """
 
+# --- Ray wreath: pleated rays around a yellow core -----------------------------------
+RAYWREATH = PRELUDE + """
+uniform vec3 u_night, u_deep, u_main, u_pale, u_core;
+uniform vec4 u_geo;          // centre x, y, reach, core radius
+uniform int u_rays;
+uniform vec4 u_ray[64];      // start angle (0..TAU), width, level
+const float TAU = 6.2831853;
+vec4 grad(float t, float light) {
+    // colour and opacity along a ray, as the cairo gradient
+    vec4 s0 = vec4(u_core, 0.0);
+    vec4 s1 = vec4(u_core, 0.9 * light);
+    vec4 s2 = vec4(mix(u_pale, u_core, 0.3 * light), 0.85 * light + 0.1);
+    vec4 s3 = vec4(mix(u_main, u_pale, 0.5 * light), 0.9);
+    vec4 s4 = vec4(u_deep, 0.0);
+    if (t < 0.06) return mix(s0, s1, t / 0.06);
+    if (t < 0.22) return mix(s1, s2, (t - 0.06) / 0.16);
+    if (t < 0.5) return mix(s2, s3, (t - 0.22) / 0.28);
+    return mix(s3, s4, clamp((t - 0.5) / 0.5, 0.0, 1.0));
+}
+void main() {
+    vec2 px = v_uv * u_res;
+    vec2 q = px - u_geo.xy;
+    float r = length(q);
+    float th = atan(q.y, q.x);
+    vec3 col = u_night;
+    for (int i = 0; i < 64; i++) {
+        if (i >= u_rays) break;
+        vec4 ray = u_ray[i];
+        float span = ray.y;
+        float d = mod(th - ray.x, TAU);
+        float r1 = u_geo.z * (0.55 + 0.45 * ray.z);
+        float cov = clamp(min(d, span - d) * r + 0.5, 0.0, 1.0) * clamp(r1 - r + 0.5, 0.0, 1.0);
+        if (cov <= 0.0) continue;
+        float light = 0.35 + 0.65 * ray.z;
+        vec4 g = grad(r / r1, light);
+        col = mix(col, g.rgb, g.a * cov);
+        float shade = clamp((span * 0.4 - d) * r + 0.5, 0.0, 1.0);
+        col = mix(col, u_night, 0.45 * shade * cov);
+        float lit = clamp((d - span * 0.88) * r + 0.5, 0.0, 1.0);
+        col = mix(col, vec3(1.0), 0.10 * light * lit * cov);
+    }
+    // the core
+    float t = r / max(1.0, u_geo.w);
+    vec4 c = t < 0.4 ? mix(vec4(1.0, 0.98, 0.8, 0.95), vec4(u_core, 0.4), t / 0.4)
+                     : mix(vec4(u_core, 0.4), vec4(u_core, 0.0), clamp((t - 0.4) / 0.6, 0.0, 1.0));
+    col = mix(col, c.rgb, c.a);
+    // vignette
+    float v = clamp((r - u_res.y * 0.3) / (length(u_res) * 0.6 - u_res.y * 0.3), 0.0, 1.0);
+    col = mix(col, vec3(0.0, 0.0, 0.05), 0.6 * v);
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
+
+# a layer drawn with cairo, scaled about a point (cairo ARGB32, premultiplied)
+ZOOM_OVERLAY = PRELUDE + """
+uniform sampler2D u_tex;
+uniform vec3 u_zoom;         // centre x, y (0..1), scale
+void main() {
+    vec2 uv = u_zoom.xy + (v_uv - u_zoom.xy) / u_zoom.z;
+    fragColor = texture(u_tex, uv).bgra;
+}
+"""
+
 # --- Resonance: rays, the dark inside of the loops, the loops and the core -----------
 RESONANCE = PRELUDE + """
 uniform vec3 u_inner, u_outer, u_line, u_hot;
@@ -2586,6 +2649,60 @@ class TilesRenderer(Renderer):
         ctx.footer(f.caption, self.style.font)
 
 
+class WaveRenderer(Renderer):
+    """The rows of waves as round-capped line pieces on the cream ground."""
+
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        st.params(f)
+        pal = st.palette
+        cream = pal.colour(0)
+        ctx.background(cream, cream)
+        sh = Shapes()
+        for i in range(st.ROWS):
+            pts, thick = st.row(i, w, h)
+            rgba = (*pal.colour(i + 1), 1.0)
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                sh.line(x0, y0, x1, y1, thick, rgba)
+        ctx.draw_shapes(sh.data)
+        if f.caption:
+            ctx.composite(ctx.layer("wave-name", f.caption,
+                                    lambda cr, w, h: st.name(cr, w, h, f.caption)))
+
+
+class RayWreathRenderer(Renderer):
+    """The rays, the core and the vignette in one shader; the station name
+    drawn with cairo once and swelling with the beat in the compositing."""
+
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        rays, level = st.params(f)
+        night, deep, main, pale = (st.palette.colour(k) for k in range(4))
+        prog = ctx.program("raywreath", RAYWREATH).use()
+        prog.set("u_night", *night)
+        prog.set("u_deep", *deep)
+        prog.set("u_main", *main)
+        prog.set("u_pale", *pale)
+        prog.set("u_core", *st.CORE)
+        prog.set("u_geo", w * st.CENTRE[0], h * st.CENTRE[1], math.hypot(w, h),
+                 h * (0.10 + 0.12 * level + 0.18 * st.pulse))
+        prog.set_int("u_rays", len(rays))
+        prog.set_array("u_ray", [v for a0, a1, lv in rays for v in (a0 % TAU, a1 - a0, lv, 0.0)], 4)
+        ctx.fullscreen(prog)
+        if f.caption:
+            tex = ctx.layer("raywreath-title", f.caption,
+                            lambda cr, w, h: st.title(cr, w, h, f.caption))
+            zoom = ctx.program("zoom-overlay", ZOOM_OVERLAY).use()
+            self.gl.bind_texture(0, tex)
+            zoom.set_int("u_tex", 0)
+            zoom.set("u_zoom", 0.5, st.TITLE_Y, st.title_scale())
+            ctx.blend("over")
+            ctx.fullscreen(zoom)
+            ctx.blend(None)
+
+
 RENDERERS = {
     visuals.Blank: BlankRenderer,
     visuals.GlowWaves: GlowRenderer,
@@ -2607,6 +2724,8 @@ RENDERERS = {
     visuals.Resonance: ResonanceRenderer,
     visuals.Kaleidoscope: KaleidoscopeRenderer,
     visuals.TileFlight: TilesRenderer,
+    visuals.Wave: WaveRenderer,
+    visuals.RayWreath: RayWreathRenderer,
     visuals.GoomHD: GoomRenderer,
 }
 
