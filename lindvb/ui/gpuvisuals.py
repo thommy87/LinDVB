@@ -1607,10 +1607,10 @@ class Context:
         self.fullscreen(prog)
         self.blend(None)
 
-    def footer(self, caption):
+    def footer(self, caption, family="Sans"):
         if caption:
-            self.composite(self.layer("footer", caption,
-                                      lambda cr, w, h: visuals.footer(cr, w, h, caption)))
+            self.composite(self.layer("footer", (caption, family),
+                                      lambda cr, w, h: visuals.footer(cr, w, h, caption, family)))
 
     def draw_shapes(self, data, mode="over", res=None, unit=1.0):
         """Draw instanced shapes; ``res`` is the target size in shape units
@@ -1736,7 +1736,7 @@ class GlowRenderer(Renderer):
             prog.set_array("u_wave", [v for wv in waves for v in wv[1:5]], 4)
             prog.set_array("u_amp", [wv[5] for wv in waves], 1)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
 
 class BarsRenderer(Renderer):
@@ -1766,7 +1766,7 @@ class BarsRenderer(Renderer):
         prog.set("u_bar", gap, bw)
         prog.set("u_seg", seg_h, segs, seg_gap)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
     def free(self):
         self.gl.delete_texture(self.tex)
@@ -1787,7 +1787,7 @@ class ScopeRenderer(Renderer):
         prog.set_int("u_n", len(wave))
         prog.set("u_amp", ctx.height * 0.38)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
     def free(self):
         self.gl.delete_texture(self.tex)
@@ -1798,7 +1798,7 @@ class NebulaRenderer(Renderer):
         ctx, st = self.ctx, self.style
         w, h = ctx.width, ctx.height
         ctx.background(*st.BG)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
         cx, cy, scale = w / 2, h / 2, min(w, h)
         sh = Shapes()
         for x, y, nx, ny, size, col, fade in st.step(f):
@@ -1864,7 +1864,7 @@ class RibbonsRenderer(Renderer):
         prog.set_array("u_front", [c for r in ribbons for c in r[8]], 3)
         prog.set_array("u_back", [c for r in ribbons for c in r[9]], 3)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
 
 class PulsarRenderer(Renderer):
@@ -1895,7 +1895,7 @@ class PulsarRenderer(Renderer):
         for x, y, size, col, fade in st.step(f, p["r0"], min(w, h)):
             sh.disc(cx + x, cy + y, size, (*col, 0.9 * fade), (*col, 0.0), mid=0.4)
         ctx.draw_shapes(sh.data, "add")
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
 
 class SceneRenderer(Renderer):
@@ -1930,7 +1930,7 @@ class SceneRenderer(Renderer):
             prog.set("u_presence", st.presence)
             prog.set("u_wall", f.t)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
 
 SceneRenderer.SHADERS = {
@@ -2252,7 +2252,7 @@ class GoomRenderer(Renderer):
         gl.bind_texture(0, self.shown)
         prog.set_int("u_tex", 0)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
     def release(self):
         self.free()
@@ -2511,7 +2511,7 @@ class ResonanceRenderer(Renderer):
         prog.set_array("u_lcol", [c for _s, _v, col in loops for c in col], 3)
         prog.set("u_look", p["shadow"], st.SHADE, p["halo"], lw)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
 
 class KaleidoscopeRenderer(Renderer):
@@ -2537,7 +2537,7 @@ class KaleidoscopeRenderer(Renderer):
         prog.set_array("u_c0", [c for r in rings for c in r["colours"][0]], 3)
         prog.set_array("u_c1", [c for r in rings for c in r["colours"][1]], 3)
         ctx.fullscreen(prog)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
 
 class TilesRenderer(Renderer):
@@ -2574,7 +2574,7 @@ class TilesRenderer(Renderer):
             data.extend((*front[0], *front[1], *front[2], *front[3], *colour, alpha,
                          glow if glow > 1.5 else 0.0, 0.35, 0.0, 0.0))
         ctx.draw_quads(data)
-        ctx.footer(f.caption)
+        ctx.footer(f.caption, self.style.font)
 
 
 RENDERERS = {

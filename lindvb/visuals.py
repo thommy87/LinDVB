@@ -15,6 +15,10 @@ import time
 
 import cairo
 
+from . import fonts
+
+fonts.register()
+
 TAU = 2 * math.pi
 
 
@@ -35,12 +39,12 @@ def background(cr, w, h, inner=(0.07, 0.07, 0.085), outer=(0.02, 0.02, 0.03)):
     cr.paint()
 
 
-def caption(cr, w, h, text, size=None, alpha=0.10, y=None):
+def caption(cr, w, h, text, size=None, alpha=0.10, y=None, family="Sans"):
     """Large faint station name, the backdrop of a visualisation."""
     if not text:
         return
     cr.save()
-    cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    cr.select_font_face(family, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     size = size or max(14.0, min(w / max(6, len(text)) * 1.4, h * 0.16))
     cr.set_font_size(size)
     ext = cr.text_extents(text)
@@ -50,13 +54,14 @@ def caption(cr, w, h, text, size=None, alpha=0.10, y=None):
     cr.restore()
 
 
-def footer(cr, w, h, text):
+def footer(cr, w, h, text, family="Sans"):
     """Small station name centred at the bottom edge."""
     if text:
-        caption(cr, w, h, text, size=max(11.0, h * 0.04), alpha=0.55, y=h - max(14.0, h * 0.05))
+        caption(cr, w, h, text, size=max(11.0, h * 0.04), alpha=0.55, y=h - max(14.0, h * 0.05),
+                family=family)
 
 
-def digital_time(cr, w, h, x, y, text):
+def digital_time(cr, w, h, x, y, text, family="Sans"):
     """The digital time as the now-playing overlay shows it (light, white,
     with a soft shadow), centred on (x, y): for styles that draw it
     themselves, beneath their own hands."""
@@ -71,7 +76,7 @@ def digital_time(cr, w, h, x, y, text):
     cr.save()
     if PangoCairo is not None:
         layout = PangoCairo.create_layout(cr)
-        layout.set_font_description(Pango.FontDescription.from_string(f"Sans Light {px:.1f}px"))
+        layout.set_font_description(Pango.FontDescription.from_string(f"{family}, Light {px:.1f}px"))
         layout.set_text(text, -1)
         _ink, logical = layout.get_pixel_extents()
         left, top = x - logical.width / 2, y - logical.height / 2
@@ -80,7 +85,7 @@ def digital_time(cr, w, h, x, y, text):
             cr.move_to(left + dx, top + dy)
             PangoCairo.show_layout(cr, layout)
     else:
-        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+        cr.select_font_face(family, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
         cr.set_font_size(px * 0.8)
         ext = cr.text_extents(text)
 
@@ -115,6 +120,8 @@ class Style:
     # sets ``show_time`` while the overlay would show the time.
     draws_time = False
     show_time = False
+    # the font family of the style's own text and of the now-playing overlay
+    font = "Sans"
 
     def draw(self, cr, w, h, frame):
         raise NotImplementedError
@@ -1260,12 +1267,12 @@ def _ease(state, f, rate):
     return state
 
 
-def light_footer(cr, w, h, text):
+def light_footer(cr, w, h, text, family="Sans"):
     """The station name on a light picture: a cream label with dark text."""
     if not text:
         return
     cr.save()
-    cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    cr.select_font_face(family, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     cr.set_font_size(max(11.0, h * 0.04))
     ext = cr.text_extents(text)
     bw, bh = ext.width + h * 0.05, h * 0.065
@@ -1329,6 +1336,7 @@ class OpArt(Style):
     rings drifts against them for the moiré, and the checkered disc in the
     middle turns with the beat. In silence everything stands still."""
     id, label = "opart", "Op art (futura)"
+    font = fonts.JOST
 
     CREAM, INK = rgb("#F2E8D0"), rgb("#1B1A1A")
     COLOURS = (rgb("#E4572E"), rgb("#F3A712"), rgb("#2A7F7A"), rgb("#C8553D"), rgb("#F3A712"), rgb("#2A7F7A"))
@@ -1441,7 +1449,7 @@ class OpArt(Style):
             cr.arc(mx, my, pitch * k, 0, TAU)
         cr.stroke()
         self.disc(cr, cx, cy, rd, turn, pulse)
-        light_footer(cr, w, h, f.caption)
+        light_footer(cr, w, h, f.caption, family=self.font)
 
 
 class RadioTower(Style):
@@ -1456,6 +1464,7 @@ class RadioTower(Style):
     warning light on the mast flashes on the beat. In silence no new waves
     go out."""
     id, label = "tower", "Radio tower (futura)"
+    font = fonts.JOST
 
     ORANGE, TEAL, MUSTARD = rgb("#D8622C"), rgb("#3F9AA6"), rgb("#E6B23A")
     RED, INK, CREAM = rgb("#C23B22"), rgb("#141210"), rgb("#F6EBD4")
@@ -1646,7 +1655,7 @@ class RadioTower(Style):
         self.paper(cr, w, h)
         self.tower(cr, w, h)
         self.skyline(cr, w, h)
-        footer(cr, w, h, text)
+        footer(cr, w, h, text, family=self.font)
 
     def draw(self, cr, w, h, f):
         fields, waves, stars = self.params(f, w, h)
@@ -1690,6 +1699,7 @@ class StationClock(Style):
     counterweight, slightly soft as on a tube screen. It shows the system
     time and does not react to the music."""
     id, label = "clock", "Station clock (futura)"
+    font = fonts.JOST
 
     WHITE = (0.93, 0.93, 0.90)
 
@@ -1709,7 +1719,7 @@ class StationClock(Style):
 
     def draw_time(self, cr, w, h, text):
         if text:
-            digital_time(cr, w, h, *self.time_spot(w, h), text)
+            digital_time(cr, w, h, *self.time_spot(w, h), text, family=self.font)
 
     def hands(self):
         """Angles (in turns) of the hour, minute and second hand."""
@@ -1777,7 +1787,8 @@ class StationClock(Style):
             self._soft(cr, path)
         if text:
             # small, halfway between the centre of the hands and six o'clock
-            caption(cr, w, h, text, size=max(11.0, h * 0.035), alpha=0.45, y=self.caption_y(w, h))
+            caption(cr, w, h, text, size=max(11.0, h * 0.035), alpha=0.45, y=self.caption_y(w, h),
+                    family=self.font)
 
     keeps_caption = True
 
@@ -1896,6 +1907,7 @@ class WorldClock(StationClock):
     brighter and longer the louder it is; they shimmer only while music
     plays."""
     id, label = "worldclock", "World clock (futura)"
+    font = fonts.JOST
     keeps_caption = False
 
     def time_spot(self, w, h):
@@ -2123,7 +2135,7 @@ class WorldClock(StationClock):
                 path(0)
                 cr.set_source_rgba(*self.WHITE, 0.85)
                 cr.fill()
-        footer(cr, w, h, text)
+        footer(cr, w, h, text, family=self.font)
 
     def _shadow(self, cr, path, unit):
         """A soft dark shadow under a shape, so it reads on the bright map."""
@@ -2528,6 +2540,7 @@ class StripeFan(Style):
     drift up and down, and bright streaks race along the stripes to their
     ends, faster the louder the music, a burst of them on every beat."""
     id, label = "stripes", "Stripe fan (futura)"
+    font = fonts.JOST
 
     NIGHT = rgb("#080C22")
     # outermost first; mirrored above and below the middle stripe
@@ -2667,15 +2680,14 @@ class StripeFan(Style):
             cr.fill()
         self.name(cr, w, h, f.caption)
 
-    @staticmethod
-    def name(cr, w, h, text):
+    def name(self, cr, w, h, text):
         """The station name at the bottom right, flush right, under the
         place of the station logo."""
         if not text:
             return
         size = max(11.0, h * 0.04)
         cr.save()
-        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.select_font_face(self.font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
         cr.set_font_size(size)
         ext = cr.text_extents(text)
         cr.move_to(w - h * 0.045 - ext.width - ext.x_bearing, h - h * 0.04 - ext.height - ext.y_bearing)
@@ -2701,6 +2713,7 @@ class Resonance(Style):
     round the colour wheel from the inside out, faster the louder it is. In silence the rays and
     loops dim to a faint, still picture."""
     id, label = "resonance", "Resonance (futura)"
+    font = fonts.JOST
 
     INNER, OUTER = rgb("#0B1A36"), rgb("#02050E")
     LINE = rgb("#3F82BC")          # rays and loops at rest
@@ -2876,7 +2889,7 @@ class Resonance(Style):
         cr.set_source_rgb(0.0, 0.0, 0.01)
         cr.arc(cx, cy, core, 0, TAU)
         cr.fill()
-        footer(cr, w, h, f.caption)
+        footer(cr, w, h, f.caption, family=self.font)
 
 
 def _hsv(h, s, v):
@@ -2900,6 +2913,7 @@ class Kaleidoscope(Style):
     drifting against each other; the bass deepens their waves, the loudness
     brightens them. In silence everything stands still."""
     id, label = "kaleidoscope", "Kaleidoscope (futura)"
+    font = fonts.JOST
 
     GROUND = rgb("#03050A")
     # sides, size (0..1 of the shorter side), lobes of the two blended waves
@@ -3063,7 +3077,7 @@ class Kaleidoscope(Style):
                 cr.set_source_rgba(*ring["colours"][(j // self.CAIRO_STEP) % 2], alpha)
                 cr.stroke()
         cr.restore()
-        footer(cr, w, h, f.caption)
+        footer(cr, w, h, f.caption, family=self.font)
 
 
 class TileFlight(Style):
@@ -3077,11 +3091,13 @@ class TileFlight(Style):
     own colour (orange for the bass, yellow, cyan, blue for the treble),
     and all colours drift round the colour wheel, faster the louder it is
     and with a jump on every beat;
-    every beat sends a burst of them, the loudness sets their speed. The
+    every beat sends a burst of them and makes all tiles flash and swell,
+    the loudness sets their speed. The
     eye opens wider the louder it is, its iris breathes with the bass and
     shifts its colour with the music, and its pupil widens on every beat.
     In silence everything stands still."""
     id, label = "tiles", "Tile flight (futura)"
+    font = fonts.JOST
 
     GROUND = (rgb("#0A1024"), rgb("#010205"))
     WIRE = rgb("#C9D6E8")
@@ -3097,6 +3113,7 @@ class TileFlight(Style):
         self.spectrum = _Spectrum(rise=14.0, fall=3.0, blur=1)
         self.energy = [0.0, 0.0, 0.0]
         self.pulse = 0.0
+        self.flash = 0.0           # the beat flash of all tiles, 0..1
         self.level = 0.0
         self.clock = 0.0
         self.open = 0.5
@@ -3146,6 +3163,7 @@ class TileFlight(Style):
         bass, mid, treble = self.energy
         self.level += ((bass + mid + treble) / 3 - self.level) * min(1.0, f.dt * 4)
         self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 9)
+        self.flash += (f.beat - self.flash) * min(1.0, f.dt * 14)
         pace = 0.0 if f.silent else 0.25 + 1.5 * self.level + 0.6 * self.pulse
         self.clock += f.dt * pace
         self.hue += f.dt * pace * (0.03 + 0.08 * mid)
@@ -3192,8 +3210,15 @@ class TileFlight(Style):
             inner = [proj(r0, a - da, z), proj(r0, a + da, z), proj(r0, a + da, z + depth), proj(r0, a - da, z + depth)]
             near = 1.0 - math.log(z / self.NEAR) / math.log(self.FAR / self.NEAR)      # 1 close by, 0 in the eye
             alpha = min(1.0, near * 2.5) * grow
-            colour = self.colour_of(m)
-            out.append((front, inner, colour, alpha, foc * 0.05 * near ** 2 / max(z, 0.2) * (1 + self.pulse) * grow))
+            # on every beat all tiles light up and swell a little
+            k = self.flash
+            mx, my = sum(p[0] for p in front) / 4, sum(p[1] for p in front) / 4
+            sc = 1 + 0.22 * k
+            front = [(mx + (x - mx) * sc, my + (y - my) * sc) for x, y in front]
+            inner = [(mx + (x - mx) * sc, my + (y - my) * sc) for x, y in inner]
+            colour = tuple(min(1.0, c * (0.7 + 0.6 * k) + 0.25 * k) for c in self.colour_of(m))
+            out.append((front, inner, colour, alpha,
+                        foc * 0.05 * near ** 2 / max(z, 0.2) * (1 + self.pulse) * grow * (1 + 1.5 * k)))
         eye = {"width": s * 0.24 * (1 + 0.04 * self.pulse), "open": self.open,
                "iris": s * 0.055 * (0.85 + 0.35 * bass), "pupil": s * 0.022 * (1 + 0.6 * self.pulse),
                "iris_colour": _hsv(0.55 + self.hue, 0.55, 1.0), "turn": self.clock * 0.3,
@@ -3286,7 +3311,7 @@ class TileFlight(Style):
                 cr.close_path()
                 cr.set_source_rgba(*(min(1.0, c * shade) for c in colour), alpha)
                 cr.fill()
-        footer(cr, w, h, f.caption)
+        footer(cr, w, h, f.caption, family=self.font)
 
 
 class GoomHD(Style):

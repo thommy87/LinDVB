@@ -48,6 +48,8 @@ belong to their owners.
 | Adwaita and hicolor icon themes | [GNOME](https://gitlab.gnome.org/GNOME/adwaita-icon-theme) | LGPL-3.0-or-later or CC-BY-SA-3.0 |
 | Audio description symbol (`lindvb/icons/hicolor/scalable/actions/lindvb-audio-description-symbolic.svg`, the crossed-out eye of the German "Hörfilm" logo), redrawn as a symbolic icon from [File:Audiodeskriptio.svg](https://commons.wikimedia.org/wiki/File:Audiodeskriptio.svg) (SVG by CennoxX, logo from derdurchblick.at) | Wikimedia Commons | Public domain (PD-shape: simple geometric shapes, no copyright); credited here as a courtesy |
 | `lindvb/worldmap.py` (the land outlines of the world clock visualisation) | [Natural Earth](https://www.naturalearthdata.com) 1:50m land, rasterised and packed | Public domain |
+| `lindvb/fonts/Jost-VariableFont_wght.ttf` (the text of the visualisations named "futura") | [Jost](https://github.com/indestructible-type/Jost) by indestructible type*, via [Google Fonts](https://github.com/google/fonts/tree/main/ofl/jost) | SIL Open Font License 1.1 ([licence](lindvb/fonts/Jost-OFL.txt)) |
+| `lindvb/fonts/JosefinSans-VariableFont_wght.ttf` | [Josefin Sans](https://github.com/ThomasJockin/JosefinSansFont-master) by Santiago Orozco, via [Google Fonts](https://github.com/google/fonts/tree/main/ofl/josefinsans) | SIL Open Font License 1.1 ([licence](lindvb/fonts/JosefinSans-OFL.txt)) |
 | Inspiration for the UI | [Juxtopposed](https://www.figma.com/de-de/community/file/1691465999134370980/vlc-redesign) |  CC-BY-4.0 |
 
 LinDVB's own icon, screenshots, test media and translations were made for
