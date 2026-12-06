@@ -326,34 +326,35 @@ class NowPlayingOverlay(Gtk.DrawingArea):
 
         cover = self.cover if st.get("vis_show_cover") else None
         logo = st.get("vis_show_logo") and self.channel
-        if place:
+        if place and set(place) - {"clock", "block_scale"}:
             self._draw_placed(cr, w, h, s, margin, place, cover, logo)
             return
-        tile = 470 * s
-        lines = self._song_lines(cr, min(w - 2 * margin, max(w * 0.6, 900 * s)), s) \
+        sb = s * (place or {}).get("block_scale", 1.0)    # size of the cover and song block
+        tile = 470 * sb
+        lines = self._song_lines(cr, min(w - 2 * margin, max(w * 0.6, 900 * s)), sb) \
             if st.get("vis_show_song") else []
         text_h = sum(lh for _l, lh in lines)
         big = cover is not None or (logo and cover is None)
         # keep the tile and the text inside the picture on small windows
-        avail = h - 2 * margin - text_h - (20 * s if lines else 0) - (100 * s if cover and logo else 0)
+        avail = h - 2 * margin - text_h - (20 * sb if lines else 0) - (100 * s if cover and logo else 0)
         tile = max(0, min(tile, avail))
         if tile < 48 * s:
             big = False
-        block = (tile + 20 * s if big else 0) + text_h
+        block = (tile + 20 * sb if big else 0) + text_h
         y = max(margin, h - margin * 2 - block)
         x = margin
         if big:
             if cover is not None:
-                self._shadow(cr, x, y, tile, s)
+                self._shadow(cr, x, y, tile, sb)
                 self._image(cr, cover, x, y, tile, fit_bg=(0, 0, 0, 1))
             else:
-                self._logo_tile(cr, x, y, tile, s)
-            y += tile + 20 * s
+                self._logo_tile(cr, x, y, tile, sb)
+            y += tile + 20 * sb
         if cover is not None and logo:
             small = 150 * s
             self._logo_tile(cr, margin, margin, small, s)
         for layout, lh in lines:
-            self._show(cr, layout, x, y, s)
+            self._show(cr, layout, x, y, sb)
             y += lh
 
     def _draw_placed(self, cr, w, h, s, margin, place, cover, logo):
