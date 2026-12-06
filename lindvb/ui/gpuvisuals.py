@@ -531,17 +531,21 @@ void main() {
         float depth = (px.y - yh) / max(1.0, h - yh);
         col = mix(vec3(0.02, 0.05, 0.17), vec3(0.0, 0.004, 0.02), sqrt(depth));
         col += vec3(0.1, 0.25, 0.8) * exp(-(px.y - yh) / (3.0 * u_unit)) * 0.25;
-        // ripples: wavy rows that shift the mirrored picture sideways
-        float yy = px.y / u_unit, xx = px.x / u_unit;
-        float rip = sin(yy * 0.35 + u_t * 1.7 + 3.0 * sin(xx * 0.004 + u_t * 0.3))
-                  + 0.5 * sin(yy * 0.9 - u_t * 2.3 + xx * 0.002);
+        // ripples, finer towards the horizon as seen in perspective; they bend the
+        // mirrored picture softly sideways instead of cutting it into rows
+        float z = sqrt((px.y - yh) / u_unit + 4.0), xx = px.x / u_unit;
+        float rip = 0.6 * sin(z * 5.0 - u_t * 1.3 + 1.6 * sin(xx * 0.004 + u_t * 0.27))
+                  + 0.4 * sin(z * 8.3 + u_t * 1.7 + xx * 0.0023 + 1.1 * sin(xx * 0.0017 - u_t * 0.4));
         // mirrored about the horizon and squashed, as seen at a low angle
-        vec2 q = vec2(px.x + rip * (3.0 + 40.0 * depth) * u_unit,
-                      yh - (px.y - yh) * u_mirror + rip * 3.0 * u_unit);
-        float streak = 0.5 + 0.5 * sin(yy * 0.55 + rip * 2.0 + 2.5 * sin(xx * 0.011 + yy * 0.07 - u_t * 0.6)
-                                       + 1.5 * sin(xx * 0.029 - yy * 0.13 + u_t * 0.9));
-        vec3 refl = 1.0 - exp(-ribbons(q, 1.0 + 6.0 * depth * u_unit, 2) * 1.1);
-        col += refl * (1.2 - 0.75 * depth) * (0.3 + 0.7 * streak);
+        vec2 q = vec2(px.x + rip * (3.0 + 30.0 * depth) * u_unit,
+                      yh - (px.y - yh) * u_mirror + rip * (1.0 + 6.0 * depth) * u_unit);
+        // blurred more the further it is from the horizon: the threads melt into
+        // a soft glow
+        vec3 lit = ribbons(q, (4.0 + 18.0 * depth) * u_unit * u_mirror, 2);
+        // broad, slowly drifting patches of light instead of hard streaks
+        float shimmer = 0.8 + 0.2 * sin(xx * 0.007 + z * 1.9 - u_t * 0.8 + 2.0 * sin(xx * 0.0031 + u_t * 0.35));
+        vec3 refl = 1.0 - exp(-lit * 1.1);
+        col += refl * 1.15 * pow(1.0 - depth, 1.4) * shimmer;
         col += 1.0 - exp(-ribbons(px, 1.0, 1) * 1.2);       // ribbons dipping into the water
     }
     fragColor = vec4(col + dither(), 1.0);
