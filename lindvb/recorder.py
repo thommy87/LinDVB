@@ -449,6 +449,17 @@ class TimerManager(GObject.Object):
         self.apply_series()
         self.save()
 
+    def remove_rule(self, rule):
+        """Delete a series rule and the timers it created. A recording of the
+        series that is running now keeps going and stays in the list."""
+        self.rules = [r for r in self.rules if r.id != rule.id]
+        def running(t):
+            return t.id in self.active or t.status in ("Recording", "Tuned")
+        # a timer another rule still covers (same title) belongs to that one
+        self.timers = [t for t in self.timers
+                       if not rule.matches(t) or running(t) or self.rule_of(t)]
+        self.save()
+
     def apply_series(self):
         """Create timers for EPG events matching a series rule."""
         known = {(t.channel_key, t.title, t.start) for t in self.timers}
