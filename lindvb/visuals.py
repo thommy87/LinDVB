@@ -3598,16 +3598,19 @@ class RayWreath(Style):
             cr.text_path(text)
             cr.set_source_rgb(*_mix(self.DEPTH[0], self.DEPTH[1], 1 - t))
             cr.fill()
+        # the light rim first and the face over it: the letters of variable
+        # fonts are made of overlapping parts, whose inner outlines must not show
         cr.move_to(x, base)
         cr.text_path(text)
+        cr.set_source_rgba(*rgb("#FFF1C4"), 0.8)
+        cr.set_line_width(max(2.0, size * 0.024))
+        cr.set_line_join(cairo.LINE_JOIN_ROUND)
+        cr.stroke_preserve()
         g = cairo.LinearGradient(0, base + ext.y_bearing, 0, base)
         for stop, colour in zip((0.0, 0.45, 1.0), self.FACE):
             g.add_color_stop_rgb(stop, *colour)
         cr.set_source(g)
-        cr.fill_preserve()
-        cr.set_source_rgba(*rgb("#FFF1C4"), 0.8)
-        cr.set_line_width(max(1.0, size * 0.012))
-        cr.stroke()
+        cr.fill()
         cr.restore()
 
 
