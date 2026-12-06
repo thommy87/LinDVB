@@ -251,6 +251,13 @@ window.lindvb popover > contents { background: @lv_surface_2; border-radius: 12p
 window.lindvb popover modelbutton:hover, window.lindvb popover modelbutton:selected {
   background: alpha(@lv_accent, 0.18);
 }
+/* radio entries (audio track, subtitles, visualizer): a plain dot in a column
+   of its own, so labels start at the same place whether picked or not */
+window.lindvb popover.menu modelbutton radio {
+  margin-right: 8px; min-width: 16px; min-height: 16px; -gtk-icon-size: 22px;
+  border-color: transparent; background: none; box-shadow: none;
+}
+window.lindvb popover.menu modelbutton radio:not(:checked) { opacity: 0; }
 """
 
 # ---------- dialogs (channel editor, preferences, ...) ----------
@@ -594,6 +601,9 @@ switch:checked {{ background-color: @lv_accent; border-color: @lv_accent; }}
 switch:checked > slider {{ border-color: @lv_accent; }}
 check:checked, check:indeterminate, radio:checked, radio:indeterminate {{
   background-color: @lv_accent; border-color: @lv_accent; color: @lv_on_accent;
+}}
+popover.menu modelbutton radio:checked {{
+  background: none; border-color: transparent; color: inherit;
 }}
 button.suggested-action, button.suggested-action:checked {{
   background-color: @lv_accent; background-image: none; color: @lv_on_accent;

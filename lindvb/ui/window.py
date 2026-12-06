@@ -294,10 +294,14 @@ class MainWindow(Gtk.ApplicationWindow):
             a = Gio.SimpleAction.new(f"sleep-{m}", None)
             a.connect("activate", lambda _a, _p, m=m: self.sleep_in(m * 60))
             self.add_action(a)
-        a = Gio.SimpleAction.new("audio-track", GLib.VariantType.new("i"))
+        # stateful, so the menus mark the current track with a radio dot in
+        # a column of its own: every label starts at the same place
+        a = Gio.SimpleAction.new_stateful("audio-track", GLib.VariantType.new("i"),
+                                          GLib.Variant.new_int32(-2))
         a.connect("activate", lambda _a, p: self.player.select_audio(p.get_int32()))
         self.add_action(a)
-        a = Gio.SimpleAction.new("subtitle", GLib.VariantType.new("i"))
+        a = Gio.SimpleAction.new_stateful("subtitle", GLib.VariantType.new("i"),
+                                          GLib.Variant.new_int32(-2))
         a.connect("activate", lambda _a, p: (self.player.select_subtitle(p.get_int32()),
                                              self._rebuild_track_menus()))
         self.add_action(a)
@@ -2761,12 +2765,16 @@ class MainWindow(Gtk.ApplicationWindow):
         self.audio_menu.remove_all()
         tracks, cur = self.player.audio_tracks()
         for i, t in enumerate(tracks):
-            self.audio_menu.append(("● " if i == cur else "") + t, f"win.audio-track({i})")
+            self.audio_menu.append(t, f"win.audio-track({i})")
+        self.lookup_action("audio-track").set_state(GLib.Variant.new_int32(cur))
         self.sub_menu.remove_all()
         subs, cur = self.player.subtitle_tracks()
-        self.sub_menu.append(("● " if cur < 0 and subs else "") + _("Off"), "win.subtitle(-1)")
+        self.sub_menu.append(_("Off"), "win.subtitle(-1)")
         for i, t in enumerate(subs):
-            self.sub_menu.append(("● " if i == cur else "") + t, f"win.subtitle({i})")
+            self.sub_menu.append(t, f"win.subtitle({i})")
+        # -2 matches no entry: without subtitle tracks "Off" carries no dot
+        self.lookup_action("subtitle").set_state(
+            GLib.Variant.new_int32(max(cur, -1) if subs else -2))
         # HLS renditions the timeshift buffer cannot hold (WebVTT subtitles)
         # or does not hold: picking one plays the channel directly
         extra_subs, extra_audio = self._missing_renditions()
