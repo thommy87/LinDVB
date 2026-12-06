@@ -1901,8 +1901,8 @@ msgstr "სადგურის საათი (futura)"
 msgid "World clock (futura)"
 msgstr "მსოფლიო საათი (futura)"
 
-msgid "Spirograph (futura)"
-msgstr "სპიროგრაფი (futura)"
+msgid "Spirograph (modern)"
+msgstr "სპიროგრაფი (თანამედროვე)"
 
 msgid "Stripe fan (futura)"
 msgstr "ზოლების მარაო (futura)"

@@ -1901,8 +1901,8 @@ msgstr "นาฬิกาสถานี (futura)"
 msgid "World clock (futura)"
 msgstr "นาฬิกาโลก (futura)"
 
-msgid "Spirograph (futura)"
-msgstr "สไปโรกราฟ (futura)"
+msgid "Spirograph (modern)"
+msgstr "สไปโรกราฟ (โมเดิร์น)"
 
 msgid "Stripe fan (futura)"
 msgstr "พัดลายทาง (futura)"

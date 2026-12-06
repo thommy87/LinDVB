@@ -2165,7 +2165,7 @@ class Spirograph(Style):
     pointing out, roses, wheels on wheels). Left and right, mirrored, small
     spirographs take turns with large halves at the edges. Old lines fade,
     a beat makes the pens flare, in silence the pens stop."""
-    id, label = "spiro", "Spirograph (futura)"
+    id, label = "spiro", "Spirograph (modern)"
 
     BG = (rgb("#2A1530"), rgb("#0E0611"))
     PENS = (rgb("#FF8A3D"), rgb("#FF5E8A"), rgb("#3FD6C6"))
@@ -2679,8 +2679,8 @@ class GoomHD(Style):
         footer(cr, w, h, f.caption)
 
 
-STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Supernova, OccasusSolis, AuroraBorealis,
-          OpArt, RadioTower, StationClock, WorldClock, Spirograph, StripeFan, GoomHD,
+STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Spirograph, Supernova, OccasusSolis, AuroraBorealis,
+          OpArt, RadioTower, StationClock, WorldClock, StripeFan, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 

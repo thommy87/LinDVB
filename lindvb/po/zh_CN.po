@@ -1901,8 +1901,8 @@ msgstr "电视台时钟（futura）"
 msgid "World clock (futura)"
 msgstr "世界时钟（futura）"
 
-msgid "Spirograph (futura)"
-msgstr "繁花曲线（futura）"
+msgid "Spirograph (modern)"
+msgstr "繁花曲线（现代）"
 
 msgid "Stripe fan (futura)"
 msgstr "条纹扇（futura）"

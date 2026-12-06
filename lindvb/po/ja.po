@@ -4373,8 +4373,8 @@ msgstr "放送局の時計（futura）"
 msgid "World clock (futura)"
 msgstr "世界時計（futura）"
 
-msgid "Spirograph (futura)"
-msgstr "スピログラフ（futura）"
+msgid "Spirograph (modern)"
+msgstr "スピログラフ（モダン）"
 
 msgid "Stripe fan (futura)"
 msgstr "ストライプの扇（futura）"
