@@ -65,3 +65,26 @@ def test_details_show_the_features_with_their_symbols():
         assert all(name is None for name, _label in _chips(win.chips))
     finally:
         win.destroy()
+
+
+def test_details_show_rec_for_a_planned_recording(tmp_path, monkeypatch):
+    from lindvb.recorder import TimerManager
+    from lindvb.ui.epg import EPGWindow
+    monkeypatch.setattr(TimerManager, "path", tmp_path / "timers.json")
+    app = headless_app()
+    app.reminders = types.SimpleNamespace(has=lambda *a: False)
+    win = EPGWindow(app, None)
+    try:
+        ch = Channel(name="3sat HD", delsys="dvb-s2", frequency=11954000, polarity="h", sid=2)
+        now = int(time.time())
+        ev = Event(now + 3600, 1500, "Vorboten des Christkinds")
+        win._select((ch, ev))
+        assert (None, "Rec") not in _chips(win.chips)
+        app.timers.add_from_event(ch, ev, edit=False)     # "changed" refreshes the details
+        chips = _chips(win.chips)
+        assert chips[0] == (None, "3sat HD") and chips[1] == (None, "Rec")
+        rec = win.chips.get_first_child().get_next_sibling().get_child()
+        assert rec.get_first_child().get_label() == "●"
+        assert "epg-rec-dot" in rec.get_first_child().get_css_classes()
+    finally:
+        win.destroy()

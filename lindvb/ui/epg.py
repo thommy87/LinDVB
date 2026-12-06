@@ -7,7 +7,7 @@ import re
 import threading
 import time
 
-from gi.repository import Gdk, Gio, GLib, Gtk, Pango
+from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
 
 from ..config import CACHE_DIR
 from .. import progfeatures
@@ -88,10 +88,20 @@ class EPGWindow(Gtk.Window):
         self._initial = False
         self._select(selected(self.ch_sel if channel else self.now_sel))
         app.epg.listeners.append(self.refresh)
+        timers = getattr(app, "timers", None)
+        self._timers_hid = timers.connect("changed", self._on_timers_changed) \
+            if isinstance(timers, GObject.Object) else None
         self.connect("close-request", self._on_close)
+        self.connect("destroy", self._unwatch_timers)
+
+    def _unwatch_timers(self, *_):
+        if self._timers_hid is not None:
+            self.app.timers.disconnect(self._timers_hid)
+            self._timers_hid = None
 
     def _on_close(self, *_):
         self.app.epg.listeners.remove(self.refresh)
+        self._unwatch_timers()
         self._save_widths()
         pos = self.paned.get_position()
         if pos > 100 and pos != self.app.settings.get(PANE_KEY):
@@ -419,6 +429,8 @@ class EPGWindow(Gtk.Window):
         for i, fact in enumerate([c.name] + facts):
             css = ["epg-chip"] + (["epg-chip-accent"] if i == 0 else [])
             self.chips.append(Gtk.Label(label=fact, halign=Gtk.Align.START, css_classes=css))
+            if i == 0:
+                self._rec_chip(c, e)
         # what the programme offers (black and white, 5.1, original language,
         # clear speech, audio description, subtitles ...), with its symbol
         for f in progfeatures.event_features(e):
@@ -433,6 +445,22 @@ class EPGWindow(Gtk.Window):
         self.desc_lbl.set_visible(bool(e.description))
         self.desc_sw.get_vadjustment().set_value(0)
         self._show_image(e.image)
+
+    def _rec_chip(self, c, e):
+        """"● Rec" when a timer records the programme."""
+        timers = getattr(self.app, "timers", None)
+        t = timers.timer_for(c.key, e.start, e.end) if timers is not None else None
+        if t is None:
+            return
+        chip = Gtk.Box(spacing=5, halign=Gtk.Align.START, css_classes=["epg-chip", "epg-rec"],
+                       tooltip_text=_(t.status))
+        chip.append(Gtk.Label(label="●", css_classes=["epg-rec-dot"]))
+        chip.append(Gtk.Label(label="Rec"))
+        self.chips.append(chip)
+
+    def _on_timers_changed(self, *_):
+        if self.selected_event:
+            self._select(self.selected_event)
 
     def _show_image(self, url):
         """Programme image (IT-6, 640 px wide), downloaded once into the cache."""
@@ -621,6 +649,7 @@ CSS = """
 .epg-chip { padding: 2px 10px; border-radius: 999px; background: alpha(currentColor, 0.10);
   font-size: 0.92em; }
 .epg-chip-accent { background: alpha(@theme_selected_bg_color, 0.45); }
+.epg-rec-dot { color: #E5484D; }
 .epg-thumb { border-radius: 8px; }
 """
 _css_done = False
