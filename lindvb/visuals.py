@@ -133,9 +133,11 @@ class Style:
         song lines (with "align": "right", x is their right edge), "station"
         to name the station above them, "text_scale" for their size and "ink"
         (r, g, b) for dark text without a shadow, "backdrop" (x, y, radius)
-        for a soft dark disc behind them. Parts left out keep their usual
-        place. A dict with only "block_scale" (and maybe "clock") keeps the
-        usual bottom-left block of cover and song lines, scaled by it."""
+        for a soft dark disc behind them, "clock" (x, y) for the centre of
+        the clock and "clock_ink" (r, g, b) to draw it in dark ink. Parts
+        left out keep their usual place. A dict with only "block_scale" (and
+        maybe "clock") keeps the usual bottom-left block of cover and song
+        lines, scaled by it."""
         return None
 
 
@@ -3288,6 +3290,304 @@ class TileFlight(Style):
         footer(cr, w, h, f.caption, family=self.font)
 
 
+class _SongPalettes:
+    """A set of palettes that moves on to the next one with every new song,
+    with a short cross-fade. ``f.song`` names the song on air."""
+
+    FADE = 1.2            # seconds
+
+    def __init__(self, palettes):
+        self.palettes = palettes
+        self.index = 0
+        self.song = None
+        self.fade = 1.0
+
+    def update(self, f):
+        song = getattr(f, "song", "")
+        if song and song != self.song:
+            if self.song is not None:
+                self.index = (self.index + 1) % len(self.palettes)
+                self.fade = 0.0
+            self.song = song
+        self.fade = min(1.0, self.fade + f.dt / self.FADE)
+
+    def colour(self, k):
+        """Colour ``k`` of the palette on screen, cross-faded from the last."""
+        new = self.palettes[self.index][k]
+        if self.fade >= 1.0:
+            return new
+        old = self.palettes[(self.index - 1) % len(self.palettes)][k]
+        t = self.fade * self.fade * (3 - 2 * self.fade)
+        return _mix(old, new, t)
+
+
+class WavePoster(Style):
+    """1960s poster: six thick rows of waves made of half circles, stacked on
+    a cream ground and running from light to dark. Every row is one part of
+    the spectrum (treble at the top, bass at the bottom) with its own
+    wavelength, long waves for the bass and short ones for the treble. A row
+    rolls sideways as fast as its part of the spectrum is loud, so the rows
+    drift against each other; every half circle is as high as its part was
+    loud a moment ago, the newest sound coming in at the left edge and
+    travelling to the right. Nothing moves at random: in silence all stands
+    still. Five palettes of the sixties take turns with every new song."""
+    id, label = "waveposter", "Wave poster (futura)"
+
+    INK = rgb("#141414")
+    font = fonts.JOST
+    # (cream ground, rows from the top to the bottom)
+    PALETTES = tuple(tuple(rgb(c) for c in p) for p in (
+        ("#F1E9D8", "#9BD3EA", "#55B6DE", "#1E93C4", "#0E5FA6", "#0B2F73", "#121212"),   # ocean
+        ("#F3EAD3", "#F2C14E", "#F29E4C", "#E2711D", "#B5451B", "#6B2A14", "#1E1410"),   # mustard
+        ("#EFEBD8", "#D6D58E", "#B5B95A", "#8A9A3B", "#5E7A2E", "#3A5122", "#18200F"),   # avocado
+        ("#F6EADB", "#F7B2AD", "#F2727F", "#D9376E", "#9C2A6B", "#5B1E5C", "#1F1024"),   # flower power
+        ("#F0EDE0", "#BFE3D0", "#7FCDB5", "#3AA597", "#E07A3F", "#B6462A", "#1C1A18"),   # mint
+    ))
+    ROWS = 6
+    TOP, BOTTOM = 0.24, 0.80      # the band of waves, 0..1 of the height
+    ARC = 20                      # points per half circle
+
+    keeps_caption = True
+
+    def __init__(self):
+        self.spectrum = _Spectrum(rise=9.0, fall=2.2, blur=2)
+        self.history = _History(150)             # five seconds across the screen
+        self.phases = [0.0] * self.ROWS
+        self.palette = _SongPalettes(self.PALETTES)
+
+    def band(self, i):
+        """Spectrum position of row ``i``: the treble at the top."""
+        return 0.05 + 0.9 * (1.0 - i / (self.ROWS - 1))
+
+    def _past(self, age, m):
+        a = int(age)
+        t = age - a
+        return self.history.at(a, m) * (1 - t) + self.history.at(a + 1, m) * t
+
+    def params(self, f):
+        """Advance the state by one frame."""
+        self.spectrum.update(f)
+        self.history.push(self.spectrum.values, f.dt)
+        self.palette.update(f)
+        if not f.silent:
+            for i in range(self.ROWS):
+                v = self.spectrum.at(self.band(i))
+                self.phases[i] += f.dt * (0.05 + 1.2 * v * v)    # loud rows roll fast
+
+    def row(self, i, w, h):
+        """Points (x, y) of the middle line of row ``i`` and its width."""
+        n = self.ROWS
+        pitch = (self.BOTTOM - self.TOP) * h / (n - 0.2)
+        y0 = self.TOP * h + i * pitch
+        wl = h * (0.20 + 0.30 * i / (n - 1))       # treble short, bass long
+        m = self.band(i)
+        frames = max(1, len(self.history.frames) - 2)
+        phase = self.phases[i]
+        x0, x1 = -h * 0.5, w + h * 0.5
+        first = math.floor((x0 / wl - phase) * 2)
+        last = math.ceil((x1 / wl - phase) * 2)
+        arc = [(math.cos(math.pi * (1 - j / self.ARC)), math.sin(math.pi * (1 - j / self.ARC)))
+               for j in range(self.ARC)]
+        pts = []
+        for k in range(first, last + 1):
+            # one height per half circle, from the sound at its middle
+            xc = ((k + 0.5) / 2 + phase) * wl
+            v = min(1.0, self._past(min(max(0.0, xc), w) / w * frames, m) * 1.25)
+            amp = pitch * (0.08 + 0.55 * v) * (1 if k % 2 == 0 else -1)
+            for cu, su in arc:
+                pts.append((((k + (cu + 1) / 2) / 2 + phase) * wl, y0 - amp * su))
+        pts.append((((last + 1) / 2 + phase) * wl, y0))
+        return pts, pitch * 1.2
+
+    def overlay_layout(self, w, h):
+        """Poster style: the station logo in the top left corner, the clock in
+        dark ink at the top right, the album cover small at the bottom right
+        and the song lines beside it, flush right."""
+        m = h * 0.045
+        cover = h * 0.09
+        return {"logo": (m, m, h * 0.11), "cover": (w - m - cover, h - m - cover, cover),
+                "text": (w - m - cover - h * 0.02, h - m - h * 0.07, min(w * 0.4, h * 0.8)),
+                "align": "right", "text_scale": 0.4, "ink": self.INK, "clock_ink": self.INK}
+
+    def draw(self, cr, w, h, f):
+        self.params(f)
+        pal = self.palette
+        cr.set_source_rgb(*pal.colour(0))
+        cr.paint()
+        cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.set_line_join(cairo.LINE_JOIN_ROUND)
+        for i in range(self.ROWS):
+            pts, thick = self.row(i, w, h)
+            cr.move_to(*pts[0])
+            for p in pts[1:]:
+                cr.line_to(*p)
+            cr.set_source_rgb(*pal.colour(i + 1))
+            cr.set_line_width(thick)
+            cr.stroke()
+        self.name(cr, w, h, f.caption)
+
+    def name(self, cr, w, h, text):
+        """The station name at the bottom left, in ink, like a poster's title."""
+        if not text:
+            return
+        cr.save()
+        cr.select_font_face(self.font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+        cr.set_font_size(max(12.0, h * 0.06))
+        cr.move_to(h * 0.045, h * 0.955)
+        cr.set_source_rgb(*self.INK)
+        cr.show_text(text)
+        cr.restore()
+
+
+class RayWreath(Style):
+    """Cinema of the seventies: pleated rays of light, each with a lit and a
+    shaded side, fan out from a bright yellow point below the middle. Every
+    ray is one part of the spectrum (the bass straight up and down, the
+    treble to the sides) and shines brighter and reaches further the louder
+    it is; the yellow core flares with every beat and the whole wreath turns
+    slowly while music plays. In the middle the station name in slanted,
+    extruded letters with an orange and gold face. The rays are blue, red or
+    green, a new colour with every new song."""
+    id, label = "raywreath", "Ray wreath (futura)"
+
+    font = fonts.JOSEFIN_SANS
+    CORE = rgb("#FFE45C")
+    # night, deep, main, pale
+    PALETTES = tuple(tuple(rgb(c) for c in p) for p in (
+        ("#0A0F2A", "#161C6A", "#2F43B5", "#9CC2E4"),     # blue
+        ("#1A0204", "#6A0A10", "#E0202A", "#FF7A6A"),     # red
+        ("#04180D", "#0B4A24", "#1F9A48", "#A8E2A0"),     # green
+    ))
+    FACE = (rgb("#FFE08A"), rgb("#FF9A2E"), rgb("#E0451A"))
+    DEPTH = (rgb("#5A1406"), rgb("#B0380E"))
+    RAYS = 44
+    CENTRE = (0.5, 0.62)
+
+    keeps_caption = True
+
+    def __init__(self, seed=3):
+        self.spectrum = _Spectrum(rise=12.0, fall=2.5, blur=1)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.turn = 0.0
+        rng = random.Random(seed)          # the fixed, uneven shape of the wreath
+        self.offsets = [rng.uniform(-0.075, 0.075) for _ in range(self.RAYS)]
+        self.widths = [rng.uniform(0.55, 0.95) for _ in range(self.RAYS)]
+        self.palette = _SongPalettes(self.PALETTES)
+
+    def params(self, f):
+        """Advance the state; returns [(a0, a1, level)] for the rays and the
+        overall level."""
+        self.spectrum.update(f)
+        self.palette.update(f)
+        _ease(self.energy, f, 5)
+        level = sum(self.energy) / 3
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 8)
+        if not f.silent:
+            self.turn += f.dt * (0.01 + 0.03 * level)
+        rays = []
+        n = self.RAYS
+        for k in range(n):
+            a0 = TAU * ((k + self.offsets[k]) / n + self.turn)
+            a1 = a0 + TAU / n * self.widths[k]
+            m = 1.0 - abs(math.sin((a0 + a1) / 2))     # bass up and down, treble to the sides
+            rays.append((a0, a1, min(1.0, self.spectrum.at(0.03 + 0.94 * m) * 1.25)))
+        return rays, level
+
+    def overlay_layout(self, w, h):
+        """The station logo in the top left corner, the clock as usual at the
+        top right, the album cover at the bottom left and the song lines
+        beside it, flush left."""
+        m = h * 0.045
+        cover = h * 0.2
+        text_h = h * 0.1
+        return {"logo": (m, m, h * 0.12), "cover": (m, h - m - cover, cover),
+                "text": (m + cover + h * 0.03, h - m - cover / 2 - text_h / 2, min(w * 0.5, h)),
+                "align": "left", "text_scale": 0.6}
+
+    def draw(self, cr, w, h, f):
+        rays, level = self.params(f)
+        night, deep, main, pale = (self.palette.colour(k) for k in range(4))
+        cx, cy = w * self.CENTRE[0], h * self.CENTRE[1]
+        cr.set_source_rgb(*night)
+        cr.paint()
+        reach = math.hypot(w, h)
+        for a0, a1, v in rays:
+            r1 = reach * (0.55 + 0.45 * v)
+            light = 0.35 + 0.65 * v
+            g = cairo.RadialGradient(cx, cy, 0, cx, cy, r1)
+            g.add_color_stop_rgba(0.0, *self.CORE, 0.0)
+            g.add_color_stop_rgba(0.06, *self.CORE, 0.9 * light)
+            g.add_color_stop_rgba(0.22, *_mix(pale, self.CORE, 0.3 * light), 0.85 * light + 0.1)
+            g.add_color_stop_rgba(0.5, *_mix(main, pale, 0.5 * light), 0.9)
+            g.add_color_stop_rgba(1.0, *deep, 0.0)
+            cr.move_to(cx, cy)
+            cr.arc(cx, cy, r1, a0, a1)
+            cr.close_path()
+            cr.set_source(g)
+            cr.fill()
+            # the pleat: a shaded side and a thin lit edge
+            cr.move_to(cx, cy)
+            cr.arc(cx, cy, r1, a0, a0 + (a1 - a0) * 0.4)
+            cr.close_path()
+            cr.set_source_rgba(*night, 0.45)
+            cr.fill()
+            cr.move_to(cx, cy)
+            cr.arc(cx, cy, r1, a1 - (a1 - a0) * 0.12, a1)
+            cr.close_path()
+            cr.set_source_rgba(1, 1, 1, 0.10 * light)
+            cr.fill()
+        r = h * (0.10 + 0.12 * level + 0.18 * self.pulse)
+        _glow(cr, cx, cy, r, ((0, (1.0, 0.98, 0.8), 0.95), (0.4, self.CORE, 0.4), (1, self.CORE, 0.0)))
+        g = cairo.RadialGradient(cx, cy, h * 0.3, cx, cy, reach * 0.6)
+        g.add_color_stop_rgba(0, 0, 0, 0, 0)
+        g.add_color_stop_rgba(1, 0, 0, 0.05, 0.6)
+        cr.set_source(g)
+        cr.paint()
+        self.title(cr, w, h, f.caption, self.title_scale())
+
+    TITLE_Y = 0.36
+
+    def title_scale(self):
+        """The station name swells a little with the beat."""
+        return 1.0 + 0.04 * self.pulse
+
+    def title(self, cr, w, h, text, scale=1.0):
+        """The station name in slanted, extruded letters above the core."""
+        if not text:
+            return
+        y = h * self.TITLE_Y
+        cr.save()
+        cr.select_font_face(self.font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        size = min(h * 0.2, w * 1.5 / max(4, len(text)))
+        cr.set_font_size(size * scale)
+        ext = cr.text_extents(text)
+        cr.translate(0, y)
+        cr.transform(cairo.Matrix(1, 0, -0.22, 1, 0, 0))      # slanted
+        cr.translate(0, -y)
+        x = w / 2 - ext.width / 2 - ext.x_bearing
+        base = y + ext.height / 2
+        depth = size * 0.16
+        steps = 16
+        for s in range(steps, 0, -1):
+            t = s / steps
+            cr.move_to(x + depth * 0.15 * t, base + depth * 1.2 * t)
+            cr.text_path(text)
+            cr.set_source_rgb(*_mix(self.DEPTH[0], self.DEPTH[1], 1 - t))
+            cr.fill()
+        cr.move_to(x, base)
+        cr.text_path(text)
+        g = cairo.LinearGradient(0, base + ext.y_bearing, 0, base)
+        for stop, colour in zip((0.0, 0.45, 1.0), self.FACE):
+            g.add_color_stop_rgb(stop, *colour)
+        cr.set_source(g)
+        cr.fill_preserve()
+        cr.set_source_rgba(*rgb("#FFF1C4"), 0.8)
+        cr.set_line_width(max(1.0, size * 0.012))
+        cr.stroke()
+        cr.restore()
+
+
 class GoomHD(Style):
     """GOOM 2k4 at the screen's own resolution.
 
@@ -3379,7 +3679,7 @@ class GoomHD(Style):
 
 STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Spirograph, Supernova, OccasusSolis, AuroraBorealis,
           OpArt, RadioTower, StationClock, WorldClock, StripeFan, Resonance,
-          Kaleidoscope, TileFlight, GoomHD,
+          Kaleidoscope, TileFlight, WavePoster, RayWreath, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 

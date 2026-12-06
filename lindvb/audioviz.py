@@ -197,6 +197,7 @@ class Frame:
     beat: float = 0.0                # 0..1, jumps on bass hits and decays
     accent: tuple = (0.067, 0.612, 1.0)
     caption: str = ""                # e.g. the station name
+    song: str = ""                   # the song on air ("artist – title"), "" if unknown
     silent: bool = True
 
 

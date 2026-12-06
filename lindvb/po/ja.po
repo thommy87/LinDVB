@@ -4428,6 +4428,12 @@ msgstr "万華鏡（futura）"
 msgid "Tile flight (futura)"
 msgstr "タイルの飛行（futura）"
 
+msgid "Wave poster (futura)"
+msgstr "波のポスター（futura）"
+
+msgid "Ray wreath (futura)"
+msgstr "光線の輪（futura）"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

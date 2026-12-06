@@ -3340,6 +3340,8 @@ class MainWindow(Gtk.ApplicationWindow):
 
     def _on_metadata(self, _player, meta):
         self.nowplaying.set_metadata(meta)
+        song = self.nowplaying.song
+        self.vis.set_song(" – ".join(p for p in (song["artist"], song["title"]) if p))
         self._mpris_update()
         if self.nowplaying.get_visible() and self.current is None:
             self._update_nowplaying()

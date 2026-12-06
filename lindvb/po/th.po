@@ -1956,6 +1956,12 @@ msgstr "คาไลโดสโคป (futura)"
 msgid "Tile flight (futura)"
 msgstr "กระเบื้องบิน (futura)"
 
+msgid "Wave poster (futura)"
+msgstr "โปสเตอร์คลื่น (futura)"
+
+msgid "Ray wreath (futura)"
+msgstr "วงรัศมี (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 
