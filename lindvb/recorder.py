@@ -16,6 +16,7 @@ from .config import CONFIG_DIR
 from .i18n import N_, _
 from .recformat import (AFTER_ACTIONS, AUDIO_MODES, EXTENSIONS, EXTRA_DEFAULTS,  # noqa: F401
                         EXTRAS, SINGLE_AUDIO, TIMER_ACTIONS, PatCleaner, PidFilter,
+                        SettledStart,
                         audio_mode_from_legacy, pmt_all_pids,
                         choose_from_pmt, effective_format, expand_scheme, keep_pids, needs_pmt,
                         usable_extras)
@@ -192,11 +193,14 @@ class Recording:
             want_pmt = self.want_sub_page or choose is not None
             self.filter = PidFilter(pids, channel.pmt_pid if want_pmt and channel else 0, choose,
                                     pat=pat)
+            self.settle = None
             if fmt != "TS":
                 # The PID filter has already picked the audio tracks.
                 self.remux = self._remuxer(program=channel.sid if channel else 0,
                                            all_audio=fmt not in SINGLE_AUDIO)
                 self.remux.start()
+                # the muxer takes the streams of the first PMT only
+                self.settle = SettledStart()
             self.thread = threading.Thread(target=self._copy, daemon=True)
             self.thread.start()
         else:
@@ -308,6 +312,10 @@ class Recording:
                     continue
                 if self._cue_finder is not None:
                     self._cue_found += self._cue_finder.feed(read)
+                if self.settle is not None:
+                    data = self._settled(data)
+                    if data is None:
+                        continue
                 if self._holding():
                     held.append(data)
                     if self._hold(held):
@@ -316,6 +324,8 @@ class Recording:
                 self._cues_to_remux()
                 self.remux.push(data)
         finally:
+            if self.settle is not None and not self.settle.done:
+                held.insert(0, self.settle.release())
             rest = self.filter.flush()
             if rest and out is not None:
                 out.write(rest)
@@ -331,6 +341,18 @@ class Recording:
                     self.remux.push(b"".join(held))
                 GLib.idle_add(self.remux.stop)
             self.reader.close()
+
+    def _settled(self, data):
+        """*data* once the streams are settled (SettledStart), else None."""
+        data = self.settle.feed(data)
+        if self.settle.done:
+            if self.settle.cuts:
+                from . import debuglog
+                debuglog.write("Recording", f"the streams changed at the start "
+                                            f"{self.settle.cuts}x: {self.settle.dropped} bytes "
+                                            f"before them left out")
+            self.settle = None
+        return data
 
     def _srt_done(self):
         from . import debuglog, library
