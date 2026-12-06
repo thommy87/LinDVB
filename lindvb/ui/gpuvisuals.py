@@ -2515,7 +2515,9 @@ class SpirographRenderer(Renderer):
             sh.disc(cx + px, cy + py, R * 0.05, (1, 1, 1, 0.9), (*st.PENS[k], 0.0),
                     middle=(*st.FRESH[k], 0.6), mid=0.2)
         ctx.draw_shapes(sh.data, "add")
-        ctx.footer(f.caption, self.style.font)
+        if f.caption:
+            ctx.composite(ctx.layer("spiro-name", f.caption,
+                                    lambda cr, w, h: st.name(cr, w, h, f.caption)))
 
     def free(self):
         self.gl.delete_buffer(self.buf)
