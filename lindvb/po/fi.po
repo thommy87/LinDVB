@@ -5210,3 +5210,28 @@ msgstr "Muut tekstitysraidat puskuriin"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teksti-TV puskuriin"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Etsi HDHomeRun-virittimiä"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "SiliconDustin verkkovirittimet antenniin (DVB-T/T2, ATSC) tai kaapeliin (DVB-C). Niiden virittimet näkyvät alla, kun asetukset on tallennettu ja avattu uudelleen."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "HDHomeRunia ei ole lisätty."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Mikään HDHomeRun ei vastannut. Lisää se alla osoitteen perusteella."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Lähde: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun virittää itse jokaisen luettelon taajuuden."

@@ -6008,3 +6008,28 @@ msgstr "Sender ohne RadioDNS, deren eigene Apps Programm, laufenden Titel und Se
 #: lindvb/epgmerge.py
 msgid "Broadcaster data (internet radio)"
 msgstr "Senderdaten (Internetradio)"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun-Tuner finden"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Netzwerktuner von SiliconDust für Antenne (DVB-T/T2, ATSC) oder Kabel (DVB-C). Ihre Tuner erscheinen unten, sobald die Einstellungen gespeichert und erneut geöffnet wurden."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Kein HDHomeRun hinzugefügt."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Kein HDHomeRun hat geantwortet. Füge es unten über seine Adresse hinzu."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Quelle: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "Der HDHomeRun stellt jede Frequenz der Liste selbst ein."

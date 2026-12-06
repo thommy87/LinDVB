@@ -5521,3 +5521,28 @@ msgstr "他の字幕トラックをバッファーに"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "文字放送をバッファーに"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun チューナーを探す"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "アンテナ (DVB-T/T2、ATSC) またはケーブル (DVB-C) 用の SiliconDust 製ネットワークチューナー。設定を保存して開き直すと、そのチューナーが下に表示されます。"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "HDHomeRun は追加されていません。"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "応答した HDHomeRun はありません。下でアドレスを指定して追加してください。"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "ソース: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun がリストの各周波数を自分で選局します。"

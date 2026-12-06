@@ -5210,3 +5210,28 @@ msgstr "Další stopy titulků ve vyrovnávací paměti"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletext ve vyrovnávací paměti"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Najít tunery HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Síťové tunery od SiliconDust pro anténu (DVB-T/T2, ATSC) nebo kabel (DVB-C). Jejich tunery se zobrazí níže, jakmile předvolby uložíte a znovu otevřete."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Není přidán žádný HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Žádný HDHomeRun neodpověděl. Přidejte jej níže podle adresy."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Zdroj: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun ladí každou frekvenci seznamu sám."

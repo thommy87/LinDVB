@@ -44,6 +44,11 @@ def _search_dropdown(strings):
     return d
 
 
+def _net_kind(profile):
+    """"SAT>IP" or "HDHomeRun": the kind of a network tuner, for the log and the list."""
+    return "HDHomeRun" if (profile or {}).get("type") == "hdhomerun" else "SAT>IP"
+
+
 class ScanEngine:
     """What the channel search and the tuning of a single frequency (lindvb.ui.tune)
     share: the tuners to choose from, the three ways to search (dvbv5-scan, a
@@ -63,15 +68,16 @@ class ScanEngine:
         """Fill ``adapters`` [(adapter, frontend, name)] and ``satip_profiles``: the
         tuners found and one entry per SAT>IP server (the server picks a free tuner).
         *configured*: without any tuner, offer the adapters of the settings."""
-        from .. import satip, tunerprofiles
+        from .. import tunerprofiles
         app = self.app
         adapters = find_adapters()
-        self.satip_profiles = {}
+        self.satip_profiles = {}         # SAT>IP servers and HDHomeRun devices
         for p in tunerprofiles.configured_profiles(app.settings):
-            if satip.is_satip(p) and p.get("enabled", True) and \
-                    p.get("server") not in {q.get("server") for q in self.satip_profiles.values()}:
+            if tunerprofiles.is_network(p) and p.get("enabled", True) and \
+                    (p["type"], p.get("server")) not in \
+                    {(q["type"], q.get("server")) for q in self.satip_profiles.values()}:
                 self.satip_profiles[p["adapter"]] = p
-        net = [(a, 0, f"SAT>IP {p.get('server_label') or p['host']}")
+        net = [(a, 0, f"{_net_kind(p)} {p.get('server_label') or p['host']}")
                for a, p in self.satip_profiles.items()]
         local = adapters
         if not adapters and not net and configured:
@@ -188,7 +194,9 @@ class ScanEngine:
         self.lnb.set_visible(local)
         self.lnb_label.set_visible(local)
         self.uc_label.set_visible(not local)
-        if self.satip is not None:
+        if self.satip is not None and self.satip.get("type") == "hdhomerun":
+            self.uc_label.set_text(_("The HDHomeRun tunes each frequency of the list itself."))
+        elif self.satip is not None:
             self.uc_label.set_text(_("The SAT>IP server controls the LNB and the DiSEqC switch; "
                                      "the DiSEqC port chooses its source (1 to 4)."))
         elif self.unicable is not None:
@@ -296,7 +304,8 @@ class ScanEngine:
         threading.Thread(target=run, daemon=True, name="single-cable-scan").start()
 
     def _start_satip(self, jobs):
-        """SAT>IP: LinDVB asks the server for each transponder (lindvb.satip)."""
+        """SAT>IP and HDHomeRun: LinDVB asks the server for each transponder
+        (lindvb.satip, lindvb.hdhomerun)."""
         import threading
         from .. import satip, scscan
         work = []
@@ -314,12 +323,15 @@ class ScanEngine:
             self.log_line(_("This transponder list has no transponders for this tuner.\n"))
             return
         prof = self.satip
+        hdhr = prof.get("type") == "hdhomerun"
+        if hdhr:
+            from .. import hdhomerun
         self._satip_status = {}
         self._meter_start(lambda: self._satip_status)
         self.total, self.done = sum(len(tps) for tps, _j in work), 0
         self._cancel = False
-        self.log_line(f"SAT>IP {prof.get('server_label') or prof['host']}\n")
-        if any(j["nit"] for j in jobs):
+        self.log_line(f"{_net_kind(prof)} {prof.get('server_label') or prof['host']}\n")
+        if any(j["nit"] for j in jobs) and not hdhr:
             self.log_line(_("SAT>IP: the search uses the frequencies of the list "
                             "(no NIT search).") + "\n")
         self.start_btn.set_sensitive(False)
@@ -332,12 +344,17 @@ class ScanEngine:
                 if self._cancel:
                     break
                 log(f"== {job['root']} ==")
-                chans += satip.scan(prof, tps, job["diseqc"], job["root"], log,
-                                    cancelled=lambda: self._cancel,
-                                    on_status=lambda st: setattr(self, "_satip_status", st))
+                status = lambda st: setattr(self, "_satip_status", st)  # noqa: E731
+                if hdhr:
+                    chans += hdhomerun.scan(prof, [t for t in tps if not t.is_sat], job["root"],
+                                            log, cancelled=lambda: self._cancel,
+                                            on_status=status)
+                else:
+                    chans += satip.scan(prof, tps, job["diseqc"], job["root"], log,
+                                        cancelled=lambda: self._cancel, on_status=status)
             GLib.idle_add(lambda: (self._single_cable_done(chans), False)[1])
 
-        threading.Thread(target=run, daemon=True, name="satip-scan").start()
+        threading.Thread(target=run, daemon=True, name="netscan").start()
 
     def _thread_log(self, text):
         """A log line from a search thread; counts the frequencies for the progress."""

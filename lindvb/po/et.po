@@ -5210,3 +5210,28 @@ msgstr "Teised subtiitrirajad puhvrisse"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletekst puhvrisse"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Otsi HDHomeRuni tuunereid"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "SiliconDusti võrgutuunerid antennile (DVB-T/T2, ATSC) või kaablile (DVB-C). Nende tuunerid ilmuvad allpool, kui eelistused on salvestatud ja uuesti avatud."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Ühtegi HDHomeRuni pole lisatud."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Ükski HDHomeRun ei vastanud. Lisa see allpool aadressi järgi."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Allikas: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun häälestab iga loendi sageduse ise."

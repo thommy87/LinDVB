@@ -839,11 +839,13 @@ class PrefsWindow(Gtk.Window):
     def _build_tuners(self, pg, s):
         """Two sections: the hardware tuners found in this computer (numbered,
         one block each with name, on/off, priority, reception type, and for
-        satellite its cable, LNB and single cable settings), then SAT>IP."""
-        from .. import satip, tunerprofiles as tp
+        satellite its cable, LNB and single cable settings), then SAT>IP and HDHomeRun."""
+        from .. import hdhomerun, satip, tunerprofiles as tp
         present, missing = tp.hardware_tuners(s, tp.detect_tuners())
         net = satip.merge_profiles([dict(p) for p in s.get("tuners") or []
                                     if satip.is_satip(p)], s)
+        hdhr = hdhomerun.merge_profiles([dict(p) for p in s.get("tuners") or []
+                                         if hdhomerun.is_hdhomerun(p)], s)
         self._tuner_rows = []
         glob = tp.tuner_lnb(None, s)
         local = present + missing
@@ -886,6 +888,8 @@ class PrefsWindow(Gtk.Window):
                 self._tuner_rows.append(self._tuner_block(g, prof, glob))
 
         self._build_satip(self._tuner_section(pg, "SAT>IP", chansort.SATIP_ICON), s, net, glob)
+        self._build_hdhomerun(self._tuner_section(pg, "HDHomeRun", chansort.SATIP_ICON),
+                              s, hdhr, glob)
 
     @staticmethod
     def _tuner_section(pg, title, icon=None):
@@ -1027,13 +1031,166 @@ class PrefsWindow(Gtk.Window):
             servers.append(srv)
         s["satip_servers"] = servers
 
+    def _build_hdhomerun(self, pg, s, tuners=(), glob=None):
+        """The HDHomeRun devices (found on the network or added by hand) and their tuners."""
+        self._hdhr_devices = [dict(x) for x in s.get("hdhomerun_devices") or []]
+        self._hdhr_group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
+                                   css_classes=["lv-group"])
+        pg.append(self._hdhr_group)
+        self._hdhr_kind = {}
+        self._hdhr_status = Gtk.Label(xalign=0, wrap=True, css_classes=["lv-hint"],
+                                      visible=False)
+        self._fill_hdhomerun()
+
+        g = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-group"])
+        pg.append(g)
+        search = Gtk.Button(label=_("Search Network"))
+        search.connect("clicked", lambda *_a: self._search_hdhomerun(search))
+        _row(g, _("Find HDHomeRun tuners"), search,
+             _("Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). "
+               "Their tuners are listed below once the preferences are saved and opened "
+               "again."))
+        g.append(self._hdhr_status)
+        host = _row(g, _("Add by address"), Gtk.Entry(placeholder_text="192.168.178.40"),
+                    _("For a server the search does not find (another network, or no "
+                      "multicast)."))
+        add = Gtk.Button(label=_("Add"), halign=Gtk.Align.END)
+        g.append(add)
+
+        def do_add(*_a):
+            text = host.get_text().strip()
+            if text:
+                self._add_hdhomerun_host(text, add)
+                host.set_text("")
+        add.connect("clicked", do_add)
+        host.connect("activate", do_add)
+        for prof in tuners:
+            g = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-group"])
+            pg.append(g)
+            self._tuner_rows.append(self._tuner_block(g, prof, glob))
+
+    # the reception choices of a device: "" from its model number
+    _HDHR_KINDS = ("", "ter", "cab", "atsc")
+
+    def _fill_hdhomerun(self):
+        from .. import hdhomerun, tunerprofiles as tp
+        g = self._hdhr_group
+        for w in _children(g):
+            g.remove(w)
+        self._hdhr_kind = {}
+        if not self._hdhr_devices:
+            g.append(Gtk.Label(label=_("No HDHomeRun added."), xalign=0,
+                               css_classes=["lv-hint"]))
+            return
+        for dev in self._hdhr_devices:
+            box = Gtk.Box(spacing=8)
+            cur = next((k for k in self._HDHR_KINDS[1:]
+                        if dev.get("systems") == hdhomerun.MANUAL_SYSTEMS[k]), "")
+            # Auto: the reception types follow from the model number
+            kind = dropdown([_("Auto"), _("Antenna (terrestrial)"), _("Cable"), "ATSC"],
+                            self._HDHR_KINDS.index(cur))
+            kind.set_tooltip_text(_("Reception"))
+            rm = Gtk.Button(icon_name="list-remove-symbolic", tooltip_text=_("Remove"))
+            rm.connect("clicked", lambda *_a, x=dev: self._remove_hdhomerun(x))
+            box.append(kind)
+            box.append(rm)
+            n = hdhomerun.tuner_count(dev)
+            info = [tp.systems_label(hdhomerun.device_systems(dev))
+                    or _("Reception types unknown"),
+                    _("{n} tuners").format(n=n) if n > 1 else _("1 tuner")]
+            if dev.get("model"):
+                info.append(dev["model"])
+            _row(g, hdhomerun.device_label(dev), box, " · ".join(info))
+            self._hdhr_kind[id(dev)] = kind
+
+    def _add_hdhomerun(self, dev):
+        from .. import hdhomerun
+        for old in self._hdhr_devices:
+            if (dev.get("device_id") and old.get("device_id") == dev["device_id"]) or \
+                    old.get("host") == dev["host"]:
+                old.update({k: v for k, v in dev.items() if v and k not in ("id", "systems")})
+                self._fill_hdhomerun()
+                return False
+        dev = dict(dev, id=hdhomerun.next_device_id(self._hdhr_devices))
+        self._hdhr_devices.append(dev)
+        self._fill_hdhomerun()
+        return True
+
+    def _remove_hdhomerun(self, dev):
+        self._hdhr_devices = [x for x in self._hdhr_devices if x is not dev]
+        self._fill_hdhomerun()
+
+    def _add_hdhomerun_host(self, text, btn):
+        """Ask the device at *text* for its data (discover.json), then add it."""
+        import threading
+        from .. import hdhomerun
+        btn.set_sensitive(False)
+        self._hdhr_status.set_text(_("Searching…"))
+        self._hdhr_status.set_visible(True)
+
+        def done(dev, err):
+            btn.set_sensitive(True)
+            if dev is None:
+                self._hdhr_status.set_text(err)
+            else:
+                self._add_hdhomerun(dev)
+                self._hdhr_status.set_visible(False)
+            return False
+
+        def work():
+            try:
+                dev, err = hdhomerun.fetch_device(text), ""
+            except hdhomerun.HDHomeRunError as e:
+                dev, err = None, str(e)
+            GLib.idle_add(done, dev, err)
+        threading.Thread(target=work, daemon=True, name="hdhomerun-add").start()
+
+    def _search_hdhomerun(self, btn):
+        import threading
+        from .. import hdhomerun
+        btn.set_sensitive(False)
+        self._hdhr_status.set_text(_("Searching…"))
+        self._hdhr_status.set_visible(True)
+
+        def done(found):
+            btn.set_sensitive(True)
+            new = sum(1 for dev in found if self._add_hdhomerun(dev))
+            if not found:
+                text = _("No HDHomeRun answered. Add it by its address below.")
+            else:
+                text = _("{n} servers found, {new} new.").format(n=len(found), new=new)
+            self._hdhr_status.set_text(text)
+            return False
+
+        def work():
+            try:
+                found = hdhomerun.discover()
+            except Exception:                # noqa: BLE001 - no network
+                found = []
+            GLib.idle_add(done, found)
+        threading.Thread(target=work, daemon=True, name="hdhomerun-discover").start()
+
+    def _save_hdhomerun(self, s):
+        from .. import hdhomerun
+        devices = []
+        for dev in getattr(self, "_hdhr_devices", None) or []:
+            kind = self._hdhr_kind.get(id(dev))
+            if kind is not None:
+                dev = dict(dev, systems=list(
+                    hdhomerun.MANUAL_SYSTEMS[self._HDHR_KINDS[kind.get_selected()]]))
+            devices.append(dev)
+        if hasattr(self, "_hdhr_devices"):
+            s["hdhomerun_devices"] = devices
+
     def _tuner_block(self, g, prof, glob, number=None):
-        from .. import satip, tunerprofiles as tp
+        from .. import hdhomerun, satip, tunerprofiles as tp
         info = [tp.systems_label(prof.get("systems") or []) or _("Reception types unknown")]
         if prof.get("label") and prof.get("name"):
             info.append(prof["name"])
         if satip.is_satip(prof):
             info.append(f"SAT>IP {prof.get('host', '')}:{prof.get('port', satip.DEFAULT_PORT)}")
+        elif hdhomerun.is_hdhomerun(prof):
+            info.append(f"HDHomeRun {prof.get('host', '')} tuner{prof.get('tuner', 0)}")
         else:
             info.append(f"adapter{prof['adapter']}/frontend{prof['frontend']}")
         if not prof.get("present", True):
@@ -1054,7 +1211,7 @@ class PrefsWindow(Gtk.Window):
         fams = tp.families(prof)
         names = {"sat": _("Satellite"), "ter": _("Antenna (terrestrial)"), "cab": _("Cable")}
         sat_rows = []
-        if satip.is_satip(prof):
+        if tp.is_network(prof):
             # the server sets up its own reception (LNB, DiSEqC, single cable)
             return row
         if len(fams) > 1:
@@ -1210,7 +1367,7 @@ class PrefsWindow(Gtk.Window):
                     "pin": int(pin) & 0xFF if pin.isdigit() else None}
             tuners.append(prof)
         s["tuners"] = tuners
-        on = [p for p in tuners if p["enabled"] and p.get("type") != "satip"]
+        on = [p for p in tuners if p["enabled"] and not tp.is_network(p)]
         # the older settings, still read by the channel search (local tuners only)
         s["adapters"] = sorted({p["adapter"] for p in on}) or [0]
         s["frontend"] = on[0]["frontend"] if on else 0
@@ -1536,6 +1693,7 @@ class PrefsWindow(Gtk.Window):
                 s[k] = w.get_text()
         self._save_ts_profile(s, settings_before)
         self._save_satip(s)
+        self._save_hdhomerun(s)
         self._save_tuners(s)
         self._epg.save(s)
         s.save()

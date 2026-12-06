@@ -22,7 +22,7 @@ from gi.repository import GLib, GObject, Gst  # noqa: E402
 from .epg import section_bytes  # noqa: E402
 from .tsanalysis import sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
-from . import debuglog, delivery, diseqc, directtune, ipstream, satip, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
+from . import debuglog, delivery, diseqc, directtune, hdhomerun, ipstream, satip, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
 try:
     gi.require_version("GstMpegts", "1.0")
@@ -284,6 +284,9 @@ class Capture(GObject.Object):
             self._uc = unicable.config(self.tuner) or diseqc.config(self.tuner, channel.diseqc)
         # SAT>IP: a server on the network tunes; the stream comes over RTP
         self._satip = None
+        # HDHomeRun: the device tunes; the whole frequency comes over HTTP
+        self._hdhr = None
+        self._hdhr_status = None
         # Tvheadend: the server tunes; LinDVB reads the service's stream over HTTP
         self._tvh = None
         # Tvheadend: the service id the stream's PAT names (None until it came)
@@ -295,7 +298,7 @@ class Capture(GObject.Object):
         # internet TV: the WebVTT subtitles of HLS into the buffer (lindvb.cuebuffer)
         self.subtitles = bool(not channel.radio and ipstream.is_stream(self.tuner) and
                               settings.get("subtitles_in_buffer", False))
-        if satip.is_satip(self.tuner) or tvheadend.is_tvheadend(self.tuner) or \
+        if tunerprofiles.is_network(self.tuner) or tvheadend.is_tvheadend(self.tuner) or \
                 ipstream.is_stream(self.tuner):
             self._uc = None
         self._lnb = tunerprofiles.tuner_lnb(self.tuner, settings)
@@ -376,6 +379,19 @@ class Capture(GObject.Object):
                                             self.tuner.get("transport", "udp"),
                                             on_data=self._push_direct,
                                             on_status=self._on_satip_status)
+            elif hdhomerun.is_hdhomerun(self.tuner):
+                # the device sends the whole frequency: no PID filter to set
+                src = self._appsrc()
+                props = {"pids": "8192"}
+                try:
+                    url = hdhomerun.stream_url(self.tuner, channel.frequency, channel.delsys)
+                except hdhomerun.HDHomeRunError as e:
+                    url, self._hdhr_error = "", str(e)
+                self._hdhr = hdhomerun.StreamReader(
+                    url, on_data=self._push_direct, on_error=self._on_hdhr_error,
+                    on_status=self._on_net_status, reconnect=reconnect)
+                self._hdhr_status = hdhomerun.StatusPoller(
+                    self.tuner["host"], self.tuner.get("tuner", 0), self._on_satip_status)
             elif self._uc is not None:
                 # the DVR device is read by a thread (see _start_direct)
                 src = self._appsrc()
@@ -501,6 +517,8 @@ class Capture(GObject.Object):
         """Where the stream comes from, for the user."""
         if satip.is_satip(self.tuner):
             return f"SAT>IP {self.tuner.get('host', '')}"
+        if hdhomerun.is_hdhomerun(self.tuner):
+            return f"HDHomeRun {self.tuner.get('host', '')} tuner{self.tuner.get('tuner', 0)}"
         if tvheadend.is_tvheadend(self.tuner):
             return self.tuner.get("name", "Tvheadend")
         if ipstream.is_stream(self.tuner):
@@ -682,6 +700,8 @@ class Capture(GObject.Object):
         self._pids = pids
         if self._satip is not None:
             self._satip.set_pids(pids)
+        elif self._hdhr is not None:
+            return                           # the whole frequency comes anyway
         elif self._direct is not None:
             if self._direct.fe is not None:
                 try:
@@ -758,6 +778,13 @@ class Capture(GObject.Object):
             self._net.start()
         elif self._satip is not None:
             self._start_satip()
+        elif self._hdhr is not None:
+            if not self._hdhr.url:
+                msg = getattr(self, "_hdhr_error", "") or "HDHomeRun: no stream address"
+                GLib.idle_add(lambda: (self.emit("error", msg), False)[1])
+                return
+            self._hdhr.start()
+            self._hdhr_status.start()
         elif self._direct is not None and not self._start_direct():
             return
         if self.pipeline.set_state(Gst.State.PLAYING) == Gst.StateChangeReturn.FAILURE:
@@ -857,6 +884,14 @@ class Capture(GObject.Object):
             if not self.store.finished:
                 self.stats = st
                 self.emit("stats", st)
+            return False
+        GLib.idle_add(deliver)
+
+    def _on_hdhr_error(self, msg):
+        """Reader thread: the device refused the stream or the connection broke."""
+        def deliver():
+            if not self.store.finished:
+                self.emit("error", f"HDHomeRun {msg}")
             return False
         GLib.idle_add(deliver)
 
@@ -1071,6 +1106,9 @@ class Capture(GObject.Object):
             self._direct.close()
         if self._satip is not None:
             self._satip.close()
+        if self._hdhr is not None:
+            self._hdhr.close()
+            self._hdhr_status.close()
         if self._net is not None:
             self._net.close()
 
@@ -1223,7 +1261,7 @@ def free_tuners(manager):
     for p in profiles:
         a = p["adapter"]
         if a not in manager.captures and a not in out and \
-                (test or satip.is_satip(p) or os.path.exists(f"/dev/dvb/adapter{a}")):
+                (test or tunerprofiles.is_network(p) or os.path.exists(f"/dev/dvb/adapter{a}")):
             out.append(a)
     return out
 

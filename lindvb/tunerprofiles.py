@@ -19,8 +19,9 @@ A profile describes one DVB frontend LinDVB may use::
 * ``lnb``: the tuner's own LNB oscillators (low, high, switch frequency in kHz),
   or missing for the global LNB settings.
 * ``type``: ``"satip"`` for a tuner of a SAT>IP server on the network
-  (lindvb.satip), with ``host``, ``port`` and ``transport``; missing for a
-  local DVB frontend.
+  (lindvb.satip), with ``host``, ``port`` and ``transport``; ``"hdhomerun"``
+  for a tuner of an HDHomeRun (lindvb.hdhomerun), with ``host`` and ``tuner``;
+  missing for a local DVB frontend.
 
 The module has no GStreamer dependency so the tuner choice can be tested
 without hardware. :class:`lindvb.tuner.TunerManager` applies it.
@@ -31,6 +32,9 @@ import fcntl
 import os
 
 from .channels import SAT_SYSTEMS
+
+# the profile types of tuners on the network (not /dev/dvb)
+NETWORK_TYPES = ("satip", "hdhomerun")
 
 # the cable name of tuners switched to "shared antenna cable" without a name of their own
 DEFAULT_GROUP = "1"
@@ -160,7 +164,7 @@ def merge_profiles(saved, detected, legacy_adapters=None):
     found = {(p["adapter"], p["frontend"]): p for p in detected}
     for p in saved:
         q = dict(p)
-        if q.get("type") == "satip":         # a network tuner (lindvb.satip)
+        if is_network(q):                    # a network tuner (SAT>IP, HDHomeRun)
             q["present"] = True
             out.append(q)
             continue
@@ -184,7 +188,7 @@ def is_placeholder(profile):
     """True for a tuner LinDVB only assumed and never saw: the older default
     "Adapter 0" kept in the settings while no hardware was connected. It has
     no reception types, no name of the device and no name of the user's own."""
-    if profile.get("type") == "satip" or profile.get("present", True):
+    if is_network(profile) or profile.get("present", True):
         return False
     if profile.get("systems") or (profile.get("label") or "").strip():
         return False
@@ -198,7 +202,7 @@ def hardware_tuners(settings, detected):
     tuners that are missing now keep their settings; tuners that were never
     seen (:func:`is_placeholder`) and the SAT>IP tuners are left out.
     """
-    saved = [p for p in settings.get("tuners") or [] if p.get("type") != "satip"]
+    saved = [p for p in settings.get("tuners") or [] if not is_network(p)]
     legacy = None if settings.get("tuners") else list(settings.get("adapters") or [0])
     merged = [p for p in merge_profiles(saved, detected, legacy) if not is_placeholder(p)]
     return ([p for p in merged if p.get("present", True)],
@@ -228,17 +232,29 @@ def configured_profiles(settings, detect=None):
 
     With the untouched older setting, *detect()* (the tuners present) is used
     when it finds any, so a second tuner works without setting anything up.
-    The tuners of the SAT>IP servers (lindvb.satip) are always included.
+    The tuners of the SAT>IP servers (lindvb.satip) and of the HDHomeRun
+    devices (lindvb.hdhomerun) are always included.
     """
-    from . import satip
     tuners = settings.get("tuners") or []
     if tuners:
-        return satip.merge_profiles([dict(p) for p in tuners], settings)
+        return network_profiles([dict(p) for p in tuners], settings)
     if detect is not None and uses_default_adapters(settings.get("adapters")):
         found = detect()
-        if found or settings.get("satip_servers"):
-            return satip.merge_profiles(found, settings)
-    return satip.merge_profiles(legacy_profiles(settings), settings)
+        if found or settings.get("satip_servers") or settings.get("hdhomerun_devices"):
+            return network_profiles(found, settings)
+    return network_profiles(legacy_profiles(settings), settings)
+
+
+def is_network(profile):
+    """True for a tuner on the network (SAT>IP server, HDHomeRun)."""
+    return bool(profile) and profile.get("type") in NETWORK_TYPES
+
+
+def network_profiles(saved, settings):
+    """*saved* with the tuners of the SAT>IP servers and HDHomeRun devices
+    brought up to date (lindvb.satip.merge_profiles, lindvb.hdhomerun.merge_profiles)."""
+    from . import hdhomerun, satip
+    return hdhomerun.merge_profiles(satip.merge_profiles(saved, settings), settings)
 
 
 def active_profiles(settings, systems_for=None, detect=None):

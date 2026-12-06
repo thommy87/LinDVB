@@ -5210,3 +5210,28 @@ msgstr "Binarji tas-sottotitoli oħra fil-buffer"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletext fil-buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Sib tuners HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Tuners tan-netwerk minn SiliconDust għall-antenna (DVB-T/T2, ATSC) jew il-kejbil (DVB-C). It-tuners tagħhom jidhru hawn taħt ladarba l-preferenzi jiġu ssejvjati u jinfetħu mill-ġdid."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "L-ebda HDHomeRun ma ġie miżjud."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "L-ebda HDHomeRun ma wieġeb. Żidu hawn taħt bl-indirizz tiegħu."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Sors: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "L-HDHomeRun jintona kull frekwenza tal-lista waħdu."

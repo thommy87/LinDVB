@@ -5210,3 +5210,28 @@ msgstr "Ostali zapisi titlova u međuspremniku"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletekst u međuspremniku"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Pronađi HDHomeRun tunere"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Mrežni tuneri tvrtke SiliconDust za antenu (DVB-T/T2, ATSC) ili kabel (DVB-C). Njihovi tuneri prikazuju se ispod nakon što se postavke spreme i ponovno otvore."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nije dodan nijedan HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Nijedan HDHomeRun nije odgovorio. Dodajte ga ispod prema adresi."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Izvor: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun sam ugađa svaku frekvenciju s popisa."

@@ -5362,3 +5362,28 @@ msgstr "{v1} में से {done} चैनलों का गाइड च�
 
 msgid "No suggestion for {name}"
 msgstr "{name} के लिए कोई सुझाव नहीं"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun ट्यूनर खोजें"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "एंटीना (DVB-T/T2, ATSC) या केबल (DVB-C) के लिए SiliconDust के नेटवर्क ट्यूनर। प्राथमिकताएँ सहेजने और फिर से खोलने पर उनके ट्यूनर नीचे दिखते हैं।"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "कोई HDHomeRun नहीं जोड़ा गया।"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "किसी HDHomeRun ने उत्तर नहीं दिया। नीचे उसका पता डालकर जोड़ें।"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "स्रोत: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun सूची की हर आवृत्ति ख़ुद ट्यून करता है।"

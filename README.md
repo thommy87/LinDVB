@@ -18,6 +18,7 @@ application written in Python on top of the standard Linux media stack:
   through GStreamer's `dvbsrc`, or driven directly for single-cable (Unicable / JESS) tuners
 * **SAT>IP** (RTSP/RTP) for tuners on the network: SAT>IP boxes and LNBs, minisatip,
   FRITZ!Box Cable, Octopus NET
+* **HDHomeRun** (HTTP) for SiliconDust network tuners (DVB-T/T2, DVB-C, ATSC)
 * **Tvheadend** servers as a channel source (channels, guide and the unchanged
   transport stream over HTTP, the networks of the channels over HTSP)
 * **libdvbv5** (`dvbv5-scan` from v4l-utils) for channel search
@@ -161,6 +162,13 @@ them.
   recordings, programme guide and HbbTV. The stream comes over UDP or, through
   firewalls, in the RTSP connection (TCP); level, lock and quality come from the
   server. Channel search on the server too (satellite, cable, terrestrial)
+* HDHomeRun (SiliconDust): devices found by a search (UDP broadcast) or added by
+  address; each of their tuners is a tuner like a local one. LinDVB asks for a whole
+  frequency (`/tuner<n>/ch<Hz>`), so several channels of one frequency, programme
+  guide, HbbTV, timeshift and recordings work as with a DVB card. Signal and quality
+  come from the tuner status, the channel search runs over the device (DVB-T/T2,
+  DVB-C, ATSC with the names of the virtual channel table). Encrypted channels and
+  ATSC 3.0 with DRM are not supported
 * Channel search with dvbv5-scan and the current transponder lists of dtv-scan-tables
   built in: the dialog shows what the tuner receives (satellite: orbital positions with a
   DiSEqC port each and the LNB, ticked to search one satellite or several, and a transponder
@@ -405,7 +413,7 @@ Your user needs access to `/dev/dvb` (usually the `video` group).
    the type, user band and its frequency per tuner; the channel search works on it too.
    SAT>IP servers (FRITZ!Box Cable, minisatip, SAT>IP boxes) are added on the same page
    with **Search Network** or by address; their tuners then show up in the list and in
-   the channel search.
+   the channel search. HDHomeRun devices work the same way in their own section.
    LinDVB picks a tuner that can receive the channel, lets channels of one transponder
    share a tuner, and takes the live tuner only for a recording.
 3. Double-click a channel to watch it. Press Space to pause (timeshift), ←/→ to jump.
