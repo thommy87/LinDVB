@@ -145,6 +145,18 @@ collect() {
         while read -r f; do ldd "$f" 2>/dev/null || true; done |
         awk '/=> \//{print $3}' | sort -u
 }
+# libva and ALSA stay with the host (the drivers have to match its libva), but
+# libavcodec, and with it avdec_h264, cannot load without libva.so.2, and the
+# alsa plugin not without libasound.so.2. A system without them (a minimal
+# install, a VM, the AppImage catalog's test) gets these copies: AppRun adds
+# a group's directory to the library path only when the host lacks its library.
+for group in "va:libva.so.2 libva-drm.so.2 libva-x11.so.2 libva-wayland.so.2" "asound:libasound.so.2"; do
+    dir="$APPDIR/usr/lib/fallback/${group%%:*}"
+    mkdir -p "$dir"
+    for lib in ${group#*:}; do
+        if [ -e "$ARCH_LIB/$lib" ]; then cp -L "$ARCH_LIB/$lib" "$dir/"; fi
+    done
+done
 for _ in 1 2 3 4; do
     collect | while read -r lib; do
         name="$(basename "$lib")"
@@ -264,6 +276,18 @@ export PYTHONDONTWRITEBYTECODE=1
 # their own libraries. WebKit binds the directories on LD_LIBRARY_PATH into its
 # sandbox: usr has the bundled libraries below it but none directly in it.
 export LD_LIBRARY_PATH="\$HERE/usr\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
+# Libraries left to the host, with copies for a host without them (see
+# build-appdir.sh): libva for avdec_h264, libasound for the alsa plugin.
+host_has() {
+    { /sbin/ldconfig -p 2>/dev/null || ldconfig -p 2>/dev/null; } |
+        grep -q "^[[:space:]]*\$1 (.*x86-64" && return 0
+    for d in /lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu /lib64 /usr/lib64; do
+        [ -e "\$d/\$1" ] && return 0
+    done
+    return 1
+}
+host_has libva.so.2 || LD_LIBRARY_PATH="\$LD_LIBRARY_PATH:\$HERE/usr/lib/fallback/va"
+host_has libasound.so.2 || LD_LIBRARY_PATH="\$LD_LIBRARY_PATH:\$HERE/usr/lib/fallback/asound"
 export GI_TYPELIB_PATH="\$HERE/usr/lib/girepository-1.0"
 export GST_PLUGIN_SYSTEM_PATH_1_0="\$HERE/usr/lib/gstreamer-1.0"
 export GST_PLUGIN_PATH_1_0=""
