@@ -3322,12 +3322,13 @@ class _SongPalettes:
 
 
 class WavePoster(Style):
-    """1960s poster: six thick rows of waves made of half circles, stacked on
-    a cream ground and running from light to dark. Every row is one part of
+    """1960s poster: six thick rows of round waves made of circle arcs,
+    stacked on a cream ground and running from light to dark, without a
+    corner anywhere. Every row is one part of
     the spectrum (treble at the top, bass at the bottom) with its own
     wavelength, long waves for the bass and short ones for the treble. A row
     rolls sideways as fast as its part of the spectrum is loud, so the rows
-    drift against each other; every half circle is as high as its part was
+    drift against each other; every arc is as high as its part was
     loud a moment ago, the newest sound coming in at the left edge and
     travelling to the right. Nothing moves at random: in silence all stands
     still. Five palettes of the sixties take turns with every new song."""
@@ -3374,30 +3375,52 @@ class WavePoster(Style):
                 v = self.spectrum.at(self.band(i))
                 self.phases[i] += f.dt * (0.05 + 1.2 * v * v)    # loud rows roll fast
 
-    def row(self, i, w, h):
-        """Points (x, y) of the middle line of row ``i`` and its width."""
+    def halves(self, i, w, h):
+        """Shape of row ``i``: (y0, wavelength, phase, first, heights, thick).
+        The row is a chain of arcs round y0, each ``wavelength`` / 2 wide and
+        as high as its entry in ``heights`` (signed: up, down, up...), the
+        first of them number ``first``, drawn ``thick`` wide."""
         n = self.ROWS
         pitch = (self.BOTTOM - self.TOP) * h / (n - 0.2)
         y0 = self.TOP * h + i * pitch
-        wl = h * (0.20 + 0.30 * i / (n - 1))       # treble short, bass long
+        wl = h * (0.27 + 0.25 * i / (n - 1))       # treble short, bass long
+        top = wl / 4                                # a half circle at the most
         m = self.band(i)
         frames = max(1, len(self.history.frames) - 2)
         phase = self.phases[i]
-        x0, x1 = -h * 0.5, w + h * 0.5
+        x0 = -h * 0.3
         first = math.floor((x0 / wl - phase) * 2)
-        last = math.ceil((x1 / wl - phase) * 2)
-        arc = [(math.cos(math.pi * (1 - j / self.ARC)), math.sin(math.pi * (1 - j / self.ARC)))
-               for j in range(self.ARC)]
-        pts = []
+        last = math.floor(((w - x0) / wl - phase) * 2)
+        heights = []
         for k in range(first, last + 1):
-            # one height per half circle, from the sound at its middle
+            # one height per arc, from the sound at its middle
             xc = ((k + 0.5) / 2 + phase) * wl
             v = min(1.0, self._past(min(max(0.0, xc), w) / w * frames, m) * 1.25)
-            amp = pitch * (0.08 + 0.55 * v) * (1 if k % 2 == 0 else -1)
-            for cu, su in arc:
-                pts.append((((k + (cu + 1) / 2) / 2 + phase) * wl, y0 - amp * su))
-        pts.append((((last + 1) / 2 + phase) * wl, y0))
-        return pts, pitch * 1.2
+            heights.append(min(top, pitch * (0.08 + 0.55 * v)) * (1 if k % 2 == 0 else -1))
+        return y0, wl, phase, first, heights, min(pitch * 1.2, wl * 0.42)
+
+    def row(self, i, w, h):
+        """Points (x, y) of the middle line of row ``i`` and its width. Every
+        arc is part of a circle at least half the line's width in radius, so
+        the thick line has no corners on its inner side either, and where two
+        arcs of different height meet the line is smoothed."""
+        y0, wl, phase, first, heights, thick = self.halves(i, w, h)
+        s = wl / 4
+        pts = []
+        for k, amp in enumerate(heights, first):
+            xc = ((k + 0.5) / 2 + phase) * wl
+            a = max(abs(amp), 1e-3)
+            r = (s * s + a * a) / (2 * a)
+            theta = math.asin(min(1.0, s / r))
+            sign = 1 if amp >= 0 else -1
+            for j in range(self.ARC):
+                phi = -theta + 2 * theta * j / self.ARC
+                pts.append((xc + r * math.sin(phi), y0 - sign * (r * math.cos(phi) - (r - a))))
+        pts.append((((first + len(heights)) / 2 + phase) * wl, y0))
+        for _ in range(3):                          # round off the joins
+            pts = [pts[0]] + [(x, (pts[j - 1][1] + 2 * y + pts[j + 1][1]) / 4)
+                              for j, (x, y) in enumerate(pts[1:-1], 1)] + [pts[-1]]
+        return pts, thick
 
     def overlay_layout(self, w, h):
         """Poster style: the station logo in the top left corner, the clock in
