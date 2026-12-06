@@ -454,7 +454,10 @@ class EPGWindow(Gtk.Window):
             return
         chip = Gtk.Box(spacing=5, halign=Gtk.Align.START, css_classes=["epg-chip", "epg-rec"],
                        tooltip_text=_(t.status))
-        chip.append(Gtk.Label(label="●", css_classes=["epg-rec-dot"]))
+        if t.series:
+            chip.append(_series_rec_symbol())
+        else:
+            chip.append(Gtk.Label(label="●", css_classes=["epg-rec-dot"]))
         chip.append(Gtk.Label(label="Rec"))
         self.chips.append(chip)
 
@@ -616,6 +619,54 @@ class EPGWindow(Gtk.Window):
     def on_web(self):
         if self.selected_event:
             self.app.web_search(self.selected_event[1].title, self)
+
+
+REC_RED = (0xE5 / 255, 0x48 / 255, 0x4D / 255)
+
+
+def _series_rec_symbol(size=16):
+    """Series recording: two arrows round a square, each pointing at the end
+    of the other, with the red recording dot in the middle."""
+    area = Gtk.DrawingArea(content_width=size, content_height=size,
+                           valign=Gtk.Align.CENTER, css_classes=["epg-rec-series"])
+
+    def draw(widget, cr, w, h):
+        k = min(w, h) / 16
+        cr.translate((w - 16 * k) / 2, (h - 16 * k) / 2)
+        cr.scale(k, k)
+        if hasattr(widget, "get_color"):
+            fg = widget.get_color()
+        else:
+            fg = widget.get_style_context().get_color()
+        cr.set_source_rgba(fg.red, fg.green, fg.blue, fg.alpha)
+        cr.set_line_width(1.6)
+        # upper arrow: up the left side, along the top, head to the right
+        cr.move_to(3, 9.5)
+        cr.line_to(3, 4)
+        cr.line_to(11, 4)
+        cr.stroke()
+        cr.move_to(10.5, 1.5)
+        cr.line_to(14, 4)
+        cr.line_to(10.5, 6.5)
+        cr.close_path()
+        cr.fill()
+        # lower arrow: down the right side, along the bottom, head to the left
+        cr.move_to(13, 6.5)
+        cr.line_to(13, 12)
+        cr.line_to(5, 12)
+        cr.stroke()
+        cr.move_to(5.5, 9.5)
+        cr.line_to(2, 12)
+        cr.line_to(5.5, 14.5)
+        cr.close_path()
+        cr.fill()
+        # the recording dot
+        cr.set_source_rgb(*REC_RED)
+        cr.arc(8, 8, 2.2, 0, 6.2832)
+        cr.fill()
+
+    area.set_draw_func(draw)
+    return area
 
 
 def _split_episode(title):

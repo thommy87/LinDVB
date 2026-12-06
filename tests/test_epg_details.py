@@ -88,3 +88,23 @@ def test_details_show_rec_for_a_planned_recording(tmp_path, monkeypatch):
         assert "epg-rec-dot" in rec.get_first_child().get_css_classes()
     finally:
         win.destroy()
+
+
+def test_details_show_the_series_symbol_for_a_series_recording(tmp_path, monkeypatch):
+    from lindvb.recorder import TimerManager
+    from lindvb.ui.epg import EPGWindow
+    monkeypatch.setattr(TimerManager, "path", tmp_path / "timers.json")
+    app = headless_app()
+    app.reminders = types.SimpleNamespace(has=lambda *a: False)
+    win = EPGWindow(app, None)
+    try:
+        ch = Channel(name="ZDF HD", delsys="dvb-s2", frequency=11361000, polarity="h", sid=3)
+        ev = Event(int(time.time()) + 3600, 5400, "Der Bergdoktor")
+        win._select((ch, ev))
+        app.timers.add_from_event(ch, ev, series=True)
+        rec = win.chips.get_first_child().get_next_sibling().get_child()
+        assert rec.get_last_child().get_label() == "Rec"
+        assert isinstance(rec.get_first_child(), Gtk.DrawingArea)
+        assert "epg-rec-series" in rec.get_first_child().get_css_classes()
+    finally:
+        win.destroy()
