@@ -320,15 +320,17 @@ class NowPlayingOverlay(Gtk.DrawingArea):
                 place = None
         if st.get("vis_show_clock"):
             layout, _lh = self._text(cr, _esc(time.strftime("%H:%M")), 0, 0, w, 76 * s, "Light")
+            clock_ink = (place or {}).get("clock_ink")
             layout.set_width(-1)
             _ink, logical = layout.get_pixel_extents()
             spot = (place or {}).get("clock")
             if spot and getattr(self.style, "draws_time", False):
                 pass                    # the style draws it, beneath its hands
             elif spot:                  # centred on the point the style asks for
-                self._show(cr, layout, spot[0] - logical.width / 2, spot[1] - logical.height / 2, s)
+                self._show(cr, layout, spot[0] - logical.width / 2, spot[1] - logical.height / 2, s,
+                           clock_ink)
             else:
-                self._show(cr, layout, w - margin - logical.width, margin * 0.5, s)
+                self._show(cr, layout, w - margin - logical.width, margin * 0.5, s, clock_ink)
 
         cover = self.cover if st.get("vis_show_cover") else None
         logo = st.get("vis_show_logo") and self.channel

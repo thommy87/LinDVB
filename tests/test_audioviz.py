@@ -331,10 +331,10 @@ def test_sunset_clouds_drift_right_and_grow_from_the_music():
     assert sum(loud.clouds[:16]) > sum(quiet.clouds[:16])   # newest (left) columns: louder, cloudier
 
 
-@pytest.mark.parametrize("style_id", ["resonance", "kaleidoscope", "tiles"])
+@pytest.mark.parametrize("style_id", ["resonance", "kaleidoscope", "tiles", "wave", "raywreath"])
 def test_new_styles_follow_the_music_and_rest_in_silence(style_id):
-    """Resonance, kaleidoscope and tile flight move with the music and stand
-    still in silence."""
+    """Resonance, kaleidoscope, tile flight, wave and ray wreath move
+    with the music and stand still in silence."""
     cairo = pytest.importorskip("cairo")
     from lindvb.visuals import style_by_id
 
@@ -361,3 +361,35 @@ def test_new_styles_follow_the_music_and_rest_in_silence(style_id):
     assert diff(music[1], silence[1]) > 3
     assert diff(music[0], music[1]) > 0.5        # it moves
     assert diff(silence[0], silence[1]) == 0     # and stands still in silence
+
+
+def test_wave_rows_roll_with_their_own_part_of_the_spectrum():
+    """A row whose part of the spectrum is loud rolls faster than a quiet one,
+    and its waves are higher."""
+    from lindvb.audioviz import Frame
+    from lindvb.visuals import Wave
+    style = Wave()
+    for _k in range(90):
+        f = Frame(dt=1 / 30, silent=False)
+        f.bands = [1.0 if i < len(f.bands) // 4 else 0.1 for i in range(len(f.bands))]   # loud bass
+        style.params(f)
+    assert style.phases[-1] > 3 * style.phases[0]        # bass row (bottom) rolls faster
+    def height(i):
+        ys = [y for _x, y in style.row(i, 320, 180)[0]]
+        return max(ys) - min(ys)
+    assert height(5) > 2 * height(0)
+
+
+@pytest.mark.parametrize("style_id", ["wave", "raywreath"])
+def test_palette_changes_with_every_new_song(style_id):
+    from lindvb.audioviz import Frame
+    from lindvb.visuals import style_by_id
+    style = style_by_id(style_id)()
+    first = None
+    for song in ("A – One", "A – One", "B – Two"):
+        f = Frame(dt=5.0, song=song)
+        style.palette.update(f)
+        if first is None:
+            first = style.palette.index
+    assert first == 0 and style.palette.index == 1
+    assert style.palette.colour(0) == style.palette.palettes[1][0]   # after the cross-fade

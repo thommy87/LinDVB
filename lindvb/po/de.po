@@ -1965,6 +1965,12 @@ msgstr "Kaleidoskop (futura)"
 msgid "Tile flight (futura)"
 msgstr "Kachelflug (futura)"
 
+msgid "Wave (futura)"
+msgstr "Wave (futura)"
+
+msgid "Ray wreath (futura)"
+msgstr "Strahlenkranz (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

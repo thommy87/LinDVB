@@ -1956,6 +1956,12 @@ msgstr "萬花筒（futura）"
 msgid "Tile flight (futura)"
 msgstr "飛舞的磁磚（futura）"
 
+msgid "Wave (futura)"
+msgstr "波浪（futura）"
+
+msgid "Ray wreath (futura)"
+msgstr "光芒花環（futura）"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 
