@@ -56,6 +56,44 @@ def footer(cr, w, h, text):
         caption(cr, w, h, text, size=max(11.0, h * 0.04), alpha=0.55, y=h - max(14.0, h * 0.05))
 
 
+def digital_time(cr, w, h, x, y, text):
+    """The digital time as the now-playing overlay shows it (light, white,
+    with a soft shadow), centred on (x, y): for styles that draw it
+    themselves, beneath their own hands."""
+    s = max(0.35, min(w / 1920, h / 1080))
+    px = 76 * s
+    try:
+        import gi
+        gi.require_version("PangoCairo", "1.0")
+        from gi.repository import Pango, PangoCairo
+    except (ImportError, ValueError):
+        Pango = PangoCairo = None
+    cr.save()
+    if PangoCairo is not None:
+        layout = PangoCairo.create_layout(cr)
+        layout.set_font_description(Pango.FontDescription.from_string(f"Sans Light {px:.1f}px"))
+        layout.set_text(text, -1)
+        _ink, logical = layout.get_pixel_extents()
+        left, top = x - logical.width / 2, y - logical.height / 2
+
+        def show(dx, dy):
+            cr.move_to(left + dx, top + dy)
+            PangoCairo.show_layout(cr, layout)
+    else:
+        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+        cr.set_font_size(px * 0.8)
+        ext = cr.text_extents(text)
+
+        def show(dx, dy):
+            cr.move_to(x - ext.width / 2 - ext.x_bearing + dx, y - ext.height / 2 - ext.y_bearing + dy)
+            cr.show_text(text)
+    cr.set_source_rgba(0, 0, 0, 0.55)
+    show(2 * s, 2 * s)
+    cr.set_source_rgba(1, 1, 1, 0.96)
+    show(0, 0)
+    cr.restore()
+
+
 def _rounded(cr, x, y, w, h, r):
     r = min(r, w / 2, h / 2)
     cr.new_sub_path()
@@ -72,6 +110,11 @@ class Style:
     # the style draws the station name itself even when the now-playing
     # overlay shows the logo or the song
     keeps_caption = False
+    # the style draws the digital time itself, at the overlay's "clock" place
+    # and beneath its own hands; the overlay then leaves it out. The window
+    # sets ``show_time`` while the overlay would show the time.
+    draws_time = False
+    show_time = False
 
     def draw(self, cr, w, h, frame):
         raise NotImplementedError
@@ -1649,8 +1692,23 @@ class StationClock(Style):
 
     WHITE = (0.93, 0.93, 0.90)
 
+    draws_time = True
+
     def __init__(self, clock=None):
         self.now = clock or time.time
+
+    def time_text(self):
+        """The digital time this style draws, or "" when it shows none."""
+        return time.strftime("%H:%M", time.localtime(self.now())) if self.show_time else ""
+
+    def time_spot(self, w, h):
+        """Halfway between the bar at twelve o'clock and the centre of the hands."""
+        _outer, inner, _width = self.frames(w, h)
+        return w / 2, h / 2 - inner[1] / 2
+
+    def draw_time(self, cr, w, h, text):
+        if text:
+            digital_time(cr, w, h, *self.time_spot(w, h), text)
 
     def hands(self):
         """Angles (in turns) of the hour, minute and second hand."""
@@ -1743,7 +1801,7 @@ class StationClock(Style):
         twelve o'clock and the centre of the hands."""
         top, logo, _name = self.label_block(w, h)
         outer, inner, width = self.frames(w, h)
-        place = {"logo": (w / 2 - logo / 2, top, logo), "clock": (w / 2, h / 2 - inner[1] / 2)}
+        place = {"logo": (w / 2 - logo / 2, top, logo), "clock": self.time_spot(w, h)}
         # cover and song lines small on the left, between the bars at nine
         # and ten o'clock, as far from the edge as the overlay's margin
         s = max(0.35, min(w / 1920, h / 1080))
@@ -1823,6 +1881,7 @@ class StationClock(Style):
 
     def draw(self, cr, w, h, f):
         self.face(cr, w, h, f.caption)
+        self.draw_time(cr, w, h, self.time_text())
         self.draw_hands(cr, w, h, *self.hands())
 
 
@@ -1838,8 +1897,24 @@ class WorldClock(StationClock):
     id, label = "worldclock", "World clock (futura)"
     keeps_caption = False
 
+    def time_spot(self, w, h):
+        """Halfway between the mark at twelve o'clock and the centre of the hands."""
+        return w / 2, h / 2 - self.dial_radius(w, h) * 0.84 / 2
+
     def overlay_layout(self, w, h):
-        return None
+        """The station logo small in the top left corner, the digital time in
+        the upper half of the dial, and the album cover and the song lines at
+        the bottom left at half their usual size."""
+        s = max(0.35, min(w / 1920, h / 1080))
+        margin = 32 * s
+        scale = 0.5
+        cover = min(300 * s, h * 0.3) * scale
+        text = (60 + 36 + 46) * 1.25 * s * scale     # about three song lines
+        top = h - margin * 2 - text - 20 * s * scale - cover
+        return {"logo": (margin, margin, 150 * s), "clock": self.time_spot(w, h),
+                "cover": (margin, top, cover),
+                "text": (margin, top + cover + 20 * s * scale, min(w * 0.4, 900 * s)),
+                "align": "left", "text_scale": scale}
 
     SEA, LAND, LIGHT, SHADE = (0.10, 0.10, 0.11), (0.66, 0.66, 0.65), (0.93, 0.93, 0.91), (0.03, 0.03, 0.035)
     DIAL = (0.075, 0.075, 0.08)
@@ -2122,6 +2197,7 @@ class WorldClock(StationClock):
         self.draw_rays(cr, rays, self.level, w, h)
         self.vignette(cr, w, h)
         self.face(cr, w, h, f.caption)
+        self.draw_time(cr, w, h, self.time_text())
         self.draw_hands(cr, w, h, *self.hands())
 
 
