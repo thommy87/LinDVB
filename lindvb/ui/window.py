@@ -3224,6 +3224,7 @@ class MainWindow(Gtk.ApplicationWindow):
                 self.vis.set_style(None)
             self._vis_id = vis_id
         self.nowplaying.set_style(self.vis.style if drawn else None)
+        self._sync_style_time()
         if (self.settings.get("vis_show_song") or self.settings.get("vis_show_logo")) \
                 and not (drawn and getattr(self.vis.style, "keeps_caption", False)):
             name = ""                   # the overlay names the station already
@@ -3266,6 +3267,14 @@ class MainWindow(Gtk.ApplicationWindow):
                            logo=self._channel_logo(self.current) if self.current is not None else "")
             np.tick()
         np.set_visible(show)
+        self._sync_style_time()
+
+    def _sync_style_time(self):
+        """A clock style draws the digital time itself, while the overlay
+        would show it."""
+        style = getattr(self.vis, "style", None)
+        if style is not None and getattr(style, "draws_time", False):
+            style.show_time = bool(self.nowplaying.get_visible() and self.settings.get("vis_show_clock"))
 
     def _song_api_tick(self):
         self._poll_song()

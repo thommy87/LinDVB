@@ -2320,8 +2320,10 @@ class ClockRenderer(Renderer):
     def render(self, f):
         ctx, st = self.ctx, self.style
         hands = st.hands()
-        key = (f.caption, tuple(round(v * 21600) for v in hands))
+        text = st.time_text()
+        key = (f.caption, text, tuple(round(v * 21600) for v in hands))
         ctx.composite(ctx.layer("clock", key, lambda cr, w, h: (st.face(cr, w, h, f.caption),
+                                                               st.draw_time(cr, w, h, text),
                                                                st.draw_hands(cr, w, h, *hands))))
 
 
@@ -2364,8 +2366,10 @@ class WorldClockRenderer(Renderer):
         prog.set("u_vig", min(w, h) * 0.45, math.hypot(w, h) * 0.6, 0.6)
         ctx.fullscreen(prog)
         hands = st.hands()
-        key = (f.caption, tuple(round(v * 21600) for v in hands))
+        text = st.time_text()
+        key = (f.caption, text, tuple(round(v * 21600) for v in hands))
         ctx.composite(ctx.layer("worldclock", key, lambda cr, w, h: (st.face(cr, w, h, f.caption),
+                                                                    st.draw_time(cr, w, h, text),
                                                                     st.draw_hands(cr, w, h, *hands))))
 
     def free(self):

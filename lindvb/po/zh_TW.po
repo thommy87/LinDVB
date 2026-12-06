@@ -1941,8 +1941,8 @@ msgstr "電視台時鐘（futura）"
 msgid "World clock (futura)"
 msgstr "世界時鐘（futura）"
 
-msgid "Spirograph (futura)"
-msgstr "繁花曲線（futura）"
+msgid "Spirograph (modern)"
+msgstr "繁花曲線（現代）"
 
 msgid "Stripe fan (futura)"
 msgstr "條紋扇（futura）"

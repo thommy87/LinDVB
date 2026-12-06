@@ -319,7 +319,9 @@ class NowPlayingOverlay(Gtk.DrawingArea):
             layout.set_width(-1)
             _ink, logical = layout.get_pixel_extents()
             spot = (place or {}).get("clock")
-            if spot:                    # centred on the point the style asks for
+            if spot and getattr(self.style, "draws_time", False):
+                pass                    # the style draws it, beneath its hands
+            elif spot:                  # centred on the point the style asks for
                 self._show(cr, layout, spot[0] - logical.width / 2, spot[1] - logical.height / 2, s)
             else:
                 self._show(cr, layout, w - margin - logical.width, margin * 0.5, s)

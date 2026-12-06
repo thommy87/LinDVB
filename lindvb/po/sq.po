@@ -1941,8 +1941,8 @@ msgstr "Ora e stacionit (futura)"
 msgid "World clock (futura)"
 msgstr "Ora botërore (futura)"
 
-msgid "Spirograph (futura)"
-msgstr "Spirograf (futura)"
+msgid "Spirograph (modern)"
+msgstr "Spirograf (modern)"
 
 msgid "Stripe fan (futura)"
 msgstr "Freskore me vija (futura)"

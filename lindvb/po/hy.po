@@ -1941,8 +1941,8 @@ msgstr "Կայանի ժամացույց (futura)"
 msgid "World clock (futura)"
 msgstr "Համաշխարհային ժամացույց (futura)"
 
-msgid "Spirograph (futura)"
-msgstr "Սպիրոգրաֆ (futura)"
+msgid "Spirograph (modern)"
+msgstr "Սպիրոգրաֆ (ժամանակակից)"
 
 msgid "Stripe fan (futura)"
 msgstr "Գծավոր հովհար (futura)"

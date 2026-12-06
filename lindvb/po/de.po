@@ -1950,8 +1950,8 @@ msgstr "Senderuhr (futura)"
 msgid "World clock (futura)"
 msgstr "Weltuhr (futura)"
 
-msgid "Spirograph (futura)"
-msgstr "Spirograph (futura)"
+msgid "Spirograph (modern)"
+msgstr "Spirograph (modern)"
 
 msgid "Stripe fan (futura)"
 msgstr "Streifenfächer (futura)"
