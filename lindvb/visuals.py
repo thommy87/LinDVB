@@ -127,7 +127,8 @@ class Style:
         to name the station above them, "text_scale" for their size and "ink"
         (r, g, b) for dark text without a shadow, "backdrop" (x, y, radius)
         for a soft dark disc behind them. Parts left out keep their usual
-        place."""
+        place. A dict with only "block_scale" (and maybe "clock") keeps the
+        usual bottom-left block of cover and song lines, scaled by it."""
         return None
 
 
@@ -3074,6 +3075,7 @@ class TileFlight(Style):
     MAX = 180
     NEAR, FAR = 0.32, 14.0         # depth where tiles appear and where they vanish
     STARS = 140
+    FADE_IN = 0.45                 # seconds a new tile takes to fade and grow in
 
     def __init__(self, seed=7):
         self.spectrum = _Spectrum(rise=14.0, fall=3.0, blur=1)
@@ -3084,12 +3086,16 @@ class TileFlight(Style):
         self.open = 0.5
         self.hue = 0.0
         self.shift = 0.0
-        self.tiles = []            # [angle, inner radius, length, half width, depth, thickness, spectrum position, size]
+        self.tiles = []            # [angle, inner radius, length, half width, depth, thickness, spectrum position, size, age]
         self.rng = random.Random(seed)
         self._beat_ready = True
 
     def centre(self, w, h):
         return w / 2, h / 2
+
+    def overlay_layout(self, w, h):
+        # the cover and the song lines a third smaller, so the tunnel keeps the room
+        return {"block_scale": 2 / 3}
 
     def band_of(self, angle):
         """Where in the spectrum the direction ``angle`` lies: 0 (bass) below,
@@ -3111,7 +3117,7 @@ class TileFlight(Style):
         size = 0.75 + 0.6 * v
         self.tiles.append([angle, rng.uniform(0.3, 0.75), rng.uniform(0.09, 0.16) * size,
                            rng.uniform(0.04, 0.07) * size, rng.uniform(self.NEAR, self.NEAR * 2.0),
-                           rng.uniform(0.1, 0.22), m + rng.uniform(-0.08, 0.08), size])
+                           rng.uniform(0.1, 0.22), m + rng.uniform(-0.08, 0.08), size, 0.0])
 
     def params(self, f, w, h):
         """Advance the state; returns (eye, tiles), in pixels. eye: dict with
@@ -3148,6 +3154,7 @@ class TileFlight(Style):
         for t in self.tiles:
             t[4] *= 1.0 + f.dt * speed * 0.9      # the same share of the way each moment: a steady flight
             t[0] += f.dt * pace * 0.05            # and a slow swirl
+            t[8] += f.dt
         self.tiles = [t for t in self.tiles if t[4] < self.FAR][-self.MAX:]
         s = min(w, h)
         cx, cy = self.centre(w, h)
@@ -3157,15 +3164,20 @@ class TileFlight(Style):
             return cx + foc * r * math.cos(a) / z, cy + foc * r * math.sin(a) / z
 
         out = []
-        for a, r0, length, half, z, depth, m, _size in sorted(self.tiles, key=lambda t: -t[4]):
+        for a, r0, length, half, z, depth, m, _size, age in sorted(self.tiles, key=lambda t: -t[4]):
+            # a new tile does not pop up: it fades in and grows to its size
+            grow = min(1.0, age / self.FADE_IN)
+            grow = grow * grow * (3 - 2 * grow)
+            length *= 0.45 + 0.55 * grow
+            half *= 0.45 + 0.55 * grow
             r1 = r0 + length
             da = half / r0
             front = [proj(r0, a - da, z), proj(r1, a - da, z), proj(r1, a + da, z), proj(r0, a + da, z)]
             inner = [proj(r0, a - da, z), proj(r0, a + da, z), proj(r0, a + da, z + depth), proj(r0, a - da, z + depth)]
             near = 1.0 - math.log(z / self.NEAR) / math.log(self.FAR / self.NEAR)      # 1 close by, 0 in the eye
-            alpha = min(1.0, near * 2.5) * min(1.0, (1 - near) * 12 + 0.2)
+            alpha = min(1.0, near * 2.5) * grow
             colour = self.colour_of(m)
-            out.append((front, inner, colour, alpha, foc * 0.05 * near ** 2 / max(z, 0.2) * (1 + self.pulse)))
+            out.append((front, inner, colour, alpha, foc * 0.05 * near ** 2 / max(z, 0.2) * (1 + self.pulse) * grow))
         eye = {"width": s * 0.24 * (1 + 0.04 * self.pulse), "open": self.open,
                "iris": s * 0.055 * (0.85 + 0.35 * bass), "pupil": s * 0.022 * (1 + 0.6 * self.pulse),
                "iris_colour": _hsv(0.55 + self.hue, 0.55, 1.0), "turn": self.clock * 0.3,
