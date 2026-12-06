@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
 """The bundled fonts: present with their licences and known to fontconfig."""
 
 from lindvb import fonts, visuals
@@ -19,4 +20,6 @@ def test_futura_styles_use_jost():
 
 
 def test_register_is_idempotent():
-    assert fonts.register() == fonts.register()
+    first = fonts.register()
+    again = fonts.register()
+    assert again is first
