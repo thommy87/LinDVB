@@ -1051,7 +1051,7 @@ class PrefsWindow(Gtk.Window):
                "Their tuners are listed below once the preferences are saved and opened "
                "again."))
         g.append(self._hdhr_status)
-        host = _row(g, _("Add by address"), Gtk.Entry(placeholder_text="192.168.178.40"),
+        host = _row(g, _("Add by address"), Gtk.Entry(placeholder_text="hdhomerun.local"),
                     _("For a server the search does not find (another network, or no "
                       "multicast)."))
         add = Gtk.Button(label=_("Add"), halign=Gtk.Align.END)
