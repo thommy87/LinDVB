@@ -5275,3 +5275,55 @@ msgstr "Izvor: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun sam ugađa svaku frekvenciju s popisa."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Otkaži snimanje serije…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Zaustavi trenutno snimanje"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Preskoči ovu epizodu"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Ne snima se samo ova epizoda; snimanje serije ostaje."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Otkaži snimanje"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Ukloni mjerač vremena za ovu emisiju"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "Epizoda neće biti snimljena: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Snimanje otkazano: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Snimanje je već zakazano: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Otkazati snimanje serije „{title}”?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Sve zakazane epizode bit će uklonjene. Trenutno snimanje se nastavlja."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Ukloni seriju"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Snimanje serije otkazano: {title}"

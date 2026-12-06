@@ -5275,3 +5275,55 @@ msgstr "Източник: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun сам настройва всяка честота от списъка."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Отказ на записа на сериала…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Спиране на текущия запис"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Пропускане на този епизод"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Само този епизод не се записва; записът на сериала остава."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Отказ на записа"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Премахване на таймера за това предаване"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "Епизодът няма да бъде записан: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Записът е отказан: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Записът вече е планиран: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Да се откаже ли записът на сериала „{title}“?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Всички планирани епизоди се премахват. Текущ запис продължава."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Премахване на сериала"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Записът на сериала е отказан: {title}"

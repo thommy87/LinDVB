@@ -84,3 +84,17 @@ def test_stopping_a_repeating_timer_moves_it_on(tmp_path, monkeypatch):
     tm.active[t.id] = (rec(ch), None)
     tm.stop_recording(t.id)
     assert t.status == "Scheduled" and t.start > now
+
+
+def test_cancel_removes_a_timer_and_skips_a_series_episode(tmp_path, monkeypatch):
+    tm = manager(tmp_path, monkeypatch)
+    single = Timer("a", "A", "Film", 1000, 2000)
+    tm.timers = [single]
+    tm.cancel(single)
+    assert tm.timers == []
+    tm.rules = [recorder.SeriesRule("Krimi", "a")]
+    episode = Timer("a", "A", "Krimi", 3000, 4000, series=True)
+    tm.timers = [episode]
+    tm.cancel(episode)
+    assert tm.timers == [episode] and not episode.enabled
+    assert tm.timer_for("a", 3000, 4000) is None

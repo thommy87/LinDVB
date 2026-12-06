@@ -5275,3 +5275,55 @@ msgstr "Fonte: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "O HDHomeRun sintoniza ele próprio cada frequência da lista."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Cancelar gravação da série…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Parar a gravação em curso"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Ignorar este episódio"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Apenas este episódio não é gravado; a gravação da série mantém-se."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Cancelar gravação"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Remover o temporizador deste programa"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "O episódio não será gravado: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Gravação cancelada: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Gravação já agendada: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Cancelar a gravação da série «{title}»?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Todos os episódios agendados são removidos. Uma gravação em curso continua."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Remover série"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Gravação da série cancelada: {title}"

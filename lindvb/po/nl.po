@@ -5275,3 +5275,55 @@ msgstr "Bron: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "De HDHomeRun stemt elke frequentie van de lijst zelf af."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Serie-opname annuleren…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "De lopende opname stoppen"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Deze aflevering overslaan"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Alleen deze aflevering wordt niet opgenomen; de serie-opname blijft."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Opname annuleren"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "De timer voor dit programma verwijderen"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "Aflevering wordt niet opgenomen: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Opname geannuleerd: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Opname al gepland: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Serie-opname ‘{title}’ annuleren?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Alle geplande afleveringen worden verwijderd. Een lopende opname gaat door."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Serie verwijderen"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Serie-opname geannuleerd: {title}"

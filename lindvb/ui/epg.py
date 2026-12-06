@@ -151,12 +151,15 @@ class EPGWindow(Gtk.Window):
         group = Gio.SimpleActionGroup()
         for name, fn in (("watch-start", self.on_watch_from_start),
                          ("record-options", self.on_record_options),
-                         ("series", self.on_series), ("web", self.on_web)):
+                         ("series", self.on_series), ("cancel-series", self.on_cancel_series),
+                         ("web", self.on_web)):
             a = Gio.SimpleAction.new(name, None)
             a.connect("activate", lambda _a, _p, fn=fn: fn())
             group.add_action(a)
         self.start_action = group.lookup_action("watch-start")
         self.start_action.set_enabled(False)
+        self.cancel_series_action = group.lookup_action("cancel-series")
+        self.cancel_series_action.set_enabled(False)
         return group
 
     def _action_bar(self):
@@ -169,10 +172,12 @@ class EPGWindow(Gtk.Window):
         # Record with a menu for the timer options and series recordings
         rec = Gtk.Box(css_classes=["linked"])
         rec_btn = _icon_button(_("Record"), "media-record-symbolic")
-        rec_btn.connect("clicked", lambda _b: self.on_record())
+        rec_btn.connect("clicked", lambda _b: self.on_record_button())
+        self.rec_btn = rec_btn
         rec_menu = Gio.Menu()
         rec_menu.append(_("Record with Options…"), "epg.record-options")
         rec_menu.append(_("Record Series"), "epg.series")
+        rec_menu.append(_("Cancel Series Recording…"), "epg.cancel-series")
         rec.append(rec_btn)
         rec.append(Gtk.MenuButton(icon_name="pan-down-symbolic", menu_model=rec_menu,
                                   tooltip_text=_("More options")))
@@ -413,6 +418,7 @@ class EPGWindow(Gtk.Window):
             return
         self.selected_event = row
         self._update_remind_button()
+        self._update_rec_button()
         c, e = row
         title, episode = _split_episode(e.title)
         self.title_lbl.set_text(title)
@@ -573,10 +579,96 @@ class EPGWindow(Gtk.Window):
             if catchup.available(c, e.start, e.end):
                 self.app.window.play_catchup(c, e)
 
+    def _rec_state(self):
+        """What the Record button does for the chosen programme: ("record",
+        None, []), ("cancel", timer, []) for a planned timer or ("stop", timer
+        or None, keys) while it is being recorded (by a timer or by hand)."""
+        tm = getattr(self.app, "timers", None)
+        if not self.selected_event or tm is None:
+            return "record", None, []
+        c, e = self.selected_event
+        t = tm.timer_for(c.key, e.start, e.end)
+        if t is not None:
+            return ("stop", t, [t.id]) if t.id in tm.active else ("cancel", t, [])
+        if e.start <= time.time() < e.end:
+            keys = [k for k in tm.recordings_of(c) if k == "manual:" + c.key]
+            if keys:
+                return "stop", None, keys
+        return "record", None, []
+
+    def _update_rec_button(self):
+        state, t, _keys = self._rec_state()
+        if state == "stop":
+            label, icon = _("Stop Recording"), "media-playback-stop-symbolic"
+            tip = _("Stop the running recording")
+        elif state == "cancel" and t.series:
+            label, icon = _("Skip This Episode"), "edit-delete-symbolic"
+            tip = _("Only this episode is not recorded; the series recording stays.")
+        elif state == "cancel":
+            label, icon = _("Cancel Recording"), "edit-delete-symbolic"
+            tip = _("Remove the timer for this programme")
+        else:
+            label, icon, tip = _("Record"), "media-record-symbolic", None
+        self.rec_btn.label.set_text(label)
+        self.rec_btn.icon.set_from_icon_name(icon)
+        self.rec_btn.set_tooltip_text(tip)
+        tm = getattr(self.app, "timers", None)
+        self.cancel_series_action.set_enabled(
+            t is not None and t.series and tm.rule_of(t) is not None)
+
+    def on_record_button(self):
+        """Record, or take it back: cancel the timer, stop the recording."""
+        state, t, keys = self._rec_state()
+        if state == "record":
+            self.on_record()
+        elif state == "cancel":
+            c, e = self.selected_event
+            self.app.timers.cancel(t)
+            msg = _("Episode will not be recorded: {title}") if t.series else \
+                _("Recording cancelled: {title}")
+            self._status(msg.format(title=e.title))
+        else:
+            win = getattr(self.app, "window", None)
+            if win is not None:
+                win._confirm_stop_recordings(keys, parent=self)
+
     def on_record(self):
+        """Set a timer (double click): a programme already planned keeps its own."""
         if self.selected_event:
             c, e = self.selected_event
+            if self._rec_state()[0] != "record":
+                self._status(_("Recording already planned: {title}").format(title=e.title))
+                return
             self.app.timers.add_from_event(c, e)
+
+    def on_cancel_series(self):
+        """End the whole series recording of the chosen programme, after asking."""
+        _state, t, _keys = self._rec_state()
+        tm = self.app.timers
+        rule = tm.rule_of(t) if t is not None and t.series else None
+        if rule is None:
+            return
+        dlg = Gtk.AlertDialog(
+            message=_("Cancel the series recording “{title}”?").format(title=rule.title),
+            detail=_("All planned episodes are removed. A recording that is running now "
+                     "keeps going."),
+            buttons=[_("Cancel"), _("Remove Series")], cancel_button=0, default_button=0)
+
+        def done(d, res):
+            try:
+                ok = d.choose_finish(res) == 1
+            except GLib.Error:
+                ok = False
+            if ok and rule in tm.rules:
+                tm.remove_rule(rule)
+                self._status(_("Series recording cancelled: {title}").format(title=rule.title))
+
+        dlg.choose(self, None, done)
+
+    def _status(self, text):
+        win = getattr(self.app, "window", None)
+        if win is not None:
+            win.set_status(text)
 
     def on_record_options(self):
         """A timer for the programme, opened in the timer window to change the
@@ -687,7 +779,8 @@ class _Thumb(Gtk.Picture):
 def _icon_button(label, icon):
     b = Gtk.Button()
     box = Gtk.Box(spacing=6)
-    box.append(Gtk.Image(icon_name=icon))
+    b.icon = Gtk.Image(icon_name=icon)
+    box.append(b.icon)
     b.label = Gtk.Label(label=label)
     box.append(b.label)
     b.set_child(box)

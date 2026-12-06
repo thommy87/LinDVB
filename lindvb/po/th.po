@@ -5637,3 +5637,55 @@ msgstr "แหล่งที่มา: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun จูนแต่ละความถี่ในรายการเอง"
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "ยกเลิกการบันทึกซีรีส์…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "หยุดการบันทึกที่กำลังทำอยู่"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "ข้ามตอนนี้"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "เฉพาะตอนนี้จะไม่ถูกบันทึก การบันทึกซีรีส์ยังคงอยู่"
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "ยกเลิกการบันทึก"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "ลบตัวตั้งเวลาของรายการนี้"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "ตอนนี้จะไม่ถูกบันทึก: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "ยกเลิกการบันทึกแล้ว: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "ตั้งเวลาบันทึกไว้แล้ว: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "ยกเลิกการบันทึกซีรีส์ “{title}” หรือไม่?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "ตอนที่ตั้งเวลาไว้ทั้งหมดจะถูกลบ การบันทึกที่กำลังทำอยู่จะดำเนินต่อ"
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "ลบซีรีส์"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "ยกเลิกการบันทึกซีรีส์แล้ว: {title}"

@@ -5664,3 +5664,55 @@ msgstr "წყარო: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun სიის თითოეულ სიხშირეს თავად აწყობს."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "სერიალის ჩაწერის გაუქმება…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "მიმდინარე ჩაწერის შეჩერება"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "ამ ეპიზოდის გამოტოვება"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "მხოლოდ ეს ეპიზოდი არ ჩაიწერება; სერიალის ჩაწერა რჩება."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "ჩაწერის გაუქმება"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "ამ გადაცემის ტაიმერის წაშლა"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "ეპიზოდი არ ჩაიწერება: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "ჩაწერა გაუქმდა: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "ჩაწერა უკვე დაგეგმილია: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "გავაუქმოთ სერიალის „{title}“ ჩაწერა?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "ყველა დაგეგმილი ეპიზოდი წაიშლება. მიმდინარე ჩაწერა გაგრძელდება."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "სერიალის წაშლა"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "სერიალის ჩაწერა გაუქმდა: {title}"

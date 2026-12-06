@@ -454,6 +454,15 @@ class TimerManager(GObject.Object):
         return timer
 
     def add_from_event(self, channel, ev, series=False, edit=True):
+        skipped = None if series else self._covering(
+            channel.key, ev.start, ev.end, lambda t: not t.enabled and t.series and
+            t.status == "Scheduled")
+        if skipped is not None:
+            # a series episode skipped before: record it again
+            skipped.enabled = True
+            self.save()
+            self.emit("message", f"Timer set: {ev.title}")
+            return skipped
         t = self.add(self.new_timer(channel, ev.title, ev.start, ev.end, series=series))
         self.emit("message", f"Timer set: {ev.title}")
         if edit and not series and self.app.settings.get("timer_edit_after_create") \
@@ -465,14 +474,27 @@ class TimerManager(GObject.Object):
         """The enabled timer that records the programme *start*..*end* on the
         channel, if any: it must cover at least half of the programme, so the
         lead and follow time of a neighbouring timer do not count."""
+        return self._covering(channel_key, start, end, lambda t: t.enabled and
+                              t.status in ("Scheduled", "Recording"))
+
+    def _covering(self, channel_key, start, end, want):
         need = max(1, (end - start) / 2)
         for t in self.timers:
-            if t.channel_key != channel_key or not t.enabled or not t.records or \
-                    t.status not in ("Scheduled", "Recording"):
+            if t.channel_key != channel_key or not t.records or not want(t):
                 continue
             if min(t.end, end) - max(t.start, start) >= need:
                 return t
         return None
+
+    def cancel(self, timer):
+        """Take back a planned timer (from the programme guide). An episode of a
+        series recording stays in the list, switched off: the series rule
+        would otherwise set it again, and the rest of the series goes on."""
+        if timer.series and self.rule_of(timer) is not None:
+            timer.enabled = False
+            self.save()
+        else:
+            self.remove(timer)
 
     def remove(self, timer):
         if timer.id in self.active:

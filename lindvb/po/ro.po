@@ -5275,3 +5275,55 @@ msgstr "Sursă: HDHomeRun {host}"
 #: lindvb/ui/scan.py
 msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr "HDHomeRun acordează singur fiecare frecvență din listă."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Series Recording…"
+msgstr "Anulează înregistrarea serialului…"
+
+#: lindvb/ui/epg.py
+msgid "Stop the running recording"
+msgstr "Oprește înregistrarea în curs"
+
+#: lindvb/ui/epg.py
+msgid "Skip This Episode"
+msgstr "Omite acest episod"
+
+#: lindvb/ui/epg.py
+msgid "Only this episode is not recorded; the series recording stays."
+msgstr "Doar acest episod nu se înregistrează; înregistrarea serialului rămâne."
+
+#: lindvb/ui/epg.py
+msgid "Cancel Recording"
+msgstr "Anulează înregistrarea"
+
+#: lindvb/ui/epg.py
+msgid "Remove the timer for this programme"
+msgstr "Elimină temporizatorul pentru această emisiune"
+
+#: lindvb/ui/epg.py
+msgid "Episode will not be recorded: {title}"
+msgstr "Episodul nu va fi înregistrat: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording cancelled: {title}"
+msgstr "Înregistrare anulată: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Recording already planned: {title}"
+msgstr "Înregistrare deja programată: {title}"
+
+#: lindvb/ui/epg.py
+msgid "Cancel the series recording “{title}”?"
+msgstr "Anulați înregistrarea serialului „{title}”?"
+
+#: lindvb/ui/epg.py
+msgid "All planned episodes are removed. A recording that is running now keeps going."
+msgstr "Toate episoadele programate sunt eliminate. O înregistrare în curs continuă."
+
+#: lindvb/ui/epg.py
+msgid "Remove Series"
+msgstr "Elimină serialul"
+
+#: lindvb/ui/epg.py
+msgid "Series recording cancelled: {title}"
+msgstr "Înregistrarea serialului anulată: {title}"
