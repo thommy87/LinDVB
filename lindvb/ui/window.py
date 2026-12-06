@@ -28,7 +28,7 @@ from .common import Row, hm, message
 from .stepmenu import Section, StepMenu
 from .theme import (APPEARANCE, OSD_WIDTH, PORTAL, apply_accent, apply_display, apply_theme,
                     resolve_accent)
-from .nowplaying import NowPlayingOverlay, overlay_enabled
+from .nowplaying import HandsLayer, NowPlayingOverlay, overlay_enabled
 from .visualizer import VisualizerArea
 from ..i18n import _
 
@@ -661,6 +661,10 @@ class MainWindow(Gtk.ApplicationWindow):
         self.nowplaying = NowPlayingOverlay(self.settings)
         self.nowplaying.set_visible(False)
         overlay.add_overlay(self.nowplaying)
+        # the hands of a clock visualisation, in front of the overlay
+        self.hands_layer = HandsLayer()
+        self.hands_layer.set_visible(False)
+        overlay.add_overlay(self.hands_layer)
         self.osd = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6,
                            valign=Gtk.Align.END, halign=Gtk.Align.START,
                            margin_start=24, margin_end=24, margin_bottom=24,
@@ -3271,10 +3275,17 @@ class MainWindow(Gtk.ApplicationWindow):
 
     def _sync_style_time(self):
         """A clock style draws the digital time itself, while the overlay
-        would show it."""
+        would show it, and its hands above the overlay."""
         style = getattr(self.vis, "style", None)
         if style is not None and getattr(style, "draws_time", False):
             style.show_time = bool(self.nowplaying.get_visible() and self.settings.get("vis_show_clock"))
+        # a clock's hands go in front of the overlay while the overlay shows
+        front = bool(style is not None and hasattr(style, "draw_front")
+                     and self.nowplaying.style is style and self.nowplaying.get_visible())
+        if style is not None and hasattr(style, "draw_front"):
+            style.hands_in_front = front
+        self.hands_layer.set_style(style if front else None)
+        self.hands_layer.set_visible(front)
 
     def _song_api_tick(self):
         self._poll_song()

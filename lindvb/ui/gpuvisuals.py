@@ -2384,10 +2384,16 @@ class ClockRenderer(Renderer):
         ctx, st = self.ctx, self.style
         hands = st.hands()
         text = st.time_text()
-        key = (f.caption, text, tuple(round(v * 21600) for v in hands))
-        ctx.composite(ctx.layer("clock", key, lambda cr, w, h: (st.face(cr, w, h, f.caption),
-                                                               st.draw_time(cr, w, h, text),
-                                                               st.draw_hands(cr, w, h, *hands))))
+        front = st.hands_in_front        # then the window draws them above the overlay
+        key = (f.caption, text, front, None if front else tuple(round(v * 21600) for v in hands))
+
+        def paint(cr, w, h):
+            st.face(cr, w, h, f.caption)
+            st.draw_time(cr, w, h, text)
+            st.tube(cr, w, h)
+            if not front:
+                st.draw_hands(cr, w, h, *hands)
+        ctx.composite(ctx.layer("clock", key, paint))
 
 
 class WorldClockRenderer(Renderer):
@@ -2430,10 +2436,15 @@ class WorldClockRenderer(Renderer):
         ctx.fullscreen(prog)
         hands = st.hands()
         text = st.time_text()
-        key = (f.caption, text, tuple(round(v * 21600) for v in hands))
-        ctx.composite(ctx.layer("worldclock", key, lambda cr, w, h: (st.face(cr, w, h, f.caption),
-                                                                    st.draw_time(cr, w, h, text),
-                                                                    st.draw_hands(cr, w, h, *hands))))
+        front = st.hands_in_front        # then the window draws them above the overlay
+        key = (f.caption, text, front, None if front else tuple(round(v * 21600) for v in hands))
+
+        def paint(cr, w, h):
+            st.face(cr, w, h, f.caption)
+            st.draw_time(cr, w, h, text)
+            if not front:
+                st.draw_hands(cr, w, h, *hands)
+        ctx.composite(ctx.layer("worldclock", key, paint))
 
     def free(self):
         if self.map_tex is not None:
