@@ -1802,6 +1802,46 @@ msgstr "ไม่มีสัญญาณ"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "ตั้งแต่ {time} ({n} นาที)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "ตัวตั้งเวลาถึง {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "ตัวตั้งเวลาจะหยุดก่อนกำหนด ไฟล์ที่บันทึกไว้แล้วจะยังคงอยู่"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "หยุดบันทึก “{name}” หรือไม่?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "หยุดบันทึก"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "หยุดบันทึก (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "เปลี่ยนไปช่องนี้"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "หยุดการบันทึกนี้"
+
 msgid "Live"
 msgstr "สด"
 
@@ -1906,6 +1946,15 @@ msgstr "สไปโรกราฟ (โมเดิร์น)"
 
 msgid "Stripe fan (futura)"
 msgstr "พัดลายทาง (futura)"
+
+msgid "Resonance (futura)"
+msgstr "เรโซแนนซ์ (futura)"
+
+msgid "Kaleidoscope (futura)"
+msgstr "คาไลโดสโคป (futura)"
+
+msgid "Tile flight (futura)"
+msgstr "กระเบื้องบิน (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
@@ -5557,3 +5606,28 @@ msgstr "แทร็กคำบรรยายอื่นในบัฟเฟ
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "เทเลเท็กซ์ในบัฟเฟอร์"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "ค้นหาจูนเนอร์ HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "จูนเนอร์เครือข่ายของ SiliconDust สำหรับเสาอากาศ (DVB-T/T2, ATSC) หรือเคเบิล (DVB-C) จูนเนอร์ของอุปกรณ์จะแสดงด้านล่างเมื่อบันทึกค่ากำหนดและเปิดใหม่อีกครั้ง"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "ยังไม่ได้เพิ่ม HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "ไม่มี HDHomeRun ตอบกลับ เพิ่มด้วยที่อยู่ด้านล่าง"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "แหล่งที่มา: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun จูนแต่ละความถี่ในรายการเอง"

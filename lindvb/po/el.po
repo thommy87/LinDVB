@@ -1811,6 +1811,46 @@ msgstr "Χωρίς σήμα"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "από {time} ({n} λεπτά)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "χρονοδιακόπτης έως {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Ο χρονοδιακόπτης σταματά νωρίτερα· το αρχείο που έχει εγγραφεί μέχρι τώρα διατηρείται."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Διακοπή εγγραφής του «{name}»;"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Διακοπή εγγραφής"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Διακοπή εγγραφής (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Μετάβαση σε αυτό το κανάλι"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Διακοπή αυτής της εγγραφής"
+
 msgid "Live"
 msgstr "Ζωντανά"
 
@@ -5210,3 +5250,28 @@ msgstr "Άλλα κομμάτια υποτίτλων στο buffer"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletext στο buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Εύρεση δεκτών HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Δικτυακοί δέκτες της SiliconDust για κεραία (DVB-T/T2, ATSC) ή καλώδιο (DVB-C). Οι δέκτες τους εμφανίζονται παρακάτω μόλις αποθηκευτούν οι προτιμήσεις και ανοίξουν ξανά."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Δεν έχει προστεθεί HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Κανένα HDHomeRun δεν απάντησε. Προσθέστε το με τη διεύθυνσή του παρακάτω."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Πηγή: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "Το HDHomeRun συντονίζει μόνο του κάθε συχνότητα της λίστας."

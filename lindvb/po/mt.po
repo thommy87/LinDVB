@@ -1811,6 +1811,46 @@ msgstr "L-ebda sinjal"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "minn {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "timer sa {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "It-timer jieqaf qabel; il-fajl irreġistrat s’issa jinżamm."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Twaqqaf ir-reġistrazzjoni ta’ “{name}”?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Waqqaf ir-reġistrazzjoni"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Waqqaf ir-reġistrazzjoni (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Aqleb għal dan l-istazzjon"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Waqqaf din ir-reġistrazzjoni"
+
 msgid "Live"
 msgstr "Dirett"
 
@@ -5210,3 +5250,28 @@ msgstr "Binarji tas-sottotitoli oħra fil-buffer"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletext fil-buffer"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Sib tuners HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Tuners tan-netwerk minn SiliconDust għall-antenna (DVB-T/T2, ATSC) jew il-kejbil (DVB-C). It-tuners tagħhom jidhru hawn taħt ladarba l-preferenzi jiġu ssejvjati u jinfetħu mill-ġdid."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "L-ebda HDHomeRun ma ġie miżjud."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "L-ebda HDHomeRun ma wieġeb. Żidu hawn taħt bl-indirizz tiegħu."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Sors: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "L-HDHomeRun jintona kull frekwenza tal-lista waħdu."

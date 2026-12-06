@@ -241,6 +241,9 @@ paned.lv-paned > separator { background: transparent; min-width: 1px; }
   font-feature-settings: "tnum";
 }
 .rec { color: @lv_rec; font-weight: bold; }
+button.lv-rec-status { padding: 0 6px; min-height: 0; border-radius: 5px; }
+button.lv-rec-status:hover { background: alpha(@lv_rec, 0.12); }
+.lv-rec-row { padding: 4px 6px; border-radius: 6px; }
 .lv-signal { color: @lv_text_dim; }
 
 /* ---------- menus ---------- */
@@ -248,6 +251,13 @@ window.lindvb popover > contents { background: @lv_surface_2; border-radius: 12p
 window.lindvb popover modelbutton:hover, window.lindvb popover modelbutton:selected {
   background: alpha(@lv_accent, 0.18);
 }
+/* radio entries (audio track, subtitles, visualizer): a plain dot in a column
+   of its own, so labels start at the same place whether picked or not */
+window.lindvb popover.menu modelbutton radio {
+  margin-right: 8px; min-width: 16px; min-height: 16px; -gtk-icon-size: 22px;
+  border-color: transparent; background: none; box-shadow: none;
+}
+window.lindvb popover.menu modelbutton radio:not(:checked) { opacity: 0; }
 """
 
 # ---------- dialogs (channel editor, preferences, ...) ----------
@@ -591,6 +601,9 @@ switch:checked {{ background-color: @lv_accent; border-color: @lv_accent; }}
 switch:checked > slider {{ border-color: @lv_accent; }}
 check:checked, check:indeterminate, radio:checked, radio:indeterminate {{
   background-color: @lv_accent; border-color: @lv_accent; color: @lv_on_accent;
+}}
+popover.menu modelbutton radio:checked {{
+  background: none; border-color: transparent; color: inherit;
 }}
 button.suggested-action, button.suggested-action:checked {{
   background-color: @lv_accent; background-image: none; color: @lv_on_accent;

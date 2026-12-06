@@ -1,0 +1,5429 @@
+# LinDVB translation
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "unreadable (the server announces a playlist)"
+msgstr "पढ़ने योग्य नहीं (सर्वर एक प्लेलिस्ट बताता है)"
+
+msgid "none (a plain stream)"
+msgstr "कोई नहीं (सामान्य स्ट्रीम)"
+
+msgid "Picture errors: {n} blocks could not be corrected"
+msgstr "चित्र त्रुटियाँ: {n} ब्लॉक ठीक नहीं किए जा सके"
+
+msgid "Weak reception: only {db} dB margin"
+msgstr "कमज़ोर रिसेप्शन: केवल {db} dB मार्जिन"
+
+msgid "Signal lost"
+msgstr "सिग्नल खो गया"
+
+msgid "The tuner was needed for watching or recording."
+msgstr "ट्यूनर देखने या रिकॉर्डिंग के लिए आवश्यक था।"
+
+msgid "{n} uncorrectable blocks"
+msgstr "{n} अपूरणीय ब्लॉक"
+
+msgid "Lock lost"
+msgstr "लॉक खो गया"
+
+msgid "{n} continuity errors"
+msgstr "{n} निरंतरता त्रुटियाँ"
+
+msgid "PCR jump"
+msgstr "PCR उछाल"
+
+msgid "New table version (0x{tid})"
+msgstr "नया टेबल संस्करण (0x{tid})"
+
+msgid "Loudness jump {lu} LU"
+msgstr "लाउडनेस उछाल {lu} LU"
+
+msgid "Rebuffering"
+msgstr "पुनः बफ़रिंग"
+
+msgid "Internet"
+msgstr "इंटरनेट"
+
+msgid "Channel analysis: {name}"
+msgstr "चैनल विश्लेषण: {name}"
+
+msgid "Measured since {time}"
+msgstr "{time} से मापा गया"
+
+msgid "Delivery"
+msgstr "वितरण"
+
+msgid "Resolution"
+msgstr "रिज़ॉल्यूशन"
+
+msgid "Frame rate"
+msgstr "फ़्रेम दर"
+
+msgid "Video"
+msgstr "वीडियो"
+
+msgid "Audio"
+msgstr "ऑडियो"
+
+msgid "Average bit rate"
+msgstr "औसत बिट दर"
+
+msgid "Peak bit rate"
+msgstr "अधिकतम बिट दर"
+
+msgid "Signal quality"
+msgstr "सिग्नल गुणवत्ता"
+
+msgid "Margin"
+msgstr "मार्जिन"
+
+msgid "Continuity errors"
+msgstr "निरंतरता त्रुटियाँ"
+
+msgid "Loudness"
+msgstr "लाउडनेस"
+
+msgid "Content"
+msgstr "सामग्री"
+
+msgid "Bit rate"
+msgstr "बिट दर"
+
+msgid "Events"
+msgstr "घटनाएँ"
+
+msgid "now {now} · Ø {avg} · peak {max}"
+msgstr "अभी {now} · Ø {avg} · अधिकतम {max}"
+
+msgid "only for the channel on screen"
+msgstr "केवल स्क्रीन पर दिख रहे चैनल के लिए"
+
+msgid "Quality"
+msgstr "गुणवत्ता"
+
+msgid "Ø {avg} · min {min}"
+msgstr "Ø {avg} · न्यूनतम {min}"
+
+msgid "Stream"
+msgstr "स्ट्रीम"
+
+msgid "Download"
+msgstr "डाउनलोड"
+
+msgid "{x}× the stream rate"
+msgstr "स्ट्रीम दर का {x}×"
+
+msgid "Buffer"
+msgstr "बफ़र"
+
+msgid "Timeshift"
+msgstr "टाइमशिफ़्ट"
+
+msgid "yes, played from the timeshift buffer"
+msgstr "हाँ, टाइमशिफ़्ट बफ़र से चलाया गया"
+
+msgid "no, played directly"
+msgstr "नहीं, सीधे चलाया गया"
+
+msgid "Buffer history"
+msgstr "बफ़र इतिहास"
+
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · न्यूनतम {min} %"
+
+msgid "HLS with {n} variants"
+msgstr "{n} वेरिएंट वाला HLS"
+
+msgid "HLS media playlist"
+msgstr "HLS मीडिया प्लेलिस्ट"
+
+msgid "MPEG-DASH"
+msgstr "MPEG-DASH"
+
+msgid "live"
+msgstr "लाइव"
+
+msgid "on demand"
+msgstr "ऑन डिमांड"
+
+msgid "{n} segments of Ø {s} (target {t}) · {c}"
+msgstr "Ø {s} के {n} सेगमेंट (लक्ष्य {t}) · {c}"
+
+msgid "Address"
+msgstr "पता"
+
+msgid "Final address"
+msgstr "अंतिम पता"
+
+msgid "Protocol"
+msgstr "प्रोटोकॉल"
+
+msgid "HTTP status"
+msgstr "HTTP स्थिति"
+
+msgid "Server"
+msgstr "सर्वर"
+
+msgid "Content type"
+msgstr "सामग्री प्रकार"
+
+msgid "Response time"
+msgstr "प्रतिक्रिया समय"
+
+msgid "Download speed"
+msgstr "डाउनलोड गति"
+
+msgid "Playlist"
+msgstr "प्लेलिस्ट"
+
+msgid "Segments"
+msgstr "सेगमेंट"
+
+msgid "Error"
+msgstr "त्रुटि"
+
+msgid "Codecs"
+msgstr "कोडेक"
+
+msgid "Renditions"
+msgstr "रेंडिशन"
+
+msgid "No variant list: the address is a single stream."
+msgstr "कोई वेरिएंट सूची नहीं: पता एक ही स्ट्रीम है।"
+
+msgid "Internet stream"
+msgstr "इंटरनेट स्ट्रीम"
+
+msgid "min {min} · max {max}"
+msgstr "न्यूनतम {min} · अधिकतम {max}"
+
+msgid "C/N needed"
+msgstr "आवश्यक C/N"
+
+msgid "Level"
+msgstr "स्तर"
+
+msgid "Uncorrectable blocks"
+msgstr "अपूरणीय ब्लॉक"
+
+msgid "Lock losses"
+msgstr "लॉक हानियाँ"
+
+msgid "Signal"
+msgstr "सिग्नल"
+
+msgid "Frequency"
+msgstr "आवृत्ति"
+
+msgid "Symbol rate"
+msgstr "सिंबल दर"
+
+msgid "Modulation"
+msgstr "मॉड्यूलेशन"
+
+msgid "Roll-off / pilots"
+msgstr "रोल-ऑफ़ / पायलट"
+
+msgid "Port {n}"
+msgstr "पोर्ट {n}"
+
+msgid "Transponder capacity"
+msgstr "ट्रांसपोंडर क्षमता"
+
+msgid "(theoretical)"
+msgstr "(सैद्धांतिक)"
+
+msgid "Reception"
+msgstr "रिसेप्शन"
+
+msgid "Tuned parameters (from the frontend)"
+msgstr "ट्यून किए गए पैरामीटर (फ़्रंटएंड से)"
+
+msgid "progressive"
+msgstr "प्रोग्रेसिव"
+
+msgid "interlaced"
+msgstr "इंटरलेस्ड"
+
+msgid "mixed"
+msgstr "मिश्रित"
+
+msgid "fields"
+msgstr "फ़ील्ड"
+
+msgid "interlaced capable"
+msgstr "इंटरलेस सक्षम"
+
+msgid "letterbox {pct} % top and bottom"
+msgstr "लेटरबॉक्स ऊपर और नीचे {pct} %"
+
+msgid "pillarbox {pct} % at the sides"
+msgstr "पिलरबॉक्स किनारों पर {pct} %"
+
+msgid "none"
+msgstr "कोई नहीं"
+
+msgid "Codec"
+msgstr "कोडेक"
+
+msgid "Profile / level"
+msgstr "प्रोफ़ाइल / स्तर"
+
+msgid "level {l}"
+msgstr "स्तर {l}"
+
+msgid "tier {t}"
+msgstr "टियर {t}"
+
+msgid "Scan"
+msgstr "स्कैन"
+
+msgid "Aspect ratio"
+msgstr "पक्षानुपात"
+
+msgid "pixel"
+msgstr "पिक्सेल"
+
+msgid "not sent"
+msgstr "नहीं भेजा गया"
+
+msgid "Black bars"
+msgstr "काली पट्टियाँ"
+
+msgid "Film (3:2 pulldown)"
+msgstr "फ़िल्म (3:2 पुलडाउन)"
+
+msgid "yes, repeated fields"
+msgstr "हाँ, दोहराए गए फ़ील्ड"
+
+msgid "no"
+msgstr "नहीं"
+
+msgid "Colour"
+msgstr "रंग"
+
+msgid "Decoder"
+msgstr "डिकोडर"
+
+msgid "Video output"
+msgstr "वीडियो आउटपुट"
+
+msgid "Frames shown / dropped"
+msgstr "दिखाए गए / छोड़े गए फ़्रेम"
+
+msgid "Nominal bit rate"
+msgstr "नाममात्र बिट दर"
+
+msgid "(maximum)"
+msgstr "(अधिकतम)"
+
+msgid "not signalled (variable)"
+msgstr "संकेतित नहीं (परिवर्तनशील)"
+
+msgid "Measured bit rate"
+msgstr "मापी गई बिट दर"
+
+msgid "VBV buffer"
+msgstr "VBV बफ़र"
+
+msgid "Frame sizes"
+msgstr "फ़्रेम आकार"
+
+msgid "GOP length"
+msgstr "GOP लंबाई"
+
+msgid "{n} frames"
+msgstr "{n} फ़्रेम"
+
+msgid "I frame average"
+msgstr "I फ़्रेम औसत"
+
+msgid "P/B frame average"
+msgstr "P/B फ़्रेम औसत"
+
+msgid "Frames measured"
+msgstr "मापे गए फ़्रेम"
+
+msgid "audio description"
+msgstr "ऑडियो विवरण"
+
+msgid "clean audio"
+msgstr "स्पष्ट ऑडियो"
+
+msgid "playing"
+msgstr "चल रहा है"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Format"
+msgstr "प्रारूप"
+
+msgid "Channels"
+msgstr "चैनल"
+
+msgid "Sample rate"
+msgstr "सैंपल दर"
+
+msgid "Nominal"
+msgstr "नाममात्र"
+
+msgid "Measured"
+msgstr "मापा गया"
+
+msgid "Dialnorm"
+msgstr "डायलनॉर्म"
+
+msgid "Notes"
+msgstr "टिप्पणियाँ"
+
+msgid "Audio tracks"
+msgstr "ऑडियो ट्रैक"
+
+msgid "Tracks"
+msgstr "ट्रैक"
+
+msgid "Momentary"
+msgstr "क्षणिक"
+
+msgid "Short term"
+msgstr "अल्पकालिक"
+
+msgid "Integrated"
+msgstr "एकीकृत"
+
+msgid "Loudness range"
+msgstr "लाउडनेस रेंज"
+
+msgid "Sample peak"
+msgstr "सैंपल पीक"
+
+msgid "Loudness jumps"
+msgstr "लाउडनेस उछाल"
+
+msgid "Loudness is measured for the channel on screen only."
+msgstr "लाउडनेस केवल स्क्रीन पर दिख रहे चैनल के लिए मापी जाती है।"
+
+msgid "Loudness (EBU R 128)"
+msgstr "लाउडनेस (EBU R 128)"
+
+msgid "index"
+msgstr "सूचकांक"
+
+msgid "subtitles"
+msgstr "उपशीर्षक"
+
+msgid "info"
+msgstr "जानकारी"
+
+msgid "schedule"
+msgstr "कार्यक्रम सूची"
+
+msgid "subtitles (hard of hearing)"
+msgstr "उपशीर्षक (कम सुनने वालों के लिए)"
+
+msgid "Teletext PID {pid}:"
+msgstr "टेलीटेक्स्ट PID {pid}:"
+
+msgid "DVB subtitles PID {pid}:"
+msgstr "DVB उपशीर्षक PID {pid}:"
+
+msgid "Teletext and subtitles"
+msgstr "टेलीटेक्स्ट और उपशीर्षक"
+
+msgid "No teletext or subtitles in this channel."
+msgstr "इस चैनल में कोई टेलीटेक्स्ट या उपशीर्षक नहीं है।"
+
+msgid "{n} characters of text"
+msgstr "पाठ के {n} अक्षर"
+
+msgid "no text, only commands"
+msgstr "कोई पाठ नहीं, केवल आदेश"
+
+msgid "Closed captions in the video: none so far."
+msgstr "वीडियो में क्लोज़्ड कैप्शन: अभी तक कोई नहीं।"
+
+msgid "Closed captions in the video ({n} frames with caption data):"
+msgstr "वीडियो में क्लोज़्ड कैप्शन (कैप्शन डेटा वाले {n} फ़्रेम):"
+
+msgid "CEA-608 field {field} (CC{a}/CC{b})"
+msgstr "CEA-608 फ़ील्ड {field} (CC{a}/CC{b})"
+
+msgid "CEA-708 service {n}"
+msgstr "CEA-708 सेवा {n}"
+
+msgid "XDS programme data: {size}"
+msgstr "XDS कार्यक्रम डेटा: {size}"
+
+msgid "only padding, no captions"
+msgstr "केवल पैडिंग, कोई कैप्शन नहीं"
+
+msgid "Packets"
+msgstr "पैकेट"
+
+msgid "Sync losses"
+msgstr "सिंक हानियाँ"
+
+msgid "Transport errors"
+msgstr "ट्रांसपोर्ट त्रुटियाँ"
+
+msgid "PCR interval"
+msgstr "PCR अंतराल"
+
+msgid "PCR arrival jitter"
+msgstr "PCR आगमन जिटर"
+
+msgid "PCR jumps"
+msgstr "PCR उछाल"
+
+msgid "PAT / PMT interval"
+msgstr "PAT / PMT अंतराल"
+
+msgid "Null packets"
+msgstr "नल पैकेट"
+
+msgid "PID filter"
+msgstr "PID फ़िल्टर"
+
+msgid "whole transponder"
+msgstr "पूरा ट्रांसपोंडर"
+
+msgid "{n} PIDs"
+msgstr "{n} PID"
+
+msgid "Timeshift buffer"
+msgstr "टाइमशिफ़्ट बफ़र"
+
+msgid "Stream health"
+msgstr "स्ट्रीम स्वास्थ्य"
+
+msgid "Now"
+msgstr "अभी"
+
+msgid "Average"
+msgstr "औसत"
+
+msgid "Peak"
+msgstr "अधिकतम"
+
+msgid "Share of transponder"
+msgstr "ट्रांसपोंडर में हिस्सा"
+
+msgid "Teletext / subtitles / data"
+msgstr "टेलीटेक्स्ट / उपशीर्षक / डेटा"
+
+msgid "Bit rate of the channel"
+msgstr "चैनल की बिट दर"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Encrypted"
+msgstr "एन्क्रिप्टेड"
+
+msgid "Free-to-air"
+msgstr "फ़्री-टू-एयर"
+
+msgid "Scrambled packets"
+msgstr "स्क्रैम्बल्ड पैकेट"
+
+msgid "scrambled"
+msgstr "स्क्रैम्बल्ड"
+
+msgid "free"
+msgstr "मुक्त"
+
+msgid "System"
+msgstr "सिस्टम"
+
+msgid "unknown"
+msgstr "अज्ञात"
+
+msgid "all streams"
+msgstr "सभी स्ट्रीम"
+
+msgid "not received"
+msgstr "प्राप्त नहीं हुआ"
+
+msgid "EMM (CAT): {list}"
+msgstr "EMM (CAT): {list}"
+
+msgid "Encryption"
+msgstr "एन्क्रिप्शन"
+
+msgid "Autostart"
+msgstr "स्वतः प्रारंभ"
+
+msgid "Teletext"
+msgstr "टेलीटेक्स्ट"
+
+msgid "PID {pid} · {n} pages"
+msgstr "PID {pid} · {n} पृष्ठ"
+
+msgid "DVB subtitles"
+msgstr "DVB उपशीर्षक"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Organisation / app"
+msgstr "संगठन / ऐप"
+
+msgid "Control"
+msgstr "नियंत्रण"
+
+msgid "Interactive"
+msgstr "इंटरैक्टिव"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "No programme information"
+msgstr "कोई कार्यक्रम जानकारी नहीं"
+
+msgid "Now & next"
+msgstr "अभी और अगला"
+
+msgid "Tables"
+msgstr "टेबल"
+
+msgid "Table"
+msgstr "टेबल"
+
+msgid "Version"
+msgstr "संस्करण"
+
+msgid "Interval"
+msgstr "अंतराल"
+
+msgid "Count"
+msgstr "संख्या"
+
+msgid "No tables received."
+msgstr "कोई टेबल प्राप्त नहीं हुई।"
+
+msgid "SI / EPG"
+msgstr "SI / EPG"
+
+msgid "free / null"
+msgstr "मुक्त / नल"
+
+msgid "Capacity"
+msgstr "क्षमता"
+
+msgid "Transponder"
+msgstr "ट्रांसपोंडर"
+
+msgid "the player's stream"
+msgstr "प्लेयर की स्ट्रीम"
+
+msgid "a background reception"
+msgstr "पृष्ठभूमि रिसेप्शन"
+
+msgid "no tuner free"
+msgstr "कोई ट्यूनर खाली नहीं"
+
+msgid "the tuner was needed for watching or recording"
+msgstr "ट्यूनर देखने या रिकॉर्डिंग के लिए आवश्यक था"
+
+msgid "reception lost"
+msgstr "रिसेप्शन खो गया"
+
+msgid "Source"
+msgstr "स्रोत"
+
+msgid "Channel"
+msgstr "चैनल"
+
+msgid "Window"
+msgstr "विंडो"
+
+msgid "Import a channel list (dvbv5, VDR, lamedb, M3U, CSV, DVBViewer .ini)"
+msgstr "चैनल सूची आयात करें (dvbv5, VDR, lamedb, M3U, CSV, DVBViewer .ini)"
+
+msgid "Start with this channel (name or number)"
+msgstr "इस चैनल से शुरू करें (नाम या संख्या)"
+
+msgid "{channel} at {time}"
+msgstr "{time} पर {channel}"
+
+msgid "Watch"
+msgstr "देखें"
+
+msgid "Reminder: {title} on {channel} at {time}"
+msgstr "अनुस्मारक: {time} पर {channel} पर {title}"
+
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "पहले सेटिंग्स में एक XMLTV स्रोत जोड़ें (EPG ▸ इंटरनेट EPG)"
+
+msgid "Downloading XMLTV guide…"
+msgstr "XMLTV गाइड डाउनलोड हो रही है…"
+
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: {n} कार्यक्रम लोड हुए, {matched} IPTV चैनल मिलाए गए"
+
+msgid ", {unmatched} without guide (Preferences ▸ EPG ▸ Match IPTV Channels)"
+msgstr ", {unmatched} बिना गाइड के (सेटिंग्स ▸ EPG ▸ IPTV चैनल मिलाएँ)"
+
+msgid "Tvheadend: {n} programmes loaded"
+msgstr "Tvheadend: {n} कार्यक्रम लोड हुए"
+
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {m} रेडियो स्टेशनों के लिए {n} कार्यक्रम"
+
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "सामुदायिक सूची के लिए नए RadioDNS सर्वर: {n} (सेटिंग्स, EPG)"
+
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "{n} RadioDNS सर्वर समुदाय के साथ साझा करें"
+
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "आपका ई-मेल प्रोग्राम {address} के लिए तैयार संदेश के साथ खुलता है। जब आप इसे भेजते हैं, तो सर्वरों की जाँच की जाती है और उन्हें सभी के लिए सामुदायिक सूची में जोड़ा जाता है। LinDVB स्वयं कुछ नहीं भेजता।\n\nई-मेल प्रोग्राम के बिना: पाठ कॉपी करें और उसे विषय \"{subject}\" के साथ उस पते पर भेजें।\n\n{servers}"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Copy text"
+msgstr "पाठ कॉपी करें"
+
+msgid "Open e-mail"
+msgstr "ई-मेल खोलें"
+
+msgid "DVB-I: loading the service list…"
+msgstr "DVB-I: सेवा सूची लोड हो रही है…"
+
+msgid "Search the web"
+msgstr "वेब पर खोजें"
+
+msgid "Number"
+msgstr "संख्या"
+
+msgid "Name A–Z"
+msgstr "नाम A–Z"
+
+msgid "Name Z–A"
+msgstr "नाम Z–A"
+
+msgid "Provider / category"
+msgstr "प्रदाता / श्रेणी"
+
+msgid "Video resolution"
+msgstr "वीडियो रिज़ॉल्यूशन"
+
+msgid "Satellite"
+msgstr "उपग्रह"
+
+msgid "Cable"
+msgstr "केबल"
+
+msgid "Terrestrial"
+msgstr "स्थलीय"
+
+msgid "Internet streams"
+msgstr "इंटरनेट स्ट्रीम"
+
+msgid "Satellite · DiSEqC port {n}"
+msgstr "उपग्रह · DiSEqC पोर्ट {n}"
+
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "LinDVB ये GStreamer तत्व नहीं ढूँढ पा रहा: {elements}। लाइव टीवी या कुछ चैनल शायद न चलें।"
+
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "{package} में ये शामिल होने चाहिए। कृपया इसे बग के रूप में रिपोर्ट करें।"
+
+msgid "Install them with:"
+msgstr "इन्हें इससे इंस्टॉल करें:"
+
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "अपने वितरण से GStreamer प्लगइन base, bad और libav इंस्टॉल करें।"
+
+msgid "GStreamer plugins are missing"
+msgstr "GStreamer प्लगइन गायब हैं"
+
+msgid "Contains code from"
+msgstr "इसमें कोड शामिल है"
+
+msgid "Built with"
+msgstr "इसके साथ बनाया गया"
+
+msgid "Radio station lists"
+msgstr "रेडियो स्टेशन सूचियाँ"
+
+msgid "Transponder lists"
+msgstr "ट्रांसपोंडर सूचियाँ"
+
+msgid "Port 1 (A/A)"
+msgstr "पोर्ट 1 (A/A)"
+
+msgid "Port 2 (B/A)"
+msgstr "पोर्ट 2 (B/A)"
+
+msgid "Port 3 (A/B)"
+msgstr "पोर्ट 3 (A/B)"
+
+msgid "Port 4 (B/B)"
+msgstr "पोर्ट 4 (B/B)"
+
+msgid "None"
+msgstr "कोई नहीं"
+
+msgid "SAT>IP: up to 4 satellites (source 1 to 4)."
+msgstr "SAT>IP: अधिकतम 4 उपग्रह (स्रोत 1 से 4)।"
+
+msgid "Single cable: up to {n} satellite positions."
+msgstr "सिंगल केबल: अधिकतम {n} उपग्रह स्थितियाँ।"
+
+msgid "DiSEqC 1.1 switch: up to 16 satellites (uncommitted and committed)."
+msgstr "DiSEqC 1.1 स्विच: अधिकतम 16 उपग्रह (uncommitted और committed)।"
+
+msgid "DiSEqC 1.1 switch: up to 16 satellites (uncommitted only)."
+msgstr "DiSEqC 1.1 स्विच: अधिकतम 16 उपग्रह (केवल uncommitted)।"
+
+msgid "DiSEqC 1.0 switch: up to 4 satellites. DiSEqC 1.1 (up to 16 satellites) and Unicable (up to 64 positions) are chosen in the tuner settings."
+msgstr "DiSEqC 1.0 स्विच: अधिकतम 4 उपग्रह। DiSEqC 1.1 (अधिकतम 16 उपग्रह) और Unicable (अधिकतम 64 स्थितियाँ) ट्यूनर सेटिंग्स में चुने जाते हैं।"
+
+msgid "Albania"
+msgstr "अल्बानिया"
+
+msgid "Andorra"
+msgstr "अंडोरा"
+
+msgid "Armenia"
+msgstr "आर्मेनिया"
+
+msgid "Austria"
+msgstr "ऑस्ट्रिया"
+
+msgid "Azerbaijan"
+msgstr "अज़रबैजान"
+
+msgid "Belarus"
+msgstr "बेलारूस"
+
+msgid "Belgium"
+msgstr "बेल्जियम"
+
+msgid "Bosnia and Herzegovina"
+msgstr "बोस्निया और हर्ज़ेगोविना"
+
+msgid "Bulgaria"
+msgstr "बुल्गारिया"
+
+msgid "Croatia"
+msgstr "क्रोएशिया"
+
+msgid "Cyprus"
+msgstr "साइप्रस"
+
+msgid "Czechia"
+msgstr "चेकिया"
+
+msgid "Denmark"
+msgstr "डेनमार्क"
+
+msgid "Estonia"
+msgstr "एस्टोनिया"
+
+msgid "Finland"
+msgstr "फ़िनलैंड"
+
+msgid "France"
+msgstr "फ़्रांस"
+
+msgid "Georgia"
+msgstr "जॉर्जिया"
+
+msgid "Germany"
+msgstr "जर्मनी"
+
+msgid "Greece"
+msgstr "यूनान"
+
+msgid "Hungary"
+msgstr "हंगरी"
+
+msgid "Iceland"
+msgstr "आइसलैंड"
+
+msgid "Ireland"
+msgstr "आयरलैंड"
+
+msgid "Italy"
+msgstr "इटली"
+
+msgid "Latvia"
+msgstr "लातविया"
+
+msgid "Liechtenstein"
+msgstr "लिख्टेनश्टाइन"
+
+msgid "Lithuania"
+msgstr "लिथुआनिया"
+
+msgid "Luxembourg"
+msgstr "लक्ज़मबर्ग"
+
+msgid "Malta"
+msgstr "माल्टा"
+
+msgid "Moldova"
+msgstr "मोल्दोवा"
+
+msgid "Monaco"
+msgstr "मोनाको"
+
+msgid "Montenegro"
+msgstr "मोंटेनेग्रो"
+
+msgid "Netherlands"
+msgstr "नीदरलैंड"
+
+msgid "North Macedonia"
+msgstr "उत्तर मैसेडोनिया"
+
+msgid "Norway"
+msgstr "नॉर्वे"
+
+msgid "Poland"
+msgstr "पोलैंड"
+
+msgid "Portugal"
+msgstr "पुर्तगाल"
+
+msgid "Romania"
+msgstr "रोमानिया"
+
+msgid "Russia"
+msgstr "रूस"
+
+msgid "San Marino"
+msgstr "सैन मैरिनो"
+
+msgid "Serbia"
+msgstr "सर्बिया"
+
+msgid "Slovakia"
+msgstr "स्लोवाकिया"
+
+msgid "Slovenia"
+msgstr "स्लोवेनिया"
+
+msgid "Spain"
+msgstr "स्पेन"
+
+msgid "Sweden"
+msgstr "स्वीडन"
+
+msgid "Switzerland"
+msgstr "स्विट्ज़रलैंड"
+
+msgid "Türkiye"
+msgstr "तुर्किये"
+
+msgid "Ukraine"
+msgstr "यूक्रेन"
+
+msgid "United Kingdom"
+msgstr "यूनाइटेड किंगडम"
+
+msgid "Algeria"
+msgstr "अल्जीरिया"
+
+msgid "Bahrain"
+msgstr "बहरीन"
+
+msgid "Egypt"
+msgstr "मिस्र"
+
+msgid "Iran"
+msgstr "ईरान"
+
+msgid "Iraq"
+msgstr "इराक"
+
+msgid "Israel"
+msgstr "इज़राइल"
+
+msgid "Jordan"
+msgstr "जॉर्डन"
+
+msgid "Kuwait"
+msgstr "कुवैत"
+
+msgid "Lebanon"
+msgstr "लेबनान"
+
+msgid "Libya"
+msgstr "लीबिया"
+
+msgid "Morocco"
+msgstr "मोरक्को"
+
+msgid "Oman"
+msgstr "ओमान"
+
+msgid "Palestine, State of"
+msgstr "फ़िलिस्तीन राज्य"
+
+msgid "Qatar"
+msgstr "क़तर"
+
+msgid "Saudi Arabia"
+msgstr "सऊदी अरब"
+
+msgid "Syria"
+msgstr "सीरिया"
+
+msgid "Tunisia"
+msgstr "ट्यूनीशिया"
+
+msgid "United Arab Emirates"
+msgstr "संयुक्त अरब अमीरात"
+
+msgid "Yemen"
+msgstr "यमन"
+
+msgid "Benin"
+msgstr "बेनिन"
+
+msgid "Burkina Faso"
+msgstr "बुर्किना फ़ासो"
+
+msgid "Burundi"
+msgstr "बुरुंडी"
+
+msgid "Cameroon"
+msgstr "कैमरून"
+
+msgid "Cabo Verde"
+msgstr "काबो वर्दे"
+
+msgid "Central African Republic"
+msgstr "मध्य अफ़्रीकी गणराज्य"
+
+msgid "Chad"
+msgstr "चाड"
+
+msgid "Comoros"
+msgstr "कोमोरोस"
+
+msgid "Congo, The Democratic Republic of the"
+msgstr "कांगो लोकतांत्रिक गणराज्य"
+
+msgid "Congo"
+msgstr "कांगो"
+
+msgid "Côte d'Ivoire"
+msgstr "कोत दिव्वार"
+
+msgid "Djibouti"
+msgstr "जिबूती"
+
+msgid "Equatorial Guinea"
+msgstr "इक्वेटोरियल गिनी"
+
+msgid "Eritrea"
+msgstr "इरिट्रिया"
+
+msgid "Eswatini"
+msgstr "एस्वातिनी"
+
+msgid "Ethiopia"
+msgstr "इथियोपिया"
+
+msgid "Gabon"
+msgstr "गैबॉन"
+
+msgid "Gambia"
+msgstr "गाम्बिया"
+
+msgid "Ghana"
+msgstr "घाना"
+
+msgid "Guinea"
+msgstr "गिनी"
+
+msgid "Guinea-Bissau"
+msgstr "गिनी-बिसाऊ"
+
+msgid "Kenya"
+msgstr "केन्या"
+
+msgid "Lesotho"
+msgstr "लेसोथो"
+
+msgid "Liberia"
+msgstr "लाइबेरिया"
+
+msgid "Madagascar"
+msgstr "मेडागास्कर"
+
+msgid "Malawi"
+msgstr "मलावी"
+
+msgid "Mali"
+msgstr "माली"
+
+msgid "Mauritania"
+msgstr "मॉरिटानिया"
+
+msgid "Mauritius"
+msgstr "मॉरीशस"
+
+msgid "Mozambique"
+msgstr "मोज़ाम्बिक"
+
+msgid "Namibia"
+msgstr "नामीबिया"
+
+msgid "Niger"
+msgstr "नाइजर"
+
+msgid "Nigeria"
+msgstr "नाइजीरिया"
+
+msgid "Rwanda"
+msgstr "रवांडा"
+
+msgid "Sao Tome and Principe"
+msgstr "साओ टोमे और प्रिंसिपे"
+
+msgid "Senegal"
+msgstr "सेनेगल"
+
+msgid "Seychelles"
+msgstr "सेशेल्स"
+
+msgid "Sierra Leone"
+msgstr "सिएरा लियोन"
+
+msgid "Somalia"
+msgstr "सोमालिया"
+
+msgid "South Africa"
+msgstr "दक्षिण अफ़्रीका"
+
+msgid "South Sudan"
+msgstr "दक्षिण सूडान"
+
+msgid "Sudan"
+msgstr "सूडान"
+
+msgid "Tanzania"
+msgstr "तंज़ानिया"
+
+msgid "Togo"
+msgstr "टोगो"
+
+msgid "Uganda"
+msgstr "युगांडा"
+
+msgid "Zambia"
+msgstr "ज़ाम्बिया"
+
+msgid "Zimbabwe"
+msgstr "ज़िम्बाब्वे"
+
+msgid "Afghanistan"
+msgstr "अफ़ग़ानिस्तान"
+
+msgid "Bangladesh"
+msgstr "बांग्लादेश"
+
+msgid "Cambodia"
+msgstr "कंबोडिया"
+
+msgid "India"
+msgstr "भारत"
+
+msgid "Indonesia"
+msgstr "इंडोनेशिया"
+
+msgid "Kazakhstan"
+msgstr "कज़ाख़स्तान"
+
+msgid "Kyrgyzstan"
+msgstr "किर्गिज़स्तान"
+
+msgid "Malaysia"
+msgstr "मलेशिया"
+
+msgid "Mongolia"
+msgstr "मंगोलिया"
+
+msgid "Myanmar"
+msgstr "म्यांमार"
+
+msgid "Nepal"
+msgstr "नेपाल"
+
+msgid "Pakistan"
+msgstr "पाकिस्तान"
+
+msgid "Singapore"
+msgstr "सिंगापुर"
+
+msgid "Taiwan"
+msgstr "ताइवान"
+
+msgid "Thailand"
+msgstr "थाईलैंड"
+
+msgid "Tajikistan"
+msgstr "ताजिकिस्तान"
+
+msgid "Turkmenistan"
+msgstr "तुर्कमेनिस्तान"
+
+msgid "Uzbekistan"
+msgstr "उज़्बेकिस्तान"
+
+msgid "Vietnam"
+msgstr "वियतनाम"
+
+msgid "North Korea"
+msgstr "उत्तर कोरिया"
+
+msgid "Brunei Darussalam"
+msgstr "ब्रुनेई दारुस्सलाम"
+
+msgid "Australia"
+msgstr "ऑस्ट्रेलिया"
+
+msgid "New Zealand"
+msgstr "न्यूज़ीलैंड"
+
+msgid "Fiji"
+msgstr "फ़िजी"
+
+msgid "Papua New Guinea"
+msgstr "पापुआ न्यू गिनी"
+
+msgid "Colombia"
+msgstr "कोलंबिया"
+
+msgid "Panama"
+msgstr "पनामा"
+
+msgid "Greenland"
+msgstr "ग्रीनलैंड"
+
+msgid "Broadcast (EIT)"
+msgstr "प्रसारण (EIT)"
+
+msgid "Provider EPG (MediaHighway / Freesat)"
+msgstr "प्रदाता EPG (MediaHighway / Freesat)"
+
+msgid "DVB-I content guide"
+msgstr "DVB-I सामग्री गाइड"
+
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (इंटरनेट रेडियो)"
+
+msgid "XMLTV (internet)"
+msgstr "XMLTV (इंटरनेट)"
+
+msgid "Broadcaster data (internet radio)"
+msgstr "प्रसारक डेटा (इंटरनेट रेडियो)"
+
+msgid "Favourites"
+msgstr "पसंदीदा"
+
+msgid "Internet stream {host}"
+msgstr "इंटरनेट स्ट्रीम {host}"
+
+msgid "the server ended the stream"
+msgstr "सर्वर ने स्ट्रीम समाप्त कर दी"
+
+msgid "{host}: {reason} – connecting again in {s} s"
+msgstr "{host}: {reason} – {s} सेकंड में फिर से कनेक्ट हो रहा है"
+
+msgid "{host}: connected again"
+msgstr "{host}: फिर से कनेक्ट हो गया"
+
+msgid "could not open the stream"
+msgstr "स्ट्रीम नहीं खुल सकी"
+
+msgid "no data for {s} s"
+msgstr "{s} सेकंड से कोई डेटा नहीं"
+
+msgid "no data arrived within {s} s"
+msgstr "{s} सेकंड के भीतर कोई डेटा नहीं आया"
+
+msgid "DiSEqC port {n}"
+msgstr "DiSEqC पोर्ट {n}"
+
+msgid "frame by frame copied"
+msgstr "फ़्रेम दर फ़्रेम कॉपी किया गया"
+
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "ग्राफ़िक्स कार्ड के माध्यम से (gtk4paintablesink, OpenGL)"
+
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "ग्राफ़िक्स कार्ड के माध्यम से वीडियो आउटपुट विफल रहा; चित्र फिर से सामान्य तरीके से दिखाया जा रहा है।"
+
+msgid "service {n}"
+msgstr "सेवा {n}"
+
+msgid "Closed captions ({tag})"
+msgstr "क्लोज़्ड कैप्शन ({tag})"
+
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "इस स्ट्रीम के उपशीर्षक चित्र को रोक रहे थे, इसलिए उन्हें बंद कर दिया गया।"
+
+msgid "Mono"
+msgstr "मोनो"
+
+msgid "Stereo"
+msgstr "स्टीरियो"
+
+msgid "Surround sound 5.1"
+msgstr "सराउंड साउंड 5.1"
+
+msgid "Surround sound 7.1"
+msgstr "सराउंड साउंड 7.1"
+
+msgid "Original language"
+msgstr "मूल भाषा"
+
+msgid "Clear speech"
+msgstr "स्पष्ट वाणी"
+
+msgid "Audio description"
+msgstr "ऑडियो विवरण"
+
+msgid "Subtitles"
+msgstr "उपशीर्षक"
+
+msgid "Sign language"
+msgstr "सांकेतिक भाषा"
+
+msgid "Black and white"
+msgstr "श्वेत-श्याम"
+
+msgid "The list of station lists could not be read."
+msgstr "स्टेशन सूचियों की सूची पढ़ी नहीं जा सकी।"
+
+msgid "MPEG-TS (.ts)"
+msgstr "MPEG-TS (.ts)"
+
+msgid "MPEG-PS (.mpg)"
+msgstr "MPEG-PS (.mpg)"
+
+msgid "Matroska (.mkv)"
+msgstr "Matroska (.mkv)"
+
+msgid "Teletext (TS)"
+msgstr "टेलीटेक्स्ट (TS)"
+
+msgid "Subtitles (TS / MKV)"
+msgstr "उपशीर्षक (TS / MKV)"
+
+msgid "EPG data (TS)"
+msgstr "EPG डेटा (TS)"
+
+msgid "All streams of the channel (TS)"
+msgstr "चैनल की सभी स्ट्रीम (TS)"
+
+msgid "All audio tracks"
+msgstr "सभी ऑडियो ट्रैक"
+
+msgid "Preferred language only"
+msgstr "केवल पसंदीदा भाषा"
+
+msgid "First audio track only"
+msgstr "केवल पहला ऑडियो ट्रैक"
+
+msgid "Record"
+msgstr "रिकॉर्ड करें"
+
+msgid "Tune only"
+msgstr "केवल ट्यून करें"
+
+msgid "Record and tune"
+msgstr "रिकॉर्ड और ट्यून करें"
+
+msgid "Standby"
+msgstr "स्टैंडबाय"
+
+msgid "Hibernate"
+msgstr "हाइबरनेट"
+
+msgid "Power off"
+msgstr "बंद करें"
+
+msgid "Quit LinDVB"
+msgstr "LinDVB से बाहर निकलें"
+
+msgid "Internet streams have no teletext, subtitle or EPG data streams."
+msgstr "इंटरनेट स्ट्रीम में टेलीटेक्स्ट, उपशीर्षक या EPG डेटा स्ट्रीम नहीं होतीं।"
+
+msgid "MP4 keeps one audio track (the preferred language when it is on air)."
+msgstr "MP4 एक ऑडियो ट्रैक रखता है (प्रसारित होने पर पसंदीदा भाषा)।"
+
+msgid "The audio file keeps one track (the preferred language when it is on air)."
+msgstr "ऑडियो फ़ाइल एक ट्रैक रखती है (प्रसारित होने पर पसंदीदा भाषा)।"
+
+msgid "Mo"
+msgstr "सोम"
+
+msgid "Tu"
+msgstr "मंगल"
+
+msgid "We"
+msgstr "बुध"
+
+msgid "Th"
+msgstr "गुरु"
+
+msgid "Fr"
+msgstr "शुक्र"
+
+msgid "Sa"
+msgstr "शनि"
+
+msgid "Su"
+msgstr "रवि"
+
+msgid "Scheduled"
+msgstr "निर्धारित"
+
+msgid "Done"
+msgstr "पूर्ण"
+
+msgid "Channel missing"
+msgstr "चैनल गायब"
+
+msgid "Tuned"
+msgstr "ट्यून किया गया"
+
+msgid "Recording"
+msgstr "रिकॉर्डिंग हो रही है"
+
+msgid "Failed"
+msgstr "विफल"
+
+msgid "Missed"
+msgstr "छूट गया"
+
+msgid "After recording: {action}"
+msgstr "रिकॉर्डिंग के बाद: {action}"
+
+msgid "Argentina"
+msgstr "अर्जेंटीना"
+
+msgid "Åland Islands"
+msgstr "ऑलैंड द्वीप समूह"
+
+msgid "Brazil"
+msgstr "ब्राज़ील"
+
+msgid "Canada"
+msgstr "कनाडा"
+
+msgid "China"
+msgstr "चीन"
+
+msgid "Hong Kong"
+msgstr "हांगकांग"
+
+msgid "South Korea"
+msgstr "दक्षिण कोरिया"
+
+msgid "United States"
+msgstr "संयुक्त राज्य अमेरिका"
+
+msgid "All frequencies, 7/8 MHz (Europe, Africa, Asia)"
+msgstr "सभी आवृत्तियाँ, 7/8 MHz (यूरोप, अफ़्रीका, एशिया)"
+
+msgid "All frequencies, 7 MHz (Australia)"
+msgstr "सभी आवृत्तियाँ, 7 MHz (ऑस्ट्रेलिया)"
+
+msgid "All frequencies, 6 MHz (Americas)"
+msgstr "सभी आवृत्तियाँ, 6 MHz (अमेरिका महाद्वीप)"
+
+msgid "All frequencies, 6 MHz (Taiwan)"
+msgstr "सभी आवृत्तियाँ, 6 MHz (ताइवान)"
+
+msgid "Whole country"
+msgstr "पूरा देश"
+
+msgid "Virtual tuner (vidtv)"
+msgstr "वर्चुअल ट्यूनर (vidtv)"
+
+msgid "Other country (no list)"
+msgstr "अन्य देश (कोई सूची नहीं)"
+
+msgid "Own lists"
+msgstr "अपनी सूचियाँ"
+
+msgid "All frequencies (blind scan)"
+msgstr "सभी आवृत्तियाँ (ब्लाइंड स्कैन)"
+
+msgid "All frequencies, 6 MHz (ISDB-T)"
+msgstr "सभी आवृत्तियाँ, 6 MHz (ISDB-T)"
+
+msgid "All frequencies (ATSC)"
+msgstr "सभी आवृत्तियाँ (ATSC)"
+
+msgid "All frequencies, 8 MHz (DTMB)"
+msgstr "सभी आवृत्तियाँ, 8 MHz (DTMB)"
+
+msgid "little memory"
+msgstr "कम मेमोरी"
+
+msgid "little free disk space"
+msgstr "कम खाली डिस्क स्थान"
+
+msgid "the buffer is on an SD card or eMMC"
+msgstr "बफ़र SD कार्ड या eMMC पर है"
+
+msgid "not enough free memory"
+msgstr "पर्याप्त खाली मेमोरी नहीं"
+
+msgid "the disk is almost full"
+msgstr "डिस्क लगभग भर गई है"
+
+msgid "Timeshift is off for this channel: {reason}"
+msgstr "इस चैनल के लिए टाइमशिफ़्ट बंद है: {reason}"
+
+msgid "Timeshift buffer reduced to {mb} MB: {reason}"
+msgstr "टाइमशिफ़्ट बफ़र {mb} MB तक घटाया गया: {reason}"
+
+msgid "{m} min"
+msgstr "{m} मिनट"
+
+msgid "≈ {sd} SD · {hd} HD · {uhd} UHD"
+msgstr "≈ {sd} SD · {hd} HD · {uhd} UHD"
+
+msgid "Your package manager or software centre keeps this LinDVB up to date (Snap, Flathub, AUR)."
+msgstr "आपका पैकेज मैनेजर या सॉफ़्टवेयर केंद्र इस LinDVB को अद्यतन रखता है (Snap, Flathub, AUR)।"
+
+msgid "This is a development build of the newest code, not a release, so it is not compared with the releases."
+msgstr "यह नवीनतम कोड का डेवलपमेंट बिल्ड है, रिलीज़ नहीं, इसलिए इसकी तुलना रिलीज़ से नहीं की जाती।"
+
+msgid "This LinDVB came from its source code or from a package of your distribution, so it is not compared with the releases."
+msgstr "यह LinDVB इसके स्रोत कोड से या आपके वितरण के पैकेज से आया है, इसलिए इसकी तुलना रिलीज़ से नहीं की जाती।"
+
+msgid "1 minute"
+msgstr "1 मिनट"
+
+msgid "5 minutes"
+msgstr "5 मिनट"
+
+msgid "15 minutes"
+msgstr "15 मिनट"
+
+msgid "hard of hearing"
+msgstr "कम सुनने वालों के लिए"
+
+msgid "Data"
+msgstr "डेटा"
+
+msgid "Carrier"
+msgstr "कैरियर"
+
+msgid "C/N history"
+msgstr "C/N इतिहास"
+
+msgid "Errors"
+msgstr "त्रुटियाँ"
+
+msgid "Good"
+msgstr "अच्छा"
+
+msgid "Fair"
+msgstr "ठीक-ठाक"
+
+msgid "Poor"
+msgstr "कमज़ोर"
+
+msgid "Bad"
+msgstr "ख़राब"
+
+msgid "No signal"
+msgstr "कोई सिग्नल नहीं"
+
+msgid "NO LOCK"
+msgstr "कोई लॉक नहीं"
+
+msgid "(driver value)"
+msgstr "(ड्राइवर मान)"
+
+msgid "since start"
+msgstr "शुरुआत से"
+
+msgid "required"
+msgstr "आवश्यक"
+
+msgid "Quality history"
+msgstr "गुणवत्ता इतिहास"
+
+msgid "horizontal"
+msgstr "क्षैतिज"
+
+msgid "vertical"
+msgstr "ऊर्ध्वाधर"
+
+msgid "left"
+msgstr "बायाँ"
+
+msgid "right"
+msgstr "दायाँ"
+
+msgid "Overview"
+msgstr "अवलोकन"
+
+msgid "Dropped frames"
+msgstr "छोड़े गए फ़्रेम"
+
+msgid "Track"
+msgstr "ट्रैक"
+
+msgid "EIT"
+msgstr "EIT"
+
+msgid "Ø {v}"
+msgstr "Ø {v}"
+
+msgid "Hardware"
+msgstr "हार्डवेयर"
+
+msgid "Software"
+msgstr "सॉफ़्टवेयर"
+
+msgid "{n} tracks"
+msgstr "{n} ट्रैक"
+
+msgid "Loudness (current track): {lufs} · peak {peak} · dialnorm {dn}"
+msgstr "लाउडनेस (वर्तमान ट्रैक): {lufs} · पीक {peak} · डायलनॉर्म {dn}"
+
+msgid "Loudness: only for the channel on screen"
+msgstr "लाउडनेस: केवल स्क्रीन पर दिख रहे चैनल के लिए"
+
+msgid "scrambled packets"
+msgstr "स्क्रैम्बल्ड पैकेट"
+
+msgid "no CA descriptors in the PMT"
+msgstr "PMT में कोई CA डिस्क्रिप्टर नहीं"
+
+msgid "Carrier to noise ratio"
+msgstr "कैरियर-से-शोर अनुपात"
+
+msgid "Signal level"
+msgstr "सिग्नल स्तर"
+
+msgid "Bit error rate (log₁₀)"
+msgstr "बिट त्रुटि दर (log₁₀)"
+
+msgid "Variants"
+msgstr "वेरिएंट"
+
+msgid "Error timeline"
+msgstr "त्रुटि समयरेखा"
+
+msgid "uncorrectable blocks"
+msgstr "अपूरणीय ब्लॉक"
+
+msgid "continuity errors"
+msgstr "निरंतरता त्रुटियाँ"
+
+msgid "lock lost"
+msgstr "लॉक खो गया"
+
+msgid "rebuffering"
+msgstr "पुनः बफ़रिंग"
+
+msgid "loudness jump"
+msgstr "लाउडनेस उछाल"
+
+msgid "table version"
+msgstr "टेबल संस्करण"
+
+msgid "Delivery system"
+msgstr "वितरण प्रणाली"
+
+msgid "Code rate"
+msgstr "कोड दर"
+
+msgid "Roll-off"
+msgstr "रोल-ऑफ़"
+
+msgid "Pilots"
+msgstr "पायलट"
+
+msgid "Guard interval"
+msgstr "गार्ड अंतराल"
+
+msgid "Carriers"
+msgstr "कैरियर"
+
+msgid "Stream / PLP"
+msgstr "स्ट्रीम / PLP"
+
+msgid "Source of the figures"
+msgstr "आँकड़ों का स्रोत"
+
+msgid "Dish alignment aid…"
+msgstr "डिश संरेखण सहायता…"
+
+msgid "Logging and warnings"
+msgstr "लॉगिंग और चेतावनियाँ"
+
+msgid "Log reception (one line a minute, kept 31 days)"
+msgstr "रिसेप्शन लॉग करें (हर मिनट एक पंक्ति, 31 दिन तक रखी जाती है)"
+
+msgid "Warn on screen when the reception gets weak"
+msgstr "रिसेप्शन कमज़ोर होने पर स्क्रीन पर चेतावनी दें"
+
+msgid "Warn below this margin (dB)"
+msgstr "इस मार्जिन से नीचे चेतावनी दें (dB)"
+
+msgid "Reception over the last days"
+msgstr "पिछले दिनों का रिसेप्शन"
+
+msgid "Open log folder"
+msgstr "लॉग फ़ोल्डर खोलें"
+
+msgid "Ø {avg} · peak {max}"
+msgstr "Ø {avg} · पीक {max}"
+
+msgid "Download and stream rate"
+msgstr "डाउनलोड और स्ट्रीम दर"
+
+msgid "stream"
+msgstr "स्ट्रीम"
+
+msgid "No events so far."
+msgstr "अभी तक कोई घटना नहीं।"
+
+msgid "{n} minutes logged for this channel."
+msgstr "इस चैनल के लिए {n} मिनट लॉग किए गए।"
+
+msgid "Nothing logged for this channel yet."
+msgstr "इस चैनल के लिए अभी तक कुछ लॉग नहीं किया गया।"
+
+msgid "needs {db}"
+msgstr "{db} चाहिए"
+
+msgid "relative (driver)"
+msgstr "सापेक्ष (ड्राइवर)"
+
+msgid "post FEC {v}"
+msgstr "FEC के बाद {v}"
+
+msgid "needed for a clean picture"
+msgstr "साफ़ चित्र के लिए आवश्यक"
+
+msgid "DVB API v5 statistics"
+msgstr "DVB API v5 आँकड़े"
+
+msgid "dvbsrc (driver scale)"
+msgstr "dvbsrc (ड्राइवर पैमाना)"
+
+msgid "internet stream"
+msgstr "इंटरनेट स्ट्रीम"
+
+msgid "Transport Stream"
+msgstr "ट्रांसपोर्ट स्ट्रीम"
+
+msgid "Elementary streams and PIDs"
+msgstr "एलिमेंटरी स्ट्रीम और PID"
+
+msgid "This channel only"
+msgstr "केवल यह चैनल"
+
+msgid "Whole stream"
+msgstr "पूरी स्ट्रीम"
+
+msgid "Sort by bit rate"
+msgstr "बिट दर के अनुसार क्रमबद्ध करें"
+
+msgid "Sort by PID"
+msgstr "PID के अनुसार क्रमबद्ध करें"
+
+msgid "PID hex"
+msgstr "PID hex"
+
+msgid "dec"
+msgstr "dec"
+
+msgid "Type"
+msgstr "प्रकार"
+
+msgid "CC errors"
+msgstr "CC त्रुटियाँ"
+
+msgid "Scrambled"
+msgstr "स्क्रैम्बल्ड"
+
+msgid "Last 60 s"
+msgstr "पिछले 60 सेकंड"
+
+msgid "Measure the whole transponder (10 s)"
+msgstr "पूरा ट्रांसपोंडर मापें (10 सेकंड)"
+
+msgid "SI"
+msgstr "SI"
+
+msgid "Null"
+msgstr "नल"
+
+msgid "Other"
+msgstr "अन्य"
+
+msgid "Sum ({n} PIDs): {rate} · {cc} continuity errors"
+msgstr "योग ({n} PID): {rate} · {cc} निरंतरता त्रुटियाँ"
+
+msgid "Measuring…"
+msgstr "माप रहा है…"
+
+msgid "{used} used of {cap} · measured {time}"
+msgstr "{cap} में से {used} उपयोग में · {time} पर मापा गया"
+
+msgid "Only the PIDs of this channel are received. Measure the whole transponder to see the other channels on it."
+msgstr "केवल इस चैनल के PID प्राप्त होते हैं। इस पर अन्य चैनल देखने के लिए पूरा ट्रांसपोंडर मापें।"
+
+msgid "Internet channels have no transponder."
+msgstr "इंटरनेट चैनलों का कोई ट्रांसपोंडर नहीं होता।"
+
+msgid "Video & Audio"
+msgstr "वीडियो और ऑडियो"
+
+msgid "I frame"
+msgstr "I फ़्रेम"
+
+msgid "P frame"
+msgstr "P फ़्रेम"
+
+msgid "B frame"
+msgstr "B फ़्रेम"
+
+msgid "Click a track to listen to it."
+msgstr "सुनने के लिए किसी ट्रैक पर क्लिक करें।"
+
+msgid "picture {ratio}:1"
+msgstr "चित्र {ratio}:1"
+
+msgid "mastering display data"
+msgstr "मास्टरिंग डिस्प्ले डेटा"
+
+msgid "EBU target −23 LUFS"
+msgstr "EBU लक्ष्य −23 LUFS"
+
+msgid "Measured on the decoded sound of the channel on screen, before the equaliser."
+msgstr "स्क्रीन पर दिख रहे चैनल की डिकोड की गई ध्वनि पर, इक्वलाइज़र से पहले मापा गया।"
+
+msgid "{n} loudness jumps of 6 LU or more (programme ↔ advertising)."
+msgstr "6 LU या अधिक के {n} लाउडनेस उछाल (कार्यक्रम ↔ विज्ञापन)।"
+
+msgid "Tables & EPG"
+msgstr "टेबल और EPG"
+
+msgid "SI tables"
+msgstr "SI टेबल"
+
+msgid "Changes"
+msgstr "परिवर्तन"
+
+msgid "Repetition"
+msgstr "पुनरावृत्ति"
+
+msgid "Sections"
+msgstr "सेक्शन"
+
+msgid "Programme guide and clock"
+msgstr "कार्यक्रम गाइड और घड़ी"
+
+msgid "Events in the guide"
+msgstr "गाइड में घटनाएँ"
+
+msgid "Guide reaches"
+msgstr "गाइड यहाँ तक"
+
+msgid "EIT now/next"
+msgstr "EIT अभी/अगला"
+
+msgid "EIT schedule"
+msgstr "EIT कार्यक्रम सूची"
+
+msgid "Clock of the channel"
+msgstr "चैनल की घड़ी"
+
+msgid "Difference to this computer"
+msgstr "इस कंप्यूटर से अंतर"
+
+msgid "Local time offset"
+msgstr "स्थानीय समय ऑफ़सेट"
+
+msgid "Network"
+msgstr "नेटवर्क"
+
+msgid "Provider"
+msgstr "प्रदाता"
+
+msgid "Raw view"
+msgstr "कच्चा दृश्य"
+
+msgid "Hex"
+msgstr "Hex"
+
+msgid "missing"
+msgstr "गायब"
+
+msgid "slow"
+msgstr "धीमा"
+
+msgid "ok"
+msgstr "ठीक"
+
+msgid "(all services)"
+msgstr "(सभी सेवाएँ)"
+
+msgid "(other services)"
+msgstr "(अन्य सेवाएँ)"
+
+msgid "seen {s} s ago"
+msgstr "{s} सेकंड पहले देखा गया"
+
+msgid "not seen"
+msgstr "नहीं देखा गया"
+
+msgid "{n} sections"
+msgstr "{n} सेक्शन"
+
+msgid "timers may start early or late"
+msgstr "टाइमर जल्दी या देर से शुरू हो सकते हैं"
+
+msgid "no TDT/TOT"
+msgstr "कोई TDT/TOT नहीं"
+
+msgid "SDT free_CA_mode"
+msgstr "SDT free_CA_mode"
+
+msgid "Descrambling"
+msgstr "डिस्क्रैम्बलिंग"
+
+msgid "Descrambler state"
+msgstr "डिस्क्रैम्बलर स्थिति"
+
+msgid "Conditional access systems"
+msgstr "सशर्त पहुँच प्रणालियाँ"
+
+msgid "CA system ID"
+msgstr "CA सिस्टम ID"
+
+msgid "ECM PID"
+msgstr "ECM PID"
+
+msgid "For"
+msgstr "के लिए"
+
+msgid "ECM rate"
+msgstr "ECM दर"
+
+msgid "Scrambling per stream"
+msgstr "प्रति स्ट्रीम स्क्रैम्बलिंग"
+
+msgid "Key changes"
+msgstr "कुंजी परिवर्तन"
+
+msgid "Crypto period"
+msgstr "क्रिप्टो अवधि"
+
+msgid "A key change is the switch between the even and the odd control word; the crypto period is the time between two of them."
+msgstr "कुंजी परिवर्तन सम (even) और विषम (odd) कंट्रोल वर्ड के बीच का बदलाव है; क्रिप्टो अवधि उनमें से दो के बीच का समय है।"
+
+msgid "This channel is encrypted. LinDVB descrambles it only with your own subscription card (softcam or CI module)."
+msgstr "यह चैनल एन्क्रिप्टेड है। LinDVB इसे केवल आपके अपने सदस्यता कार्ड (सॉफ़्टकैम या CI मॉड्यूल) से डिस्क्रैम्बल करता है।"
+
+msgid "No conditional access in the PMT and no scrambled packets."
+msgstr "PMT में कोई सशर्त पहुँच नहीं और कोई स्क्रैम्बल्ड पैकेट नहीं।"
+
+msgid "No CAT with EMM streams received."
+msgstr "EMM स्ट्रीम वाला कोई CAT प्राप्त नहीं हुआ।"
+
+msgid "Applications (AIT)"
+msgstr "एप्लिकेशन (AIT)"
+
+msgid "Profile"
+msgstr "प्रोफ़ाइल"
+
+msgid "Data carousels (DSM-CC)"
+msgstr "डेटा कैरोसेल (DSM-CC)"
+
+msgid "Component tag"
+msgstr "कंपोनेंट टैग"
+
+msgid "AIT version {v} on PID {pid}"
+msgstr "PID {pid} पर AIT संस्करण {v}"
+
+msgid "test application"
+msgstr "परीक्षण एप्लिकेशन"
+
+msgid "The channel announces an AIT on PID {pid}; it has not arrived yet."
+msgstr "चैनल PID {pid} पर एक AIT की घोषणा करता है; यह अभी तक नहीं आया है।"
+
+msgid "This channel has no HbbTV application."
+msgstr "इस चैनल में कोई HbbTV एप्लिकेशन नहीं है।"
+
+msgid "No object carousel in this channel."
+msgstr "इस चैनल में कोई ऑब्जेक्ट कैरोसेल नहीं है।"
+
+msgid "Channel Analysis – {name}"
+msgstr "चैनल विश्लेषण – {name}"
+
+msgid "Freeze the measurement"
+msgstr "माप रोकें"
+
+msgid "Copy report as text"
+msgstr "रिपोर्ट को पाठ के रूप में कॉपी करें"
+
+msgid "Save report as text…"
+msgstr "रिपोर्ट को पाठ के रूप में सहेजें…"
+
+msgid "Save report as JSON…"
+msgstr "रिपोर्ट को JSON के रूप में सहेजें…"
+
+msgid "Save history as CSV…"
+msgstr "इतिहास को CSV के रूप में सहेजें…"
+
+msgid "Save window as picture…"
+msgstr "विंडो को चित्र के रूप में सहेजें…"
+
+msgid "Save 30 s of the stream…"
+msgstr "स्ट्रीम के 30 सेकंड सहेजें…"
+
+msgid "Export"
+msgstr "निर्यात करें"
+
+msgid "Compare with another channel…"
+msgstr "किसी अन्य चैनल से तुलना करें…"
+
+msgid "Analyse another channel…"
+msgstr "किसी अन्य चैनल का विश्लेषण करें…"
+
+msgid "Window: {w}"
+msgstr "विंडो: {w}"
+
+msgid "Follow the channel on screen"
+msgstr "स्क्रीन पर दिख रहे चैनल का अनुसरण करें"
+
+msgid "Watch this channel"
+msgstr "यह चैनल देखें"
+
+msgid "Try again"
+msgstr "फिर से प्रयास करें"
+
+msgid "Copy as text"
+msgstr "पाठ के रूप में कॉपी करें"
+
+msgid "Export report…"
+msgstr "रिपोर्ट निर्यात करें…"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Channel Analysis · {name}"
+msgstr "चैनल विश्लेषण · {name}"
+
+msgid "Live · measuring for {t}"
+msgstr "लाइव · {t} से माप रहा है"
+
+msgid "Paused"
+msgstr "रुका हुआ"
+
+msgid "No tuner is free for this channel. Watch it, or try again when a tuner is free."
+msgstr "इस चैनल के लिए कोई ट्यूनर खाली नहीं है। इसे देखें, या ट्यूनर खाली होने पर फिर से प्रयास करें।"
+
+msgid "The tuner of this channel was switched to another channel."
+msgstr "इस चैनल का ट्यूनर किसी अन्य चैनल पर बदल दिया गया।"
+
+msgid "Measured in the background on a tuner of its own; picture, sound and loudness are only measured for the channel on screen."
+msgstr "पृष्ठभूमि में अपने ही ट्यूनर पर मापा गया; चित्र, ध्वनि और लाउडनेस केवल स्क्रीन पर दिख रहे चैनल के लिए मापे जाते हैं।"
+
+msgid "This internet channel is fetched in the background without decoding it; watch it for picture, sound and buffer figures."
+msgstr "यह इंटरनेट चैनल पृष्ठभूमि में बिना डिकोड किए लाया जाता है; चित्र, ध्वनि और बफ़र आँकड़ों के लिए इसे देखें।"
+
+msgid "Source: SAT>IP server {host}"
+msgstr "स्रोत: SAT>IP सर्वर {host}"
+
+msgid "SAT>IP signal report (RTCP)"
+msgstr "SAT>IP सिग्नल रिपोर्ट (RTCP)"
+
+msgid "Source: DVB adapter {a}, frontend {f}"
+msgstr "स्रोत: DVB एडेप्टर {a}, फ़्रंटएंड {f}"
+
+msgid "dvbsrc statistics"
+msgstr "dvbsrc आँकड़े"
+
+msgid "Source: the player's stream"
+msgstr "स्रोत: प्लेयर की स्ट्रीम"
+
+msgid "Source: background download"
+msgstr "स्रोत: पृष्ठभूमि डाउनलोड"
+
+msgid "Source: none"
+msgstr "स्रोत: कोई नहीं"
+
+msgid "updated every second"
+msgstr "हर सेकंड अद्यतन"
+
+msgid "Saved {path}"
+msgstr "{path} सहेजा गया"
+
+msgid "Nothing to save: the channel is not received."
+msgstr "सहेजने के लिए कुछ नहीं: चैनल प्राप्त नहीं हो रहा।"
+
+msgid "Recording the next 30 seconds…"
+msgstr "अगले 30 सेकंड रिकॉर्ड हो रहे हैं…"
+
+msgid "Choose a channel"
+msgstr "एक चैनल चुनें"
+
+msgid "Channel name"
+msgstr "चैनल का नाम"
+
+msgid "Compare channels"
+msgstr "चैनलों की तुलना करें"
+
+msgid "Compare {name} with"
+msgstr "{name} की तुलना इससे करें"
+
+msgid "Comparison"
+msgstr "तुलना"
+
+msgid "Figures over the time window of each analysis; picture and loudness only for the channel on screen."
+msgstr "प्रत्येक विश्लेषण की समय-अवधि के आँकड़े; चित्र और लाउडनेस केवल स्क्रीन पर दिख रहे चैनल के लिए।"
+
+msgid "Dish alignment aid"
+msgstr "डिश संरेखण सहायता"
+
+msgid "Tone"
+msgstr "टोन"
+
+msgid "Reset best value"
+msgstr "सर्वश्रेष्ठ मान रीसेट करें"
+
+msgid "Close (Esc)"
+msgstr "बंद करें (Esc)"
+
+msgid "Turn the dish slowly; the tone gets higher with a better signal."
+msgstr "डिश को धीरे-धीरे घुमाएँ; बेहतर सिग्नल के साथ टोन ऊँची होती जाती है।"
+
+msgid "margin"
+msgstr "मार्जिन"
+
+msgid "% quality"
+msgstr "% गुणवत्ता"
+
+msgid "Best so far: {v}"
+msgstr "अब तक का सर्वश्रेष्ठ: {v}"
+
+msgid "The module was removed or reset."
+msgstr "मॉड्यूल हटा दिया गया या रीसेट किया गया।"
+
+msgid "CAM Menu"
+msgstr "CAM मेनू"
+
+msgid "OK"
+msgstr "ठीक है"
+
+msgid "Open CAM Menu"
+msgstr "CAM मेनू खोलें"
+
+msgid "Select"
+msgstr "चुनें"
+
+msgid "Back"
+msgstr "वापस"
+
+msgid "Close Menu"
+msgstr "मेनू बंद करें"
+
+msgid "Device: {path} – {state}"
+msgstr "डिवाइस: {path} – {state}"
+
+msgid "Open the CAM menu to see the module's settings, smart card information and parental control."
+msgstr "मॉड्यूल की सेटिंग्स, स्मार्ट कार्ड जानकारी और अभिभावकीय नियंत्रण देखने के लिए CAM मेनू खोलें।"
+
+msgid "The module has not finished starting yet."
+msgstr "मॉड्यूल अभी तक शुरू होना पूरा नहीं हुआ है।"
+
+msgid "Automatic (graphics card when possible)"
+msgstr "स्वचालित (संभव होने पर ग्राफ़िक्स कार्ड)"
+
+msgid "V4L2 (ARM boards)"
+msgstr "V4L2 (ARM बोर्ड)"
+
+msgid "Software (processor)"
+msgstr "सॉफ़्टवेयर (प्रोसेसर)"
+
+msgid "Graphics card decoders found: {list}"
+msgstr "मिले ग्राफ़िक्स कार्ड डिकोडर: {list}"
+
+msgid "Switched off after an error: {list}"
+msgstr "त्रुटि के बाद बंद किए गए: {list}"
+
+msgid "Decoding now: {decoder}"
+msgstr "अभी डिकोड हो रहा है: {decoder}"
+
+msgid "LinDVB blue (default)"
+msgstr "LinDVB नीला (डिफ़ॉल्ट)"
+
+msgid "System accent colour"
+msgstr "सिस्टम एक्सेंट रंग"
+
+msgid "Custom colour"
+msgstr "कस्टम रंग"
+
+msgid "Language of the interface"
+msgstr "इंटरफ़ेस की भाषा"
+
+msgid "As broadcast"
+msgstr "जैसा प्रसारित"
+
+msgid "Preferences"
+msgstr "सेटिंग्स"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Choose a folder"
+msgstr "एक फ़ोल्डर चुनें"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Appearance"
+msgstr "दिखावट"
+
+msgid "Takes effect when LinDVB is started again."
+msgstr "LinDVB दोबारा शुरू होने पर लागू होगा।"
+
+msgid "Colour scheme"
+msgstr "रंग योजना"
+
+msgid "Dark"
+msgstr "गहरा"
+
+msgid "Light"
+msgstr "हल्का"
+
+msgid "Same as the system"
+msgstr "सिस्टम के समान"
+
+msgid "The picture always keeps its dark frame."
+msgstr "चित्र हमेशा अपना गहरा फ़्रेम रखता है।"
+
+msgid "OSD colours"
+msgstr "OSD रंग"
+
+msgid "Like the colour scheme"
+msgstr "रंग योजना के समान"
+
+msgid "The programme info and the channel number over the picture."
+msgstr "चित्र के ऊपर कार्यक्रम जानकारी और चैनल संख्या।"
+
+msgid "Accent colour"
+msgstr "एक्सेंट रंग"
+
+msgid "Used for highlights, selections and buttons in every window."
+msgstr "हर विंडो में हाइलाइट, चयन और बटनों के लिए उपयोग होता है।"
+
+msgid "Updates"
+msgstr "अपडेट"
+
+msgid "Look for new versions"
+msgstr "नए संस्करण खोजें"
+
+msgid "Once a day LinDVB asks GitHub for the latest release and shows a notice in the status bar when there is a newer one. Takes effect when you click Save."
+msgstr "दिन में एक बार LinDVB GitHub से नवीनतम रिलीज़ के बारे में पूछता है और नया संस्करण होने पर स्टेटस बार में सूचना दिखाता है। सहेजें पर क्लिक करने पर लागू होता है।"
+
+msgid "OSD and Visualisations"
+msgstr "OSD और विज़ुअलाइज़ेशन"
+
+msgid "On-screen display"
+msgstr "ऑन-स्क्रीन डिस्प्ले"
+
+msgid "OSD display time (s)"
+msgstr "OSD प्रदर्शन समय (सेकंड)"
+
+msgid "OSD size (%)"
+msgstr "OSD आकार (%)"
+
+msgid "The programme info over the picture and the channel number."
+msgstr "चित्र के ऊपर कार्यक्रम जानकारी और चैनल संख्या।"
+
+msgid "Overlay"
+msgstr "ओवरले"
+
+msgid "What is shown over the radio visualisation while a radio channel or an audio file plays. Song details come from the RadioText of DVB radio, the stream title of internet radio and the tags of audio files."
+msgstr "रेडियो चैनल या ऑडियो फ़ाइल चलते समय रेडियो विज़ुअलाइज़ेशन के ऊपर क्या दिखाया जाता है। गीत का विवरण DVB रेडियो के RadioText, इंटरनेट रेडियो के स्ट्रीम शीर्षक और ऑडियो फ़ाइलों के टैग से आता है।"
+
+msgid "Station logo tile"
+msgstr "स्टेशन लोगो टाइल"
+
+msgid "The channel's logo, or a tile with the station name when there is none."
+msgstr "चैनल का लोगो, या लोगो न होने पर स्टेशन के नाम वाली टाइल।"
+
+msgid "Album cover"
+msgstr "एल्बम कवर"
+
+msgid "The cover of the song on air, from the file or looked up online."
+msgstr "प्रसारित गीत का कवर, फ़ाइल से या ऑनलाइन खोजा गया।"
+
+msgid "Song information"
+msgstr "गीत की जानकारी"
+
+msgid "Artist, album and year, track and title. Without song details the station and the programme on air are shown."
+msgstr "कलाकार, एल्बम और वर्ष, ट्रैक और शीर्षक। गीत विवरण के बिना स्टेशन और प्रसारित कार्यक्रम दिखाए जाते हैं।"
+
+msgid "Clock in the top right corner"
+msgstr "ऊपरी दाएँ कोने में घड़ी"
+
+msgid "Sources"
+msgstr "स्रोत"
+
+msgid "Look up covers online"
+msgstr "कवर ऑनलाइन खोजें"
+
+msgid "Sends artist and title of the song on air to the iTunes Search API to find the album, year and cover."
+msgstr "एल्बम, वर्ष और कवर खोजने के लिए प्रसारित गीत के कलाकार और शीर्षक को iTunes Search API पर भेजता है।"
+
+msgid "Station logo folder"
+msgstr "स्टेशन लोगो फ़ोल्डर"
+
+msgid "Image files (PNG, SVG, JPG) named after the channel, e.g. \"Bayern 3.png\", or a picon set as Enigma2, Kodi and VDR use it (named by service reference or by SNP name). They are shown in the channel list too. LinDVB ships no logos, because they belong to the broadcasters. Empty: {v0}"
+msgstr "चैनल के नाम वाली छवि फ़ाइलें (PNG, SVG, JPG), जैसे \"Bayern 3.png\", या Enigma2, Kodi और VDR द्वारा उपयोग किया जाने वाला picon सेट (सर्विस रेफ़रेंस या SNP नाम से नामित)। ये चैनल सूची में भी दिखाए जाते हैं। LinDVB कोई लोगो साथ नहीं देता, क्योंकि वे प्रसारकों के हैं। खाली: {v0}"
+
+msgid "Picons for my channels"
+msgstr "मेरे चैनलों के लिए picons"
+
+msgid "Download Logos"
+msgstr "लोगो डाउनलोड करें"
+
+msgid "Fetches only the logos of the channels in your list from the picons project (github.com/picons/picons) into the logo folder. Channels that already have a logo there are left alone."
+msgstr "picons परियोजना (github.com/picons/picons) से केवल आपकी सूची के चैनलों के लोगो लोगो फ़ोल्डर में लाता है। जिन चैनलों का लोगो वहाँ पहले से है, उन्हें छोड़ दिया जाता है।"
+
+msgid "Visualisations"
+msgstr "विज़ुअलाइज़ेशन"
+
+msgid "Playback"
+msgstr "प्लेबैक"
+
+msgid "Video decoding"
+msgstr "वीडियो डिकोडिंग"
+
+msgid "Deinterlace video"
+msgstr "वीडियो डीइंटरलेस करें"
+
+msgid "Interlaced TV pictures (most SD and 1080i channels). Done on the graphics card when VA-API decodes, else by the processor."
+msgstr "इंटरलेस्ड टीवी चित्र (अधिकांश SD और 1080i चैनल)। VA-API डिकोड करने पर ग्राफ़िक्स कार्ड पर, अन्यथा प्रोसेसर द्वारा किया जाता है।"
+
+msgid "Preferred audio format"
+msgstr "पसंदीदा ऑडियो प्रारूप"
+
+msgid "Dolby Digital (AC-3)"
+msgstr "Dolby Digital (AC-3)"
+
+msgid "Dolby Digital Plus (E-AC-3)"
+msgstr "Dolby Digital Plus (E-AC-3)"
+
+msgid "Stereo (MPEG / AAC)"
+msgstr "स्टीरियो (MPEG / AAC)"
+
+msgid "When a channel or file has this sound in the same language, it plays first."
+msgstr "जब किसी चैनल या फ़ाइल में उसी भाषा में यह ध्वनि हो, तो यह पहले चलती है।"
+
+msgid "Preferred audio language"
+msgstr "पसंदीदा ऑडियो भाषा"
+
+msgid "A channel or file starts with the sound in this language when it has one (not the original sound of a film or series in another language)."
+msgstr "कोई चैनल या फ़ाइल इस भाषा की ध्वनि के साथ शुरू होती है जब उसमें वह उपलब्ध हो (किसी अन्य भाषा की फ़िल्म या धारावाहिक की मूल ध्वनि नहीं)।"
+
+msgid "Start with audio description"
+msgstr "ऑडियो विवरण के साथ शुरू करें"
+
+msgid "Off: the audio description for blind and visually impaired viewers only plays when it is chosen in the audio menu."
+msgstr "बंद: दृष्टिहीन और दृष्टिबाधित दर्शकों के लिए ऑडियो विवरण केवल तब चलता है जब उसे ऑडियो मेनू में चुना जाए।"
+
+msgid "No screen saver during playback"
+msgstr "प्लेबैक के दौरान कोई स्क्रीन सेवर नहीं"
+
+msgid "Keeps the screen on while TV, radio or a file plays."
+msgstr "टीवी, रेडियो या फ़ाइल चलते समय स्क्रीन चालू रखता है।"
+
+msgid "Screenshot folder"
+msgstr "स्क्रीनशॉट फ़ोल्डर"
+
+msgid "Audio passthrough"
+msgstr "ऑडियो पासथ्रू"
+
+msgid "Font"
+msgstr "फ़ॉन्ट"
+
+msgid "Teletext subtitles and the text subtitles of files and streams."
+msgstr "टेलीटेक्स्ट उपशीर्षक और फ़ाइलों व स्ट्रीम के पाठ उपशीर्षक।"
+
+msgid "Size (%)"
+msgstr "आकार (%)"
+
+msgid "Subtitles drawn as pictures (DVB subtitles) keep the size the channel sends."
+msgstr "चित्रों के रूप में बनाए गए उपशीर्षक (DVB उपशीर्षक) चैनल द्वारा भेजा गया आकार रखते हैं।"
+
+msgid "Timeshift for internet channels"
+msgstr "इंटरनेट चैनलों के लिए टाइमशिफ़्ट"
+
+msgid "Internet TV and radio channels go through the timeshift buffer like a tuner's: pause, jump back and keep the buffer as a recording. Radio stations keep their song titles."
+msgstr "इंटरनेट टीवी और रेडियो चैनल ट्यूनर की तरह टाइमशिफ़्ट बफ़र से होकर जाते हैं: रोकें, पीछे जाएँ और बफ़र को रिकॉर्डिंग के रूप में रखें। रेडियो स्टेशन अपने गीत शीर्षक बनाए रखते हैं।"
+
+msgid "Quality of HLS / DASH streams"
+msgstr "HLS / DASH स्ट्रीम की गुणवत्ता"
+
+msgid "Automatic (follows the connection)"
+msgstr "स्वचालित (कनेक्शन के अनुसार)"
+
+msgid "Always the best"
+msgstr "हमेशा सर्वश्रेष्ठ"
+
+msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
+msgstr "कनेक्शन धीमा होने पर स्वचालित कम गुणवत्ता पर चला जाता है; बफ़र वही रखता है जो आ चुका है। हमेशा सर्वश्रेष्ठ हर समय एक जैसा दिखता है, लेकिन धीमे कनेक्शन पर रुककर प्रतीक्षा करता है।"
+
+msgid "Subtitles of HLS channels in the buffer"
+msgstr "बफ़र में HLS चैनलों के उपशीर्षक"
+
+msgid "The WebVTT subtitles of an HLS channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "HLS चैनल के WebVTT उपशीर्षक भी टाइमशिफ़्ट बफ़र में जाते हैं, ताकि उपशीर्षक चालू होने पर भी चैनल का टाइमशिफ़्ट बना रहे। बंद: उपशीर्षक चालू रहने तक चैनल बिना टाइमशिफ़्ट के चलता है।"
+
+msgid "Reconnect internet streams"
+msgstr "इंटरनेट स्ट्रीम फिर से कनेक्ट करें"
+
+msgid "When the connection of an internet or Tvheadend channel breaks, it is opened again after a few seconds, for up to three minutes."
+msgstr "जब किसी इंटरनेट या Tvheadend चैनल का कनेक्शन टूटता है, तो कुछ सेकंड बाद उसे फिर से खोला जाता है, अधिकतम तीन मिनट तक।"
+
+msgid "Tuners"
+msgstr "ट्यूनर"
+
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "LinDVB एक साथ कई ट्यूनरों पर रिकॉर्ड करता और चलाता है और सबसे उच्च प्राथमिकता वाले ट्यूनरों का पहले उपयोग करता है। एक ट्रांसपोंडर के चैनल एक ट्यूनर साझा करते हैं।"
+
+msgid "Only the tuners connected now are listed; the settings of others are kept under “Not connected”."
+msgstr "केवल अभी कनेक्टेड ट्यूनर सूचीबद्ध हैं; अन्य की सेटिंग्स “कनेक्टेड नहीं” के अंतर्गत रखी जाती हैं।"
+
+msgid "Capture whole transponder"
+msgstr "पूरा ट्रांसपोंडर कैप्चर करें"
+
+msgid "Receives everything the transponder sends instead of only the channel's own streams. It costs more bandwidth on USB tuners, but plays and records all audio tracks even when the channel list knows only one. Applies to live TV and recordings."
+msgstr "केवल चैनल की अपनी स्ट्रीम के बजाय ट्रांसपोंडर द्वारा भेजी गई हर चीज़ प्राप्त करता है। USB ट्यूनरों पर इसमें अधिक बैंडविड्थ लगती है, लेकिन यह सभी ऑडियो ट्रैक चलाता और रिकॉर्ड करता है, भले ही चैनल सूची केवल एक को जानती हो। लाइव टीवी और रिकॉर्डिंग पर लागू होता है।"
+
+msgid "Channel Search…"
+msgstr "चैनल खोज…"
+
+msgid "Channel search"
+msgstr "चैनल खोज"
+
+msgid "Search the antenna, cable or satellite for channels (Shift+Ctrl+S)."
+msgstr "एंटीना, केबल या उपग्रह पर चैनल खोजें (Shift+Ctrl+S)।"
+
+msgid "Add Channels…"
+msgstr "चैनल जोड़ें…"
+
+msgid "Add channels"
+msgstr "चैनल जोड़ें"
+
+msgid "Tune a single frequency by hand and compare its channels with the channel list: add new ones, update changed ones, remove old ones."
+msgstr "एक आवृत्ति हाथ से ट्यून करें और उसके चैनलों की तुलना चैनल सूची से करें: नए जोड़ें, बदले हुए अपडेट करें, पुराने हटाएँ।"
+
+msgid "Channel Editor / Favourites"
+msgstr "चैनल संपादक / पसंदीदा"
+
+msgid "Channel editor"
+msgstr "चैनल संपादक"
+
+msgid "Rename, sort, delete and add channels and mark favourites (Shift+Ctrl+E)."
+msgstr "चैनलों का नाम बदलें, क्रमबद्ध करें, हटाएँ, जोड़ें और पसंदीदा चिह्नित करें (Shift+Ctrl+E)।"
+
+msgid "Favourites Lists…"
+msgstr "पसंदीदा सूचियाँ…"
+
+msgid "Favourites lists"
+msgstr "पसंदीदा सूचियाँ"
+
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "अपनी पसंदीदा सूचियाँ बनाएँ, नाम बदलें, हटाएँ और क्रम बदलें।"
+
+msgid "At start"
+msgstr "शुरुआत में"
+
+msgid "HbbTV"
+msgstr "HbbTV"
+
+msgid "Interactive services (HbbTV)"
+msgstr "इंटरैक्टिव सेवाएँ (HbbTV)"
+
+msgid "Media libraries, teletext successors and more behind the red button (F5)."
+msgstr "लाल बटन (F5) के पीछे मीडिया लाइब्रेरी, टेलीटेक्स्ट के उत्तराधिकारी और बहुत कुछ।"
+
+msgid "Start automatically"
+msgstr "स्वचालित रूप से शुरू करें"
+
+msgid "Off: an application starts only with the red button. Channels' applications send usage data to the broadcaster."
+msgstr "बंद: एप्लिकेशन केवल लाल बटन से शुरू होता है। चैनलों के एप्लिकेशन उपयोग डेटा प्रसारक को भेजते हैं।"
+
+msgid "Subtitles in media libraries"
+msgstr "मीडिया लाइब्रेरी में उपशीर्षक"
+
+msgid "Applications show subtitles in their videos from the start."
+msgstr "एप्लिकेशन अपने वीडियो में शुरुआत से उपशीर्षक दिखाते हैं।"
+
+msgid "Audio description in media libraries"
+msgstr "मीडिया लाइब्रेरी में ऑडियो विवरण"
+
+msgid "Applications prefer the soundtrack that describes the picture."
+msgstr "एप्लिकेशन उस साउंडट्रैक को प्राथमिकता देते हैं जो चित्र का वर्णन करता है।"
+
+msgid "Teletext from the interactive service"
+msgstr "इंटरैक्टिव सेवा से टेलीटेक्स्ट"
+
+msgid "The TXT button opens the channel's HbbTV teletext where there is one."
+msgstr "TXT बटन चैनल का HbbTV टेलीटेक्स्ट खोलता है, जहाँ वह उपलब्ध हो।"
+
+msgid "Country"
+msgstr "देश"
+
+msgid "Applications use it for youth protection and regional offers. It applies to satellite, cable, antenna and IPTV channels; a DVB-I channel uses the country of its list."
+msgstr "एप्लिकेशन इसका उपयोग युवा सुरक्षा और क्षेत्रीय ऑफ़र के लिए करते हैं। यह उपग्रह, केबल, एंटीना और IPTV चैनलों पर लागू होता है; DVB-I चैनल अपनी सूची के देश का उपयोग करता है।"
+
+msgid "Youth protection"
+msgstr "युवा सुरक्षा"
+
+msgid "Off"
+msgstr "बंद"
+
+msgid "Viewers from {age} years"
+msgstr "{age} वर्ष से अधिक के दर्शक"
+
+msgid "Applications and their videos rated above this age need the PIN."
+msgstr "इस आयु से ऊपर रेटेड एप्लिकेशन और उनके वीडियो के लिए PIN आवश्यक है।"
+
+msgid "Current PIN"
+msgstr "वर्तमान PIN"
+
+msgid "Needed to change the youth protection or the PIN."
+msgstr "युवा सुरक्षा या PIN बदलने के लिए आवश्यक।"
+
+msgid "New PIN"
+msgstr "नया PIN"
+
+msgid "Leave empty to keep the current PIN."
+msgstr "वर्तमान PIN रखने के लिए खाली छोड़ें।"
+
+msgid "Companion screens on the network"
+msgstr "नेटवर्क पर साथी स्क्रीन"
+
+msgid "Phones and tablets in your network can find LinDVB, talk to applications and follow the picture in sync, and ask to start applications. Off: nothing listens on the network."
+msgstr "आपके नेटवर्क के फ़ोन और टैबलेट LinDVB को ढूँढ सकते हैं, एप्लिकेशन से बात कर सकते हैं, चित्र के साथ तालमेल में चल सकते हैं और एप्लिकेशन शुरू करने का अनुरोध कर सकते हैं। बंद: नेटवर्क पर कुछ भी नहीं सुनता।"
+
+msgid "Allow third-party cookies"
+msgstr "तृतीय-पक्ष कुकीज़ की अनुमति दें"
+
+msgid "Advertising networks use them to follow you across channels."
+msgstr "विज्ञापन नेटवर्क इनका उपयोग चैनलों के पार आप पर नज़र रखने के लिए करते हैं।"
+
+msgid "Delete HbbTV Data"
+msgstr "HbbTV डेटा हटाएँ"
+
+msgid "Cookies and storage"
+msgstr "कुकीज़ और भंडारण"
+
+msgid "Removes what HbbTV applications stored, such as cookies and settings."
+msgstr "HbbTV एप्लिकेशन द्वारा संग्रहीत चीज़ें, जैसे कुकीज़ और सेटिंग्स, हटाता है।"
+
+msgid "Channel lists from the internet: the DVB-I list of your region and IPTV playlists. These settings apply at once."
+msgstr "इंटरनेट से चैनल सूचियाँ: आपके क्षेत्र की DVB-I सूची और IPTV प्लेलिस्ट। ये सेटिंग्स तुरंत लागू होती हैं।"
+
+msgid "Radio"
+msgstr "रेडियो"
+
+msgctxt "preferences page"
+msgid "Recording"
+msgstr "रिकॉर्डिंग"
+
+msgid "Recording folder"
+msgstr "रिकॉर्डिंग फ़ोल्डर"
+
+msgid "File naming scheme"
+msgstr "फ़ाइल नामकरण योजना"
+
+msgid "Placeholders: %year %date %time %end %station %name, / for sub-folders"
+msgstr "प्लेसहोल्डर: %year %date %time %end %station %name, उप-फ़ोल्डरों के लिए /"
+
+msgid "Timer padding"
+msgstr "टाइमर पैडिंग"
+
+msgid "Start earlier by (min)"
+msgstr "इतने पहले शुरू करें (मिनट)"
+
+msgid "Stop later by (min)"
+msgstr "इतने बाद रोकें (मिनट)"
+
+msgid "Timers"
+msgstr "टाइमर"
+
+msgid "Open the timer window after creating a timer"
+msgstr "टाइमर बनाने के बाद टाइमर विंडो खोलें"
+
+msgid "After Record in the programme guide, edit the new timer straight away."
+msgstr "कार्यक्रम गाइड में रिकॉर्ड के बाद, नए टाइमर को तुरंत संपादित करें।"
+
+msgid "EPG"
+msgstr "EPG"
+
+msgid "Programme guide: broadcast EPG, internet EPG (XMLTV) and the EPG of other providers."
+msgstr "कार्यक्रम गाइड: प्रसारण EPG, इंटरनेट EPG (XMLTV) और अन्य प्रदाताओं का EPG।"
+
+msgid "Conditional access"
+msgstr "सशर्त पहुँच"
+
+msgid "Descrambling of the encrypted channels you subscribe to, with your own card in a softcam or CI module."
+msgstr "आपके द्वारा सदस्यता लिए गए एन्क्रिप्टेड चैनलों की डिस्क्रैम्बलिंग, सॉफ़्टकैम या CI मॉड्यूल में आपके अपने कार्ड से।"
+
+msgid "None (leave scrambled)"
+msgstr "कोई नहीं (स्क्रैम्बल्ड छोड़ें)"
+
+msgid "External softcam (DVBAPI / OSCam)"
+msgstr "बाहरी सॉफ़्टकैम (DVBAPI / OSCam)"
+
+msgid "Hardware CI / CI+ module"
+msgstr "हार्डवेयर CI / CI+ मॉड्यूल"
+
+msgid "Descrambling via"
+msgstr "डिस्क्रैम्बलिंग इसके माध्यम से"
+
+msgid "Softcam"
+msgstr "सॉफ़्टकैम"
+
+msgid "DVBAPI socket"
+msgstr "DVBAPI सॉकेट"
+
+msgid "Unix socket path, or host:port."
+msgstr "Unix सॉकेट पथ, या host:port।"
+
+msgid "CI module"
+msgstr "CI मॉड्यूल"
+
+msgid "CI adapter number"
+msgstr "CI एडेप्टर संख्या"
+
+msgid "CA device number"
+msgstr "CA डिवाइस संख्या"
+
+msgid "Plugins"
+msgstr "प्लगइन"
+
+msgid "Load plugins at startup"
+msgstr "शुरुआत में प्लगइन लोड करें"
+
+msgid "Manage Plugins…"
+msgstr "प्लगइन प्रबंधित करें…"
+
+msgid "Debug"
+msgstr "डीबग"
+
+msgid "When something does not work: switch on the debug mode, repeat what went wrong and attach the log to the bug report."
+msgstr "जब कुछ काम न करे: डीबग मोड चालू करें, जो गलत हुआ उसे दोहराएँ और लॉग को बग रिपोर्ट के साथ संलग्न करें।"
+
+msgid "Debug mode"
+msgstr "डीबग मोड"
+
+msgid "Records channel changes, tuning, playback, recordings, HbbTV, status messages, GStreamer warnings and errors in a log file. Passwords, PINs, your user name and your home folder are left out. Takes effect when you save; switch it off again when the problem is solved."
+msgstr "चैनल परिवर्तन, ट्यूनिंग, प्लेबैक, रिकॉर्डिंग, HbbTV, स्थिति संदेश, GStreamer चेतावनियाँ और त्रुटियाँ एक लॉग फ़ाइल में दर्ज करता है। पासवर्ड, PIN, आपका उपयोगकर्ता नाम और आपका होम फ़ोल्डर शामिल नहीं किए जाते। सहेजने पर लागू होता है; समस्या हल होने पर इसे फिर से बंद करें।"
+
+msgid "Open Folder"
+msgstr "फ़ोल्डर खोलें"
+
+msgid "Save…"
+msgstr "सहेजें…"
+
+msgid "Delete"
+msgstr "हटाएँ"
+
+msgid "Log file"
+msgstr "लॉग फ़ाइल"
+
+msgid "Video output through the graphics card (test)"
+msgstr "ग्राफ़िक्स कार्ड के माध्यम से वीडियो आउटपुट (परीक्षण)"
+
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "हर फ़्रेम कॉपी किए बिना चित्र दिखाता है, जिसमें प्रोसेसर का कम समय लगता है। विफल होने पर चित्र फिर से सामान्य तरीके से दिखाया जाता है। LinDVB दोबारा शुरू होने पर लागू होगा।"
+
+msgid "{size} now, at most {max}. Save… makes a copy to attach to a bug report."
+msgstr "अभी {size}, अधिकतम {max}। सहेजें… बग रिपोर्ट के साथ संलग्न करने के लिए एक प्रति बनाता है।"
+
+msgid "No log yet."
+msgstr "अभी तक कोई लॉग नहीं।"
+
+msgid "Could not save {name}"
+msgstr "{name} सहेजा नहीं जा सका"
+
+msgid "Channel at start"
+msgstr "शुरुआत में चैनल"
+
+msgid "Last channel watched"
+msgstr "अंतिम देखा गया चैनल"
+
+msgid "First channel of the current list"
+msgstr "वर्तमान सूची का पहला चैनल"
+
+msgid "A chosen channel"
+msgstr "एक चुना हुआ चैनल"
+
+msgid "No channel (black screen)"
+msgstr "कोई चैनल नहीं (काली स्क्रीन)"
+
+msgid "The current list is the channel list as you left it: TV or radio, filter, group and sort order."
+msgstr "वर्तमान सूची वह चैनल सूची है जैसी आपने छोड़ी थी: टीवी या रेडियो, फ़िल्टर, समूह और क्रम।"
+
+msgid "Channel list"
+msgstr "चैनल सूची"
+
+msgid "All channels"
+msgstr "सभी चैनल"
+
+msgid "All channels or one of your favourites lists."
+msgstr "सभी चैनल या आपकी पसंदीदा सूचियों में से एक।"
+
+msgid "Tuned at every start, whichever channel you watched last."
+msgstr "हर शुरुआत में ट्यून होता है, चाहे आपने आख़िरी बार कोई भी चैनल देखा हो।"
+
+msgid "Format and tracks"
+msgstr "प्रारूप और ट्रैक"
+
+msgid "Defaults for new timers and the Record button. Each timer, and a recording started with \"Record with options…\", can change them.\nTS: video, all audio tracks, subtitles, teletext and EPG data. MKV: video, several audio tracks and subtitles. MPG: video and several audio tracks. MP4: video and one audio track. Internet streams have no teletext, subtitles or EPG data; HLS and DASH streams are recorded with one audio track."
+msgstr "नए टाइमरों और रिकॉर्ड बटन के लिए डिफ़ॉल्ट। हर टाइमर, और \"विकल्पों के साथ रिकॉर्ड करें…\" से शुरू की गई रिकॉर्डिंग, इन्हें बदल सकती है।\nTS: वीडियो, सभी ऑडियो ट्रैक, उपशीर्षक, टेलीटेक्स्ट और EPG डेटा। MKV: वीडियो, कई ऑडियो ट्रैक और उपशीर्षक। MPG: वीडियो और कई ऑडियो ट्रैक। MP4: वीडियो और एक ऑडियो ट्रैक। इंटरनेट स्ट्रीम में टेलीटेक्स्ट, उपशीर्षक या EPG डेटा नहीं होता; HLS और DASH स्ट्रीम एक ऑडियो ट्रैक के साथ रिकॉर्ड की जाती हैं।"
+
+msgid "TV format"
+msgstr "टीवी प्रारूप"
+
+msgid "Radio format"
+msgstr "रेडियो प्रारूप"
+
+msgid "Used by \"Preferred language only\" and by MP4, which keeps one track. Audio description tracks are skipped. Without a match the first track is recorded."
+msgstr "\"केवल पसंदीदा भाषा\" और MP4 द्वारा उपयोग किया जाता है, जो एक ट्रैक रखता है। ऑडियो विवरण ट्रैक छोड़ दिए जाते हैं। मेल न मिलने पर पहला ट्रैक रिकॉर्ड किया जाता है।"
+
+msgid "{what}: {items} can only be kept in MPEG-TS, so recordings are saved as TS."
+msgstr "{what}: {items} केवल MPEG-TS में रखे जा सकते हैं, इसलिए रिकॉर्डिंग TS के रूप में सहेजी जाती हैं।"
+
+msgid "{what}: {items} can only be kept in TS or MKV, so recordings are saved as TS."
+msgstr "{what}: {items} केवल TS या MKV में रखे जा सकते हैं, इसलिए रिकॉर्डिंग TS के रूप में सहेजी जाती हैं।"
+
+msgid " and "
+msgstr " और "
+
+msgid "No preferred audio language is set, so only the first audio track is recorded."
+msgstr "कोई पसंदीदा ऑडियो भाषा सेट नहीं है, इसलिए केवल पहला ऑडियो ट्रैक रिकॉर्ड किया जाता है।"
+
+msgid "Desktop accent: {found}"
+msgstr "डेस्कटॉप एक्सेंट: {found}"
+
+msgid "No desktop accent found, using LinDVB blue."
+msgstr "कोई डेस्कटॉप एक्सेंट नहीं मिला, LinDVB नीला उपयोग हो रहा है।"
+
+msgid "Current accent: {color}"
+msgstr "वर्तमान एक्सेंट: {color}"
+
+msgid "Subtitle font"
+msgstr "उपशीर्षक फ़ॉन्ट"
+
+msgid "Default font"
+msgstr "डिफ़ॉल्ट फ़ॉन्ट"
+
+msgid "Visualisation"
+msgstr "विज़ुअलाइज़ेशन"
+
+msgid "Shown while radio or audio plays; also in the visualisation button."
+msgstr "रेडियो या ऑडियो चलते समय दिखाया जाता है; विज़ुअलाइज़ेशन बटन में भी।"
+
+msgid "Draw on the graphics card"
+msgstr "ग्राफ़िक्स कार्ड पर बनाएँ"
+
+msgid "OpenGL for the built-in visualisations. Takes effect when LinDVB is started again."
+msgstr "अंतर्निहित विज़ुअलाइज़ेशन के लिए OpenGL। LinDVB दोबारा शुरू होने पर लागू होगा।"
+
+msgid "Youth protection not changed"
+msgstr "युवा सुरक्षा नहीं बदली गई"
+
+msgid "The current PIN is wrong."
+msgstr "वर्तमान PIN गलत है।"
+
+msgid "Youth protection needs a PIN"
+msgstr "युवा सुरक्षा के लिए PIN आवश्यक है"
+
+msgid "Set a PIN to switch on the youth protection."
+msgstr "युवा सुरक्षा चालू करने के लिए एक PIN सेट करें।"
+
+msgid "Hardware Tuners"
+msgstr "हार्डवेयर ट्यूनर"
+
+msgid "No hardware tuner found."
+msgstr "कोई हार्डवेयर ट्यूनर नहीं मिला।"
+
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "Snap पैकेज ट्यूनरों का उपयोग तभी कर सकता है जब उसका DVB इंटरफ़ेस कनेक्ट हो: “sudo snap connect lindvb:dvb” चलाएँ और LinDVB को फिर से शुरू करें।"
+
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "Linux ने कोई DVB डिवाइस सेट नहीं किया है (/dev/dvb गायब है)। संभवतः ट्यूनर का ड्राइवर या फ़र्मवेयर गायब है; “dmesg | grep -i dvb” दिखाता है कि कर्नेल क्या रिपोर्ट करता है।"
+
+msgid "Connect a tuner and open the preferences again."
+msgstr "एक ट्यूनर कनेक्ट करें और सेटिंग्स फिर से खोलें।"
+
+msgid "{n} tuners found in this computer."
+msgstr "इस कंप्यूटर में {n} ट्यूनर मिले।"
+
+msgid "1 tuner found in this computer."
+msgstr "इस कंप्यूटर में 1 ट्यूनर मिला।"
+
+msgid "Not connected ({n})"
+msgstr "कनेक्टेड नहीं ({n})"
+
+msgid "Search Network"
+msgstr "नेटवर्क खोजें"
+
+msgid "Find SAT>IP servers"
+msgstr "SAT>IP सर्वर खोजें"
+
+msgid "SAT>IP boxes and LNBs, minisatip, FRITZ!Box Cable and other DVB over IP servers in the local network. Their tuners are listed below once the preferences are saved and opened again."
+msgstr "स्थानीय नेटवर्क में SAT>IP बॉक्स और LNB, minisatip, FRITZ!Box Cable और अन्य DVB over IP सर्वर। सेटिंग्स सहेजने और फिर से खोलने पर उनके ट्यूनर नीचे सूचीबद्ध होते हैं।"
+
+msgid "Add by address"
+msgstr "पते द्वारा जोड़ें"
+
+msgid "For a server the search does not find (another network, or no multicast)."
+msgstr "ऐसे सर्वर के लिए जिसे खोज नहीं ढूँढ पाती (दूसरा नेटवर्क, या कोई मल्टीकास्ट नहीं)।"
+
+msgid "Antenna (terrestrial)"
+msgstr "एंटीना (स्थलीय)"
+
+msgid "Add Server"
+msgstr "सर्वर जोड़ें"
+
+msgid "No SAT>IP server added."
+msgstr "कोई SAT>IP सर्वर नहीं जोड़ा गया।"
+
+msgid "UDP"
+msgstr "UDP"
+
+msgid "TCP (in the RTSP connection)"
+msgstr "TCP (RTSP कनेक्शन में)"
+
+msgid "TCP works through firewalls that block the UDP stream."
+msgstr "TCP उन फ़ायरवॉल के पार काम करता है जो UDP स्ट्रीम को रोकते हैं।"
+
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgid "Reception types unknown"
+msgstr "रिसेप्शन प्रकार अज्ञात"
+
+msgid "{n} tuners"
+msgstr "{n} ट्यूनर"
+
+msgid "1 tuner"
+msgstr "1 ट्यूनर"
+
+msgid "Searching…"
+msgstr "खोज रहा है…"
+
+msgid "No SAT>IP server answered. Add it by its address below."
+msgstr "किसी SAT>IP सर्वर ने उत्तर नहीं दिया। इसे नीचे इसके पते द्वारा जोड़ें।"
+
+msgid "{n} servers found, {new} new."
+msgstr "{n} सर्वर मिले, {new} नए।"
+
+msgid "not connected"
+msgstr "कनेक्टेड नहीं"
+
+msgid "Tuner {n}: {name}"
+msgstr "ट्यूनर {n}: {name}"
+
+msgid "Your own name for this tuner. Empty: the name of the device."
+msgstr "इस ट्यूनर के लिए आपका अपना नाम। खाली: डिवाइस का नाम।"
+
+msgid "Priority"
+msgstr "प्राथमिकता"
+
+msgid "Higher numbers are used first."
+msgstr "बड़ी संख्याओं का पहले उपयोग होता है।"
+
+msgid "Connected to"
+msgstr "इससे कनेक्टेड"
+
+msgid "All its reception types"
+msgstr "इसके सभी रिसेप्शन प्रकार"
+
+msgid "A combined tuner receives one type at a time, on the socket it is connected to. LinDVB then only uses it for channels of that type."
+msgstr "संयुक्त ट्यूनर एक समय में एक प्रकार प्राप्त करता है, उस सॉकेट पर जिससे वह कनेक्टेड है। फिर LinDVB इसका उपयोग केवल उस प्रकार के चैनलों के लिए करता है।"
+
+msgid "Shared antenna cable"
+msgstr "साझा एंटीना केबल"
+
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "उन ट्यूनरों के लिए चालू करें जो अन्य ट्यूनरों के साथ एक केबल पर लगे हैं (लूप-थ्रू या एक LNB आउटपुट पर स्प्लिटर)। Unicable के बिना वे तब एक समय में केवल एक बैंड और ध्रुवीकरण प्राप्त करते हैं।"
+
+msgid "Cable name"
+msgstr "केबल का नाम"
+
+msgid "Tuners with the same name share one cable."
+msgstr "एक ही नाम वाले ट्यूनर एक केबल साझा करते हैं।"
+
+msgid "LOF low band (kHz)"
+msgstr "LOF निम्न बैंड (kHz)"
+
+msgid "LOF high band (kHz)"
+msgstr "LOF उच्च बैंड (kHz)"
+
+msgid "Switch frequency (kHz)"
+msgstr "स्विच आवृत्ति (kHz)"
+
+msgid "DiSEqC switch"
+msgstr "DiSEqC स्विच"
+
+msgid "DiSEqC 1.0 (up to 4 satellites)"
+msgstr "DiSEqC 1.0 (अधिकतम 4 उपग्रह)"
+
+msgid "DiSEqC 1.1 (up to 16 satellites)"
+msgstr "DiSEqC 1.1 (अधिकतम 16 उपग्रह)"
+
+msgid "DiSEqC 1.1, uncommitted only (up to 16)"
+msgstr "DiSEqC 1.1, केवल uncommitted (अधिकतम 16)"
+
+msgid "DiSEqC 1.1 for switches with more than 4 inputs, or an uncommitted switch in front of DiSEqC 1.0 switches. \"Uncommitted only\" for a switch that does not take DiSEqC 1.0 commands."
+msgstr "4 से अधिक इनपुट वाले स्विचों के लिए DiSEqC 1.1, या DiSEqC 1.0 स्विचों के आगे एक uncommitted स्विच। \"केवल uncommitted\" ऐसे स्विच के लिए जो DiSEqC 1.0 आदेश नहीं लेता।"
+
+msgid "Unicable"
+msgstr "Unicable"
+
+msgid "No Unicable"
+msgstr "कोई Unicable नहीं"
+
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+msgid "User band"
+msgstr "यूज़र बैंड"
+
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "केबल पर हर ट्यूनर को अलग यूज़र बैंड चाहिए। उन सभी के लिए ऊपर साझा एंटीना केबल चालू करें।"
+
+msgid "User band frequency (MHz)"
+msgstr "यूज़र बैंड आवृत्ति (MHz)"
+
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "LNB या मल्टीस्विच के लेबल या मैनुअल से।"
+
+msgid "PIN"
+msgstr "PIN"
+
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "केवल सुरक्षित यूज़र बैंड के लिए (0-255)। आमतौर पर खाली।"
+
+msgid "Fill in from"
+msgstr "यहाँ से भरें"
+
+msgid "(choose…)"
+msgstr "(चुनें…)"
+
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "सामान्य डिवाइस: ऊपर यूज़र बैंड का प्रकार और आवृत्ति सेट करता है।"
+
+msgid "Looking up…"
+msgstr "खोज रहा है…"
+
+msgid "{done} of {total}"
+msgstr "{total} में से {done}"
+
+msgid "{got} logos downloaded, {have} already there, {missing} not in the picon set."
+msgstr "{got} लोगो डाउनलोड हुए, {have} पहले से मौजूद, {missing} picon सेट में नहीं।"
+
+msgid "Download failed: {error}"
+msgstr "डाउनलोड विफल: {error}"
+
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "लाइव टीवी रोकें, पीछे जाएँ और बफ़र को रिकॉर्डिंग के रूप में रखें। बंद: लाइव टीवी रुक या पीछे नहीं जा सकता।"
+
+msgid "In memory (RAM)"
+msgstr "मेमोरी में (RAM)"
+
+msgid "On disk as a file"
+msgstr "डिस्क पर फ़ाइल के रूप में"
+
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "मेमोरी में: डिस्क पर कुछ नहीं लिखा जाता, लेकिन बफ़र RAM लेता है। डिस्क पर: सबसे बड़ा बफ़र।"
+
+msgid "Timeshift folder"
+msgstr "टाइमशिफ़्ट फ़ोल्डर"
+
+msgid "Buffer profile"
+msgstr "बफ़र प्रोफ़ाइल"
+
+msgid "Lean: a smaller buffer of at most 30 minutes, for little memory, a small disk or an SD card. Generous: a large buffer for long pauses. Custom: the values below."
+msgstr "किफ़ायती: अधिकतम 30 मिनट का छोटा बफ़र, कम मेमोरी, छोटी डिस्क या SD कार्ड के लिए। उदार: लंबे विराम के लिए बड़ा बफ़र। कस्टम: नीचे दिए गए मान।"
+
+msgid "Timeshift buffer (MB)"
+msgstr "टाइमशिफ़्ट बफ़र (MB)"
+
+msgid "Timeshift buffer in memory (MB)"
+msgstr "मेमोरी में टाइमशिफ़्ट बफ़र (MB)"
+
+msgid "Time limit"
+msgstr "समय सीमा"
+
+msgid "How far back the buffer reaches at most; radio keeps twice as long. The buffer size above applies as well."
+msgstr "बफ़र अधिकतम कितना पीछे तक जाता है; रेडियो दोगुना समय रखता है। ऊपर दिया गया बफ़र आकार भी लागू होता है।"
+
+msgid "Other audio tracks in the buffer"
+msgstr "बफ़र में अन्य ऑडियो ट्रैक"
+
+msgid "Beside the sound that plays, the channel's other audio tracks go into the buffer, so another one can be chosen when jumping back. Lean keeps only what played."
+msgstr "चल रही ध्वनि के अलावा, चैनल के अन्य ऑडियो ट्रैक भी बफ़र में जाते हैं, ताकि पीछे जाने पर कोई दूसरा चुना जा सके। किफ़ायती केवल वही रखता है जो चला।"
+
+msgid "Other subtitle tracks in the buffer"
+msgstr "बफ़र में अन्य उपशीर्षक ट्रैक"
+
+msgid "Teletext in the buffer"
+msgstr "बफ़र में टेलीटेक्स्ट"
+
+msgid "No limit"
+msgstr "कोई सीमा नहीं"
+
+msgid "{h} h"
+msgstr "{h} घंटे"
+
+msgid "Lean"
+msgstr "किफ़ायती"
+
+msgid "Standard"
+msgstr "मानक"
+
+msgid "Generous"
+msgstr "उदार"
+
+msgid "Custom"
+msgstr "कस्टम"
+
+msgid "Automatic ({profile})"
+msgstr "स्वचालित ({profile})"
+
+msgid "Automatic chooses Lean on this computer: {reason}."
+msgstr "इस कंप्यूटर पर स्वचालित किफ़ायती चुनता है: {reason}।"
+
+msgid "At most half of the memory ({mb} MB); less when other programs need it."
+msgstr "अधिकतम आधी मेमोरी ({mb} MB); अन्य प्रोग्रामों को आवश्यकता होने पर कम।"
+
+msgid "Less when the disk is almost full ({mb} MB stay free)."
+msgstr "डिस्क लगभग भर जाने पर कम ({mb} MB खाली रहते हैं)।"
+
+msgid "Sends this sound undecoded over HDMI or S/PDIF, so the AV receiver decodes it. Volume and equaliser then stay with the receiver. Radio is always decoded."
+msgstr "इस ध्वनि को बिना डिकोड किए HDMI या S/PDIF से भेजता है, ताकि AV रिसीवर उसे डिकोड करे। तब वॉल्यूम और इक्वलाइज़र रिसीवर के पास रहते हैं। रेडियो हमेशा डिकोड होता है।"
+
+msgid "Output device"
+msgstr "आउटपुट डिवाइस"
+
+msgid "Empty: the sound server (PulseAudio or PipeWire), with the formats switched on for the HDMI or S/PDIF output there (pavucontrol: Output Devices, Advanced). Or an ALSA device such as hdmi:CARD=PCH,DEV=0 (aplay -L lists them). If the output takes none of the formats, the sound is decoded."
+msgstr "खाली: साउंड सर्वर (PulseAudio या PipeWire), वहाँ HDMI या S/PDIF आउटपुट के लिए प्रारूप चालू होने के साथ (pavucontrol: Output Devices, Advanced)। या कोई ALSA डिवाइस जैसे hdmi:CARD=PCH,DEV=0 (aplay -L उन्हें सूचीबद्ध करता है)। यदि आउटपुट कोई भी प्रारूप नहीं लेता, तो ध्वनि डिकोड की जाती है।"
+
+msgid "Sound server"
+msgstr "साउंड सर्वर"
+
+msgid "TV"
+msgstr "टीवी"
+
+msgid "Free to air"
+msgstr "फ़्री-टू-एयर"
+
+msgid "Channel Editor"
+msgstr "चैनल संपादक"
+
+msgid "Search name or number"
+msgstr "नाम या संख्या खोजें"
+
+msgid "Filter"
+msgstr "फ़िल्टर"
+
+msgid "All groups"
+msgstr "सभी समूह"
+
+msgid "Source or group"
+msgstr "स्रोत या समूह"
+
+msgid "Sort by"
+msgstr "इसके अनुसार क्रमबद्ध करें"
+
+msgid "Group"
+msgstr "समूह"
+
+msgid "Category"
+msgstr "श्रेणी"
+
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "सभी संपादित चैनलों के परिवर्तन लागू करें (Ctrl+S)"
+
+msgid "New channel"
+msgstr "नया चैनल"
+
+msgid "Delete channel"
+msgstr "चैनल हटाएँ"
+
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "चैनल सूची में ऊपर ले जाएँ (Alt+Up)"
+
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "चैनल सूची में नीचे ले जाएँ (Alt+Down)"
+
+msgid "Add to the favourites list"
+msgstr "पसंदीदा सूची में जोड़ें"
+
+msgid "Remove from the favourites list"
+msgstr "पसंदीदा सूची से हटाएँ"
+
+msgid "Favourites list"
+msgstr "पसंदीदा सूची"
+
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "पसंदीदा सूची में ऊपर ले जाएँ (Alt+Up)"
+
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "पसंदीदा सूची में नीचे ले जाएँ (Alt+Down)"
+
+msgid "Stream URL"
+msgstr "स्ट्रीम URL"
+
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "उन चैनलों के लिए जिनका प्रकार गलत अनुमानित हुआ, जैसे इंटरनेट स्ट्रीम या आयातित सूचियाँ"
+
+msgid "Tuning"
+msgstr "ट्यूनिंग"
+
+msgid "Polarity"
+msgstr "ध्रुवता"
+
+msgid "Frequency (kHz)"
+msgstr "आवृत्ति (kHz)"
+
+msgid "Symbol rate (kBd)"
+msgstr "सिंबल दर (kBd)"
+
+msgid "Bandwidth (Hz)"
+msgstr "बैंडविड्थ (Hz)"
+
+msgid "Stream ID"
+msgstr "स्ट्रीम ID"
+
+msgid "DiSEqC port (-1 none)"
+msgstr "DiSEqC पोर्ट (-1 कोई नहीं)"
+
+msgid "Service and PIDs"
+msgstr "सेवा और PID"
+
+msgid "Service ID"
+msgstr "सेवा ID"
+
+msgid "Transport ID"
+msgstr "ट्रांसपोर्ट ID"
+
+msgid "Video PID"
+msgstr "वीडियो PID"
+
+msgid "Audio PIDs"
+msgstr "ऑडियो PID"
+
+msgid "Teletext PID"
+msgstr "टेलीटेक्स्ट PID"
+
+msgid "Sort the channel list"
+msgstr "चैनल सूची क्रमबद्ध करें"
+
+msgid "By group and name"
+msgstr "समूह और नाम के अनुसार"
+
+msgid "By the numbers of the DVB-I list"
+msgstr "DVB-I सूची की संख्याओं के अनुसार"
+
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "चैनल संपादक – {n} चैनल अभी लागू नहीं हुए"
+
+msgid "In no favourites list"
+msgstr "किसी पसंदीदा सूची में नहीं"
+
+msgid "New list…"
+msgstr "नई सूची…"
+
+msgid "New Favourites List"
+msgstr "नई पसंदीदा सूची"
+
+msgid "New list"
+msgstr "नई सूची"
+
+msgid "{n} channels · drag to reorder"
+msgstr "{n} चैनल · क्रम बदलने के लिए खींचें"
+
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "खाली। चैनलों को यहाँ खींचें या तीर बटन का उपयोग करें।"
+
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "अभी तक कोई पसंदीदा सूची नहीं। एक बनाने के लिए किसी चैनल के तारे का उपयोग करें।"
+
+msgid "Sort by number to move channels"
+msgstr "चैनल खिसकाने के लिए संख्या के अनुसार क्रमबद्ध करें"
+
+msgid "Apply the changes to {n} channels?"
+msgstr "{n} चैनलों पर परिवर्तन लागू करें?"
+
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "संपादन अभी लागू नहीं हुए। लागू किए बिना वे खो जाएँगे।"
+
+msgid "Discard"
+msgstr "छोड़ें"
+
+msgid "Apply"
+msgstr "लागू करें"
+
+msgid "{n} of {total}"
+msgstr "{total} में से {n}"
+
+msgid "No channel selected"
+msgstr "कोई चैनल चयनित नहीं"
+
+msgid "Pick a channel in the list to edit it."
+msgstr "संपादित करने के लिए सूची में एक चैनल चुनें।"
+
+msgid "Unnamed channel"
+msgstr "बिना नाम का चैनल"
+
+msgid "Recording and Device Statistics"
+msgstr "रिकॉर्डिंग और डिवाइस आँकड़े"
+
+msgid "Active recordings:"
+msgstr "सक्रिय रिकॉर्डिंग:"
+
+msgid "\nNext timer: {v0}"
+msgstr "\nअगला टाइमर: {v0}"
+
+msgid "Teletext – {name}"
+msgstr "टेलीटेक्स्ट – {name}"
+
+msgid "Find on page"
+msgstr "पृष्ठ पर खोजें"
+
+msgid "Copy page"
+msgstr "पृष्ठ कॉपी करें"
+
+msgid "Save page"
+msgstr "पृष्ठ सहेजें"
+
+msgid "Waiting for teletext…"
+msgstr "टेलीटेक्स्ट की प्रतीक्षा…"
+
+msgid "teletextdec is missing (gst-plugins-bad with libzvbi)."
+msgstr "teletextdec गायब है (libzvbi के साथ gst-plugins-bad)।"
+
+msgid "Searching page {page}…"
+msgstr "पृष्ठ {page} खोज रहा है…"
+
+msgid "No descrambling configured. Encrypted channels you are entitled to can be descrambled by pointing LinDVB at your own softcam or CI module in Preferences."
+msgstr "कोई डिस्क्रैम्बलिंग कॉन्फ़िगर नहीं है। जिन एन्क्रिप्टेड चैनलों के आप हक़दार हैं, उन्हें सेटिंग्स में LinDVB को अपने सॉफ़्टकैम या CI मॉड्यूल की ओर इंगित करके डिस्क्रैम्बल किया जा सकता है।"
+
+msgid "Provider '{v0}' is not available."
+msgstr "प्रदाता '{v0}' उपलब्ध नहीं है।"
+
+msgid "Provider: CI module – {status}\nThe module descrambles with your card inside the tuner."
+msgstr "प्रदाता: CI मॉड्यूल – {status}\nमॉड्यूल ट्यूनर के अंदर आपके कार्ड से डिस्क्रैम्बल करता है।"
+
+msgid "Provider: {name}\nLinDVB forwards ECM sections to your own card client and applies the control words it returns; it holds no keys itself."
+msgstr "प्रदाता: {name}\nLinDVB ECM सेक्शन आपके अपने कार्ड क्लाइंट को भेजता है और उसके लौटाए कंट्रोल वर्ड लागू करता है; यह स्वयं कोई कुंजी नहीं रखता।"
+
+msgid "Open CAM Menu…"
+msgstr "CAM मेनू खोलें…"
+
+msgid "Failed to load: {v0}"
+msgstr "लोड करने में विफल: {v0}"
+
+msgid "Switched off"
+msgstr "बंद किया गया"
+
+msgid "Changes take effect when LinDVB is started again."
+msgstr "परिवर्तन LinDVB दोबारा शुरू होने पर लागू होंगे।"
+
+msgid "No plugins installed."
+msgstr "कोई प्लगइन इंस्टॉल नहीं है।"
+
+msgid "Plugin actions"
+msgstr "प्लगइन क्रियाएँ"
+
+msgid "Plugin folder: {path}"
+msgstr "प्लगइन फ़ोल्डर: {path}"
+
+msgid "Copy plugins into this folder: a Python file (.py), or a folder containing __init__.py."
+msgstr "प्लगइन इस फ़ोल्डर में कॉपी करें: एक Python फ़ाइल (.py), या __init__.py वाला फ़ोल्डर।"
+
+msgid "Open Plugin Folder"
+msgstr "प्लगइन फ़ोल्डर खोलें"
+
+msgid "Cannot open {folder}: {message}"
+msgstr "{folder} नहीं खुल सका: {message}"
+
+msgid "Postcode"
+msgstr "पिन कोड"
+
+msgid "CAP"
+msgstr "CAP"
+
+msgid "Region"
+msgstr "क्षेत्र"
+
+msgid "Regione"
+msgstr "Regione"
+
+msgid "Freeview region"
+msgstr "Freeview क्षेत्र"
+
+msgid "DVB-I gets the channel list of your region from the internet: numbering, names and logos, and for each channel the ways to receive it. LinDVB uses the antenna, cable or satellite channels from your channel search where it can and the internet stream otherwise."
+msgstr "DVB-I इंटरनेट से आपके क्षेत्र की चैनल सूची लाता है: क्रमांकन, नाम और लोगो, और हर चैनल के लिए उसे प्राप्त करने के तरीके। LinDVB जहाँ संभव हो आपकी चैनल खोज के एंटीना, केबल या उपग्रह चैनलों का और अन्यथा इंटरनेट स्ट्रीम का उपयोग करता है।"
+
+msgid "Choose…"
+msgstr "चुनें…"
+
+msgid "Choose your country to set up DVB-I."
+msgstr "DVB-I सेट करने के लिए अपना देश चुनें।"
+
+msgid "Options"
+msgstr "विकल्प"
+
+msgid "Load the programme guide (EPG) of the DVB-I channels"
+msgstr "DVB-I चैनलों की कार्यक्रम गाइड (EPG) लोड करें"
+
+msgid "Switch to another reception path (internet, antenna, cable, satellite) when one fails"
+msgstr "एक विफल होने पर दूसरे रिसेप्शन मार्ग (इंटरनेट, एंटीना, केबल, उपग्रह) पर जाएँ"
+
+msgid "Tune satellite channels from the list without a channel search (needs satellite channels in your list)"
+msgstr "चैनल खोज के बिना सूची से उपग्रह चैनल ट्यून करें (आपकी सूची में उपग्रह चैनल चाहिए)"
+
+msgid "Prefer antenna, cable and satellite to the internet stream when a channel has both"
+msgstr "जब किसी चैनल के पास दोनों हों, तो इंटरनेट स्ट्रीम की बजाय एंटीना, केबल और उपग्रह को प्राथमिकता दें"
+
+msgid "Update the channel list automatically (daily)"
+msgstr "चैनल सूची स्वचालित रूप से अपडेट करें (दैनिक)"
+
+msgid "Warning! With this switched off, LinDVB can no longer keep your channel list up to date with the channels on air."
+msgstr "चेतावनी! इसे बंद करने पर LinDVB आपकी चैनल सूची को प्रसारित चैनलों के अनुसार अद्यतन नहीं रख सकता।"
+
+msgid "Service list"
+msgstr "सेवा सूची"
+
+msgid "Load Lists from Registry"
+msgstr "रजिस्ट्री से सूचियाँ लोड करें"
+
+msgid "Name in the channel list"
+msgstr "चैनल सूची में नाम"
+
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "चैनल सूची फ़िल्टर में स्रोत के रूप में दिखाया जाता है। खाली: वह नाम जो सूची स्वयं को देती है।"
+
+msgid "Registry address"
+msgstr "रजिस्ट्री पता"
+
+msgid "Asked in this order, separated by spaces. Press Enter to keep a change; empty brings back the country's registries."
+msgstr "इसी क्रम में पूछे जाते हैं, रिक्त स्थान से अलग। परिवर्तन रखने के लिए Enter दबाएँ; खाली करने पर देश की रजिस्ट्रियाँ वापस आ जाती हैं।"
+
+msgid "Service list address"
+msgstr "सेवा सूची पता"
+
+msgid "Use This List"
+msgstr "यह सूची उपयोग करें"
+
+msgid "Loads this service list directly, without asking a registry."
+msgstr "किसी रजिस्ट्री से पूछे बिना इस सेवा सूची को सीधे लोड करता है।"
+
+msgid "Region in the list"
+msgstr "सूची में क्षेत्र"
+
+msgid "Package"
+msgstr "पैकेज"
+
+msgid "Remove DVB-I Channels"
+msgstr "DVB-I चैनल हटाएँ"
+
+msgid "Update Now"
+msgstr "अभी अपडेट करें"
+
+msgid "Load the chosen list again (it is also checked daily)"
+msgstr "चुनी गई सूची फिर से लोड करें (इसकी दैनिक जाँच भी होती है)"
+
+msgid "Install Channel List"
+msgstr "चैनल सूची इंस्टॉल करें"
+
+msgid "More lists"
+msgstr "और सूचियाँ"
+
+msgid "Lists you add come after the country's list. Their channels are numbered from 1000, 2000 and so on; a channel that is already in an earlier list appears once. LinDVB contacts the address you enter; that server sees your IP address."
+msgstr "आपके द्वारा जोड़ी गई सूचियाँ देश की सूची के बाद आती हैं। उनके चैनल 1000, 2000 आदि से क्रमांकित होते हैं; जो चैनल किसी पिछली सूची में पहले से है वह एक बार दिखता है। LinDVB आपके दर्ज किए पते से संपर्क करता है; वह सर्वर आपका IP पता देखता है।"
+
+msgid "Address of a service list or registry"
+msgstr "सेवा सूची या रजिस्ट्री का पता"
+
+msgid "Country unknown"
+msgstr "देश अज्ञात"
+
+msgid "The country the list is for, when the list does not say"
+msgstr "वह देश जिसके लिए सूची है, जब सूची यह नहीं बताती"
+
+msgid "Add List"
+msgstr "सूची जोड़ें"
+
+msgid "country unknown"
+msgstr "देश अज्ञात"
+
+msgid "{n} channels"
+msgstr "{n} चैनल"
+
+msgid "numbers from {first}"
+msgstr "{first} से संख्याएँ"
+
+msgid "Remove this list and its channels"
+msgstr "यह सूची और इसके चैनल हटाएँ"
+
+msgid "Please enter a web address (https://…)."
+msgstr "कृपया एक वेब पता दर्ज करें (https://…)।"
+
+msgid "Loading {address}…"
+msgstr "{address} लोड हो रहा है…"
+
+msgid "{address} could not be loaded: {error}"
+msgstr "{address} लोड नहीं हो सका: {error}"
+
+msgid "The registry offers no service list."
+msgstr "रजिस्ट्री कोई सेवा सूची प्रदान नहीं करती।"
+
+msgid "Choose a List"
+msgstr "एक सूची चुनें"
+
+msgid "This list is already in use."
+msgstr "यह सूची पहले से उपयोग में है।"
+
+msgid "Loading the service list…"
+msgstr "सेवा सूची लोड हो रही है…"
+
+msgid "Another list is loading. Please try again in a moment."
+msgstr "एक अन्य सूची लोड हो रही है। कृपया थोड़ी देर में फिर से प्रयास करें।"
+
+msgid "Remove the list “{name}” and its {n} channels?"
+msgstr "सूची “{name}” और इसके {n} चैनल हटाएँ?"
+
+msgid "Favourites keep the channels and show them again when the list is added again."
+msgstr "पसंदीदा चैनलों को रखते हैं और सूची फिर से जोड़ने पर उन्हें फिर दिखाते हैं।"
+
+msgid "{removed} DVB-I channels removed"
+msgstr "{removed} DVB-I चैनल हटाए गए"
+
+msgid "{country} (not available)"
+msgstr "{country} (उपलब्ध नहीं)"
+
+msgid "Settings follow: {profile}"
+msgstr "सेटिंग्स इसका अनुसरण करती हैं: {profile}"
+
+msgid "Privacy"
+msgstr "गोपनीयता"
+
+msgid "Show Privacy Notice…"
+msgstr "गोपनीयता सूचना दिखाएँ…"
+
+msgid "Your region selects the regional channels and their numbering."
+msgstr "आपका क्षेत्र क्षेत्रीय चैनलों और उनके क्रमांकन का चयन करता है।"
+
+msgid "Optional. Your {label} is sent to the service list server only."
+msgstr "वैकल्पिक। आपका {label} केवल सेवा सूची सर्वर को भेजा जाता है।"
+
+msgid "Your postcode selects the regional channels and their numbering. It is sent to the service list server only."
+msgstr "आपका पिन कोड क्षेत्रीय चैनलों और उनके क्रमांकन का चयन करता है। यह केवल सेवा सूची सर्वर को भेजा जाता है।"
+
+msgid "e.g. {example}"
+msgstr "उदा. {example}"
+
+msgid "No postcode: nationwide list"
+msgstr "कोई पिन कोड नहीं: राष्ट्रव्यापी सूची"
+
+msgid "In use: {current}"
+msgstr "उपयोग में: {current}"
+
+msgid "No DVB-I list is in use yet."
+msgstr "अभी तक कोई DVB-I सूची उपयोग में नहीं है।"
+
+msgid "Free channels only"
+msgstr "केवल मुफ़्त चैनल"
+
+msgid "Press Install again to use the channel numbers of this package."
+msgstr "इस पैकेज की चैनल संख्याओं का उपयोग करने के लिए फिर से इंस्टॉल दबाएँ।"
+
+msgid "LinDVB has no DVB-I profile for {country} yet."
+msgstr "LinDVB के पास अभी {country} के लिए कोई DVB-I प्रोफ़ाइल नहीं है।"
+
+msgid "Your own DVB-I list is installed ({n} channels). Remove it and switch to {country}?"
+msgstr "आपकी अपनी DVB-I सूची इंस्टॉल है ({n} चैनल)। इसे हटाकर {country} पर जाएँ?"
+
+msgid "The list for {old} is installed ({n} channels). Remove it and switch to {country}?"
+msgstr "{old} की सूची इंस्टॉल है ({n} चैनल)। इसे हटाकर {country} पर जाएँ?"
+
+msgid "The settings of each country are kept and come back when you choose it again."
+msgstr "हर देश की सेटिंग्स रखी जाती हैं और उसे फिर से चुनने पर वापस आ जाती हैं।"
+
+msgid "Switch"
+msgstr "बदलें"
+
+msgid "Privacy Notice"
+msgstr "गोपनीयता सूचना"
+
+msgid "Please read the privacy notice to the end."
+msgstr "कृपया गोपनीयता सूचना अंत तक पढ़ें।"
+
+msgid "Agree"
+msgstr "सहमत"
+
+msgid "Please confirm the privacy notice first."
+msgstr "कृपया पहले गोपनीयता सूचना की पुष्टि करें।"
+
+msgid "Asking the service list registry…"
+msgstr "सेवा सूची रजिस्ट्री से पूछ रहा है…"
+
+msgid "Enter the address of a registry or of a service list."
+msgstr "किसी रजिस्ट्री या सेवा सूची का पता दर्ज करें।"
+
+msgid "The registry could not be reached: {error}"
+msgstr "रजिस्ट्री तक नहीं पहुँचा जा सका: {error}"
+
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+msgid "{v0} service lists from {netloc}"
+msgstr "{netloc} से {v0} सेवा सूचियाँ"
+
+msgid "The registry offers no service list for {country}."
+msgstr "रजिस्ट्री {country} के लिए कोई सेवा सूची प्रदान नहीं करती।"
+
+msgid "Please enter a postcode with {n} digits"
+msgstr "कृपया {n} अंकों वाला पिन कोड दर्ज करें"
+
+msgid "In use: {v0}"
+msgstr "उपयोग में: {v0}"
+
+msgid "\nChoose your region and press Install again."
+msgstr "\nअपना क्षेत्र चुनें और फिर से इंस्टॉल दबाएँ।"
+
+msgid "The service list does not know this postcode."
+msgstr "सेवा सूची इस पिन कोड को नहीं जानती।"
+
+msgid "Enter Again"
+msgstr "फिर से दर्ज करें"
+
+msgid "The service list server answered {code}."
+msgstr "सेवा सूची सर्वर ने {code} उत्तर दिया।"
+
+msgid "Try Again"
+msgstr "फिर से प्रयास करें"
+
+msgid "You can try again or use the nationwide list without a postcode."
+msgstr "आप फिर से प्रयास कर सकते हैं या पिन कोड के बिना राष्ट्रव्यापी सूची का उपयोग कर सकते हैं।"
+
+msgid "Nationwide List"
+msgstr "राष्ट्रव्यापी सूची"
+
+msgid "The name the list gives itself"
+msgstr "वह नाम जो सूची स्वयं को देती है"
+
+msgid "No DVB-I list is in use."
+msgstr "कोई DVB-I सूची उपयोग में नहीं है।"
+
+msgid "All programmes"
+msgstr "सभी कार्यक्रम"
+
+msgid "With audio description"
+msgstr "ऑडियो विवरण के साथ"
+
+msgid "With subtitles"
+msgstr "उपशीर्षक के साथ"
+
+msgid "Programme Guide"
+msgstr "कार्यक्रम गाइड"
+
+msgid "Now / Next"
+msgstr "अभी / अगला"
+
+msgid "Per Channel"
+msgstr "प्रति चैनल"
+
+msgid "TV Guide"
+msgstr "टीवी गाइड"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Record with Options…"
+msgstr "विकल्पों के साथ रिकॉर्ड करें…"
+
+msgid "Record Series"
+msgstr "श्रृंखला रिकॉर्ड करें"
+
+msgid "More options"
+msgstr "और विकल्प"
+
+msgid "Remind Me"
+msgstr "मुझे याद दिलाएँ"
+
+msgid "Export the guide as XMLTV"
+msgstr "गाइड को XMLTV के रूप में निर्यात करें"
+
+msgid "Watch from the Start"
+msgstr "शुरुआत से देखें"
+
+msgid "Search Web"
+msgstr "वेब पर खोजें"
+
+msgid "Only the channels of a favourites list"
+msgstr "केवल किसी पसंदीदा सूची के चैनल"
+
+msgid "Accessibility features (DVB-I programme guide)"
+msgstr "सुगम्यता सुविधाएँ (DVB-I कार्यक्रम गाइड)"
+
+msgid "Show:"
+msgstr "दिखाएँ:"
+
+msgid "Start"
+msgstr "शुरू"
+
+msgid "End"
+msgstr "अंत"
+
+msgid "Title"
+msgstr "शीर्षक"
+
+msgid "Genre"
+msgstr "शैली"
+
+msgid "Day"
+msgstr "दिन"
+
+msgid "Duration"
+msgstr "अवधि"
+
+msgid "Subheading"
+msgstr "उपशीर्षक पंक्ति"
+
+msgid "Title or description"
+msgstr "शीर्षक या विवरण"
+
+msgid "Include description"
+msgstr "विवरण शामिल करें"
+
+msgid "Case sensitive"
+msgstr "केस संवेदी"
+
+msgid "Series recording: {title}"
+msgstr "श्रृंखला रिकॉर्डिंग: {title}"
+
+msgid "Reminder removed: {title}"
+msgstr "अनुस्मारक हटाया गया: {title}"
+
+msgid "{title} has already started"
+msgstr "{title} पहले ही शुरू हो चुका है"
+
+msgid "Reminder set: {title}, {time}"
+msgstr "अनुस्मारक सेट: {title}, {time}"
+
+msgid "Remove Reminder"
+msgstr "अनुस्मारक हटाएँ"
+
+msgid "Save EPG data"
+msgstr "EPG डेटा सहेजें"
+
+msgid "Keeps the guide on disk after LinDVB is closed."
+msgstr "LinDVB बंद होने के बाद भी गाइड को डिस्क पर रखता है।"
+
+msgid "Show EPG info on channel change (s)"
+msgstr "चैनल बदलने पर EPG जानकारी दिखाएँ (सेकंड)"
+
+msgid "0 = do not show it."
+msgstr "0 = इसे न दिखाएँ।"
+
+msgid "Remind before start (min)"
+msgstr "शुरू होने से पहले याद दिलाएँ (मिनट)"
+
+msgid "Reminders set in the programme guide notify you this early."
+msgstr "कार्यक्रम गाइड में सेट अनुस्मारक आपको इतनी जल्दी सूचित करते हैं।"
+
+msgid "Preferred language"
+msgstr "पसंदीदा भाषा"
+
+msgid "Used when a programme is broadcast in several languages."
+msgstr "जब कोई कार्यक्रम कई भाषाओं में प्रसारित हो, तब उपयोग होती है।"
+
+msgid "Time zone"
+msgstr "समय क्षेत्र"
+
+msgid "Set time zone automatically"
+msgstr "समय क्षेत्र स्वचालित रूप से सेट करें"
+
+msgid "Off: use a fixed offset to GMT for the guide, timers and clock."
+msgstr "बंद: गाइड, टाइमर और घड़ी के लिए GMT से एक निश्चित ऑफ़सेट का उपयोग करें।"
+
+msgid "Offset to GMT"
+msgstr "GMT से ऑफ़सेट"
+
+msgid "Internet EPG (IPTV)"
+msgstr "इंटरनेट EPG (IPTV)"
+
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "रेडियो स्टेशनों की कार्यक्रम गाइड (RadioDNS)"
+
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "इंटरनेट और DVB रेडियो स्टेशनों का कार्यक्रम स्टेशनों के अपने RadioDNS सर्वरों से लोड करता है, हर 6 घंटे में ताज़ा। मिलान किए गए स्टेशनों को स्टेशन का लोगो भी मिलता है।"
+
+msgid "More settings…"
+msgstr "और सेटिंग्स…"
+
+msgid "RadioDNS servers and broadcaster data"
+msgstr "RadioDNS सर्वर और प्रसारक डेटा"
+
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "सामुदायिक सूची और आपके अपने RadioDNS सर्वर, नए सर्वर साझा करना, और वह कार्यक्रम डेटा जो कुछ प्रसारक स्वयं प्रकाशित करते हैं।"
+
+msgid "MediaHighway / Freesat frequencies"
+msgstr "MediaHighway / Freesat आवृत्तियाँ"
+
+msgid "When a tuned channel is on one of these transponders, LinDVB also reads that provider's EPG. Changes apply the next time a channel is tuned."
+msgstr "जब ट्यून किया गया चैनल इनमें से किसी ट्रांसपोंडर पर हो, तो LinDVB उस प्रदाता का EPG भी पढ़ता है। परिवर्तन अगली बार चैनल ट्यून होने पर लागू होते हैं।"
+
+msgid "Frequency (MHz)"
+msgstr "आवृत्ति (MHz)"
+
+msgid "Add"
+msgstr "जोड़ें"
+
+msgid "Polarisation"
+msgstr "ध्रुवीकरण"
+
+msgid "Defaults"
+msgstr "डिफ़ॉल्ट"
+
+msgid "Enter the transponder frequency in MHz."
+msgstr "ट्रांसपोंडर आवृत्ति MHz में दर्ज करें।"
+
+msgid "Programme guide of radio stations"
+msgstr "रेडियो स्टेशनों की कार्यक्रम गाइड"
+
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+msgid "Use the community list of RadioDNS servers"
+msgstr "RadioDNS सर्वरों की सामुदायिक सूची का उपयोग करें"
+
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "GitHub पर LinDVB रिपॉज़िटरी में काम करने वाले RadioDNS सर्वरों की एक सार्वजनिक सूची, दिन में एक बार डाउनलोड की जाती है। सर्वरों की हर सप्ताह जाँच होती है; निष्क्रिय सर्वर हटा दिए जाते हैं। बंद: केवल आपके अपने सर्वर और स्ट्रीम के डोमेन द्वारा बताए गए सर्वर।"
+
+msgid "Own RadioDNS servers"
+msgstr "अपने RadioDNS सर्वर"
+
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "प्रति पंक्ति एक: host:port के रूप में एक सर्वर (पोर्ट 80 = http), या किसी RadioDNS प्रदाता का नाम, जिसका सर्वर DNS में खोजा जाता है। इंटरनेट स्ट्रीम में अपने स्टेशन का सर्वर खोजने के लिए कोई FM या DAB id नहीं होती, इसलिए सामुदायिक सूची और स्ट्रीम के डोमेन द्वारा DNS में बताए गए सर्वर के साथ-साथ इन सर्वरों से भी पूछा जाता है।"
+
+msgid "Share with the community"
+msgstr "समुदाय के साथ साझा करें"
+
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "जब LinDVB को कोई काम करने वाला RadioDNS सर्वर मिलता है जो अभी सामुदायिक सूची में नहीं है, तो यह LinDVB परियोजना के लिए एक ई-मेल तैयार करता है (किसी खाते की आवश्यकता नहीं)। आपके भेजने के बाद, सर्वर की जाँच की जाती है और उसे सभी के लिए सूची में जोड़ा जाता है। स्वयं कुछ नहीं भेजा जाता।"
+
+msgid "Programme data of broadcasters"
+msgstr "प्रसारकों का कार्यक्रम डेटा"
+
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "RadioDNS के बिना वे प्रसारक जिनके अपने ऐप उनका कार्यक्रम, प्रसारित गीत और स्टेशन लोगो प्रकाशित करते हैं। उन रेडियो स्टेशनों के लिए उपयोग होता है जिन्हें RadioDNS नहीं जानता।"
+
+msgid "Share ({n})…"
+msgstr "साझा करें ({n})…"
+
+msgid "No new servers"
+msgstr "कोई नए सर्वर नहीं"
+
+msgid "Web address"
+msgstr "वेब पता"
+
+msgid "File"
+msgstr "फ़ाइल"
+
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "XMLTV गाइड (.xml, .xml.gz)"
+
+msgid "All files"
+msgstr "सभी फ़ाइलें"
+
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "आपके IPTV चैनलों के लिए इंटरनेट कार्यक्रम गाइड (XMLTV), प्रसारण EPG के अतिरिक्त उपयोग की जाती हैं। कई प्लेलिस्ट की अपनी गाइड होती है; जितनी चाहें जोड़ें।"
+
+msgid "From a web address"
+msgstr "वेब पते से"
+
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "किसी XMLTV गाइड (.xml या .xml.gz) का पता। इसे अपडेट से या मेनू प्रविष्टि इंटरनेट EPG अपडेट करें (XMLTV) से फिर से लोड किया जाता है।"
+
+msgid "Add Files…"
+msgstr "फ़ाइलें जोड़ें…"
+
+msgid "From files"
+msgstr "फ़ाइलों से"
+
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "XMLTV फ़ाइलें (.xml या .xml.gz)। एक साथ कई फ़ाइलें चुनी जा सकती हैं।"
+
+msgid "Your guides"
+msgstr "आपकी गाइड"
+
+msgid "Programmes"
+msgstr "कार्यक्रम"
+
+msgid "Updated"
+msgstr "अपडेट किया गया"
+
+msgid "Update"
+msgstr "अपडेट करें"
+
+msgid "Load the guide again"
+msgstr "गाइड फिर से लोड करें"
+
+msgid "Update All"
+msgstr "सभी अपडेट करें"
+
+msgid "Rename"
+msgstr "नाम बदलें"
+
+msgid "Remove the guide and the programmes only it had"
+msgstr "गाइड और केवल उसके कार्यक्रम हटाएँ"
+
+msgid "Match IPTV Channels…"
+msgstr "IPTV चैनल मिलाएँ…"
+
+msgid "Check or fix which guide channel belongs to which M3U channel."
+msgstr "जाँचें या ठीक करें कि कौन सा गाइड चैनल किस M3U चैनल का है।"
+
+msgid "Not loaded yet"
+msgstr "अभी तक लोड नहीं हुआ"
+
+msgid "Add XMLTV guides"
+msgstr "XMLTV गाइड जोड़ें"
+
+msgid "Could not load {name}"
+msgstr "{name} लोड नहीं हो सका"
+
+msgid "The file is no longer there."
+msgstr "फ़ाइल अब वहाँ नहीं है।"
+
+msgid "Guide renamed to {name}"
+msgstr "गाइड का नाम बदलकर {name} किया गया"
+
+msgid "Guide {name} removed"
+msgstr "गाइड {name} हटाई गई"
+
+msgid "Advanced"
+msgstr "उन्नत"
+
+msgid "Priority of the EPG sources"
+msgstr "EPG स्रोतों की प्राथमिकता"
+
+msgid "Automatic (recommended)"
+msgstr "स्वचालित (अनुशंसित)"
+
+msgid "Custom order"
+msgstr "कस्टम क्रम"
+
+msgid "Automatic: now and next come from the broadcast, further ahead the most complete source wins, and gaps are filled from the other sources. A programme is never shown twice."
+msgstr "स्वचालित: अभी और अगला प्रसारण से आते हैं, आगे के लिए सबसे पूर्ण स्रोत जीतता है, और अंतराल अन्य स्रोतों से भरे जाते हैं। कोई कार्यक्रम कभी दो बार नहीं दिखाया जाता।"
+
+msgid "Order of the EPG sources"
+msgstr "EPG स्रोतों का क्रम"
+
+msgid "The source at the top wins when two sources disagree; the others fill the gaps. A channel with an order of its own always uses it, for example when its broadcast EPG is poor."
+msgstr "दो स्रोतों में असहमति होने पर सबसे ऊपर वाला स्रोत जीतता है; अन्य अंतराल भरते हैं। जिस चैनल का अपना क्रम हो वह हमेशा उसी का उपयोग करता है, उदाहरण के लिए जब उसका प्रसारण EPG कमज़ोर हो।"
+
+msgid "Applies to"
+msgstr "इस पर लागू"
+
+msgid "Remove Channel"
+msgstr "चैनल हटाएँ"
+
+msgid "Move Up"
+msgstr "ऊपर ले जाएँ"
+
+msgid "Move Down"
+msgstr "नीचे ले जाएँ"
+
+msgid "Own Order for Channel"
+msgstr "चैनल के लिए अपना क्रम"
+
+msgid "LinDVB channel file (.json): everything, with the favourites lists"
+msgstr "LinDVB चैनल फ़ाइल (.json): सब कुछ, पसंदीदा सूचियों के साथ"
+
+msgid "M3U playlist (.m3u): internet channels and DVB-I streams"
+msgstr "M3U प्लेलिस्ट (.m3u): इंटरनेट चैनल और DVB-I स्ट्रीम"
+
+msgid "dvbv5 channel file (.conf): tuner channels"
+msgstr "dvbv5 चैनल फ़ाइल (.conf): ट्यूनर चैनल"
+
+msgid "CSV table (.csv): every channel"
+msgstr "CSV तालिका (.csv): हर चैनल"
+
+msgid "Export Channel List"
+msgstr "चैनल सूची निर्यात करें"
+
+msgid "TV channels only"
+msgstr "केवल टीवी चैनल"
+
+msgid "Radio stations only"
+msgstr "केवल रेडियो स्टेशन"
+
+msgid "The channels shown in the list ({n})"
+msgstr "सूची में दिखाए गए चैनल ({n})"
+
+msgid "There are no channels to export."
+msgstr "निर्यात करने के लिए कोई चैनल नहीं है।"
+
+msgid "None of these {total} channels can be stored in this format; internet channels go into M3U, tuner channels into dvbv5, every channel into CSV or the LinDVB channel file."
+msgstr "इन {total} चैनलों में से कोई भी इस प्रारूप में संग्रहीत नहीं किया जा सकता; इंटरनेट चैनल M3U में, ट्यूनर चैनल dvbv5 में, हर चैनल CSV या LinDVB चैनल फ़ाइल में जाता है।"
+
+msgid "{n} of {total} channels will be saved; the other {skipped} cannot be stored in this format."
+msgstr "{total} में से {n} चैनल सहेजे जाएँगे; बाकी {skipped} इस प्रारूप में संग्रहीत नहीं किए जा सकते।"
+
+msgid "{n} channels will be saved."
+msgstr "{n} चैनल सहेजे जाएँगे।"
+
+msgid "{n} channels exported to {path}"
+msgstr "{n} चैनल {path} में निर्यात किए गए"
+
+msgid "Name of the favourites list"
+msgstr "पसंदीदा सूची का नाम"
+
+msgid "Favourites Lists"
+msgstr "पसंदीदा सूचियाँ"
+
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "हर सूची अपना क्रम रखती है। किसी सूची के चैनलों को चैनल सूची में क्रमबद्ध करें: सूची चुनें, फिर चैनलों को खींचें या राइट-क्लिक मेनू का उपयोग करें।"
+
+msgid "Delete list"
+msgstr "सूची हटाएँ"
+
+msgid "Move up"
+msgstr "ऊपर ले जाएँ"
+
+msgid "Move down"
+msgstr "नीचे ले जाएँ"
+
+msgid "Rename Favourites List"
+msgstr "पसंदीदा सूची का नाम बदलें"
+
+msgid "Delete the list “{name}”?"
+msgstr "सूची “{name}” हटाएँ?"
+
+msgid "The channels stay in the channel list."
+msgstr "चैनल चैनल सूची में बने रहते हैं।"
+
+msgid "Needs WebKitGTK 6 (gir1.2-webkit-6.0), which is not installed."
+msgstr "WebKitGTK 6 (gir1.2-webkit-6.0) आवश्यक है, जो इंस्टॉल नहीं है।"
+
+msgid "WebKit's sandbox may not create user namespaces here (Ubuntu's AppArmor restriction), so applications cannot start safely. See docs/HBBTV.md."
+msgstr "WebKit का सैंडबॉक्स यहाँ यूज़र नेमस्पेस नहीं बना सकता (Ubuntu का AppArmor प्रतिबंध), इसलिए एप्लिकेशन सुरक्षित रूप से शुरू नहीं हो सकते। docs/HBBTV.md देखें।"
+
+msgid "HbbTV data deleted"
+msgstr "HbbTV डेटा हटाया गया"
+
+msgid "This interactive service is rated {age}+."
+msgstr "यह इंटरैक्टिव सेवा {age}+ रेटेड है।"
+
+msgid "Blocked by youth protection. Set a PIN in the preferences."
+msgstr "युवा सुरक्षा द्वारा अवरुद्ध। सेटिंग्स में एक PIN सेट करें।"
+
+msgid "Too many wrong PINs. Try again in a few minutes."
+msgstr "बहुत अधिक गलत PIN। कुछ मिनटों में फिर से प्रयास करें।"
+
+msgid "Unlock"
+msgstr "अनलॉक करें"
+
+msgid "Wrong PIN."
+msgstr "गलत PIN।"
+
+msgid "This video is rated {age}+."
+msgstr "यह वीडियो {age}+ रेटेड है।"
+
+msgid "This video is encrypted with {drm}. LinDVB does not support DRM, so it cannot be played."
+msgstr "यह वीडियो {drm} से एन्क्रिप्टेड है। LinDVB DRM का समर्थन नहीं करता, इसलिए इसे चलाया नहीं जा सकता।"
+
+msgid "This video is encrypted. LinDVB does not support DRM, so it cannot be played."
+msgstr "यह वीडियो एन्क्रिप्टेड है। LinDVB DRM का समर्थन नहीं करता, इसलिए इसे चलाया नहीं जा सकता।"
+
+msgid "Start an application from another device?"
+msgstr "किसी अन्य डिवाइस से एप्लिकेशन शुरू करें?"
+
+msgid "A device on your network wants to start “{name}” ({url})."
+msgstr "आपके नेटवर्क पर एक डिवाइस “{name}” ({url}) शुरू करना चाहता है।"
+
+msgid "an HbbTV application"
+msgstr "एक HbbTV एप्लिकेशन"
+
+msgid "Refuse"
+msgstr "अस्वीकार करें"
+
+msgid "HbbTV: {name}"
+msgstr "HbbTV: {name}"
+
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: इस चैनल पर एप्लिकेशन संकेतित नहीं है"
+
+msgid "HbbTV application could not be loaded: {msg}"
+msgstr "HbbTV एप्लिकेशन लोड नहीं हो सका: {msg}"
+
+msgid "HbbTV video could not be played: {msg}"
+msgstr "HbbTV वीडियो नहीं चल सका: {msg}"
+
+msgid "unknown error"
+msgstr "अज्ञात त्रुटि"
+
+msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
+msgstr "IPTV चैनल सूचियाँ (M3U, DVBViewer .ini, CSV)"
+
+msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
+msgstr "यह एक वेब पेज है, चैनल सूची नहीं। फ़ाइल का ही पता उपयोग करें (GitHub पर “Raw” बटन के पीछे वाला)।"
+
+msgid "Import one or more M3U playlists of internet radio stations. Every entry becomes a radio station. Stations that are already in your list are updated, the others are added."
+msgstr "इंटरनेट रेडियो स्टेशनों की एक या अधिक M3U प्लेलिस्ट आयात करें। हर प्रविष्टि एक रेडियो स्टेशन बन जाती है। जो स्टेशन आपकी सूची में पहले से हैं वे अपडेट होते हैं, बाकी जोड़े जाते हैं।"
+
+msgid "Import one or more M3U playlists or other channel lists with internet streams. Channels that are already in your list are updated, the others are added."
+msgstr "इंटरनेट स्ट्रीम वाली एक या अधिक M3U प्लेलिस्ट या अन्य चैनल सूचियाँ आयात करें। जो चैनल आपकी सूची में पहले से हैं वे अपडेट होते हैं, बाकी जोड़े जाते हैं।"
+
+msgid "Import Files…"
+msgstr "फ़ाइलें आयात करें…"
+
+msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, DVBViewer .ini, CSV या dvbv5। एक साथ कई फ़ाइलें चुनी जा सकती हैं।"
+
+msgid "Import"
+msgstr "आयात करें"
+
+msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
+msgstr "किसी M3U प्लेलिस्ट का, या एकल HLS स्ट्रीम (.m3u8) का पता।"
+
+msgid "Choose by Country or Genre…"
+msgstr "देश या शैली के अनुसार चुनें…"
+
+msgid "Station lists"
+msgstr "स्टेशन सूचियाँ"
+
+msgid "Ready-made lists of internet radio stations, one per country and one per genre. Several can be chosen at once."
+msgstr "इंटरनेट रेडियो स्टेशनों की तैयार सूचियाँ, हर देश के लिए एक और हर शैली के लिए एक। एक साथ कई चुनी जा सकती हैं।"
+
+msgid "User name"
+msgstr "उपयोगकर्ता नाम"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "The stream format the server delivers. Choose HLS when the channels do not play as MPEG-TS."
+msgstr "सर्वर द्वारा दिया जाने वाला स्ट्रीम प्रारूप। जब चैनल MPEG-TS के रूप में न चलें तो HLS चुनें।"
+
+msgid "The live channels of an Xtream Codes account. The password is kept in the list's address in the LinDVB settings."
+msgstr "एक Xtream Codes खाते के लाइव चैनल। पासवर्ड LinDVB सेटिंग्स में सूची के पते में रखा जाता है।"
+
+msgid "Server (host:9981)"
+msgstr "सर्वर (host:9981)"
+
+msgid "The channels of a Tvheadend server, with its channel tags as groups and its programme guide. Leave user name and password empty when the server does not ask for them. The password is kept in the LinDVB settings."
+msgstr "एक Tvheadend सर्वर के चैनल, समूहों के रूप में उसके चैनल टैग और उसकी कार्यक्रम गाइड के साथ। जब सर्वर न माँगे तो उपयोगकर्ता नाम और पासवर्ड खाली छोड़ें। पासवर्ड LinDVB सेटिंग्स में रखा जाता है।"
+
+msgid "Your lists"
+msgstr "आपकी सूचियाँ"
+
+msgid "Load the list again: favourites, channel numbers and guide matches stay, channels no longer in the list are removed."
+msgstr "सूची फिर से लोड करें: पसंदीदा, चैनल संख्याएँ और गाइड मिलान बने रहते हैं, जो चैनल अब सूची में नहीं हैं वे हटा दिए जाते हैं।"
+
+msgid "Give the list its own name (also the name of its channel group)"
+msgstr "सूची को उसका अपना नाम दें (यह उसके चैनल समूह का नाम भी है)"
+
+msgid "Remove the list and its channels"
+msgstr "सूची और उसके चैनल हटाएँ"
+
+msgid "Internet radio stations in your channel list: {n}"
+msgstr "आपकी चैनल सूची में इंटरनेट रेडियो स्टेशन: {n}"
+
+msgid "IPTV channels in your channel list: {n}"
+msgstr "आपकी चैनल सूची में IPTV चैनल: {n}"
+
+msgid "Imported {total_a} new and {total_u} updated channels"
+msgstr "{total_a} नए और {total_u} अपडेट किए गए चैनल आयात किए गए"
+
+msgid "{n} removed"
+msgstr "{n} हटाए गए"
+
+msgid "Import IPTV channel lists"
+msgstr "IPTV चैनल सूचियाँ आयात करें"
+
+msgid "Could not import {name}"
+msgstr "{name} आयात नहीं हो सका"
+
+msgid "The file has no channels."
+msgstr "फ़ाइल में कोई चैनल नहीं है।"
+
+msgid "Downloading {url}…"
+msgstr "{url} डाउनलोड हो रहा है…"
+
+msgid "The address has no channels."
+msgstr "इस पते पर कोई चैनल नहीं है।"
+
+msgid "List renamed to {name}"
+msgstr "सूची का नाम बदलकर {name} किया गया"
+
+msgid "{n} channels removed"
+msgstr "{n} चैनल हटाए गए"
+
+msgid "Cover lookup failed: {e}"
+msgstr "कवर खोज विफल: {e}"
+
+msgid "Swap with the main picture"
+msgstr "मुख्य चित्र से अदला-बदली करें"
+
+msgid "Close picture in picture"
+msgstr "पिक्चर इन पिक्चर बंद करें"
+
+msgid "Picture in picture: {error}"
+msgstr "पिक्चर इन पिक्चर: {error}"
+
+msgid "Picture in picture works with internet channels; DVB channels need a second tuner."
+msgstr "पिक्चर इन पिक्चर इंटरनेट चैनलों के साथ काम करता है; DVB चैनलों को दूसरा ट्यूनर चाहिए।"
+
+msgid "Channel Mosaic"
+msgstr "चैनल मोज़ेक"
+
+msgid "Previous channels"
+msgstr "पिछले चैनल"
+
+msgid "Next channels"
+msgstr "अगले चैनल"
+
+msgid "The mosaic shows internet channels. The list has none in the current view."
+msgstr "मोज़ेक इंटरनेट चैनल दिखाता है। वर्तमान दृश्य में सूची में कोई नहीं है।"
+
+msgid "Page {page} of {pages} · {n} internet channels"
+msgstr "पृष्ठ {page} / {pages} · {n} इंटरनेट चैनल"
+
+msgid "Click to watch {name}"
+msgstr "{name} देखने के लिए क्लिक करें"
+
+msgid "Radio Station Lists"
+msgstr "रेडियो स्टेशन सूचियाँ"
+
+msgid "By country"
+msgstr "देश के अनुसार"
+
+msgid "By genre"
+msgstr "शैली के अनुसार"
+
+msgid "No station lists"
+msgstr "कोई स्टेशन सूची नहीं"
+
+msgid "Station lists by {author}"
+msgstr "{author} की स्टेशन सूचियाँ"
+
+msgid "Loading the station lists…"
+msgstr "स्टेशन सूचियाँ लोड हो रही हैं…"
+
+msgid "The station lists could not be loaded: {error}"
+msgstr "स्टेशन सूचियाँ लोड नहीं हो सकीं: {error}"
+
+msgid "Already in your lists"
+msgstr "आपकी सूचियों में पहले से"
+
+msgid "{n} stations"
+msgstr "{n} स्टेशन"
+
+msgid "Lists chosen: {n}"
+msgstr "चुनी गई सूचियाँ: {n}"
+
+msgid "Universal (9750/10600, 11700)"
+msgstr "यूनिवर्सल (9750/10600, 11700)"
+
+msgid "Single 10750"
+msgstr "सिंगल 10750"
+
+msgid "Single 10700"
+msgstr "सिंगल 10700"
+
+msgid "Single 11300"
+msgstr "सिंगल 11300"
+
+msgid "Extended"
+msgstr "विस्तारित"
+
+msgid "Initial letter"
+msgstr "प्रारंभिक अक्षर"
+
+msgid "Receives: {systems}"
+msgstr "प्राप्त करता है: {systems}"
+
+msgid "The tuner does not say what it receives, so every list is offered."
+msgstr "ट्यूनर नहीं बताता कि वह क्या प्राप्त करता है, इसलिए हर सूची प्रस्तुत की जाती है।"
+
+msgid "The SAT>IP server controls the LNB and the DiSEqC switch; the DiSEqC port chooses its source (1 to 4)."
+msgstr "SAT>IP सर्वर LNB और DiSEqC स्विच को नियंत्रित करता है; DiSEqC पोर्ट उसका स्रोत चुनता है (1 से 4)।"
+
+msgid "Single-cable setup of this tuner: {setup}"
+msgstr "इस ट्यूनर का सिंगल-केबल सेटअप: {setup}"
+
+msgid "This transponder list has no satellite transponders.\n"
+msgstr "इस ट्रांसपोंडर सूची में कोई उपग्रह ट्रांसपोंडर नहीं है।\n"
+
+msgid "The tuner is busy (recording or channel analysis).\n"
+msgstr "ट्यूनर व्यस्त है (रिकॉर्डिंग या चैनल विश्लेषण)।\n"
+
+msgid "This transponder list has no transponders for this tuner.\n"
+msgstr "इस ट्रांसपोंडर सूची में इस ट्यूनर के लिए कोई ट्रांसपोंडर नहीं है।\n"
+
+msgid "SAT>IP: the search uses the frequencies of the list (no NIT search)."
+msgstr "SAT>IP: खोज सूची की आवृत्तियों का उपयोग करती है (कोई NIT खोज नहीं)।"
+
+msgid "Lock"
+msgstr "लॉक"
+
+msgid "Channel Search"
+msgstr "चैनल खोज"
+
+msgid "Device"
+msgstr "डिवाइस"
+
+msgid "(no tuner)"
+msgstr "(कोई ट्यूनर नहीं)"
+
+msgid "Satellites"
+msgstr "उपग्रह"
+
+msgid "Add satellite"
+msgstr "उपग्रह जोड़ें"
+
+msgid "Search several dish positions behind a DiSEqC switch in one go"
+msgstr "DiSEqC स्विच के पीछे की कई डिश स्थितियों को एक बार में खोजें"
+
+msgid "LNB type"
+msgstr "LNB प्रकार"
+
+msgid "Target group"
+msgstr "लक्ष्य समूह"
+
+msgid "Search for additional frequencies (NIT)"
+msgstr "अतिरिक्त आवृत्तियाँ खोजें (NIT)"
+
+msgid "Only add free-to-air channels"
+msgstr "केवल फ़्री-टू-एयर चैनल जोड़ें"
+
+msgid "Only update existing channels"
+msgstr "केवल मौजूदा चैनल अपडेट करें"
+
+msgid "Update channel names"
+msgstr "चैनल के नाम अपडेट करें"
+
+msgid "Group by"
+msgstr "इसके अनुसार समूहित करें"
+
+msgid "Add folder…"
+msgstr "फ़ोल्डर जोड़ें…"
+
+msgid "Folder with transponder lists (dtv-scan-tables or DVBViewer style .ini)"
+msgstr "ट्रांसपोंडर सूचियों वाला फ़ोल्डर (dtv-scan-tables या DVBViewer शैली .ini)"
+
+msgid "Start Search"
+msgstr "खोज शुरू करें"
+
+msgid "Stop"
+msgstr "रोकें"
+
+msgid "(no lists found)"
+msgstr "(कोई सूची नहीं मिली)"
+
+msgid "Search this satellite"
+msgstr "इस उपग्रह को खोजें"
+
+msgid "DiSEqC port"
+msgstr "DiSEqC पोर्ट"
+
+msgid "Transponders: search single ones, add, change or remove them"
+msgstr "ट्रांसपोंडर: अलग-अलग खोजें, जोड़ें, बदलें या हटाएँ"
+
+msgid "Each satellite needs a DiSEqC port of its own."
+msgstr "हर उपग्रह को अपना DiSEqC पोर्ट चाहिए।"
+
+msgid "Tick the satellites to search."
+msgstr "खोजने के लिए उपग्रहों पर निशान लगाएँ।"
+
+msgid "{n} transponders; where only some are ticked, just those are searched."
+msgstr "{n} ट्रांसपोंडर; जहाँ केवल कुछ पर निशान है, केवल वही खोजे जाते हैं।"
+
+msgid "{n} transponders from the lists of these positions; the search adds the ones the network announces (NIT)."
+msgstr "इन स्थितियों की सूचियों से {n} ट्रांसपोंडर; खोज नेटवर्क द्वारा घोषित ट्रांसपोंडर (NIT) जोड़ती है।"
+
+msgid "Own transponder list: {positions}."
+msgstr "अपनी ट्रांसपोंडर सूची: {positions}।"
+
+msgid "Blind scan: tries {n} frequencies, about {minutes} min."
+msgstr "ब्लाइंड स्कैन: {n} आवृत्तियाँ आज़माता है, लगभग {minutes} मिनट।"
+
+msgid "{n} frequencies from the list."
+msgstr "सूची से {n} आवृत्तियाँ।"
+
+msgid "e.g. Astra 19.2°E"
+msgstr "उदा. Astra 19.2°E"
+
+msgid "Folder with transponder lists"
+msgstr "ट्रांसपोंडर सूचियों वाला फ़ोल्डर"
+
+msgid "No transponder list selected. Install dtv-scan-tables or add a folder.\n"
+msgstr "कोई ट्रांसपोंडर सूची चयनित नहीं। dtv-scan-tables इंस्टॉल करें या एक फ़ोल्डर जोड़ें।\n"
+
+msgid "\nNo channels found.\n"
+msgstr "\nकोई चैनल नहीं मिला।\n"
+
+msgid "\nDone: {added} new, {updated} updated channels.\n"
+msgstr "\nपूर्ण: {added} नए, {updated} अपडेट किए गए चैनल।\n"
+
+msgid "Pause / play"
+msgstr "रोकें / चलाएँ"
+
+msgid "Back / forward 10 seconds (timeshift, files)"
+msgstr "10 सेकंड पीछे / आगे (टाइमशिफ़्ट, फ़ाइलें)"
+
+msgid "Back to live"
+msgstr "लाइव पर वापस"
+
+msgid "Mute"
+msgstr "म्यूट"
+
+msgid "Volume up / down"
+msgstr "वॉल्यूम बढ़ाएँ / घटाएँ"
+
+msgid "Sound earlier / later (audio delay of the channel)"
+msgstr "ध्वनि पहले / बाद में (चैनल का ऑडियो विलंब)"
+
+msgid "Next radio visualisation"
+msgstr "अगला रेडियो विज़ुअलाइज़ेशन"
+
+msgid "Next / previous playlist entry"
+msgstr "अगली / पिछली प्लेलिस्ट प्रविष्टि"
+
+msgid "Previous / next channel"
+msgstr "पिछला / अगला चैनल"
+
+msgid "Next / previous channel"
+msgstr "अगला / पिछला चैनल"
+
+msgid "Channel by number (type the digits)"
+msgstr "संख्या द्वारा चैनल (अंक टाइप करें)"
+
+msgid "Last channel"
+msgstr "अंतिम चैनल"
+
+msgid "Switch TV / radio"
+msgstr "टीवी / रेडियो बदलें"
+
+msgid "Show / hide the channel list"
+msgstr "चैनल सूची दिखाएँ / छिपाएँ"
+
+msgid "Programme guide and recording"
+msgstr "कार्यक्रम गाइड और रिकॉर्डिंग"
+
+msgid "Programme guide (EPG)"
+msgstr "कार्यक्रम गाइड (EPG)"
+
+msgid "Timer recordings"
+msgstr "टाइमर रिकॉर्डिंग"
+
+msgid "Programme info (OSD)"
+msgstr "कार्यक्रम जानकारी (OSD)"
+
+msgid "Teletext and interactive services"
+msgstr "टेलीटेक्स्ट और इंटरैक्टिव सेवाएँ"
+
+msgid "HbbTV (red button)"
+msgstr "HbbTV (लाल बटन)"
+
+msgid "View"
+msgstr "दृश्य"
+
+msgid "Full screen"
+msgstr "पूर्ण स्क्रीन"
+
+msgid "Leave full screen"
+msgstr "पूर्ण स्क्रीन से बाहर निकलें"
+
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+msgid "Application"
+msgstr "एप्लिकेशन"
+
+msgid "Main menu"
+msgstr "मुख्य मेनू"
+
+msgid "Open media file"
+msgstr "मीडिया फ़ाइल खोलें"
+
+msgid "Open URL"
+msgstr "URL खोलें"
+
+msgid "Keyboard shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+msgid "Keyboard Shortcuts"
+msgstr "कीबोर्ड शॉर्टकट"
+
+msgid "Records every stream the channel announces, also HbbTV data and new audio tracks, with a programme table for this channel only. Only MPEG-TS can hold it, so TS is used."
+msgstr "चैनल द्वारा घोषित हर स्ट्रीम रिकॉर्ड करता है, HbbTV डेटा और नए ऑडियो ट्रैक भी, केवल इस चैनल के लिए कार्यक्रम तालिका के साथ। इसे केवल MPEG-TS रख सकता है, इसलिए TS का उपयोग होता है।"
+
+msgid "HH:MM"
+msgstr "HH:MM"
+
+msgid "Recording Timers"
+msgstr "रिकॉर्डिंग टाइमर"
+
+msgid "Search channels"
+msgstr "चैनल खोजें"
+
+msgid "  (Radio)"
+msgstr "  (रेडियो)"
+
+msgid "Date"
+msgstr "तारीख़"
+
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+msgid "Series"
+msgstr "श्रृंखला"
+
+msgid "Once"
+msgstr "एक बार"
+
+msgid "Action"
+msgstr "क्रिया"
+
+msgid "After"
+msgstr "बाद में"
+
+msgid "Disabled"
+msgstr "अक्षम"
+
+msgid "Series recordings"
+msgstr "श्रृंखला रिकॉर्डिंग"
+
+msgid "Programme"
+msgstr "कार्यक्रम"
+
+msgid "Pick a channel on the left"
+msgstr "बाईं ओर एक चैनल चुनें"
+
+msgid "_Name"
+msgstr "नाम(_N)"
+
+msgid "Time"
+msgstr "समय"
+
+msgid "Repeat every {day}"
+msgstr "हर {day} दोहराएँ"
+
+msgid "_Date"
+msgstr "तारीख़(_D)"
+
+msgid "_Start"
+msgstr "शुरू(_S)"
+
+msgid "_End"
+msgstr "अंत(_E)"
+
+msgid "_Lead (min)"
+msgstr "पहले (मिनट)(_L)"
+
+msgid "_Follow (min)"
+msgstr "बाद (मिनट)(_F)"
+
+msgid "Repeat on"
+msgstr "इन दिनों दोहराएँ"
+
+msgid "_Timer action"
+msgstr "टाइमर क्रिया(_T)"
+
+msgid "_After recording"
+msgstr "रिकॉर्डिंग के बाद(_A)"
+
+msgid "General settings"
+msgstr "सामान्य सेटिंग्स"
+
+msgid "For this recording"
+msgstr "इस रिकॉर्डिंग के लिए"
+
+msgid "General settings: formats, audio tracks and extra streams come from the preferences when the recording starts."
+msgstr "सामान्य सेटिंग्स: रिकॉर्डिंग शुरू होने पर प्रारूप, ऑडियो ट्रैक और अतिरिक्त स्ट्रीम सेटिंग्स से लिए जाते हैं।"
+
+msgid "Formats and _tracks"
+msgstr "प्रारूप और ट्रैक(_T)"
+
+msgid "Whole series"
+msgstr "पूरी श्रृंखला"
+
+msgid "Next recording only"
+msgstr "केवल अगली रिकॉर्डिंग"
+
+msgid "_Apply to"
+msgstr "इस पर लागू करें(_A)"
+
+msgid "T_V format"
+msgstr "टीवी प्रारूप(_V)"
+
+msgid "_Radio format"
+msgstr "रेडियो प्रारूप(_R)"
+
+msgid "Preferred language only: the tracks in the audio language from the preferences, without audio description. MP4 and the radio audio file keep one track."
+msgstr "केवल पसंदीदा भाषा: सेटिंग्स की ऑडियो भाषा वाले ट्रैक, ऑडियो विवरण के बिना। MP4 और रेडियो ऑडियो फ़ाइल एक ट्रैक रखते हैं।"
+
+msgid "Audi_o tracks"
+msgstr "ऑडियो ट्रैक(_O)"
+
+msgid "Teletext only exists in MPEG-TS, so TS is used."
+msgstr "टेलीटेक्स्ट केवल MPEG-TS में होता है, इसलिए TS का उपयोग होता है।"
+
+msgid "EPG data (EIT) only exists in MPEG-TS, so TS is used."
+msgstr "EPG डेटा (EIT) केवल MPEG-TS में होता है, इसलिए TS का उपयोग होता है।"
+
+msgid "TS keeps all subtitle streams. MKV gets the teletext subtitle page as a text track; DVB bitmap subtitles are kept in TS only."
+msgstr "TS सभी उपशीर्षक स्ट्रीम रखता है। MKV को टेलीटेक्स्ट उपशीर्षक पृष्ठ पाठ ट्रैक के रूप में मिलता है; DVB बिटमैप उपशीर्षक केवल TS में रखे जाते हैं।"
+
+msgid "Extra streams"
+msgstr "अतिरिक्त स्ट्रीम"
+
+msgid "Folder…"
+msgstr "फ़ोल्डर…"
+
+msgid "File _naming scheme"
+msgstr "फ़ाइल नामकरण योजना(_N)"
+
+msgid "Use the recording folder from the preferences"
+msgstr "सेटिंग्स का रिकॉर्डिंग फ़ोल्डर उपयोग करें"
+
+msgid "Placeholders"
+msgstr "प्लेसहोल्डर"
+
+msgid "{folder} (from the preferences)"
+msgstr "{folder} (सेटिंग्स से)"
+
+msgid "Folder: "
+msgstr "फ़ोल्डर: "
+
+msgid "New"
+msgstr "नया"
+
+msgid "Clear the editor"
+msgstr "संपादक साफ़ करें"
+
+msgid "Enable/Disable"
+msgstr "सक्षम/अक्षम करें"
+
+msgid "Switch the selected timer on or off"
+msgstr "चयनित टाइमर चालू या बंद करें"
+
+msgid "Delete the selected timer"
+msgstr "चयनित टाइमर हटाएँ"
+
+msgid "Save as default"
+msgstr "डिफ़ॉल्ट के रूप में सहेजें"
+
+msgid "Use these formats and extra streams for new timers and manual recordings"
+msgstr "नए टाइमरों और मैन्युअल रिकॉर्डिंग के लिए इन प्रारूपों और अतिरिक्त स्ट्रीम का उपयोग करें"
+
+msgid "Save the editor's settings to the selected timer"
+msgstr "संपादक की सेटिंग्स चयनित टाइमर में सहेजें"
+
+msgid "Add the editor's settings as a new timer"
+msgstr "संपादक की सेटिंग्स को नए टाइमर के रूप में जोड़ें"
+
+msgid "Series title"
+msgstr "श्रृंखला शीर्षक"
+
+msgid "Delete series rule"
+msgstr "श्रृंखला नियम हटाएँ"
+
+msgid "{items} can only be kept in MPEG-TS, so TS is used."
+msgstr "{items} केवल MPEG-TS में रखे जा सकते हैं, इसलिए TS का उपयोग होता है।"
+
+msgid "Subtitles fit into TS or MKV."
+msgstr "उपशीर्षक TS या MKV में आ जाते हैं।"
+
+msgid "No preferred audio language in the preferences: the first track is recorded."
+msgstr "सेटिंग्स में कोई पसंदीदा ऑडियो भाषा नहीं: पहला ट्रैक रिकॉर्ड किया जाता है।"
+
+msgid "File: {v0}"
+msgstr "फ़ाइल: {v0}"
+
+msgid "Edit timer"
+msgstr "टाइमर संपादित करें"
+
+msgid "New timer"
+msgstr "नया टाइमर"
+
+msgid "Invalid start or end time"
+msgstr "अमान्य प्रारंभ या समाप्ति समय"
+
+msgid "Use HH:MM, for example 20:15."
+msgstr "HH:MM का उपयोग करें, उदाहरण के लिए 20:15।"
+
+msgid "No channel"
+msgstr "कोई चैनल नहीं"
+
+msgid "Pick the channel to record in the list on the left."
+msgstr "बाईं ओर की सूची में रिकॉर्ड करने के लिए चैनल चुनें।"
+
+msgid "Recording defaults saved"
+msgstr "रिकॉर्डिंग डिफ़ॉल्ट सहेजे गए"
+
+msgid "Record with Options"
+msgstr "विकल्पों के साथ रिकॉर्ड करें"
+
+msgid "_Format"
+msgstr "प्रारूप(_F)"
+
+msgid "Teletext and EPG data can only be kept in MPEG-TS, so TS is used."
+msgstr "टेलीटेक्स्ट और EPG डेटा केवल MPEG-TS में रखे जा सकते हैं, इसलिए TS का उपयोग होता है।"
+
+msgid "Preferred audio language: {lang}."
+msgstr "पसंदीदा ऑडियो भाषा: {lang}।"
+
+msgid "Horizontal"
+msgstr "क्षैतिज"
+
+msgid "Vertical"
+msgstr "ऊर्ध्वाधर"
+
+msgid "Left (circular)"
+msgstr "बायाँ (वृत्ताकार)"
+
+msgid "Right (circular)"
+msgstr "दायाँ (वृत्ताकार)"
+
+msgid "Auto"
+msgstr "स्वचालित"
+
+msgid "Transponders of {position}"
+msgstr "{position} के ट्रांसपोंडर"
+
+msgid "Add…"
+msgstr "जोड़ें…"
+
+msgid "Edit…"
+msgstr "संपादित करें…"
+
+msgid "Tick all"
+msgstr "सभी पर निशान लगाएँ"
+
+msgid "Tick none"
+msgstr "किसी पर निशान नहीं"
+
+msgid "Back to the lists"
+msgstr "सूचियों पर वापस"
+
+msgid "Forget the changes to this position and use the transponder lists again"
+msgstr "इस स्थिति में किए गए परिवर्तन भूल जाएँ और फिर से ट्रांसपोंडर सूचियों का उपयोग करें"
+
+msgid "All {n} transponders are searched."
+msgstr "सभी {n} ट्रांसपोंडर खोजे जाते हैं।"
+
+msgid "{on} of {n} transponders are searched. A search of single transponders does not add the ones the network announces (NIT)."
+msgstr "{n} में से {on} ट्रांसपोंडर खोजे जाते हैं। अलग-अलग ट्रांसपोंडरों की खोज नेटवर्क द्वारा घोषित (NIT) ट्रांसपोंडर नहीं जोड़ती।"
+
+msgid "The changed list is kept for this position."
+msgstr "बदली गई सूची इस स्थिति के लिए रखी जाती है।"
+
+msgid "This transponder is already in the list."
+msgstr "यह ट्रांसपोंडर पहले से सूची में है।"
+
+msgid "Tick the transponders to search."
+msgstr "खोजने के लिए ट्रांसपोंडरों पर निशान लगाएँ।"
+
+msgid "The list could not be saved."
+msgstr "सूची सहेजी नहीं जा सकी।"
+
+msgid "Edit transponder"
+msgstr "ट्रांसपोंडर संपादित करें"
+
+msgid "Add transponder"
+msgstr "ट्रांसपोंडर जोड़ें"
+
+msgid "DVB-S only uses QPSK; choose DVB-S2 for 8PSK, 16APSK and 32APSK."
+msgstr "DVB-S केवल QPSK का उपयोग करता है; 8PSK, 16APSK और 32APSK के लिए DVB-S2 चुनें।"
+
+msgid "This transponder is not valid."
+msgstr "यह ट्रांसपोंडर मान्य नहीं है।"
+
+msgid "Unchanged"
+msgstr "अपरिवर्तित"
+
+msgid "Changed"
+msgstr "बदला गया"
+
+msgid "No longer broadcast"
+msgstr "अब प्रसारित नहीं"
+
+msgid "Bandwidth"
+msgstr "बैंडविड्थ"
+
+msgid "yes"
+msgstr "हाँ"
+
+msgid "Add Channels"
+msgstr "चैनल जोड़ें"
+
+msgid "Tune Channel"
+msgstr "चैनल ट्यून करें"
+
+msgid "No tuner found."
+msgstr "कोई ट्यूनर नहीं मिला।"
+
+msgid "Log"
+msgstr "लॉग"
+
+msgid "The PLP of a DVB-T2 multiplex that sends several; -1 leaves the choice to the tuner"
+msgstr "कई PLP भेजने वाले DVB-T2 मल्टीप्लेक्स का PLP; -1 चुनाव ट्यूनर पर छोड़ता है"
+
+msgid "Enter by hand"
+msgstr "हाथ से दर्ज करें"
+
+msgid "Tuning…"
+msgstr "ट्यून हो रहा है…"
+
+msgid "The tuner could not be used."
+msgstr "ट्यूनर का उपयोग नहीं किया जा सका।"
+
+msgid "No channels found on this frequency."
+msgstr "इस आवृत्ति पर कोई चैनल नहीं मिला।"
+
+msgid "{same} unchanged, {changed} changed, {new} new, {gone} no longer broadcast."
+msgstr "{same} अपरिवर्तित, {changed} बदले गए, {new} नए, {gone} अब प्रसारित नहीं।"
+
+msgid "Saved: {added} added, {updated} updated, {removed} removed."
+msgstr "सहेजा गया: {added} जोड़े गए, {updated} अपडेट किए गए, {removed} हटाए गए।"
+
+msgid "Visualisation '{v0}' failed: {e}"
+msgstr "विज़ुअलाइज़ेशन '{v0}' विफल: {e}"
+
+msgid "OpenGL{v0} {major}.{minor} is too old"
+msgstr "OpenGL{v0} {major}.{minor} बहुत पुराना है"
+
+msgid "Subtitles via satellite"
+msgstr "उपग्रह द्वारा उपशीर्षक"
+
+msgid "Subtitles via cable"
+msgstr "केबल द्वारा उपशीर्षक"
+
+msgid "Subtitles via antenna"
+msgstr "एंटीना द्वारा उपशीर्षक"
+
+msgid "Playback error: "
+msgstr "प्लेबैक त्रुटि: "
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Fit"
+msgstr "फ़िट करें"
+
+msgid "Fill (crop)"
+msgstr "भरें (क्रॉप)"
+
+msgid "Stretch"
+msgstr "खींचें"
+
+msgid "Playback error: {m}"
+msgstr "प्लेबैक त्रुटि: {m}"
+
+msgid "{name} video decoding failed, playing with the next decoder"
+msgstr "{name} वीडियो डिकोडिंग विफल, अगले डिकोडर से चला रहा है"
+
+msgid "Plugin action failed: {e}"
+msgstr "प्लगइन क्रिया विफल: {e}"
+
+msgid "Open Media File…"
+msgstr "मीडिया फ़ाइल खोलें…"
+
+msgid "Open URL…"
+msgstr "URL खोलें…"
+
+msgid "Import Channel List…"
+msgstr "चैनल सूची आयात करें…"
+
+msgid "Export Channel List…"
+msgstr "चैनल सूची निर्यात करें…"
+
+msgid "Programme Guide (EPG)"
+msgstr "कार्यक्रम गाइड (EPG)"
+
+msgid "Update Internet EPG (XMLTV)"
+msgstr "इंटरनेट EPG अपडेट करें (XMLTV)"
+
+msgid "Export Programme Guide (XMLTV)…"
+msgstr "कार्यक्रम गाइड निर्यात करें (XMLTV)…"
+
+msgid "Switch TV / Radio"
+msgstr "टीवी / रेडियो बदलें"
+
+msgid "Recordings"
+msgstr "रिकॉर्डिंग"
+
+msgid "Timer Recordings"
+msgstr "टाइमर रिकॉर्डिंग"
+
+msgid "Channel Analysis…"
+msgstr "चैनल विश्लेषण…"
+
+msgid "CAM Menu (CI Module)…"
+msgstr "CAM मेनू (CI मॉड्यूल)…"
+
+msgid "Audio Track"
+msgstr "ऑडियो ट्रैक"
+
+msgid "Play Rate"
+msgstr "प्लेबैक दर"
+
+msgid "Back 10 s"
+msgstr "10 सेकंड पीछे"
+
+msgid "Forward 10 s"
+msgstr "10 सेकंड आगे"
+
+msgid "Back 1 min"
+msgstr "1 मिनट पीछे"
+
+msgid "Forward 1 min"
+msgstr "1 मिनट आगे"
+
+msgid "Back to Live"
+msgstr "लाइव पर वापस"
+
+msgid "Jump"
+msgstr "कूदें"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Random Order"
+msgstr "यादृच्छिक क्रम"
+
+msgid "Endless Playback"
+msgstr "अनंत प्लेबैक"
+
+msgid "Keep Timeshift as Recording"
+msgstr "टाइमशिफ़्ट को रिकॉर्डिंग के रूप में रखें"
+
+msgid "Rebuild Playback"
+msgstr "प्लेबैक फिर से बनाएँ"
+
+msgid "Video Off (audio only)"
+msgstr "वीडियो बंद (केवल ऑडियो)"
+
+msgid "Show Selected Channel"
+msgstr "चयनित चैनल दिखाएँ"
+
+msgid "Swap Pictures"
+msgstr "चित्र अदला-बदली करें"
+
+msgid "Picture in Picture"
+msgstr "पिक्चर इन पिक्चर"
+
+msgid "Channel Mosaic…"
+msgstr "चैनल मोज़ेक…"
+
+msgid "Stop in {mins} min"
+msgstr "{mins} मिनट में रोकें"
+
+msgid "Stop after current programme"
+msgstr "वर्तमान कार्यक्रम के बाद रोकें"
+
+msgid "Sleep Timer"
+msgstr "स्लीप टाइमर"
+
+msgid "Sound Later (+{AUDIO_DELAY_STEP} ms, K)"
+msgstr "ध्वनि बाद में (+{AUDIO_DELAY_STEP} ms, K)"
+
+msgid "Sound Earlier (−{AUDIO_DELAY_STEP} ms, J)"
+msgstr "ध्वनि पहले (−{AUDIO_DELAY_STEP} ms, J)"
+
+msgid "Reset"
+msgstr "रीसेट करें"
+
+msgid "Audio Delay (this channel)"
+msgstr "ऑडियो विलंब (यह चैनल)"
+
+msgid "Full Screen"
+msgstr "पूर्ण स्क्रीन"
+
+msgid "Show/Hide Channel List"
+msgstr "चैनल सूची दिखाएँ/छिपाएँ"
+
+msgid "Aspect / Zoom"
+msgstr "पक्षानुपात / ज़ूम"
+
+msgid "Window Size"
+msgstr "विंडो आकार"
+
+msgid "Picture Settings…"
+msgstr "चित्र सेटिंग्स…"
+
+msgid "Equalizer…"
+msgstr "इक्वलाइज़र…"
+
+msgid "Radio Visualisation"
+msgstr "रेडियो विज़ुअलाइज़ेशन"
+
+msgid "Plugins…"
+msgstr "प्लगइन…"
+
+msgid "About LinDVB"
+msgstr "LinDVB के बारे में"
+
+msgid "Show/hide channel list (F9)"
+msgstr "चैनल सूची दिखाएँ/छिपाएँ (F9)"
+
+msgid "Main menu (F10)"
+msgstr "मुख्य मेनू (F10)"
+
+msgid "Programme guide (Ctrl+E)"
+msgstr "कार्यक्रम गाइड (Ctrl+E)"
+
+msgid "Teletext (Ctrl+Shift+T)"
+msgstr "टेलीटेक्स्ट (Ctrl+Shift+T)"
+
+msgid "HbbTV: not available on this channel"
+msgstr "HbbTV: इस चैनल पर उपलब्ध नहीं"
+
+msgid "Show TV channels (Ctrl+M switches)"
+msgstr "टीवी चैनल दिखाएँ (Ctrl+M बदलता है)"
+
+msgid "Show radio stations (Ctrl+M switches)"
+msgstr "रेडियो स्टेशन दिखाएँ (Ctrl+M बदलता है)"
+
+msgid "Show your favourites lists (Ctrl+D)"
+msgstr "अपनी पसंदीदा सूचियाँ दिखाएँ (Ctrl+D)"
+
+msgid "Show your recordings (double-click plays one)"
+msgstr "अपनी रिकॉर्डिंग दिखाएँ (डबल-क्लिक से एक चलती है)"
+
+msgid "Area"
+msgstr "क्षेत्र"
+
+msgid "Reset the filter and the search"
+msgstr "फ़िल्टर और खोज रीसेट करें"
+
+msgid "Edit this favourites list"
+msgstr "यह पसंदीदा सूची संपादित करें"
+
+msgid "Hide this notice until the next version"
+msgstr "अगले संस्करण तक यह सूचना छिपाएँ"
+
+msgid "Previous channel (Page Down)"
+msgstr "पिछला चैनल (Page Down)"
+
+msgid "Pause / timeshift (Space)"
+msgstr "रोकें / टाइमशिफ़्ट (Space)"
+
+msgid "Stop (switch the channel off)"
+msgstr "बंद करें (चैनल बंद करें)"
+
+msgid "Next channel (Page Up)"
+msgstr "अगला चैनल (Page Up)"
+
+msgid "Record current channel (Ctrl+R)"
+msgstr "वर्तमान चैनल रिकॉर्ड करें (Ctrl+R)"
+
+msgid "Choose format and tracks for this recording"
+msgstr "इस रिकॉर्डिंग के लिए प्रारूप और ट्रैक चुनें"
+
+msgid "Seek"
+msgstr "खोजें"
+
+msgid "LIVE"
+msgstr "लाइव"
+
+msgid "Back to live (L)"
+msgstr "लाइव पर वापस (L)"
+
+msgid "Mute (M)"
+msgstr "म्यूट (M)"
+
+msgid "Volume"
+msgstr "वॉल्यूम"
+
+msgid "Audio track"
+msgstr "ऑडियो ट्रैक"
+
+msgid "Playback and picture settings"
+msgstr "प्लेबैक और चित्र सेटिंग्स"
+
+msgid "Full screen (F)"
+msgstr "पूर्ण स्क्रीन (F)"
+
+msgid "\nNow: {title}"
+msgstr "\nअभी: {title}"
+
+msgid "All sources"
+msgstr "सभी स्रोत"
+
+msgid "All areas"
+msgstr "सभी क्षेत्र"
+
+msgid "Picture quality"
+msgstr "चित्र गुणवत्ता"
+
+msgid "Tags"
+msgstr "टैग"
+
+msgid "{n} of {total} recordings shown"
+msgstr "{total} में से {n} रिकॉर्डिंग दिखाई गईं"
+
+msgid "{n} of {total} favourites shown"
+msgstr "{total} में से {n} पसंदीदा दिखाए गए"
+
+msgid "{n} of {total} radio stations shown"
+msgstr "{total} में से {n} रेडियो स्टेशन दिखाए गए"
+
+msgid "{n} of {total} TV channels shown"
+msgstr "{total} में से {n} टीवी चैनल दिखाए गए"
+
+msgid "Remove from “{name}”"
+msgstr "“{name}” से हटाएँ"
+
+msgid "Move to the top"
+msgstr "सबसे ऊपर ले जाएँ"
+
+msgid "Move to the bottom"
+msgstr "सबसे नीचे ले जाएँ"
+
+msgid "Order in this list"
+msgstr "इस सूची में क्रम"
+
+msgid "Remove from Favourites"
+msgstr "पसंदीदा से हटाएँ"
+
+msgid "Add to Favourites"
+msgstr "पसंदीदा में जोड़ें"
+
+msgid "Manage favourites lists…"
+msgstr "पसंदीदा सूचियाँ प्रबंधित करें…"
+
+msgid "Show as Picture in Picture"
+msgstr "पिक्चर इन पिक्चर के रूप में दिखाएँ"
+
+msgid "Select a channel in the list first"
+msgstr "पहले सूची में एक चैनल चुनें"
+
+msgid "Close the interactive service (Esc)"
+msgstr "इंटरैक्टिव सेवा बंद करें (Esc)"
+
+msgid "Interactive service of the channel (red button, F5)"
+msgstr "चैनल की इंटरैक्टिव सेवा (लाल बटन, F5)"
+
+msgid "Newest first"
+msgstr "सबसे नया पहले"
+
+msgid "Oldest first"
+msgstr "सबसे पुराना पहले"
+
+msgid "By title"
+msgstr "शीर्षक के अनुसार"
+
+msgid "By channel"
+msgstr "चैनल के अनुसार"
+
+msgid "Largest first"
+msgstr "सबसे बड़ा पहले"
+
+msgid "Sort the recordings"
+msgstr "रिकॉर्डिंग क्रमबद्ध करें"
+
+msgid "Open the recording folder"
+msgstr "रिकॉर्डिंग फ़ोल्डर खोलें"
+
+msgid "Look for new recordings"
+msgstr "नई रिकॉर्डिंग खोजें"
+
+msgid "No recordings yet.\n\nRecordings are saved in\n{main}"
+msgstr "अभी तक कोई रिकॉर्डिंग नहीं।\n\nरिकॉर्डिंग यहाँ सहेजी जाती हैं\n{main}"
+
+msgid "No recording folder set in the preferences."
+msgstr "सेटिंग्स में कोई रिकॉर्डिंग फ़ोल्डर सेट नहीं है।"
+
+msgid "Recording in progress"
+msgstr "रिकॉर्डिंग जारी है"
+
+msgid "Watched"
+msgstr "देखा गया"
+
+msgid "Watched up to {pos}"
+msgstr "{pos} तक देखा गया"
+
+msgid "Recording not found: {path}"
+msgstr "रिकॉर्डिंग नहीं मिली: {path}"
+
+msgid "Continuing at {pos}"
+msgstr "{pos} से जारी"
+
+msgid "Folder not found: {folder}"
+msgstr "फ़ोल्डर नहीं मिला: {folder}"
+
+msgid "Play"
+msgstr "चलाएँ"
+
+msgid "Play from the Beginning"
+msgstr "शुरुआत से चलाएँ"
+
+msgid "Details…"
+msgstr "विवरण…"
+
+msgid "Mark as Unwatched"
+msgstr "न देखा गया चिह्नित करें"
+
+msgid "Mark as Watched"
+msgstr "देखा गया चिह्नित करें"
+
+msgid "Show in Folder"
+msgstr "फ़ोल्डर में दिखाएँ"
+
+msgid "Delete…"
+msgstr "हटाएँ…"
+
+msgid "Stop the recording before deleting it"
+msgstr "हटाने से पहले रिकॉर्डिंग रोकें"
+
+msgid "Delete “{title}”?"
+msgstr "“{title}” हटाएँ?"
+
+msgid "{path}\n\nThe file is removed from the disk."
+msgstr "{path}\n\nफ़ाइल डिस्क से हटा दी जाती है।"
+
+msgid "Deleted {name}"
+msgstr "{name} हटाया गया"
+
+msgid "Cannot delete {name}: {strerror}"
+msgstr "{name} हटाया नहीं जा सकता: {strerror}"
+
+msgid "Tuning {name}…"
+msgstr "{name} ट्यून हो रहा है…"
+
+msgid "Search recordings"
+msgstr "रिकॉर्डिंग खोजें"
+
+msgid "No radio stations in the channel list"
+msgstr "चैनल सूची में कोई रेडियो स्टेशन नहीं"
+
+msgid "No TV channels in the channel list"
+msgstr "चैनल सूची में कोई टीवी चैनल नहीं"
+
+msgid "{name}: playing the stream directly, without timeshift ({reason})"
+msgstr "{name}: स्ट्रीम सीधे चल रही है, बिना टाइमशिफ़्ट के ({reason})"
+
+msgid "Connection lost ({reason}) – connecting again in {s} s"
+msgstr "कनेक्शन टूट गया ({reason}) – {s} सेकंड में फिर से कनेक्ट हो रहा है"
+
+msgid "Connected again"
+msgstr "फिर से कनेक्ट हो गया"
+
+msgid "{name}: {v1} – switched to {kind}"
+msgstr "{name}: {v1} – {kind} पर बदला गया"
+
+msgid "{name} is not on air at the moment"
+msgstr "{name} इस समय प्रसारित नहीं हो रहा"
+
+msgid "Live TV stopped: tuner needed for a timer recording"
+msgstr "लाइव टीवी रोका गया: टाइमर रिकॉर्डिंग के लिए ट्यूनर आवश्यक"
+
+msgid "Playing TV or radio"
+msgstr "टीवी या रेडियो चल रहा है"
+
+msgid "Stopped"
+msgstr "रुका हुआ"
+
+msgid "Sound {ms} ms later"
+msgstr "ध्वनि {ms} ms बाद में"
+
+msgid "Sound {v0} ms earlier"
+msgstr "ध्वनि {v0} ms पहले"
+
+msgid "Audio delay off"
+msgstr "ऑडियो विलंब बंद"
+
+msgid "{name} has no catch-up"
+msgstr "{name} में कैच-अप नहीं है"
+
+msgid "Catch-up: {title} ({name}, {time})"
+msgstr "कैच-अप: {title} ({name}, {time})"
+
+msgid "Playing {item}"
+msgstr "{item} चल रहा है"
+
+msgid "Open media files"
+msgstr "मीडिया फ़ाइलें खोलें"
+
+msgid "http://…, rtp://…, udp://…, rtsp://…"
+msgstr "http://…, rtp://…, udp://…, rtsp://…"
+
+msgid "Open"
+msgstr "खोलें"
+
+msgid "Import channel list (LinDVB .json, dvbv5, VDR, lamedb, M3U, CSV, DVBViewer .ini)"
+msgstr "चैनल सूची आयात करें (LinDVB .json, dvbv5, VDR, lamedb, M3U, CSV, DVBViewer .ini)"
+
+msgid "Export the programme guide (XMLTV)"
+msgstr "कार्यक्रम गाइड निर्यात करें (XMLTV)"
+
+msgid "Exported to {path}"
+msgstr "{path} में निर्यात किया गया"
+
+msgid "Cannot write {path}: {error}"
+msgstr "{path} में लिखा नहीं जा सकता: {error}"
+
+msgid "Nothing to record"
+msgstr "रिकॉर्ड करने के लिए कुछ नहीं"
+
+msgid "This channel is already being recorded"
+msgstr "यह चैनल पहले से रिकॉर्ड हो रहा है"
+
+msgid "Timeshift is off (Preferences › Playback)"
+msgstr "टाइमशिफ़्ट बंद है (सेटिंग्स › प्लेबैक)"
+
+msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
+msgstr "चैनल की इंटरैक्टिव सेवा का टेलीटेक्स्ट (Ctrl+Shift+T)"
+
+msgid "Teletext: decoder missing (gst-plugins-bad with libzvbi)"
+msgstr "टेलीटेक्स्ट: डिकोडर गायब (libzvbi के साथ gst-plugins-bad)"
+
+msgid "Teletext: not available on this channel"
+msgstr "टेलीटेक्स्ट: इस चैनल पर उपलब्ध नहीं"
+
+msgid "Teletext needs a DVB channel"
+msgstr "टेलीटेक्स्ट के लिए DVB चैनल आवश्यक है"
+
+msgid "Volume {v0}%"
+msgstr "वॉल्यूम {v0}%"
+
+msgid "{name} (without timeshift)"
+msgstr "{name} (बिना टाइमशिफ़्ट)"
+
+msgid "Closed captions"
+msgstr "क्लोज़्ड कैप्शन"
+
+msgid "Screenshot saved: {path}"
+msgstr "स्क्रीनशॉट सहेजा गया: {path}"
+
+msgid "Screenshot failed"
+msgstr "स्क्रीनशॉट विफल"
+
+msgid "Picture Settings"
+msgstr "चित्र सेटिंग्स"
+
+msgid "Restore Defaults"
+msgstr "डिफ़ॉल्ट पुनर्स्थापित करें"
+
+msgid "Equalizer"
+msgstr "इक्वलाइज़र"
+
+msgid "Leave full screen (F)"
+msgstr "पूर्ण स्क्रीन से बाहर निकलें (F)"
+
+msgid "{name} could not start ({m}), showing {other} instead"
+msgstr "{name} शुरू नहीं हो सका ({m}), इसके बजाय {other} दिखाया जा रहा है"
+
+msgid "All presets (shuffled)"
+msgstr "सभी प्रीसेट (मिश्रित)"
+
+msgid "All of {name}"
+msgstr "{name} के सभी"
+
+msgid "Visualisation failed: {e}"
+msgstr "विज़ुअलाइज़ेशन विफल: {e}"
+
+msgid "Radio visualisation"
+msgstr "रेडियो विज़ुअलाइज़ेशन"
+
+msgid "Radio visualisation (only for radio and audio)"
+msgstr "रेडियो विज़ुअलाइज़ेशन (केवल रेडियो और ऑडियो के लिए)"
+
+msgid "Playback stops at {v0}"
+msgstr "प्लेबैक {v0} पर रुकेगा"
+
+msgid "No programme information for the sleep timer"
+msgstr "स्लीप टाइमर के लिए कोई कार्यक्रम जानकारी नहीं"
+
+msgid "Sleep timer: playback stopped"
+msgstr "स्लीप टाइमर: प्लेबैक रोका गया"
+
+msgid "{n} min left"
+msgstr "{n} मिनट शेष"
+
+msgid "Next: {v0}  {title}"
+msgstr "अगला: {v0}  {title}"
+
+msgid "Signal quality {v0}%"
+msgstr "सिग्नल गुणवत्ता {v0}%"
+
+msgid "Stream quality {v0}%"
+msgstr "स्ट्रीम गुणवत्ता {v0}%"
+
+msgid "Signal {v0}%"
+msgstr "सिग्नल {v0}%"
+
+msgid "● REC {n}"
+msgstr "● REC {n}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "{time} से ({n} मिनट)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "टाइमर {time} तक"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "टाइमर पहले ही रोक दिया जाता है; अब तक रिकॉर्ड की गई फ़ाइल रखी जाती है।"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "“{name}” की रिकॉर्डिंग रोकें?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "रिकॉर्डिंग रोकें"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "रिकॉर्डिंग रोकें (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "इस चैनल पर जाएँ"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "यह रिकॉर्डिंग रोकें"
+
+msgid "Live"
+msgstr "लाइव"
+
+msgid "Timeshift −{v0}:{v1:02d}"
+msgstr "टाइमशिफ़्ट −{v0}:{v1:02d}"
+
+msgid "LinDVB {version} is available"
+msgstr "LinDVB {version} उपलब्ध है"
+
+msgid "Watch and record DVB-S/S2, DVB-C, DVB-T/T2, ATSC and internet TV with the Linux DVB API and GStreamer."
+msgstr "Linux DVB API और GStreamer के साथ DVB-S/S2, DVB-C, DVB-T/T2, ATSC और इंटरनेट टीवी देखें और रिकॉर्ड करें।"
+
+msgid "Feedback"
+msgstr "प्रतिक्रिया"
+
+msgid "Updated by the package manager"
+msgstr "पैकेज मैनेजर द्वारा अपडेट किया जाता है"
+
+msgid "The check for new versions is off (Preferences > General)"
+msgstr "नए संस्करणों की जाँच बंद है (सेटिंग्स > सामान्य)"
+
+msgid "Up to date (checked {date})"
+msgstr "अद्यतन ({date} को जाँचा गया)"
+
+msgid "Match IPTV Channels to XMLTV"
+msgstr "IPTV चैनलों को XMLTV से मिलाएँ"
+
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "अभी तक कोई XMLTV गाइड लोड नहीं हुई। EPG सेटिंग्स में एक XMLTV स्रोत जोड़ें और पहले गाइड डाउनलोड करें; डाउनलोड के बाद मिलान स्वचालित रूप से शुरू होता है।"
+
+msgid "Download XMLTV guide now"
+msgstr "XMLTV गाइड अभी डाउनलोड करें"
+
+msgid "Filter channels"
+msgstr "चैनल फ़िल्टर करें"
+
+msgid "Only channels without guide"
+msgstr "केवल बिना गाइड वाले चैनल"
+
+msgid "Match"
+msgstr "मिलान"
+
+msgid "Guide channel:"
+msgstr "गाइड चैनल:"
+
+msgid "Assign"
+msgstr "असाइन करें"
+
+msgid "Suggest"
+msgstr "सुझाव दें"
+
+msgid "Auto-match all"
+msgstr "सभी स्वतः मिलाएँ"
+
+msgid "Match every channel that was not assigned by hand"
+msgstr "हर वह चैनल मिलाएँ जो हाथ से असाइन नहीं किया गया"
+
+msgid "Reset to automatic"
+msgstr "स्वचालित पर रीसेट करें"
+
+msgid "Let the automatic matching decide for the selected channel again"
+msgstr "चयनित चैनल के लिए फिर से स्वचालित मिलान को निर्णय लेने दें"
+
+msgid "{done} of {v1} channels have a guide channel"
+msgstr "{v1} में से {done} चैनलों का गाइड चैनल है"
+
+msgid "No suggestion for {name}"
+msgstr "{name} के लिए कोई सुझाव नहीं"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun ट्यूनर खोजें"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "एंटीना (DVB-T/T2, ATSC) या केबल (DVB-C) के लिए SiliconDust के नेटवर्क ट्यूनर। प्राथमिकताएँ सहेजने और फिर से खोलने पर उनके ट्यूनर नीचे दिखते हैं।"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "कोई HDHomeRun नहीं जोड़ा गया।"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "किसी HDHomeRun ने उत्तर नहीं दिया। नीचे उसका पता डालकर जोड़ें।"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "स्रोत: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun सूची की हर आवृत्ति ख़ुद ट्यून करता है।"

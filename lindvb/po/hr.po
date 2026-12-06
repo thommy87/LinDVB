@@ -1811,6 +1811,46 @@ msgstr "Nema signala"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "od {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "mjerač vremena do {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Mjerač vremena prekida se ranije; dosad snimljena datoteka ostaje sačuvana."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Zaustaviti snimanje „{name}”?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Zaustavi snimanje"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Zaustavi snimanje (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Prebaci na ovaj kanal"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Zaustavi ovo snimanje"
+
 msgid "Live"
 msgstr "Uživo"
 
@@ -5210,3 +5250,28 @@ msgstr "Ostali zapisi titlova u međuspremniku"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletekst u međuspremniku"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Pronađi HDHomeRun tunere"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Mrežni tuneri tvrtke SiliconDust za antenu (DVB-T/T2, ATSC) ili kabel (DVB-C). Njihovi tuneri prikazuju se ispod nakon što se postavke spreme i ponovno otvore."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nije dodan nijedan HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Nijedan HDHomeRun nije odgovorio. Dodajte ga ispod prema adresi."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Izvor: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun sam ugađa svaku frekvenciju s popisa."

@@ -1811,6 +1811,46 @@ msgstr "Intet signal"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "siden {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "timer til {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Timeren stoppes før tid; den hidtil optagede fil beholdes."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Stop optagelsen af “{name}”?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Stop optagelse"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Stop optagelse (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Skift til denne kanal"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Stop denne optagelse"
+
 msgid "Live"
 msgstr "Direkte"
 
@@ -5210,3 +5250,28 @@ msgstr "Andre undertekstspor i bufferen"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Tekst-tv i bufferen"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Find HDHomeRun-tunere"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Netværkstunere fra SiliconDust til antenne (DVB-T/T2, ATSC) eller kabel (DVB-C). Deres tunere vises nedenfor, når indstillingerne er gemt og åbnet igen."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Ingen HDHomeRun tilføjet."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Ingen HDHomeRun svarede. Tilføj den med dens adresse nedenfor."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Kilde: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun indstiller selv hver frekvens på listen."

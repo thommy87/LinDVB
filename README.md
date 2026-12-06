@@ -18,6 +18,7 @@ application written in Python on top of the standard Linux media stack:
   through GStreamer's `dvbsrc`, or driven directly for single-cable (Unicable / JESS) tuners
 * **SAT>IP** (RTSP/RTP) for tuners on the network: SAT>IP boxes and LNBs, minisatip,
   FRITZ!Box Cable, Octopus NET
+* **HDHomeRun** (HTTP) for SiliconDust network tuners (DVB-T/T2, DVB-C, ATSC)
 * **Tvheadend** servers as a channel source (channels, guide and the unchanged
   transport stream over HTTP, the networks of the channels over HTSP)
 * **libdvbv5** (`dvbv5-scan` from v4l-utils) for channel search
@@ -106,7 +107,11 @@ them.
   op art (rings that move with the music), radio tower (radio waves over a
   city skyline), station clock and world clock (the system time as on 1960s
   television, the world clock over a turning world map with rays of light),
-  spirograph and stripe fan, in the style of the 1960s and 1970s (futura); Goom HD (the original GOOM logic, drawn by
+  spirograph, stripe fan, resonance (rays and the loops of a magnet's field lines, with
+  field lines erupting from the core) and kaleidoscope (twisted rings of fine lines changing
+  between polygons, circles and stars, in a guilloché frame of moving wavy lines) and tile
+  flight (glowing tiles flying into a stylised eye in space), in the style of the 1960s and
+  1970s (futura); Goom HD (the original GOOM logic, drawn by
   shaders natively up to 4K), LED spectrum analyser, VU meters and oscilloscope (classic);
   plugins can add their own.
   A button at the bottom right of the control bar picks the visualisation; it
@@ -157,6 +162,13 @@ them.
   recordings, programme guide and HbbTV. The stream comes over UDP or, through
   firewalls, in the RTSP connection (TCP); level, lock and quality come from the
   server. Channel search on the server too (satellite, cable, terrestrial)
+* HDHomeRun (SiliconDust): devices found by a search (UDP broadcast) or added by
+  address; each of their tuners is a tuner like a local one. LinDVB asks for a whole
+  frequency (`/tuner<n>/ch<Hz>`), so several channels of one frequency, programme
+  guide, HbbTV, timeshift and recordings work as with a DVB card. Signal and quality
+  come from the tuner status, the channel search runs over the device (DVB-T/T2,
+  DVB-C, ATSC with the names of the virtual channel table). Encrypted channels and
+  ATSC 3.0 with DRM are not supported
 * Channel search with dvbv5-scan and the current transponder lists of dtv-scan-tables
   built in: the dialog shows what the tuner receives (satellite: orbital positions with a
   DiSEqC port each and the LNB, ticked to search one satellite or several, and a transponder
@@ -251,11 +263,11 @@ them.
 
 ### Languages
 
-The interface is translated into 35 languages: English, all official languages of
+The interface is translated into 36 languages: English, all official languages of
 the European Union (Bulgarian, Croatian, Czech, Danish, Dutch, Estonian, Finnish,
 French, German, Greek, Hungarian, Irish, Italian, Latvian, Lithuanian, Maltese,
 Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish, Swedish), Albanian, Arabic,
-Armenian, Georgian, Japanese, Persian, Russian, Thai, Ukrainian and Chinese (simplified and
+Armenian, Georgian, Hindi, Japanese, Persian, Russian, Thai, Ukrainian and Chinese (simplified and
 traditional). It follows the desktop unless Preferences ▸ General sets a language.
 
 ## Plugins and conditional access
@@ -401,7 +413,7 @@ Your user needs access to `/dev/dvb` (usually the `video` group).
    the type, user band and its frequency per tuner; the channel search works on it too.
    SAT>IP servers (FRITZ!Box Cable, minisatip, SAT>IP boxes) are added on the same page
    with **Search Network** or by address; their tuners then show up in the list and in
-   the channel search.
+   the channel search. HDHomeRun devices work the same way in their own section.
    LinDVB picks a tuner that can receive the channel, lets channels of one transponder
    share a tuner, and takes the live tuner only for a recording.
 3. Double-click a channel to watch it. Press Space to pause (timeshift), ←/→ to jump.

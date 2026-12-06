@@ -4387,6 +4387,46 @@ msgstr ""
 msgid "● REC {n}"
 msgstr ""
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr ""
+
 #: lindvb/ui/window.py:2233
 msgid "Live"
 msgstr ""
@@ -6860,4 +6900,29 @@ msgstr ""
 
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr ""
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr ""
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
 msgstr ""

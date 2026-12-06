@@ -1802,6 +1802,46 @@ msgstr "Nuk ka sinjal"
 msgid "● REC {n}"
 msgstr "● REG {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "që nga {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "kohëmatës deri në {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Kohëmatësi ndalet më herët; skedari i regjistruar deri tani ruhet."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Të ndalet regjistrimi i “{name}”?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Ndalo regjistrimin"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Ndalo regjistrimin (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Kalo te ky kanal"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Ndalo këtë regjistrim"
+
 msgid "Live"
 msgstr "Drejtpërdrejt"
 
@@ -1906,6 +1946,15 @@ msgstr "Spirograf (modern)"
 
 msgid "Stripe fan (futura)"
 msgstr "Freskore me vija (futura)"
+
+msgid "Resonance (futura)"
+msgstr "Rezonancë (futura)"
+
+msgid "Kaleidoscope (futura)"
+msgstr "Kaleidoskop (futura)"
+
+msgid "Tile flight (futura)"
+msgstr "Fluturim pllakash (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
@@ -5557,3 +5606,28 @@ msgstr "Pista të tjera titrash në bufer"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teleteksti në bufer"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Gjej sintonizues HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Sintonizues rrjeti nga SiliconDust për antenë (DVB-T/T2, ATSC) ose kabllo (DVB-C). Sintonizuesit e tyre shfaqen më poshtë pasi parapëlqimet të ruhen dhe të hapen sërish."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nuk është shtuar asnjë HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Asnjë HDHomeRun nuk u përgjigj. Shtojeni më poshtë me adresën e tij."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Burimi: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun e sintonizon vetë çdo frekuencë të listës."

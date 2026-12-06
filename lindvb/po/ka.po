@@ -1802,6 +1802,46 @@ msgstr "სიგნალი არ არის"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "{time}-დან ({n} წთ)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "ტაიმერი {time}-მდე"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "ტაიმერი ადრე ჩერდება; აქამდე ჩაწერილი ფაილი შენარჩუნდება."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "შეწყდეს „{name}“-ის ჩაწერა?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "ჩაწერის შეწყვეტა"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "ჩაწერის შეწყვეტა (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "ამ არხზე გადართვა"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "ამ ჩანაწერის შეწყვეტა"
+
 msgid "Live"
 msgstr "პირდაპირ"
 
@@ -1906,6 +1946,15 @@ msgstr "სპიროგრაფი (თანამედროვე)"
 
 msgid "Stripe fan (futura)"
 msgstr "ზოლების მარაო (futura)"
+
+msgid "Resonance (futura)"
+msgstr "რეზონანსი (futura)"
+
+msgid "Kaleidoscope (futura)"
+msgstr "კალეიდოსკოპი (futura)"
+
+msgid "Tile flight (futura)"
+msgstr "ფილების ფრენა (futura)"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
@@ -5584,3 +5633,28 @@ msgstr "სხვა სუბტიტრების ტრეკები ბ
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "ტელეტექსტი ბუფერში"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun ტიუნერების მოძებნა"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "SiliconDust-ის ქსელური ტიუნერები ანტენისთვის (DVB-T/T2, ATSC) ან კაბელისთვის (DVB-C). მათი ტიუნერები ქვემოთ გამოჩნდება პარამეტრების შენახვისა და ხელახლა გახსნის შემდეგ."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "HDHomeRun არ არის დამატებული."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "არცერთმა HDHomeRun-მა არ უპასუხა. დაამატეთ ის ქვემოთ მისამართით."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "წყარო: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun სიის თითოეულ სიხშირეს თავად აწყობს."

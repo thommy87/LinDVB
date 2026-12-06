@@ -1802,6 +1802,46 @@ msgstr "沒有訊號"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "自 {time} 起（{n} 分鐘）"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "定時至 {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "定時將提前結束；已錄製的檔案會保留。"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "停止錄製「{name}」？"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "停止錄製"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "停止錄製 (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "切換到此頻道"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "停止此錄製"
+
 msgid "Live"
 msgstr "直播"
 
@@ -1906,6 +1946,15 @@ msgstr "繁花曲線（現代）"
 
 msgid "Stripe fan (futura)"
 msgstr "條紋扇（futura）"
+
+msgid "Resonance (futura)"
+msgstr "共振（futura）"
+
+msgid "Kaleidoscope (futura)"
+msgstr "萬花筒（futura）"
+
+msgid "Tile flight (futura)"
+msgstr "飛舞的磁磚（futura）"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
@@ -5584,3 +5633,28 @@ msgstr "緩衝區中的其他字幕軌"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "緩衝區中的圖文電視"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "尋找 HDHomeRun 調諧器"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "SiliconDust 的網路調諧器，用於天線 (DVB-T/T2、ATSC) 或有線 (DVB-C)。儲存並重新開啟偏好設定後，其調諧器會顯示在下方。"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "未新增 HDHomeRun。"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "沒有 HDHomeRun 回應。請在下方依位址新增。"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "來源：HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun 會自行調諧清單中的每個頻率。"

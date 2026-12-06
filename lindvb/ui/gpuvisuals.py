@@ -1262,6 +1262,194 @@ void main() {
 }
 """
 
+# --- Resonance: rays, the dark inside of the loops, the loops and the core -----------
+RESONANCE = PRELUDE + """
+uniform vec3 u_inner, u_outer, u_line, u_hot;
+uniform vec4 u_geo;          // centre x, y, tilt, core radius
+uniform float u_rv[120];     // brightness of each ray, from the top clockwise
+uniform float u_rr[120];     // and how far out it reaches
+uniform int u_loops;
+uniform vec4 u_loop[32];     // size, brightness, line width
+uniform vec3 u_lcol[32];
+uniform vec4 u_look;         // shadow size, shade, halo, ray width
+const float TAU = 6.2831853;
+const int RAYS = 120;
+vec3 tint(float v) { return mix(u_line, u_hot, pow(clamp((v - 0.35) / 0.65, 0.0, 1.0), 1.5)); }
+void main() {
+    vec2 px = v_uv * u_res;
+    vec3 col = bg(u_inner, u_outer);
+    vec2 q = px - u_geo.xy;
+    float ca = cos(u_geo.z), sa = sin(u_geo.z);
+    vec2 m = vec2(q.x * ca + q.y * sa, -q.x * sa + q.y * ca);    // in the magnet's frame
+    float r = length(q);
+    float core = u_geo.w;
+    // the rays
+    float a = fract(atan(m.x, -m.y) / TAU) * float(RAYS);
+    int j = int(floor(a + 0.5)) % RAYS;
+    float spacing = TAU * r / float(RAYS);
+    float dpx = abs(a - floor(a + 0.5)) * spacing;
+    float cov = clamp(u_look.w * 0.5 - dpx + 0.5, 0.0, 1.0);
+    cov = mix(min(1.0, u_look.w / max(spacing, 1e-3)), cov, smoothstep(1.5, 3.0, spacing));
+    float v = u_rv[j];
+    float d = max(0.0, r - core * 1.3);
+    float alpha = min(1.0, 0.06 + 0.6 * v * exp(-d / u_rr[j]));
+    col = mix(col, tint(v), cov * alpha * step(core * 1.3, r));
+    // the dark inside of the loops: a field line r = size * sin^2(theta) has x^2 / r^3 = 1 / size
+    // (in this form the distance to it stays right near the axis, where no line runs)
+    float g = m.x * m.x / max(r * r * r, 1e-6);
+    float fw = max(fwidth(g), 1e-12);
+    col = mix(col, u_outer, u_look.y * clamp((g - 1.0 / u_look.x) / (fw * 3.0) + 0.5, 0.0, 1.0));
+    // the loops and the beat's field lines
+    for (int k = 0; k < 32; k++) {
+        if (k >= u_loops) break;
+        vec4 l = u_loop[k];
+        float line = clamp(l.z * 0.5 - abs(g - 1.0 / l.x) / fw + 0.5, 0.0, 1.0);
+        col = mix(col, u_lcol[k], line * min(1.0, 0.2 + 0.65 * l.y));
+    }
+    // the core: a black disc in a blue halo
+    float t = clamp((r - core) / (core * 1.4), 0.0, 1.0);
+    vec3 hc = t < 0.25 ? mix(u_hot, u_line, t / 0.25) : u_line;
+    float ha = t < 0.25 ? mix(0.55, 0.45, t / 0.25) : mix(0.45, 0.0, (t - 0.25) / 0.75);
+    col = mix(col, hc, min(1.0, ha * u_look.z) * step(core, r) * step(r, core * 2.4));
+    col = mix(col, vec3(0.0, 0.0, 0.01), clamp(core - r + 0.5, 0.0, 1.0));
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
+
+# --- Kaleidoscope: the frame's wavy lines and the rings of wavy lines -----------------------
+KALEIDOSCOPE = PRELUDE + """
+uniform vec3 u_ground;
+uniform vec2 u_centre;
+uniform vec4 u_frame;        // half width, half height, power, line width
+uniform vec4 u_fcol;         // colour, opacity
+uniform int u_lines;
+uniform vec4 u_line[24];     // lobes, centre, depth, phase
+uniform float u_mod[24];     // phase of the slow modulation
+uniform int u_rings;
+uniform vec4 u_ra[5];        // radius, sides, roundness, turn
+uniform vec4 u_rb[5];        // lobes n1, n2, n3, blend
+uniform vec4 u_rc[5];        // depth a1, phase p1, depth a2, phase p2
+uniform vec4 u_rd[5];        // lines, opacity, width, twist
+uniform vec3 u_c0[5], u_c1[5];
+const float TAU = 6.2831853;
+float shape(float a, float sides, float roundness) {
+    float seg = TAU / sides;
+    float poly = cos(seg * 0.5) / cos(mod(a, seg) - seg * 0.5);
+    return mix(poly, 1.0, roundness);
+}
+void main() {
+    vec2 px = v_uv * u_res;
+    vec2 q = px - u_centre;
+    vec3 col = u_ground;
+    float rho = length(q);
+    float ang = atan(q.y, q.x);
+    // the frame: wavy lines in the frame's own coordinate (1: its edge)
+    float fq = pow(pow(abs(q.x / u_frame.x), u_frame.z) + pow(abs(q.y / u_frame.y), u_frame.z), 1.0 / u_frame.z);
+    for (int i = 0; i < 24; i++) {
+        if (i >= u_lines) break;
+        vec4 l = u_line[i];
+        float d = fq - (l.y + l.z * sin(l.x * ang + l.w) * (0.75 + 0.25 * sin(3.0 * ang + u_mod[i])));
+        float fw = max(fwidth(d), 1e-6);
+        col += u_fcol.rgb * u_fcol.a * clamp(u_frame.w * 0.5 - abs(d) / fw + 0.5, 0.0, 1.0);
+    }
+    // the rings: line j of a ring is the same wave, TAU * j / lines further on
+    float half_w = u_frame.w * 0.4;
+    for (int k = 0; k < 5; k++) {
+        if (k >= u_rings) break;
+        vec4 ra = u_ra[k], rb = u_rb[k], rc = u_rc[k];
+        float depth = rc.x + rc.z;
+        float width = u_rd[k].z, twist = u_rd[k].w;
+        if (rho < ra.x * (1.0 - width) * 0.55 * (1.0 - depth) - 2.0 || rho > ra.x * (1.0 + depth) + 2.0) continue;
+        float a = mod(ang - ra.w, TAU);
+        float seg = TAU / ra.y;
+        // the three waves as rotating (sin, cos) pairs
+        vec2 w1 = vec2(sin(rb.x * a + rc.y), cos(rb.x * a + rc.y));
+        vec2 w2 = vec2(sin(rb.y * a + rc.y), cos(rb.y * a + rc.y));
+        vec2 w3 = vec2(sin(rb.z * a + rc.w), cos(rb.z * a + rc.w));
+        int n = int(u_rd[k].x + 0.5);
+        float dd = 3.1415927 / u_rd[k].x;
+        float du = 1.0 / max(1.0, u_rd[k].x - 1.0);
+        vec2 r1 = vec2(sin(dd), cos(dd));
+        vec2 r3 = vec2(sin(-2.0 * dd), cos(-2.0 * dd));
+        vec2 light = vec2(0.0);
+        for (int j = 0; j < 64; j++) {
+            if (j >= n) break;
+            float wave = rc.x * mix(w1.x, w2.x, rb.w) + rc.z * w3.x;
+            float dwave = rc.x * mix(rb.x * w1.y, rb.y * w2.y, rb.w) + rc.z * rb.z * w3.y;
+            // line j: smaller by width and turned by twist over the ring
+            float u = float(j) * du;
+            float x = mod(a - twist * u, seg) - seg * 0.5;
+            float poly = cos(seg * 0.5) / cos(x);
+            float base = ra.x * (1.0 - width * u) * mix(poly, 1.0, ra.z);
+            float slope = ra.x * (1.0 - width * u) * (1.0 - ra.z) * poly * tan(x);
+            float r = base * (1.0 + wave);
+            float dr = slope * (1.0 + wave) + base * dwave;
+            float dist = abs(rho - r) / sqrt(1.0 + dr * dr / max(rho * rho, 1.0));
+            float cov = clamp(half_w - dist + 0.5, 0.0, 1.0);
+            if ((j & 1) == 0) light.x += cov; else light.y += cov;
+            w1 = vec2(w1.x * r1.y + w1.y * r1.x, w1.y * r1.y - w1.x * r1.x);
+            w2 = vec2(w2.x * r1.y + w2.y * r1.x, w2.y * r1.y - w2.x * r1.x);
+            w3 = vec2(w3.x * r3.y + w3.y * r3.x, w3.y * r3.y - w3.x * r3.x);
+        }
+        col += (u_c0[k] * light.x + u_c1[k] * light.y) * u_rd[k].y;
+    }
+    fragColor = vec4(min(col, vec3(1.0)) + dither(), 1.0);
+}
+"""
+
+# --- Tile flight: tiles as instanced quads with a glow around them -----------------------
+QUAD_VERTEX = """
+in vec2 a_corner;
+in vec4 a_q0;                // corners 0 and 1
+in vec4 a_q1;                // corners 2 and 3
+in vec4 a_col;               // colour, opacity
+in vec4 a_glow;              // glow width, glow strength
+uniform vec2 u_res;
+out vec2 v_px;
+flat out vec4 v_q0;
+flat out vec4 v_q1;
+flat out vec4 v_col;
+flat out vec4 v_glow;
+void main() {
+    vec2 lo = min(min(a_q0.xy, a_q0.zw), min(a_q1.xy, a_q1.zw)) - a_glow.x * 2.0 - 1.0;
+    vec2 hi = max(max(a_q0.xy, a_q0.zw), max(a_q1.xy, a_q1.zw)) + a_glow.x * 2.0 + 1.0;
+    vec2 pos = mix(lo, hi, a_corner);
+    v_px = pos; v_q0 = a_q0; v_q1 = a_q1; v_col = a_col; v_glow = a_glow;
+    vec2 ndc = pos / u_res * 2.0 - 1.0;
+    gl_Position = vec4(ndc.x, -ndc.y, 0.0, 1.0);
+}
+"""
+
+QUAD_FRAGMENT = """
+in vec2 v_px;
+flat in vec4 v_q0;
+flat in vec4 v_q1;
+flat in vec4 v_col;
+flat in vec4 v_glow;
+out vec4 fragColor;
+// distance to a convex quad, negative inside
+float edge(vec2 p, vec2 a, vec2 b, float s) {
+    vec2 e = b - a;
+    float l = max(length(e), 1e-4);
+    return s * (e.x * (p.y - a.y) - e.y * (p.x - a.x)) / l;
+}
+float quad(vec2 p) {
+    vec2 c0 = v_q0.xy, c1 = v_q0.zw, c2 = v_q1.xy, c3 = v_q1.zw;
+    vec2 e = c1 - c0, g = c2 - c0;
+    float s = (e.x * g.y - e.y * g.x) > 0.0 ? -1.0 : 1.0;    // either winding
+    return max(max(edge(p, c0, c1, s), edge(p, c1, c2, s)), max(edge(p, c2, c3, s), edge(p, c3, c0, s)));
+}
+void main() {
+    float d = quad(v_px);
+    float fill = clamp(0.5 - d, 0.0, 1.0);
+    float glow = v_glow.x > 0.5 ? v_glow.y * exp(-3.0 * max(d, 0.0) / v_glow.x) * (1.0 - fill) : 0.0;
+    vec3 gc = mix(v_col.rgb, vec3(1.0), 0.3);
+    float a = v_col.a;
+    // premultiplied: the tile over what lies behind, its glow added
+    fragColor = vec4(v_col.rgb * fill * a + gc * glow * a, fill * a);
+}
+"""
+
 # --- World clock: the turning relief map and the light rays -------------------------------
 WORLD = PRELUDE + """
 uniform sampler2D u_map;
@@ -1337,6 +1525,7 @@ class Context:
             gl.glVertexAttribPointer(1 + k, 4, G.FLOAT, 0, FLOATS_PER_SHAPE * 4, k * 16)
             gl.glVertexAttribDivisor(1 + k, 1)
         gl.glBindVertexArray(0)
+        self.quads_vao = self.quads_buf = None    # made on first use (draw_quads)
         self.layers = {}                 # name -> [key, texture]
         self.width = self.height = 1
         self.fbo = 0
@@ -1436,6 +1625,36 @@ class Context:
         gl.glDrawArraysInstanced(G.TRIANGLE_STRIP, 0, 4, n)
         self.blend(None)
 
+    def draw_quads(self, data):
+        """Draw instanced convex quads, 16 floats each: four corners, colour
+        and opacity, glow width and strength, two unused (see QUAD_VERTEX)."""
+        n = len(data) // 16
+        if not n:
+            return
+        gl = self.gl
+        if self.quads_vao is None:
+            self.quads_vao = gl.vertex_array()
+            gl.glBindVertexArray(self.quads_vao)
+            gl.glBindBuffer(G.ARRAY_BUFFER, self.quad_buf)
+            gl.glEnableVertexAttribArray(0)
+            gl.glVertexAttribPointer(0, 2, G.FLOAT, 0, 8, None)
+            self.quads_buf = gl.buffer()
+            gl.glBindBuffer(G.ARRAY_BUFFER, self.quads_buf)
+            for k in range(4):
+                gl.glEnableVertexAttribArray(1 + k)
+                gl.glVertexAttribPointer(1 + k, 4, G.FLOAT, 0, 64, k * 16)
+                gl.glVertexAttribDivisor(1 + k, 1)
+        prog = self.program("quads", QUAD_FRAGMENT, QUAD_VERTEX,
+                            ("a_corner", "a_q0", "a_q1", "a_col", "a_glow")).use()
+        prog.set("u_res", self.width, self.height)
+        gl.glBindVertexArray(self.quads_vao)
+        gl.glBindBuffer(G.ARRAY_BUFFER, self.quads_buf)
+        gl.glBufferData(G.ARRAY_BUFFER, len(data) * 4, data.buffer_info()[0], G.STREAM_DRAW)
+        self.blend("over")
+        gl.glDrawArraysInstanced(G.TRIANGLE_STRIP, 0, 4, n)
+        self.blend(None)
+        gl.glBindVertexArray(0)
+
     def free(self):
         gl = self.gl
         for prog in self._programs.values():
@@ -1446,6 +1665,10 @@ class Context:
         gl.delete_buffer(self.shape_buf)
         gl.delete_vertex_array(self.quad_vao)
         gl.delete_vertex_array(self.shape_vao)
+        if self.quads_vao is not None:
+            gl.delete_buffer(self.quads_buf)
+            gl.delete_vertex_array(self.quads_vao)
+            self.quads_vao = self.quads_buf = None
         self._programs, self.layers = {}, {}
 
 
@@ -2257,6 +2480,93 @@ class StripesRenderer(Renderer):
                                     lambda cr, w, h: st.name(cr, w, h, f.caption)))
 
 
+class ResonanceRenderer(Renderer):
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        p = st.params(f, w, h)
+        cx, cy = st.centre(w, h)
+        lw = max(1.0, min(w, h) / 650)
+        prog = ctx.program("resonance", RESONANCE).use()
+        prog.set("u_inner", *st.INNER)
+        prog.set("u_outer", *st.OUTER)
+        prog.set("u_line", *st.LINE)
+        prog.set("u_hot", *st.HOT)
+        prog.set("u_geo", cx, cy, p["tilt"], p["core"])
+        prog.set_array("u_rv", [v for v, _r in p["rays"]])
+        prog.set_array("u_rr", [r for _v, r in p["rays"]])
+        loops = (list(p["loops"]) + list(p["pulses"]))[:32]
+        prog.set_int("u_loops", len(loops))
+        prog.set_array("u_loop", [x for size, v, _c in loops for x in (size, v, lw * (0.7 + 0.6 * v), 0.0)], 4)
+        prog.set_array("u_lcol", [c for _s, _v, col in loops for c in col], 3)
+        prog.set("u_look", p["shadow"], st.SHADE, p["halo"], lw)
+        ctx.fullscreen(prog)
+        ctx.footer(f.caption)
+
+
+class KaleidoscopeRenderer(Renderer):
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        rings, (hw, hh, power, _band, lines, fcol, fbright, lw) = st.params(f, w, h)
+        prog = ctx.program("kaleidoscope", KALEIDOSCOPE).use()
+        prog.set("u_ground", *st.GROUND)
+        prog.set("u_centre", *st.centre(w, h))
+        prog.set("u_frame", hw, hh, power, lw)
+        prog.set("u_fcol", *fcol, min(1.0, 0.55 * fbright))
+        lines = lines[:24]
+        prog.set_int("u_lines", len(lines))
+        prog.set_array("u_line", [v for line in lines for v in line[:4]], 4)
+        prog.set_array("u_mod", [line[4] for line in lines])
+        rings = rings[:5]
+        prog.set_int("u_rings", len(rings))
+        prog.set_array("u_ra", [v for r in rings for v in (r["radius"], r["sides"], r["roundness"], r["turn"])], 4)
+        prog.set_array("u_rb", [v for r in rings for v in (*r["lobes"], r["blend"])], 4)
+        prog.set_array("u_rc", [v for r in rings for v in (r["a1"], r["p1"], r["a2"], r["p2"])], 4)
+        prog.set_array("u_rd", [v for r in rings for v in (min(64, r["lines"]), min(1.0, 0.45 * r["bright"]), r["width"], r["twist"])], 4)
+        prog.set_array("u_c0", [c for r in rings for c in r["colours"][0]], 3)
+        prog.set_array("u_c1", [c for r in rings for c in r["colours"][1]], 3)
+        ctx.fullscreen(prog)
+        ctx.footer(f.caption)
+
+
+class TilesRenderer(Renderer):
+    """Stars, the eye's wire rings and its iris as instanced shapes; the tiles
+    as instanced quads, the furthest first, each with its glow."""
+
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        eye, tiles = st.params(f, w, h)
+        cx, cy = st.centre(w, h)
+        s = min(w, h)
+        ctx.background(*st.GROUND)
+        sh = Shapes()
+        for x, y, r, a in st.star_field(w, h):
+            sh.disc(x, y, r, (1, 1, 1, 0.8 * a))
+        sh.glow(cx, cy, eye["width"] * 1.3, (*st.WIRE, 0.18 * eye["glow"]))
+        ctx.draw_shapes(sh.data)
+        sh = Shapes()                    # the wire rings: "max", so the joints do not add up
+        lw = max(1.0, s / 500)
+        for pts in st.eye_rings(cx, cy, eye):
+            for p, q in zip(pts, pts[1:]):
+                sh.line(*p, *q, lw, (*st.WIRE, 0.75))
+        ctx.draw_shapes(sh.data, "max")
+        sh = Shapes()
+        ic = eye["iris_colour"]
+        sh.disc(cx, cy, eye["iris"], (*ic, 0.9), (*ic, 0.0), middle=(*ic, 0.6), mid=0.7)
+        sh.disc(cx, cy, eye["pupil"], (0, 0, 0, 1))
+        ctx.draw_shapes(sh.data)
+        data = array("f")
+        for front, inner, colour, alpha, glow in tiles:
+            lit = tuple(min(1.0, c * 1.25) for c in colour)
+            data.extend((*inner[0], *inner[1], *inner[2], *inner[3], *lit, alpha, 0.0, 0.0, 0.0, 0.0))
+            data.extend((*front[0], *front[1], *front[2], *front[3], *colour, alpha,
+                         glow if glow > 1.5 else 0.0, 0.35, 0.0, 0.0))
+        ctx.draw_quads(data)
+        ctx.footer(f.caption)
+
+
 RENDERERS = {
     visuals.Blank: BlankRenderer,
     visuals.GlowWaves: GlowRenderer,
@@ -2275,6 +2585,9 @@ RENDERERS = {
     visuals.WorldClock: WorldClockRenderer,
     visuals.Spirograph: SpirographRenderer,
     visuals.StripeFan: StripesRenderer,
+    visuals.Resonance: ResonanceRenderer,
+    visuals.Kaleidoscope: KaleidoscopeRenderer,
+    visuals.TileFlight: TilesRenderer,
     visuals.GoomHD: GoomRenderer,
 }
 

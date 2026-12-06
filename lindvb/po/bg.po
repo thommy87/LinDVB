@@ -1811,6 +1811,46 @@ msgstr "Няма сигнал"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "от {time} ({n} мин)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "таймер до {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Таймерът спира по-рано; записаният досега файл се запазва."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Да се спре ли записът на „{name}“?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Спиране на записа"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Спиране на записа (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Превключване на този канал"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Спиране на този запис"
+
 msgid "Live"
 msgstr "На живо"
 
@@ -5210,3 +5250,28 @@ msgstr "Други пътечки със субтитри в буфера"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Телетекст в буфера"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Намиране на тунери HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Мрежови тунери на SiliconDust за антена (DVB-T/T2, ATSC) или кабел (DVB-C). Тунерите им се показват по-долу, след като настройките бъдат запазени и отворени отново."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Няма добавен HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Нито един HDHomeRun не отговори. Добавете го по адреса му по-долу."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Източник: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun сам настройва всяка честота от списъка."

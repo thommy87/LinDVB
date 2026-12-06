@@ -16,6 +16,7 @@ from .config import CONFIG_DIR
 from .i18n import N_, _
 from .recformat import (AFTER_ACTIONS, AUDIO_MODES, EXTENSIONS, EXTRA_DEFAULTS,  # noqa: F401
                         EXTRAS, SINGLE_AUDIO, TIMER_ACTIONS, PatCleaner, PidFilter,
+                        SettledStart,
                         audio_mode_from_legacy, pmt_all_pids,
                         choose_from_pmt, effective_format, expand_scheme, keep_pids, needs_pmt,
                         usable_extras)
@@ -113,6 +114,20 @@ class Timer:
             self.status = N_("Scheduled")
 
 
+def _same_station(a, b):
+    """Two channel entries for the same station (same key or same EPG source)."""
+    if a is b:
+        return True
+    try:
+        if a.key == b.key:
+            return True
+        ea, eb = a.epg_key, b.epg_key
+    except AttributeError:
+        return False
+    return bool(ea) and ea == eb and bool(getattr(a, "radio", False)) == \
+        bool(getattr(b, "radio", False))
+
+
 @dataclass
 class SeriesRule:
     title: str
@@ -178,11 +193,14 @@ class Recording:
             want_pmt = self.want_sub_page or choose is not None
             self.filter = PidFilter(pids, channel.pmt_pid if want_pmt and channel else 0, choose,
                                     pat=pat)
+            self.settle = None
             if fmt != "TS":
                 # The PID filter has already picked the audio tracks.
                 self.remux = self._remuxer(program=channel.sid if channel else 0,
                                            all_audio=fmt not in SINGLE_AUDIO)
                 self.remux.start()
+                # the muxer takes the streams of the first PMT only
+                self.settle = SettledStart()
             self.thread = threading.Thread(target=self._copy, daemon=True)
             self.thread.start()
         else:
@@ -294,6 +312,10 @@ class Recording:
                     continue
                 if self._cue_finder is not None:
                     self._cue_found += self._cue_finder.feed(read)
+                if self.settle is not None:
+                    data = self._settled(data)
+                    if data is None:
+                        continue
                 if self._holding():
                     held.append(data)
                     if self._hold(held):
@@ -302,6 +324,8 @@ class Recording:
                 self._cues_to_remux()
                 self.remux.push(data)
         finally:
+            if self.settle is not None and not self.settle.done:
+                held.insert(0, self.settle.release())
             rest = self.filter.flush()
             if rest and out is not None:
                 out.write(rest)
@@ -317,6 +341,18 @@ class Recording:
                     self.remux.push(b"".join(held))
                 GLib.idle_add(self.remux.stop)
             self.reader.close()
+
+    def _settled(self, data):
+        """*data* once the streams are settled (SettledStart), else None."""
+        data = self.settle.feed(data)
+        if self.settle.done:
+            if self.settle.cuts:
+                from . import debuglog
+                debuglog.write("Recording", f"the streams changed at the start "
+                                            f"{self.settle.cuts}x: {self.settle.dropped} bytes "
+                                            f"before them left out")
+            self.settle = None
+        return data
 
     def _srt_done(self):
         from . import debuglog, library
@@ -425,6 +461,19 @@ class TimerManager(GObject.Object):
             GLib.idle_add(lambda: (self.app.show_timers(t), False)[1])
         return t
 
+    def timer_for(self, channel_key, start, end):
+        """The enabled timer that records the programme *start*..*end* on the
+        channel, if any: it must cover at least half of the programme, so the
+        lead and follow time of a neighbouring timer do not count."""
+        need = max(1, (end - start) / 2)
+        for t in self.timers:
+            if t.channel_key != channel_key or not t.enabled or not t.records or \
+                    t.status not in ("Scheduled", "Recording"):
+                continue
+            if min(t.end, end) - max(t.start, start) >= need:
+                return t
+        return None
+
     def remove(self, timer):
         if timer.id in self.active:
             self._stop(timer.id)
@@ -434,6 +483,17 @@ class TimerManager(GObject.Object):
     def add_series(self, title, channel_key=""):
         self.rules.append(SeriesRule(title, channel_key))
         self.apply_series()
+        self.save()
+
+    def remove_rule(self, rule):
+        """Delete a series rule and the timers it created. A recording of the
+        series that is running now keeps going and stays in the list."""
+        self.rules = [r for r in self.rules if r.id != rule.id]
+        def running(t):
+            return t.id in self.active or t.status in ("Recording", "Tuned")
+        # a timer another rule still covers (same title) belongs to that one
+        self.timers = [t for t in self.timers
+                       if not rule.matches(t) or running(t) or self.rule_of(t)]
         self.save()
 
     def apply_series(self):
@@ -470,8 +530,49 @@ class TimerManager(GObject.Object):
         return True
 
     def is_recording(self, channel):
-        return ("manual:" + channel.key) in self.active or any(
-            t.channel_key == channel.key and t.id in self.active for t in self.timers)
+        return bool(self.recordings_of(channel))
+
+    def timer_of(self, key):
+        """The timer behind an active recording key (None: manual recording)."""
+        return next((t for t in self.timers if t.id == key), None)
+
+    def running(self):
+        """The active recordings, oldest first: (key, Recording, Timer or None)."""
+        items = [(k, rec, self.timer_of(k)) for k, (rec, _cap) in self.active.items()]
+        return sorted(items, key=lambda i: getattr(i[1], "started", 0))
+
+    def recordings_of(self, channel):
+        """Keys of the active recordings of *channel*, manual or by timer.
+
+        The recording's own channel decides, not only the timer's channel key:
+        the same station can sit in several lists (an IPTV entry from a second
+        playlist, a DVB-I service) and an Internet stream's key follows its
+        address, so the key alone can miss a running timer recording.
+        """
+        if channel is None:
+            return []
+        keys = []
+        for key, (rec, _cap) in self.active.items():
+            rch = getattr(rec, "channel", None)
+            timer = self.timer_of(key)
+            if key == "manual:" + channel.key or \
+                    (timer is not None and timer.channel_key == channel.key) or \
+                    (rch is not None and _same_station(rch, channel)):
+                keys.append(key)
+        return keys
+
+    def stop_recording(self, key):
+        """Stop one active recording; a timer is done (or moves to its next day)."""
+        if key not in self.active:
+            return
+        self._stop(key)
+        timer = self.timer_of(key)
+        if timer is not None:
+            timer.status = N_("Done")
+            if timer.days:
+                timer.next_occurrence(time.time() + timer.rec_end - timer.rec_start)
+            self.save()
+        self.emit("message", "Recording stopped")
 
     def stop_after(self, channel, seconds):
         """Schedule the end of a manual recording (sleep-recording)."""

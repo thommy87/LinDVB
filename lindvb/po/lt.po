@@ -1811,6 +1811,46 @@ msgstr "Nėra signalo"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "nuo {time} ({n} min.)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "laikmatis iki {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Laikmatis sustabdomas anksčiau; iki šiol įrašytas failas išlieka."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Sustabdyti „{name}“ įrašymą?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Stabdyti įrašymą"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Stabdyti įrašymą (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Perjungti į šį kanalą"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Stabdyti šį įrašą"
+
 msgid "Live"
 msgstr "Tiesiogiai"
 
@@ -5210,3 +5250,28 @@ msgstr "Kiti subtitrų takeliai buferyje"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletekstas buferyje"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Rasti HDHomeRun imtuvus"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "SiliconDust tinklo imtuvai antenai (DVB-T/T2, ATSC) arba kabeliui (DVB-C). Jų imtuvai parodomi žemiau, kai nuostatos įrašomos ir atveriamos iš naujo."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nepridėta jokio HDHomeRun."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Neatsakė joks HDHomeRun. Pridėkite jį žemiau pagal adresą."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Šaltinis: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun pats suderina kiekvieną sąrašo dažnį."

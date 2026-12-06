@@ -1811,6 +1811,46 @@ msgstr "Nincs jel"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "{time} óta ({n} perc)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "időzítő {time}-ig"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "Az időzítő idő előtt leáll; az eddig felvett fájl megmarad."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Leállítja a(z) „{name}” felvételét?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Felvétel leállítása"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Felvétel leállítása (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Váltás erre a csatornára"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Felvétel leállítása"
+
 msgid "Live"
 msgstr "Élő"
 
@@ -5210,3 +5250,28 @@ msgstr "További feliratsávok a pufferben"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Teletext a pufferben"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun tunerek keresése"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "A SiliconDust hálózati tunerei antennához (DVB-T/T2, ATSC) vagy kábelhez (DVB-C). A tunereik lent jelennek meg, miután a beállításokat mentette és újra megnyitotta."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Nincs HDHomeRun hozzáadva."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Egyetlen HDHomeRun sem válaszolt. Adja hozzá lent a címével."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Forrás: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "A HDHomeRun maga hangolja be a lista minden frekvenciáját."

@@ -37,3 +37,21 @@ def test_series_options_reach_every_scheduled_timer(tmp_path, monkeypatch):
     assert other.general and other.tv_format == "TS"
     tm.set_series_options(a, None)                 # back to the preferences
     assert tm.rules[0].options == {} and a.general and b.general
+
+
+def test_timer_for_finds_the_recorded_programme(tmp_path, monkeypatch):
+    tm = manager(tmp_path, monkeypatch)
+    t = Timer("k", "Ch", "News", 1000, 2000, lead=5, follow=10)
+    tm.timers = [t]
+    assert tm.timer_for("k", 1000, 2000) is t
+    assert tm.timer_for("other", 1000, 2000) is None
+    # the follow time reaches into the next programme: not recorded
+    assert tm.timer_for("k", 2000, 3000) is None
+    # older timers have the margins inside their times
+    tm.timers = [Timer("k", "Ch", "News", 700, 2600)]
+    assert tm.timer_for("k", 1000, 2000) is not None
+    assert tm.timer_for("k", 2000, 4000) is None
+    # off, tune only, missed: no Rec
+    for kw in ({"enabled": False}, {"action": "Tune only"}, {"status": "Missed"}):
+        tm.timers = [Timer("k", "Ch", "News", 1000, 2000, **kw)]
+        assert tm.timer_for("k", 1000, 2000) is None

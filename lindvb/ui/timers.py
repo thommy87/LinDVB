@@ -703,8 +703,7 @@ class TimersWindow(Gtk.Window):
     def on_delete_rule(self):
         r = selected(self.rsel)
         if r:
-            self.app.timers.rules = [x for x in self.app.timers.rules if x.id != r.id]
-            self.app.timers.save()
+            self.app.timers.remove_rule(r)
 
 
 class RecordOptionsWindow(Gtk.Window):

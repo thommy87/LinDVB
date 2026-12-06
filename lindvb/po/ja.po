@@ -4208,6 +4208,46 @@ msgstr "信号 {v0}%"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "{time} から（{n} 分）"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "タイマー {time} まで"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "タイマーを早めに終了します。ここまで録画したファイルは残ります。"
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "「{name}」の録画を停止しますか?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "録画を停止"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "録画を停止 (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "このチャンネルに切り替え"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "この録画を停止"
+
 msgid "Live"
 msgstr "ライブ"
 
@@ -4378,6 +4418,15 @@ msgstr "スピログラフ（モダン）"
 
 msgid "Stripe fan (futura)"
 msgstr "ストライプの扇（futura）"
+
+msgid "Resonance (futura)"
+msgstr "レゾナンス（futura）"
+
+msgid "Kaleidoscope (futura)"
+msgstr "万華鏡（futura）"
+
+msgid "Tile flight (futura)"
+msgstr "タイルの飛行（futura）"
 
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
@@ -5512,3 +5561,28 @@ msgstr "他の字幕トラックをバッファーに"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "文字放送をバッファーに"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "HDHomeRun チューナーを探す"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "アンテナ (DVB-T/T2、ATSC) またはケーブル (DVB-C) 用の SiliconDust 製ネットワークチューナー。設定を保存して開き直すと、そのチューナーが下に表示されます。"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "HDHomeRun は追加されていません。"
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "応答した HDHomeRun はありません。下でアドレスを指定して追加してください。"
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "ソース: HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "HDHomeRun がリストの各周波数を自分で選局します。"

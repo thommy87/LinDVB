@@ -1811,6 +1811,46 @@ msgstr "Pas de signal"
 msgid "● REC {n}"
 msgstr "● REC {n}"
 
+#: lindvb/ui/window.py
+msgid "● REC {name}"
+msgstr "● REC {name}"
+
+#: lindvb/ui/window.py
+msgid "● REC {name} +{n}"
+msgstr "● REC {name} +{n}"
+
+#: lindvb/ui/window.py
+msgid "since {time} ({n} min)"
+msgstr "depuis {time} ({n} min)"
+
+#: lindvb/ui/window.py
+msgid "timer until {time}"
+msgstr "programmation jusqu’à {time}"
+
+#: lindvb/ui/window.py
+msgid "The timer is stopped early; the file recorded so far is kept."
+msgstr "La programmation s’arrête plus tôt ; le fichier déjà enregistré est conservé."
+
+#: lindvb/ui/window.py
+msgid "Stop recording “{name}”?"
+msgstr "Arrêter l’enregistrement de « {name} » ?"
+
+#: lindvb/ui/window.py
+msgid "Stop Recording"
+msgstr "Arrêter l’enregistrement"
+
+#: lindvb/ui/window.py
+msgid "Stop recording (Ctrl+R)"
+msgstr "Arrêter l’enregistrement (Ctrl+R)"
+
+#: lindvb/ui/window.py
+msgid "Switch to this channel"
+msgstr "Passer à cette chaîne"
+
+#: lindvb/ui/window.py
+msgid "Stop this recording"
+msgstr "Arrêter cet enregistrement"
+
 msgid "Live"
 msgstr "Direct"
 
@@ -5210,3 +5250,28 @@ msgstr "Autres pistes de sous-titres dans le tampon"
 #: lindvb/ui/dialogs.py
 msgid "Teletext in the buffer"
 msgstr "Télétexte dans le tampon"
+
+#: lindvb/ui/dialogs.py
+msgid "Find HDHomeRun tuners"
+msgstr "Trouver des tuners HDHomeRun"
+
+#: lindvb/ui/dialogs.py
+msgid "Network tuners by SiliconDust for antenna (DVB-T/T2, ATSC) or cable (DVB-C). Their tuners are listed below once the preferences are saved and opened again."
+msgstr "Tuners réseau de SiliconDust pour l'antenne (DVB-T/T2, ATSC) ou le câble (DVB-C). Leurs tuners apparaissent ci-dessous une fois les préférences enregistrées et rouvertes."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun added."
+msgstr "Aucun HDHomeRun ajouté."
+
+#: lindvb/ui/dialogs.py
+msgid "No HDHomeRun answered. Add it by its address below."
+msgstr "Aucun HDHomeRun n'a répondu. Ajoutez-le ci-dessous par son adresse."
+
+#: lindvb/ui/analysis.py
+#, python-brace-format
+msgid "Source: HDHomeRun {host}"
+msgstr "Source : HDHomeRun {host}"
+
+#: lindvb/ui/scan.py
+msgid "The HDHomeRun tunes each frequency of the list itself."
+msgstr "Le HDHomeRun règle lui-même chaque fréquence de la liste."

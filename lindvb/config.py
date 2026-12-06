@@ -96,6 +96,9 @@ DEFAULTS = {
     # SAT>IP servers on the network (see lindvb/satip.py); each of their tuners
     # becomes a tuner profile
     "satip_servers": [],
+    # HDHomeRun devices on the network (see lindvb/hdhomerun.py); each of their
+    # tuners becomes a tuner profile
+    "hdhomerun_devices": [],
     # Older settings: adapter numbers LinDVB may use and one frontend for all.
     "adapters": [0],
     "frontend": 0,
