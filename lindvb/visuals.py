@@ -2244,6 +2244,7 @@ class Spirograph(Style):
     spirographs take turns with large halves at the edges. Old lines fade,
     a beat makes the pens flare, in silence the pens stop."""
     id, label = "spiro", "Spirograph (modern)"
+    keeps_caption = True          # the station name under the logo, top left
 
     BG = (rgb("#2A1530"), rgb("#0E0611"))
     PENS = (rgb("#FF8A3D"), rgb("#FF5E8A"), rgb("#3FD6C6"))
@@ -2432,9 +2433,9 @@ class Spirograph(Style):
         return out
 
     def overlay_layout(self, w, h):
-        """The station logo small in the top left corner; in the middle of
-        the big spirograph, one centred column: the album cover and the song
-        lines below it."""
+        """The station logo small in the top left corner (the style writes
+        the station name below it); in the middle of the big spirograph, one
+        centred column: the album cover and the song lines below it."""
         R = min(w, h) * 0.44
         cover = R * 0.42
         top = h / 2 - R * 0.385
@@ -2443,6 +2444,21 @@ class Spirograph(Style):
                 "cover": (w / 2 - cover / 2, top, cover),
                 "text": (w / 2, top + cover + R * 0.08, R * 1.0), "text_scale": 0.45,
                 "backdrop": (w / 2, h / 2, R * 0.68)}
+
+    @staticmethod
+    def name(cr, w, h, text):
+        """The station name in the top left corner, flush left under the
+        place of the station logo."""
+        if not text:
+            return
+        cr.save()
+        cr.select_font_face("Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+        cr.set_font_size(max(11.0, h * 0.032))
+        ext = cr.text_extents(text)
+        cr.move_to(h * 0.035 - ext.x_bearing, h * (0.035 + 0.085 + 0.02) - ext.y_bearing)
+        cr.set_source_rgba(1, 1, 1, 0.75)
+        cr.show_text(text)
+        cr.restore()
 
     def ring(self, cr, cx, cy, R):
         """The toothed ring, faint."""
@@ -2496,7 +2512,7 @@ class Spirograph(Style):
             cr.arc(cx + px, cy + py, R * 0.05, 0, TAU)
             cr.fill()
         cr.set_operator(cairo.OPERATOR_OVER)
-        footer(cr, w, h, f.caption)
+        self.name(cr, w, h, f.caption)
 
 
 class StripeFan(Style):
