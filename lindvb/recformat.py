@@ -21,6 +21,7 @@ DASH streams are recorded with one audio track (see choose_streams).
 """
 
 import re
+import time
 from datetime import datetime
 
 from .i18n import N_, _
@@ -446,6 +447,97 @@ class PidFilter:
             length = ((sec[1] & 0x0F) << 8) | sec[2]
             if 3 + length <= len(sec):
                 self.pmt = sec[:3 + length]
+
+
+class SettledStart:
+    """The first seconds of a remuxed recording, held until the streams
+    of the transport stream stop changing.
+
+    The buffer of an internet stream that is only just starting (a timer's
+    own stream) begins with a PMT that names the picture only: the sound of
+    a DASH or HLS stream joins a moment later and the PMT grows. The muxer
+    of an MP4 / MKV / MPG recording takes no new stream after its first
+    data, so the recording kept the streams of the first PMT only (no sound
+    in 3sat HD over DASH). Here the data waits until the streams the PMTs
+    name have stayed the same for *settle* seconds (at most *limit_s*
+    seconds or *limit_bytes*); when they change, what came before the PAT
+    in front of the new PMT goes. ``feed`` returns the data to pass on, or
+    None while it is held."""
+
+    def __init__(self, settle=2.0, limit_s=6.0, limit_bytes=4 << 20, clock=time.monotonic):
+        self.clock = clock
+        self.settle = settle
+        self.deadline = clock() + limit_s
+        self.limit_bytes = limit_bytes
+        self.done = False
+        self.cuts = 0                  # times the start was thrown away
+        self.dropped = 0               # bytes thrown away
+        self._changed = None           # when the streams last changed
+        self._pmt_pids = set()
+        self._streams = {}             # PMT PID -> [(stream type, PID)]
+        self._held = []                # packets
+        self._last_pat = None          # index in _held of the latest PAT
+
+    def feed(self, data):
+        if self.done:
+            return data
+        n = len(data) - len(data) % TS_PACKET
+        for i in range(0, n, TS_PACKET):
+            pkt = data[i:i + TS_PACKET]
+            if pkt[0] == TS_SYNC and pkt[1] & 0x40:
+                pid = ts_pid(pkt)
+                if pid == 0:
+                    self._last_pat = len(self._held)
+                    self._pat(pkt)
+                elif pid in self._pmt_pids:
+                    self._pmt(pid, pkt)
+            self._held.append(bytes(pkt))
+        if n < len(data):              # the filter hands on whole packets
+            self._held.append(bytes(data[n:]))
+        now = self.clock()
+        if (self._changed is not None and now - self._changed >= self.settle) or \
+                now >= self.deadline or len(self._held) * TS_PACKET >= self.limit_bytes:
+            return self.release()
+        return None
+
+    def release(self):
+        """Everything held; from now on the data passes straight on."""
+        self.done = True
+        held, self._held = self._held, []
+        return b"".join(held)
+
+    @staticmethod
+    def _section(pkt):
+        off = ts_payload_offset(pkt)
+        if off is None or off >= TS_PACKET:
+            return b""
+        return bytes(pkt[off + 1 + pkt[off]:])
+
+    def _pat(self, pkt):
+        sec = self._section(pkt)
+        if len(sec) < 12 or sec[0] != 0x00:
+            return
+        end = min(len(sec), 3 + (((sec[1] & 0x0F) << 8) | sec[2])) - 4
+        for i in range(8, end - 3, 4):
+            if (sec[i] << 8) | sec[i + 1]:             # program 0 names the NIT
+                self._pmt_pids.add(((sec[i + 2] & 0x1F) << 8) | sec[i + 3])
+
+    def _pmt(self, pid, pkt):
+        try:
+            streams = [(t, p) for t, p, _ca, _info in parse_pmt(self._section(pkt)).streams]
+        except ValueError:
+            return
+        old = self._streams.get(pid)
+        if streams == old:
+            return
+        if old is not None:
+            cut = self._last_pat if self._last_pat is not None else len(self._held)
+            self.dropped += sum(map(len, self._held[:cut]))
+            del self._held[:cut]
+            self._last_pat = 0 if self._last_pat is not None else None
+            self.cuts += 1
+        self._streams[pid] = streams
+        self._changed = self.clock()
 
 
 def audio_extension(caps_name, mpegversion=0, layer=0):

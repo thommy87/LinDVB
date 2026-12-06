@@ -112,6 +112,10 @@ class Remuxer:
             if fmt == "MP4":
                 # Fragmented MP4 stays playable even if the recording is cut off.
                 self.mux.set_property("fragment-duration", 2000)
+                # The muxer must not go back to the start of the file: see
+                # _not_seekable.
+                self.mux.get_static_pad("src").add_probe(
+                    Gst.PadProbeType.QUERY_DOWNSTREAM, self._not_seekable)
             sink = self.sink = Gst.ElementFactory.make("filesink")
             sink.set_property("location", self.path)
             sink.set_property("sync", False)
@@ -125,6 +129,22 @@ class Remuxer:
         if url:
             bus.enable_sync_message_emission()
             bus.connect("sync-message", self._sync_message)
+
+    @staticmethod
+    def _not_seekable(_pad, info):
+        """Fragmented MP4: the file is told it cannot seek. On a file it can,
+        mp4mux writes the header (moov) again at the end, over the one at
+        the start. When the picture's format changed on the way (an internet
+        stream's player takes a better variant in its first seconds, as a
+        timer's own stream does), that header has grown and covers the start
+        of the first fragment: no player finds a stream in the file then
+        (3sat HD over DASH). Without going back, the first header stays and
+        every fragment after it is whole. (A dropped query is a failed one,
+        which the muxer takes for "cannot seek".)"""
+        query = info.get_query()
+        if query is not None and query.type == Gst.QueryType.SEEKING:
+            return Gst.PadProbeReturn.DROP
+        return Gst.PadProbeReturn.OK
 
     # -- control --------------------------------------------------------------
     def start(self):
