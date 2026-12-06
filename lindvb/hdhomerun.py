@@ -39,6 +39,7 @@ import struct
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 
@@ -47,6 +48,7 @@ from . import ipstream
 ADAPTER_BASE = 5000
 TUNERS_PER_DEVICE = 8            # adapter numbers each device may use
 HTTP_PORT = 5004                 # the stream port
+LAN_SCHEME = "http"              # the devices offer no HTTPS
 CONTROL_PORT = 65001             # discovery (UDP) and control (TCP)
 USER_AGENT = "LinDVB HDHomeRun"
 
@@ -182,6 +184,12 @@ def merge_profiles(saved, settings):
 
 # -- streams -------------------------------------------------------------------------
 
+def _lan_url(netloc, path):
+    """An address on the device. HDHomeRun devices only serve plain HTTP in
+    the local network (no TLS), so the scheme cannot be HTTPS."""
+    return urllib.parse.urlunsplit((LAN_SCHEME, netloc, path, "", ""))
+
+
 def stream_url(profile, frequency_khz, delsys=""):
     """The URL of the whole transport stream of a frequency on the profile's tuner."""
     if delsys and delsys not in CARRIED:
@@ -193,7 +201,8 @@ def stream_url(profile, frequency_khz, delsys=""):
     if ":" in host and not host.startswith("["):
         host = f"[{host}]"
     port = int(profile.get("port") or HTTP_PORT)
-    return f"http://{host}:{port}/tuner{int(profile.get('tuner', 0))}/ch{int(frequency_khz) * 1000}"
+    return _lan_url(f"{host}:{port}",
+                    f"/tuner{int(profile.get('tuner', 0))}/ch{int(frequency_khz) * 1000}")
 
 
 def error_text(code, fallback=""):
@@ -318,7 +327,7 @@ def fetch_device(host, fetch=None):
         raise HDHomeRunError("No address given.")
     fetch = fetch or _fetch
     try:
-        info = json.loads(fetch(f"http://{host}/discover.json"))
+        info = json.loads(fetch(_lan_url(host, "/discover.json")))
     except (OSError, ValueError) as e:
         raise HDHomeRunError("{host} does not answer like an HDHomeRun: {reason}".format(
             host=host, reason=getattr(e, "reason", e))) from None
