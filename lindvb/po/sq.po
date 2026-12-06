@@ -1956,8 +1956,8 @@ msgstr "Kaleidoskop (futura)"
 msgid "Tile flight (futura)"
 msgstr "Fluturim pllakash (futura)"
 
-msgid "Wave poster (futura)"
-msgstr "Poster me valë (futura)"
+msgid "Wave (futura)"
+msgstr "Valë (futura)"
 
 msgid "Ray wreath (futura)"
 msgstr "Kurorë rrezesh (futura)"

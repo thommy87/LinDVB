@@ -1956,8 +1956,8 @@ msgstr "კალეიდოსკოპი (futura)"
 msgid "Tile flight (futura)"
 msgstr "ფილების ფრენა (futura)"
 
-msgid "Wave poster (futura)"
-msgstr "ტალღების პლაკატი (futura)"
+msgid "Wave (futura)"
+msgstr "ტალღა (futura)"
 
 msgid "Ray wreath (futura)"
 msgstr "სხივების გვირგვინი (futura)"

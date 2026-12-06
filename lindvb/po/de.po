@@ -1965,8 +1965,8 @@ msgstr "Kaleidoskop (futura)"
 msgid "Tile flight (futura)"
 msgstr "Kachelflug (futura)"
 
-msgid "Wave poster (futura)"
-msgstr "Wellenposter (futura)"
+msgid "Wave (futura)"
+msgstr "Wave (futura)"
 
 msgid "Ray wreath (futura)"
 msgstr "Strahlenkranz (futura)"

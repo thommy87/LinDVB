@@ -3321,7 +3321,7 @@ class _SongPalettes:
         return _mix(old, new, t)
 
 
-class WavePoster(Style):
+class Wave(Style):
     """1960s poster: six thick rows of round waves made of circle arcs,
     stacked on a cream ground and running from light to dark, without a
     corner anywhere. Every row is one part of
@@ -3332,7 +3332,7 @@ class WavePoster(Style):
     loud a moment ago, the newest sound coming in at the left edge and
     travelling to the right. Nothing moves at random: in silence all stands
     still. Five palettes of the sixties take turns with every new song."""
-    id, label = "waveposter", "Wave poster (futura)"
+    id, label = "wave", "Wave (futura)"
 
     INK = rgb("#141414")
     font = fonts.JOST
@@ -3705,7 +3705,7 @@ class GoomHD(Style):
 
 STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Spirograph, Supernova, OccasusSolis, AuroraBorealis,
           OpArt, RadioTower, StationClock, WorldClock, StripeFan, Resonance,
-          Kaleidoscope, TileFlight, WavePoster, RayWreath, GoomHD,
+          Kaleidoscope, TileFlight, Wave, RayWreath, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 

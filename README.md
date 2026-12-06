@@ -110,7 +110,7 @@ them.
   spirograph, stripe fan, resonance (rays and the loops of a magnet's field lines, with
   field lines erupting from the core) and kaleidoscope (twisted rings of fine lines changing
   between polygons, circles and stars, in a guilloché frame of moving wavy lines), tile
-  flight (glowing tiles flying into a stylised eye in space), wave poster (rows of round
+  flight (glowing tiles flying into a stylised eye in space), wave (rows of round
   waves on cream, each rolling and swelling with its part of the spectrum, in five sixties
   palettes) and ray wreath (pleated rays of light around a yellow core, blue, red or green,
   with the station name in extruded letters), in the style of the 1960s and 1970s (futura); Goom HD (the original GOOM logic, drawn by

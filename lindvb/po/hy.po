@@ -1956,8 +1956,8 @@ msgstr "Կալեիդոսկոպ (futura)"
 msgid "Tile flight (futura)"
 msgstr "Սալիկների թռիչք (futura)"
 
-msgid "Wave poster (futura)"
-msgstr "Ալիքների պաստառ (futura)"
+msgid "Wave (futura)"
+msgstr "Ալիք (futura)"
 
 msgid "Ray wreath (futura)"
 msgstr "Ճառագայթների պսակ (futura)"

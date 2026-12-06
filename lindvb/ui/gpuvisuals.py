@@ -2638,7 +2638,7 @@ class TilesRenderer(Renderer):
         ctx.footer(f.caption, self.style.font)
 
 
-class WavePosterRenderer(Renderer):
+class WaveRenderer(Renderer):
     """The rows of waves as round-capped line pieces on the cream ground."""
 
     def render(self, f):
@@ -2656,7 +2656,7 @@ class WavePosterRenderer(Renderer):
                 sh.line(x0, y0, x1, y1, thick, rgba)
         ctx.draw_shapes(sh.data)
         if f.caption:
-            ctx.composite(ctx.layer("waveposter-name", f.caption,
+            ctx.composite(ctx.layer("wave-name", f.caption,
                                     lambda cr, w, h: st.name(cr, w, h, f.caption)))
 
 
@@ -2713,7 +2713,7 @@ RENDERERS = {
     visuals.Resonance: ResonanceRenderer,
     visuals.Kaleidoscope: KaleidoscopeRenderer,
     visuals.TileFlight: TilesRenderer,
-    visuals.WavePoster: WavePosterRenderer,
+    visuals.Wave: WaveRenderer,
     visuals.RayWreath: RayWreathRenderer,
     visuals.GoomHD: GoomRenderer,
 }

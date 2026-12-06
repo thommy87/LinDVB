@@ -1956,8 +1956,8 @@ msgstr "万花筒（futura）"
 msgid "Tile flight (futura)"
 msgstr "飞舞的瓷砖（futura）"
 
-msgid "Wave poster (futura)"
-msgstr "波浪海报（futura）"
+msgid "Wave (futura)"
+msgstr "波浪（futura）"
 
 msgid "Ray wreath (futura)"
 msgstr "光芒花环（futura）"

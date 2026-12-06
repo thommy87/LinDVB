@@ -331,9 +331,9 @@ def test_sunset_clouds_drift_right_and_grow_from_the_music():
     assert sum(loud.clouds[:16]) > sum(quiet.clouds[:16])   # newest (left) columns: louder, cloudier
 
 
-@pytest.mark.parametrize("style_id", ["resonance", "kaleidoscope", "tiles", "waveposter", "raywreath"])
+@pytest.mark.parametrize("style_id", ["resonance", "kaleidoscope", "tiles", "wave", "raywreath"])
 def test_new_styles_follow_the_music_and_rest_in_silence(style_id):
-    """Resonance, kaleidoscope, tile flight, wave poster and ray wreath move
+    """Resonance, kaleidoscope, tile flight, wave and ray wreath move
     with the music and stand still in silence."""
     cairo = pytest.importorskip("cairo")
     from lindvb.visuals import style_by_id
@@ -363,12 +363,12 @@ def test_new_styles_follow_the_music_and_rest_in_silence(style_id):
     assert diff(silence[0], silence[1]) == 0     # and stands still in silence
 
 
-def test_wave_poster_rows_roll_with_their_own_part_of_the_spectrum():
+def test_wave_rows_roll_with_their_own_part_of_the_spectrum():
     """A row whose part of the spectrum is loud rolls faster than a quiet one,
     and its waves are higher."""
     from lindvb.audioviz import Frame
-    from lindvb.visuals import WavePoster
-    style = WavePoster()
+    from lindvb.visuals import Wave
+    style = Wave()
     for _k in range(90):
         f = Frame(dt=1 / 30, silent=False)
         f.bands = [1.0 if i < len(f.bands) // 4 else 0.1 for i in range(len(f.bands))]   # loud bass
@@ -380,7 +380,7 @@ def test_wave_poster_rows_roll_with_their_own_part_of_the_spectrum():
     assert height(5) > 2 * height(0)
 
 
-@pytest.mark.parametrize("style_id", ["waveposter", "raywreath"])
+@pytest.mark.parametrize("style_id", ["wave", "raywreath"])
 def test_palette_changes_with_every_new_song(style_id):
     from lindvb.audioviz import Frame
     from lindvb.visuals import style_by_id
