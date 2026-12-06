@@ -2600,7 +2600,6 @@ class MainWindow(Gtk.ApplicationWindow):
     def _fill_rec_list(self, items):
         """One row per running recording: channel, programme, switch to, stop."""
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
-        tm = self.app.timers
         for key, rec, timer in items:
             ch = getattr(rec, "channel", None)
             row = Gtk.Box(spacing=8, css_classes=["lv-rec-row"])
