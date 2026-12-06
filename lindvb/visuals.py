@@ -2612,13 +2612,17 @@ class StripeFan(Style):
 
     def overlay_layout(self, w, h):
         """Flush right: the album cover and the song lines in the dark space
-        at the top right, the station logo at the bottom right above the
-        station name (which the style draws itself)."""
+        at the top right, below the digital time, the station logo at the
+        bottom right above the station name (which the style draws itself)."""
         right = w - h * 0.045
         logo, cover = h * 0.08, h * 0.2
+        # the overlay's time sits at the top right, half a margin from the
+        # edge and about 1.2 lines of its 76 px font high (scaled)
+        s = max(0.35, min(w / 1920, h / 1080))
+        top = 32 * s * 0.5 + 76 * s * 1.2 + h * 0.015
         return {"logo": (right - logo, h - h * 0.04 - h * 0.04 - h * 0.025 - logo, logo),
-                "cover": (right - cover, h * 0.04, cover),
-                "text": (right, h * 0.26, min(w * 0.36, h * 0.7)), "align": "right",
+                "cover": (right - cover, top, cover),
+                "text": (right, top + cover + h * 0.02, min(w * 0.36, h * 0.7)), "align": "right",
                 "text_scale": 0.6}
 
     def edges(self, axis, knee, stripe, x):
