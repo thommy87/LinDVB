@@ -17,4 +17,6 @@ def test_futura_styles_use_jost():
 
 
 def test_register_is_idempotent():
-    assert fonts.register() == fonts.register()
+    first = fonts.register()
+    again = fonts.register()
+    assert again is first
