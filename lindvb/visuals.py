@@ -1716,20 +1716,20 @@ class StationClock(Style):
                 cr.close_path()
             self._soft(cr, path)
         if text:
-            # small, below the second hand's counterweight and above six o'clock
+            # small, halfway between the centre of the hands and six o'clock
             caption(cr, w, h, text, size=max(11.0, h * 0.035), alpha=0.45, y=self.caption_y(w, h))
 
     keeps_caption = True
 
     @classmethod
     def label_block(cls, w, h):
-        """The block below the second hand's counterweight and above the bar
-        at six o'clock: the top and size of the station logo, and the centre
-        line of the station name below it."""
+        """The block halfway between the centre of the hands and the bar at
+        six o'clock, centred on that point: the top and size of the station
+        logo, and the centre line of the station name below it."""
         _outer, inner, _width = cls.frames(w, h)
         text = max(11.0, h * 0.035)
-        top = h / 2 + min(w, h) * 0.235 - text * 0.6
-        logo = max(16.0, min(h * 0.07, h / 2 + inner[1] - top - text * 1.3 - min(w, h) * 0.012))
+        logo = max(16.0, min(h * 0.07, inner[1] / 2 - text * 1.3))
+        top = h / 2 + inner[1] / 2 - (logo + text * 1.3) / 2
         return top, logo, top + logo + text * 0.8
 
     @classmethod
@@ -1737,8 +1737,8 @@ class StationClock(Style):
         return cls.label_block(w, h)[2]
 
     def overlay_layout(self, w, h):
-        """The station logo small above the station name, clear of the bar
-        at six o'clock, and the digital time halfway between the bar at
+        """The station logo small above the station name, halfway between
+        the centre of the hands and the bar at six o'clock, and the digital time halfway between the bar at
         twelve o'clock and the centre of the hands."""
         top, logo, _name = self.label_block(w, h)
         outer, inner, width = self.frames(w, h)
