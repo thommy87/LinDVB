@@ -3075,7 +3075,8 @@ class TileFlight(Style):
     own colour (orange for the bass, yellow, cyan, blue for the treble),
     and all colours drift round the colour wheel, faster the louder it is
     and with a jump on every beat;
-    every beat sends a burst of them, the loudness sets their speed. The
+    every beat sends a burst of them and makes all tiles flash and swell,
+    the loudness sets their speed. The
     eye opens wider the louder it is, its iris breathes with the bass and
     shifts its colour with the music, and its pupil widens on every beat.
     In silence everything stands still."""
@@ -3096,6 +3097,7 @@ class TileFlight(Style):
         self.spectrum = _Spectrum(rise=14.0, fall=3.0, blur=1)
         self.energy = [0.0, 0.0, 0.0]
         self.pulse = 0.0
+        self.flash = 0.0           # the beat flash of all tiles, 0..1
         self.level = 0.0
         self.clock = 0.0
         self.open = 0.5
@@ -3145,6 +3147,7 @@ class TileFlight(Style):
         bass, mid, treble = self.energy
         self.level += ((bass + mid + treble) / 3 - self.level) * min(1.0, f.dt * 4)
         self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 9)
+        self.flash += (f.beat - self.flash) * min(1.0, f.dt * 14)
         pace = 0.0 if f.silent else 0.25 + 1.5 * self.level + 0.6 * self.pulse
         self.clock += f.dt * pace
         self.hue += f.dt * pace * (0.03 + 0.08 * mid)
@@ -3191,8 +3194,15 @@ class TileFlight(Style):
             inner = [proj(r0, a - da, z), proj(r0, a + da, z), proj(r0, a + da, z + depth), proj(r0, a - da, z + depth)]
             near = 1.0 - math.log(z / self.NEAR) / math.log(self.FAR / self.NEAR)      # 1 close by, 0 in the eye
             alpha = min(1.0, near * 2.5) * grow
-            colour = self.colour_of(m)
-            out.append((front, inner, colour, alpha, foc * 0.05 * near ** 2 / max(z, 0.2) * (1 + self.pulse) * grow))
+            # on every beat all tiles light up and swell a little
+            k = self.flash
+            mx, my = sum(p[0] for p in front) / 4, sum(p[1] for p in front) / 4
+            sc = 1 + 0.22 * k
+            front = [(mx + (x - mx) * sc, my + (y - my) * sc) for x, y in front]
+            inner = [(mx + (x - mx) * sc, my + (y - my) * sc) for x, y in inner]
+            colour = tuple(min(1.0, c * (0.7 + 0.6 * k) + 0.25 * k) for c in self.colour_of(m))
+            out.append((front, inner, colour, alpha,
+                        foc * 0.05 * near ** 2 / max(z, 0.2) * (1 + self.pulse) * grow * (1 + 1.5 * k)))
         eye = {"width": s * 0.24 * (1 + 0.04 * self.pulse), "open": self.open,
                "iris": s * 0.055 * (0.85 + 0.35 * bass), "pupil": s * 0.022 * (1 + 0.6 * self.pulse),
                "iris_colour": _hsv(0.55 + self.hue, 0.55, 1.0), "turn": self.clock * 0.3,
