@@ -5327,3 +5327,187 @@ msgstr "Αφαίρεση σειράς"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Η εγγραφή της σειράς ακυρώθηκε: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Αναπαραγωγή / παύση"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Παύση"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Προηγούμενο (κανάλι ή στοιχείο λίστας)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Επόμενο (κανάλι ή στοιχείο λίστας)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Επόμενο κανάλι ήχου"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Επόμενοι υπότιτλοι"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Ήχος"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Αύξηση έντασης"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Μείωση έντασης"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Επόμενο κανάλι"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Προηγούμενο κανάλι"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Επόμενο αγαπημένο"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Προηγούμενο αγαπημένο"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Οδηγός και πληροφορίες"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Πίσω / έξοδος από πλήρη οθόνη"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Στο Snap: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Δέκτες"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Απευθείας ανάγνωση των δεκτών"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "Δέκτες υπερύθρων και ραδιοσυχνοτήτων καρτών TV και USB που οδηγεί ο πυρήνας (rc-core). Φτάνει κάθε πλήκτρο, και όταν είναι ενεργό άλλο παράθυρο. Απαιτεί δικαίωμα ανάγνωσης στο /dev/input (ομάδα \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Και όταν είναι ενεργό άλλο παράθυρο"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Ανενεργό: το τηλεχειριστήριο λειτουργεί μόνο όταν το LinDVB είναι το ενεργό παράθυρο."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Λήψη από lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Για δέκτες που δεν οδηγεί ο πυρήνας."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "Υποδοχή lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Κενό: $LIRC_SOCKET_PATH ή /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Χειριστήρια πολυμέσων επιφάνειας εργασίας (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Αναπαραγωγή, παύση, επόμενο και προηγούμενο από τα χειριστήρια πολυμέσων της επιφάνειας εργασίας και τα πλήκτρα πολυμέσων, και όταν το LinDVB είναι στο παρασκήνιο. Ισχύει μετά από επανεκκίνηση."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Πατήστε «Εκμάθηση» και πατήστε το πλήκτρο στο τηλεχειριστήριο. Ψηφία, βέλη, OK, Πίσω και τα χρωματιστά πλήκτρα λειτουργούν χωρίς εκμάθηση. Ένα πλήκτρο που δεν κάνει τίποτα δεν έχει ακόμα κωδικό πλήκτρου: ορίστε τον χάρτη πλήκτρων με το ir-keytable (το «ir-keytable -t» δείχνει τους κωδικούς σάρωσης)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Προεπιλεγμένα πλήκτρα"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Επαναφορά όλων των πλήκτρων στις προεπιλογές"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Εκμάθηση"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Αφαίρεση πλήκτρων"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Πατήστε ένα πλήκτρο…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Πατήστε το πλήκτρο για «{action}» στο τηλεχειριστήριο ή κάντε κλικ ξανά για ακύρωση."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "Ο {receiver} έστειλε κωδικό σάρωσης {code:#x} χωρίς κωδικό πλήκτρου. Ορίστε έναν με το ir-keytable και μετά κάντε εκμάθηση εδώ."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "χωρίς πρόσβαση"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "σε χρήση"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "βρέθηκε"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Δεν βρέθηκε δέκτης του πυρήνα (rc-core)."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Για πρόσβαση: sudo usermod -aG input $USER, μετά συνδεθείτε ξανά."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: συνδέθηκε ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Υπότιτλοι ανενεργοί"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Τηλεχειριστήριο"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Τηλεχειριστήρια καρτών TV, δεκτών USB και lircd, και τα χειριστήρια πολυμέσων της επιφάνειας εργασίας."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: μη προσβάσιμο"

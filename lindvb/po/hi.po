@@ -5479,3 +5479,183 @@ msgstr "सीरीज़ हटाएँ"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "सीरीज़ रिकॉर्डिंग रद्द: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "चलाएँ / रोकें"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "रोकें"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "पिछला (चैनल या प्लेलिस्ट प्रविष्टि)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "अगला (चैनल या प्लेलिस्ट प्रविष्टि)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "अगला ऑडियो ट्रैक"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "अगले उपशीर्षक"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "ध्वनि"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "आवाज़ बढ़ाएँ"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "आवाज़ घटाएँ"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "अगला चैनल"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "पिछला चैनल"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "अगला पसंदीदा"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "पिछला पसंदीदा"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "गाइड और जानकारी"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "वापस / पूर्ण स्क्रीन छोड़ें"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Snap में: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "रिसीवर"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "रिसीवर सीधे पढ़ें"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "टीवी कार्ड और USB स्टिक के इन्फ्रारेड और रेडियो रिसीवर जिन्हें कर्नेल चलाता है (rc-core)। हर बटन पहुँचता है, तब भी जब कोई दूसरी विंडो सक्रिय हो। /dev/input पढ़ने की अनुमति चाहिए (समूह \"input\")।"
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "दूसरी विंडो सक्रिय होने पर भी"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "बंद: रिमोट तभी काम करता है जब LinDVB सक्रिय विंडो हो।"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "lircd से प्राप्त करें"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "उन रिसीवरों के लिए जिन्हें कर्नेल नहीं चलाता।"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "lircd सॉकेट"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "खाली: $LIRC_SOCKET_PATH या /run/lirc/lircd।"
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "डेस्कटॉप मीडिया नियंत्रण (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "डेस्कटॉप के मीडिया नियंत्रण और कीबोर्ड की मीडिया कुंजियों से चलाएँ, रोकें, अगला और पिछला, तब भी जब LinDVB पृष्ठभूमि में हो। पुनः आरंभ के बाद लागू होता है।"
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "“सिखाएँ” पर क्लिक करें और रिमोट का बटन दबाएँ। अंक, तीर, OK, वापस और रंगीन बटन बिना सिखाए काम करते हैं। जो बटन कुछ नहीं करता उसका अभी कोई कुंजी कोड नहीं है: ir-keytable से कुंजी मैप सेट करें (“ir-keytable -t” स्कैन कोड दिखाता है)।"
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "डिफ़ॉल्ट बटन"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "सभी बटन डिफ़ॉल्ट पर रीसेट करें"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "सिखाएँ"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "बटन हटाएँ"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "एक बटन दबाएँ…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "रिमोट पर “{action}” का बटन दबाएँ, या रद्द करने के लिए फिर से क्लिक करें।"
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} ने बिना कुंजी कोड के स्कैन कोड {code:#x} भेजा। ir-keytable से एक कोड दें, फिर यहाँ सिखाएँ।"
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "पहुँच नहीं"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "उपयोग में"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "मिला"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "कर्नेल (rc-core) का कोई रिसीवर नहीं मिला।"
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "पहुँच के लिए: sudo usermod -aG input $USER, फिर दोबारा लॉग इन करें।"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: जुड़ा ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "उपशीर्षक बंद"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "रिमोट कंट्रोल"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "टीवी कार्ड, USB रिसीवर और lircd के रिमोट, और डेस्कटॉप के मीडिया नियंत्रण।"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: उपलब्ध नहीं"

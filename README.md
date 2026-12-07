@@ -250,6 +250,9 @@ them.
 
 * Media keys and the GNOME media controls (MPRIS): play/pause, stop, next/previous
   channel, with channel, programme and logo shown
+* Remote controls: IR and radio receivers of TV cards and USB sticks (kernel rc-core,
+  key maps with `ir-keytable`) and lircd, every button learnable for an action in
+  Preferences ▸ Remote Control, also while LinDVB is in the background
 * Script hooks: your own programs in `~/.config/lindvb/hooks/` run on channel change,
   recording start/stop and reminders (environment variables `LINDVB_CHANNEL`,
   `LINDVB_TITLE`, `LINDVB_FILE`, ...)

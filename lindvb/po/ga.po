@@ -5327,3 +5327,187 @@ msgstr "Bain an tsraith"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Taifeadadh na sraithe cealaithe: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Seinn / sos"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Sos"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Roimhe (cainéal nó iontráil seinmliosta)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Ar aghaidh (cainéal nó iontráil seinmliosta)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "An chéad rian fuaime eile"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Na chéad fhotheidil eile"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Fuaim"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Airde suas"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Airde síos"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "An chéad chainéal eile"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "An cainéal roimhe"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "An chéad cheanán eile"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "An ceanán roimhe"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Treoir agus eolas"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Siar / fág an lánscáileán"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Sa Snap: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Glacadóirí"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Léigh na glacadóirí go díreach"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "Glacadóirí infridhearga agus raidió de chártaí TV agus bataí USB a thiomáineann an eithne (rc-core). Tagann gach cnaipe, fiú agus fuinneog eile gníomhach. Teastaíonn rochtain léite ar /dev/input (grúpa \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Fiú agus fuinneog eile gníomhach"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "As: ní oibríonn an cianrialtán ach nuair is é LinDVB an fhuinneog ghníomhach."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Glac ó lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Do ghlacadóirí nach dtiomáineann an eithne."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "Soicéad lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Folamh: $LIRC_SOCKET_PATH nó /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Rialuithe meán an deisce (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Seinn, sos, ar aghaidh agus roimhe ó rialuithe meán an deisce agus ó eochracha meán an mhéarchláir, fiú agus LinDVB sa chúlra. Beidh éifeacht leis tar éis atosú."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Cliceáil “Foghlaim” agus brúigh an cnaipe ar an gcianrialtán. Oibríonn digití, saigheada, OK, Siar agus na heochracha datha gan foghlaim. Níl cód eochrach fós ag cnaipe nach ndéanann faic: socraigh an léarscáil eochracha le ir-keytable (taispeánann “ir-keytable -t” na cóid scanta)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Cnaipí réamhshocraithe"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Athshocraigh gach cnaipe go réamhshocrú"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Foghlaim"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Bain na cnaipí"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Brúigh cnaipe…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Brúigh an cnaipe do “{action}” ar an gcianrialtán, nó cliceáil arís chun cealú."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "Sheol {receiver} cód scanta {code:#x} gan cód eochrach. Sann ceann le ir-keytable, ansin foghlaim anseo é."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "gan rochtain"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "in úsáid"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "aimsithe"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Níor aimsíodh glacadóir eithne (rc-core)."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Le haghaidh rochtana: sudo usermod -aG input $USER, ansin logáil isteach arís."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: ceangailte ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Fotheidil as"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Cianrialtán"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Cianrialtáin chártaí TV, glacadóirí USB agus lircd, agus rialuithe meán an deisce."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: ní féidir teacht air"

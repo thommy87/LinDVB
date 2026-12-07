@@ -5327,3 +5327,187 @@ msgstr "Elimină serialul"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Înregistrarea serialului anulată: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Redare / pauză"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Pauză"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Anterior (canal sau intrare din listă)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Următor (canal sau intrare din listă)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Pista audio următoare"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Subtitrările următoare"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Sunet"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Volum mai tare"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Volum mai încet"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Canalul următor"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Canalul anterior"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Favoritul următor"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Favoritul anterior"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Ghid și informații"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Înapoi / ieșire din ecran complet"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "În Snap: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Receptoare"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Citește receptoarele direct"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "Receptoare cu infraroșu și radio ale plăcilor TV și stick-urilor USB controlate de kernel (rc-core). Ajunge fiecare buton, și când altă fereastră este activă. Necesită acces de citire la /dev/input (grupul \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Și când altă fereastră este activă"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Oprit: telecomanda funcționează doar cât LinDVB este fereastra activă."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Primește de la lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Pentru receptoarele pe care kernelul nu le controlează."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "Socket lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Gol: $LIRC_SOCKET_PATH sau /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Controalele media ale desktopului (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Redare, pauză, următor și anterior din controalele media ale desktopului și tastele media ale tastaturii, și când LinDVB este în fundal. Are efect după repornire."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Faceți clic pe „Învață” și apăsați butonul de pe telecomandă. Cifrele, săgețile, OK, Înapoi și tastele colorate funcționează fără învățare. Un buton care nu face nimic nu are încă un cod de tastă: configurați harta tastelor cu ir-keytable („ir-keytable -t” arată codurile de scanare)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Butoane implicite"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Readuce toate butoanele la cele implicite"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Învață"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Elimină butoanele"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Apăsați un buton…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Apăsați butonul pentru „{action}” pe telecomandă sau faceți clic din nou pentru anulare."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} a trimis codul de scanare {code:#x} fără cod de tastă. Atribuiți unul cu ir-keytable, apoi învățați-l aici."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "fără acces"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "în uz"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "găsit"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Nu s-a găsit niciun receptor al kernelului (rc-core)."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Pentru acces: sudo usermod -aG input $USER, apoi autentificați-vă din nou."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: conectat ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Subtitrări oprite"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Telecomandă"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Telecomenzile plăcilor TV, receptoarelor USB și lircd, și controalele media ale desktopului."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: inaccesibil"

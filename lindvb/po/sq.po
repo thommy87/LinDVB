@@ -5689,3 +5689,183 @@ msgstr "Hiq serialin"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Regjistrimi i serialit u anulua: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Luaj / pauzë"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Pauzë"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "I mëparshmi (kanal ose zë i listës)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Tjetri (kanal ose zë i listës)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Pista tjetër e zërit"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Titrat e tjera"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Zëri"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Volumi lart"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Volumi poshtë"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Kanali tjetër"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Kanali i mëparshëm"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "I preferuari tjetër"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "I preferuari i mëparshëm"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Udhëzuesi dhe informacioni"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Mbrapa / dil nga ekrani i plotë"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Në Snap: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Marrësit"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Lexo marrësit drejtpërdrejt"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "Marrës infra të kuq dhe radio të kartave TV dhe shkopinjve USB që i drejton kerneli (rc-core). Mbërrin çdo buton, edhe kur është aktive një dritare tjetër. Kërkon leje leximi për /dev/input (grupi \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Edhe kur është aktive një dritare tjetër"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Fikur: telekomanda punon vetëm kur LinDVB është dritarja aktive."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Merr nga lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Për marrës që kerneli nuk i drejton."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "Foleja e lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Bosh: $LIRC_SOCKET_PATH ose /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Kontrollet multimediale të desktopit (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Luaj, pauzë, tjetri dhe i mëparshmi nga kontrollet multimediale të desktopit dhe tastet multimediale të tastierës, edhe kur LinDVB është në sfond. Hyn në fuqi pas rinisjes."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Klikoni “Mëso” dhe shtypni butonin në telekomandë. Shifrat, shigjetat, OK, Mbrapa dhe butonat me ngjyra punojnë pa u mësuar. Një buton që nuk bën asgjë nuk ka ende kod tasti: konfiguroni hartën e tasteve me ir-keytable (“ir-keytable -t” tregon kodet e skanimit)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Butonat standardë"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Rivendos të gjithë butonat te standardet"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Mëso"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Hiq butonat"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Shtypni një buton…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Shtypni butonin për “{action}” në telekomandë, ose klikoni sërish për ta anuluar."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} dërgoi kodin e skanimit {code:#x} pa kod tasti. Caktojini një me ir-keytable, pastaj mësojeni këtu."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "pa qasje"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "në përdorim"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "u gjet"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Nuk u gjet asnjë marrës i kernelit (rc-core)."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Për qasje: sudo usermod -aG input $USER, pastaj hyni sërish."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: i lidhur ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Titrat të fikura"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Telekomanda"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Telekomandat e kartave TV, marrësve USB dhe lircd, dhe kontrollet multimediale të desktopit."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: i paarritshëm"
