@@ -5684,3 +5684,183 @@ msgstr "Հեռացնել սերիալը"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Սերիալի ձայնագրումը չեղարկվեց՝ {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Նվագարկել / դադար"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Դադար"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Նախորդ (ալիք կամ ցանկի տարր)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Հաջորդ (ալիք կամ ցանկի տարր)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Հաջորդ ձայնային ուղին"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Հաջորդ ենթագրերը"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Ձայն"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Ձայնը բարձրացնել"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Ձայնը իջեցնել"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Հաջորդ ալիքը"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Նախորդ ալիքը"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Հաջորդ ընտրյալը"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Նախորդ ընտրյալը"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Ուղեցույց և տեղեկություն"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Հետ / դուրս գալ լիաէկրանից"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Snap-ում՝ sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Ընդունիչներ"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Ընդունիչները կարդալ անմիջապես"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "Հեռուստաքարտերի և USB սարքերի ինֆրակարմիր և ռադիո ընդունիչներ, որոնք կառավարում է միջուկը (rc-core)։ Հասնում է յուրաքանչյուր կոճակ, նույնիսկ երբ ակտիվ է այլ պատուհան։ Պահանջում է /dev/input-ի կարդալու իրավունք («input» խումբ)։"
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Նաև երբ ակտիվ է այլ պատուհան"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Անջատված՝ հեռակառավարիչն աշխատում է միայն երբ LinDVB-ն ակտիվ պատուհանն է։"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Ստանալ lircd-ից"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Այն ընդունիչների համար, որոնք միջուկը չի կառավարում։"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "lircd սոկետ"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Դատարկ՝ $LIRC_SOCKET_PATH կամ /run/lirc/lircd։"
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Աշխատասեղանի մեդիա կառավարում (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Նվագարկում, դադար, հաջորդ և նախորդ աշխատասեղանի մեդիա կառավարումից և ստեղնաշարի մեդիա ստեղներից, նույնիսկ երբ LinDVB-ն ֆոնում է։ Գործում է վերագործարկումից հետո։"
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Սեղմեք «Սովորեցնել» և սեղմեք հեռակառավարչի կոճակը։ Թվերը, սլաքները, OK-ն, Հետը և գունավոր կոճակներն աշխատում են առանց սովորեցնելու։ Կոճակը, որը ոչինչ չի անում, դեռ ստեղնի կոդ չունի՝ կարգավորեք ստեղնային քարտեզը ir-keytable-ով («ir-keytable -t»-ն ցույց է տալիս սկան կոդերը)։"
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Լռելյայն կոճակներ"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Բոլոր կոճակները վերադարձնել լռելյայնի"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Սովորեցնել"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Հեռացնել կոճակները"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Սեղմեք կոճակ…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Սեղմեք «{action}»-ի կոճակը հեռակառավարչի վրա, կամ կրկին սեղմեք՝ չեղարկելու համար։"
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver}-ը ուղարկեց {code:#x} սկան կոդը առանց ստեղնի կոդի։ Նշանակեք այն ir-keytable-ով, ապա սովորեցրեք այստեղ։"
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "մուտք չկա"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "օգտագործվում է"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "գտնվել է"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Միջուկի ընդունիչ (rc-core) չի գտնվել։"
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Մուտքի համար՝ sudo usermod -aG input $USER, ապա կրկին մուտք գործեք։"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd՝ միացված է ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Ենթագրերն անջատված են"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Հեռակառավարում"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Հեռուստաքարտերի, USB ընդունիչների և lircd-ի հեռակառավարիչներ, ինչպես նաև աշխատասեղանի մեդիա կառավարումը։"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd՝ հասանելի չէ"

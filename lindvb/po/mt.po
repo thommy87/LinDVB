@@ -5327,3 +5327,187 @@ msgstr "Neħħi s-serje"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Reġistrazzjoni tas-serje kkanċellata: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Ħaddem / pawża"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Pawża"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Ta' qabel (stazzjon jew entrata tal-lista)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Li jmiss (stazzjon jew entrata tal-lista)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Il-korsa tal-awdjo li jmiss"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Is-sottotitli li jmiss"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Ħoss"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Volum 'il fuq"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Volum 'l isfel"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "L-istazzjon li jmiss"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "L-istazzjon ta' qabel"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Il-favorit li jmiss"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Il-favorit ta' qabel"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Gwida u informazzjoni"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Lura / oħroġ mill-iskrin sħiħ"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Fis-Snap: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Riċevituri"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Aqra r-riċevituri direttament"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "Riċevituri infra-aħmar u tar-radju ta' kards tat-TV u stikkijiet USB immexxija mill-kernel (rc-core). Kull buttuna tasal, anke meta tieqa oħra tkun attiva. Jeħtieġ aċċess tal-qari għal /dev/input (grupp \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Anke meta tieqa oħra tkun attiva"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Mitfi: il-kontroll jaħdem biss meta LinDVB tkun it-tieqa attiva."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Irċievi minn lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Għal riċevituri li l-kernel ma jmexxix."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "Sokit ta' lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Vojt: $LIRC_SOCKET_PATH jew /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Kontrolli tal-midja tad-desktop (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Ħaddem, pawża, li jmiss u ta' qabel mill-kontrolli tal-midja tad-desktop u ċ-ċwievet tal-midja tat-tastiera, anke meta LinDVB tkun fl-isfond. Jidħol fis-seħħ wara li terġa' tibda."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Ikklikkja “Tgħallem” u agħfas il-buttuna fuq il-kontroll. Numri, vleġeġ, OK, Lura u l-buttuni bil-kulur jaħdmu mingħajr ma jitgħallmu. Buttuna li ma tagħmel xejn għad m'għandhiex kodiċi taċ-ċavetta: issettja l-mappa taċ-ċwievet b'ir-keytable (“ir-keytable -t” juri l-kodiċijiet tal-iskan)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Buttuni awtomatiċi"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Irrisettja l-buttuni kollha għall-awtomatiku"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Tgħallem"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Neħħi l-buttuni"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Agħfas buttuna…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Agħfas il-buttuna għal “{action}” fuq il-kontroll, jew erġa' kklikkja biex tikkanċella."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} bagħat il-kodiċi tal-iskan {code:#x} mingħajr kodiċi taċ-ċavetta. Assenja wieħed b'ir-keytable, imbagħad tgħallmu hawn."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "l-ebda aċċess"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "qed jintuża"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "instab"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Ma nstab l-ebda riċevitur tal-kernel (rc-core)."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Għall-aċċess: sudo usermod -aG input $USER, imbagħad erġa' idħol."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: imqabbad ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Sottotitli mitfija"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Kontroll mill-bogħod"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Kontrolli mill-bogħod ta' kards tat-TV, riċevituri USB u lircd, u l-kontrolli tal-midja tad-desktop."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: ma jintlaħaqx"

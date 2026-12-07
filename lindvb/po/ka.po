@@ -5716,3 +5716,183 @@ msgstr "სერიალის წაშლა"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "სერიალის ჩაწერა გაუქმდა: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "დაკვრა / პაუზა"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "პაუზა"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "წინა (არხი ან სიის ჩანაწერი)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "შემდეგი (არხი ან სიის ჩანაწერი)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "შემდეგი აუდიო ბილიკი"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "შემდეგი სუბტიტრები"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "ხმა"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "ხმის აწევა"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "ხმის დაწევა"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "შემდეგი არხი"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "წინა არხი"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "შემდეგი რჩეული"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "წინა რჩეული"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "გიდი და ინფორმაცია"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "უკან / სრული ეკრანიდან გასვლა"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Snap-ში: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "მიმღებები"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "მიმღებების პირდაპირ წაკითხვა"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "ტელევიზიის ბარათებისა და USB მოწყობილობების ინფრაწითელი და რადიო მიმღებები, რომლებსაც ბირთვი მართავს (rc-core). ყველა ღილაკი აღწევს, მაშინაც კი, როცა სხვა ფანჯარაა აქტიური. საჭიროა /dev/input-ის წაკითხვის უფლება (ჯგუფი \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "მაშინაც, როცა სხვა ფანჯარაა აქტიური"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "გამორთული: პულტი მუშაობს მხოლოდ მაშინ, როცა LinDVB აქტიური ფანჯარაა."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "მიღება lircd-დან"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "მიმღებებისთვის, რომლებსაც ბირთვი არ მართავს."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "lircd სოკეტი"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "ცარიელი: $LIRC_SOCKET_PATH ან /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "სამუშაო მაგიდის მედია მართვა (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "დაკვრა, პაუზა, შემდეგი და წინა სამუშაო მაგიდის მედია მართვიდან და კლავიატურის მედია ღილაკებით, მაშინაც კი, როცა LinDVB ფონზეა. ძალაში შედის გადატვირთვის შემდეგ."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "დააწკაპუნეთ „სწავლება“ და დააჭირეთ პულტის ღილაკს. ციფრები, ისრები, OK, უკან და ფერადი ღილაკები სწავლების გარეშე მუშაობს. ღილაკს, რომელიც არაფერს აკეთებს, ჯერ არ აქვს კლავიშის კოდი: დააყენეთ კლავიშების რუკა ir-keytable-ით („ir-keytable -t“ აჩვენებს სკან კოდებს)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "ნაგულისხმევი ღილაკები"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "ყველა ღილაკის ნაგულისხმევზე დაბრუნება"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "სწავლება"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "ღილაკების წაშლა"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "დააჭირეთ ღილაკს…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "დააჭირეთ „{action}“-ის ღილაკს პულტზე, ან გასაუქმებლად კვლავ დააწკაპუნეთ."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver}-მა გამოაგზავნა სკან კოდი {code:#x} კლავიშის კოდის გარეშე. მიანიჭეთ ის ir-keytable-ით, შემდეგ აქ ასწავლეთ."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "წვდომა არ არის"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "გამოიყენება"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "ნაპოვნია"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "ბირთვის მიმღები (rc-core) ვერ მოიძებნა."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "წვდომისთვის: sudo usermod -aG input $USER, შემდეგ ხელახლა შედით."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: დაკავშირებულია ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "სუბტიტრები გამორთულია"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "დისტანციური მართვა"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "ტელევიზიის ბარათების, USB მიმღებებისა და lircd-ის პულტები და სამუშაო მაგიდის მედია მართვა."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: მიუწვდომელია"
