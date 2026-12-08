@@ -5536,3 +5536,382 @@ msgstr "Vrijedi od sljedeće promjene kanala."
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Vodiči iz dodataka"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Najprije ugodite kanal tog satelita ili odašiljača."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Nije odabran tuner."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "SAT>IP poslužitelji javljaju samo razinu transpondera na koji su ugođeni, pa ne mogu prikazati spektar."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "HDHomeRun tuneri javljaju samo razinu kanala na koji su ugođeni, pa ne mogu prikazati spektar."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "Mrežni izvori nemaju vlastiti tuner za prolaz."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Ovaj tuner ne nudi satelitski, kabelski ni zemaljski prijem."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Ovaj tuner ne može primati ovu vrstu prijema."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "Tuner koristi drugi program."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "Nema dopuštenja za otvaranje tunera ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "Tuner se ne može otvoriti: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "LNB se ne može prebaciti: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "Tuner odbija ugađanje: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "Tuner je zauzet (gledanje, snimanje ili analiza kanala)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "Drugi tuner na istom antenskom kabelu je u upotrebi; prolaz bi mu preusmjerio kabel."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Dnevnik prijema…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Spektar…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Brži zvučni signali"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Viši ton"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Polako okrećite antenu. Prije zaključavanja put pokazuje razina signala, nakon zaključavanja C/N; ton raste s boljim signalom."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Internetski kanali nemaju antenski signal."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Nije zaključano"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% razina signala"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "poboljšava se"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "pogoršava se"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "Zadnja 24 sata"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "Zadnjih 7 dana"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "Zadnjih 31 dan"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Dnevnik prijema"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "Jedan redak u minuti za kanal koji gledate, čuva se 31 dan"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Osvježi"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Izvezi kao CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Sažetak"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Zabilježeno"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Minute s greškama"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N prosjek / najniži"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Prosječna kvaliteta"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "Najgora stopa bitnih grešaka"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "Najgora minuta"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Omjer nositelja i šuma (najniži, prosjek, najviši)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Smetnje"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "Najniži C/N"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "Najniža kvaliteta"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "U ovom razdoblju ništa nije zabilježeno."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "Dnevnik je uključen: dok se reproducira DVB kanal, svake minute zapisuje se redak."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Uključite „Bilježi prijem” kako biste spremali prijem kanala koje gledate."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} minuta, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Kvaliteta signala (najniža, prosjek)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Izvezi dnevnik prijema"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "Europa (VHF 7 MHz, UHF 8 MHz do 694 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "Europa do 862 MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "Australija (7 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Amerike, Azija (6 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H i V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Niski i visoki pojas"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Niski pojas"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Visoki pojas"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "Priključak DiSEqC preklopnika"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "Koraci od {n} MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Provjeri zaključavanje"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Na svakoj frekvenciji pričekaj zaključavanje i označi one koje nose multipleks (sporije)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Prolazi uvijek iznova, uz zadržavanje vrhova"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Spremi kao CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Razina signala po frekvenciji"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● zaključano   ▮ transponder s popisa kanala   ┄ zadržavanje vrhova"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Vrhovi"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Tuner nije pronađen. Priključite DVB tuner ili ga postavite u postavkama."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Tuner korak po korak prolazi međufrekvencije LNB-a i na svakom koraku čita razinu signala. Potreban je slobodan tuner; odmah se vraća kad gledate ili snimate."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Tuner se ugađa na svaki kanal rastera i čita razinu signala; s „Provjeri zaključavanje” označavaju se kanali koji nose multipleks. Potreban je slobodan tuner; odmah se vraća kad gledate ili snimate."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Prolaz…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "Prolaz se zaustavio: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "Zaustavljeno nakon {n} od {total} frekvencija."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "Tuner ne javlja razinu signala, pa ne može prikazati spektar."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} frekvencija za {s} s."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} sa zaključavanjem."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "Tuner je bio potreban za gledanje ili snimanje; prolaz je zaustavljen."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Još nema ničega za spremanje."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Spremi spektar"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "Spremljeno u {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Pomoć pri usmjeravanju antene…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Dnevnik prijema…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Dijagnostika signala"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Vrijednost"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Automatski"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "najbolje"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Bilježi prijem"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Dostupnost"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Blokovi"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "min"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "zaključano"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Spektar"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Tuner"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Nema tunera"

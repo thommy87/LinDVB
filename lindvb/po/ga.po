@@ -5536,3 +5536,382 @@ msgstr "I bhfeidhm ón gcéad athrú cainéil eile."
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Treoracha breiseán"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Tiúnáil cainéal den satailít nó den tarchuradóir ar dtús."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Níl aon tiúnóir roghnaithe."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "Ní thuairiscíonn freastalaithe SAT>IP ach leibhéal an trasfhreagróra a bhfuil siad tiúnáilte air, mar sin ní féidir leo speictream a thaispeáint."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "Ní thuairiscíonn tiúnóirí HDHomeRun ach leibhéal an chainéil a bhfuil siad tiúnáilte air, mar sin ní féidir leo speictream a thaispeáint."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "Níl tiúnóir dá gcuid féin ag foinsí líonra le scuabadh."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Ní thairgeann an tiúnóir seo glacadh satailíte, cábla ná talún."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Ní féidir leis an tiúnóir seo an cineál glactha seo a ghlacadh."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "Tá ríomhchlár eile ag úsáid an tiúnóra."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "Gan chead an tiúnóir a oscailt ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "Níorbh fhéidir an tiúnóir a oscailt: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "Níorbh fhéidir an LNB a athrú: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "Diúltaíonn an tiúnóir tiúnáil: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "Tá an tiúnóir gafa (féachaint, taifeadadh nó anailís cainéil)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "Tá tiúnóir eile ar an gcábla aeróige céanna in úsáid; bhainfeadh scuabadh an cábla de."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Logáil ghlactha…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Speictream…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Bípeanna níos tapúla"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Ton níos airde"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Cas an mhias go mall. Roimh an nglas taispeánann leibhéal an chomhartha an bealach, tar éis an ghlais an C/N; éiríonn an ton níos airde le comhartha níos fearr."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Níl comhartha aeróige ag cainéil idirlín."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Gan ghlas"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% leibhéal comhartha"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "ag feabhsú"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "ag dul in olcas"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "Na 24 uair dheireanacha"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "Na 7 lá deireanacha"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "Na 31 lá deireanacha"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Logáil ghlactha"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "Líne amháin in aghaidh an nóiméid don chainéal a bhfuil tú ag féachaint air, coinnithe 31 lá"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Athnuaigh"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Easpórtáil mar CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Achoimre"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Logáilte"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Nóiméid le hearráidí"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N meán / is ísle"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Meánchaighdeán"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "An ráta earráide giotáin is measa"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "An nóiméad is measa"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Cóimheas iompróra le torann (is ísle, meán, is airde)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Teagmhais"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "An C/N is ísle"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "An caighdeán is ísle"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "Níor logáladh aon rud sa tréimhse seo."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "Tá an logáil ar siúl: scríobhtar líne gach nóiméad fad a bhíonn cainéal DVB á sheinm."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Cas air \"Logáil glacadh\" chun glacadh na gcainéal a bhféachann tú orthu a thaifeadadh."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} nóiméad, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Caighdeán comhartha (is ísle, meán)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Easpórtáil logáil ghlactha"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "An Eoraip (VHF 7 MHz, UHF 8 MHz go 694 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "An Eoraip go 862 MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "An Astráil (7 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Meiriceá, an Áise (6 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H agus V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Banda íseal agus ard"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Banda íseal"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Banda ard"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "Port lasc DiSEqC"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "Céimeanna {n} MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Seiceáil glas"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Fan le glas ar gach minicíocht agus marcáil na cinn a iompraíonn ilphléacsóir (níos moille)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Scuab arís agus arís eile, le coinneáil buaicphointí"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Sábháil mar CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Leibhéal comhartha de réir minicíochta"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● glas   ▮ trasfhreagróir sa liosta cainéal   ┄ coinneáil buaicphointí"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Buaicphointí"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Níor aimsíodh aon tiúnóir. Ceangail tiúnóir DVB nó socraigh ceann sna roghanna."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Téann an tiúnóir céim ar chéim trí mhinicíochtaí idirmheánacha an LNB agus léann sé leibhéal an chomhartha ag gach céim. Tá tiúnóir saor ag teastáil; tugtar ar ais é láithreach nuair a fhéachann tú nó a thaifeadann tú."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Tiúnáiltear an tiúnóir ar gach cainéal den ghreille agus léann sé leibhéal an chomhartha; le \"Seiceáil glas\" marcáiltear na cainéil a iompraíonn ilphléacsóir. Tá tiúnóir saor ag teastáil; tugtar ar ais é láithreach nuair a fhéachann tú nó a thaifeadann tú."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Ag scuabadh…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "Stop an scuabadh: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "Stoptha tar éis {n} as {total} minicíocht."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "Ní thuairiscíonn an tiúnóir aon leibhéal comhartha, mar sin ní féidir leis speictream a thaispeáint."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} minicíocht in {s} s."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} le glas."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "Bhí an tiúnóir ag teastáil le haghaidh féachana nó taifeadta; stop an scuabadh."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Níl aon rud le sábháil fós."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Sábháil speictream"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "Sábháilte i {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Cúnamh ailínithe méise…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Logáil ghlactha…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Diagnóisic comhartha"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Luach"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Uathoibríoch"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "is fearr"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Logáil glacadh"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Infhaighteacht"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Bloic"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "nóim"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "glas"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Speictream"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Tiúnóir"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Gan tiúnóir"

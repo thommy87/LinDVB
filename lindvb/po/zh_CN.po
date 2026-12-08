@@ -5921,3 +5921,382 @@ msgstr "从下次切换频道起生效。"
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "插件节目指南"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "请先调到该卫星或发射台的一个频道。"
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "未选择调谐器。"
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "SAT>IP 服务器只报告其所调谐转发器的电平，因此无法显示频谱。"
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "HDHomeRun 调谐器只报告其所调谐频道的电平，因此无法显示频谱。"
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "网络来源没有可供扫描的独立调谐器。"
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "此调谐器不支持卫星、有线或地面接收。"
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "此调谐器无法接收这种接收类型。"
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "调谐器正被其他程序使用。"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "没有打开调谐器的权限（{path}）。"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "无法打开调谐器：{err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "无法切换 LNB：{err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "调谐器拒绝调谐：{err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "调谐器正忙（观看、录制或频道分析）。"
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "同一天线电缆上的另一个调谐器正在使用；扫描会把电缆从它那里切走。"
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "接收日志…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "频谱…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "更快的蜂鸣"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "更高的音调"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "请缓慢转动天线。锁定前看信号电平，锁定后看 C/N；信号越好音调越高。"
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "网络频道没有天线信号。"
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "未锁定"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% 信号电平"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "正在变好"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "正在变差"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "最近 24 小时"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "最近 7 天"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "最近 31 天"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "接收日志"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "您观看的频道每分钟一行，保留 31 天"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "刷新"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "导出为 CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "摘要"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "已记录"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "出错分钟数"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N 平均 / 最低"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "平均质量"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "最差误码率"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "最差的一分钟"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "载噪比（最低、平均、最高）"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "故障"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "最低 C/N"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "最低质量"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "此期间没有记录。"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "日志已开启：播放 DVB 频道时每分钟写入一行。"
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "打开“记录接收”以记录您观看频道的接收情况。"
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} 分钟，{a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "信号质量（最低、平均）"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "导出接收日志"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "欧洲（VHF 7 MHz，UHF 8 MHz 至 694 MHz）"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "欧洲至 862 MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "澳大利亚（7 MHz）"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "美洲、亚洲（6 MHz）"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H 和 V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "低波段和高波段"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "低波段"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "高波段"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "DiSEqC 开关端口"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "{n} MHz 步进"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "检查锁定"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "在每个频率等待锁定，并标记承载复用的频率（较慢）"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "反复扫描，并保持峰值"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "保存为 CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "信号电平随频率变化"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● 锁定   ▮ 频道列表中的转发器   ┄ 峰值保持"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "峰值"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "未找到调谐器。请连接 DVB 调谐器，或在首选项中设置一个。"
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "调谐器逐步扫过 LNB 的中频，并在每一步读取信号电平。需要一个空闲的调谐器；您观看或录制时会立即归还。"
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "调谐器调到频道栅格中的每个频道并读取信号电平；勾选“检查锁定”后会标记承载复用的频道。需要一个空闲的调谐器；您观看或录制时会立即归还。"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "正在扫描…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "扫描已停止：{err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "在 {total} 个频率中的第 {n} 个后停止。"
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "调谐器不报告信号电平，因此无法显示频谱。"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{s} 秒内 {n} 个频率。"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} 个已锁定。"
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "观看或录制需要该调谐器；扫描已停止。"
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "暂无可保存的内容。"
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "保存频谱"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "已保存到 {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "天线对准助手…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "接收日志…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "信号诊断"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "显示值"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "自动"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "最佳"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "记录接收"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "可用率"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "块"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "分钟"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "锁定"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "频谱"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "调谐器"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "无调谐器"

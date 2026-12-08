@@ -854,6 +854,27 @@ class LinDVBApp(Gtk.Application):
         if channel is not None:
             open_analysis(self, channel)
 
+    def show_spectrum(self):
+        """The spectrum of a free tuner (lindvb.ui.spectrum)."""
+        from .ui.spectrum import open_spectrum
+        return open_spectrum(self)
+
+    def show_alignment(self, channel=None):
+        """The dish alignment aid for the channel on screen (over its analysis)."""
+        from .ui.analysis import AlignWindow, open_analysis
+        channel = channel or (self.window.current if self.window else None)
+        if channel is None:
+            if self.window is not None:
+                self.window.set_status(_("Tune to a channel of the satellite or transmitter first."))
+            return None
+        w = AlignWindow(open_analysis(self, channel))
+        w.present()
+        return w
+
+    def show_reception_log(self, channel_name=None):
+        from .ui.receptionlog import open_reception_log
+        return open_reception_log(self, channel_name)
+
     def show_stats(self):
         from .ui.dialogs import StatsWindow
         StatsWindow(self, self.window).present()

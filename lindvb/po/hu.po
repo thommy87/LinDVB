@@ -5536,3 +5536,382 @@ msgstr "A következő csatornaváltástól érvényes."
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Bővítmények műsorújságjai"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Előbb hangoljon a műhold vagy az adó egy csatornájára."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Nincs kiválasztott tuner."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "A SAT>IP-szerverek csak annak a transzpondernek a szintjét jelentik, amelyre hangolva vannak, ezért nem tudnak spektrumot mutatni."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "A HDHomeRun tunerek csak annak a csatornának a szintjét jelentik, amelyre hangolva vannak, ezért nem tudnak spektrumot mutatni."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "A hálózati forrásoknak nincs saját tunerük, amelyet végig lehetne pásztázni."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Ez a tuner nem kínál műholdas, kábeles vagy földfelszíni vételt."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Ez a tuner nem tudja venni ezt a vételi módot."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "A tunert egy másik program használja."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "Nincs jogosultság a tuner megnyitásához ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "A tuner nem nyitható meg: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "Az LNB nem kapcsolható át: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "A tuner nem hajlandó hangolni: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "A tuner foglalt (nézés, felvétel vagy csatornaelemzés)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "Egy másik tuner ugyanazon az antennakábelen használatban van; a pásztázás elkapcsolná tőle a kábelt."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Vételi napló…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Spektrum…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Gyorsabb sípolás"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Magasabb hang"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Lassan forgassa a tányért. Szinkron előtt a jelszint mutatja az utat, szinkron után a C/N; a hang jobb jelnél magasabb."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Az internetes csatornáknak nincs antennajele."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Nincs szinkron"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% jelszint"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "javul"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "romlik"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "Utolsó 24 óra"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "Utolsó 7 nap"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "Utolsó 31 nap"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Vételi napló"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "Percenként egy sor a nézett csatornáról, 31 napig megőrizve"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Frissítés"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Exportálás CSV-ként…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Összegzés"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Naplózva"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Hibás percek"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N átlag / legkisebb"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Átlagos minőség"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "Legrosszabb bithibaarány"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "Legrosszabb perc"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Vivő-zaj viszony (legkisebb, átlag, legnagyobb)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Zavarok"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "Legkisebb C/N"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "Legrosszabb minőség"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "Ebben az időszakban nem készült napló."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "A napló be van kapcsolva: amíg DVB-csatorna szól, percenként egy sor íródik."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Kapcsolja be a „Vétel naplózása” lehetőséget a nézett csatornák vételének rögzítéséhez."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} perc, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Jelminőség (legkisebb, átlag)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Vételi napló exportálása"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "Európa (VHF 7 MHz, UHF 8 MHz 694 MHz-ig)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "Európa 862 MHz-ig"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "Ausztrália (7 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Amerika, Ázsia (6 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H és V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Alsó és felső sáv"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Alsó sáv"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Felső sáv"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "DiSEqC kapcsoló portja"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "{n} MHz-es lépések"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Szinkron ellenőrzése"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Minden frekvencián várjon szinkronra, és jelölje meg azokat, amelyek multiplexet hordoznak (lassabb)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Pásztázás újra és újra, csúcstartással"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Mentés CSV-ként…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Jelszint a frekvencia szerint"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● szinkron   ▮ transzponder a csatornalistában   ┄ csúcstartás"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Csúcsok"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Nem található tuner. Csatlakoztasson DVB-tunert, vagy állítson be egyet a beállításokban."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "A tuner lépésenként végigmegy az LNB középfrekvenciáin, és minden lépésnél leolvassa a jelszintet. Szabad tuner kell hozzá; azonnal visszaadja, amikor néz vagy felvesz."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "A tuner a raszter minden csatornájára hangol, és leolvassa a jelszintet; a „Szinkron ellenőrzése” megjelöli a multiplexet hordozó csatornákat. Szabad tuner kell hozzá; azonnal visszaadja, amikor néz vagy felvesz."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Pásztázás…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "A pásztázás leállt: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "Leállítva {n} / {total} frekvencia után."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "A tuner nem jelent jelszintet, ezért nem tud spektrumot mutatni."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} frekvencia {s} mp alatt."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} szinkronnal."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "A tunerre nézéshez vagy felvételhez volt szükség; a pásztázás leállt."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Még nincs mit menteni."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Spektrum mentése"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "Mentve ide: {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Tányérbeállítási segéd…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Vételi napló…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Jeldiagnosztika"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Érték"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "legjobb"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Vétel naplózása"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Rendelkezésre állás"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Blokkok"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "perc"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "szinkron"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Spektrum"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Tuner"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Nincs tuner"

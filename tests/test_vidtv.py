@@ -77,3 +77,30 @@ def test_tune_capture_and_epg(tmp_path, monkeypatch):
     assert not errors, errors
     assert received > 200_000, f"only {received} bytes from the virtual tuner"
     assert events, "no EIT events from the virtual tuner"
+
+
+@pytest.mark.parametrize("kind,systems", [("ter", ["dvb-t", "dvb-t2"]), ("cab", ["dvb-c-a"])])
+def test_spectrum_sweep_finds_the_virtual_multiplex(kind, systems):
+    """The spectrum sweep (lindvb.spectrum) with the real DVB API ioctls: it
+    tunes vidtv across the raster and finds the multiplex at 474 MHz locked."""
+    from lindvb import spectrum
+    adapter, frontend = VIDTV[0]
+    profile = {"adapter": adapter, "frontend": frontend, "systems": systems}
+    plan = spectrum.make_plan(profile, {}, kind, lock_check=True)
+    pts = spectrum.Sweeper(adapter, frontend, plan).run()
+    assert len(pts) == plan.total
+    got = {p.freq_khz: p for p in pts}
+    assert got[474_000].lock is True, [(p.freq_khz, p.level, p.lock) for p in pts if p.lock]
+    assert not any(p.lock for f, p in got.items() if abs(f - 474_000) > 8_000)
+
+
+def test_spectrum_sweep_of_the_virtual_satellite():
+    """Voltage, tone and tuning ioctls of a satellite sweep work on the real API."""
+    from lindvb import spectrum
+    adapter, frontend = VIDTV[0]
+    profile = {"adapter": adapter, "frontend": frontend, "systems": ["dvb-s", "dvb-s2"]}
+    settings = {"lnb_lof1": 9_750_000, "lnb_lof2": 10_600_000, "lnb_slof": 11_700_000}
+    plan = spectrum.make_plan(profile, settings, "sat", polarities=("h",), bands=("low",),
+                              step_mhz=10)
+    pts = spectrum.Sweeper(adapter, frontend, plan).run()
+    assert len(pts) == plan.total

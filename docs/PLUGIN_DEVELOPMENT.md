@@ -26,12 +26,13 @@ planned, is in [PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md).
 11. [Stream filters](#stream-filters)
 12. [Playback effects](#playback-effects)
 13. [Programme guide sources](#programme-guide-sources)
-14. [The application object](#the-application-object)
-15. [Threading rules](#threading-rules)
-16. [Settings, files and translations](#settings-files-and-translations)
-17. [Testing and debugging](#testing-and-debugging)
-18. [Packaging and distributing](#packaging-and-distributing)
-19. [Stability and compatibility](#stability-and-compatibility)
+14. [Signal figures](#signal-figures-api-12)
+15. [The application object](#the-application-object)
+16. [Threading rules](#threading-rules)
+17. [Settings, files and translations](#settings-files-and-translations)
+18. [Testing and debugging](#testing-and-debugging)
+19. [Packaging and distributing](#packaging-and-distributing)
+20. [Stability and compatibility](#stability-and-compatibility)
 
 ## What a plugin can do today
 
@@ -49,6 +50,7 @@ planned, is in [PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md).
 | Insert new packets into the transport stream | No | |
 | Add audio or video effects to playback | Yes (API 1.1) | `api.add_audio_filter`, `api.add_video_filter` |
 | Add a programme guide source (online service, login, API key) | Yes (API 1.1) | `api.add_epg_source` |
+| Read the reception figures (level, C/N, BER, lock) of the live channel | Yes (API 1.2) | `api.add_signal_listener`, `api.signal_stats` |
 | Add a new kind of tuner hardware or network tuner | No | not planned, see the concept |
 | Add settings pages or OSD elements | No | only through `api.app` (internal, may break) |
 
@@ -69,6 +71,7 @@ Example plugins for every supported row live in
 | [`null_packet_filter.py`](../plugins/examples/null_packet_filter.py) | a stream filter (drops null packets) |
 | [`playback_effects.py`](../plugins/examples/playback_effects.py) | an audio effect (night mode) and a video effect (black and white) |
 | [`json_guide.py`](../plugins/examples/json_guide.py) | a programme guide source |
+| [`signal_watch.py`](../plugins/examples/signal_watch.py) | the signal figures: a log of weak reception and a Home Assistant webhook |
 
 They are tested by [`tests/test_plugin_examples.py`](../tests/test_plugin_examples.py)
 and [`tests/test_plugin_extensions.py`](../tests/test_plugin_extensions.py).
@@ -140,7 +143,7 @@ keeps start-up fast and lets the plugin load in tests without GTK.
 
 | Member | Since | Purpose |
 | --- | --- | --- |
-| `version` | 1.1 | the plugin API version, a tuple such as `(1, 1)` |
+| `version` | 1.1 | the plugin API version, a tuple such as `(1, 2)` |
 | `add_importer(label, extension, loader)` | 1.0 | read a channel-list format |
 | `add_menu_action(label, callback)` | 1.0 | add an entry to the Plugins menu |
 | `add_hook(event, callback)` | 1.0 | be called on an application event |
@@ -151,13 +154,15 @@ keeps start-up fast and lets the plugin load in tests without GTK.
 | `add_audio_filter(name, factory)` | 1.1 | add a playback audio effect |
 | `add_video_filter(name, factory)` | 1.1 | add a playback video effect |
 | `add_epg_source(name, fetch, interval=21600)` | 1.1 | add a programme guide source |
+| `add_signal_listener(callback)` | 1.2 | get the live channel's reception figures, read only |
+| `signal_stats()` | 1.2 | the latest reception figures, or `None` |
 | `log(message)` | 1.0 | write `[<plugin name>] message` to the log (stderr) |
 | `app` | 1.0 | the running application, `None` during `register` |
 
 API 1.0 is what LinDVB 0.24 offered (it had no version number). A plugin that
 uses a 1.1 feature sets `MIN_API = (1, 1)`, so an older LinDVB does not load
 it; or it checks `getattr(api, "version", (1, 0)) >= (1, 1)` and leaves the
-feature out.
+feature out. The same goes for the 1.2 signal figures with `MIN_API = (1, 2)`.
 
 Keep the `api` object if you need `api.app` later; it is filled in once the
 application is built.
@@ -246,6 +251,7 @@ def on_tuned(channel, capture):
 | `recording-started` | `(channel, info)` | a recording starts; `info = {"title": str, "file": str}` |
 | `recording-stopped` | `(channel, info)` | a recording ended, same `info` |
 | `reminder` | `(reminder)` | an EPG reminder fires; `reminder.channel_name`, `.title`, `.start` (Unix time), `.duration` |
+| `signal-stats` | `(stats)` | about once a second for a live DVB channel (API 1.2), see [Signal figures](#signal-figures-api-12); starts no shell script |
 
 `channel-tuned` is not sent for files. Switching from one channel to another
 sends `channel-tuned` again without a `playback-stopped` in between.
@@ -590,6 +596,54 @@ def fetch(channels):
 
 Example: [`json_guide.py`](../plugins/examples/json_guide.py).
 
+## Signal figures (API 1.2)
+
+The signal diagnostics (spectrum, dish alignment aid, reception log) are part
+of LinDVB. A plugin that wants to act on the reception, for example warn on a
+phone, feed Home Assistant or keep its own statistics, reads the figures of
+the live channel:
+
+```python
+MIN_API = (1, 2)
+
+def register(api):
+    api.add_signal_listener(on_signal)
+
+def on_signal(stats):
+    # main thread, about once a second; stats is read only
+    if stats["margin"] is not None and stats["margin"] < 2.0:
+        threading.Thread(target=notify, args=(dict(stats),), daemon=True).start()
+```
+
+| Key | Meaning |
+| --- | --- |
+| `time` | Unix time of the measurement |
+| `channel`, `channel_key`, `adapter` | the channel on screen and the tuner |
+| `source` | `"dvb-api-v5"` (calibrated DVB API v5 statistics) or `"driver"` (driver scale) |
+| `lock`, `status` | the lock, and the frontend's `signal`/`carrier`/`viterbi`/`sync`/`lock` bits |
+| `level_dbm` / `level_rel` | signal level in dBm, or relative 0..1 when the driver has no dBm |
+| `cnr_db`, `snr_rel` | carrier to noise ratio in dB, or relative 0..1 |
+| `ber`, `post_ber` | bit error rate before / after the error correction |
+| `unc` | uncorrectable blocks, a running counter (new blocks = picture errors) |
+| `quality` | LinDVB's quality figure 0..1 (the quality bar of the OSD) |
+| `required_cn`, `margin` | C/N the modulation needs and the margin above it, in dB |
+
+Unknown figures are `None`. The mapping cannot be changed and the figures are
+a copy: a plugin cannot tune or change the tuner through them.
+`api.signal_stats()` gives the latest figures (or `None` when no DVB channel
+plays), for a plugin that looks only now and then, from a menu action for
+example. `add_hook("signal-stats", callback)` is the same as
+`add_signal_listener`. Unlike the other events it starts no script in
+`~/.config/lindvb/hooks/` (it comes every second), and a listener that raises
+is shown in the plugin manager once instead of every second.
+
+Internet channels have no tuner, so they send no figures. The figures are
+measured only while a DVB channel plays and something wants them (the
+reception log, the weak-signal warning or a listener); without a listener a
+plugin costs nothing here.
+
+Example: [`signal_watch.py`](../plugins/examples/signal_watch.py).
+
 ## The application object
 
 `api.app` (and the `app` passed to menu actions) is the running
@@ -665,8 +719,9 @@ what the plugin does, and only install plugins you trust.
 
 * `PluginAPI`, the hook events and their arguments, `Channel` fields,
   `epg.Event`, `audioviz.Frame`, `ca.CAProvider`, the observer, filter and
-  guide source interfaces and the shader prelude are the supported interface.
-* `api.version` / `lindvb.plugins.API_VERSION` is `(1, 1)`. Additions raise the
+  guide source interfaces, the signal figures and the shader prelude are the
+  supported interface.
+* `api.version` / `lindvb.plugins.API_VERSION` is `(1, 2)`. Additions raise the
   minor number, incompatible changes the major number; both go in the release
   notes. Set `MIN_API` to the version whose features you use.
 * Everything reached through `api.app`, `capture.add_tap` and other LinDVB

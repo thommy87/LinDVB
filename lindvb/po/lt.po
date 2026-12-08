@@ -5536,3 +5536,382 @@ msgstr "Galioja nuo kito kanalo perjungimo."
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Papildinių gidai"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Pirmiausia įjunkite to palydovo ar siųstuvo kanalą."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Imtuvas nepasirinktas."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "SAT>IP serveriai praneša tik transponderio, į kurį suderinti, lygį, todėl negali parodyti spektro."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "HDHomeRun imtuvai praneša tik kanalo, į kurį suderinti, lygį, todėl negali parodyti spektro."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "Tinklo šaltiniai neturi savo imtuvo, kurį būtų galima perbėgti."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Šis imtuvas nesiūlo palydovinio, kabelinio ar antžeminio priėmimo."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Šis imtuvas negali priimti šios priėmimo rūšies."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "Imtuvą naudoja kita programa."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "Nėra leidimo atverti imtuvą ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "Nepavyko atverti imtuvo: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "Nepavyko perjungti LNB: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "Imtuvas atsisako derintis: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "Imtuvas užimtas (žiūrėjimas, įrašymas arba kanalo analizė)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "Kitas imtuvas tame pačiame antenos kabelyje naudojamas; perbėgimas atimtų iš jo kabelį."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Priėmimo žurnalas…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Spektras…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Greitesni pyptelėjimai"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Aukštesnis tonas"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Lėtai sukite lėkštę. Prieš sinchronizaciją kelią rodo signalo lygis, po sinchronizacijos – C/N; tonas kyla gerėjant signalui."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Interneto kanalai neturi antenos signalo."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Nesinchronizuota"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% signalo lygis"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "gerėja"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "blogėja"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "Paskutinės 24 valandos"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "Paskutinės 7 dienos"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "Paskutinės 31 diena"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Priėmimo žurnalas"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "Viena eilutė per minutę žiūrimam kanalui, saugoma 31 dieną"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Atnaujinti"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Eksportuoti kaip CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Santrauka"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Užregistruota"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Minutės su klaidomis"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N vidurkis / mažiausias"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Vidutinė kokybė"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "Blogiausias bitų klaidų dažnis"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "Blogiausia minutė"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Nešlio ir triukšmo santykis (mažiausias, vidurkis, didžiausias)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Trikdžiai"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "Mažiausias C/N"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "Mažiausia kokybė"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "Šiuo laikotarpiu nieko neužregistruota."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "Žurnalas įjungtas: kol groja DVB kanalas, kas minutę įrašoma eilutė."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Įjunkite „Registruoti priėmimą“, kad būtų įrašomas žiūrimų kanalų priėmimas."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} min., {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Signalo kokybė (mažiausia, vidurkis)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Eksportuoti priėmimo žurnalą"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "Europa (VHF 7 MHz, UHF 8 MHz iki 694 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "Europa iki 862 MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "Australija (7 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Amerika, Azija (6 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H ir V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Žemoji ir aukštoji juosta"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Žemoji juosta"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Aukštoji juosta"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "DiSEqC jungiklio prievadas"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "{n} MHz žingsniai"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Tikrinti sinchronizaciją"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Kiekviename dažnyje laukti sinchronizacijos ir pažymėti tuos, kurie neša multipleksą (lėčiau)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Perbėgti vis iš naujo, su smailių laikymu"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Įrašyti kaip CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Signalo lygis pagal dažnį"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● sinchronizacija   ▮ transponderis kanalų sąraše   ┄ smailių laikymas"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Smailės"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Imtuvas nerastas. Prijunkite DVB imtuvą arba nustatykite jį nuostatose."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Imtuvas žingsniu eina per LNB tarpinius dažnius ir kiekviename žingsnyje nuskaito signalo lygį. Reikia laisvo imtuvo; jis iškart grąžinamas, kai žiūrite ar įrašote."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Imtuvas derinamas į kiekvieną tinklelio kanalą ir nuskaito signalo lygį; su „Tikrinti sinchronizaciją“ pažymimi kanalai, nešantys multipleksą. Reikia laisvo imtuvo; jis iškart grąžinamas, kai žiūrite ar įrašote."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Perbėgama…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "Perbėgimas sustojo: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "Sustabdyta po {n} iš {total} dažnių."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "Imtuvas nepraneša signalo lygio, todėl negali parodyti spektro."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} dažnių per {s} s."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} su sinchronizacija."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "Imtuvo reikėjo žiūrėjimui ar įrašymui; perbėgimas sustojo."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Kol kas nėra ką įrašyti."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Įrašyti spektrą"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "Įrašyta į {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Lėkštės nukreipimo pagalba…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Priėmimo žurnalas…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Signalo diagnostika"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Reikšmė"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Automatiškai"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "geriausias"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Registruoti priėmimą"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Prieinamumas"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Blokai"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "min"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "sinchronizacija"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Spektras"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Imtuvas"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Imtuvo nėra"

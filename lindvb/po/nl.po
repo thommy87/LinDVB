@@ -5536,3 +5536,382 @@ msgstr "Geldt vanaf de volgende zenderwissel."
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Plug-ingidsen"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Stem eerst af op een zender van de satelliet of de zendmast."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Geen tuner gekozen."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "SAT>IP-servers melden alleen het niveau van de transponder waarop ze zijn afgestemd, dus ze kunnen geen spectrum tonen."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "HDHomeRun-tuners melden alleen het niveau van het kanaal waarop ze zijn afgestemd, dus ze kunnen geen spectrum tonen."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "Netwerkbronnen hebben geen eigen tuner om te doorlopen."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Deze tuner biedt geen satelliet-, kabel- of antenneontvangst."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Deze tuner kan dit ontvangsttype niet ontvangen."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "De tuner wordt door een ander programma gebruikt."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "Geen toestemming om de tuner te openen ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "De tuner kon niet worden geopend: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "De LNB kon niet worden omgeschakeld: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "De tuner weigert af te stemmen: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "De tuner is bezet (kijken, opnemen of kanaalanalyse)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "Een andere tuner op dezelfde antennekabel is in gebruik; een doorloop zou de kabel bij hem wegschakelen."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Ontvangstlogboek…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Spectrum…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Snellere piepjes"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Hogere toon"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Draai de schotel langzaam. Vóór de lock wijst het signaalniveau de weg, na de lock de C/N; de toon wordt hoger bij een beter signaal."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Internetzenders hebben geen antennesignaal."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Geen lock"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% signaalniveau"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "wordt beter"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "wordt slechter"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "Laatste 24 uur"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "Laatste 7 dagen"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "Laatste 31 dagen"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Ontvangstlogboek"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "Eén regel per minuut voor de zender die u kijkt, 31 dagen bewaard"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Exporteren als CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Overzicht"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Gelogd"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Gestoorde minuten"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N gemiddeld / laagste"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Gemiddelde kwaliteit"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "Slechtste bitfoutfrequentie"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "Slechtste minuut"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Draaggolf-ruisverhouding (laagste, gemiddeld, hoogste)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Storingen"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "Laagste C/N"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "Laagste kwaliteit"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "In deze periode is niets gelogd."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "Het logboek staat aan: zolang een DVB-zender speelt, wordt elke minuut een regel geschreven."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Zet „Ontvangst loggen” aan om de ontvangst van de zenders die u kijkt vast te leggen."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} minuten, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Signaalkwaliteit (laagste, gemiddeld)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Ontvangstlogboek exporteren"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "Europa (VHF 7 MHz, UHF 8 MHz tot 694 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "Europa tot 862 MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "Australië (7 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Amerika, Azië (6 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H en V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Lage en hoge band"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Lage band"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Hoge band"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "DiSEqC-schakelaarpoort"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "Stappen van {n} MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Lock controleren"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Op elke frequentie op een lock wachten en de frequenties markeren die een multiplex dragen (langzamer)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Steeds opnieuw doorlopen, met piekvasthouding"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Opslaan als CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Signaalniveau over de frequentie"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● lock   ▮ transponder in de zenderlijst   ┄ piekvasthouding"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Pieken"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Geen tuner gevonden. Sluit een DVB-tuner aan of stel er een in bij de voorkeuren."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "De tuner loopt stap voor stap over de middenfrequenties van de LNB en leest bij elke stap het signaalniveau. Er is een vrije tuner nodig; die wordt meteen teruggegeven als u kijkt of opneemt."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "De tuner wordt op elk kanaal van het raster afgestemd en leest het signaalniveau; met „Lock controleren” worden de kanalen gemarkeerd die een multiplex dragen. Er is een vrije tuner nodig; die wordt meteen teruggegeven als u kijkt of opneemt."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Doorlopen…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "De doorloop is gestopt: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "Gestopt na {n} van {total} frequenties."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "De tuner meldt geen signaalniveau, dus hij kan geen spectrum tonen."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} frequenties in {s} s."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} met lock."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "De tuner was nodig om te kijken of op te nemen; de doorloop is gestopt."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Nog niets om op te slaan."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Spectrum opslaan"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "Opgeslagen in {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Hulp bij het richten van de schotel…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Ontvangstlogboek…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Signaaldiagnose"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Waarde"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "beste"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Ontvangst loggen"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Beschikbaarheid"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Blokken"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "min"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "lock"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Spectrum"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Tuner"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Geen tuner"

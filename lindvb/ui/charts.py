@@ -53,6 +53,17 @@ def _text(cr, widget, x, y, text, size=8.5, colour=TEXT_DIM, align="left", bold=
     return w
 
 
+def span_text(seconds):
+    """The left end of a time axis: "−5 min", "−24 h", "−7 d"."""
+    seconds = int(seconds)
+    if seconds >= 2 * 86400 and seconds % 86400 == 0:
+        return f"−{seconds // 86400} d"
+    if seconds >= 2 * 3600 and seconds % 3600 == 0:
+        return f"−{seconds // 3600} h"
+    mins = seconds // 60
+    return f"−{mins} min" if mins else f"−{seconds} s"
+
+
 def _nice_max(v):
     if v <= 0:
         return 1.0
@@ -131,8 +142,7 @@ class Chart(Gtk.DrawingArea):
             cr.stroke()
             v = hi - (hi - lo) * i / steps
             _text(cr, self, w + 6, y, self.fmt(v) + (f" {self.unit}" if i == 0 and self.unit else ""))
-        mins = self.seconds // 60
-        _text(cr, self, 0, top + h + 9, f"−{mins} min" if mins else f"−{self.seconds} s")
+        _text(cr, self, 0, top + h + 9, span_text(self.seconds))
         _text(cr, self, w, top + h + 9, "▸", align="right")
         cr.save()
         cr.rectangle(0, 0, w, top + h)

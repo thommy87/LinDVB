@@ -5536,3 +5536,382 @@ msgstr "Gælder fra næste kanalskift."
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Plugin-guider"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Stil først ind på en kanal fra satellitten eller senderen."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Ingen tuner valgt."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "SAT>IP-servere melder kun niveauet for den transponder, de er indstillet på, så de kan ikke vise et spektrum."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "HDHomeRun-tunere melder kun niveauet for den kanal, de er indstillet på, så de kan ikke vise et spektrum."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "Netværkskilder har ingen egen tuner at gennemløbe."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Denne tuner har ingen satellit-, kabel- eller antennemodtagelse."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Denne tuner kan ikke modtage denne modtagelsestype."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "Tuneren bruges af et andet program."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "Ingen tilladelse til at åbne tuneren ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "Tuneren kunne ikke åbnes: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "LNB'en kunne ikke skiftes: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "Tuneren nægter at stille ind: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "Tuneren er optaget (visning, optagelse eller kanalanalyse)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "En anden tuner på samme antennekabel er i brug; et gennemløb ville skifte kablet væk fra den."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Modtagelseslog…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Spektrum…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Hurtigere bip"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Højere tone"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Drej parabolen langsomt. Før lås viser signalniveauet vejen, efter lås C/N; tonen bliver højere med bedre signal."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Internetkanaler har intet antennesignal."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Ingen lås"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% signalniveau"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "bliver bedre"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "bliver dårligere"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "Seneste 24 timer"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "Seneste 7 dage"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "Seneste 31 dage"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Modtagelseslog"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "Én linje i minuttet for den kanal, du ser, gemt i 31 dage"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Opdatér"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Eksportér som CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Oversigt"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Logget"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Forstyrrede minutter"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N gennemsnit / laveste"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Gennemsnitlig kvalitet"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "Værste bitfejlrate"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "Værste minut"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Bærebølge-støjforhold (laveste, gennemsnit, højeste)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Forstyrrelser"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "Laveste C/N"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "Laveste kvalitet"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "Intet blev logget i denne periode."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "Loggen er slået til: der skrives en linje hvert minut, mens en DVB-kanal spiller."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Slå »Log modtagelse« til for at registrere modtagelsen af de kanaler, du ser."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} minutter, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Signalkvalitet (laveste, gennemsnit)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Eksportér modtagelseslog"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "Europa (VHF 7 MHz, UHF 8 MHz op til 694 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "Europa op til 862 MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "Australien (7 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Amerika, Asien (6 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H og V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Lavt og højt bånd"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Lavt bånd"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Højt bånd"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "DiSEqC-switchport"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "Trin på {n} MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Kontrollér lås"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Vent på lås på hver frekvens og markér dem, der bærer en multiplex (langsommere)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Gennemløb igen og igen, med spidsværdihold"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Gem som CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Signalniveau over frekvensen"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● lås   ▮ transponder i kanallisten   ┄ spidsværdihold"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Spidser"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Ingen tuner fundet. Tilslut en DVB-tuner, eller opsæt en i indstillingerne."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Tuneren føres trinvis over LNB'ens mellemfrekvenser og læser signalniveauet ved hvert trin. Der kræves en ledig tuner; den gives straks tilbage, når du ser eller optager."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Tuneren stilles ind på hver kanal i rasteret og læser signalniveauet; med »Kontrollér lås« markeres de kanaler, der bærer en multiplex. Der kræves en ledig tuner; den gives straks tilbage, når du ser eller optager."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Gennemløber…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "Gennemløbet stoppede: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "Stoppet efter {n} af {total} frekvenser."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "Tuneren melder intet signalniveau, så den kan ikke vise et spektrum."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} frekvenser på {s} s."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} med lås."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "Tuneren skulle bruges til visning eller optagelse; gennemløbet stoppede."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Intet at gemme endnu."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Gem spektrum"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "Gemt i {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Hjælp til at rette parabolen ind…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Modtagelseslog…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Signaldiagnose"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Værdi"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Automatisk"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "bedste"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Log modtagelse"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Tilgængelighed"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Blokke"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "min"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "lås"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Spektrum"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Tuner"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Ingen tuner"

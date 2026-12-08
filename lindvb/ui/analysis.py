@@ -9,12 +9,14 @@ while it is shown.
 
 import locale
 import math
+import os
 import time
 from pathlib import Path
 
 from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 
 from .. import sitree
+from ..alignment import MODES, AlignTracker, beep_interval, tone_frequency
 from ..analysis import AnalysisSession, no_playlist, ca_lines, caption_lines, report_json
 from ..esparse import AFD_NAMES
 from ..i18n import _
@@ -921,9 +923,14 @@ class SignalPage(Page):
         c.append(self.log_chart)
         self.log_info = label("", ["lv-dim"], wrap=True)
         c.append(self.log_info)
-        btn = Gtk.Button(label=_("Open log folder"), halign=Gtk.Align.START)
+        btns = Gtk.Box(spacing=8)
+        btn = Gtk.Button(label=_("Reception log…"))
+        btn.connect("clicked", lambda *_: self._show_log())
+        btns.append(btn)
+        btn = Gtk.Button(label=_("Open log folder"))
         btn.connect("clicked", lambda *_: self._open_logs())
-        c.append(btn)
+        btns.append(btn)
+        c.append(btns)
         row.append(c)
         box.append(row)
         self._log_at = 0
@@ -939,6 +946,10 @@ class SignalPage(Page):
         s = self.session.app.settings
         s[key] = value
         s.save()
+
+    def _show_log(self):
+        from .receptionlog import open_reception_log
+        open_reception_log(self.session.app, self.session.channel.name)
 
     def _open_logs(self):
         from ..receptionlog import LOG_DIR
@@ -1841,6 +1852,8 @@ class AnalysisWindow(Gtk.Window):
         more = Gio.Menu()
         more.append(_("Compare with another channel…"), "an.compare")
         more.append(_("Dish alignment aid…"), "an.align")
+        more.append(_("Spectrum…"), "an.spectrum")
+        more.append(_("Reception log…"), "an.reception-log")
         more.append(_("Analyse another channel…"), "an.other")
         hb.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=more))
         self.set_titlebar(hb)
@@ -1850,6 +1863,8 @@ class AnalysisWindow(Gtk.Window):
                          ("save-png", lambda: self._save("png")), ("save-ts", lambda: self._save("ts")),
                          ("compare", lambda: CompareWindow(self).present()),
                          ("align", lambda: AlignWindow(self).present()),
+                         ("spectrum", lambda: self.app.show_spectrum()),
+                         ("reception-log", lambda: self.app.show_reception_log(self.session.channel.name)),
                          ("other", self._choose_other)):
             a = Gio.SimpleAction.new(name, None)
             a.connect("activate", lambda _a, _p, fn=fn: fn())
@@ -2208,77 +2223,189 @@ class CompareWindow(Gtk.Window):
 
 
 class AlignWindow(Gtk.Window):
-    """Full screen figures for aligning a dish, with a tone that rises with the signal."""
+    """Full screen figures for aligning a dish or an antenna (lindvb.alignment).
+
+    Reads the tuner four times a second: the signal level before the lock
+    (it already moves while the dish is far off), the C/N once locked, the
+    bit error rate, the lock, the best value so far and the trend, with a
+    tone that gets higher (or beeps faster) with a better signal.
+    """
+
+    READ_MS = 250
+    BEEP_MS = 40
 
     def __init__(self, win):
-        super().__init__(title=_("Dish alignment aid"), transient_for=win, default_width=900,
-                         default_height=600)
+        super().__init__(title=_("Dish alignment aid"), transient_for=win, default_width=980,
+                         default_height=680)
         _install_css()
         self.add_css_class("lindvb")
         self.add_css_class("lv-analysis")
         self.win = win
         self.session = win.session
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16, valign=Gtk.Align.CENTER,
-                      margin_start=40, margin_end=40)
+        self.tracker = AlignTracker()
+        self._fe = None
+        self._fe_cap = None
         outer = Gtk.Box(css_classes=["lv-an-body"], orientation=Gtk.Orientation.VERTICAL)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, valign=Gtk.Align.CENTER,
+                      margin_start=40, margin_end=40, margin_top=20, margin_bottom=20, vexpand=True)
         outer.append(box)
-        box.set_vexpand(True)
+        head = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
         self.name = label(self.session.channel.name, ["lv-big"], xalign=0.5)
-        box.append(self.name)
+        head.append(self.name)
+        self.lock_chip = chip("–")
+        self.lock_chip.set_valign(Gtk.Align.CENTER)
+        head.append(self.lock_chip)
+        box.append(head)
+        self.where = label("", ["lv-dim"], xalign=0.5)
+        box.append(self.where)
+        row = Gtk.Box(spacing=18, halign=Gtk.Align.CENTER)
         self.value = label("–", ["lv-huge"], xalign=0.5)
-        box.append(self.value)
+        row.append(self.value)
+        self.trend = label("", ["lv-big"], valign=Gtk.Align.CENTER)
+        row.append(self.trend)
+        box.append(row)
         self.sub = label("", ["lv-big", "lv-dim"], xalign=0.5)
         box.append(self.sub)
         self.bar = Bar(height=22)
         box.append(self.bar)
         self.best = label("", ["lv-dim"], xalign=0.5)
         box.append(self.best)
-        row = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
+        meters = Gtk.Box(spacing=12, homogeneous=True)
+        self.meters = {}
+        for key, name in (("level", _("Signal level")), ("cnr", "C/N"), ("ber", "BER")):
+            c = card(name)
+            v = label("–", ["lv-big"])
+            b = Bar(height=10)
+            c.append(v)
+            c.append(b)
+            meters.append(c)
+            self.meters[key] = (v, b)
+        box.append(meters)
+        self.chart = Chart(height=120, seconds=60)
+        box.append(self.chart)
+        ctl = Gtk.Box(spacing=12, halign=Gtk.Align.CENTER)
+        ctl.append(label(_("Figure"), ["lv-dim"], valign=Gtk.Align.CENTER))
+        self.mode_dd = Gtk.DropDown.new_from_strings(
+            [_("Automatic"), "C/N", _("Signal level"), _("Quality")])
+        self.mode_dd.connect("notify::selected", self._on_mode)
+        ctl.append(self.mode_dd)
         self.tone = Gtk.ToggleButton(label=_("Tone"))
         self.tone.connect("toggled", lambda b: self._tone(b.get_active()))
-        row.append(self.tone)
+        ctl.append(self.tone)
+        self.tone_dd = Gtk.DropDown.new_from_strings([_("Higher pitch"), _("Faster beeps")])
+        ctl.append(self.tone_dd)
         reset = Gtk.Button(label=_("Reset best value"))
-        reset.connect("clicked", lambda *_: setattr(self, "_best", None))
-        row.append(reset)
+        reset.connect("clicked", lambda *_: self.tracker.reset())
+        ctl.append(reset)
         close = Gtk.Button(label=_("Close (Esc)"))
         close.connect("clicked", lambda *_: self.close())
-        row.append(close)
-        box.append(row)
-        box.append(label(_("Turn the dish slowly; the tone gets higher with a better signal."),
+        ctl.append(close)
+        box.append(ctl)
+        box.append(label(_("Turn the dish slowly. Before the lock the signal level shows the way, "
+                           "once locked the C/N; the tone gets higher with a better signal."),
                          ["lv-dim"], xalign=0.5, wrap=True))
         self.set_child(outer)
-        self._best = None
         self._pipe = None
         self._beep_on = False
-        self._id = self.session.connect("updated", lambda *_: self._update())
-        self._beep = GLib.timeout_add(120, self._beep_tick)
+        self._beep_next = 0.0
+        self._chirp = 0
+        self._id = self.session.connect("updated", lambda *_: self._from_session())
+        self._read = GLib.timeout_add(self.READ_MS, self._read_tick)
+        self._beep = GLib.timeout_add(self.BEEP_MS, self._beep_tick)
         key = Gtk.EventControllerKey()
         key.connect("key-pressed", lambda _c, kv, _k, _s: kv == Gdk.KEY_Escape and (self.close() or True))
         self.add_controller(key)
         self.connect("close-request", self._on_close)
         self.fullscreen()
-        self._value = 0.0
-        self._update()
+        self._update_where()
+        self._from_session()
 
-    def _figure(self):
-        sig = (self.session.state or {}).get("signal") or {}
-        cnr = sig.get("cnr_db")
-        if cnr is not None:
-            return cnr, num(cnr, 1), "dB C/N" + (f" · {_('margin')} {num(sig['margin'], 1, 'dB')}"
-                                                 if sig.get("margin") is not None else ""), min(1, cnr / 20)
-        q = sig.get("quality") or 0
-        return q * 100, f"{round(q * 100)}", _("% quality"), q
+    # -- measuring -----------------------------------------------------------
+    def _frontend(self, cap):
+        """A read-only frontend handle of the tuner the channel is on, or None."""
+        if cap is not self._fe_cap:
+            if self._fe is not None:
+                self._fe.close()
+            self._fe, self._fe_cap = None, cap
+            if cap is not None and not os.environ.get("LINDVB_TEST_TS"):
+                from ..festats import Frontend
+                fe = Frontend(cap.adapter, getattr(cap, "frontend", 0))
+                self._fe = fe if fe.available else None
+        return self._fe
 
-    def _update(self):
-        v, text, sub, frac = self._figure()
-        self._value = frac
-        self.value.set_text(text)
+    def _read_tick(self):
+        """Four times a second straight from the frontend (local DVB tuners)."""
+        s = self.session
+        cap = s.capture if s.kind == "dvb" else None
+        fe = self._frontend(cap)
+        if fe is not None:
+            from ..analysis import signal_sample
+            self._show(signal_sample(getattr(cap, "stats", {}), fe.read(), s.tuning, s.channel))
+        return True
+
+    def _from_session(self):
+        """Once a second from the analysis (network tuners, or no frontend handle)."""
+        if self._fe is None:
+            self._show((self.session.state or {}).get("signal") or {})
+        if self.session.channel.name != self.name.get_text():
+            self.name.set_text(self.session.channel.name)
+            self.tracker.reset()
+            self._update_where()
+
+    def _update_where(self):
+        c = self.session.channel
+        if c.is_iptv:
+            self.where.set_text(_("Internet channels have no antenna signal."))
+            return
+        f = f"{c.frequency // 1000} MHz" if c.is_sat else f"{c.frequency / 1000:g} MHz"
+        parts = [c.root, f + (f" {c.polarity.upper()}" if c.polarity else ""), c.delsys.upper()]
+        self.where.set_text(" · ".join(p for p in parts if p))
+
+    def _show(self, sample):
+        t = self.tracker.feed(sample)
+        if t.just_locked:
+            self._chirp = 2
+        lock = t.lock
+        set_chip(self.lock_chip, _("Lock") if lock else _("No lock"), "g" if lock else "r")
+        if t.value is None:
+            self.value.set_text("–")
+        elif t.unit == "%":
+            self.value.set_text(f"{round(t.value)}")
+        else:
+            self.value.set_text(num(t.value, 1))
+        sub = {"cnr": "dB C/N", "level": t.unit if t.unit == "dBm" else _("% signal level"),
+               "quality": _("% quality")}[t.kind]
+        m = (sample or {}).get("margin")
+        if t.kind == "cnr" and m is not None:
+            sub += f" · {_('margin')} {'+' if m >= 0 else ''}{num(m, 1, 'dB')}"
         self.sub.set_text(sub)
-        self.bar.set_value(frac, level_colour(frac))
-        if self._best is None or v > self._best:
-            self._best = v
-        self.best.set_text(_("Best so far: {v}").format(v=num(self._best, 1)))
+        self.trend.set_text({1: "▲", -1: "▼"}.get(t.trend(), ""))
+        self.trend.set_tooltip_text({1: _("getting better"), -1: _("getting worse")}.get(t.trend(), ""))
+        self.bar.set_value(t.fraction, level_colour(t.fraction))
+        best = t.best_value
+        self.best.set_text(_("Best so far: {v}").format(
+            v=(f"{round(best)} %" if t.unit == "%" else num(best, 1, t.unit))) if best is not None else "")
+        for key, (frac, text) in t.meters().items():
+            v, b = self.meters[key]
+            v.set_text(text)
+            b.set_value(frac or 0, level_colour(frac) if frac is not None else None)
+        self.chart.unit = t.unit
+        if t.unit == "%":
+            self.chart.y_min, self.chart.y_max = 0, 100
+        else:
+            self.chart.y_min = self.chart.y_max = None
+        mono = time.monotonic()
+        now = time.time()
+        lines = []
+        if best is not None:
+            lines.append((best, _("best")))
+        self.chart.set_data([("v", [(now - (mono - ts), v) for ts, v in t.series()], GOOD)], now,
+                            lines=lines)
 
+    def _on_mode(self, dd, _p):
+        self.tracker.set_mode(MODES[dd.get_selected()])
+
+    # -- tone ------------------------------------------------------------------
     def _tone(self, on):
         if on and self._pipe is None:
             self._pipe = Gst.parse_launch("audiotestsrc name=src wave=sine volume=0 ! autoaudiosink")
@@ -2288,17 +2415,43 @@ class AlignWindow(Gtk.Window):
             self._pipe = None
 
     def _beep_tick(self):
-        if self._pipe is not None:
-            src = self._pipe.get_by_name("src")
+        if self._pipe is None:
+            return True
+        src = self._pipe.get_by_name("src")
+        now = time.monotonic()
+        frac = self.tracker.fraction
+        if now < self._beep_next:
+            return True
+        if self._chirp:
+            # the lock was found: two short high beeps
+            on = not self._beep_on
+            src.set_property("freq", 2400.0)
+            src.set_property("volume", 0.18 if on else 0.0)
+            self._beep_on = on
+            if not on:
+                self._chirp -= 1
+            self._beep_next = now + 0.08
+            return True
+        if self.tone_dd.get_selected() == 1:          # faster beeps
             self._beep_on = not self._beep_on
-            src.set_property("freq", 300 + 1500 * self._value)
-            src.set_property("volume", 0.15 if self._beep_on and self._value > 0 else 0.0)
+            src.set_property("freq", 1000.0)
+            src.set_property("volume", 0.15 if self._beep_on and frac > 0 else 0.0)
+            self._beep_next = now + (0.05 if self._beep_on else max(0.03, beep_interval(frac) - 0.05))
+        else:                                          # higher pitch
+            self._beep_on = not self._beep_on
+            src.set_property("freq", tone_frequency(frac))
+            src.set_property("volume", 0.15 if self._beep_on and frac > 0 else 0.0)
+            self._beep_next = now + 0.12
         return True
 
     def _on_close(self, *_):
         self.session.disconnect(self._id)
         GLib.source_remove(self._beep)
+        GLib.source_remove(self._read)
         self._tone(False)
+        if self._fe is not None:
+            self._fe.close()
+            self._fe = None
         return False
 
 
