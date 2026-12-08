@@ -30,6 +30,12 @@ BANDS = [(("low", "high"), _("Low and high band")), (("low",), _("Low band")),
 COLOURS = {"h": "#64D2FF", "v": "#FF9F0A", "": "#64D2FF"}
 
 
+def _once(fn, *args):
+    """Run *fn* from a GLib idle or timeout source, once."""
+    fn(*args)
+    return GLib.SOURCE_REMOVE
+
+
 class SpectrumChart(Gtk.DrawingArea):
     """Level over frequency, one line per polarisation (or one for the raster)."""
 
@@ -372,18 +378,18 @@ class SpectrumWindow(Gtk.Window):
         def work():
             err = ""
             try:
-                sweeper.run(on_point=lambda p, d, t: GLib.idle_add(self._point, sweeper, p, d, t))
+                sweeper.run(on_point=lambda p, d, t: GLib.idle_add(_once, self._point, sweeper, p, d, t))
             except spectrum.SweepError as e:
                 err = str(e)
             except Exception as e:          # noqa: BLE001 - shown, never a crash
                 err = _("The sweep stopped: {err}").format(err=e)
-            GLib.idle_add(self._finished, sweeper, err)
+            GLib.idle_add(_once, self._finished, sweeper, err)
         hold.thread = threading.Thread(target=work, daemon=True, name="spectrum-sweep")
         hold.thread.start()
 
     def _point(self, sweeper, p, done, total):
         if sweeper is not self.sweeper:
-            return False
+            return
         self.chart.points.append(p)
         if p.level is not None:
             k = (p.segment, p.freq_khz)
@@ -391,11 +397,10 @@ class SpectrumWindow(Gtk.Window):
                 self.chart.hold[k] = max(self.chart.hold.get(k, p.level), p.level)
         self.progress.set_fraction(done / max(1, total))
         self.chart.queue_draw()
-        return False
 
     def _finished(self, sweeper, err):
         if sweeper is not self.sweeper:
-            return False
+            return
         cancelled = sweeper.cancelled          # (giving the tuner back cancels it too)
         hold = self.hold
         self.hold = None
@@ -426,8 +431,7 @@ class SpectrumWindow(Gtk.Window):
                 self.status.set_text(msg)
         self._fill_peaks()
         if not err and not cancelled and not self._stopping and self.repeat_cb.get_active():
-            GLib.timeout_add(300, lambda: (self.start(again=True), False)[1])
-        return False
+            GLib.timeout_add(300, _once, self.start, True)
 
     def _preempted(self):
         self._preempt_msg = _("The tuner was needed for watching or recording; the sweep stopped.")

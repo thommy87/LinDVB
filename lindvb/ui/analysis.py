@@ -2415,13 +2415,17 @@ class AlignWindow(Gtk.Window):
             self._pipe = None
 
     def _beep_tick(self):
+        self._beep_step()
+        return GLib.SOURCE_CONTINUE
+
+    def _beep_step(self):
         if self._pipe is None:
-            return True
+            return
         src = self._pipe.get_by_name("src")
         now = time.monotonic()
         frac = self.tracker.fraction
         if now < self._beep_next:
-            return True
+            return
         if self._chirp:
             # the lock was found: two short high beeps
             on = not self._beep_on
@@ -2431,7 +2435,7 @@ class AlignWindow(Gtk.Window):
             if not on:
                 self._chirp -= 1
             self._beep_next = now + 0.08
-            return True
+            return
         if self.tone_dd.get_selected() == 1:          # faster beeps
             self._beep_on = not self._beep_on
             src.set_property("freq", 1000.0)
@@ -2442,7 +2446,6 @@ class AlignWindow(Gtk.Window):
             src.set_property("freq", tone_frequency(frac))
             src.set_property("volume", 0.15 if self._beep_on and frac > 0 else 0.0)
             self._beep_next = now + 0.12
-        return True
 
     def _on_close(self, *_):
         self.session.disconnect(self._id)
