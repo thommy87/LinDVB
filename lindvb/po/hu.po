@@ -909,8 +909,8 @@ msgstr "Törlés"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Adja meg a transzponder frekvenciáját MHz-ben."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV-csatornalisták (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV-csatornalisták (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Minden fájl"
@@ -924,8 +924,8 @@ msgstr "Fájlok importálása…"
 msgid "From files"
 msgstr "Fájlokból"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV vagy dvbv5. Egyszerre több fájl is választható."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV vagy dvbv5. Egyszerre több fájl is választható."
 
 msgid "Import"
 msgstr "Importálás"
@@ -3485,8 +3485,8 @@ msgstr "Minden adatfolyamot rögzít, amelyet a csatorna bejelent, a HbbTV-adato
 msgid "Web address"
 msgstr "Webcím"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "Egy M3U lejátszási lista vagy egyetlen HLS adatfolyam (.m3u8) címe."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "Egy M3U lejátszási lista vagy egyetlen HLS / MPEG-DASH adatfolyam (.m3u8 / .mpd) címe."
 
 msgid "User name"
 msgstr "Felhasználónév"

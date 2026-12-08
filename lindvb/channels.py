@@ -15,6 +15,7 @@ Supported formats:
 
 import configparser
 import csv
+import html
 import io
 import json
 import os
@@ -993,6 +994,37 @@ def is_hls_playlist(text):
         "#EXT-X-MEDIA-SEQUENCE" in text
 
 
+_MPD_ROOT = re.compile(r"<(?:[\w.-]+:)?MPD[\s>/]")
+_MPD_INFO = re.compile(r"<(?:[\w.-]+:)?ProgramInformation\b[^>]*>(.*?)</(?:[\w.-]+:)?ProgramInformation>",
+                       re.S)
+_MPD_TITLE = re.compile(r"<(?:[\w.-]+:)?Title\b[^>]*>\s*(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?\s*</", re.S)
+# file names of DASH manifests that say nothing about the channel
+_MPD_GENERIC = {"", "manifest", "index", "dash", "stream", "live", "master", "playlist",
+                "main", "out", "mpd", "default"}
+
+
+def is_dash_manifest(text):
+    """True for an MPEG-DASH manifest (.mpd): the XML of one stream, which
+    is a single channel and not a channel list."""
+    head = text.lstrip("\ufeff \t\r\n")[:4096]
+    return head.startswith("<") and bool(_MPD_ROOT.search(head))
+
+
+def dash_title(text):
+    """The title an MPEG-DASH manifest gives its programme (ProgramInformation)."""
+    info = _MPD_INFO.search(text[:65536])
+    m = _MPD_TITLE.search(info.group(1)) if info else None
+    return html.unescape(m.group(1)).strip() if m else ""
+
+
+def _single_stream_url(source):
+    """The address a single stream (HLS playlist, DASH manifest) plays from."""
+    if not source:
+        raise ValueError("This is the playlist of a single stream; add its address instead.")
+    return source if "://" in source else "file://" + urllib.parse.quote(
+        os.path.abspath(source))
+
+
 def import_data(raw, name, source=""):
     """Detect the format of *raw* (the bytes of a file or a download called
     *name*) and return a list of channels. *source* is the web address or
@@ -1003,11 +1035,18 @@ def import_data(raw, name, source=""):
     low = name.lower()
     stem = re.sub(r"^\d{4}_", "", name.rsplit("/", 1)[-1].rsplit(".", 1)[0])
     if is_hls_playlist(text):
-        if not source:
-            raise ValueError("This is the playlist of a single stream; add its address instead.")
-        url = source if "://" in source else "file://" + urllib.parse.quote(
-            os.path.abspath(source))
+        url = _single_stream_url(source)
         return [Channel(name=stem or "Stream", delsys="iptv", url=url, root=stem or "IPTV")]
+    if is_dash_manifest(text):
+        # MPEG-DASH: one channel, played by GStreamer's DASH demuxer
+        url = _single_stream_url(source)
+        title = dash_title(text)
+        if not title and stem.lower() not in _MPD_GENERIC:
+            title = stem
+        if not title:
+            host = urllib.parse.urlsplit(url).hostname if "://" in source else ""
+            title = host or stem or "DASH"
+        return [Channel(name=title, delsys="iptv", url=url, root=title)]
     if is_lindvb_json(text):
         return parse_lindvb_json(text)[0]
     if is_m3u(text, low):

@@ -909,8 +909,8 @@ msgstr "Verwijderen"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Voer de transponderfrequentie in MHz in."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV-zenderlijsten (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV-zenderlijsten (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Alle bestanden"
@@ -924,8 +924,8 @@ msgstr "Bestanden importeren…"
 msgid "From files"
 msgstr "Uit bestanden"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV of dvbv5. Er kunnen meerdere bestanden tegelijk gekozen worden."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV of dvbv5. Er kunnen meerdere bestanden tegelijk gekozen worden."
 
 msgid "Import"
 msgstr "Importeren"
@@ -3485,8 +3485,8 @@ msgstr "Neemt elke stream op die de zender aankondigt, ook HbbTV-data en nieuwe 
 msgid "Web address"
 msgstr "Webadres"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "Het adres van een M3U-afspeellijst of van één HLS-stream (.m3u8)."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "Het adres van een M3U-afspeellijst of van één HLS / MPEG-DASH-stream (.m3u8 / .mpd)."
 
 msgid "User name"
 msgstr "Gebruikersnaam"

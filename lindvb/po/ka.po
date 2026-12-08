@@ -905,8 +905,8 @@ msgstr "წაშლა"
 msgid "Enter the transponder frequency in MHz."
 msgstr "შეიყვანეთ ტრანსპონდერის სიხშირე MHz-ში."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV არხების სიები (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV არხების სიები (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "ყველა ფაილი"
@@ -920,8 +920,8 @@ msgstr "ფაილების იმპორტი…"
 msgid "From files"
 msgstr "ფაილებიდან"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV ან dvbv5. შესაძლებელია რამდენიმე ფაილის ერთდროულად არჩევა."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV ან dvbv5. შესაძლებელია რამდენიმე ფაილის ერთდროულად არჩევა."
 
 msgid "Import"
 msgstr "იმპორტი"
@@ -3729,8 +3729,8 @@ msgstr "იწერს ყველა ნაკადს, რომელს�
 msgid "Web address"
 msgstr "ვებმისამართი"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "M3U დასაკრავი სიის ან ერთი HLS ნაკადის (.m3u8) მისამართი."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "M3U დასაკრავი სიის ან ერთი HLS / MPEG-DASH ნაკადის (.m3u8 / .mpd) მისამართი."
 
 msgid "User name"
 msgstr "მომხმარებლის სახელი"

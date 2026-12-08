@@ -909,8 +909,8 @@ msgstr "Ħassar"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Daħħal il-frekwenza tat-transponder f'MHz."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "Listi tal-istazzjonijiet IPTV (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "Listi tal-istazzjonijiet IPTV (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Il-fajls kollha"
@@ -924,8 +924,8 @@ msgstr "Importa fajls…"
 msgid "From files"
 msgstr "Minn fajls"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV jew dvbv5. Tista' tagħżel diversi fajls f'daqqa."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV jew dvbv5. Tista' tagħżel diversi fajls f'daqqa."
 
 msgid "Import"
 msgstr "Importa"
@@ -3485,8 +3485,8 @@ msgstr "Jirreġistra kull fluss li jħabbar l-istazzjon, anke data HbbTV u binar
 msgid "Web address"
 msgstr "Indirizz tal-web"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "L-indirizz ta' playlist M3U jew ta' fluss HLS wieħed (.m3u8)."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "L-indirizz ta' playlist M3U jew ta' fluss HLS / MPEG-DASH wieħed (.m3u8 / .mpd)."
 
 msgid "User name"
 msgstr "Isem l-utent"

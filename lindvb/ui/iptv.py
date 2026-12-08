@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The IPTV section of Preferences › Internet: import M3U playlists and other
-channel lists with internet streams, from files, from a web address or with
+"""The IPTV section of Preferences › Internet: import M3U playlists, MPEG-DASH
+manifests and other channel lists with internet streams, from files, from a web address or with
 an Xtream Codes login; the imported lists can be updated and removed."""
 
 import os
@@ -18,14 +18,14 @@ from .favourites import ask_name
 from ..i18n import _
 
 PATTERNS = ("*.m3u", "*.m3u8", "*.m3uplus", "*.m3u8plus", "*.m3u_plus", "*.m3u8_plus",
-            "*.ini", "*.csv", "*.conf")
+            "*.mpd", "*.ini", "*.csv", "*.conf")
 KINDS = {"file": _("File"), "url": _("Web address"), "xtream": "Xtream Codes",
          "tvheadend": "Tvheadend"}
 
 
 def _filters():
     store = Gio.ListStore.new(Gtk.FileFilter)
-    lists = Gtk.FileFilter(name=_("IPTV channel lists (M3U, DVBViewer .ini, CSV)"))
+    lists = Gtk.FileFilter(name=_("IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"))
     for p in PATTERNS:
         lists.add_pattern(p)
         lists.add_pattern(p.upper())
@@ -96,7 +96,8 @@ class IPTVPanel(Gtk.Box):
         files = Gtk.Button(label=_("Import Files…"))
         files.connect("clicked", lambda *_: self._pick_files())
         row(self, _("From files"), files,
-            _("M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."),
+            _("M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can "
+              "be chosen at once."),
             stacked=True)
         url_box = Gtk.Box(spacing=6, hexpand=True)
         self.url = Gtk.Entry(placeholder_text="https://…/stations.m3u" if radio else
@@ -108,7 +109,8 @@ class IPTVPanel(Gtk.Box):
         url_box.append(self.url)
         url_box.append(self.url_btn)
         row(self, _("From a web address"), url_box,
-            _("The address of an M3U playlist, or of a single HLS stream (.m3u8)."),
+            _("The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) "
+              "stream."),
             stacked=True)
 
         self.xt_btn = self.th_btn = self.cat_btn = None

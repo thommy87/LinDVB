@@ -909,8 +909,8 @@ msgstr "Διαγραφή"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Εισαγάγετε τη συχνότητα του αναμεταδότη σε MHz."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "Λίστες καναλιών IPTV (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "Λίστες καναλιών IPTV (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Όλα τα αρχεία"
@@ -924,8 +924,8 @@ msgstr "Εισαγωγή αρχείων…"
 msgid "From files"
 msgstr "Από αρχεία"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV ή dvbv5. Μπορείτε να επιλέξετε πολλά αρχεία μαζί."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV ή dvbv5. Μπορείτε να επιλέξετε πολλά αρχεία μαζί."
 
 msgid "Import"
 msgstr "Εισαγωγή"
@@ -3485,8 +3485,8 @@ msgstr "Εγγράφει κάθε ροή που ανακοινώνει το κα
 msgid "Web address"
 msgstr "Διεύθυνση ιστού"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "Η διεύθυνση μιας λίστας M3U ή μιας μεμονωμένης ροής HLS (.m3u8)."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "Η διεύθυνση μιας λίστας M3U ή μιας μεμονωμένης ροής HLS / MPEG-DASH (.m3u8 / .mpd)."
 
 msgid "User name"
 msgstr "Όνομα χρήστη"

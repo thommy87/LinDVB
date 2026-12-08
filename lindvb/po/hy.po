@@ -905,8 +905,8 @@ msgstr "Ջնջել"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Մուտքագրեք տրանսպոնդերի հաճախությունը ՄՀց-ով։"
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV ալիքների ցանկեր (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV ալիքների ցանկեր (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Բոլոր ֆայլերը"
@@ -920,8 +920,8 @@ msgstr "Ներմուծել ֆայլեր…"
 msgid "From files"
 msgstr "Ֆայլերից"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV կամ dvbv5։ Կարելի է միանգամից ընտրել մի քանի ֆայլ։"
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV կամ dvbv5։ Կարելի է միանգամից ընտրել մի քանի ֆայլ։"
 
 msgid "Import"
 msgstr "Ներմուծել"
@@ -3729,8 +3729,8 @@ msgstr "Ձայնագրում է ալիքի հայտարարած յուրաքան
 msgid "Web address"
 msgstr "Վեբ հասցե"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "M3U երգացանկի կամ մեկ HLS հոսքի (.m3u8) հասցեն։"
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "M3U երգացանկի կամ մեկ HLS / MPEG-DASH հոսքի (.m3u8 / .mpd) հասցեն։"
 
 msgid "User name"
 msgstr "Օգտանուն"

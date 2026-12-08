@@ -905,8 +905,8 @@ msgstr "删除"
 msgid "Enter the transponder frequency in MHz."
 msgstr "请输入转发器频率 (MHz)。"
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV 频道列表（M3U、DVBViewer .ini、CSV）"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV 频道列表（M3U、MPEG-DASH .mpd、DVBViewer .ini、CSV）"
 
 msgid "All files"
 msgstr "所有文件"
@@ -920,8 +920,8 @@ msgstr "导入文件…"
 msgid "From files"
 msgstr "从文件"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8、DVBViewer .ini、CSV 或 dvbv5。可一次选择多个文件。"
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8、MPEG-DASH (.mpd)、DVBViewer .ini、CSV 或 dvbv5。可一次选择多个文件。"
 
 msgid "Import"
 msgstr "导入"
@@ -3729,8 +3729,8 @@ msgstr "录制频道声明的所有流，包括 HbbTV 数据和新音轨，并�
 msgid "Web address"
 msgstr "网址"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "M3U 播放列表或单个 HLS 流 (.m3u8) 的地址。"
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "M3U 播放列表或单个 HLS / MPEG-DASH 流 (.m3u8 / .mpd) 的地址。"
 
 msgid "User name"
 msgstr "用户名"

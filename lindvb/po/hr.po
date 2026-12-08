@@ -909,8 +909,8 @@ msgstr "Izbriši"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Unesite frekvenciju transpondera u MHz."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV popisi kanala (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV popisi kanala (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Sve datoteke"
@@ -924,8 +924,8 @@ msgstr "Uvezi datoteke…"
 msgid "From files"
 msgstr "Iz datoteka"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV ili dvbv5. Može se odabrati više datoteka odjednom."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV ili dvbv5. Može se odabrati više datoteka odjednom."
 
 msgid "Import"
 msgstr "Uvezi"
@@ -3485,8 +3485,8 @@ msgstr "Snima svaki tok koji kanal najavljuje, i HbbTV podatke i nove audiozapis
 msgid "Web address"
 msgstr "Web-adresa"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "Adresa M3U popisa ili pojedinačnog HLS toka (.m3u8)."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "Adresa M3U popisa ili pojedinačnog HLS / MPEG-DASH toka (.m3u8 / .mpd)."
 
 msgid "User name"
 msgstr "Korisničko ime"
