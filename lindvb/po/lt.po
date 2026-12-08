@@ -5327,3 +5327,187 @@ msgstr "Pašalinti serialą"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Serialo įrašymas atšauktas: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Leisti / pauzė"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Pauzė"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Ankstesnis (kanalas arba grojaraščio įrašas)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Kitas (kanalas arba grojaraščio įrašas)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Kitas garso takelis"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Kiti subtitrai"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Garsas"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Garsiau"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Tyliau"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Kitas kanalas"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Ankstesnis kanalas"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Kitas mėgstamas"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Ankstesnis mėgstamas"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Programa ir informacija"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Atgal / išeiti iš viso ekrano"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Snap pakete: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Imtuvai"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Skaityti imtuvus tiesiogiai"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "TV plokščių ir USB raktų infraraudonųjų spindulių ir radijo imtuvai, valdomi branduolio (rc-core). Ateina kiekvienas mygtukas, net kai aktyvus kitas langas. Reikia skaitymo teisės /dev/input (grupė \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Taip pat kai aktyvus kitas langas"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Išjungta: pultas veikia tik tada, kai LinDVB yra aktyvus langas."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Gauti iš lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Imtuvams, kurių branduolys nevaldo."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "lircd lizdas"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Tuščia: $LIRC_SOCKET_PATH arba /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Darbalaukio medijos valdikliai (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Leisti, pauzė, kitas ir ankstesnis iš darbalaukio medijos valdiklių ir klaviatūros medijos klavišų, net kai LinDVB veikia fone. Įsigalioja paleidus iš naujo."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Spustelėkite „Išmokyti“ ir paspauskite pulto mygtuką. Skaitmenys, rodyklės, OK, Atgal ir spalvoti mygtukai veikia be mokymo. Mygtukas, kuris nieko nedaro, dar neturi klavišo kodo: nustatykite klavišų žemėlapį su ir-keytable („ir-keytable -t“ rodo skenavimo kodus)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Numatytieji mygtukai"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Atkurti visus numatytuosius mygtukus"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Išmokyti"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Pašalinti mygtukus"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Paspauskite mygtuką…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Paspauskite pulto mygtuką veiksmui „{action}“ arba spustelėkite dar kartą, kad atšauktumėte."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} atsiuntė skenavimo kodą {code:#x} be klavišo kodo. Priskirkite jį su ir-keytable, tada išmokykite čia."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "nėra prieigos"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "naudojamas"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "rastas"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Branduolio imtuvas (rc-core) nerastas."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Prieigai: sudo usermod -aG input $USER, tada prisijunkite iš naujo."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: prisijungta ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Subtitrai išjungti"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Nuotolinio valdymo pultas"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "TV plokščių, USB imtuvų ir lircd pultai bei darbalaukio medijos valdikliai."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: nepasiekiamas"

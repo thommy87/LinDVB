@@ -5327,3 +5327,187 @@ msgstr "Quitar serie"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Grabación de la serie cancelada: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Reproducir / pausa"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Pausa"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Anterior (canal o entrada de la lista)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Siguiente (canal o entrada de la lista)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Siguiente pista de audio"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Siguientes subtítulos"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Sonido"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Subir volumen"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Bajar volumen"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Canal siguiente"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Canal anterior"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Favorito siguiente"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Favorito anterior"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Guía e información"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Atrás / salir de pantalla completa"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "En el Snap: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Receptores"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Leer los receptores directamente"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "Receptores de infrarrojos y radio de tarjetas de TV y memorias USB controlados por el kernel (rc-core). Llega cada botón, también mientras otra ventana está activa. Requiere acceso de lectura a /dev/input (grupo \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "También cuando otra ventana está activa"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Desactivado: el mando solo funciona mientras LinDVB es la ventana activa."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Recibir de lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Para receptores que el kernel no controla."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "Socket de lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Vacío: $LIRC_SOCKET_PATH o /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Controles multimedia del escritorio (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Reproducir, pausa, siguiente y anterior desde los controles multimedia del escritorio y las teclas multimedia del teclado, también con LinDVB en segundo plano. Se aplica tras reiniciar."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Pulse «Aprender» y presione el botón del mando. Dígitos, flechas, OK, Atrás y las teclas de color funcionan sin aprender. Un botón que no hace nada aún no tiene código de tecla: configure la tabla de teclas con ir-keytable («ir-keytable -t» muestra los códigos de escaneo)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Botones predeterminados"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Restablecer todos los botones"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Aprender"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Quitar los botones"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Pulse un botón…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Pulse el botón para «{action}» en el mando, o haga clic de nuevo para cancelar."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} envió el código de escaneo {code:#x} sin código de tecla. Asígnele uno con ir-keytable y apréndalo aquí."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "sin acceso"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "en uso"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "encontrado"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "No se encontró ningún receptor del kernel (rc-core)."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Para el acceso: sudo usermod -aG input $USER y vuelva a iniciar sesión."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: conectado ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Subtítulos desactivados"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Mando a distancia"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Mandos de tarjetas de TV, receptores USB y lircd, y los controles multimedia del escritorio."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: no disponible"

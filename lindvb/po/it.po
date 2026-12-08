@@ -5399,3 +5399,187 @@ msgstr "Rimuovi serie"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Registrazione della serie annullata: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Riproduci / pausa"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Pausa"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Precedente (canale o voce della playlist)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Successivo (canale o voce della playlist)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Traccia audio successiva"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Sottotitoli successivi"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Audio"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Volume su"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Volume giù"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Canale successivo"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Canale precedente"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Preferito successivo"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Preferito precedente"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Guida e informazioni"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Indietro / esci da schermo intero"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Nello Snap: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Ricevitori"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Leggi direttamente i ricevitori"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "Ricevitori a infrarossi e radio di schede TV e chiavette USB gestiti dal kernel (rc-core). Arriva ogni tasto, anche mentre è attiva un'altra finestra. Richiede accesso in lettura a /dev/input (gruppo \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Anche quando è attiva un'altra finestra"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Disattivato: il telecomando funziona solo se LinDVB è la finestra attiva."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Ricevi da lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Per ricevitori non gestiti dal kernel."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "Socket di lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Vuoto: $LIRC_SOCKET_PATH o /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Controlli multimediali del desktop (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Riproduci, pausa, successivo e precedente dai controlli multimediali del desktop e dai tasti multimediali della tastiera, anche con LinDVB in secondo piano. Ha effetto dopo un riavvio."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Fai clic su «Apprendi» e premi il tasto sul telecomando. Cifre, frecce, OK, Indietro e i tasti colorati funzionano senza apprendimento. Un tasto che non fa nulla non ha ancora un codice tasto: configura la mappa dei tasti con ir-keytable («ir-keytable -t» mostra gli scancode)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Tasti predefiniti"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Ripristina tutti i tasti predefiniti"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Apprendi"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Rimuovi i tasti"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Premi un tasto…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Premi il tasto per «{action}» sul telecomando, o fai di nuovo clic per annullare."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} ha inviato lo scancode {code:#x} senza codice tasto. Assegnane uno con ir-keytable, poi apprendilo qui."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "nessun accesso"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "in uso"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "trovato"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Nessun ricevitore del kernel (rc-core) trovato."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Per l'accesso: sudo usermod -aG input $USER, poi accedi di nuovo."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: connesso ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Sottotitoli disattivati"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Telecomando"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Telecomandi di schede TV, ricevitori USB e lircd, e i controlli multimediali del desktop."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: non raggiungibile"

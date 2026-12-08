@@ -157,6 +157,9 @@ class MainWindow(Gtk.ApplicationWindow):
                 self.mpris = MprisServer(app, self)
             except Exception:       # noqa: BLE001 - no session bus: no media keys
                 self.mpris = None
+        # remote controls: rc-core receivers, lircd and the bound keys (lindvb.remote)
+        from ..remote import RemoteDispatcher
+        self.remote = RemoteDispatcher(self, self.settings)
         self.positions = Positions()
         self._positions_dirty = False
         self._resume_at = None
@@ -3680,12 +3683,17 @@ class MainWindow(Gtk.ApplicationWindow):
                 self.app.web_search(now.title, self)
 
     # ------------------------------------------------------------------ keys
-    def _on_key(self, _ctl, keyval, _code, state):
+    def _on_key(self, _ctl, keyval, code, state):
         focus = self.get_focus()
         if isinstance(focus, (Gtk.Text, Gtk.Entry, Gtk.SearchEntry)) or \
                 state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK):
             return False
-        name = Gdk.keyval_name(keyval) or ""
+        if self.remote.keyboard(code):      # a remote button bound to an action
+            return True
+        return self.handle_key_name(Gdk.keyval_name(keyval) or "")
+
+    def handle_key_name(self, name):
+        """The main window's own keys by GDK name (keyboard and remote controls)."""
         if not self.hbbtv.app_running and self.hbbtv.handle_key(name):    # red: start the app
             return True
         if name.isdigit() or name.startswith("KP_") and name[3:].isdigit():
@@ -3713,26 +3721,49 @@ class MainWindow(Gtk.ApplicationWindow):
             return True
         return False
 
-    def _on_app_key(self, _ctl, keyval, _code, state):
+    def _on_app_key(self, _ctl, keyval, code, state):
         """Capture phase: the keys a running HbbTV application asked for."""
         if not self.hbbtv.app_running or keyval in (Gdk.KEY_space, Gdk.KEY_KP_Space):
             return False                             # Space: _on_space
+        if self.remote.duplicate(code):              # the receiver's device had it
+            return True
         if state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK) or \
                 not _space_is_free(self.get_focus()):
             return False                             # typing, a menu, a shortcut
         return self.hbbtv.handle_key(Gdk.keyval_name(keyval) or "")
 
-    def _on_space(self, _ctl, keyval, _code, state):
+    def _on_space(self, _ctl, keyval, code, state):
         if keyval not in (Gdk.KEY_space, Gdk.KEY_KP_Space) or state & (
                 Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK
                 | Gdk.ModifierType.SHIFT_MASK | Gdk.ModifierType.SUPER_MASK):
             return False
         if not _space_is_free(self.get_focus()):
             return False
+        if self.remote.duplicate(code):
+            return True
         if self.hbbtv.handle_key("space"):           # keys the HbbTV app asked for
             return True
         self.activate_action("win.pause", None)
         return True
+
+    def next_audio_track(self):
+        """Remote control: the next audio track, named on screen."""
+        tracks, cur = self.player.audio_tracks()
+        if len(tracks) > 1:
+            i = (cur + 1) % len(tracks)
+            self.player.select_audio(i)
+            self.flash(tracks[i])
+            self._rebuild_track_menus()
+
+    def next_subtitle(self):
+        """Remote control: the next subtitles, after the last one off again."""
+        subs, cur = self.player.subtitle_tracks()
+        if not subs:
+            return
+        i = cur + 1 if cur + 1 < len(subs) else -1
+        self.player.select_subtitle(i)
+        self.flash(subs[i] if i >= 0 else _("Subtitles off"))
+        self._rebuild_track_menus()
 
     def _number_commit(self, buf):
         if self.number_buffer == buf:
@@ -3817,6 +3848,7 @@ class MainWindow(Gtk.ApplicationWindow):
         if self._channels_due:
             self._save_channels()
         self.pip.close()
+        self.remote.close()
         self._track_position()
         self._save_positions()
         self.settings.save()

@@ -328,6 +328,13 @@ class PrefsWindow(Gtk.Window):
                _("When the connection of an internet or Tvheadend channel breaks, it is "
                  "opened again after a few seconds, for up to three minutes."))
 
+        # -- Remote control (lindvb.remote)
+        from .remotesettings import RemotePrefs
+        self._remote = RemotePrefs(app, self, page("remote", _("Remote Control"),
+                                                   _("Remote controls of TV cards, USB "
+                                                     "receivers and lircd, and the desktop's "
+                                                     "media controls.")), group, _row)
+
         # -- Tuner
         pg = page("tuner", _("Tuners"),
                   _("LinDVB records and plays on several tuners at once and uses the tuners "
@@ -767,6 +774,7 @@ class PrefsWindow(Gtk.Window):
                 "osd_theme": OSD_SCHEMES[self._osd_theme_drop.get_selected()]}
 
     def _on_close(self, *_):
+        self._remote.close()
         if not self._saved:
             apply_accent(self.app.settings)    # drop the unsaved preview
             apply_theme(self.app.settings)
@@ -1696,6 +1704,7 @@ class PrefsWindow(Gtk.Window):
         self._save_hdhomerun(s)
         self._save_tuners(s)
         self._epg.save(s)
+        self._remote.save(s)
         s.save()
         self._saved = True
         from .. import debuglog
@@ -1708,6 +1717,7 @@ class PrefsWindow(Gtk.Window):
         apply_accent(s)
         apply_theme(s)
         self._epg.apply(s)
+        self._remote.apply(s)
         win = getattr(self.app, "window", None)
         if win is not None:
             win.nowplaying.refresh()

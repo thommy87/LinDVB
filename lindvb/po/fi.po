@@ -5327,3 +5327,187 @@ msgstr "Poista sarja"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Sarjatallennus peruttu: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Toista / tauko"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Tauko"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Edellinen (kanava tai soittolistan kohde)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Seuraava (kanava tai soittolistan kohde)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Seuraava ääniraita"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Seuraavat tekstitykset"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Ääni"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Äänenvoimakkuus ylös"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Äänenvoimakkuus alas"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Seuraava kanava"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Edellinen kanava"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Seuraava suosikki"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Edellinen suosikki"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Ohjelmaopas ja tiedot"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Takaisin / poistu koko näytöstä"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Snapissa: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Vastaanottimet"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Lue vastaanottimia suoraan"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "TV-korttien ja USB-tikkujen infrapuna- ja radiovastaanottimet, joita ydin ohjaa (rc-core). Jokainen painike tulee perille, myös kun toinen ikkuna on aktiivinen. Vaatii lukuoikeuden laitteisiin /dev/input (ryhmä \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Myös kun toinen ikkuna on aktiivinen"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Pois: kaukosäädin toimii vain, kun LinDVB on aktiivinen ikkuna."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Vastaanota lircd:ltä"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Vastaanottimille, joita ydin ei ohjaa."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "lircd-pistoke"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Tyhjä: $LIRC_SOCKET_PATH tai /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Työpöydän mediaohjaimet (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Toisto, tauko, seuraava ja edellinen työpöydän mediaohjaimista ja näppäimistön medianäppäimillä, myös kun LinDVB on taustalla. Tulee voimaan uudelleenkäynnistyksen jälkeen."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Napsauta ”Opeta” ja paina kaukosäätimen painiketta. Numerot, nuolet, OK, Takaisin ja väripainikkeet toimivat ilman opettamista. Painikkeella, joka ei tee mitään, ei ole vielä näppäinkoodia: määritä näppäinkartta ir-keytable-työkalulla (”ir-keytable -t” näyttää skannauskoodit)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Oletuspainikkeet"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Palauta kaikki painikkeet oletuksiin"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Opeta"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Poista painikkeet"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Paina painiketta…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Paina kaukosäätimestä painiketta toiminnolle ”{action}” tai peru napsauttamalla uudelleen."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} lähetti skannauskoodin {code:#x} ilman näppäinkoodia. Määritä sille koodi ir-keytable-työkalulla ja opeta se sitten tässä."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "ei käyttöoikeutta"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "käytössä"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "löytyi"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Ytimen vastaanotinta (rc-core) ei löytynyt."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Käyttöoikeus: sudo usermod -aG input $USER ja kirjaudu sitten uudelleen."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: yhdistetty ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Tekstitys pois"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Kaukosäädin"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "TV-korttien, USB-vastaanottimien ja lircd:n kaukosäätimet sekä työpöydän mediaohjaimet."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: ei tavoitettavissa"

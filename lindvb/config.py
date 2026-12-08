@@ -256,6 +256,15 @@ DEFAULTS = {
     "reminder_minutes": 2,
     # media keys and the desktop media controls (MPRIS on the session bus)
     "mpris": True,
+    # remote controls (lindvb.remote): read the rc-core receivers' event
+    # devices directly, also while another window is active; lircd as well
+    "remote_evdev": True,
+    "remote_background": True,
+    "remote_lirc": False,
+    "remote_lirc_socket": "",        # "" = $LIRC_SOCKET_PATH or /run/lirc/lircd
+    # Linux key or lircd button -> action, only the changes to the defaults
+    # (an empty action takes a default away)
+    "remote_bindings": {},
     # Preferred EPG language (ISO 639-2, "" = as broadcast).
     "epg_language": "",
     # How long the programme info is shown on a channel change (0 = never).

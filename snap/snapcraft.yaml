@@ -37,6 +37,7 @@ apps:
       - removable-media  # recordings on external drives
       - shutdown         # standby/power off after recordings; the store allows it,
                          # but only connected by hand (see docs/STORES.md)
+      - raw-input        # remote control receivers (/dev/input/event*), connected by hand
     environment:
       # HbbTV: WebKitGTK 6 is staged below (the GNOME content snap only has
       # webkit2gtk-4.1 for GTK 3). Its bubblewrap sandbox cannot run inside the

@@ -5716,3 +5716,183 @@ msgstr "移除系列"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "已取消系列錄製：{title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "播放 / 暫停"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "暫停"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "上一個（頻道或播放清單項目）"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "下一個（頻道或播放清單項目）"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "下一個音軌"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "下一個字幕"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "聲音"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "音量加"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "音量減"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "下一個頻道"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "上一個頻道"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "下一個最愛"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "上一個最愛"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "節目表與資訊"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "返回 / 離開全螢幕"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "在 Snap 中：sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "接收器"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "直接讀取接收器"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "由核心驅動（rc-core）的電視卡與 USB 棒的紅外線與無線接收器。每個按鍵都會收到，即使其他視窗為使用中。需要 /dev/input 的讀取權限（\"input\" 群組）。"
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "其他視窗使用中時也生效"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "關閉：僅在 LinDVB 為使用中視窗時遙控器才有作用。"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "從 lircd 接收"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "用於核心不驅動的接收器。"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "lircd 通訊端"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "留空：$LIRC_SOCKET_PATH 或 /run/lirc/lircd。"
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "桌面媒體控制（MPRIS）"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "透過桌面媒體控制與鍵盤媒體鍵播放、暫停、下一個與上一個，即使 LinDVB 在背景。重新啟動後生效。"
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "按一下「學習」，然後按遙控器上的按鍵。數字、方向鍵、OK、返回與彩色鍵不需學習即可使用。沒有反應的按鍵尚無鍵碼：請用 ir-keytable 設定按鍵對應（「ir-keytable -t」會顯示掃描碼）。"
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "預設按鍵"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "將所有按鍵還原為預設"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "學習"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "移除按鍵"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "請按一個鍵…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "請在遙控器上按下「{action}」的按鍵，或再按一下以取消。"
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} 送出沒有鍵碼的掃描碼 {code:#x}。請用 ir-keytable 指定一個鍵碼，然後在這裡學習。"
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "無權限"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "使用中"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "已找到"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "找不到核心（rc-core）接收器。"
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "取得權限：sudo usermod -aG input $USER，然後重新登入。"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd：已連線（{path}）"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "字幕關閉"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "遙控器"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "電視卡、USB 接收器與 lircd 的遙控器，以及桌面媒體控制。"
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd：無法連線"

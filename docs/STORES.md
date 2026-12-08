@@ -62,6 +62,12 @@ keeps the public page hidden. The store has granted LinDVB:
   a recording does nothing in the snap (recorder.power_action logs the refused
   D-Bus call).
 
+- `raw-input`: only connected by hand (`sudo snap connect lindvb:raw-input`),
+  it is not super-privileged. It gives the remote control receivers' event
+  devices (Preferences ▸ Remote Control); without it the remote works through
+  the window's keys only. lircd has no snap interface: its socket is not
+  reachable from the snap.
+
 Asking for any further interface, or for `removable-media` to connect
 automatically, goes through the
 [Snapcraft forum](https://forum.snapcraft.io/c/store-requests/19).

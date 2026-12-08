@@ -14,6 +14,7 @@ finish-args:
   - --filesystem=xdg-videos    # recordings (~/Videos/LinDVB)
   - --filesystem=xdg-pictures  # screenshots
   - --system-talk-name=org.freedesktop.login1   # standby/power off after recording
+  - --filesystem=/run/lirc     # lircd socket for remote controls (optional, Preferences)
   # The runtime's codecs-extra extension (installed with it) brings the full
   # FFmpeg for MPEG-2, H.264, HEVC, AC-3 and AAC broadcast decoding.
   - --env=GST_PLUGIN_SYSTEM_PATH=/app/lib/gstreamer-1.0:/usr/lib/extensions/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/codecs-extra/lib/gstreamer-1.0:/usr/lib/aarch64-linux-gnu/codecs-extra/lib/gstreamer-1.0:/usr/lib/x86_64-linux-gnu/gstreamer-1.0:/usr/lib/aarch64-linux-gnu/gstreamer-1.0

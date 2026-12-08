@@ -5327,3 +5327,187 @@ msgstr "Удалить сериал"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Запись сериала отменена: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Воспроизведение / пауза"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Пауза"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Назад (канал или запись списка)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Вперёд (канал или запись списка)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Следующая звуковая дорожка"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Следующие субтитры"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Звук"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Громче"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Тише"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Следующий канал"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Предыдущий канал"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Следующий избранный"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Предыдущий избранный"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Телегид и информация"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Назад / выйти из полноэкранного режима"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "В Snap: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Приёмники"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Читать приёмники напрямую"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "ИК- и радиоприёмники ТВ-карт и USB-приставок под управлением ядра (rc-core). Доходит каждая кнопка, даже когда активно другое окно. Нужен доступ на чтение к /dev/input (группа \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Также когда активно другое окно"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Выкл.: пульт работает, только пока LinDVB — активное окно."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Получать от lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Для приёмников, которыми не управляет ядро."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "Сокет lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Пусто: $LIRC_SOCKET_PATH или /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Мультимедийное управление рабочего стола (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Воспроизведение, пауза, следующий и предыдущий из мультимедийного управления рабочего стола и мультимедийных клавиш клавиатуры, даже когда LinDVB в фоне. Действует после перезапуска."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Нажмите «Обучить» и нажмите кнопку на пульте. Цифры, стрелки, OK, Назад и цветные кнопки работают без обучения. Кнопка, которая ничего не делает, ещё не имеет кода клавиши: настройте раскладку с помощью ir-keytable («ir-keytable -t» показывает скан-коды)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Кнопки по умолчанию"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Сбросить все кнопки по умолчанию"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Обучить"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Удалить кнопки"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Нажмите кнопку…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Нажмите кнопку для «{action}» на пульте или щёлкните ещё раз для отмены."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} прислал скан-код {code:#x} без кода клавиши. Назначьте его с помощью ir-keytable, затем обучите здесь."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "нет доступа"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "используется"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "найден"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Приёмник ядра (rc-core) не найден."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Для доступа: sudo usermod -aG input $USER, затем войдите заново."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: подключён ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Субтитры выкл."
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Пульт ДУ"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "Пульты ТВ-карт, USB-приёмников и lircd, а также мультимедийное управление рабочего стола."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: недоступен"

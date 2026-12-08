@@ -5327,3 +5327,187 @@ msgstr "Noņemt seriālu"
 #: lindvb/ui/epg.py
 msgid "Series recording cancelled: {title}"
 msgstr "Seriāla ieraksts atcelts: {title}"
+
+#: lindvb/remote.py
+msgid "Play / pause"
+msgstr "Atskaņot / pauze"
+
+#: lindvb/remote.py
+msgid "Pause"
+msgstr "Pauze"
+
+#: lindvb/remote.py
+msgid "Previous (channel or playlist entry)"
+msgstr "Iepriekšējais (kanāls vai saraksta ieraksts)"
+
+#: lindvb/remote.py
+msgid "Next (channel or playlist entry)"
+msgstr "Nākamais (kanāls vai saraksta ieraksts)"
+
+#: lindvb/remote.py
+msgid "Next audio track"
+msgstr "Nākamais audio celiņš"
+
+#: lindvb/remote.py
+msgid "Next subtitles"
+msgstr "Nākamie subtitri"
+
+#: lindvb/remote.py
+msgid "Sound"
+msgstr "Skaņa"
+
+#: lindvb/remote.py
+msgid "Volume up"
+msgstr "Skaļāk"
+
+#: lindvb/remote.py
+msgid "Volume down"
+msgstr "Klusāk"
+
+#: lindvb/remote.py
+msgid "Next channel"
+msgstr "Nākamais kanāls"
+
+#: lindvb/remote.py
+msgid "Previous channel"
+msgstr "Iepriekšējais kanāls"
+
+#: lindvb/remote.py
+msgid "Next favourite"
+msgstr "Nākamais izlases"
+
+#: lindvb/remote.py
+msgid "Previous favourite"
+msgstr "Iepriekšējais izlases"
+
+#: lindvb/ui/remotesettings.py
+msgid "TV"
+msgstr "TV"
+
+#: lindvb/remote.py
+msgid "Guide and information"
+msgstr "Programma un informācija"
+
+#: lindvb/remote.py
+msgid "Back / leave full screen"
+msgstr "Atpakaļ / iziet no pilnekrāna"
+
+#: lindvb/ui/remotesettings.py
+msgid "In the Snap: sudo snap connect lindvb:raw-input"
+msgstr "Snap pakotnē: sudo snap connect lindvb:raw-input"
+
+#: lindvb/ui/remotesettings.py
+msgid "Receivers"
+msgstr "Uztvērēji"
+
+#: lindvb/ui/remotesettings.py
+msgid "Read the receivers directly"
+msgstr "Lasīt uztvērējus tieši"
+
+#: lindvb/ui/remotesettings.py
+msgid "IR and radio receivers of TV cards and USB sticks driven by the kernel (rc-core). Every button arrives, also while another window is active. Needs read access to /dev/input (group \"input\")."
+msgstr "TV karšu un USB zibatmiņu infrasarkanie un radio uztvērēji, ko vada kodols (rc-core). Pienāk katra poga, arī tad, kad aktīvs ir cits logs. Nepieciešama lasīšanas piekļuve /dev/input (grupa \"input\")."
+
+#: lindvb/ui/remotesettings.py
+msgid "Also while another window is active"
+msgstr "Arī tad, kad aktīvs ir cits logs"
+
+#: lindvb/ui/remotesettings.py
+msgid "Off: the remote only works while LinDVB is the active window."
+msgstr "Izslēgts: pults darbojas tikai tad, kad LinDVB ir aktīvais logs."
+
+#: lindvb/ui/remotesettings.py
+msgid "Receive from lircd"
+msgstr "Saņemt no lircd"
+
+#: lindvb/ui/remotesettings.py
+msgid "For receivers the kernel does not drive."
+msgstr "Uztvērējiem, ko kodols nevada."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd socket"
+msgstr "lircd ligzda"
+
+#: lindvb/ui/remotesettings.py
+msgid "Empty: $LIRC_SOCKET_PATH or /run/lirc/lircd."
+msgstr "Tukšs: $LIRC_SOCKET_PATH vai /run/lirc/lircd."
+
+#: lindvb/ui/remotesettings.py
+msgid "Desktop media controls (MPRIS)"
+msgstr "Darbvirsmas multivides vadīklas (MPRIS)"
+
+#: lindvb/ui/remotesettings.py
+msgid "Play, pause, next and previous from the desktop's media controls and the keyboard's media keys, also while LinDVB is in the background. Takes effect after a restart."
+msgstr "Atskaņošana, pauze, nākamais un iepriekšējais no darbvirsmas multivides vadīklām un tastatūras multivides taustiņiem, arī tad, kad LinDVB ir fonā. Stājas spēkā pēc restartēšanas."
+
+#: lindvb/ui/remotesettings.py
+msgid "Click \"Learn\" and press the button on the remote. Digits, arrows, OK, Back and the colour keys work without being learnt. A button that does nothing has no key code yet: set up the key map with ir-keytable (\"ir-keytable -t\" shows the scan codes)."
+msgstr "Noklikšķiniet „Iemācīt“ un nospiediet pults pogu. Cipari, bultiņas, OK, Atpakaļ un krāsainās pogas darbojas bez mācīšanas. Pogai, kas neko nedara, vēl nav taustiņa koda: iestatiet taustiņu karti ar ir-keytable („ir-keytable -t“ parāda skenēšanas kodus)."
+
+#: lindvb/ui/remotesettings.py
+msgid "Default Buttons"
+msgstr "Noklusējuma pogas"
+
+#: lindvb/ui/remotesettings.py
+msgid "Reset all buttons to the defaults"
+msgstr "Atiestatīt visas pogas uz noklusējumu"
+
+#: lindvb/ui/remotesettings.py
+msgid "Learn"
+msgstr "Iemācīt"
+
+#: lindvb/ui/remotesettings.py
+msgid "Remove the buttons"
+msgstr "Noņemt pogas"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press a button…"
+msgstr "Nospiediet pogu…"
+
+#: lindvb/ui/remotesettings.py
+msgid "Press the button for \"{action}\" on the remote, or click again to cancel."
+msgstr "Nospiediet pults pogu darbībai „{action}“ vai noklikšķiniet vēlreiz, lai atceltu."
+
+#: lindvb/ui/remotesettings.py
+msgid "{receiver} sent scan code {code:#x} without a key code. Assign one with ir-keytable, then learn it here."
+msgstr "{receiver} nosūtīja skenēšanas kodu {code:#x} bez taustiņa koda. Piešķiriet to ar ir-keytable un tad iemāciet šeit."
+
+#: lindvb/ui/remotesettings.py
+msgid "no access"
+msgstr "nav piekļuves"
+
+#: lindvb/ui/remotesettings.py
+msgid "in use"
+msgstr "lietots"
+
+#: lindvb/ui/remotesettings.py
+msgid "found"
+msgstr "atrasts"
+
+#: lindvb/ui/remotesettings.py
+msgid "No receiver of the kernel (rc-core) found."
+msgstr "Kodola uztvērējs (rc-core) nav atrasts."
+
+#: lindvb/ui/remotesettings.py
+msgid "For access: sudo usermod -aG input $USER, then log in again."
+msgstr "Piekļuvei: sudo usermod -aG input $USER, pēc tam piesakieties vēlreiz."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: connected ({path})"
+msgstr "lircd: savienots ({path})"
+
+#: lindvb/ui/window.py
+msgid "Subtitles off"
+msgstr "Subtitri izslēgti"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote Control"
+msgstr "Tālvadības pults"
+
+#: lindvb/ui/dialogs.py
+msgid "Remote controls of TV cards, USB receivers and lircd, and the desktop's media controls."
+msgstr "TV karšu, USB uztvērēju un lircd pultis, kā arī darbvirsmas multivides vadīklas."
+
+#: lindvb/ui/remotesettings.py
+msgid "lircd: not reachable"
+msgstr "lircd: nav sasniedzams"
