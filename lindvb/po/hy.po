@@ -5864,3 +5864,28 @@ msgstr "Հեռուստաքարտերի, USB ընդունիչների և lircd-ի
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd՝ հասանելի չէ"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Ձայնային էֆեկտներ"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Տեսաէֆեկտներ"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Հոսքի ֆիլտրեր"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Սխալ՝ {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Գործում է հաջորդ ալիքափոխությունից։"
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Հավելումների ուղեցույցներ"

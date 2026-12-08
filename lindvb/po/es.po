@@ -5511,3 +5511,28 @@ msgstr "Mandos de tarjetas de TV, receptores USB y lircd, y los controles multim
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: no disponible"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Efectos de audio"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Efectos de vídeo"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Filtros de flujo"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Error: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Se aplica a partir del próximo cambio de canal."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Guías de complementos"

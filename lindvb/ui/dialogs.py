@@ -2844,6 +2844,8 @@ class PluginsWindow(Gtk.Window):
                 text.append(Gtk.Label(label=title, xalign=0, css_classes=["heading"]))
                 if name in pm.failed:
                     detail = _("Failed to load: {v0}").format(v0=pm.failed[name])
+                elif p and p.name in pm.runtime_errors:
+                    detail = _("Error: {v0}").format(v0=pm.runtime_errors[p.name])
                 elif p and p.description:
                     detail = p.description.splitlines()[0]
                 elif not pm.is_enabled(name):
@@ -2863,6 +2865,25 @@ class PluginsWindow(Gtk.Window):
         else:
             box.append(Gtk.Label(label=_("No plugins installed."), xalign=0,
                                   css_classes=["dim-label"]))
+        if pm.stream_filters:
+            # PluginAPI.add_stream_filter: each can be switched off
+            box.append(Gtk.Label(label=_("Stream filters"), css_classes=["heading"], xalign=0))
+            lst = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE, css_classes=["boxed-list"])
+            for plugin, fname, _f, _order in sorted(pm.stream_filters, key=lambda f: f[3]):
+                row = Gtk.Box(spacing=12, margin_top=8, margin_bottom=8, margin_start=10,
+                              margin_end=10)
+                text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
+                text.append(Gtk.Label(label=fname, xalign=0, css_classes=["heading"]))
+                text.append(Gtk.Label(label=plugin, xalign=0, css_classes=["dim-label"]))
+                sw = Gtk.Switch(active=pm.stream_filter_enabled(fname), valign=Gtk.Align.CENTER)
+                sw.connect("notify::active", self._filter_toggled, fname)
+                row.append(text)
+                row.append(sw)
+                lst.append(row)
+            box.append(lst)
+            self.filter_note = Gtk.Label(label=_("Applies from the next channel change."),
+                                         xalign=0, css_classes=["dim-label"], visible=False)
+            box.append(self.filter_note)
         if pm.menu_actions:
             box.append(Gtk.Label(label=_("Plugin actions"), css_classes=["heading"], xalign=0))
             for _plugin, label, cb in pm.menu_actions:
@@ -2894,6 +2915,11 @@ class PluginsWindow(Gtk.Window):
             if win is not None:
                 win.set_status(_("Cannot open {folder}: {message}").format(folder=folder,
                                                                            message=e.message))
+
+    def _filter_toggled(self, sw, _pspec, name):
+        self.app.plugins.set_stream_filter_enabled(name, sw.get_active())
+        self.app.settings.save()
+        self.filter_note.set_visible(True)
 
     def _toggled(self, sw, _pspec, name):
         self.app.plugins.set_enabled(name, sw.get_active())

@@ -668,6 +668,9 @@ class Player(GObject.Object):
         self._analyze = False
         self.spectrum = None
         self.vis_factory = None         # () -> Gst.Element for playbin's vis-plugin
+        # plugin playback effects: an object with make_effects("audio"|"video")
+        # (the PluginManager); their elements go into the filter bins
+        self.effects = None
         self._vis_element = None
         self._vis_error_token = None
         self._pending_seek = None
@@ -737,6 +740,8 @@ class Player(GObject.Object):
                 middle.append(deint)
         self.vbal = Gst.ElementFactory.make("videobalance")
         middle += [self.vbal, Gst.ElementFactory.make("videoconvert")]
+        for effect in self._plugin_effects("video"):
+            middle += [effect, Gst.ElementFactory.make("videoconvert")]
         # ATSC / US cable closed captions (CEA-708 in the video stream); they
         # are offered in Subtitles once a frame really carries them and start
         # switched off on every channel (lindvb.captions). The overlay goes
@@ -812,6 +817,16 @@ class Player(GObject.Object):
         built from now on use it (restart() for the one playing)."""
         return hwaccel.apply(self._decoder_mode())
 
+    def _plugin_effects(self, kind):
+        """New elements of the plugin effects switched on for ``kind``."""
+        if self.effects is None:
+            return []
+        try:
+            return list(self.effects.make_effects(kind))
+        except Exception as e:          # noqa: BLE001 - a plugin must not stop playback
+            debuglog.write("Player", f"{kind} effects: {e}")
+            return []
+
     def _audio_filter(self):
         """audioconvert ! equalizer ! spectrum, with a probe for the meters."""
         self.eq = Gst.ElementFactory.make("equalizer-10bands")
@@ -822,10 +837,15 @@ class Player(GObject.Object):
             self.spectrum.set_property("interval", SPECTRUM_INTERVAL)
             self.spectrum.set_property("post-messages", self._analyze)
         tee = Gst.ElementFactory.make("tee")
-        chain = [e for e in (Gst.ElementFactory.make("audioconvert"), tee, self.eq, self.spectrum)
-                 if e is not None]
+        effects = []
+        for effect in self._plugin_effects("audio"):
+            effects += [effect, Gst.ElementFactory.make("audioconvert")]
         if self.eq is None and self.spectrum is None:
-            return None
+            if not effects:
+                return None
+            tee = None                   # nothing to measure: no loudness branch
+        chain = [e for e in (Gst.ElementFactory.make("audioconvert"), *effects, tee, self.eq,
+                             self.spectrum) if e is not None]
         bin_ = Gst.Bin.new("afilter")
         for e in chain:
             bin_.add(e)

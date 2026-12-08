@@ -204,5 +204,24 @@ class VisualizerArea(Gtk.Box):
             ctx.gl.check("after rendering")
         except Exception as e:
             self._renderer = None
-            self._gpu_failed(e)
+            if isinstance(getattr(self.style, "shader", None), str) and \
+                    renderer_class(self.style) is not None and \
+                    type(self.style) not in _builtin_renderers():
+                # a plugin's shader failed: only this style goes back to cairo
+                self._renderer_style = None
+                self._plugin_shader_failed(e)
+            else:
+                self._gpu_failed(e)
         return True
+
+    def _plugin_shader_failed(self, reason):
+        self.style.shader_failed = True
+        print(f"Visualisation '{getattr(self.style, 'label', self.style)}': shader failed, "
+              f"drawing with cairo: {reason}")
+        self._choose_area()
+        self.cairo_area.queue_draw()
+
+
+def _builtin_renderers():
+    from .gpuvisuals import RENDERERS
+    return RENDERERS

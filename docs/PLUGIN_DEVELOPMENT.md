@@ -7,8 +7,9 @@ and how to test and debug a plugin.
 
 For the user's view (where plugins go, how to switch them on and off, the
 built-in visualisations and conditional access) see [PLUGINS.md](PLUGINS.md).
-For extension points that do not exist yet (stream filters, tuner backends)
-see [PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md).
+How the extension points of plugin API 1.1 (stream observers and filters,
+playback effects, GPU shaders, guide sources) came about, and what is not
+planned, is in [PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md).
 
 ## Contents
 
@@ -21,13 +22,16 @@ see [PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md).
 7. [Life-cycle hooks](#life-cycle-hooks)
 8. [Radio visualisations](#radio-visualisations)
 9. [Conditional-access providers](#conditional-access-providers)
-10. [Reading the transport stream](#reading-the-transport-stream)
-11. [The application object](#the-application-object)
-12. [Threading rules](#threading-rules)
-13. [Settings, files and translations](#settings-files-and-translations)
-14. [Testing and debugging](#testing-and-debugging)
-15. [Packaging and distributing](#packaging-and-distributing)
-16. [Stability and compatibility](#stability-and-compatibility)
+10. [Stream observers](#stream-observers)
+11. [Stream filters](#stream-filters)
+12. [Playback effects](#playback-effects)
+13. [Programme guide sources](#programme-guide-sources)
+14. [The application object](#the-application-object)
+15. [Threading rules](#threading-rules)
+16. [Settings, files and translations](#settings-files-and-translations)
+17. [Testing and debugging](#testing-and-debugging)
+18. [Packaging and distributing](#packaging-and-distributing)
+19. [Stability and compatibility](#stability-and-compatibility)
 
 ## What a plugin can do today
 
@@ -38,13 +42,18 @@ see [PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md).
 | React to tuning, playback, recordings, reminders, start and quit | Yes | `api.add_hook` |
 | Add a radio visualisation drawn with cairo | Yes | `api.add_visualizer(draw=…)` |
 | Add a GStreamer visualiser element (goom, wavescope, …) | Yes | `api.add_visualizer(element=…)` |
+| Draw a radio visualisation on the graphics card (GLSL shader) | Yes (API 1.1) | `shader` on a drawn style |
 | Descramble your own channels with another softcam protocol | Yes | `api.add_ca_provider` |
-| Analyse the live transport stream (read only) | Unofficial | `capture.add_tap` from the `channel-tuned` hook |
-| Change the transport stream (PID filter, remux, inject) | No | only for encrypted channels, via a CA provider; see the concept |
-| Add audio or video filters to playback | No | see the concept |
-| Add a new kind of tuner hardware or network tuner | No | see the concept |
-| Draw a visualisation with OpenGL shaders | No | plugin styles are drawn with cairo |
-| Add EPG sources, settings pages, OSD elements | No | only through `api.app` (internal, may break) |
+| Analyse the live transport stream (read only) | Yes (API 1.1) | `api.add_stream_observer` |
+| Change the transport stream: change or drop packets | Yes (API 1.1) | `api.add_stream_filter` |
+| Insert new packets into the transport stream | No | |
+| Add audio or video effects to playback | Yes (API 1.1) | `api.add_audio_filter`, `api.add_video_filter` |
+| Add a programme guide source (online service, login, API key) | Yes (API 1.1) | `api.add_epg_source` |
+| Add a new kind of tuner hardware or network tuner | No | not planned, see the concept |
+| Add settings pages or OSD elements | No | only through `api.app` (internal, may break) |
+
+DVB EIT, XMLTV, the DVB-I content guide, RadioDNS and Tvheadend guides are built
+in; a guide source plugin is meant for what LinDVB does not have.
 
 Example plugins for every supported row live in
 [`plugins/examples/`](../plugins/examples/):
@@ -53,12 +62,16 @@ Example plugins for every supported row live in
 | --- | --- |
 | [`hello_importer.py`](../plugins/examples/hello_importer.py) | an importer and a menu action |
 | [`event_logger.py`](../plugins/examples/event_logger.py) | all seven hooks |
-| [`ring_spectrum.py`](../plugins/examples/ring_spectrum.py) | a drawn (cairo) visualisation |
+| [`ring_spectrum.py`](../plugins/examples/ring_spectrum.py) | a visualisation with a GPU shader and a cairo fallback |
 | [`wavescope_styles.py`](../plugins/examples/wavescope_styles.py) | a GStreamer element visualisation with a submenu |
 | [`ca_skeleton.py`](../plugins/examples/ca_skeleton.py) | the shape of a CA provider |
-| [`ts_monitor.py`](../plugins/examples/ts_monitor.py) | reading the transport stream through a tap |
+| [`ts_monitor.py`](../plugins/examples/ts_monitor.py) | a stream observer (PID and continuity statistics) |
+| [`null_packet_filter.py`](../plugins/examples/null_packet_filter.py) | a stream filter (drops null packets) |
+| [`playback_effects.py`](../plugins/examples/playback_effects.py) | an audio effect (night mode) and a video effect (black and white) |
+| [`json_guide.py`](../plugins/examples/json_guide.py) | a programme guide source |
 
-They are tested by [`tests/test_plugin_examples.py`](../tests/test_plugin_examples.py).
+They are tested by [`tests/test_plugin_examples.py`](../tests/test_plugin_examples.py)
+and [`tests/test_plugin_extensions.py`](../tests/test_plugin_extensions.py).
 To try them all at once:
 
 ```sh
@@ -88,6 +101,7 @@ The smallest plugin:
 
 NAME = "Hello"            # optional, defaults to the module name
 VERSION = "1.0"           # optional, shown in the plugin manager
+MIN_API = (1, 0)          # optional, the plugin API version it needs
 
 
 def register(api):
@@ -112,23 +126,38 @@ keeps start-up fast and lets the plugin load in tests without GTK.
   all of them.
 * If importing the module or `register` raises, the plugin is skipped, the
   error is shown in the plugin manager and the traceback goes to the log.
-  LinDVB keeps running.
+  LinDVB keeps running. The same happens when `MIN_API` is newer than the
+  plugin API of this LinDVB ("needs plugin API 1.2 (this LinDVB has 1.1)").
 * A hook or menu callback that raises is logged and ignored. A visualisation
   that fails shows a status message and falls back to no visualisation.
+* A stream observer, stream filter, playback effect or guide source that raises
+  is switched off (for that capture, playback or fetch) and its error is shown
+  next to the plugin in the plugin manager. The stream and playback go on.
 
 ## The plugin API
 
 `register` receives a `lindvb.plugins.PluginAPI`. It is the supported surface:
 
-| Member | Purpose |
-| --- | --- |
-| `add_importer(label, extension, loader)` | read a channel-list format |
-| `add_menu_action(label, callback)` | add an entry to the Plugins menu |
-| `add_hook(event, callback)` | be called on an application event |
-| `add_visualizer(name, draw=…, element=…, choices=…)` | add a radio visualisation |
-| `add_ca_provider(name, factory)` | add a conditional-access provider |
-| `log(message)` | write `[<plugin name>] message` to the log (stderr) |
-| `app` | the running application, `None` during `register` |
+| Member | Since | Purpose |
+| --- | --- | --- |
+| `version` | 1.1 | the plugin API version, a tuple such as `(1, 1)` |
+| `add_importer(label, extension, loader)` | 1.0 | read a channel-list format |
+| `add_menu_action(label, callback)` | 1.0 | add an entry to the Plugins menu |
+| `add_hook(event, callback)` | 1.0 | be called on an application event |
+| `add_visualizer(name, draw=…, element=…, choices=…)` | 1.0 | add a radio visualisation (a `shader` on the style since 1.1) |
+| `add_ca_provider(name, factory)` | 1.0 | add a conditional-access provider |
+| `add_stream_observer(name, factory, pids=None)` | 1.1 | read the transport stream |
+| `add_stream_filter(name, factory, order=500)` | 1.1 | change or drop transport stream packets |
+| `add_audio_filter(name, factory)` | 1.1 | add a playback audio effect |
+| `add_video_filter(name, factory)` | 1.1 | add a playback video effect |
+| `add_epg_source(name, fetch, interval=21600)` | 1.1 | add a programme guide source |
+| `log(message)` | 1.0 | write `[<plugin name>] message` to the log (stderr) |
+| `app` | 1.0 | the running application, `None` during `register` |
+
+API 1.0 is what LinDVB 0.24 offered (it had no version number). A plugin that
+uses a 1.1 feature sets `MIN_API = (1, 1)`, so an older LinDVB does not load
+it; or it checks `getattr(api, "version", (1, 0)) >= (1, 1)` and leaves the
+feature out.
 
 Keep the `api` object if you need `api.app` later; it is filled in once the
 application is built.
@@ -283,6 +312,58 @@ text, alpha=…)`, `footer(cr, w, h, text)` and `rgb("#rrggbb")`. The built-in s
 [`lindvb/visuals.py`](../lindvb/visuals.py) are written the same way and are the
 best reference.
 
+### On the graphics card (API 1.1)
+
+The built-in styles are drawn with OpenGL shaders at the window's full
+resolution and the display's frame rate (up to 60 per second). A plugin style
+can do the same: give the style class a `shader` attribute with the body of a
+GLSL fragment shader (a `main()` that writes `fragColor`).
+
+```python
+class RingSpectrum(visuals.Style):
+    shader = """
+    void main() {
+        vec3 col = bg(vec3(0.07, 0.07, 0.085), vec3(0.02, 0.02, 0.03));
+        float v = band_at(v_uv.x);
+        if (1.0 - v_uv.y < v) col = mix(col, u_accent, 0.8);
+        fragColor = vec4(col + dither(), 1.0);
+    }
+    """
+
+    def draw(self, cr, w, h, f):       # used without OpenGL, or if the shader fails
+        ...
+```
+
+LinDVB puts the version line (`#version 330 core` or `300 es`) and this
+prelude in front of it:
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `v_uv` | `vec2` | position, 0..1, origin top left |
+| `u_res` | `vec2` | size in pixels |
+| `fragColor` | `vec4` | the output colour |
+| `u_time`, `u_dt` | `float` | seconds since the start, since the last frame |
+| `u_beat`, `u_bass`, `u_mid`, `u_treble` | `float` | as in `Frame`, 0..1 |
+| `u_level` | `vec2` | fast RMS left and right, 0..1 |
+| `u_accent` | `vec3` | the theme's accent colour |
+| `u_bands` | `int` | number of spectrum bands (48) |
+| `band(i)`, `peak(i)` | `float` | band `i` and its peak, 0..1 |
+| `band_at(x)` | `float` | the band at `x`, 0..1 across |
+| `u_wave_n` | `int` | number of waveform samples |
+| `wave_at(x)` | `float` | the waveform at `x`, -1..1 |
+| `bg(inner, outer)` | `vec3` | LinDVB's radial background |
+| `dither()` | `float` | a little noise against colour banding |
+
+Write GLSL that compiles both as OpenGL 3.3 core and OpenGL ES 3.0 (for
+example no implicit int/float conversions). The station name is drawn on top
+as with the built-in styles, unless the style sets `keeps_caption = True`.
+
+The `draw` method is still needed: it is used when OpenGL is not available or
+switched off (`"visualizer_gpu": false`, `LINDVB_NO_GPU_VIS=1`), and when the
+shader does not compile or fails. Then the error goes to the log and only this
+style falls back to cairo while it stays selected. LinDVB 0.24 ignores
+`shader` and always uses `draw`.
+
 Example: [`ring_spectrum.py`](../plugins/examples/ring_spectrum.py).
 
 ### A GStreamer element
@@ -344,24 +425,170 @@ implementation (section filters, ECM/EMM handling, libdvbcsa).
 
 Example: [`ca_skeleton.py`](../plugins/examples/ca_skeleton.py).
 
-## Reading the transport stream
+## Where the stream extensions sit
 
-There is no stream API yet, but the `capture` passed to `channel-tuned` (when
-it is not `None`) has
-`add_tap(fn)` and `remove_tap(fn)`. `fn(data)` gets a copy (`bytes`) of every
-buffer of the transport stream after `tsparse`, in GStreamer's streaming
-thread. Buffers need not start or end on a packet boundary. The tap cannot
-change the stream.
+Every tuned transponder or stream is a *capture* (`lindvb.tuner.Capture`):
+the source (DVB adapter, SAT>IP, HDHomeRun, Tvheadend, internet stream) feeds
+a GStreamer pipeline that descrambles, parses and writes the stream into the
+timeshift buffer, from which live view, timeshift and recordings read.
 
-```python
-def on_tuned(channel, capture):
-    capture.add_tap(counter)          # remove it again on the next tune/stop
+```
+source ─▶ CA provider ─▶ stream filters ─▶ tsparse ─▶ stream observers
+                                                   └▶ buffer (live view, timeshift, recordings)
 ```
 
-This is how LinDVB's own channel analysis works. It is not part of the
-supported API and may change; the concept proposes a supported replacement.
+Stream filters therefore change what is watched, buffered and recorded;
+observers see the stream as it is buffered. One capture can serve the live view
+and recordings of several channels on the same transponder. Captures exist for
+live channels only, not for files, and not for internet streams the player opens
+directly (without a timeshift buffer).
+
+## Stream observers
+
+```python
+def register(api):
+    api.add_stream_observer("TS statistics", make_counter)          # all PIDs
+    api.add_stream_observer("Teletext", make_reader, pids={0x20})  # only these
+
+
+def make_counter(channel):
+    return Counter() if not channel.radio else None   # None: not for this channel
+
+
+class Counter:
+    def feed(self, packets):          # bytes: whole 188-byte packets
+        ...
+
+    def close(self):                  # the capture stopped
+        ...
+```
+
+`factory(channel)` is called once for every new capture, with the channel it
+was tuned for, also for captures that only serve a recording. It returns an
+observer or `None`. `feed(packets)` gets whole packets, each starting with the
+sync byte `0x47`, after `tsparse` and after the stream filters, only those of
+`pids` if given. It runs in GStreamer's streaming thread and gets a copy: it
+cannot change the stream. `close()` (optional) is called when the capture
+stops. When the user zaps to another channel on the same transponder, the
+capture and its observers stay.
 
 Example: [`ts_monitor.py`](../plugins/examples/ts_monitor.py).
+
+## Stream filters
+
+```python
+def register(api):
+    api.add_stream_filter("Drop null packets", lambda channel, settings: NullFilter(),
+                          order=500)
+
+
+class NullFilter:
+    def process(self, packet):        # writable memoryview, 188 bytes
+        if ((packet[1] & 0x1F) << 8 | packet[2]) == 0x1FFF:
+            return False              # drop it
+        return None                   # leave it (True: changed in place)
+
+    def close(self):
+        ...
+```
+
+`factory(channel, settings)` is called once for every new capture and returns
+a filter or `None`. `process(packet)` is called for every packet of the
+capture, in the streaming thread, after the CA provider has descrambled it:
+
+| Return | Meaning |
+| --- | --- |
+| `None` | the packet is left as it is |
+| `True` | the filter changed the packet in place |
+| `False` | the packet is dropped; later filters do not see it |
+
+Filters run in ascending `order` (default 500). Inserting packets is not
+possible. Keep `process` fast: it runs for every packet of the transponder,
+in Python. A capture without any stream filter or CA provider has no filter
+stage at all, exactly as before API 1.1.
+
+Every filter is on by default. The user can switch each off under
+*☰ → Plugins… → Stream filters* (stored as `stream_filters_off` in
+`settings.json`). The change applies when a channel is tuned anew; a capture
+that is already running (also while zapping within its transponder) keeps the
+filters it started with.
+
+Example: [`null_packet_filter.py`](../plugins/examples/null_packet_filter.py).
+
+## Playback effects
+
+```python
+def register(api):
+    api.add_audio_filter("Night mode", make_compressor)
+    api.add_video_filter("Black and white", make_grey)
+
+
+def make_compressor():
+    from gi.repository import Gst
+    e = Gst.ElementFactory.make("audiodynamic")
+    Gst.util_set_object_arg(e, "mode", "compressor")
+    return e
+```
+
+`factory()` returns a new GStreamer element with raw audio (`audio/x-raw`) or
+raw video (`video/x-raw`) on both pads; a `Gst.Bin` with ghost pads works too.
+LinDVB puts an `audioconvert` or `videoconvert` after each effect.
+
+* Audio effects sit in the player's audio filter after the first
+  `audioconvert`, before the equaliser and the spectrum analysis, so the meters
+  and radio visualisations show their result. They are left out while audio
+  pass-through (AC-3/DTS to a receiver) is on, as LinDVB's own audio filters are.
+* Video effects sit in the video filter after the picture settings
+  (`videobalance`), before the closed-caption overlay.
+* They change only what is seen and heard, not the buffer or recordings.
+
+Effects start switched off. The user switches each on and off in the player's
+gear menu under *Audio Effects* or *Video Effects* (stored as
+`audio_effects_on` / `video_effects_on` in `settings.json`); the pipeline that
+is playing is built again at once. Effects apply to every kind of playback:
+live TV, internet streams and files.
+
+Example: [`playback_effects.py`](../plugins/examples/playback_effects.py).
+
+## Programme guide sources
+
+DVB EIT, XMLTV (Preferences ▸ EPG ▸ Internet EPG), the DVB-I content guide,
+RadioDNS and Tvheadend guides are built in. A guide source plugin is for what
+LinDVB does not have: an online service that needs a login or an API key, a
+format that changes often, or a source LinDVB cannot ship for legal reasons.
+
+```python
+def register(api):
+    api.add_epg_source("My service", fetch, interval=3 * 3600)
+
+
+def fetch(channels):
+    from lindvb.epg import Event
+    out = []
+    for channel in channels:
+        for p in ask_my_service(channel.name):          # network, in a thread
+            out.append((channel, Event(start=p.start, duration=p.seconds,
+                                       title=p.title, description=p.text)))
+    return out
+```
+
+* `fetch(channels)` gets a snapshot of the channel list and returns pairs of a
+  channel (one of those given, or its `key`) and a `lindvb.epg.Event`. It runs
+  in a background thread about 25 seconds after the start and then every
+  `interval` seconds (at least 300).
+* `Event` fields: `start` (Unix time), `duration` (seconds), `title`, and
+  optionally `subtitle`, `description`, `genre`, `country`, `year`, `image`,
+  `min_age`. Markup in the texts is removed. Entries without a title or
+  length, or for unknown channels, are left out (counted in the log).
+* The programmes go into the guide as the source *Plugin guides*, stored under
+  the channel's guide key. In the automatic order this source comes last: it
+  fills the gaps the channel's own guides leave. Under *Preferences ▸ EPG* the
+  user can move it up, for all channels or one. Programmes of several guide
+  plugins share this source.
+* An exception in `fetch` is shown in the plugin manager; the next fetch tries
+  again.
+
+Example: [`json_guide.py`](../plugins/examples/json_guide.py).
 
 ## The application object
 
@@ -386,9 +613,12 @@ internal and can change between versions. Commonly useful:
   the GTK main thread. Anything that takes longer than a few milliseconds
   (network, large files) belongs in a thread; hand results back with
   `GLib.idle_add(fn)`.
-* `CAProvider.process_packet` and stream taps run in GStreamer's streaming
-  thread. Never touch GTK there; use a lock for shared data and
-  `GLib.idle_add` for the UI.
+* `CAProvider.process_packet`, stream observers (`feed`) and stream filters
+  (`process`) run in GStreamer's streaming thread. Never touch GTK there; use
+  a lock for shared data and `GLib.idle_add` for the UI.
+* A guide source's `fetch` runs in a thread of its own; it may block on the
+  network, but must not touch GTK.
+* Playback effect factories and shaders run in the GTK main thread.
 * A blocking callback freezes the user interface or stalls the stream.
 
 ## Settings, files and translations
@@ -409,7 +639,8 @@ internal and can change between versions. Commonly useful:
   files after each change.
 * Set `LINDVB_NO_BUNDLED_PLUGINS=1` to load only your plugins.
 * `LINDVB_TEST_TS=/path/to/recording.ts` replays a recorded transport stream
-  instead of a tuner, which is handy for CA providers and stream taps.
+  instead of a tuner, which is handy for CA providers, stream observers and
+  stream filters.
 * Plugins can be tested without GTK: build a `lindvb.plugins.PluginManager`,
   call `load_all()`, and call the registered callbacks with fake objects.
   [`tests/test_plugin_examples.py`](../tests/test_plugin_examples.py) does
@@ -433,9 +664,10 @@ what the plugin does, and only install plugins you trust.
 ## Stability and compatibility
 
 * `PluginAPI`, the hook events and their arguments, `Channel` fields,
-  `audioviz.Frame` and `ca.CAProvider` are the supported interface. They are
-  meant to stay compatible; a change to them belongs in the release notes.
+  `epg.Event`, `audioviz.Frame`, `ca.CAProvider`, the observer, filter and
+  guide source interfaces and the shader prelude are the supported interface.
+* `api.version` / `lindvb.plugins.API_VERSION` is `(1, 1)`. Additions raise the
+  minor number, incompatible changes the major number; both go in the release
+  notes. Set `MIN_API` to the version whose features you use.
 * Everything reached through `api.app`, `capture.add_tap` and other LinDVB
-  modules is internal.
-* There is no API version number yet. Check for a feature with `hasattr(api,
-  "add_…")` if you want to support several LinDVB versions.
+  modules is internal and can change in any version.

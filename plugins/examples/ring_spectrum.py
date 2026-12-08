@@ -1,14 +1,49 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Example LinDVB plugin: a drawn radio visualisation.
+"""Example LinDVB plugin: a radio visualisation with a GPU shader.
 
 Draws the 48 spectrum bands as a ring of bars around a circle that pulses on
 the beat. Pick it under "Radio Visualisation" while a radio channel plays.
+
+With OpenGL the ``shader`` below draws it on the graphics card at the
+display's frame rate (API 1.1); without OpenGL, or if the shader fails,
+``draw`` paints the same picture with cairo.
 """
 
 import math
 
 NAME = "Example ring spectrum"
-VERSION = "1.0"
+VERSION = "2.0"
+
+# The body of a fragment shader: the uniforms and helpers it can use (u_res,
+# v_uv, u_time, u_beat, u_accent, band(i), peak(i), bg(), ...) are listed in
+# docs/PLUGIN_DEVELOPMENT.md. Older LinDVB versions ignore it.
+SHADER = """
+const float PI = 3.14159265;
+void main() {
+    vec2 px = v_uv * u_res;
+    vec3 col = bg(vec3(0.07, 0.07, 0.085), vec3(0.02, 0.02, 0.03));
+    float m = min(u_res.x, u_res.y);
+    vec2 d = px - u_res * 0.5;
+    float r = length(d);
+    float a = atan(d.y, d.x) + PI / 2.0;           // 0 at the top, clockwise
+    a = mod(a, 2.0 * PI);
+    float pos = a / (2.0 * PI) * float(u_bands);
+    int i = int(floor(pos + 0.5)) % u_bands;
+    float base = m * (0.18 + 0.04 * u_beat);
+    float reach = m * 0.28;
+    // a thin bar per band: distance across the bar in pixels at this radius
+    float across = abs(pos - floor(pos + 0.5)) * 2.0 * PI * r / float(u_bands);
+    float lw = max(2.0, m / 160.0);
+    float bar = clamp(lw * 0.5 - across + 0.5, 0.0, 1.0);
+    float v = band(i);
+    if (r >= base && r <= base + reach * v)
+        col = mix(col, u_accent, bar * (0.35 + 0.65 * v));
+    float pr = base + reach * peak(i);
+    float dot_ = clamp(lw - length(vec2(across, r - pr)) + 0.5, 0.0, 1.0);
+    col = mix(col, u_accent, dot_ * (0.35 + 0.65 * v));
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
 
 
 def _style_class():
@@ -19,6 +54,7 @@ def _style_class():
 
     class RingSpectrum(visuals.Style):
         label = NAME
+        shader = SHADER          # drawn on the graphics card when it can be
 
         def draw(self, cr, w, h, f):
             visuals.background(cr, w, h)

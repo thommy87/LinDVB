@@ -5511,3 +5511,28 @@ msgstr "Telecomenzile plăcilor TV, receptoarelor USB și lircd, și controalele
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: inaccesibil"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Efecte audio"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Efecte video"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Filtre de flux"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Eroare: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Se aplică de la următoarea schimbare de canal."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Ghiduri din pluginuri"

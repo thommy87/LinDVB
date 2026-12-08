@@ -6315,3 +6315,28 @@ msgstr "Fernbedienungen von TV-Karten, USB-Empfängern und lircd sowie die Medie
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: nicht erreichbar"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Audioeffekte"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Videoeffekte"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Streamfilter"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Fehler: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Gilt ab dem nächsten Senderwechsel."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Plugin-Programmführer"

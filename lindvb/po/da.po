@@ -5511,3 +5511,28 @@ msgstr "Fjernbetjeninger til tv-kort, USB-modtagere og lircd samt skrivebordets 
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: ikke tilgængelig"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Lydeffekter"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Videoeffekter"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Strømfiltre"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Fejl: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Gælder fra næste kanalskift."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Plugin-guider"

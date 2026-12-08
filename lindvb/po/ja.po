@@ -5828,3 +5828,28 @@ msgstr "TV カード、USB 受信機、lircd のリモコンとデスクトッ�
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: 接続できません"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "オーディオエフェクト"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "ビデオエフェクト"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "ストリームフィルター"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "エラー: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "次のチャンネル切り替えから有効になります。"
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "プラグインの番組表"

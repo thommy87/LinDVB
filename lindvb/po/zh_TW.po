@@ -5896,3 +5896,28 @@ msgstr "電視卡、USB 接收器與 lircd 的遙控器，以及桌面媒體控�
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd：無法連線"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "音訊效果"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "視訊效果"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "串流篩選器"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "錯誤：{v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "從下次切換頻道起生效。"
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "外掛節目指南"

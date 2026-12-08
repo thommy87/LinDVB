@@ -198,6 +198,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self._build_actions()
         self._build_ui()
         self.player = Player(self.picture, self.settings)
+        self.player.effects = self.app.plugins          # plugin audio and video effects
         self.player.connect("error", lambda _p, m: self._on_play_error(_("Playback error: {m}").format(m=m)))
         self.player.connect("vis-error", self._on_vis_error)
         self.player.connect("hw-fallback", lambda _p, name: self.set_status(
@@ -353,6 +354,15 @@ class MainWindow(Gtk.ApplicationWindow):
         a = Gio.SimpleAction.new("plugin-action", GLib.VariantType.new("i"))
         a.connect("activate", lambda _a, p: self._run_plugin_action(p.get_int32()))
         self.add_action(a)
+        # plugin playback effects (PluginAPI.add_audio_filter / add_video_filter):
+        # one check item each, "win.effect-audio-0" ...
+        for kind in ("audio", "video"):
+            for i, (_plugin, name, _f) in enumerate(self.app.plugins.effects(kind)):
+                a = Gio.SimpleAction.new_stateful(
+                    f"effect-{kind}-{i}", None,
+                    GLib.Variant.new_boolean(self.app.plugins.effect_enabled(kind, name)))
+                a.connect("activate", self._toggle_effect, kind, name)
+                self.add_action(a)
         for name, init, fn in (("video-off", False, lambda v: self.player.disable_video(v)),
                                ("pl-random", False, lambda v: setattr(self, "playlist_random", v)),
                                ("pl-repeat", False, lambda v: setattr(self, "playlist_repeat", v))):
@@ -378,12 +388,34 @@ class MainWindow(Gtk.ApplicationWindow):
         for k, v in accels.items():
             self.app.set_accels_for_action(k, v)
 
+    def _toggle_effect(self, action, _param, kind, name):
+        """Switch a plugin playback effect on or off; the playing pipeline is
+        built again with it."""
+        on = not action.get_state().get_boolean()
+        action.set_state(GLib.Variant.new_boolean(on))
+        self.app.plugins.set_effect_enabled(kind, name, on)
+        try:
+            self.settings.save()
+        except OSError:
+            pass
+        self.player.restart()
+
     def _run_plugin_action(self, index):
         try:
             _plugin, _label, cb = self.app.plugins.menu_actions[index]
             cb(self.app)
         except Exception as e:
             self.set_status(_("Plugin action failed: {e}").format(e=e))
+
+    def _effects_menu(self, kind):
+        """The plugin effects of ``kind`` as check items, or None if there are none."""
+        effects = self.app.plugins.effects(kind)
+        if not effects:
+            return None
+        menu = Gio.Menu()
+        for i, (_plugin, name, _f) in enumerate(effects):
+            menu.append(_menu_label(name), f"win.effect-{kind}-{i}")
+        return menu
 
     def _menu(self):
         m = Gio.Menu()
@@ -456,6 +488,9 @@ class MainWindow(Gtk.ApplicationWindow):
         delay.append(_("Sound Earlier (−{AUDIO_DELAY_STEP} ms, J)").format(AUDIO_DELAY_STEP=AUDIO_DELAY_STEP), "win.audio-earlier")
         delay.append(_("Reset"), "win.audio-delay-reset")
         play.append_submenu(_("Audio Delay (this channel)"), delay)
+        effects = self._effects_menu("audio")
+        if effects is not None:
+            play.append_submenu(_("Audio Effects"), effects)
 
         view = Gio.Menu()
         view.append(_("Full Screen"), "win.fullscreen")
@@ -470,6 +505,9 @@ class MainWindow(Gtk.ApplicationWindow):
         view.append_submenu(_("Window Size"), ws)
         view.append(_("Picture Settings…"), "win.picture")
         view.append(_("Equalizer…"), "win.equalizer")
+        effects = self._effects_menu("video")
+        if effects is not None:
+            view.append_submenu(_("Video Effects"), effects)
         # shared with the visualisation button in the control bar
         self.vis_menu = vis = Gio.Menu()
         for vid, (label, _kind, _f) in self.visualizers.items():
