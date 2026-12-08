@@ -40,6 +40,7 @@ def register(api):
     api.add_stream_filter("Drop PID", make_filter)            # change the stream
     api.add_audio_filter("Night mode", make_compressor)       # playback effect
     api.add_epg_source("My service", fetch_guide)             # programme guide
+    api.add_signal_listener(on_signal)                        # reception figures
 ```
 
 The `api` object (`lindvb.plugins.PluginAPI`) is the whole surface a plugin
@@ -49,14 +50,15 @@ uses:
 | --- | --- |
 | `add_importer(label, ext, loader)` | `loader(path) -> list[Channel]` for a new channel-list format |
 | `add_ca_provider(name, factory)` | `factory(settings) -> CAProvider` selectable as `ca_provider` |
-| `add_hook(event, callback)` | `startup`, `shutdown`, `channel-tuned(channel, capture)`, `playback-stopped(channel)`, `recording-started(channel, info)`, `recording-stopped(channel, info)`, `reminder(reminder)` |
+| `add_hook(event, callback)` | `startup`, `shutdown`, `channel-tuned(channel, capture)`, `playback-stopped(channel)`, `recording-started(channel, info)`, `recording-stopped(channel, info)`, `reminder(reminder)`, `signal-stats(stats)` (API 1.2) |
 | `add_menu_action(label, callback)` | `callback(app)` from the Plugins menu |
 | `add_visualizer(name, draw=… \| element=…, choices=…)` | a radio visualisation, see below |
 | `add_stream_observer(name, factory, pids=None)` | read the transport stream of every live capture (API 1.1) |
 | `add_stream_filter(name, factory, order=500)` | change or drop packets of the transport stream (API 1.1) |
 | `add_audio_filter(name, factory)`, `add_video_filter(name, factory)` | playback effects, switched on in the player menu (API 1.1) |
 | `add_epg_source(name, fetch, interval=…)` | a programme guide source, e.g. an online service (API 1.1) |
-| `version` | the plugin API version, `(1, 1)` (API 1.1) |
+| `add_signal_listener(callback)`, `signal_stats()` | the reception figures of the live channel, read only, see below (API 1.2) |
+| `version` | the plugin API version, `(1, 2)` (API 1.1) |
 | `app` / `log(msg)` | the running application, and logging |
 
 **Writing a plugin:** the developer guide
@@ -72,6 +74,39 @@ plugins that failed to load or whose extensions failed show the error, stream
 filters can be switched off one by one, and plugin menu actions can be run from
 there. Playback effects of plugins are switched on in the player's gear menu
 under *Audio Effects* and *Video Effects*.
+
+## Signal figures (API 1.2)
+
+Spectrum, dish alignment aid and the reception log are built into LinDVB
+(☰ ▸ Signal Diagnostics). For what goes beyond them, such as an alert on the
+phone, a Home Assistant sensor or a long-term database, plugins can read the
+reception figures of the live channel:
+
+```python
+MIN_API = (1, 2)
+
+def register(api):
+    api.add_signal_listener(on_signal)
+
+def on_signal(stats):
+    if not stats["lock"] or (stats["margin"] is not None and stats["margin"] < 2):
+        ...                                   # hand slow work to a thread
+```
+
+`callback(stats)` runs in the GTK main thread about once a second while a
+satellite, cable or terrestrial channel plays (local tuner, SAT>IP or
+HDHomeRun). `stats` is a read-only mapping: `time`, `channel`, `channel_key`,
+`adapter`, `source` (`"dvb-api-v5"` or `"driver"`), `lock`, `status` (the
+frontend's signal/carrier/viterbi/sync/lock bits) and, where the tuner reports
+them, `level_dbm` or `level_rel` (0..1), `cnr_db`, `snr_rel`, `ber`,
+`post_ber`, `unc` (uncorrectable blocks, a running counter), `quality`
+(0..1), `required_cn` and `margin` (dB); unknown figures are `None`.
+`api.signal_stats()` returns the latest figures (or `None` when no DVB channel
+plays) for plugins that look now and then instead. The figures are read only:
+a plugin cannot tune or change anything through them. `add_hook("signal-stats",
+callback)` does the same; unlike the other events it starts no shell script.
+Example: [`signal_watch.py`](../plugins/examples/signal_watch.py) (log of weak
+reception and a webhook for Home Assistant).
 
 ## Radio visualisations
 

@@ -5921,3 +5921,382 @@ msgstr "მოქმედებს შემდეგი არხის შე
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "დამატებების გიდები"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "ჯერ ჩართეთ ამ თანამგზავრის ან გადამცემის არხი."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "ტიუნერი არ არის არჩეული."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "SAT>IP სერვერები მხოლოდ იმ ტრანსპონდერის დონეს აცნობებენ, რომელზეც არიან მომართული, ამიტომ სპექტრს ვერ აჩვენებენ."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "HDHomeRun ტიუნერები მხოლოდ იმ არხის დონეს აცნობებენ, რომელზეც არიან მომართული, ამიტომ სპექტრს ვერ აჩვენებენ."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "ქსელურ წყაროებს არ აქვთ საკუთარი ტიუნერი გასავლელად."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "ეს ტიუნერი არ გვთავაზობს თანამგზავრულ, საკაბელო ან მიწისზედა მიღებას."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "ეს ტიუნერი ვერ მიიღებს მიღების ამ სახეობას."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "ტიუნერს სხვა პროგრამა იყენებს."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "ტიუნერის გახსნის ნებართვა არ არის ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "ტიუნერის გახსნა ვერ მოხერხდა: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "LNB-ის გადართვა ვერ მოხერხდა: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "ტიუნერი უარს ამბობს მომართვაზე: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "ტიუნერი დაკავებულია (ყურება, ჩაწერა ან არხის ანალიზი)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "იმავე ანტენის კაბელზე სხვა ტიუნერი გამოიყენება; გავლა მას კაბელს გადაურთავდა."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "მიღების ჟურნალი…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "სპექტრი…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "უფრო ხშირი სიგნალები"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "უფრო მაღალი ტონი"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "თეფში ნელა მოაბრუნეთ. დაჭერამდე გზას სიგნალის დონე აჩვენებს, დაჭერის შემდეგ C/N; ტონი უკეთეს სიგნალზე მაღლდება."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "ინტერნეტ არხებს ანტენის სიგნალი არ აქვთ."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "დაჭერა არ არის"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% სიგნალის დონე"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "უმჯობესდება"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "უარესდება"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "ბოლო 24 საათი"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "ბოლო 7 დღე"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "ბოლო 31 დღე"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "მიღების ჟურნალი"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "თითო სტრიქონი წუთში ნანახი არხისთვის, ინახება 31 დღე"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "განახლება"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "CSV-ად ექსპორტი…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "შეჯამება"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "ჩაწერილია"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "შეცდომიანი წუთები"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N საშუალო / უდაბლესი"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "საშუალო ხარისხი"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "ბიტური შეცდომების უარესი სიხშირე"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "უარესი წუთი"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "მატარებლისა და ხმაურის ფარდობა (უდაბლესი, საშუალო, უმაღლესი)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "შეფერხებები"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "უდაბლესი C/N"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "უდაბლესი ხარისხი"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "ამ პერიოდში არაფერი ჩაწერილა."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "ჟურნალი ჩართულია: სანამ DVB არხი უკრავს, ყოველ წუთს ერთი სტრიქონი იწერება."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "ჩართეთ „მიღების ჩაწერა“, რომ ნანახი არხების მიღება შეინახოს."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} წუთი, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "სიგნალის ხარისხი (უდაბლესი, საშუალო)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "მიღების ჟურნალის ექსპორტი"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "ევროპა (VHF 7 მჰც, UHF 8 მჰც 694 მჰც-მდე)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "ევროპა 862 მჰც-მდე"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "ავსტრალია (7 მჰც)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "ამერიკა, აზია (6 მჰც)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H და V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "დაბალი და მაღალი ზოლი"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "დაბალი ზოლი"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "მაღალი ზოლი"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "DiSEqC გადამრთველის პორტი"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "{n} მჰც ბიჯები"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "დაჭერის შემოწმება"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "თითოეულ სიხშირეზე დაელოდე დაჭერას და მონიშნე ის, რომლებიც მულტიპლექსს ატარებენ (უფრო ნელა)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "გაიარე ისევ და ისევ, პიკების შენარჩუნებით"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "CSV-ად შენახვა…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "სიგნალის დონე სიხშირის მიხედვით"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● დაჭერა   ▮ ტრანსპონდერი არხების სიაში   ┄ პიკების შენარჩუნება"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "პიკები"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "ტიუნერი ვერ მოიძებნა. მიაერთეთ DVB ტიუნერი ან დააყენეთ პარამეტრებში."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "ტიუნერი ნაბიჯ-ნაბიჯ გადის LNB-ის შუალედურ სიხშირეებს და ყოველ ნაბიჯზე კითხულობს სიგნალის დონეს. საჭიროა თავისუფალი ტიუნერი; ის მაშინვე ბრუნდება, როცა უყურებთ ან იწერთ."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "ტიუნერი ბადის ყოველ არხზე მოიმართება და კითხულობს სიგნალის დონეს; „დაჭერის შემოწმებით“ მოინიშნება მულტიპლექსის მატარებელი არხები. საჭიროა თავისუფალი ტიუნერი; ის მაშინვე ბრუნდება, როცა უყურებთ ან იწერთ."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "მიმდინარეობს გავლა…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "გავლა შეჩერდა: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "შეჩერდა {total}-დან {n} სიხშირის შემდეგ."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "ტიუნერი სიგნალის დონეს არ აცნობებს, ამიტომ სპექტრს ვერ აჩვენებს."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} სიხშირე {s} წმ-ში."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} დაჭერით."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "ტიუნერი საჭირო იყო ყურების ან ჩაწერისთვის; გავლა შეჩერდა."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "შესანახი ჯერ არაფერია."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "სპექტრის შენახვა"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "შენახულია: {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "თეფშის მიმართვის დამხმარე…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "მიღების ჟურნალი…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "სიგნალის დიაგნოსტიკა"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "მნიშვნელობა"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "ავტომატური"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "საუკეთესო"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "მიღების ჩაწერა"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "ხელმისაწვდომობა"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "ბლოკები"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "წთ"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "დაჭერა"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "სპექტრი"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "ტიუნერი"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "ტიუნერი არ არის"

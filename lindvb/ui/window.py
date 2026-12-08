@@ -252,6 +252,9 @@ class MainWindow(Gtk.ApplicationWindow):
             "editor": lambda: self.app.show_editor(), "stats": lambda: self.app.show_stats(),
             "favourites": lambda: self.app.show_favourites(),
             "analysis": lambda: self.app.show_analysis(),
+            "spectrum": lambda: self.app.show_spectrum(),
+            "alignment": lambda: self.app.show_alignment(),
+            "reception-log": lambda: self.app.show_reception_log(),
             "teletext": self.on_teletext, "record": self.on_record,
             "hbbtv": lambda: self.hbbtv.red_button(),
             "record-options": self.on_record_options,
@@ -440,6 +443,11 @@ class MainWindow(Gtk.ApplicationWindow):
         tv.append(_("Record with Options…"), "win.record-options")
         tv.append(_("Recording and Device Statistics"), "win.stats")
         tv.append(_("Channel Analysis…"), "win.analysis")
+        diag = Gio.Menu()
+        diag.append(_("Spectrum…"), "win.spectrum")
+        diag.append(_("Dish Alignment Aid…"), "win.alignment")
+        diag.append(_("Reception Log…"), "win.reception-log")
+        tv.append_submenu(_("Signal Diagnostics"), diag)
         tv.append(_("Teletext"), "win.teletext")
         tv.append(_("CAM Menu (CI Module)…"), "win.cam-menu")
         # channel search, channel editor and DVB-I live in the preferences

@@ -5889,3 +5889,382 @@ msgstr "Գործում է հաջորդ ալիքափոխությունից։"
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Հավելումների ուղեցույցներ"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Նախ միացրեք այդ արբանյակի կամ հաղորդիչի ալիքը։"
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Թյուներ ընտրված չէ։"
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "SAT>IP սերվերները հաղորդում են միայն այն տրանսպոնդերի մակարդակը, որին լարված են, ուստի չեն կարող սպեկտր ցույց տալ։"
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "HDHomeRun թյուներները հաղորդում են միայն այն ալիքի մակարդակը, որին լարված են, ուստի չեն կարող սպեկտր ցույց տալ։"
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "Ցանցային աղբյուրները չունեն սեփական թյուներ անցնելու համար։"
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Այս թյուները չի առաջարկում արբանյակային, մալուխային կամ վերգետնյա ընդունում։"
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Այս թյուները չի կարող ընդունել այս ընդունման տեսակը։"
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "Թյուներն օգտագործում է մեկ այլ ծրագիր։"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "Թյուները բացելու թույլտվություն չկա ({path})։"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "Չհաջողվեց բացել թյուները՝ {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "Չհաջողվեց փոխարկել LNB-ն՝ {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "Թյուները հրաժարվում է լարվել՝ {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "Թյուները զբաղված է (դիտում, ձայնագրում կամ ալիքի վերլուծություն)։"
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "Նույն ալեհավաքի մալուխի մեկ այլ թյուներ օգտագործվում է․ անցումը կփոխարկեր նրա մալուխը։"
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Ընդունման մատյան…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Սպեկտր…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Ավելի արագ ազդանշաններ"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Ավելի բարձր տոն"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Դանդաղ պտտեք ափսեն։ Մինչև կողպումը ճանապարհը ցույց է տալիս ազդանշանի մակարդակը, կողպումից հետո՝ C/N-ը․ տոնը բարձրանում է ավելի լավ ազդանշանի դեպքում։"
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Ինտերնետային ալիքները ալեհավաքի ազդանշան չունեն։"
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Կողպում չկա"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% ազդանշանի մակարդակ"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "լավանում է"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "վատանում է"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "Վերջին 24 ժամ"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "Վերջին 7 օր"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "Վերջին 31 օր"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Ընդունման մատյան"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "Մեկ տող րոպեում դիտվող ալիքի համար, պահվում է 31 օր"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Թարմացնել"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Արտահանել CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Ամփոփում"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Գրանցված"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Սխալներով րոպեներ"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N միջին / ամենացածր"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Միջին որակ"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "Բիթային սխալների ամենավատ հաճախություն"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "Ամենավատ րոպե"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Կրող/աղմուկ հարաբերակցություն (ամենացածր, միջին, ամենաբարձր)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Խափանումներ"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "Ամենացածր C/N"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "Ամենացածր որակ"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "Այս ժամանակահատվածում ոչինչ չի գրանցվել։"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "Մատյանը միացված է․ քանի դեռ DVB ալիք է հնչում, ամեն րոպե մեկ տող է գրվում։"
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Միացրեք «Գրանցել ընդունումը»՝ դիտվող ալիքների ընդունումը պահելու համար։"
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} րոպե, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Ազդանշանի որակ (ամենացածր, միջին)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Արտահանել ընդունման մատյանը"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "Եվրոպա (VHF 7 ՄՀց, UHF 8 ՄՀց մինչև 694 ՄՀց)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "Եվրոպա մինչև 862 ՄՀց"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "Ավստրալիա (7 ՄՀց)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Ամերիկա, Ասիա (6 ՄՀց)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H և V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Ցածր և բարձր գոտի"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Ցածր գոտի"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Բարձր գոտի"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "DiSEqC փոխարկիչի պորտ"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "{n} ՄՀց քայլեր"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Ստուգել կողպումը"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Յուրաքանչյուր հաճախականության վրա սպասել կողպման և նշել նրանք, որոնք մուլտիպլեքս են կրում (ավելի դանդաղ)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Անցնել նորից ու նորից՝ գագաթների պահումով"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Պահել որպես CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Ազդանշանի մակարդակն ըստ հաճախականության"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● կողպում   ▮ տրանսպոնդեր ալիքների ցանկում   ┄ գագաթների պահում"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Գագաթներ"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Թյուներ չի գտնվել։ Միացրեք DVB թյուներ կամ կարգավորեք այն նախընտրություններում։"
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Թյուները քայլ առ քայլ անցնում է LNB-ի միջանկյալ հաճախականություններով և յուրաքանչյուր քայլում կարդում ազդանշանի մակարդակը։ Անհրաժեշտ է ազատ թյուներ․ այն անմիջապես վերադարձվում է, երբ դիտում կամ ձայնագրում եք։"
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Թյուները լարվում է ցանցի յուրաքանչյուր ալիքի վրա և կարդում ազդանշանի մակարդակը․ «Ստուգել կողպումը»-ով նշվում են մուլտիպլեքս կրող ալիքները։ Անհրաժեշտ է ազատ թյուներ․ այն անմիջապես վերադարձվում է, երբ դիտում կամ ձայնագրում եք։"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Անցում…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "Անցումը դադարեց՝ {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "Դադարեցվեց {total}-ից {n} հաճախականությունից հետո։"
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "Թյուները ազդանշանի մակարդակ չի հաղորդում, ուստի չի կարող սպեկտր ցույց տալ։"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} հաճախականություն {s} վ-ում։"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n}՝ կողպումով։"
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "Թյուներն անհրաժեշտ էր դիտելու կամ ձայնագրելու համար․ անցումը դադարեց։"
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Դեռ պահելու բան չկա։"
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Պահել սպեկտրը"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "Պահվեց՝ {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Ափսեի ուղղորդման օգնական…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Ընդունման մատյան…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Ազդանշանի ախտորոշում"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Արժեք"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Ավտոմատ"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "լավագույն"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Գրանցել ընդունումը"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Հասանելիություն"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Բլոկներ"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "ր"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "կողպում"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Սպեկտր"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Թյուներ"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Թյուներ չկա"

@@ -5894,3 +5894,382 @@ msgstr "Vlen nga ndërrimi i ardhshëm i kanalit."
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Udhëzuesit e shtojcave"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Fillimisht sintonizoni një kanal të satelitit ose të transmetuesit."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Nuk është zgjedhur asnjë marrës."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "Serverët SAT>IP raportojnë vetëm nivelin e transponderit ku janë sintonizuar, ndaj nuk mund të shfaqin spektër."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "Marrësit HDHomeRun raportojnë vetëm nivelin e kanalit ku janë sintonizuar, ndaj nuk mund të shfaqin spektër."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "Burimet e rrjetit nuk kanë marrës të vetin për t'u skanuar."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Ky marrës nuk ofron marrje satelitore, kabllore apo tokësore."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Ky marrës nuk mund ta marrë këtë lloj marrjeje."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "Marrësi përdoret nga një program tjetër."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "S'ka leje për të hapur marrësin ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "Marrësi nuk u hap dot: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "LNB-ja nuk u ndërrua dot: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "Marrësi refuzon të sintonizohet: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "Marrësi është i zënë (shikim, regjistrim ose analizë kanali)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "Një marrës tjetër në të njëjtin kabllo antene është në përdorim; një skanim do t'ia ndërronte kabllon."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Regjistri i marrjes…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Spektri…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Bip më të shpejtë"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Ton më i lartë"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Rrotullojeni pjatën ngadalë. Para kyçjes rrugën e tregon niveli i sinjalit, pas kyçjes C/N; toni ngrihet me sinjal më të mirë."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Kanalet e internetit nuk kanë sinjal antene."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Pa kyçje"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% niveli i sinjalit"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "po përmirësohet"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "po përkeqësohet"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "24 orët e fundit"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "7 ditët e fundit"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "31 ditët e fundit"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Regjistri i marrjes"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "Një rresht në minutë për kanalin që shikoni, ruhet 31 ditë"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Rifresko"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Eksporto si CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Përmbledhje"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Regjistruar"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Minuta me gabime"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N mesatare / më e ulëta"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Cilësia mesatare"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "Shkalla më e keqe e gabimeve të biteve"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "Minuta më e keqe"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Raporti bartës/zhurmë (më i ulët, mesatar, më i lartë)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Incidente"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "C/N më e ulëta"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "Cilësia më e ulët"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "Asgjë nuk u regjistrua në këtë periudhë."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "Regjistri është aktiv: shkruhet një rresht çdo minutë ndërsa luan një kanal DVB."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Aktivizoni \"Regjistro marrjen\" për të ruajtur marrjen e kanaleve që shikoni."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} minuta, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Cilësia e sinjalit (më e ulët, mesatare)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Eksporto regjistrin e marrjes"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "Evropa (VHF 7 MHz, UHF 8 MHz deri në 694 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "Evropa deri në 862 MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "Australia (7 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Amerika, Azia (6 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H dhe V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Brezi i ulët dhe i lartë"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Brezi i ulët"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Brezi i lartë"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "Porta e çelësit DiSEqC"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "Hapa nga {n} MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Kontrollo kyçjen"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Prit kyçjen në çdo frekuencë dhe shëno ato që mbajnë një multipleks (më ngadalë)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Skano sërish e sërish, me mbajtje të majave"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Ruaj si CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Niveli i sinjalit sipas frekuencës"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● kyçje   ▮ transponder në listën e kanaleve   ┄ mbajtje e majave"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Majat"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Nuk u gjet asnjë marrës. Lidhni një marrës DVB ose konfiguroni një te parapëlqimet."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Marrësi kalon hap pas hapi nëpër frekuencat e ndërmjetme të LNB-së dhe lexon nivelin e sinjalit në çdo hap. Nevojitet një marrës i lirë; kthehet menjëherë kur shikoni ose regjistroni."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Marrësi sintonizohet në çdo kanal të rrjetës dhe lexon nivelin e sinjalit; me \"Kontrollo kyçjen\" shënohen kanalet që mbajnë një multipleks. Nevojitet një marrës i lirë; kthehet menjëherë kur shikoni ose regjistroni."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Po skanohet…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "Skanimi u ndal: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "U ndal pas {n} nga {total} frekuenca."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "Marrësi nuk raporton nivel sinjali, ndaj nuk mund të shfaqë spektër."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} frekuenca në {s} s."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} me kyçje."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "Marrësi duhej për shikim ose regjistrim; skanimi u ndal."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Ende asgjë për të ruajtur."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Ruaj spektrin"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "U ruajt në {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Ndihmë për drejtimin e pjatës…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Regjistri i marrjes…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Diagnostikimi i sinjalit"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Vlera"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Automatike"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "më i miri"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Regjistro marrjen"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Disponueshmëria"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Blloqe"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "min"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "kyçje"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Spektri"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Marrës"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Pa marrës"

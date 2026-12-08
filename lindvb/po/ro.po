@@ -5536,3 +5536,382 @@ msgstr "Se aplică de la următoarea schimbare de canal."
 #: lindvb/epgmerge.py
 msgid "Plugin guides"
 msgstr "Ghiduri din pluginuri"
+
+#: lindvb/app.py
+msgid "Tune to a channel of the satellite or transmitter first."
+msgstr "Acordați mai întâi un canal al satelitului sau al emițătorului."
+
+#: lindvb/spectrum.py
+msgid "No tuner selected."
+msgstr "Niciun tuner ales."
+
+#: lindvb/spectrum.py
+msgid "SAT>IP servers only report the level of the transponder they are tuned to, so they cannot show a spectrum."
+msgstr "Serverele SAT>IP raportează doar nivelul transponderului pe care sunt acordate, deci nu pot afișa un spectru."
+
+#: lindvb/spectrum.py
+msgid "HDHomeRun tuners only report the level of the channel they are tuned to, so they cannot show a spectrum."
+msgstr "Tunerele HDHomeRun raportează doar nivelul canalului pe care sunt acordate, deci nu pot afișa un spectru."
+
+#: lindvb/spectrum.py
+msgid "Network sources have no tuner of their own to sweep."
+msgstr "Sursele de rețea nu au un tuner propriu de baleiat."
+
+#: lindvb/spectrum.py
+msgid "This tuner offers no satellite, cable or terrestrial reception."
+msgstr "Acest tuner nu oferă recepție prin satelit, cablu sau terestră."
+
+#: lindvb/spectrum.py
+msgid "This tuner cannot receive this reception type."
+msgstr "Acest tuner nu poate recepționa acest tip de recepție."
+
+#: lindvb/spectrum.py
+msgid "The tuner is in use by another program."
+msgstr "Tunerul este folosit de alt program."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "No permission to open the tuner ({path})."
+msgstr "Fără permisiune de a deschide tunerul ({path})."
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner could not be opened: {err}"
+msgstr "Tunerul nu a putut fi deschis: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The LNB could not be switched: {err}"
+msgstr "LNB-ul nu a putut fi comutat: {err}"
+
+#: lindvb/spectrum.py
+#, python-brace-format
+msgid "The tuner refuses to tune: {err}"
+msgstr "Tunerul refuză să se acordeze: {err}"
+
+#: lindvb/spectrum.py
+msgid "The tuner is busy (watching, recording or channel analysis)."
+msgstr "Tunerul este ocupat (vizionare, înregistrare sau analiză de canal)."
+
+#: lindvb/spectrum.py
+msgid "Another tuner on the same antenna cable is in use; a sweep would switch the cable away from it."
+msgstr "Un alt tuner pe același cablu de antenă este folosit; o baleiere i-ar comuta cablul."
+
+#: lindvb/ui/analysis.py
+msgid "Reception log…"
+msgstr "Jurnal de recepție…"
+
+#: lindvb/ui/analysis.py lindvb/ui/window.py
+msgid "Spectrum…"
+msgstr "Spectru…"
+
+#: lindvb/ui/analysis.py
+msgid "Faster beeps"
+msgstr "Bipuri mai rapide"
+
+#: lindvb/ui/analysis.py
+msgid "Higher pitch"
+msgstr "Ton mai înalt"
+
+#: lindvb/ui/analysis.py
+msgid "Turn the dish slowly. Before the lock the signal level shows the way, once locked the C/N; the tone gets higher with a better signal."
+msgstr "Rotiți antena încet. Înainte de sincronizare drumul îl arată nivelul semnalului, după sincronizare C/N; tonul crește cu un semnal mai bun."
+
+#: lindvb/ui/analysis.py
+msgid "Internet channels have no antenna signal."
+msgstr "Canalele de internet nu au semnal de antenă."
+
+#: lindvb/ui/analysis.py
+msgid "No lock"
+msgstr "Fără sincronizare"
+
+#: lindvb/ui/analysis.py
+msgid "% signal level"
+msgstr "% nivelul semnalului"
+
+#: lindvb/ui/analysis.py
+msgid "getting better"
+msgstr "se îmbunătățește"
+
+#: lindvb/ui/analysis.py
+msgid "getting worse"
+msgstr "se înrăutățește"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 24 hours"
+msgstr "Ultimele 24 de ore"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 7 days"
+msgstr "Ultimele 7 zile"
+
+#: lindvb/ui/receptionlog.py
+msgid "Last 31 days"
+msgstr "Ultimele 31 de zile"
+
+#: lindvb/ui/receptionlog.py
+msgid "Reception Log"
+msgstr "Jurnal de recepție"
+
+#: lindvb/ui/receptionlog.py
+msgid "One line a minute for the channel you watch, kept 31 days"
+msgstr "O linie pe minut pentru canalul urmărit, păstrată 31 de zile"
+
+#: lindvb/ui/receptionlog.py
+msgid "Refresh"
+msgstr "Reîmprospătare"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export as CSV…"
+msgstr "Export ca CSV…"
+
+#: lindvb/ui/receptionlog.py
+msgid "Summary"
+msgstr "Rezumat"
+
+#: lindvb/ui/receptionlog.py
+msgid "Logged"
+msgstr "Înregistrat"
+
+#: lindvb/ui/receptionlog.py
+msgid "Errored minutes"
+msgstr "Minute cu erori"
+
+#: lindvb/ui/receptionlog.py
+msgid "C/N mean / lowest"
+msgstr "C/N mediu / minim"
+
+#: lindvb/ui/receptionlog.py
+msgid "Mean quality"
+msgstr "Calitate medie"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst bit error rate"
+msgstr "Cea mai proastă rată de erori de bit"
+
+#: lindvb/ui/receptionlog.py
+msgid "Worst minute"
+msgstr "Cel mai prost minut"
+
+#: lindvb/ui/receptionlog.py
+msgid "Carrier to noise ratio (lowest, mean, highest)"
+msgstr "Raport purtătoare/zgomot (minim, mediu, maxim)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Incidents"
+msgstr "Incidente"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest C/N"
+msgstr "C/N minim"
+
+#: lindvb/ui/receptionlog.py
+msgid "Lowest quality"
+msgstr "Calitate minimă"
+
+#: lindvb/ui/receptionlog.py
+msgid "Nothing logged in this period."
+msgstr "Nimic înregistrat în această perioadă."
+
+#: lindvb/ui/receptionlog.py
+msgid "Logging is on: a line is written every minute while a DVB channel plays."
+msgstr "Jurnalul este activ: se scrie o linie în fiecare minut cât timp rulează un canal DVB."
+
+#: lindvb/ui/receptionlog.py
+msgid "Switch on \"Log reception\" to record the reception of the channels you watch."
+msgstr "Activați „Înregistrează recepția” pentru a salva recepția canalelor urmărite."
+
+#: lindvb/ui/receptionlog.py
+#, python-brace-format
+msgid "{n} minutes, {a} – {b}"
+msgstr "{n} minute, {a} – {b}"
+
+#: lindvb/ui/receptionlog.py
+msgid "Signal quality (lowest, mean)"
+msgstr "Calitatea semnalului (minimă, medie)"
+
+#: lindvb/ui/receptionlog.py
+msgid "Export reception log"
+msgstr "Exportă jurnalul de recepție"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe (VHF 7 MHz, UHF 8 MHz up to 694 MHz)"
+msgstr "Europa (VHF 7 MHz, UHF 8 MHz până la 694 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Europe up to 862 MHz"
+msgstr "Europa până la 862 MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Australia (7 MHz)"
+msgstr "Australia (7 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "Americas, Asia (6 MHz)"
+msgstr "Americi, Asia (6 MHz)"
+
+#: lindvb/ui/spectrum.py
+msgid "H and V"
+msgstr "H și V"
+
+#: lindvb/ui/spectrum.py
+msgid "Low and high band"
+msgstr "Banda joasă și înaltă"
+
+#: lindvb/ui/spectrum.py
+msgid "Low band"
+msgstr "Banda joasă"
+
+#: lindvb/ui/spectrum.py
+msgid "High band"
+msgstr "Banda înaltă"
+
+#: lindvb/ui/spectrum.py
+msgid "DiSEqC switch port"
+msgstr "Portul comutatorului DiSEqC"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} MHz steps"
+msgstr "Pași de {n} MHz"
+
+#: lindvb/ui/spectrum.py
+msgid "Check lock"
+msgstr "Verifică sincronizarea"
+
+#: lindvb/ui/spectrum.py
+msgid "Wait at each frequency for a lock and mark the ones that carry a multiplex (slower)"
+msgstr "Așteaptă sincronizarea pe fiecare frecvență și marchează-le pe cele care poartă un multiplex (mai lent)"
+
+#: lindvb/ui/spectrum.py
+msgid "Sweep again and again, with a peak hold"
+msgstr "Baleiere iar și iar, cu menținerea vârfurilor"
+
+#: lindvb/ui/spectrum.py
+msgid "Save as CSV…"
+msgstr "Salvează ca CSV…"
+
+#: lindvb/ui/spectrum.py
+msgid "Signal level over the frequency"
+msgstr "Nivelul semnalului în funcție de frecvență"
+
+#: lindvb/ui/spectrum.py
+msgid "● lock   ▮ transponder in the channel list   ┄ peak hold"
+msgstr "● sincronizare   ▮ transponder din lista de canale   ┄ menținerea vârfurilor"
+
+#: lindvb/ui/spectrum.py
+msgid "Peaks"
+msgstr "Vârfuri"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner found. Connect a DVB tuner or set one up in the preferences."
+msgstr "Niciun tuner găsit. Conectați un tuner DVB sau configurați unul în preferințe."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is stepped across the LNB's intermediate frequencies and reads the signal level at each step. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Tunerul parcurge pas cu pas frecvențele intermediare ale LNB-ului și citește nivelul semnalului la fiecare pas. Este nevoie de un tuner liber; este eliberat imediat când vizionați sau înregistrați."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner is tuned to each channel of the raster and reads the signal level; with \"Check lock\" the channels that carry a multiplex are marked. A free tuner is needed; it is given back at once when you watch or record."
+msgstr "Tunerul se acordează pe fiecare canal al rasterului și citește nivelul semnalului; cu „Verifică sincronizarea” sunt marcate canalele care poartă un multiplex. Este nevoie de un tuner liber; este eliberat imediat când vizionați sau înregistrați."
+
+#: lindvb/ui/spectrum.py
+msgid "Sweeping…"
+msgstr "Baleiere…"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "The sweep stopped: {err}"
+msgstr "Baleierea s-a oprit: {err}"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Stopped after {n} of {total} frequencies."
+msgstr "Oprit după {n} din {total} frecvențe."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner reports no signal level, so it cannot show a spectrum."
+msgstr "Tunerul nu raportează niciun nivel al semnalului, deci nu poate afișa un spectru."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} frequencies in {s} s."
+msgstr "{n} frecvențe în {s} s."
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "{n} with a lock."
+msgstr "{n} cu sincronizare."
+
+#: lindvb/ui/spectrum.py
+msgid "The tuner was needed for watching or recording; the sweep stopped."
+msgstr "Tunerul a fost necesar pentru vizionare sau înregistrare; baleierea s-a oprit."
+
+#: lindvb/ui/spectrum.py
+msgid "Nothing to save yet."
+msgstr "Încă nimic de salvat."
+
+#: lindvb/ui/spectrum.py
+msgid "Save spectrum"
+msgstr "Salvează spectrul"
+
+#: lindvb/ui/spectrum.py
+#, python-brace-format
+msgid "Saved to {path}"
+msgstr "Salvat în {path}"
+
+#: lindvb/ui/window.py
+msgid "Dish Alignment Aid…"
+msgstr "Ajutor pentru orientarea antenei…"
+
+#: lindvb/ui/window.py
+msgid "Reception Log…"
+msgstr "Jurnal de recepție…"
+
+#: lindvb/ui/window.py
+msgid "Signal Diagnostics"
+msgstr "Diagnosticarea semnalului"
+
+#: lindvb/ui/analysis.py
+msgid "Figure"
+msgstr "Valoare"
+
+#: lindvb/ui/analysis.py
+msgid "Automatic"
+msgstr "Automat"
+
+#: lindvb/ui/analysis.py
+msgid "best"
+msgstr "cel mai bun"
+
+#: lindvb/ui/receptionlog.py
+msgid "Log reception"
+msgstr "Înregistrează recepția"
+
+#: lindvb/ui/receptionlog.py
+msgid "Availability"
+msgstr "Disponibilitate"
+
+#: lindvb/ui/receptionlog.py
+msgid "Blocks"
+msgstr "Blocuri"
+
+#: lindvb/ui/receptionlog.py
+msgid "min"
+msgstr "min"
+
+#: lindvb/ui/spectrum.py
+msgid "lock"
+msgstr "sincronizare"
+
+#: lindvb/ui/spectrum.py
+msgid "Spectrum"
+msgstr "Spectru"
+
+#: lindvb/ui/spectrum.py
+msgid "Tuner"
+msgstr "Tuner"
+
+#: lindvb/ui/spectrum.py
+msgid "No tuner"
+msgstr "Niciun tuner"

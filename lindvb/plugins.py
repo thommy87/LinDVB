@@ -27,6 +27,7 @@ import os
 import sys
 import traceback
 from pathlib import Path
+from types import MappingProxyType
 
 from .config import PLUGIN_DIR
 
@@ -37,7 +38,15 @@ BUNDLED_DIR = Path(__file__).resolve().parent / "addons"
 # The version of the plugin API (PluginAPI.version). Additions raise the minor
 # number, incompatible changes the major number. A plugin that sets
 # ``MIN_API = (1, 1)`` is not loaded by an older LinDVB.
-API_VERSION = (1, 1)
+# 1.2: read-only signal figures of the live channel (add_signal_listener,
+# signal_stats, the "signal-stats" hook event).
+API_VERSION = (1, 2)
+
+# the figures a signal listener gets (PluginAPI.add_signal_listener), all
+# optional except time, channel, channel_key and lock
+SIGNAL_FIELDS = ("time", "channel", "channel_key", "adapter", "source", "lock", "status",
+                 "level_dbm", "level_rel", "cnr_db", "snr_rel", "ber", "post_ber", "unc",
+                 "quality", "margin", "required_cn")
 
 TS_PACKET = 188
 TS_SYNC = 0x47
@@ -112,6 +121,8 @@ class PluginAPI:
         ``"recording-started"``  ``callback(channel, {"title": ..., "file": ...})``
         ``"recording-stopped"``  ``callback(channel, {"title": ..., "file": ...})``
         ``"reminder"``           ``callback(reminder)``, a :class:`lindvb.reminders.Reminder`
+        ``"signal-stats"``       ``callback(stats)`` about once a second for a live DVB
+                                 channel (API 1.2), see :meth:`add_signal_listener`
 
         See docs/PLUGIN_DEVELOPMENT.md.
         """
@@ -198,6 +209,29 @@ class PluginAPI:
         raw video in and out. The user switches it on in the Video Effects menu."""
         self._manager.video_filters.append((self._plugin.name, name, factory))
 
+    # -- signal figures (API 1.2) ---------------------------------------------
+    def add_signal_listener(self, callback):
+        """Get the reception figures of the live DVB channel, read only (API 1.2).
+
+        ``callback(stats)`` is called in the GTK main thread about once a
+        second while a satellite, cable or terrestrial channel (also over
+        SAT>IP or HDHomeRun) plays. ``stats`` is a read-only mapping with
+        ``time`` (unix time), ``channel``, ``channel_key``, ``adapter``,
+        ``source`` ("dvb-api-v5" or "driver"), ``lock`` and, when the tuner
+        reports them, ``level_dbm`` or ``level_rel`` (0..1), ``cnr_db``,
+        ``snr_rel``, ``ber``, ``post_ber``, ``unc`` (uncorrectable blocks, a
+        running counter), ``quality`` (0..1), ``margin`` and ``required_cn``
+        (dB). Unknown figures are ``None``. Keep the callback short: hand
+        slow work (network, files) to a thread. Same as
+        ``add_hook("signal-stats", callback)``.
+        """
+        self.add_hook("signal-stats", callback)
+
+    def signal_stats(self):
+        """The latest figures of the live channel (see :meth:`add_signal_listener`),
+        or ``None`` when no DVB channel plays (API 1.2)."""
+        return self._manager.last_signal
+
 
 class PluginManager:
     """Discovers, loads and holds the plugins, and dispatches their hooks."""
@@ -220,6 +254,8 @@ class PluginManager:
         self.epg_sources = []               # (plugin, name, fetch, interval seconds)
         self.failed = {}                    # module name -> error text
         self.runtime_errors = {}            # plugin name -> error text (after loading)
+        self.last_signal = None             # read-only figures of the live channel (API 1.2)
+        self._signal_failed = set()         # plugins whose signal listener failed once
 
     def log(self, message):
         self._log(message)
@@ -326,6 +362,8 @@ class PluginManager:
         """Call every hook registered for ``event``; never raise to the caller.
         Also starts the user's scripts for the event (see lindvb.hooks)."""
         from . import hooks
+        if event in ("channel-tuned", "playback-stopped"):
+            self.last_signal = None         # the figures were of the channel before
         try:
             hooks.run(event, args)
         except Exception as e:      # noqa: BLE001 - a script must not break the app
@@ -335,6 +373,32 @@ class PluginManager:
                 cb(*args)
             except Exception as e:
                 self.log(f"Plugin '{plugin_name}' hook '{event}' failed: {e}")
+
+    def wants_signal(self):
+        """True if a plugin listens to the signal figures."""
+        return bool(self.hooks.get("signal-stats"))
+
+    def emit_signal(self, stats):
+        """Hand the live channel's figures to the plugins (API 1.2), read only.
+
+        Unlike :meth:`emit` this starts no user scripts (it runs every second)
+        and a failing listener is logged once, not every second. *stats* is
+        a dict; listeners get a read-only copy limited to SIGNAL_FIELDS, and
+        ``None`` clears the figures (no DVB channel plays).
+        """
+        if stats is None:
+            self.last_signal = None
+            return None
+        view = MappingProxyType({k: stats.get(k) for k in SIGNAL_FIELDS})
+        self.last_signal = view
+        for plugin_name, cb in self.hooks.get("signal-stats", []):
+            try:
+                cb(view)
+            except Exception as e:      # noqa: BLE001 - a plugin must not break playback
+                if plugin_name not in self._signal_failed:
+                    self._signal_failed.add(plugin_name)
+                    self.runtime_error(plugin_name, "signal listener", e)
+        return view
 
     def importer_for(self, path):
         """Return a plugin loader whose extension matches ``path``, or ``None``."""

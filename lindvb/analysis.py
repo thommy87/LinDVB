@@ -118,6 +118,20 @@ def signal_sample(stats, fe=None, tuning=None, channel=None):
     return out
 
 
+def plugin_stats(sm, fe, cap):
+    """The figures plugins get (lindvb.plugins.SIGNAL_FIELDS) from a signal_sample."""
+    ch = getattr(cap, "channel", None)
+    return {
+        "time": time.time(), "channel": getattr(ch, "name", ""),
+        "channel_key": getattr(ch, "key", ""), "adapter": getattr(cap, "adapter", None),
+        "source": "dvb-api-v5" if (fe or {}).get("cnr_db") is not None or
+                  (fe or {}).get("signal_dbm") is not None else "driver",
+        "lock": bool(sm.get("lock")), "status": dict(sm.get("status") or {}),
+        **{k: sm.get(k) for k in ("level_dbm", "level_rel", "cnr_db", "snr_rel", "ber",
+                                  "post_ber", "unc", "quality", "margin", "required_cn")},
+    }
+
+
 class ReceptionMonitor:
     """Log and warnings for the live channel (works without the analysis window)."""
 
@@ -134,9 +148,15 @@ class ReceptionMonitor:
         self._warned = 0.0
 
     @property
+    def plugins_listen(self):
+        plugins = getattr(self.app, "plugins", None)
+        return bool(plugins is not None and getattr(plugins, "wants_signal", None) and
+                    plugins.wants_signal())
+
+    @property
     def active(self):
         s = self.app.settings
-        return bool(s.get("reception_log") or s.get("analysis_warn"))
+        return bool(s.get("reception_log") or s.get("analysis_warn") or self.plugins_listen)
 
     def feed(self, cap, stats, window):
         s = self.app.settings
@@ -157,6 +177,8 @@ class ReceptionMonitor:
                           sm["lock"])
         if s.get("analysis_warn") and window is not None:
             self._warn(sm, window)
+        if self.plugins_listen:
+            self.app.plugins.emit_signal(plugin_stats(sm, fe, cap))
 
     def _warn(self, sm, window):
         now = time.monotonic()

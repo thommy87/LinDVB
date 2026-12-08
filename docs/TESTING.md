@@ -80,6 +80,12 @@ The automated version of this is `tests/test_vidtv.py`
 workflow runs it on GitHub; when the runner kernel lacks the module it builds
 vidtv from the matching mainline sources, and it fails rather than skip.
 
+The spectrum sweep (`lindvb.spectrum`) is tested there too: it tunes vidtv
+across the cable and terrestrial rasters with the real DVB API calls and must
+find the multiplex at 474 MHz locked, and a satellite sweep must get through
+the voltage, tone and tuning calls. Without vidtv, `tests/test_spectrum.py` and
+`tests/test_diagnostics_windows.py` run the same code against a fake frontend.
+
 What vidtv does not cover: real reception (signal levels, lost lock),
 encrypted channels, DiSEqC, video, teletext and subtitles. Those still need
 a real tuner.
