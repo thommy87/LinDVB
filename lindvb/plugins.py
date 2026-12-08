@@ -92,8 +92,17 @@ class PluginAPI:
     def add_hook(self, event, callback):
         """Register a life-cycle hook.
 
-        Known events: ``"startup"`` (app built), ``"channel-tuned"``
-        (``callback(channel, capture)``), ``"shutdown"``.
+        Events and their callback arguments (all called in the GTK main thread):
+
+        ``"startup"``            ``callback()`` once the application is built
+        ``"shutdown"``           ``callback()`` when it quits
+        ``"channel-tuned"``      ``callback(channel, capture)`` for a live channel
+        ``"playback-stopped"``   ``callback(channel)``, ``None`` for a file
+        ``"recording-started"``  ``callback(channel, {"title": ..., "file": ...})``
+        ``"recording-stopped"``  ``callback(channel, {"title": ..., "file": ...})``
+        ``"reminder"``           ``callback(reminder)``, a :class:`lindvb.reminders.Reminder`
+
+        See docs/PLUGIN_DEVELOPMENT.md.
         """
         self._manager.hooks.setdefault(event, []).append((self._plugin.name, callback))
 

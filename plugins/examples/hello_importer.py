@@ -7,7 +7,8 @@ directory to try it:
     ~/.local/share/lindvb/plugins/
 
 or point the LINDVB_PLUGIN_PATH environment variable at a folder of plugins.
-Then "Import Channel List…" will offer "Example list (*.example)".
+Then "Import Channel List…" (or ``lindvb --import list.example``) reads
+``*.example`` files with this plugin.
 
 A plugin is ordinary Python running in the LinDVB process, so only install
 plugins you trust.

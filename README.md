@@ -283,8 +283,9 @@ entitled to with **your own** subscription card. It contains no decryption keys
 and breaks no encryption: it talks to a conditional-access client you run
 yourself (a softcam such as OSCam reading your card, or a hardware CI module),
 the same way tvheadend, VDR and enigma2 do, and applies the control words that
-client returns. See [docs/PLUGINS.md](docs/PLUGINS.md) for how to write a plugin
-and how to point LinDVB at your softcam or CI module, and
+client returns. See [docs/PLUGINS.md](docs/PLUGINS.md) for installing plugins
+and pointing LinDVB at your softcam or CI module,
+[docs/PLUGIN_DEVELOPMENT.md](docs/PLUGIN_DEVELOPMENT.md) for writing a plugin, and
 [docs/SOFTCAM.md](docs/SOFTCAM.md) for a step-by-step OSCam setup.
 
 ## Install
