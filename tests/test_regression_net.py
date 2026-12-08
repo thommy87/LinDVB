@@ -1373,6 +1373,53 @@ def test_dash_language_with_a_stray_character(dash, tmp_path):
     assert langs in (["deu", "eng"], ["eng", "ger"]), langs
 
 
+def test_dash_manifest_imported_by_address_plays(dash):
+    """An MPEG-DASH manifest (.mpd) added under Preferences › Internet › IPTV
+    by its web address becomes one channel whose stream goes into the
+    timeshift buffer with its picture and sound."""
+    import urllib.request
+    from lindvb.channels import download_name, import_data, raw_url
+    srv, _folder = dash
+    url = raw_url(srv.url("manifest-roles.mpd"))
+    with urllib.request.urlopen(url, timeout=10) as r:         # as ui.iptv._download
+        (chan,) = import_data(r.read(), download_name(url), source=url)
+    assert chan.is_iptv and chan.url == url and chan.name == "manifest-roles"
+    assert ipstream.stream_kind(chan.url) == "adaptive" and ipstream.can_buffer(chan.url)
+    _r, data, errors = _read_all(ipstream.GstReader, chan.url,
+                                 retry=ipstream.Retry(delays=(5,), give_up=30))
+    assert not errors and ipstream.looks_like_ts(data)
+    kinds = {kind for _p, kind, _lang in _pmt_streams(data)}
+    assert {"video", "audio"} <= kinds, kinds
+
+
+def test_dash_manifest_imported_from_a_file_plays(dash):
+    """A local .mpd file becomes a file:// channel: GStreamer's DASH demuxer
+    reads its segments next to it and decodes picture and sound."""
+    from gi.repository import Gst
+    from lindvb.channels import import_file
+    _srv, folder = dash
+    (chan,) = import_file(folder / "manifest.mpd")
+    assert chan.url.startswith("file://") and chan.url.endswith("/manifest.mpd")
+    got = {"video": 0, "audio": 0}
+
+    def sink(kind):
+        s = Gst.ElementFactory.make("fakesink")
+        s.set_property("signal-handoffs", True)
+        s.set_property("sync", False)
+        s.connect("handoff", lambda *_a: got.__setitem__(kind, got[kind] + 1))
+        return s
+    pb = Gst.ElementFactory.make("playbin")
+    pb.set_property("uri", chan.url)
+    pb.set_property("video-sink", sink("video"))
+    pb.set_property("audio-sink", sink("audio"))
+    pb.set_state(Gst.State.PLAYING)
+    msg = pb.get_bus().timed_pop_filtered(30 * Gst.SECOND,
+                                          Gst.MessageType.EOS | Gst.MessageType.ERROR)
+    pb.set_state(Gst.State.NULL)
+    assert msg is not None and msg.type == Gst.MessageType.EOS, msg and msg.parse_error()
+    assert got["video"] > 50 and got["audio"] > 50, got
+
+
 def _dash_direct(srv, player):  # noqa: F811
     player.settings["stream_engine"] = "playbin3"
     player.play_uri(srv.url("manifest-roles.mpd"))

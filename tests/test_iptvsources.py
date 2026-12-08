@@ -2,7 +2,7 @@
 import pytest
 
 from lindvb import iptvsources
-from lindvb.channels import Channel, ChannelDB, import_data
+from lindvb.channels import Channel, ChannelDB, download_name, import_data, is_dash_manifest
 
 M3U = b"""#EXTM3U
 #EXTINF:-1 tvg-id="a" tvg-logo="http://x/a.png" group-title="News",A
@@ -120,3 +120,35 @@ def test_list_imported_from_the_main_window_is_remembered():
     srcs, a, u, gone = iptvsources.apply_list(db, srcs, "file", "/home/me/German IPTV.m3u",
                                               again, update=True, now=8)
     assert (a, u, gone) == (0, 2, 0) and len(srcs) == 1 and srcs[0]["date"] == 8
+
+
+MPD = b"""<?xml version="1.0" encoding="UTF-8"?>
+<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic" profiles="urn:mpeg:dash:profile:isoff-live:2011">
+  <ProgramInformation><Title>3sat &amp; more</Title></ProgramInformation>
+  <Period id="1"><AdaptationSet mimeType="video/mp4"/></Period>
+</MPD>
+"""
+MPD_BARE = b"""\xef\xbb\xbf<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="dynamic">
+  <Period/></MPD>"""
+
+
+def test_dash_manifest_is_one_channel(tmp_path):
+    """An MPEG-DASH manifest (.mpd), from a web address or a file, is one channel."""
+    url = "http://zdf-dash-18.akamaized.net/dash/live/2016511/dach/manifest.mpd"
+    (one,) = import_data(MPD, download_name(url), source=url)
+    assert one.url == url and one.is_iptv and one.name == "3sat & more"
+    # no title and a file name that says nothing: the server names it
+    (bare,) = import_data(MPD_BARE, "manifest.mpd", source=url)
+    assert bare.name == "zdf-dash-18.akamaized.net"
+    (named,) = import_data(MPD_BARE, "daserste.mpd", source="http://h/daserste.mpd")
+    assert named.name == "daserste"
+    f = tmp_path / "kika.mpd"
+    f.write_bytes(MPD_BARE)
+    (local,) = import_data(MPD_BARE, str(f), source=str(f))
+    assert local.url == "file://" + str(f) and local.name == "kika"
+    # detected by its content too (an address without .mpd)
+    (q,) = import_data(MPD, "get", source="https://h/get?format=dash")
+    assert q.url == "https://h/get?format=dash"
+    with pytest.raises(ValueError):
+        import_data(MPD, "manifest.mpd")
+    assert not is_dash_manifest("#EXTM3U\n") and not is_dash_manifest("<html><body>MPD</body>")

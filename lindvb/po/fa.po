@@ -2246,8 +2246,8 @@ msgstr "HbbTV: {name}"
 msgid "HbbTV application could not be loaded: {msg}"
 msgstr "برنامهٔ HbbTV بارگذاری نشد: {msg}"
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "فهرست‌های کانال IPTV (M3U، DVBViewer .ini، CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "فهرست‌های کانال IPTV (M3U، MPEG-DASH .mpd، DVBViewer .ini، CSV)"
 
 msgid "All files"
 msgstr "همهٔ فایل‌ها"
@@ -2261,8 +2261,8 @@ msgstr "وارد کردن فایل‌ها…"
 msgid "From files"
 msgstr "از فایل‌ها"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8، DVBViewer .ini، CSV یا dvbv5. می‌توان چند فایل را با هم انتخاب کرد."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8، MPEG-DASH (.mpd)، DVBViewer .ini، CSV یا dvbv5. می‌توان چند فایل را با هم انتخاب کرد."
 
 msgid "Import"
 msgstr "وارد کردن"
@@ -3540,8 +3540,8 @@ msgstr "هر جریانی را که کانال اعلام می‌کند ضبط �
 msgid "Web address"
 msgstr "نشانی وب"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "نشانی یک فهرست پخش M3U یا یک جریان HLS منفرد (.m3u8)."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "نشانی یک فهرست پخش M3U یا یک جریان HLS / MPEG-DASH منفرد (.m3u8 / .mpd)."
 
 msgid "User name"
 msgstr "نام کاربری"

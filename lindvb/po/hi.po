@@ -3998,8 +3998,8 @@ msgstr "HbbTV वीडियो नहीं चल सका: {msg}"
 msgid "unknown error"
 msgstr "अज्ञात त्रुटि"
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV चैनल सूचियाँ (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV चैनल सूचियाँ (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "This is a web page, not a channel list. Use the address of the file itself (on GitHub the one behind the “Raw” button)."
 msgstr "यह एक वेब पेज है, चैनल सूची नहीं। फ़ाइल का ही पता उपयोग करें (GitHub पर “Raw” बटन के पीछे वाला)।"
@@ -4013,14 +4013,14 @@ msgstr "इंटरनेट स्ट्रीम वाली एक या �
 msgid "Import Files…"
 msgstr "फ़ाइलें आयात करें…"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV या dvbv5। एक साथ कई फ़ाइलें चुनी जा सकती हैं।"
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV या dvbv5। एक साथ कई फ़ाइलें चुनी जा सकती हैं।"
 
 msgid "Import"
 msgstr "आयात करें"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "किसी M3U प्लेलिस्ट का, या एकल HLS स्ट्रीम (.m3u8) का पता।"
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "किसी M3U प्लेलिस्ट का, या एकल HLS / MPEG-DASH स्ट्रीम (.m3u8 / .mpd) का पता।"
 
 msgid "Choose by Country or Genre…"
 msgstr "देश या शैली के अनुसार चुनें…"

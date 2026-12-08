@@ -909,8 +909,8 @@ msgstr "Bain"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Cuir isteach minicíocht an trasfhreagróra in MHz."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "Liostaí stáisiún IPTV (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "Liostaí stáisiún IPTV (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Gach comhad"
@@ -924,8 +924,8 @@ msgstr "Iompórtáil comhaid…"
 msgid "From files"
 msgstr "Ó chomhaid"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV nó dvbv5. Is féidir roinnt comhad a roghnú le chéile."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV nó dvbv5. Is féidir roinnt comhad a roghnú le chéile."
 
 msgid "Import"
 msgstr "Iompórtáil"
@@ -3485,8 +3485,8 @@ msgstr "Taifeadann sé gach sruth a fhógraíonn an cainéal, sonraí HbbTV agus
 msgid "Web address"
 msgstr "Seoladh gréasáin"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "Seoladh seinmliosta M3U nó srutha HLS aonair (.m3u8)."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "Seoladh seinmliosta M3U nó srutha HLS / MPEG-DASH aonair (.m3u8 / .mpd)."
 
 msgid "User name"
 msgstr "Ainm úsáideora"

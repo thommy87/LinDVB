@@ -909,8 +909,8 @@ msgstr "Smazat"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Zadejte frekvenci transpondéru v MHz."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "Seznamy kanálů IPTV (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "Seznamy kanálů IPTV (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Všechny soubory"
@@ -924,8 +924,8 @@ msgstr "Importovat soubory…"
 msgid "From files"
 msgstr "Ze souborů"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV nebo dvbv5. Lze vybrat více souborů najednou."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV nebo dvbv5. Lze vybrat více souborů najednou."
 
 msgid "Import"
 msgstr "Importovat"
@@ -3485,8 +3485,8 @@ msgstr "Nahraje každý proud, který kanál ohlašuje, i data HbbTV a nové zvu
 msgid "Web address"
 msgstr "Webová adresa"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "Adresa seznamu M3U nebo jednoho proudu HLS (.m3u8)."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "Adresa seznamu M3U nebo jednoho proudu HLS / MPEG-DASH (.m3u8 / .mpd)."
 
 msgid "User name"
 msgstr "Uživatelské jméno"

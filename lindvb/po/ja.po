@@ -2963,8 +2963,8 @@ msgstr "ファイル"
 msgid "Web address"
 msgstr "Web アドレス"
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV チャンネルリスト (M3U、DVBViewer .ini、CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV チャンネルリスト (M3U、MPEG-DASH .mpd、DVBViewer .ini、CSV)"
 
 msgid "All files"
 msgstr "すべてのファイル"
@@ -2978,8 +2978,8 @@ msgstr "ファイルをインポート…"
 msgid "From files"
 msgstr "ファイルから"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8、DVBViewer .ini、CSV、dvbv5。複数のファイルを一度に選択できます。"
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8、MPEG-DASH (.mpd)、DVBViewer .ini、CSV、dvbv5。複数のファイルを一度に選択できます。"
 
 msgid "Import"
 msgstr "インポート"
@@ -2987,8 +2987,8 @@ msgstr "インポート"
 msgid "From a web address"
 msgstr "Web アドレスから"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "M3U プレイリスト、または単一の HLS ストリーム (.m3u8) のアドレス。"
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "M3U プレイリスト、または単一の HLS / MPEG-DASH ストリーム (.m3u8 / .mpd) のアドレス。"
 
 msgid "User name"
 msgstr "ユーザー名"

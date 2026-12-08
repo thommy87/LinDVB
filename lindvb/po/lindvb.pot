@@ -3135,7 +3135,7 @@ msgid "HbbTV application could not be loaded: {msg}"
 msgstr ""
 
 #: lindvb/ui/iptv.py:19
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 msgstr ""
 
 #: lindvb/ui/iptv.py:24
@@ -3155,7 +3155,7 @@ msgid "From files"
 msgstr ""
 
 #: lindvb/ui/iptv.py:42
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
 msgstr ""
 
 #: lindvb/ui/iptv.py:47
@@ -4851,7 +4851,7 @@ msgstr ""
 msgid "Web address"
 msgstr ""
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
 msgstr ""
 
 msgid "User name"

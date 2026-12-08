@@ -909,8 +909,8 @@ msgstr "Kustuta"
 msgid "Enter the transponder frequency in MHz."
 msgstr "Sisesta transponderi sagedus MHz-des."
 
-msgid "IPTV channel lists (M3U, DVBViewer .ini, CSV)"
-msgstr "IPTV kanalite loendid (M3U, DVBViewer .ini, CSV)"
+msgid "IPTV channel lists (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
+msgstr "IPTV kanalite loendid (M3U, MPEG-DASH .mpd, DVBViewer .ini, CSV)"
 
 msgid "All files"
 msgstr "Kõik failid"
@@ -924,8 +924,8 @@ msgstr "Impordi failid…"
 msgid "From files"
 msgstr "Failidest"
 
-msgid "M3U / M3U8, DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
-msgstr "M3U / M3U8, DVBViewer .ini, CSV või dvbv5. Korraga saab valida mitu faili."
+msgid "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV or dvbv5. Several files can be chosen at once."
+msgstr "M3U / M3U8, MPEG-DASH (.mpd), DVBViewer .ini, CSV või dvbv5. Korraga saab valida mitu faili."
 
 msgid "Import"
 msgstr "Impordi"
@@ -3485,8 +3485,8 @@ msgstr "Salvestab iga voo, mille kanal teatab, ka HbbTV andmed ja uued helirajad
 msgid "Web address"
 msgstr "Veebiaadress"
 
-msgid "The address of an M3U playlist, or of a single HLS stream (.m3u8)."
-msgstr "M3U-esitusloendi või üksiku HLS-voo (.m3u8) aadress."
+msgid "The address of an M3U playlist, or of a single HLS (.m3u8) or MPEG-DASH (.mpd) stream."
+msgstr "M3U-esitusloendi või üksiku HLS / MPEG-DASH-voo (.m3u8 / .mpd) aadress."
 
 msgid "User name"
 msgstr "Kasutajanimi"
