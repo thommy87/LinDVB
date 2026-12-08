@@ -258,7 +258,8 @@ them.
   recording start/stop and reminders (environment variables `LINDVB_CHANNEL`,
   `LINDVB_TITLE`, `LINDVB_FILE`, ...)
 * Plugins: Python add-ons for channel-list importers, conditional-access
-  providers, radio visualisations, life-cycle hooks and menu entries
+  providers, radio visualisations, life-cycle hooks, menu entries, stream
+  observers and filters, playback effects and programme guide sources
 * Debug mode for bug reports (Preferences ▸ Debug): a log of versions, tuning,
   playback, recordings, HbbTV and errors in `~/.cache/lindvb/debug.log`, without
   passwords, PINs or your user name

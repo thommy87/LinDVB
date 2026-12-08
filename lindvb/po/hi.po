@@ -5659,3 +5659,28 @@ msgstr "टीवी कार्ड, USB रिसीवर और lircd के
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: उपलब्ध नहीं"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "ऑडियो इफ़ेक्ट"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "वीडियो इफ़ेक्ट"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "स्ट्रीम फ़िल्टर"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "त्रुटि: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "अगले चैनल बदलाव से लागू होगा।"
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "प्लगइन गाइड"

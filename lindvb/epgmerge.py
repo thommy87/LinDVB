@@ -39,7 +39,7 @@ import time
 
 from .i18n import N_
 
-SOURCES = ("eit", "provider", "dvbi", "xmltv", "spi", "api")
+SOURCES = ("eit", "provider", "dvbi", "xmltv", "spi", "api", "plugin")
 BROADCAST = ("eit", "provider")          # from the signal: first for now/next
 DEFAULT_ORDER = list(SOURCES)
 SOURCE_LABELS = {
@@ -49,6 +49,7 @@ SOURCE_LABELS = {
     "spi": N_("RadioDNS (internet radio)"),
     "xmltv": N_("XMLTV (internet)"),
     "api": N_("Broadcaster data (internet radio)"),
+    "plugin": N_("Plugin guides"),
 }
 
 # A programme of a lower source fits into a gap when it overlaps the ones
@@ -100,7 +101,8 @@ def completeness(events, now):
 # DVB, the DVB-I and XMLTV guides named with the channel list. Then RadioDNS
 # and at the end the programme APIs of single broadcasters (lindvb.stationapis),
 # however complete these are (Alex, 03.12.2026). Lower sources fill the gaps.
-LAST = {"spi": 1, "api": 2}
+# Guides from plugins (PluginAPI.add_epg_source) come last of all.
+LAST = {"spi": 1, "api": 2, "plugin": 3}
 
 
 def auto_order(buckets, now):

@@ -5511,3 +5511,28 @@ msgstr "Piloty kart TV, odbiorników USB i lircd oraz sterowanie multimediami pu
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: niedostępny"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Efekty dźwięku"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Efekty obrazu"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Filtry strumienia"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Błąd: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Obowiązuje od następnej zmiany kanału."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Przewodniki z wtyczek"

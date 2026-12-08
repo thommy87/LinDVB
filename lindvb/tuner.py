@@ -266,7 +266,7 @@ class Capture(GObject.Object):
     }
 
     def __init__(self, channel, adapter, frontend, settings, ca_provider=None, tuner=None,
-                 live=True):
+                 live=True, plugins=None):
         super().__init__()
         self.channel = channel
         self.settings = settings
@@ -308,6 +308,9 @@ class Capture(GObject.Object):
         # supplies control words (from an external softcam or a CI module) and
         # descrambles the captured transport stream in place.
         self.ca = ca_provider if (ca_provider and channel.encrypted) else None
+        # plugin stream filters (lindvb.plugins.FilterSlot): run on every packet
+        # after the CA provider, in the same place (see _process_ts)
+        self._filters = plugins.make_stream_filters(channel, settings) if plugins else []
         self._pmt_asm = None
         self._pat_asm = None
         self._pmt_pid = channel.pmt_pid
@@ -419,7 +422,7 @@ class Capture(GObject.Object):
         # the scrambled packets of the services in the PMT, so after it there
         # was nothing left to descramble.
         descr = Gst.ElementFactory.make("identity", "descramble") \
-            if self.ca is not None else None
+            if self.ca is not None or self._filters else None
         # only the tracks that play go into the buffer (lean profile, or extras
         # switched off): a pass-through element whose output leaves the others out
         self._extras = timeshift.extras(settings)
@@ -442,6 +445,8 @@ class Capture(GObject.Object):
             if not self._pmt_pid:
                 self._pat_asm = SectionAssembler()     # find the PMT PID in the PAT
             self.ca.start(channel)
+        if descr is not None:
+            # the same probe runs the plugin stream filters (also without CA)
             self._ca_pushing = False
             self._probe(descr.get_static_pad("src"), self._ca_probe)
 
@@ -473,6 +478,10 @@ class Capture(GObject.Object):
         self._taps = ()
         self._tap_probe = None
         self._parse = parse
+        # plugin stream observers (lindvb.plugins.ObserverTap) read the stream as taps
+        self._observers = plugins.make_stream_observers(channel) if plugins else []
+        for tap in self._observers:
+            self.add_tap(tap)
         self._saved_pids = None          # PID filter while the whole TS is measured
 
         bus = self.pipeline.get_bus()
@@ -1013,9 +1022,11 @@ class Capture(GObject.Object):
         size = buf.get_size()
         if size < TS_PACKET:
             return Gst.PadProbeReturn.OK
-        data = bytearray(buf.extract_dup(0, size))
-        if not self._process_ts(data):
+        data = self._process_ts(bytearray(buf.extract_dup(0, size)))
+        if data is None:
             return Gst.PadProbeReturn.OK
+        if not data:                     # a stream filter dropped every packet
+            return Gst.PadProbeReturn.DROP
         out = Gst.Buffer.new_wrapped(bytes(data))
         out.pts, out.dts, out.duration = buf.pts, buf.dts, buf.duration
         out.offset, out.offset_end = buf.offset, buf.offset_end
@@ -1031,35 +1042,56 @@ class Capture(GObject.Object):
         return Gst.PadProbeReturn.DROP
 
     def _process_ts(self, data):
-        """Descramble the packets in ``data`` (a bytearray). Returns True if written."""
+        """Descramble the packets in ``data`` (a bytearray) in place, then run
+        the plugin stream filters over them. Returns ``None`` if nothing
+        changed, else what goes on: ``data`` itself, or the packets the filters
+        did not drop."""
         from .ca import TS_SYNC, pat_pmt_pid, ts_pid
+        ca = self.ca
+        filters = getattr(self, "_filters", ())
         n = len(data)
         pmt_pid = self._pmt_pid
         changed = False
+        dropped = set()
         aligned = (n % TS_PACKET == 0 and data[0] == TS_SYNC)
         offsets = range(0, n - TS_PACKET + 1, TS_PACKET) if aligned else \
             self._sync_offsets(data)
+        view = memoryview(data)
         for off in offsets:
-            packet = memoryview(data)[off:off + TS_PACKET]
+            packet = view[off:off + TS_PACKET]
             if packet[0] != TS_SYNC:
                 continue
-            if not pmt_pid and self._pat_asm is not None and ts_pid(packet) == 0:
-                for section in self._pat_asm.feed(packet):
-                    found = pat_pmt_pid(section, self.channel.sid) if section else 0
-                    if found:
-                        pmt_pid = self._pmt_pid = found
-                        self.ca.pmt_pid = found
-                        self._pat_asm = None
-                        break
-            if pmt_pid and self._pmt_asm is not None and ts_pid(packet) == pmt_pid:
-                for section in self._pmt_asm.feed(packet):
-                    if section and section[0] == 0x02:
-                        self.ca.set_pmt(section)
-                        self._pmt_asm = None
-                        break
-            if self.ca.process_packet(packet):
-                changed = True
-        return changed
+            if ca is not None:
+                if not pmt_pid and self._pat_asm is not None and ts_pid(packet) == 0:
+                    for section in self._pat_asm.feed(packet):
+                        found = pat_pmt_pid(section, self.channel.sid) if section else 0
+                        if found:
+                            pmt_pid = self._pmt_pid = found
+                            ca.pmt_pid = found
+                            self._pat_asm = None
+                            break
+                if pmt_pid and self._pmt_asm is not None and ts_pid(packet) == pmt_pid:
+                    for section in self._pmt_asm.feed(packet):
+                        if section and section[0] == 0x02:
+                            ca.set_pmt(section)
+                            self._pmt_asm = None
+                            break
+                if ca.process_packet(packet):
+                    changed = True
+            for flt in filters:
+                result = flt.process(packet)
+                if result is False:
+                    dropped.add(off)
+                    changed = True
+                    break
+                if result is True:
+                    changed = True
+        if not changed:
+            return None
+        if dropped:
+            return b"".join(bytes(view[o:o + TS_PACKET]) for o in offsets
+                            if o not in dropped and data[o] == TS_SYNC)
+        return data
 
     @staticmethod
     def _sync_offsets(data):
@@ -1098,6 +1130,9 @@ class Capture(GObject.Object):
             self.ca.stop()
         self.pipeline.set_state(Gst.State.NULL)
         self._let_go()
+        for ext in getattr(self, "_observers", []) + getattr(self, "_filters", []):
+            ext.close()
+        self._observers, self._filters = [], []
         self.store.finished = True
         if self._v5_fe:
             self._v5_fe.close()
@@ -1280,17 +1315,23 @@ class TunerManager(GObject.Object):
         "preempt-analysis": (GObject.SignalFlags.RUN_LAST, None, (object,)),
     }
 
-    def __init__(self, settings, ca_factory=None, probe=None):
+    def __init__(self, settings, ca_factory=None, probe=None, plugins=None):
         super().__init__()
         self.settings = settings
         # Called with no arguments to build a fresh CA provider for an
         # encrypted channel, or None for no descrambling.
         self.ca_factory = ca_factory
+        # the PluginManager: plugin stream observers and filters for each capture
+        self.plugins = plugins
         self.captures = {}           # adapter -> Capture
         self._probe = probe or tunerprofiles.probe_delivery_systems
         self._systems = {}           # (adapter, frontend) -> delivery systems
         # buffers a crashed LinDVB left (in RAM they would stay until a reboot)
         timeshift.cleanup_stale(settings)
+
+    def _plugin_args(self):
+        """The plugins argument of a new Capture (left out without plugins)."""
+        return {"plugins": self.plugins} if self.plugins is not None else {}
 
     def _systems_for(self, adapter, frontend):
         key = (adapter, frontend)
@@ -1370,7 +1411,7 @@ class TunerManager(GObject.Object):
                 provider = None
         a = profile["adapter"]
         cap = Capture(channel, a, int(profile.get("frontend", 0) or 0), self.settings, provider,
-                      tuner=profile, live=user == "live")
+                      tuner=profile, live=user == "live", **self._plugin_args())
         cap.users.add(user)
         self.captures[a] = cap
         cap.start()
@@ -1388,7 +1429,7 @@ class TunerManager(GObject.Object):
                 return cap
         a = tvheadend.free_adapter(self.captures)
         cap = Capture(channel, a, 0, self.settings, tuner=tvheadend.stream_profile(a, channel),
-                      live=user == "live")
+                      live=user == "live", **self._plugin_args())
         cap.users.add(user)
         self.captures[a] = cap
         cap.start()
@@ -1405,7 +1446,7 @@ class TunerManager(GObject.Object):
                 return cap
         a = ipstream.free_adapter(self.captures)
         cap = Capture(channel, a, 0, self.settings, tuner=ipstream.stream_profile(a, channel),
-                      live=user == "live")
+                      live=user == "live", **self._plugin_args())
         cap.users.add(user)
         self.captures[a] = cap
         cap.start()

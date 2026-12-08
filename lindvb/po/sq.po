@@ -5869,3 +5869,28 @@ msgstr "Telekomandat e kartave TV, marrësve USB dhe lircd, dhe kontrollet multi
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: i paarritshëm"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Efektet e audios"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Efektet e videos"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Filtrat e transmetimit"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Gabim: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Vlen nga ndërrimi i ardhshëm i kanalit."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Udhëzuesit e shtojcave"

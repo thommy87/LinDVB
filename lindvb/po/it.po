@@ -5583,3 +5583,28 @@ msgstr "Telecomandi di schede TV, ricevitori USB e lircd, e i controlli multimed
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: non raggiungibile"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Effetti audio"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Effetti video"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Filtri del flusso"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Errore: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Si applica dal prossimo cambio di canale."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Guide dei plugin"

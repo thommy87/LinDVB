@@ -23,8 +23,8 @@ set-top box) is not a LinDVB plugin. A softcam such as OSCam runs as its own
 program, and LinDVB talks to it over the DVBAPI socket (Preferences →
 Conditional access).
 
-Each plugin defines a `register(api)` function and, optionally, `NAME` and
-`VERSION`:
+Each plugin defines a `register(api)` function and, optionally, `NAME`,
+`VERSION` and `MIN_API` (the plugin API version it needs, see below):
 
 ```python
 NAME = "My importer"
@@ -36,6 +36,10 @@ def register(api):
     api.add_hook("channel-tuned", on_tuned)                   # life-cycle hook
     api.add_menu_action("Do something", lambda app: ...)      # Plugins menu entry
     api.add_visualizer("My scope", draw=MyStyle)              # radio visualisation
+    api.add_stream_observer("Stats", make_observer)           # read the stream
+    api.add_stream_filter("Drop PID", make_filter)            # change the stream
+    api.add_audio_filter("Night mode", make_compressor)       # playback effect
+    api.add_epg_source("My service", fetch_guide)             # programme guide
 ```
 
 The `api` object (`lindvb.plugins.PluginAPI`) is the whole surface a plugin
@@ -48,18 +52,26 @@ uses:
 | `add_hook(event, callback)` | `startup`, `shutdown`, `channel-tuned(channel, capture)`, `playback-stopped(channel)`, `recording-started(channel, info)`, `recording-stopped(channel, info)`, `reminder(reminder)` |
 | `add_menu_action(label, callback)` | `callback(app)` from the Plugins menu |
 | `add_visualizer(name, draw=… \| element=…, choices=…)` | a radio visualisation, see below |
+| `add_stream_observer(name, factory, pids=None)` | read the transport stream of every live capture (API 1.1) |
+| `add_stream_filter(name, factory, order=500)` | change or drop packets of the transport stream (API 1.1) |
+| `add_audio_filter(name, factory)`, `add_video_filter(name, factory)` | playback effects, switched on in the player menu (API 1.1) |
+| `add_epg_source(name, fetch, interval=…)` | a programme guide source, e.g. an online service (API 1.1) |
+| `version` | the plugin API version, `(1, 1)` (API 1.1) |
 | `app` / `log(msg)` | the running application, and logging |
 
 **Writing a plugin:** the developer guide
 [PLUGIN_DEVELOPMENT.md](PLUGIN_DEVELOPMENT.md) describes every extension point,
 the objects plugins get, threading, testing and debugging, with working
-examples for each in [`plugins/examples/`](../plugins/examples/). What cannot be
-extended yet (stream filters, tuner hardware) and how it could be is in
-[PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md). Plugins run inside the LinDVB process, so **only install
-plugins you trust**. Manage them under **☰ → Plugins…**: each installed plugin has
-an on/off switch (stored as `plugins_disabled` in `settings.json`, applied at the
-next start), plugins that failed to load show the error, and plugin menu actions
-can be run from there.
+examples for each in [`plugins/examples/`](../plugins/examples/). How the
+API 1.1 extension points were designed, and what is not planned (new tuner
+hardware), is in [PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md).
+Plugins run inside the LinDVB process, so **only install plugins you trust**.
+Manage them under **☰ → Plugins…**: each installed plugin has an on/off switch
+(stored as `plugins_disabled` in `settings.json`, applied at the next start),
+plugins that failed to load or whose extensions failed show the error, stream
+filters can be switched off one by one, and plugin menu actions can be run from
+there. Playback effects of plugins are switched on in the player's gear menu
+under *Audio Effects* and *Video Effects*.
 
 ## Radio visualisations
 
@@ -89,8 +101,10 @@ style is drawn with cairo as before. A plugin can add two kinds:
   `wave` (the latest waveform, -1..1), `bass`/`mid`/`treble`, `beat`, `t`, `dt`,
   the theme `accent` colour and a `caption` (station name). The built-in styles in
   [`lindvb/visuals.py`](../lindvb/visuals.py) are written exactly this way (their
-  GPU versions are in [`lindvb/ui/gpuvisuals.py`](../lindvb/ui/gpuvisuals.py));
-  plugin styles are drawn with cairo.
+  GPU versions are in [`lindvb/ui/gpuvisuals.py`](../lindvb/ui/gpuvisuals.py)).
+  A plugin style is drawn with cairo, or on the graphics card when it also
+  brings a GLSL `shader` (API 1.1, see
+  [PLUGIN_DEVELOPMENT.md](PLUGIN_DEVELOPMENT.md#on-the-graphics-card-api-11)).
 * **GStreamer element** — `api.add_visualizer("My vis", element=factory)`.
   `factory()` returns an audio visualiser element (audio in, video out) that
   playbin renders into the video area, like `goom` or `monoscope`.

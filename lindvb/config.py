@@ -395,6 +395,9 @@ DEFAULTS = {
     # LINDVB_PLUGIN_PATH entries) at startup.
     "plugins_enabled": True,
     "plugins_disabled": [],          # plugin names the user has switched off
+    "stream_filters_off": [],        # plugin stream filters the user has switched off
+    "audio_effects_on": [],          # plugin audio effects the user has switched on
+    "video_effects_on": [],          # plugin video effects the user has switched on
     # Conditional access (descrambling of the user's own encrypted channels).
     # Provider for descrambling:
     #   "none"   - do not descramble (encrypted channels stay scrambled)

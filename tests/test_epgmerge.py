@@ -87,7 +87,7 @@ def test_provider_epg_beats_dvbi_for_now_next():
 
 def test_normalize_order():
     assert epgmerge.normalize_order(["xmltv", "bogus", "xmltv"]) == \
-        ["xmltv", "eit", "provider", "dvbi", "spi", "api"]
+        ["xmltv", "eit", "provider", "dvbi", "spi", "api", "plugin"]
     assert epgmerge.normalize_order(None) == epgmerge.DEFAULT_ORDER
 
 

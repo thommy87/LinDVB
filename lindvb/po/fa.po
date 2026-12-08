@@ -5554,3 +5554,28 @@ msgstr "کنترل‌های کارت‌های تلویزیون، گیرنده‌
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: در دسترس نیست"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "جلوه‌های صوتی"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "جلوه‌های ویدیویی"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "فیلترهای جریان"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "خطا: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "از تعویض کانال بعدی اعمال می‌شود."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "راهنماهای افزونه‌ها"

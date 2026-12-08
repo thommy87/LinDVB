@@ -5511,3 +5511,28 @@ msgstr "Daljinci TV kartic, USB sprejemnikov in lircd ter upravljanje predstavno
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: ni dosegljiv"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Zvočni učinki"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Video učinki"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Filtri toka"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Napaka: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Velja od naslednje menjave kanala."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Vodniki iz vtičnikov"

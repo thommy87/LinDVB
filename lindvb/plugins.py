@@ -34,6 +34,15 @@ from .config import PLUGIN_DIR
 # off the same way); a user plugin with the same name takes precedence.
 BUNDLED_DIR = Path(__file__).resolve().parent / "addons"
 
+# The version of the plugin API (PluginAPI.version). Additions raise the minor
+# number, incompatible changes the major number. A plugin that sets
+# ``MIN_API = (1, 1)`` is not loaded by an older LinDVB.
+API_VERSION = (1, 1)
+
+TS_PACKET = 188
+TS_SYNC = 0x47
+EPG_MIN_INTERVAL = 300       # seconds between two fetches of a plugin EPG source
+
 
 class PluginError(Exception):
     pass
@@ -57,6 +66,8 @@ class PluginAPI:
     It is the only surface a plugin is expected to use, which keeps plugins
     insulated from the rest of the code base.
     """
+
+    version = API_VERSION
 
     def __init__(self, manager, plugin):
         self._manager = manager
@@ -140,6 +151,53 @@ class PluginAPI:
         if choices is not None:
             self._manager.visualizer_choices[name] = choices
 
+    def add_stream_observer(self, name, factory, pids=None):
+        """Read the transport stream of every live capture (API 1.1).
+
+        ``factory(channel) -> observer or None`` is called for each capture
+        (live view and recordings; ``None``: not interested in this channel).
+        ``observer.feed(packets)`` gets whole 188-byte packets (``bytes``) in
+        GStreamer's streaming thread, only those of ``pids`` if given;
+        ``observer.close()`` is called when the capture stops. Read only.
+        """
+        self._manager.stream_observers.append(
+            (self._plugin.name, name, factory, frozenset(pids) if pids is not None else None))
+
+    def add_stream_filter(self, name, factory, order=500):
+        """Change the transport stream of every live capture (API 1.1).
+
+        ``factory(channel, settings) -> filter or None``. ``filter.process(packet)``
+        gets each 188-byte packet as a writable ``memoryview`` after
+        descrambling, in the streaming thread: change it in place and return
+        ``True``, return ``False`` to drop it, ``None`` to leave it.
+        ``filter.close()`` when the capture stops. Filters run in ascending
+        ``order``; the user can switch each off in the plugin manager.
+        """
+        self._manager.stream_filters.append((self._plugin.name, name, factory, int(order)))
+
+    def add_epg_source(self, name, fetch, interval=6 * 3600):
+        """A programme guide source (API 1.1), for guides LinDVB does not have
+        built in (an online service with a login or API key, a web page ...).
+
+        ``fetch(channels) -> [(channel, lindvb.epg.Event)]`` gets the channel
+        list and returns programmes for some of its channels. It runs in a
+        background thread, a few seconds after the start and then every
+        ``interval`` seconds (at least 300). The programmes go into the guide
+        as the source "Plugin guides", which fills the gaps of the others.
+        """
+        self._manager.epg_sources.append(
+            (self._plugin.name, name, fetch, max(EPG_MIN_INTERVAL, int(interval))))
+
+    def add_audio_filter(self, name, factory):
+        """A playback audio effect (API 1.1): ``factory() -> Gst.Element`` with
+        raw audio in and out. The user switches it on in the Audio Effects menu."""
+        self._manager.audio_filters.append((self._plugin.name, name, factory))
+
+    def add_video_filter(self, name, factory):
+        """A playback video effect (API 1.1): ``factory() -> Gst.Element`` with
+        raw video in and out. The user switches it on in the Video Effects menu."""
+        self._manager.video_filters.append((self._plugin.name, name, factory))
+
 
 class PluginManager:
     """Discovers, loads and holds the plugins, and dispatches their hooks."""
@@ -155,7 +213,13 @@ class PluginManager:
         self.menu_actions = []              # (plugin, label, callback)
         self.visualizers = []               # (plugin, name, "draw"|"element", factory)
         self.visualizer_choices = {}        # name -> choices() of an element visualiser
+        self.stream_observers = []          # (plugin, name, factory, pids or None)
+        self.stream_filters = []            # (plugin, name, factory, order)
+        self.audio_filters = []             # (plugin, name, factory)
+        self.video_filters = []             # (plugin, name, factory)
+        self.epg_sources = []               # (plugin, name, fetch, interval seconds)
         self.failed = {}                    # module name -> error text
+        self.runtime_errors = {}            # plugin name -> error text (after loading)
 
     def log(self, message):
         self._log(message)
@@ -230,6 +294,10 @@ class PluginManager:
         module = importlib.util.module_from_spec(spec)
         sys.modules[mod_name] = module
         spec.loader.exec_module(module)
+        min_api = getattr(module, "MIN_API", None)
+        if min_api is not None and tuple(min_api) > API_VERSION:
+            raise PluginError("needs plugin API {} (this LinDVB has {})".format(
+                ".".join(map(str, min_api)), ".".join(map(str, API_VERSION))))
         plugin = LoadedPlugin(getattr(module, "NAME", name), module, path)
         plugin.module_name = name
         register = getattr(module, "register", None)
@@ -276,6 +344,110 @@ class PluginManager:
                 return loader
         return None
 
+    def runtime_error(self, plugin_name, what, error):
+        """Note an error of a plugin's extension after loading (shown in the
+        plugin manager) and log it."""
+        text = f"{what}: {error}" if what else str(error)
+        self.runtime_errors[plugin_name] = text
+        self.log(f"Plugin '{plugin_name}' {text}")
+
+    # -- stream extensions (lindvb.tuner.Capture) -----------------------------
+    def make_stream_observers(self, channel):
+        """Observer taps for a new capture of ``channel``: callables for
+        ``Capture.add_tap`` with a ``close()``."""
+        taps = []
+        for plugin, name, factory, pids in self.stream_observers:
+            try:
+                obs = factory(channel)
+            except Exception as e:      # noqa: BLE001 - a plugin must not stop tuning
+                self.runtime_error(plugin, f"stream observer '{name}'", e)
+                continue
+            if obs is not None:
+                taps.append(ObserverTap(self, plugin, name, obs, pids))
+        return taps
+
+    def stream_filter_enabled(self, name):
+        return name not in self.settings.get("stream_filters_off", [])
+
+    def set_stream_filter_enabled(self, name, enabled):
+        off = [n for n in self.settings.get("stream_filters_off", []) if n != name]
+        if not enabled:
+            off.append(name)
+        self.settings["stream_filters_off"] = off
+
+    def make_stream_filters(self, channel, settings):
+        """The switched-on stream filters for a new capture, in their order."""
+        out = []
+        for plugin, name, factory, _order in sorted(self.stream_filters, key=lambda f: f[3]):
+            if not self.stream_filter_enabled(name):
+                continue
+            try:
+                flt = factory(channel, settings)
+            except Exception as e:      # noqa: BLE001
+                self.runtime_error(plugin, f"stream filter '{name}'", e)
+                continue
+            if flt is not None:
+                out.append(FilterSlot(self, plugin, name, flt))
+        return out
+
+    # -- programme guide (lindvb.app) -------------------------------------------
+    def fetch_epg(self, source, channels):
+        """Run one plugin EPG source (``(plugin, name, fetch, interval)``) and
+        return ``[(store key, Event)]``; called in a background thread. What
+        is not a programme of a known channel is left out."""
+        from .epg import Event, clean_event
+        plugin, name, fetch, _interval = source
+        known = {id(c) for c in channels}
+        keys = {c.key: c for c in channels}
+        out, bad = [], 0
+        try:
+            for item in fetch(channels) or ():
+                channel, ev = item
+                if id(channel) not in known:
+                    channel = keys.get(getattr(channel, "key", channel))
+                if channel is None or not isinstance(ev, Event) or not ev.title or \
+                        ev.duration <= 0:
+                    bad += 1
+                    continue
+                out.append((channel.epg_key, clean_event(ev)))
+        except Exception as e:          # noqa: BLE001 - a plugin must not break the guide
+            self.runtime_error(plugin, f"EPG source '{name}'", e)
+            return out
+        if bad:
+            self.log(f"Plugin '{plugin}' EPG source '{name}': {bad} entries left out")
+        return out
+
+    # -- playback effects (lindvb.player.Player) ------------------------------
+    def effects(self, kind):
+        """``[(plugin, name, factory)]`` of the ``"audio"`` or ``"video"`` effects."""
+        return self.audio_filters if kind == "audio" else self.video_filters
+
+    def effect_enabled(self, kind, name):
+        return name in self.settings.get(f"{kind}_effects_on", [])
+
+    def set_effect_enabled(self, kind, name, enabled):
+        on = [n for n in self.settings.get(f"{kind}_effects_on", []) if n != name]
+        if enabled:
+            on.append(name)
+        self.settings[f"{kind}_effects_on"] = on
+
+    def make_effects(self, kind):
+        """New elements of the switched-on ``kind`` effects, in registration order."""
+        out = []
+        for plugin, name, factory in self.effects(kind):
+            if not self.effect_enabled(kind, name):
+                continue
+            try:
+                element = factory()
+            except Exception as e:      # noqa: BLE001 - a plugin must not stop playback
+                self.runtime_error(plugin, f"{kind} effect '{name}'", e)
+                continue
+            if element is None:
+                self.runtime_error(plugin, f"{kind} effect '{name}'", "no element")
+                continue
+            out.append(element)
+        return out
+
     def make_ca_provider(self):
         """Build the configured CA provider, or ``None``.
 
@@ -290,3 +462,74 @@ class PluginManager:
             return factory(self.settings)
         from . import ca
         return ca.builtin_provider(name, self.settings)
+
+
+class ObserverTap:
+    """A plugin's stream observer as a capture tap: hands it whole packets
+    (only those of its PIDs) and detaches it when it raises."""
+
+    def __init__(self, manager, plugin, name, observer, pids=None):
+        self.manager, self.plugin, self.name = manager, plugin, name
+        self.observer = observer
+        self.pids = pids
+        self.dead = False
+        self._rest = b""
+
+    def __call__(self, data):
+        if self.dead:
+            return
+        data = self._rest + bytes(data)
+        start = 0 if data[:1] == bytes((TS_SYNC,)) else data.find(TS_SYNC)
+        if start < 0:
+            self._rest = b""
+            return
+        n = (len(data) - start) // TS_PACKET * TS_PACKET
+        chunk = data[start:start + n]
+        self._rest = data[start + n:]
+        if self.pids is not None:
+            chunk = b"".join(chunk[i:i + TS_PACKET] for i in range(0, n, TS_PACKET)
+                             if ((chunk[i + 1] & 0x1F) << 8 | chunk[i + 2]) in self.pids)
+        if not chunk:
+            return
+        try:
+            self.observer.feed(chunk)
+        except Exception as e:          # noqa: BLE001 - never stop the stream
+            self.dead = True
+            self.manager.runtime_error(self.plugin, f"stream observer '{self.name}'", e)
+
+    def close(self):
+        close = getattr(self.observer, "close", None)
+        try:
+            if close is not None:
+                close()
+        except Exception as e:          # noqa: BLE001
+            self.manager.runtime_error(self.plugin, f"stream observer '{self.name}'", e)
+
+
+class FilterSlot:
+    """A plugin's stream filter in a capture's packet loop."""
+
+    def __init__(self, manager, plugin, name, flt):
+        self.manager, self.plugin, self.name = manager, plugin, name
+        self.filter = flt
+        self.dead = False
+
+    def process(self, packet):
+        """True: changed, False: drop, None: unchanged. A filter that raises is
+        switched off for the rest of this capture."""
+        if self.dead:
+            return None
+        try:
+            return self.filter.process(packet)
+        except Exception as e:          # noqa: BLE001 - never stop the stream
+            self.dead = True
+            self.manager.runtime_error(self.plugin, f"stream filter '{self.name}'", e)
+            return None
+
+    def close(self):
+        close = getattr(self.filter, "close", None)
+        try:
+            if close is not None:
+                close()
+        except Exception as e:          # noqa: BLE001
+            self.manager.runtime_error(self.plugin, f"stream filter '{self.name}'", e)

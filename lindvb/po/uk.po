@@ -5511,3 +5511,28 @@ msgstr "Пульти ТВ-карт, USB-приймачів і lircd, а тако
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: недоступний"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Звукові ефекти"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Відеоефекти"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Фільтри потоку"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Помилка: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Діє з наступного перемикання каналу."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Телегіди з плагінів"

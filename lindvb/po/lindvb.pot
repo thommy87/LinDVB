@@ -6983,3 +6983,28 @@ msgstr ""
 #, python-brace-format
 msgid "Series recording cancelled: {title}"
 msgstr ""
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr ""
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr ""

@@ -5,8 +5,9 @@ Every built-in style in :mod:`lindvb.visuals` has a renderer here that draws
 the same picture with shaders at the full resolution of the window, so the
 CPU only computes a few numbers per frame. Text and other parts that never
 move (station name, VU meter faces) are still drawn with cairo, but only when
-they change, and kept as textures. Styles without a renderer (plugins) are
-drawn with cairo as before.
+they change, and kept as textures. A plugin style can bring a fragment
+shader of its own (``shader``, see :class:`ShaderRenderer`); styles without a
+renderer are drawn with cairo as before.
 """
 
 import math
@@ -2732,6 +2733,76 @@ RENDERERS = {
 }
 
 
+# --- plugin shaders ----------------------------------------------------------------------
+# What a plugin style's ``shader`` (the body of a fragment shader with a main())
+# can use besides PRELUDE (v_uv, u_res, fragColor, bg(), dither()).
+PLUGIN_PRELUDE = PRELUDE + """
+uniform float u_time;        // seconds since the visualisation started
+uniform float u_dt;          // seconds since the previous frame
+uniform float u_beat;        // 0..1, jumps on bass hits and decays
+uniform float u_bass, u_mid, u_treble;   // 0..1
+uniform vec2 u_level;        // fast RMS left, right, 0..1
+uniform vec3 u_accent;       // the theme's accent colour
+uniform sampler2D u_spectrum;   // row 0: bands, row 1: peaks, 0..1
+uniform int u_bands;            // number of bands (48)
+uniform sampler2D u_wave;       // the latest waveform, -1..1
+uniform int u_wave_n;           // its number of samples
+float band(int i) { return texelFetch(u_spectrum, ivec2(clamp(i, 0, u_bands - 1), 0), 0).r; }
+float peak(int i) { return texelFetch(u_spectrum, ivec2(clamp(i, 0, u_bands - 1), 1), 0).r; }
+float band_at(float x) { return band(int(clamp(x, 0.0, 0.9999) * float(u_bands))); }
+float wave_at(float x) {
+    return texelFetch(u_wave, ivec2(int(clamp(x, 0.0, 0.9999) * float(u_wave_n)), 0), 0).r;
+}
+"""
+
+
+class ShaderRenderer(Renderer):
+    """A plugin style that brings a fragment shader (``style.shader``): drawn
+    on the graphics card with the uniforms of PLUGIN_PRELUDE, the station name
+    on top as the built-in styles draw it."""
+
+    def __init__(self, ctx, style):
+        super().__init__(ctx, style)
+        self.name = f"plugin-shader-{type(style).__module__}.{type(style).__qualname__}"
+        self.prog = ctx.program(self.name, PLUGIN_PRELUDE + style.shader)   # compiles now
+        self.spectrum = self.gl.texture(G.NEAREST)
+        self.wave = self.gl.texture(G.NEAREST)
+
+    def render(self, f):
+        ctx, gl = self.ctx, self.gl
+        n = len(f.bands) or 1
+        gl.upload_floats(self.spectrum, list(f.bands) + list(f.peaks), n, 2)
+        wave = f.wave if len(f.wave) >= 2 else [0.0, 0.0]
+        gl.upload_floats(self.wave, wave, len(wave), 1)
+        prog = self.prog.use()
+        prog.set("u_time", f.t)
+        prog.set("u_dt", f.dt)
+        prog.set("u_beat", f.beat)
+        prog.set("u_bass", f.bass)
+        prog.set("u_mid", f.mid)
+        prog.set("u_treble", f.treble)
+        level = list(f.level) + [0.0, 0.0]
+        prog.set("u_level", level[0], level[1])
+        prog.set("u_accent", *f.accent)
+        gl.bind_texture(0, self.spectrum)
+        prog.set_int("u_spectrum", 0)
+        prog.set_int("u_bands", n)
+        gl.bind_texture(1, self.wave)
+        prog.set_int("u_wave", 1)
+        prog.set_int("u_wave_n", len(wave))
+        ctx.fullscreen(prog)
+        if not getattr(self.style, "keeps_caption", False):
+            ctx.footer(f.caption, getattr(self.style, "font", "Sans"))
+
+    def free(self):
+        self.gl.delete_texture(self.spectrum)
+        self.gl.delete_texture(self.wave)
+
+
 def renderer_class(style):
     """The GPU renderer for a style, or ``None`` (then it is drawn with cairo)."""
-    return RENDERERS.get(type(style))
+    cls = RENDERERS.get(type(style))
+    if cls is None and isinstance(getattr(style, "shader", None), str) and style.shader \
+            and not getattr(style, "shader_failed", False):
+        return ShaderRenderer
+    return cls

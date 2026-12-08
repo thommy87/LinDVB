@@ -25,6 +25,7 @@ from .i18n import _  # noqa: E402
 
 
 GUIDE_INTERVAL = 6 * 3600         # DVB-I content guide refresh
+PLUGIN_EPG_DELAY = 25             # s after the start: the plugins' guide sources
 
 
 class LinDVBApp(Gtk.Application):
@@ -93,7 +94,8 @@ class LinDVBApp(Gtk.Application):
         self.epg = EPGStore(persist=self.settings.get("epg_save", True))
         self.epg.linker = self._epg_links
         self.apply_epg_priority()
-        self.tuners = TunerManager(self.settings, ca_factory=self.plugins.make_ca_provider)
+        self.tuners = TunerManager(self.settings, ca_factory=self.plugins.make_ca_provider,
+                                   plugins=self.plugins)
         self.timers = TimerManager(self)
         # channel analysis: open measurements, reception log and weak signal warnings
         from .analysis import ReceptionMonitor
@@ -120,6 +122,10 @@ class LinDVBApp(Gtk.Application):
         self._radiodns_busy = False
         self.radiodns_new = []      # working servers not on the community list (to share)
         GLib.timeout_add_seconds(30, self._radiodns_check)
+        # guide sources of plugins (PluginAPI.add_epg_source): soon after the
+        # start, then each at its own interval
+        for source in self.plugins.epg_sources:
+            GLib.timeout_add_seconds(PLUGIN_EPG_DELAY, self._plugin_epg, source, True)
         # programme reminders from the guide
         from .reminders import ReminderStore
         self.reminders = ReminderStore()
@@ -470,6 +476,28 @@ class LinDVBApp(Gtk.Application):
             self.window.set_status(msg)
         if done:
             done(msg)
+        return False
+
+    # -- plugin guide sources -----------------------------------------------------
+    def _plugin_epg(self, source, first=False):
+        """Fetch one plugin EPG source in the background; the programmes go into
+        the guide as the source "plugin"."""
+        channels = list(self.db.channels)
+
+        def work():
+            items = self.plugins.fetch_epg(source, channels)
+            GLib.idle_add(self._apply_plugin_epg, items)
+        threading.Thread(target=work, daemon=True, name=f"plugin-epg-{source[1]}").start()
+        if first:
+            GLib.timeout_add_seconds(source[3], self._plugin_epg, source)
+            return False
+        return True                     # again after the interval
+
+    def _apply_plugin_epg(self, items):
+        for key, ev in items:
+            self.epg.add(key, ev, "plugin")
+        if items:
+            self._epg_dirty = True
         return False
 
     # -- RadioDNS ----------------------------------------------------------------

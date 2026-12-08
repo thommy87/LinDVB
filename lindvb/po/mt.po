@@ -5511,3 +5511,28 @@ msgstr "Kontrolli mill-bogħod ta' kards tat-TV, riċevituri USB u lircd, u l-ko
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: ma jintlaħaqx"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Effetti tal-awdjo"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Effetti tal-vidjo"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Filtri tal-fluss"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Żball: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Japplika mill-bidla tal-kanal li jmiss."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Gwidi tal-plugins"

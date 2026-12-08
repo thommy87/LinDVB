@@ -36,7 +36,7 @@ def _module(mgr, name):
 def test_all_examples_load(manager):
     names = {p.module_name for p in manager.plugins}
     assert {"hello_importer", "ring_spectrum", "wavescope_styles", "event_logger",
-            "ts_monitor", "ca_skeleton"} <= names
+            "ts_monitor", "ca_skeleton", "null_packet_filter", "playback_effects"} <= names
     assert all(p.version for p in manager.plugins)
 
 
@@ -111,28 +111,45 @@ def _packet(pid, cc, payload=True):
     return bytes([0x47, pid >> 8, pid & 0xFF, (0x10 if payload else 0x20) | cc]) + bytes(184)
 
 
-def test_ts_monitor_taps_capture(manager):
-    class FakeCapture:
-        def __init__(self):
-            self.taps = []
-
-        def add_tap(self, fn):
-            self.taps.append(fn)
-
-        def remove_tap(self, fn):
-            self.taps.remove(fn)
-
-    cap = FakeCapture()
-    manager.emit("channel-tuned", types.SimpleNamespace(name="x", number=1), cap)
-    (tap,) = cap.taps
+def test_ts_monitor_observer(manager):
+    mod = _module(manager, "ts_monitor")
+    mod._counters.clear()
+    channel = types.SimpleNamespace(name="x", number=1, key="k")
+    (tap,) = manager.make_stream_observers(channel)
     stream = _packet(100, 0) + _packet(100, 1) + _packet(100, 3) + _packet(0x1FFF, 0)
     tap(stream[:300])                   # buffers need not end on a packet boundary
     tap(stream[300:])
-    assert tap.packets == {100: 3, 0x1FFF: 1}
-    assert tap.cc_errors == {100: 1}
-    assert "PID 100: 3 pkts, 1 CC err" in tap.summary()
-    manager.emit("playback-stopped", None)
-    assert cap.taps == []
+    counter = tap.observer
+    assert counter.packets == {100: 3, 0x1FFF: 1}
+    assert counter.cc_errors == {100: 1}
+    manager.emit("channel-tuned", channel, None)
+    status = []
+    app = types.SimpleNamespace(window=types.SimpleNamespace(set_status=status.append))
+    (cb,) = [cb for p, label, cb in manager.menu_actions if label == "Example: TS statistics"]
+    cb(app)
+    assert status and "PID 100: 3 pkts, 1 CC err" in status[0]
+    tap.close()
+    cb(app)
+    assert status[-1] == "No channel tuned"
+
+
+def test_null_packet_filter(manager):
+    (slot,) = manager.make_stream_filters(None, {})
+    assert slot.name == "Drop null packets"
+    assert slot.process(memoryview(bytearray(_packet(0x1FFF, 0)))) is False
+    assert slot.process(memoryview(bytearray(_packet(100, 0)))) is None
+    assert slot.filter.dropped == 1
+
+
+def test_playback_effects_registration(manager):
+    assert [n for _p, n, _f in manager.effects("audio")] == ["Night mode"]
+    assert [n for _p, n, _f in manager.effects("video")] == ["Black and white"]
+
+
+def test_ring_spectrum_has_a_shader(manager):
+    (factory,) = [f for _p, name, kind, f in manager.visualizers
+                  if name == "Ring spectrum (example)"]
+    assert "void main()" in factory.shader
 
 
 def test_ca_skeleton(manager):
@@ -173,3 +190,20 @@ def test_window_import_uses_plugin_importer(manager, tmp_path):
     text = MainWindow.import_files(fake, [str(path)])
     assert "1" in text
     assert [(c.name, c.url) for c in merged] == [("One", "http://example.invalid/1")]
+
+
+def test_json_guide_source(manager, tmp_path, monkeypatch):
+    import json
+    from lindvb.channels import Channel
+    mod = _module(manager, "json_guide")
+    monkeypatch.setattr(mod, "GUIDE", tmp_path / "guide.json")
+    (source,) = manager.epg_sources
+    assert source[1] == "JSON file" and source[3] == 3600
+    ch = Channel("Das Erste HD", delsys="dvb-t2", tsid=1, sid=2)
+    assert manager.fetch_epg(source, [ch]) == []           # no file yet
+    (tmp_path / "guide.json").write_text(json.dumps({"das erste hd": [
+        {"start": 100, "duration": 900, "title": "<b>Tagesschau</b>", "description": "News"}],
+        "Unknown": [{"start": 1, "duration": 1, "title": "x"}]}))
+    ((key, ev),) = manager.fetch_epg(source, [ch])
+    assert key == ch.epg_key == "1:2"
+    assert ev.title == "Tagesschau" and ev.start == 100 and ev.duration == 900

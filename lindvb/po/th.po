@@ -5869,3 +5869,28 @@ msgstr "รีโมตของการ์ดทีวี ตัวรับ U
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: เข้าถึงไม่ได้"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "เอฟเฟกต์เสียง"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "เอฟเฟกต์วิดีโอ"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "ตัวกรองสตรีม"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "ข้อผิดพลาด: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "มีผลตั้งแต่การเปลี่ยนช่องครั้งถัดไป"
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "คู่มือรายการจากปลั๊กอิน"

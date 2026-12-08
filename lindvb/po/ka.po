@@ -5896,3 +5896,28 @@ msgstr "ტელევიზიის ბარათების, USB მი�
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: მიუწვდომელია"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "აუდიო ეფექტები"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "ვიდეო ეფექტები"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "ნაკადის ფილტრები"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "შეცდომა: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "მოქმედებს შემდეგი არხის შეცვლიდან."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "დამატებების გიდები"

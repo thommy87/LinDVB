@@ -5511,3 +5511,28 @@ msgstr "TV-korttien, USB-vastaanottimien ja lircd:n kaukosäätimet sekä työp�
 #: lindvb/ui/remotesettings.py
 msgid "lircd: not reachable"
 msgstr "lircd: ei tavoitettavissa"
+
+#: lindvb/ui/window.py
+msgid "Audio Effects"
+msgstr "Ääniefektit"
+
+#: lindvb/ui/window.py
+msgid "Video Effects"
+msgstr "Videoefektit"
+
+#: lindvb/ui/dialogs.py
+msgid "Stream filters"
+msgstr "Virran suodattimet"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Error: {v0}"
+msgstr "Virhe: {v0}"
+
+#: lindvb/ui/dialogs.py
+msgid "Applies from the next channel change."
+msgstr "Tulee voimaan seuraavasta kanavanvaihdosta."
+
+#: lindvb/epgmerge.py
+msgid "Plugin guides"
+msgstr "Laajennusten ohjelmaoppaat"
