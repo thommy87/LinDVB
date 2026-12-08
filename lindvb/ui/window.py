@@ -2019,8 +2019,8 @@ class MainWindow(Gtk.ApplicationWindow):
             else:
                 self.player.stop()          # DVB-I: an HbbTV application is the service
             self.hbbtv.channel_changed(c, None)
-            from .. import hooks
-            hooks.run("channel-tuned", (c,))          # the user's scripts (DVB: via emit)
+            # plugins and the user's scripts; no capture for a stream played directly
+            self.app.plugins.emit("channel-tuned", c, None)
         else:
             if c.buffered:
                 self._probe_renditions(c)
@@ -2477,7 +2477,14 @@ class MainWindow(Gtk.ApplicationWindow):
         iptv_lists = False
         for path in paths:
             try:
-                chans = import_file(path)
+                # a plugin's importer (PluginAPI.add_importer) for its own format
+                loader = self.app.plugins.importer_for(path)
+                try:
+                    chans = loader(path) if loader else import_file(path)
+                except (OSError, ValueError):
+                    raise
+                except Exception as e:      # noqa: BLE001 - a broken plugin must not stop the import
+                    raise ValueError(f"{type(e).__name__}: {e}") from e
                 own = False
                 # LinDVB's own channel file also brings its favourites lists
                 if str(path).lower().endswith(".json"):
@@ -2485,7 +2492,7 @@ class MainWindow(Gtk.ApplicationWindow):
                     if is_lindvb_json(text):
                         own = True
                         fav_lists += parse_lindvb_json(text)[1]
-                if not own and iptvsources.is_iptv_list(chans):
+                if not own and not loader and iptvsources.is_iptv_list(chans):
                     # an M3U playlist (or another list of internet streams) is
                     # remembered like one imported in Preferences ▸ Internet, so
                     # it shows in "Your lists" and can be updated and removed

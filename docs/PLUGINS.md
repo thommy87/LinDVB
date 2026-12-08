@@ -45,13 +45,17 @@ uses:
 | --- | --- |
 | `add_importer(label, ext, loader)` | `loader(path) -> list[Channel]` for a new channel-list format |
 | `add_ca_provider(name, factory)` | `factory(settings) -> CAProvider` selectable as `ca_provider` |
-| `add_hook(event, callback)` | `startup`, `channel-tuned(channel, capture)`, `shutdown` |
+| `add_hook(event, callback)` | `startup`, `shutdown`, `channel-tuned(channel, capture)`, `playback-stopped(channel)`, `recording-started(channel, info)`, `recording-stopped(channel, info)`, `reminder(reminder)` |
 | `add_menu_action(label, callback)` | `callback(app)` from the Plugins menu |
 | `add_visualizer(name, draw=… \| element=…, choices=…)` | a radio visualisation, see below |
 | `app` / `log(msg)` | the running application, and logging |
 
-See [`plugins/examples/hello_importer.py`](../plugins/examples/hello_importer.py)
-for a working example. Plugins run inside the LinDVB process, so **only install
+**Writing a plugin:** the developer guide
+[PLUGIN_DEVELOPMENT.md](PLUGIN_DEVELOPMENT.md) describes every extension point,
+the objects plugins get, threading, testing and debugging, with working
+examples for each in [`plugins/examples/`](../plugins/examples/). What cannot be
+extended yet (stream filters, tuner hardware) and how it could be is in
+[PLUGIN_EXTENSION_CONCEPT.md](PLUGIN_EXTENSION_CONCEPT.md). Plugins run inside the LinDVB process, so **only install
 plugins you trust**. Manage them under **☰ → Plugins…**: each installed plugin has
 an on/off switch (stored as `plugins_disabled` in `settings.json`, applied at the
 next start), plugins that failed to load show the error, and plugin menu actions

@@ -97,7 +97,7 @@ Status: **Yes** = implemented in LinDVB, **Partly** = a simpler version exists,
 | Feature | LinDVB |
 |---|---|
 | CAM / CI menu for pay TV | **Yes**: CAM menu window for CI modules (EN 50221 MMI: menus, lists, PIN entry, opens by itself when the module asks); descrambling of the user's own channels via the CI module or an external softcam (DVBAPI/OSCam, libdvbcsa); see [PLUGINS.md](PLUGINS.md). No keys or card-sharing are bundled; no CI+ host authentication |
-| Plugins / add-ons | **Yes**: Python plugin system for channel-list importers, conditional-access providers, life-cycle hooks and menu entries; see [PLUGINS.md](PLUGINS.md) |
+| Plugins / add-ons | **Yes**: Python plugin system for channel-list importers, conditional-access providers, life-cycle hooks, menu entries and radio visualisations; see [PLUGINS.md](PLUGINS.md) and the developer guide [PLUGIN_DEVELOPMENT.md](PLUGIN_DEVELOPMENT.md) |
 | Remote controls and key mapping | **Partly**: keyboard shortcuts; Linux IR receivers map to keys through the kernel's rc-core, so they work as keyboards |
 | Media server client, RTSP/UPnP/web | **No** |
 | Script hooks on events | **Yes**: executable files in `~/.config/lindvb/hooks/` named after the event (`channel-tuned`, `recording-started`, `recording-stopped`, `reminder`, ...) get the details in `LINDVB_*` variables; see `lindvb/hooks.py` |
