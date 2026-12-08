@@ -800,10 +800,12 @@ class LinDVBApp(Gtk.Application):
         from .ui.favourites import FavouritesWindow
         FavouritesWindow(self, self.window).present()
 
-    def favourites_changed(self, remap=None):
+    def favourites_changed(self, remap=None, keep_list=False):
         """Save the favourites lists and show the change in the channel list.
         *remap* maps old list indexes to new ones (None: deleted) after lists
-        were moved or deleted, so the list chosen stays chosen."""
+        were moved or deleted, so the list chosen stays chosen. *keep_list*:
+        only the channels of the lists changed, the channel list keeps its
+        place (see MainWindow.favourites_changed)."""
         if remap:
             last = self.settings.get("fav_last", 0)
             if last in remap:
@@ -815,7 +817,7 @@ class LinDVBApp(Gtk.Application):
             if self.window:
                 self.window.set_status(str(e))
         if self.window:
-            self.window.favourites_changed()
+            self.window.favourites_changed(keep_list)
 
     def show_analysis(self, channel=None):
         """The channel analysis window (right click on a channel)."""

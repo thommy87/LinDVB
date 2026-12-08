@@ -191,6 +191,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self._scroll_tick = 0        # bringing the selected row into view (_scroll_to_selected)
         self._scroll_map = 0
         self._row_labels = {}
+        self._row_badges = {}        # star / lock image of each row on screen -> channel
         self._logo_paths = {}
         self._off_air = set()
         self._fstate = None
@@ -933,18 +934,25 @@ class MainWindow(Gtk.ApplicationWindow):
         self._set_row_icon(icon, c, logo)
         self._row_labels[lbl] = c
         lbl.set_text(c.name)
+        self._row_badges[extra] = c
+        self._set_row_badge(extra, c)
+
+    def _row_unbind(self, _f, li):
+        li.get_child().chan = None
+        _num, icon, lbl, extra = list(_children(li.get_child()))
+        self._row_icons.pop(icon, None)
+        self._row_labels.pop(lbl, None)
+        self._row_badges.pop(extra, None)
+
+    @staticmethod
+    def _set_row_badge(extra, c):
+        """The star of a favourite, else the lock of an encrypted channel."""
         extra.set_from_icon_name("starred-symbolic" if c.favourite else
                                  "channel-secure-symbolic" if c.encrypted else None)
         if c.favourite:
             extra.add_css_class("lv-fav")
         else:
             extra.remove_css_class("lv-fav")
-
-    def _row_unbind(self, _f, li):
-        li.get_child().chan = None
-        _num, icon, lbl, _extra = list(_children(li.get_child()))
-        self._row_icons.pop(icon, None)
-        self._row_labels.pop(lbl, None)
 
     def _set_row_icon(self, icon, c, logo):
         if logo is not None:
@@ -1211,11 +1219,14 @@ class MainWindow(Gtk.ApplicationWindow):
         finally:
             self._fstate = None
 
-    def _show_list(self):
-        """Fill, sort and filter the list again and keep the channel watched selected."""
+    def _show_list(self, keep=None):
+        """Fill, sort and filter the list again and keep the channel watched
+        (or *keep*, when it is still in the list) selected."""
         self._fill_store()
         self._apply_sort()
         self._refilter()
+        if keep is not None and self._select_in_list(keep):
+            return
         if self.current is not None:
             self._select_in_list(self.current)
 
@@ -1227,10 +1238,25 @@ class MainWindow(Gtk.ApplicationWindow):
             self.settings["fav_last"] = i
             self._show_list()
 
-    def favourites_changed(self):
-        """Favourites lists or their channels changed: list dropdown, list and stars."""
+    def favourites_changed(self, keep_list=False):
+        """Favourites lists or their channels changed: list dropdown, list and stars.
+
+        *keep_list*: only which channels are in which list changed (a star
+        set or taken away from the list). The list of all channels then
+        stays as it is, with its selection, focus and scroll position, and
+        only the stars of the rows on screen change; a favourites list shown
+        is filled again, keeping the selected channel selected."""
         self._rebuild_fav_lists()
-        self._show_list()
+        if keep_list and self.tab != "favourites" and self._list_fav is None:
+            for extra, c in self._row_badges.items():
+                self._set_row_badge(extra, c)
+            return
+        keep = None
+        if keep_list:
+            pos = self.selection.get_selected()
+            if pos < self.filtered.get_n_items():
+                keep = self.filtered.get_item(pos).data
+        self._show_list(keep)
 
     def _refilter(self):
         self._fstate = self._filter_state()
@@ -1401,7 +1427,7 @@ class MainWindow(Gtk.ApplicationWindow):
         if i is None:
             i = favs.ensure_one()
         favs.toggle(i, c)
-        self.app.favourites_changed()
+        self.app.favourites_changed(keep_list=True)
 
     def new_fav_list(self, c=None):
         """Ask for a name, make the list and put *c* into it."""
@@ -1411,7 +1437,7 @@ class MainWindow(Gtk.ApplicationWindow):
             i = self.app.favs.create(name)
             if c is not None:
                 self.app.favs.add(i, c)
-            self.app.favourites_changed()
+            self.app.favourites_changed(keep_list=True)
         ask_name(self, _("New Favourites List"), _("New list"), done)
 
     def move_favourite(self, c, step, target=None, after=None):
@@ -1428,7 +1454,7 @@ class MainWindow(Gtk.ApplicationWindow):
         else:
             moved = favs.move(i, c, step)
         if moved:
-            self.app.favourites_changed()
+            self.app.favourites_changed(keep_list=True)
 
     def _row_drag_prepare(self, _src, _x, _y, box):
         """Drag a channel of a favourites list (sorted by number = list order)."""
@@ -1916,11 +1942,13 @@ class MainWindow(Gtk.ApplicationWindow):
             self._update_steps()
 
     def _select_in_list(self, c):
+        """Select *c* and bring it into view; False when it is not in the list."""
         for i in range(self.filtered.get_n_items()):
             if self.filtered.get_item(i).data.key == c.key:
                 self.selection.set_selected(i)
                 self._scroll_to_selected()
-                return
+                return True
+        return False
 
     def _scroll_to_selected(self):
         """Bring the selected row into view, once the list is on screen with its size.
