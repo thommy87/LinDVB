@@ -3665,6 +3665,228 @@ class RayWreath(Style):
         cr.restore()
 
 
+def _smooth(e0, e1, x):
+    t = max(0.0, min(1.0, (x - e0) / (e1 - e0)))
+    return t * t * (3 - 2 * t)
+
+
+class Mandala(Style):
+    """A television interlude of the eighties: rings of ornaments grow out of
+    a dark elliptical hole in the middle and drift outwards as through a
+    kaleidoscope, each ring a different ornament (pointed leaves, pairs of
+    curling scrolls, diamonds, round lobes) repeated sixteen to twenty-four
+    times around. The rings take the colours of the rainbow on their way
+    out, orange and yellow at the hole, then green, teal, blue and violet,
+    and turn slowly, every other one the other way. The bass drives the
+    zoom: the louder it is, the faster the rings grow and new ones come out
+    of the hole, with a push and a flash of the hole's rim on every beat.
+    Every ring shines with its part of the spectrum (bass inside, treble
+    outside); the mids curl the scrolls tighter and turn the colours along
+    the rainbow, the treble makes the ornaments glow. The picture fades in
+    from black when the music starts and stands still in silence."""
+    id, label = "mandala", "Mandala (futura)"
+    font = fonts.JOST
+
+    ASPECT = 1.3                   # the hole and the rings are this much wider than high
+    CORE = 0.2                     # radius of the hole, 1: half the shorter side
+    SPACING = 1.26                 # a new ring when the last one is this much bigger
+    GROW = 1.8                     # a ring's ornaments reach this many times its inner radius
+    FAR = 3.2                      # rings beyond this are gone
+    LEAF, CURL, DIAMOND, LOBE = range(4)
+    REPEATS = (16, 18, 20, 24)
+    # the rainbow the rings go through on their way out (and round again)
+    RAINBOW = tuple(rgb(c) for c in ("#FF8A1E", "#FFD23A", "#7BDC3C", "#1FC7A6",
+                                     "#2E8FE8", "#4A55E0", "#8A3FD6", "#D2399E", "#F04E3A"))
+    HUE_PER_OCTAVE = 0.2           # orange at the hole, violet about four octaves out          # ... violet four octaves out
+    FADE_IN = 3.0                  # seconds from black
+
+    def __init__(self, seed=7):
+        self.spectrum = _Spectrum(rise=12.0, fall=2.5, blur=1)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.presence = 0.0
+        self.drift = 0.0
+        self.curl = 0.0
+        self.rng = random.Random(seed)
+        self.rings = []
+        s = self.CORE * 0.85
+        while s < self.FAR:            # the tunnel is full from the start
+            self.rings.append(self._ring(s))
+            s *= self.SPACING
+        self.rings.reverse()           # outermost first
+
+    def _ring(self, s):
+        last = self.rings[-1]["motif"] if self.rings else -1
+        motif = self.rng.choice([m for m in range(4) if m != last])
+        return {"s": s, "motif": motif, "n": self.rng.choice(self.REPEATS),
+                "turn": self.rng.uniform(0, TAU), "spin": self.rng.choice((-1, 1)) * self.rng.uniform(0.6, 1.0)}
+
+    def unit(self, w, h):
+        return min(w, h) * 0.5
+
+    def params(self, f):
+        """Advance the state; returns (rings, core). rings, outermost first,
+        as dicts: s (inner radius, 1: half the shorter side, before the
+        aspect), n (repeats), motif, turn, colour, bright (with opacity),
+        curl (0..1), glow. core: (radius, rim colour, rim brightness)."""
+        self.spectrum.update(f)
+        _ease(self.energy, f, 5)
+        bass, mid, treble = self.energy
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 8)
+        level = (bass + mid + treble) / 3
+        if not f.silent:
+            self.presence = min(1.0, self.presence + f.dt / self.FADE_IN)
+            pace = 1.0
+        else:
+            pace = 0.0
+        dt = f.dt * pace
+        self.curl += (mid - self.curl) * min(1.0, f.dt * 3)
+        self.drift += dt * (0.003 + 0.02 * mid)
+        rate = 0.10 + 0.55 * bass + 0.6 * self.pulse          # the zoom: growth per second (log of the radius)
+        grow = math.exp(dt * rate)
+        for ring in self.rings:
+            ring["s"] *= grow
+            ring["turn"] += dt * ring["spin"] * (0.04 + 0.12 * mid) * (1 if ring["n"] % 4 else -1)
+        self.rings = [r for r in self.rings if r["s"] < self.FAR]
+        birth = self.CORE * 0.85
+        while not self.rings or self.rings[-1]["s"] >= birth * self.SPACING:
+            newest = self.rings[-1]["s"] if self.rings else birth * self.SPACING
+            self.rings.append(self._ring(newest / self.SPACING))
+        span = math.log(self.FAR / birth)
+        out = []
+        for ring in self.rings:
+            s = ring["s"]
+            octaves = math.log2(max(s, 1e-3) / birth)
+            p = math.log(max(s, 1e-3) / birth) / span
+            v = min(1.0, self.spectrum.at(p) * 1.3)
+            # the outermost fade into the dark
+            fade = 1.0 - _smooth(1.4, self.FAR, s)
+            colour = _mix(self.rainbow(self.HUE_PER_OCTAVE * octaves + self.drift), (1, 1, 1), 0.12 * treble)
+            out.append({"s": s, "n": ring["n"], "motif": ring["motif"], "turn": ring["turn"],
+                        "colour": colour,
+                        "bright": self.presence * fade * (0.5 + 0.55 * v + 0.15 * self.pulse),
+                        "curl": min(1.0, 0.3 * v + self.curl),
+                        "glow": 0.25 + 0.9 * treble + 0.3 * self.pulse})
+        core = self.CORE * (1.0 + 0.08 * bass + 0.07 * self.pulse)
+        rim = _mix(self.rainbow(self.drift), (1, 0.95, 0.8), 0.35)
+        return out, (core, rim, self.presence * (0.35 + 0.4 * level + 0.8 * self.pulse))
+
+    @classmethod
+    def rainbow(cls, t):
+        """Colour at ``t`` along the rainbow, 1 is once round."""
+        n = len(cls.RAINBOW)
+        x = (t % 1.0) * n
+        i = int(x)
+        return _mix(cls.RAINBOW[i % n], cls.RAINBOW[(i + 1) % n], x - i)
+
+    # -- the ornaments, in a ring's own log-polar cell: X across (radians),
+    #    V outwards (log of the radius over the inner radius) -----------------
+    @classmethod
+    def cell(cls, ring):
+        return TAU / ring["n"], math.log(cls.GROW)
+
+    @classmethod
+    def curl_spiral(cls, cw, ln, curl):
+        """Centre, outer radius, b (radius per radian), length (radians) and
+        turn of the right scroll of a pair; it ends pointing down at the
+        middle of the cell."""
+        cx, cy = 0.25 * cw, 0.6 * ln
+        r = min(0.2 * cw, 0.3 * ln) * (0.85 + 0.3 * curl)
+        length = 2 * math.pi * (1.0 + 1.1 * curl) + 1.2
+        end = 1.5 * math.pi - 0.45                 # the outer end points down towards the stem
+        return cx, cy, r, r / length, length, end - length
+
+    @classmethod
+    def outlines(cls, ring):
+        """The ornament of one cell as (points, filled, line width) in cell
+        coordinates."""
+        cw, ln = cls.cell(ring)
+        m = ring["motif"]
+        shapes = []
+        if m == cls.LEAF:
+            k = 16
+            right = [(0.42 * cw * math.sin(math.pi * t / k) ** 0.7, ln * t / k) for t in range(k + 1)]
+            shapes.append((right + [(-x, y) for x, y in reversed(right)], True, 0))
+            dot = [(cw / 2 + 0.09 * cw * math.cos(a * TAU / 8), 0.82 * ln + 0.16 * ln * math.sin(a * TAU / 8))
+                   for a in range(8)]
+            shapes.append(([(cw / 2 + (x - cw / 2) * 1.0, y) for x, y in dot], True, 0))
+        elif m == cls.CURL:
+            cx, cy, r, b, length, rot = cls.curl_spiral(cw, ln, ring["curl"])
+            pts = [(cx + b * a * math.cos(a + rot), cy + b * a * math.sin(a + rot))
+                   for a in (0.4 + (length - 0.4) * i / 40 for i in range(41))]
+            pts.append((0.0, 0.02 * ln))
+            shapes.append((pts, False, 0.32 * r))
+            shapes.append(([(-x, y) for x, y in pts], False, 0.32 * r))
+        elif m == cls.DIAMOND:
+            corners = ((0, 0.04 * ln), (0.36 * cw, 0.5 * ln), (0, 0.96 * ln), (-0.36 * cw, 0.5 * ln))
+            pts = []
+            for (x0, y0), (x1, y1) in zip(corners, corners[1:] + corners[:1]):
+                pts += [(x0 + (x1 - x0) * t / 6, y0 + (y1 - y0) * t / 6) for t in range(6)]
+            shapes.append((pts, True, 0))
+            for side in (-1, 1):
+                shapes.append(([(side * cw / 2 + 0.08 * cw * math.cos(a * TAU / 8),
+                                 0.3 * ln + 0.1 * ln * math.sin(a * TAU / 8)) for a in range(8)], True, 0))
+        else:
+            shapes.append(([(0.47 * cw * math.cos(a * TAU / 24), 0.5 * ln + 0.47 * ln * math.sin(a * TAU / 24))
+                            for a in range(24)], True, 0))
+        return shapes
+
+    def draw(self, cr, w, h, f):
+        rings, (core, rim, rim_bright) = self.params(f)
+        cx, cy = w / 2, h / 2
+        u = self.unit(w, h)
+        cr.set_source_rgb(0, 0, 0)
+        cr.paint()
+        cr.save()
+        cr.translate(cx, cy)
+        cr.scale(u * self.ASPECT, u)
+        cr.set_line_cap(cairo.LINE_CAP_ROUND)
+        cr.set_line_join(cairo.LINE_JOIN_ROUND)
+        for ring in rings:
+            if ring["bright"] <= 0.01:
+                continue
+            cw, ln = self.cell(ring)
+            s, turn = ring["s"], ring["turn"]
+            shapes = self.outlines(ring)
+            colour, alpha = ring["colour"], min(1.0, ring["bright"])
+            for i in range(ring["n"]):
+                a0 = turn + (i + 0.5) * cw
+                for pts, filled, lw in shapes:
+                    for j, (x, y) in enumerate(pts):
+                        rr = s * math.exp(y)
+                        (cr.line_to if j else cr.move_to)(math.cos(a0 + x) * rr, math.sin(a0 + x) * rr)
+                    if filled:
+                        cr.close_path()
+                        cr.set_source_rgba(*colour, 0.85 * alpha)
+                        cr.fill()
+                    else:
+                        cr.set_line_width(lw * s * 1.3)
+                        cr.set_source_rgba(*colour, 0.85 * alpha)
+                        cr.stroke()
+            if ring["motif"] == self.LOBE:          # the lobes' dark eyes
+                for i in range(ring["n"]):
+                    a0 = turn + (i + 0.5) * cw
+                    for j in range(16):
+                        a = j * TAU / 16
+                        rr = s * math.exp(0.5 * ln + 0.22 * ln * math.sin(a))
+                        x = a0 + 0.2 * cw * math.cos(a)
+                        (cr.line_to if j else cr.move_to)(math.cos(x) * rr, math.sin(x) * rr)
+                    cr.close_path()
+                    cr.set_source_rgba(0, 0, 0, 0.55 * alpha)
+                    cr.fill()
+        # the hole: dark, with a warm rim that flashes on the beat
+        g = cairo.RadialGradient(0, 0, core * 0.6, 0, 0, core * 1.35)
+        g.add_color_stop_rgba(0.0, 0, 0, 0, 1.0)
+        g.add_color_stop_rgba(0.5, 0, 0, 0, 1.0)
+        g.add_color_stop_rgba(0.62, *rim, min(1.0, 0.9 * rim_bright))
+        g.add_color_stop_rgba(1.0, *rim, 0.0)
+        cr.arc(0, 0, core * 1.35, 0, TAU)
+        cr.set_source(g)
+        cr.fill()
+        cr.restore()
+        footer(cr, w, h, f.caption, family=self.font)
+
+
 class GoomHD(Style):
     """GOOM 2k4 at the screen's own resolution.
 
@@ -3756,7 +3978,7 @@ class GoomHD(Style):
 
 STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Spirograph, Supernova, OccasusSolis, AuroraBorealis,
           OpArt, RadioTower, StationClock, WorldClock, StripeFan, Resonance,
-          Kaleidoscope, TileFlight, Wave, RayWreath, GoomHD,
+          Kaleidoscope, TileFlight, Wave, RayWreath, Mandala, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 

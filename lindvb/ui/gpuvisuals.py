@@ -1465,6 +1465,106 @@ void main() {
 }
 """
 
+# --- Mandala: rings of ornaments in log-polar cells around a dark hole -------------------
+MANDALA = PRELUDE + """
+uniform vec4 u_geo;          // centre x, y, unit (pixels), aspect
+uniform vec4 u_core;         // radius, rim brightness, grow (log), fade (presence)
+uniform vec3 u_rim;
+uniform int u_rings;
+uniform vec4 u_ra[24];       // inner radius, repeats, motif, turn
+uniform vec4 u_rb[24];       // brightness, curl, glow, -
+uniform vec3 u_rcol[24];
+const float TAU = 6.2831853;
+const float PI = 3.1415927;
+float leaf(vec2 p, float cw, float ln) {
+    float t = clamp(p.y / ln, 0.0, 1.0);
+    float d = abs(p.x) - 0.42 * cw * pow(sin(PI * t), 0.7);
+    d = max(d, max(-p.y, p.y - ln));
+    // the small dots between the leaves
+    vec2 q = vec2((abs(p.x) - cw * 0.5) / (0.09 * cw), (p.y - 0.82 * ln) / (0.16 * ln));
+    return min(d, (length(q) - 1.0) * 0.09 * cw);
+}
+float seg(vec2 p, vec2 a, vec2 b) {
+    vec2 pa = p - a, ba = b - a;
+    return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0));
+}
+float scroll(vec2 p, float cw, float ln, float curl) {
+    // a pair of curling scrolls on a common stem (mirrored across the cell)
+    vec2 c = vec2(0.25 * cw, 0.6 * ln);
+    float r = min(0.2 * cw, 0.3 * ln) * (0.85 + 0.3 * curl);
+    float len = TAU * (1.0 + 1.1 * curl) + 1.2;
+    float rot = 1.5 * PI - 0.45 - len;
+    float b = r / len;
+    float lw = 0.16 * r * 1.3;
+    vec2 q = vec2(abs(p.x), p.y) - c;
+    float rr = length(q);
+    float th = mod(atan(q.y, q.x) - rot, TAU);
+    float k = clamp(floor((rr / b - th) / TAU + 0.5), 0.0, floor((len - th) / TAU));
+    float a = clamp(th + TAU * k, 0.4, len);
+    vec2 sp = c + b * a * vec2(cos(a + rot), sin(a + rot));
+    float d = length(vec2(abs(p.x), p.y) - sp);
+    // the neighbouring turn inside, in case it is closer
+    float a2 = clamp(th + TAU * (k - 1.0), 0.4, len);
+    d = min(d, length(vec2(abs(p.x), p.y) - (c + b * a2 * vec2(cos(a2 + rot), sin(a2 + rot)))));
+    vec2 tip = c + b * len * vec2(cos(len + rot), sin(len + rot));
+    d = min(d, seg(vec2(abs(p.x), p.y), tip, vec2(0.0, 0.02 * ln)));
+    return d - lw;
+}
+float diamond(vec2 p, float cw, float ln) {
+    float d = (abs(p.x) / (0.36 * cw) + abs(p.y - 0.5 * ln) / (0.46 * ln) - 1.0) * 0.3 * cw;
+    vec2 q = vec2((abs(p.x) - 0.5 * cw) / (0.08 * cw), (p.y - 0.3 * ln) / (0.1 * ln));
+    return min(d, (length(q) - 1.0) * 0.08 * cw);
+}
+float lobe(vec2 p, float cw, float ln) {
+    vec2 q = vec2(p.x / (0.47 * cw), (p.y - 0.5 * ln) / (0.47 * ln));
+    return (length(q) - 1.0) * 0.47 * min(cw, ln);
+}
+void main() {
+    vec2 px = v_uv * u_res;
+    vec2 q = (px - u_geo.xy) / u_geo.z;
+    q.x /= u_geo.w;
+    float rho = max(length(q), 1e-4);
+    float lr = log(rho);
+    float ang = atan(q.y, q.x);
+    float ln = u_core.z;
+    vec3 col = vec3(0.0);
+    vec3 glow = vec3(0.0);
+    for (int k = 0; k < 24; k++) {
+        if (k >= u_rings) break;
+        vec4 ra = u_ra[k], rb = u_rb[k];
+        float v = lr - log(ra.x);
+        if (v < -0.25 * ln || v > 1.25 * ln || rb.x <= 0.005) continue;
+        float cw = TAU / ra.y;
+        float x = mod(ang - ra.w, cw) - 0.5 * cw;
+        vec2 p = vec2(x, v);
+        int m = int(ra.z + 0.5);
+        float d = m == 0 ? leaf(p, cw, ln) : m == 1 ? scroll(p, cw, ln, rb.y)
+                : m == 2 ? diamond(p, cw, ln) : lobe(p, cw, ln);
+        float fw = max(fwidth(d), 1e-5);
+        float cov = clamp(0.5 - d / fw, 0.0, 1.0);
+        float inside = clamp(-d / (0.12 * cw), 0.0, 1.0);
+        vec3 c = u_rcol[k];
+        // airbrushed: deeper colour at the edges, lighter inside and towards the tip
+        vec3 fill = c * (0.55 + 0.55 * inside) + vec3(0.18) * inside * (0.3 + 0.7 * v / ln) * rb.z;
+        if (m == 3) {   // the lobes' dark eyes
+            vec2 e = vec2(p.x / (0.2 * cw), (p.y - 0.5 * ln) / (0.22 * ln));
+            fill *= mix(0.4, 1.0, clamp((length(e) - 1.0) * 4.0 + 0.5, 0.0, 1.0));
+        }
+        float a = min(1.0, rb.x) * 0.85;
+        col = mix(col, fill, cov * a);
+        glow += c * exp(-max(d, 0.0) / (0.1 * cw)) * rb.z * rb.x * 0.18;
+    }
+    col += glow;
+    // the hole: dark, with a warm rim that flashes on the beat
+    float cr = u_core.x;
+    float t = rho / cr;
+    float rim = exp(-pow((t - 1.05) / 0.12, 2.0)) * u_core.y;
+    col = mix(vec3(0.0), col, smoothstep(0.95, 1.08, t));
+    col += u_rim * rim * 0.9;
+    fragColor = vec4(min(col, vec3(1.0)) + dither(), 1.0);
+}
+"""
+
 # --- Tile flight: tiles as instanced quads with a glow around them -----------------------
 QUAD_VERTEX = """
 in vec2 a_corner;
@@ -2706,6 +2806,26 @@ class RayWreathRenderer(Renderer):
             ctx.blend(None)
 
 
+class MandalaRenderer(Renderer):
+    """The rings of ornaments, their glow and the hole in one shader."""
+
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        rings, (core, rim, rim_bright) = st.params(f)
+        rings = rings[-24:]                 # the innermost, should there ever be more
+        prog = ctx.program("mandala", MANDALA).use()
+        prog.set("u_geo", w / 2, h / 2, st.unit(w, h), st.ASPECT)
+        prog.set("u_core", core, rim_bright, math.log(st.GROW), st.presence)
+        prog.set("u_rim", *rim)
+        prog.set_int("u_rings", len(rings))
+        prog.set_array("u_ra", [v for r in rings for v in (r["s"], r["n"], r["motif"], r["turn"])], 4)
+        prog.set_array("u_rb", [v for r in rings for v in (r["bright"], r["curl"], r["glow"], 0.0)], 4)
+        prog.set_array("u_rcol", [c for r in rings for c in r["colour"]], 3)
+        ctx.fullscreen(prog)
+        ctx.footer(f.caption, self.style.font)
+
+
 RENDERERS = {
     visuals.Blank: BlankRenderer,
     visuals.GlowWaves: GlowRenderer,
@@ -2729,6 +2849,7 @@ RENDERERS = {
     visuals.TileFlight: TilesRenderer,
     visuals.Wave: WaveRenderer,
     visuals.RayWreath: RayWreathRenderer,
+    visuals.Mandala: MandalaRenderer,
     visuals.GoomHD: GoomRenderer,
 }
 
