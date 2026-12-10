@@ -23,7 +23,7 @@ WIDTH = 160
 
 
 def thumb_path(path, mtime):
-    h = hashlib.sha1(f"{Path(path).resolve()}:{int(mtime)}".encode()).hexdigest()
+    h = hashlib.sha1(f"{Path(path).resolve()}:{int(mtime)}".encode(), usedforsecurity=False).hexdigest()
     return THUMB_DIR / f"{h}.png"
 
 

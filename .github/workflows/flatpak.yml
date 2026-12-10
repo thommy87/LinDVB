@@ -17,7 +17,7 @@ on:
         default: ""
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   flatpak:
@@ -42,7 +42,7 @@ jobs:
           done
           flatpak list --runtime --columns=application,branch,installation
 
-      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6.8
         with:
           bundle: LinDVB.flatpak
           manifest-path: flatpak/io.github.thommy87.LinDVB.yml
@@ -62,6 +62,8 @@ jobs:
   # "lindvb --self-check" run in it (GTK, GStreamer elements, H.264 playback, proxy, HTTPS HLS, HbbTV).
   # Only a bundle that passes goes into the release.
   test:
+    permissions:
+      contents: write
     needs: flatpak
     runs-on: ubuntu-24.04
     steps:
@@ -102,6 +104,8 @@ jobs:
           echo "Uploaded $f as $name"
 
   release:
+    permissions:
+      contents: write
     needs: test
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04

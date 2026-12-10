@@ -204,7 +204,7 @@ def lookup_cover(artist, title, cache_dir=None):
     Results (also misses) are kept in ``cache_dir``."""
     if not artist or not title:
         return None
-    key = hashlib.sha1(f"{_simple(artist)}|{_simple(title)}".encode()).hexdigest()
+    key = hashlib.sha1(f"{_simple(artist)}|{_simple(title)}".encode(), usedforsecurity=False).hexdigest()
     meta_file = img_file = None
     if cache_dir:
         cache_dir = Path(cache_dir)

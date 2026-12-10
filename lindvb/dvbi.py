@@ -1155,7 +1155,7 @@ def logo_file(folder, url):
         ext = "." + url[5:].split(";", 1)[0].split("/")[-1].replace("jpeg", "jpg").replace("svg+xml", "svg")
     if ext not in (".png", ".jpg", ".jpeg", ".svg", ".webp", ".gif"):
         ext = ".png"
-    return os.path.join(folder, hashlib.sha1(url.encode()).hexdigest()[:20] + ext)
+    return os.path.join(folder, hashlib.sha1(url.encode(), usedforsecurity=False).hexdigest()[:20] + ext)
 
 
 def download_logos(channels, folder, fetcher=fetch, max_age=7 * 24 * 3600):

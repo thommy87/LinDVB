@@ -192,7 +192,7 @@ def _hash(algorithm):
     if algo.endswith("-SESS"):
         algo = algo[:-5]
     if algo == "MD5":
-        return lambda s: hashlib.md5(s.encode()).hexdigest()
+        return lambda s: hashlib.md5(s.encode(), usedforsecurity=False).hexdigest()
     if algo == "SHA-256":
         return lambda s: hashlib.sha256(s.encode()).hexdigest()
     if algo == "SHA-512-256":

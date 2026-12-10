@@ -35,7 +35,7 @@ def thumb_name(src):
     except OSError:
         return None
     sig = f"{VERSION}|{SIZE}|{os.path.abspath(src)}|{st.st_mtime_ns}|{st.st_size}"
-    return hashlib.sha1(sig.encode("utf-8", "surrogateescape")).hexdigest() + ".png"
+    return hashlib.sha1(sig.encode("utf-8", "surrogateescape"), usedforsecurity=False).hexdigest() + ".png"
 
 
 def make_thumb(src, folder):
