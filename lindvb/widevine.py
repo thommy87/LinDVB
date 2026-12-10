@@ -271,7 +271,7 @@ def download(progress=None, timeout=DOWNLOAD_TIMEOUT, root=None):
                 (tmp / extra).write_bytes(zf.read(extra))
     except zipfile.BadZipFile:
         raise WidevineError(_("The download is not a Widevine component."))
-    os.chmod(tmp / CDM_FILE, 0o755)
+    os.chmod(tmp / CDM_FILE, 0o700)   # only the user loads it
     shutil.rmtree(dest, ignore_errors=True)
     tmp.rename(dest)
     # older downloads go
