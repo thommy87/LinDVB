@@ -1475,7 +1475,7 @@ uniform vec3 u_rim;
 uniform vec3 u_tiles;        // tile height, padding, atlas height (texels)
 uniform int u_rings;
 uniform vec4 u_ra[24];       // inner radius, repeats, tile, turn
-uniform vec4 u_rb[24];       // brightness, light, opacity, -
+uniform vec4 u_rb[24];       // brightness, light, opacity, fill
 uniform vec3 u_rcol[24];
 const float TAU = 6.2831853;
 vec3 tone(vec3 c, float t) {
@@ -1498,6 +1498,9 @@ void main() {
         if (k >= u_rings) break;
         vec4 ra = u_ra[k], rb = u_rb[k];
         float v = (lr - log(ra.x)) / ln;
+        // the ring's colour thinly inside it, over the rings beneath
+        float inside = clamp(0.5 - v * ln / max(length(dlr), 1e-6), 0.0, 1.0);
+        col = mix(col, min(u_rcol[k] * rb.x, vec3(1.0)), rb.w * inside);
         if (v < 0.0 || v > 1.0 || rb.x <= 0.005 || rb.z <= 0.003) continue;
         float x = (ang - ra.w) * ra.y / TAU;                 // in cells, the texture repeats
         float y = (ra.z * (u_tiles.x + u_tiles.y) + 0.5 * u_tiles.y + v * u_tiles.x) / u_tiles.z;
@@ -2821,7 +2824,7 @@ class MandalaRenderer(Renderer):
         prog.set("u_tiles", self.TILE_H, self.PAD, self.atlas_height)
         prog.set_int("u_rings", len(rings))
         prog.set_array("u_ra", [v for r in rings for v in (r["s"], r["n"], self.tiles[r["name"]], r["turn"])], 4)
-        prog.set_array("u_rb", [v for r in rings for v in (r["bright"], r["light"], r["opacity"], 0.0)], 4)
+        prog.set_array("u_rb", [v for r in rings for v in (r["bright"], r["light"], r["opacity"], r["fill"])], 4)
         prog.set_array("u_rcol", [c for r in rings for c in r["colour"]], 3)
         ctx.fullscreen(prog)
         ctx.footer(f.caption, self.style.font)

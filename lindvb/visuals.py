@@ -3803,7 +3803,8 @@ class Mandala(Style):
     GROW = 1.8                     # a ring's ornaments reach this many times its inner radius
     FAR = 3.6                      # rings beyond this are gone
     RATE = 0.28                    # the steady zoom: growth of the log of the radius per second
-    ALPHA = 0.88                   # the rings are a little transparent
+    ALPHA = 0.75                   # the ornaments are transparent, the rings beneath shine through
+    FILL = 0.32                    # every ring fills its inside thinly with its colour, as in the original
     FADE_IN, FADE_OUT = 1.0, 2.5   # seconds a new ring takes to appear, the rings to go when the sound stops
     ORNAMENTS = _ornaments()
     # the rings as they come out, ornament and colour, after the original:
@@ -3847,7 +3848,8 @@ class Mandala(Style):
         as dicts: s (inner radius, 1: half the shorter side, before the
         aspect), name and n (repeats) of the ornament, turn, colour, bright
         (with the fade at the edge), light (how much the bright parts are
-        lightened), opacity (with the fade in and out).
+        lightened), opacity (with the fade in and out) and fill (opacity
+        of the ring's colour inside it, over the rings beneath).
         core: (radius, rim colour, rim brightness)."""
         self.spectrum.update(f)
         _ease(self.energy, f, 4)
@@ -3882,7 +3884,8 @@ class Mandala(Style):
             out.append({"s": s, "name": ring["name"], "n": ring["n"], "turn": ring["turn"],
                         "colour": ring["colour"], "light": 0.25 * bass + 0.25 * self.pulse + 0.1 * treble,
                         "bright": fade * (0.9 + 0.15 * v + 0.1 * bass),
-                        "opacity": self.ALPHA * ring["shown"] * ring["shown"] * (3 - 2 * ring["shown"])})
+                        "opacity": self.ALPHA * _smooth(0, 1, ring["shown"]),
+                        "fill": self.FILL * _smooth(0, 1, ring["shown"])})
         newest = self.rings[-1]["colour"] if self.rings else self.SEQUENCE[0][1]
         rim = _mix(newest, (0.95, 0.25, 0.15), 0.5)
         return out, (self.CORE, rim, 0.5 + 0.2 * mid + 0.6 * self.pulse)
@@ -3908,6 +3911,10 @@ class Mandala(Style):
             cw, height = TAU / n, self.depth(n)
             s, turn = ring["s"], ring["turn"]
             step = 1 if s * cw * u > 40 else 2 if s * cw * u > 12 else 4      # fewer points for tiny cells
+            # the ring's colour thinly inside it, over the rings beneath
+            cr.arc(0, 0, s, 0, TAU)
+            cr.set_source_rgba(*(min(1.0, x * ring["bright"]) for x in ring["colour"]), ring["fill"])
+            cr.fill()
             cr.push_group()
             for outline, t in self.ORNAMENTS[ring["name"]][1]:
                 c = tone_colour(ring["colour"], min(1.0, t + ring["light"] * t))
