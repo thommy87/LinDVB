@@ -25,7 +25,8 @@ ARRAY_BUFFER, STREAM_DRAW, STATIC_DRAW = 0x8892, 0x88E0, 0x88E4
 TEXTURE_2D, TEXTURE0 = 0x0DE1, 0x84C0
 TEXTURE_MIN_FILTER, TEXTURE_MAG_FILTER = 0x2801, 0x2800
 TEXTURE_WRAP_S, TEXTURE_WRAP_T = 0x2802, 0x2803
-NEAREST, LINEAR, CLAMP_TO_EDGE = 0x2600, 0x2601, 0x812F
+NEAREST, LINEAR, CLAMP_TO_EDGE, REPEAT = 0x2600, 0x2601, 0x812F, 0x2901
+LINEAR_MIPMAP_LINEAR = 0x2703
 RGBA, RGBA8, RED, R32F = 0x1908, 0x8058, 0x1903, 0x822E
 RGBA16F, HALF_FLOAT = 0x881A, 0x140B
 FUNC_ADD, MAX = 0x8006, 0x8008
@@ -86,6 +87,7 @@ _FUNCS = {
     "glActiveTexture": (None, (_u,)),
     "glTexImage2D": (None, (_u, _i, _i, _i, _i, _i, _u, _u, _p)),
     "glTexParameteri": (None, (_u, _u, _i)),
+    "glGenerateMipmap": (None, (_u,)),
     "glDeleteTextures": (None, (_i, ctypes.POINTER(_u))),
     "glPixelStorei": (None, (_u, _i)),
     "glGenFramebuffers": (None, (_i, ctypes.POINTER(_u))),
