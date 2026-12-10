@@ -105,6 +105,10 @@ modules:
     build-commands:
       - mkdir -p ${FLATPAK_DEST}/share/lindvb
       - cp -r lindvb ${FLATPAK_DEST}/share/lindvb/
+      # the Widevine decryptor (native/widevine); Google's Widevine module is
+      # downloaded by LinDVB on request into the app's data, never shipped
+      - rm -f ${FLATPAK_DEST}/share/lindvb/lindvb/native/*.so
+      - packaging/build-widevine.sh ${FLATPAK_DEST}/share/lindvb/lindvb/native _widevine-build
       # the bundle of a GitHub release: the update check compares it with the
       # releases (packaging/flathub-manifest.sh writes "flathub" instead)
       - printf '{"package":"flatpak","channel":"release"}\n' > ${FLATPAK_DEST}/share/lindvb/lindvb/_build.json

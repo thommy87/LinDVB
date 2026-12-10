@@ -13,6 +13,14 @@ listed here with their licences. Thank you to all of their authors.
 | `lindvb/freesat_tables.py` | The Freesat Huffman tables from the VDR EEPG plugin (`eepg.h`), from the Freesat patch by dom | GPL-2.0-or-later |
 | `lindvb/goom.py`, the "Goom HD" shaders in `lindvb/ui/gpuvisuals.py` | A port of GOOM 2k4 as shipped in [gst-plugins-good](https://gstreamer.freedesktop.org) (`gst/goom`), Copyright (C) 2000-2004 Jean-Christophe Hoelt and the GOOM authors | LGPL-2.1-or-later, used here under GPL-2.0-or-later as LGPL section 3 allows |
 | `lindvb/vendor/dash.mediaplayer.min.js` | [dash.js](https://github.com/Dash-Industry-Forum/dash.js) 4.7.4, Copyright (c) 2015 Dash Industry Forum, with es6-promise, buffer, ieee754, codem-isoboxer and fromcodepoint inside | BSD-3-Clause ([licence](lindvb/vendor/dash.js-LICENSE.md)); the bundled parts MIT and BSD-3-Clause ([notices](lindvb/vendor/dash.mediaplayer.min.js.LICENSE.txt)) |
+| `native/widevine/cdm_api.h` (the Widevine decryptor's CDM interface) | The declarations follow `media/cdm/api/content_decryption_module.h` of [Chromium](https://www.chromium.org), Copyright 2012 The Chromium Authors | BSD-3-Clause ([licence](native/widevine/LICENSE.chromium)) |
+
+The Widevine Content Decryption Module (`libwidevinecdm.so`, Google LLC,
+proprietary) is not contained in LinDVB and not shipped with it: LinDVB loads
+the copy of an installed Chrome or Firefox, or the one it downloads from
+Google on request (see [native/widevine/README.md](native/widevine/README.md)
+for the additional permission that allows this). "Widevine" is a trademark
+of Google LLC.
 
 Everything else is LinDVB's own code, written from the public standards
 (ETSI EN 300 468, TS 102 796 HbbTV, OIPF DAE, TS 102 809, TS 103 770 DVB-I,

@@ -31,6 +31,10 @@ for mod in gi cairo; do
     done
 done
 cp -r "$SRC/lindvb" "$SITE/"
+# the Widevine decryptor (native/widevine), into lindvb/native where LinDVB
+# loads it from; Google's Widevine module itself is never part of the package
+rm -f "$SITE/lindvb/native/"*.so
+"$SRC/packaging/build-widevine.sh" "$SITE/lindvb/native" "$SRC/build/widevine-appimage" >/dev/null
 # Which package this is, for the update check (lindvb/updatecheck.py): a
 # release when it is built for the tag of the version (RELEASE_TAG, set by
 # the Release workflow, whose draft has no tag yet) or the commit carries

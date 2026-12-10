@@ -112,6 +112,10 @@ class Channel:
     catchup: str = ""                # "", "default", "append", "shift", "flussonic", "xc"
     catchup_days: int = 0
     catchup_source: str = ""         # the address template ("default" / "append")
+    # Widevine (lindvb.widevine): the licence server, in Kodi's license_key
+    # form "URL|headers|body|answer"; "" if the stream is clear or its
+    # manifest names the server
+    drm_license: str = ""
     # IPTV: the other imported lists (their names) that have the same stream;
     # the channel is kept once, in the group ``root`` of the first of them
     # (lindvb.iptvsources), and the list filter shows it under each
@@ -397,7 +401,9 @@ class ChannelDB:
                 fav, name, num = old.favourite, old.name, old.number
                 xid, xman, spi = old.xmltv_id, old.xmltv_manual, old.spi_id
                 seen, stype, also = old.seen_video, old.service_type, old.also_in
+                drm = old.drm_license
                 old.__dict__.update(asdict(c))
+                old.drm_license = c.drm_license or drm     # one set by hand stays
                 old.also_in = c.also_in or also       # the other IPTV lists it is in
                 old.favourite, old.number = fav, num
                 # what was seen while watching stays, unless the service
@@ -717,11 +723,41 @@ def is_m3u(text, name=""):
     return head.startswith("#EXTM3U") or head.startswith("#EXTINF")
 
 
+def kodi_drm_license(props):
+    """The Widevine licence spec (lindvb.widevine) from Kodi's
+    ``#KODIPROP:inputstream.adaptive.*`` lines of an M3U entry, or ''."""
+    key_system = props.get("inputstream.adaptive.license_type", "").strip().lower()
+    legacy = props.get("inputstream.adaptive.drm_legacy", "").strip()
+    if legacy:
+        system, _sep, rest = legacy.partition("|")
+        if "widevine" in system.lower() and rest:
+            return rest
+    drm = props.get("inputstream.adaptive.drm", "").strip()
+    if drm.startswith("{"):
+        try:
+            entry = json.loads(drm).get("com.widevine.alpha") or {}
+            lic = entry.get("license") or {}
+            url = lic.get("server_url", "")
+            if url:
+                return "|".join((url, lic.get("req_headers", ""), "", "")).rstrip("|")
+        except (ValueError, AttributeError):
+            pass
+    key = props.get("inputstream.adaptive.license_key", "").strip()
+    if key and (not key_system or "widevine" in key_system) and \
+            key.lower().startswith(("http://", "https://")):
+        return key
+    return ""
+
+
 def parse_m3u(text, root="IPTV"):
     from .catchup import kind_from_attrs
-    out, info, group = [], {}, ""
+    out, info, group, props = [], {}, "", {}
     for line in text.splitlines():
         line = line.strip().lstrip("\ufeff")
+        if line.upper().startswith("#KODIPROP:"):
+            k, _sep, v = line[10:].partition("=")
+            props[k.strip().lower()] = v.strip()
+            continue
         if line.upper().startswith("#EXTINF"):
             attrs, title = _extinf(line)
             info = {"name": title or attrs.get("tvg-name", "").strip(),
@@ -744,7 +780,8 @@ def parse_m3u(text, root="IPTV"):
                                logo_url=info.get("logo_url", "")))
             kind, days, source = info.get("catchup") or ("", 0, "")
             out[-1].catchup, out[-1].catchup_days, out[-1].catchup_source = kind, days, source
-            info, group = {}, ""
+            out[-1].drm_license = kodi_drm_license(props)
+            info, group, props = {}, "", {}
     return out
 
 
@@ -765,6 +802,9 @@ def write_m3u(channels):
                 if c.catchup_source:
                     attrs += f'catchup-source="{c.catchup_source}" '
             lines.append(f'#EXTINF:-1 {attrs}group-title="{c.category}",{c.name}')
+            if c.drm_license:
+                lines.append("#KODIPROP:inputstream.adaptive.license_type=com.widevine.alpha")
+                lines.append(f"#KODIPROP:inputstream.adaptive.license_key={c.drm_license}")
             lines.append(c.url)
     return "\n".join(lines) + "\n"
 

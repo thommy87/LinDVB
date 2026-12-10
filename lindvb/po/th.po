@@ -6276,3 +6276,127 @@ msgstr "จูนเนอร์"
 #: lindvb/ui/spectrum.py
 msgid "No tuner"
 msgstr "ไม่มีจูนเนอร์"
+
+#: lindvb/widevine.py
+msgid "system package"
+msgstr "แพ็กเกจของระบบ"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor ({m})."
+msgstr "Google ไม่มีโมดูล Widevine สำหรับโปรเซสเซอร์นี้ ({m})"
+
+#: lindvb/widevine.py
+msgid "Google's update server sent no Widevine module ({s})."
+msgstr "เซิร์ฟเวอร์อัปเดตของ Google ไม่ได้ส่งโมดูล Widevine มา ({s})"
+
+#: lindvb/widevine.py
+msgid "The download is too large."
+msgstr "ไฟล์ดาวน์โหลดใหญ่เกินไป"
+
+#: lindvb/widevine.py
+msgid "No download address worked."
+msgstr "ไม่มีที่อยู่ดาวน์โหลดใดใช้งานได้"
+
+#: lindvb/widevine.py
+msgid "The downloaded file is damaged (checksum mismatch)."
+msgstr "ไฟล์ที่ดาวน์โหลดเสียหาย (checksum ไม่ตรงกัน)"
+
+#: lindvb/widevine.py
+msgid "The download has no Widevine module for this processor."
+msgstr "ไฟล์ดาวน์โหลดไม่มีโมดูล Widevine สำหรับโปรเซสเซอร์นี้"
+
+#: lindvb/widevine.py
+msgid "The download is not a Widevine component."
+msgstr "ไฟล์ดาวน์โหลดไม่ใช่คอมโพเนนต์ Widevine"
+
+#: lindvb/widevine.py
+msgid "No licence server is set for this channel."
+msgstr "ยังไม่ได้ตั้งเซิร์ฟเวอร์ไลเซนส์สำหรับช่องนี้"
+
+#: lindvb/widevine.py
+msgid "The licence server's answer could not be read: {e}"
+msgstr "อ่านคำตอบของเซิร์ฟเวอร์ไลเซนส์ไม่ได้: {e}"
+
+#: lindvb/widevine.py
+msgid "No licence server is known for this channel. Enter it as the channel's licence (an M3U playlist gives it with #KODIPROP:inputstream.adaptive.license_key=…)."
+msgstr "ไม่ทราบเซิร์ฟเวอร์ไลเซนส์ของช่องนี้ ให้ใส่เป็นไลเซนส์ของช่อง (รายการ M3U ระบุด้วย #KODIPROP:inputstream.adaptive.license_key=…)"
+
+#: lindvb/widevine.py
+msgid "The licence server refused the licence: {e}"
+msgstr "เซิร์ฟเวอร์ไลเซนส์ปฏิเสธไลเซนส์: {e}"
+
+#: lindvb/widevine.py
+msgid "This channel is protected with Widevine. LinDVB needs Google's Widevine module for it: install Chrome or Firefox, or download it under Preferences › Internet › Widevine."
+msgstr "ช่องนี้ป้องกันด้วย Widevine ซึ่ง LinDVB ต้องใช้โมดูล Widevine ของ Google: ติดตั้ง Chrome หรือ Firefox หรือดาวน์โหลดที่ การตั้งค่า › อินเทอร์เน็ต › Widevine"
+
+#: lindvb/widevine.py
+msgid "The licence server of this channel refused the licence. The channel may need a login, or may not be available for Linux (Widevine L3)."
+msgstr "เซิร์ฟเวอร์ไลเซนส์ของช่องนี้ปฏิเสธไลเซนส์ ช่องอาจต้องเข้าสู่ระบบ หรืออาจไม่เปิดให้ใช้บน Linux (Widevine L3)"
+
+#: lindvb/widevine.py
+msgid "The licence has no key for this picture quality. Services often allow Linux (Widevine L3) only SD or 720p."
+msgstr "ไลเซนส์ไม่มีคีย์สำหรับคุณภาพภาพนี้ บริการมักอนุญาตบน Linux (Widevine L3) เพียง SD หรือ 720p"
+
+#: lindvb/ui/widevine.py
+msgid "Some internet channels are protected with Google's Widevine DRM. LinDVB plays them with Google's Widevine module, the one Chrome and Firefox use. It is not part of LinDVB: LinDVB uses the one of an installed Chrome, Chromium or Firefox, or downloads it from Google once if you agree. On Linux the module only gets the keys services allow for software playback (Widevine L3), often SD or 720p."
+msgstr "ช่องอินเทอร์เน็ตบางช่องป้องกันด้วย Widevine DRM ของ Google LinDVB เล่นช่องเหล่านี้ด้วยโมดูล Widevine ของ Google ตัวเดียวกับที่ Chrome และ Firefox ใช้ โมดูลนี้ไม่ได้เป็นส่วนหนึ่งของ LinDVB: LinDVB ใช้โมดูลของ Chrome, Chromium หรือ Firefox ที่ติดตั้งไว้ หรือดาวน์โหลดจาก Google หนึ่งครั้งหากคุณยินยอม บน Linux โมดูลจะได้รับเฉพาะคีย์ที่บริการอนุญาตสำหรับการเล่นด้วยซอฟต์แวร์ (Widevine L3) ซึ่งมักเป็น SD หรือ 720p"
+
+#: lindvb/ui/widevine.py
+msgid "Download from Google…"
+msgstr "ดาวน์โหลดจาก Google…"
+
+#: lindvb/ui/widevine.py
+msgid "Widevine module"
+msgstr "โมดูล Widevine"
+
+#: lindvb/ui/widevine.py
+msgid "This LinDVB package has no Widevine decryptor, so protected channels cannot play."
+msgstr "แพ็กเกจ LinDVB นี้ไม่มีตัวถอดรหัส Widevine จึงเล่นช่องที่ป้องกันไว้ไม่ได้"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor."
+msgstr "Google ไม่มีโมดูล Widevine สำหรับโปรเซสเซอร์นี้"
+
+#: lindvb/ui/widevine.py
+msgid "No Widevine module found. Install Chrome or Firefox, or download it from Google."
+msgstr "ไม่พบโมดูล Widevine ติดตั้ง Chrome หรือ Firefox หรือดาวน์โหลดจาก Google"
+
+#: lindvb/ui/widevine.py
+msgid "In use: version {v} ({where})"
+msgstr "ใช้งานอยู่: เวอร์ชัน {v} ({where})"
+
+#: lindvb/ui/widevine.py
+msgid "Update from Google…"
+msgstr "อัปเดตจาก Google…"
+
+#: lindvb/ui/widevine.py
+msgid "Download Google's Widevine module?"
+msgstr "ดาวน์โหลดโมดูล Widevine ของ Google หรือไม่?"
+
+#: lindvb/ui/widevine.py
+msgid "LinDVB downloads the Widevine Content Decryption Module (about 22 MB) from Google's update server, the same file Chrome and Firefox download. It is proprietary software by Google, under Google's terms, and not part of LinDVB. LinDVB keeps it in your personal data folder and loads it only for channels protected with Widevine."
+msgstr "LinDVB จะดาวน์โหลด Widevine Content Decryption Module (ประมาณ 22 MB) จากเซิร์ฟเวอร์อัปเดตของ Google ซึ่งเป็นไฟล์เดียวกับที่ Chrome และ Firefox ดาวน์โหลด เป็นซอฟต์แวร์กรรมสิทธิ์ของ Google ภายใต้เงื่อนไขของ Google และไม่ได้เป็นส่วนหนึ่งของ LinDVB LinDVB เก็บไว้ในโฟลเดอร์ข้อมูลส่วนตัวของคุณ และโหลดเฉพาะสำหรับช่องที่ป้องกันด้วย Widevine"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading…"
+msgstr "กำลังดาวน์โหลด…"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading… {p} %"
+msgstr "กำลังดาวน์โหลด… {p} %"
+
+#: lindvb/ui/widevine.py
+msgid "The download failed: {e}"
+msgstr "ดาวน์โหลดล้มเหลว: {e}"
+
+#: lindvb/ui/dialogs.py
+msgid "Widevine licence"
+msgstr "ไลเซนส์ Widevine"
+
+#: lindvb/ui/dialogs.py
+msgid "For streams protected with Widevine: the licence server, optionally with headers in Kodi's form “URL|Header=value&…”. Leave it empty when the stream is not protected or its manifest names the server."
+msgstr "สำหรับสตรีมที่ป้องกันด้วย Widevine: เซิร์ฟเวอร์ไลเซนส์ อาจมีเฮดเดอร์ในรูปแบบของ Kodi “URL|Header=value&…” เว้นว่างไว้หากสตรีมไม่ได้ป้องกันหรือ manifest ระบุเซิร์ฟเวอร์ไว้แล้ว"
+
+#: lindvb/widevine.py
+msgid "downloaded from Google"
+msgstr "ดาวน์โหลดจาก Google"

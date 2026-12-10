@@ -9,5 +9,6 @@ graft packaging
 graft flatpak
 graft snap
 graft tools
+graft native
 graft lindvb/po
-global-exclude __pycache__ *.py[cod]
+global-exclude __pycache__ *.py[cod] *.so

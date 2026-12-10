@@ -5915,3 +5915,127 @@ msgstr "Uztvērējs"
 #: lindvb/ui/spectrum.py
 msgid "No tuner"
 msgstr "Nav uztvērēja"
+
+#: lindvb/widevine.py
+msgid "system package"
+msgstr "sistēmas pakotne"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor ({m})."
+msgstr "Google šim procesoram nepiedāvā Widevine moduli ({m})."
+
+#: lindvb/widevine.py
+msgid "Google's update server sent no Widevine module ({s})."
+msgstr "Google atjauninājumu serveris neatsūtīja Widevine moduli ({s})."
+
+#: lindvb/widevine.py
+msgid "The download is too large."
+msgstr "Lejupielāde ir pārāk liela."
+
+#: lindvb/widevine.py
+msgid "No download address worked."
+msgstr "Neviena lejupielādes adrese nedarbojās."
+
+#: lindvb/widevine.py
+msgid "The downloaded file is damaged (checksum mismatch)."
+msgstr "Lejupielādētais fails ir bojāts (kontrolsumma nesakrīt)."
+
+#: lindvb/widevine.py
+msgid "The download has no Widevine module for this processor."
+msgstr "Lejupielādē nav Widevine moduļa šim procesoram."
+
+#: lindvb/widevine.py
+msgid "The download is not a Widevine component."
+msgstr "Lejupielāde nav Widevine komponents."
+
+#: lindvb/widevine.py
+msgid "No licence server is set for this channel."
+msgstr "Šim kanālam nav iestatīts licenču serveris."
+
+#: lindvb/widevine.py
+msgid "The licence server's answer could not be read: {e}"
+msgstr "Licenču servera atbildi nevar nolasīt: {e}"
+
+#: lindvb/widevine.py
+msgid "No licence server is known for this channel. Enter it as the channel's licence (an M3U playlist gives it with #KODIPROP:inputstream.adaptive.license_key=…)."
+msgstr "Šim kanālam licenču serveris nav zināms. Ievadiet to kā kanāla licenci (M3U saraksts to norāda ar #KODIPROP:inputstream.adaptive.license_key=…)."
+
+#: lindvb/widevine.py
+msgid "The licence server refused the licence: {e}"
+msgstr "Licenču serveris atteica licenci: {e}"
+
+#: lindvb/widevine.py
+msgid "This channel is protected with Widevine. LinDVB needs Google's Widevine module for it: install Chrome or Firefox, or download it under Preferences › Internet › Widevine."
+msgstr "Šis kanāls ir aizsargāts ar Widevine. LinDVB tam vajag Google Widevine moduli: instalējiet Chrome vai Firefox vai lejupielādējiet to sadaļā Iestatījumi › Internets › Widevine."
+
+#: lindvb/widevine.py
+msgid "The licence server of this channel refused the licence. The channel may need a login, or may not be available for Linux (Widevine L3)."
+msgstr "Šī kanāla licenču serveris atteica licenci. Kanālam var būt nepieciešama pieteikšanās, vai tas nav pieejams Linux sistēmai (Widevine L3)."
+
+#: lindvb/widevine.py
+msgid "The licence has no key for this picture quality. Services often allow Linux (Widevine L3) only SD or 720p."
+msgstr "Licencē nav atslēgas šai attēla kvalitātei. Pakalpojumi Linux sistēmā (Widevine L3) bieži atļauj tikai SD vai 720p."
+
+#: lindvb/ui/widevine.py
+msgid "Some internet channels are protected with Google's Widevine DRM. LinDVB plays them with Google's Widevine module, the one Chrome and Firefox use. It is not part of LinDVB: LinDVB uses the one of an installed Chrome, Chromium or Firefox, or downloads it from Google once if you agree. On Linux the module only gets the keys services allow for software playback (Widevine L3), often SD or 720p."
+msgstr "Daži interneta kanāli ir aizsargāti ar Google Widevine DRM. LinDVB tos atskaņo ar Google Widevine moduli, to pašu, ko izmanto Chrome un Firefox. Tas nav LinDVB daļa: LinDVB izmanto instalēta Chrome, Chromium vai Firefox moduli vai, ja piekrītat, vienreiz lejupielādē to no Google. Linux sistēmā modulis saņem tikai tās atslēgas, ko pakalpojumi atļauj programmatūras atskaņošanai (Widevine L3), bieži SD vai 720p."
+
+#: lindvb/ui/widevine.py
+msgid "Download from Google…"
+msgstr "Lejupielādēt no Google…"
+
+#: lindvb/ui/widevine.py
+msgid "Widevine module"
+msgstr "Widevine modulis"
+
+#: lindvb/ui/widevine.py
+msgid "This LinDVB package has no Widevine decryptor, so protected channels cannot play."
+msgstr "Šai LinDVB pakotnei nav Widevine atšifrētāja, tāpēc aizsargātos kanālus nevar atskaņot."
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor."
+msgstr "Google šim procesoram nepiedāvā Widevine moduli."
+
+#: lindvb/ui/widevine.py
+msgid "No Widevine module found. Install Chrome or Firefox, or download it from Google."
+msgstr "Widevine modulis nav atrasts. Instalējiet Chrome vai Firefox vai lejupielādējiet to no Google."
+
+#: lindvb/ui/widevine.py
+msgid "In use: version {v} ({where})"
+msgstr "Lietošanā: versija {v} ({where})"
+
+#: lindvb/ui/widevine.py
+msgid "Update from Google…"
+msgstr "Atjaunināt no Google…"
+
+#: lindvb/ui/widevine.py
+msgid "Download Google's Widevine module?"
+msgstr "Lejupielādēt Google Widevine moduli?"
+
+#: lindvb/ui/widevine.py
+msgid "LinDVB downloads the Widevine Content Decryption Module (about 22 MB) from Google's update server, the same file Chrome and Firefox download. It is proprietary software by Google, under Google's terms, and not part of LinDVB. LinDVB keeps it in your personal data folder and loads it only for channels protected with Widevine."
+msgstr "LinDVB lejupielādē Widevine Content Decryption Module (apmēram 22 MB) no Google atjauninājumu servera, to pašu failu, ko lejupielādē Chrome un Firefox. Tā ir Google patentēta programmatūra, uz kuru attiecas Google noteikumi, un tā nav LinDVB daļa. LinDVB to glabā jūsu personīgo datu mapē un ielādē tikai ar Widevine aizsargātiem kanāliem."
+
+#: lindvb/ui/widevine.py
+msgid "Downloading…"
+msgstr "Lejupielādē…"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading… {p} %"
+msgstr "Lejupielādē… {p} %"
+
+#: lindvb/ui/widevine.py
+msgid "The download failed: {e}"
+msgstr "Lejupielāde neizdevās: {e}"
+
+#: lindvb/ui/dialogs.py
+msgid "Widevine licence"
+msgstr "Widevine licence"
+
+#: lindvb/ui/dialogs.py
+msgid "For streams protected with Widevine: the licence server, optionally with headers in Kodi's form “URL|Header=value&…”. Leave it empty when the stream is not protected or its manifest names the server."
+msgstr "Ar Widevine aizsargātām straumēm: licenču serveris, pēc izvēles ar galvenēm Kodi formā “URL|Galvene=vērtība&…”. Atstājiet tukšu, ja straume nav aizsargāta vai tās manifests norāda serveri."
+
+#: lindvb/widevine.py
+msgid "downloaded from Google"
+msgstr "lejupielādēts no Google"

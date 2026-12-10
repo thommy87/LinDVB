@@ -243,8 +243,9 @@ def _factories(bin_):
     return names
 
 
-def _play(uri, enough=None, timeout=TIMEOUT):
-    """Play ``uri`` through playbin into fake sinks.
+def _play(uri, enough=None, timeout=TIMEOUT, drm=False):
+    """Play ``uri`` through playbin into fake sinks; with *drm* the Widevine
+    decryptor gets its licence (lindvb.widevine).
 
     Stops at the end of the stream or, with ``enough``, once that many video
     frames and some audio were decoded. Returns (error or None, counts, decoders).
@@ -281,6 +282,14 @@ def _play(uri, enough=None, timeout=TIMEOUT):
     if play is None:
         return "playbin cannot be created", counts, []
     play.set_property("uri", uri)
+    if drm:
+        from . import widevine
+
+        def added(_bin, _sub, element):
+            f = element.get_factory()
+            if f is not None and f.get_name() == widevine.ELEMENT:
+                widevine.attach(element, uri)
+        play.connect("deep-element-added", added)
     play.set_property("video-sink", sink("video"))
     play.set_property("audio-sink", audio_sink())
     bus = play.get_bus()
@@ -295,13 +304,22 @@ def _play(uri, enough=None, timeout=TIMEOUT):
             error = f"not enough decoded within {timeout} s"
             break
         msg = bus.timed_pop_filtered(int(min(left, 0.2) * Gst.SECOND),
-                                     Gst.MessageType.EOS | Gst.MessageType.ERROR)
+                                     Gst.MessageType.EOS | Gst.MessageType.ERROR |
+                                     Gst.MessageType.ELEMENT)
         if msg is None:
             continue
+        if msg.type == Gst.MessageType.ELEMENT:
+            from . import widevine
+            if widevine.failure(msg) is None:
+                continue
+            error = widevine.failure(msg)
+            break
         if msg.type == Gst.MessageType.ERROR:
             err, dbg = msg.parse_error()
             error = f"{err.message} ({dbg})" if dbg else err.message
         break
+    if drm and error is None and enough and counts["video"] < enough:
+        error = "not enough decoded"
     used = [n for n in _factories(play) if "dec" in n and "decodebin" not in n]
     play.set_state(Gst.State.NULL)
     GLib.MainContext.default().iteration(False)
@@ -459,6 +477,77 @@ def check_iptv(report, streams=None):
     report.fail("IPTV path (timeshift buffer): " + " | ".join(problems))
 
 
+# Widevine (lindvb.widevine): Google's public test stream, its first 8 s
+# clear, then protected, and the licence server of Google's Shaka player
+WIDEVINE_STREAM = "https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine/dash.mpd"
+WIDEVINE_LICENSE = "https://cwip-shaka-proxy.appspot.com/no_auth"
+WIDEVINE_FRAMES = 400            # 16 s at 25 fps: well into the protected part
+WIDEVINE_TIMEOUT = 90
+
+
+def check_widevine(report, online=True):
+    """The Widevine decryptor is there; online, a protected DASH stream plays
+    with Google's module (the installed one, else downloaded into a
+    temporary folder), directly and the way the timeshift buffer reads it."""
+    import tempfile
+    from . import compat, widevine
+    if not widevine.element_available():
+        if compat.bundled():
+            report.fail(f"Widevine decryptor element {widevine.ELEMENT} is missing")
+        else:
+            report.warn(f"Widevine decryptor element {widevine.ELEMENT} is missing: "
+                        "protected internet channels cannot play (native/widevine)")
+        return
+    report.ok(f"Widevine decryptor element {widevine.ELEMENT}")
+    if not online:
+        return
+    if widevine.arch() is None:
+        report.warn("Widevine: Google has no module for this processor")
+        return
+    tmp = None
+    found = widevine.find_cdm()
+    if found is not None:
+        path, where = found[0], found[1]
+    else:
+        tmp = tempfile.TemporaryDirectory(prefix="lindvb-widevine-")
+        path, where = widevine.download(root=tmp.name), "Google (downloaded for this check)"
+    os.environ["LINDVB_WIDEVINE_CDM"] = path
+    widevine.register(WIDEVINE_STREAM, WIDEVINE_LICENSE)
+    try:
+        error, counts, used = _play(WIDEVINE_STREAM, enough=WIDEVINE_FRAMES,
+                                    timeout=WIDEVINE_TIMEOUT, drm=True)
+        if error:
+            report.fail(f"Widevine stream did not play with the module from {where}: {error}; "
+                        f"{_detail(counts, used)}")
+            return
+        report.ok(f"Widevine stream played with the module {widevine.cdm_version(path) or '?'} "
+                  f"from {where}: {_detail(counts, used)}")
+        data, error, _reader = read_stream(WIDEVINE_STREAM, seconds=20, timeout=WIDEVINE_TIMEOUT)
+        if error and not data:
+            report.fail(f"Widevine stream through the timeshift buffer: {error}")
+            return
+        with tempfile.NamedTemporaryFile(suffix=".ts") as f:
+            f.write(data)
+            f.flush()
+            error, counts, used = _play(Path(f.name).as_uri())
+        if not error and counts["video"] < WIDEVINE_FRAMES:
+            error = "too little decoded"
+        if error:
+            report.fail(f"Widevine stream through the timeshift buffer: {error}; "
+                        f"{_detail(counts, used)}")
+        else:
+            report.ok(f"Widevine stream through the timeshift buffer: {len(data) // 1024} KiB, "
+                      f"{_detail(counts, used)}")
+    finally:
+        widevine.register(WIDEVINE_STREAM, "")
+        if tmp is not None:
+            tmp.cleanup()
+
+
+def check_widevine_offline(report):
+    check_widevine(report, online=False)
+
+
 def check_hbbtv(report):
     """HbbTV needs WebKitGTK 6 and a web process that starts.
 
@@ -544,7 +633,9 @@ def run(argv=None, out=None):
     checks = [check_gtk, check_preferences, check_elements, check_video_output,
               check_playback, check_hbbtv]
     if "--offline" not in argv:
-        checks += [check_tls, check_proxy, check_stream, check_iptv]
+        checks += [check_tls, check_proxy, check_stream, check_iptv, check_widevine]
+    else:
+        checks.append(check_widevine_offline)
     for check in checks:
         try:
             check(report)

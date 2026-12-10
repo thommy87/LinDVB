@@ -92,11 +92,22 @@ parts:
                $CRAFT_PART_INSTALL/usr/share/metainfo
       cp -r lindvb $CRAFT_PART_INSTALL/lib/lindvb/
       find $CRAFT_PART_INSTALL/lib/lindvb -name __pycache__ -prune -exec rm -rf {} +
+      # the Widevine decryptor (native/widevine); Google's Widevine module is
+      # downloaded by LinDVB on request into the snap's user data, never shipped
+      rm -f $CRAFT_PART_INSTALL/lib/lindvb/lindvb/native/*.so
+      packaging/build-widevine.sh $CRAFT_PART_INSTALL/lib/lindvb/lindvb/native \
+          $CRAFT_PART_BUILD/widevine-build
       install -m755 snap/local/lindvb.sh $CRAFT_PART_INSTALL/bin/lindvb
       sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.svg|' data/io.github.thommy87.LinDVB.desktop \
           > $CRAFT_PART_INSTALL/usr/share/applications/io.github.thommy87.LinDVB.desktop
       cp data/io.github.thommy87.LinDVB.metainfo.xml $CRAFT_PART_INSTALL/usr/share/metainfo/
       craftctl set version="$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)"
+    build-packages:
+      - meson
+      - ninja-build
+      - g++
+      - libgstreamer1.0-dev
+      - libgstreamer-plugins-base1.0-dev
     stage-packages:
       - python3-gi
       - python3-gi-cairo

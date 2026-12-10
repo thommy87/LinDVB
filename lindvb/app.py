@@ -60,6 +60,9 @@ class LinDVBApp(Gtk.Application):
         self.plugins.load_all()
         self.db = ChannelDB()
         self.db.manual_order = bool(self.settings.get("channel_order_manual"))
+        # the licence of a Widevine-protected channel, looked up by its address
+        from . import widevine
+        widevine.set_lookup(self._drm_license)
         from . import dvbi_countries
         if dvbi_countries.label_old_channels(self.settings, self.db.channels):
             self.db.save()
@@ -87,6 +90,13 @@ class LinDVBApp(Gtk.Application):
         self.favs = FavouriteLists(self.db)
         self._start_channel = opts.get("channel")
         return -1
+
+    def _drm_license(self, url):
+        """The Widevine licence spec of the channel playing *url* (lindvb.widevine)."""
+        for c in list(self.db.channels):
+            if c.url == url and c.drm_license:
+                return c.drm_license
+        return ""
 
     def do_startup(self):
         Gtk.Application.do_startup(self)

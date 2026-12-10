@@ -5987,3 +5987,127 @@ msgstr "Sintonizzatore"
 #: lindvb/ui/spectrum.py
 msgid "No tuner"
 msgstr "Nessun sintonizzatore"
+
+#: lindvb/widevine.py
+msgid "system package"
+msgstr "pacchetto di sistema"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor ({m})."
+msgstr "Google non offre alcun modulo Widevine per questo processore ({m})."
+
+#: lindvb/widevine.py
+msgid "Google's update server sent no Widevine module ({s})."
+msgstr "Il server di aggiornamento di Google non ha inviato alcun modulo Widevine ({s})."
+
+#: lindvb/widevine.py
+msgid "The download is too large."
+msgstr "Il download è troppo grande."
+
+#: lindvb/widevine.py
+msgid "No download address worked."
+msgstr "Nessun indirizzo di download ha funzionato."
+
+#: lindvb/widevine.py
+msgid "The downloaded file is damaged (checksum mismatch)."
+msgstr "Il file scaricato è danneggiato (checksum non corrispondente)."
+
+#: lindvb/widevine.py
+msgid "The download has no Widevine module for this processor."
+msgstr "Il download non contiene alcun modulo Widevine per questo processore."
+
+#: lindvb/widevine.py
+msgid "The download is not a Widevine component."
+msgstr "Il download non è un componente Widevine."
+
+#: lindvb/widevine.py
+msgid "No licence server is set for this channel."
+msgstr "Nessun server delle licenze impostato per questo canale."
+
+#: lindvb/widevine.py
+msgid "The licence server's answer could not be read: {e}"
+msgstr "La risposta del server delle licenze non è leggibile: {e}"
+
+#: lindvb/widevine.py
+msgid "No licence server is known for this channel. Enter it as the channel's licence (an M3U playlist gives it with #KODIPROP:inputstream.adaptive.license_key=…)."
+msgstr "Nessun server delle licenze noto per questo canale. Inseriscilo come licenza del canale (una lista M3U lo indica con #KODIPROP:inputstream.adaptive.license_key=…)."
+
+#: lindvb/widevine.py
+msgid "The licence server refused the licence: {e}"
+msgstr "Il server delle licenze ha rifiutato la licenza: {e}"
+
+#: lindvb/widevine.py
+msgid "This channel is protected with Widevine. LinDVB needs Google's Widevine module for it: install Chrome or Firefox, or download it under Preferences › Internet › Widevine."
+msgstr "Questo canale è protetto con Widevine. LinDVB ha bisogno del modulo Widevine di Google: installa Chrome o Firefox, oppure scaricalo in Preferenze › Internet › Widevine."
+
+#: lindvb/widevine.py
+msgid "The licence server of this channel refused the licence. The channel may need a login, or may not be available for Linux (Widevine L3)."
+msgstr "Il server delle licenze di questo canale ha rifiutato la licenza. Il canale potrebbe richiedere un accesso o non essere disponibile per Linux (Widevine L3)."
+
+#: lindvb/widevine.py
+msgid "The licence has no key for this picture quality. Services often allow Linux (Widevine L3) only SD or 720p."
+msgstr "La licenza non contiene una chiave per questa qualità d'immagine. Spesso i servizi consentono su Linux (Widevine L3) solo SD o 720p."
+
+#: lindvb/ui/widevine.py
+msgid "Some internet channels are protected with Google's Widevine DRM. LinDVB plays them with Google's Widevine module, the one Chrome and Firefox use. It is not part of LinDVB: LinDVB uses the one of an installed Chrome, Chromium or Firefox, or downloads it from Google once if you agree. On Linux the module only gets the keys services allow for software playback (Widevine L3), often SD or 720p."
+msgstr "Alcuni canali Internet sono protetti con il DRM Widevine di Google. LinDVB li riproduce con il modulo Widevine di Google, lo stesso usato da Chrome e Firefox. Non fa parte di LinDVB: LinDVB usa quello di un Chrome, Chromium o Firefox installato, oppure lo scarica una volta da Google se acconsenti. Su Linux il modulo riceve solo le chiavi che i servizi consentono per la riproduzione software (Widevine L3), spesso SD o 720p."
+
+#: lindvb/ui/widevine.py
+msgid "Download from Google…"
+msgstr "Scarica da Google…"
+
+#: lindvb/ui/widevine.py
+msgid "Widevine module"
+msgstr "Modulo Widevine"
+
+#: lindvb/ui/widevine.py
+msgid "This LinDVB package has no Widevine decryptor, so protected channels cannot play."
+msgstr "Questo pacchetto di LinDVB non ha il decifratore Widevine, quindi i canali protetti non possono essere riprodotti."
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor."
+msgstr "Google non offre alcun modulo Widevine per questo processore."
+
+#: lindvb/ui/widevine.py
+msgid "No Widevine module found. Install Chrome or Firefox, or download it from Google."
+msgstr "Nessun modulo Widevine trovato. Installa Chrome o Firefox, oppure scaricalo da Google."
+
+#: lindvb/ui/widevine.py
+msgid "In use: version {v} ({where})"
+msgstr "In uso: versione {v} ({where})"
+
+#: lindvb/ui/widevine.py
+msgid "Update from Google…"
+msgstr "Aggiorna da Google…"
+
+#: lindvb/ui/widevine.py
+msgid "Download Google's Widevine module?"
+msgstr "Scaricare il modulo Widevine di Google?"
+
+#: lindvb/ui/widevine.py
+msgid "LinDVB downloads the Widevine Content Decryption Module (about 22 MB) from Google's update server, the same file Chrome and Firefox download. It is proprietary software by Google, under Google's terms, and not part of LinDVB. LinDVB keeps it in your personal data folder and loads it only for channels protected with Widevine."
+msgstr "LinDVB scarica il Widevine Content Decryption Module (circa 22 MB) dal server di aggiornamento di Google, lo stesso file che scaricano Chrome e Firefox. È software proprietario di Google, soggetto ai termini di Google, e non fa parte di LinDVB. LinDVB lo conserva nella tua cartella dati personale e lo carica solo per i canali protetti con Widevine."
+
+#: lindvb/ui/widevine.py
+msgid "Downloading…"
+msgstr "Download in corso…"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading… {p} %"
+msgstr "Download in corso… {p} %"
+
+#: lindvb/ui/widevine.py
+msgid "The download failed: {e}"
+msgstr "Download non riuscito: {e}"
+
+#: lindvb/ui/dialogs.py
+msgid "Widevine licence"
+msgstr "Licenza Widevine"
+
+#: lindvb/ui/dialogs.py
+msgid "For streams protected with Widevine: the licence server, optionally with headers in Kodi's form “URL|Header=value&…”. Leave it empty when the stream is not protected or its manifest names the server."
+msgstr "Per i flussi protetti con Widevine: il server delle licenze, eventualmente con intestazioni nel formato di Kodi «URL|Intestazione=valore&…». Lascia vuoto se il flusso non è protetto o se il suo manifest indica il server."
+
+#: lindvb/widevine.py
+msgid "downloaded from Google"
+msgstr "scaricato da Google"
