@@ -19,10 +19,12 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   draft:
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     outputs:
       id: ${{ steps.create.outputs.id }}
@@ -47,12 +49,16 @@ jobs:
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
   appimage:
+    permissions:
+      contents: write
     needs: draft
     uses: ./.github/workflows/appimage.yml
     with:
       release_id: ${{ needs.draft.outputs.id }}
       release_tag: ${{ inputs.version }}
   flatpak:
+    permissions:
+      contents: write
     needs: draft
     uses: ./.github/workflows/flatpak.yml
     with:
@@ -60,6 +66,8 @@ jobs:
       release_tag: ${{ inputs.version }}
 
   packages:
+    permissions:
+      contents: write
     needs: draft
     uses: ./.github/workflows/packages.yml
     with:
@@ -67,6 +75,8 @@ jobs:
       release_tag: ${{ inputs.version }}
 
   publish:
+    permissions:
+      contents: write
     needs: [draft, appimage, flatpak, packages]
     runs-on: ubuntu-24.04
     steps:

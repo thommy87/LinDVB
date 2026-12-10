@@ -478,7 +478,7 @@ class EPGWindow(Gtk.Window):
             self.image.set_visible(False)
             return
         url = image_url(url)
-        path = str(IMAGE_DIR / (hashlib.sha1(url.encode()).hexdigest()[:20] + ".img"))
+        path = str(IMAGE_DIR / (hashlib.sha1(url.encode(), usedforsecurity=False).hexdigest()[:20] + ".img"))
         if os.path.exists(path):
             self._set_image(path, self._image_url)
             return

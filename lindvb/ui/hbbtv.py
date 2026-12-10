@@ -1021,11 +1021,20 @@ class HbbTV:
         self._notify()
 
     def _on_download(self, _session, download):
-        path = tempfile.mktemp(prefix="hbbtv-", dir=str(CACHE_DIR / "hbbtv"))
+        # mkstemp creates the file itself (no name race); WebKit then writes into it
+        fd, path = tempfile.mkstemp(prefix="hbbtv-", dir=str(CACHE_DIR / "hbbtv"))
+        os.close(fd)
 
         def dest(d, _name):
+            d.set_allow_overwrite(True)
             d.set_destination(path)
             return True
+
+        def failed(_d, _error):
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
 
         def finished(d):
             uri = d.get_request().get_uri()
@@ -1040,6 +1049,7 @@ class HbbTV:
 
         download.connect("decide-destination", dest)
         download.connect("finished", finished)
+        download.connect("failed", failed)
 
     def _on_load_failed(self, _view, _event, uri, error):
         cancelled = (error.matches(WebKit.NetworkError.quark(), WebKit.NetworkError.CANCELLED)

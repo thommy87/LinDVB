@@ -7,7 +7,7 @@ mkdir -p "$BUILD"
 "$SRC/packaging/build-appdir.sh" "$BUILD/LinDVB.AppDir"
 TOOL="$BUILD/appimagetool"
 if [ ! -x "$TOOL" ]; then
-    curl -fsSL -o "$TOOL" \
+    curl -fsSL --proto "=https" --proto-redir "=https" -o "$TOOL" \
         https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
     chmod +x "$TOOL"
 fi

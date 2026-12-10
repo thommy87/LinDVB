@@ -108,7 +108,7 @@ class WebSocket:
 
     @staticmethod
     def accept_key(key):
-        return base64.b64encode(hashlib.sha1((key + WS_GUID).encode()).digest()).decode()
+        return base64.b64encode(hashlib.sha1((key + WS_GUID).encode(), usedforsecurity=False).digest()).decode()
 
     @classmethod
     async def handshake(cls, reader, writer, path, headers):
