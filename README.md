@@ -112,8 +112,9 @@ them.
   between polygons, circles and stars, in a guilloché frame of moving wavy lines), tile
   flight (glowing tiles flying into a stylised eye in space), wave (rows of round
   waves on cream, each rolling and swelling with its part of the spectrum, in five sixties
-  palettes) and ray wreath (pleated rays of light around a yellow core, blue, red or green,
-  with the station name in extruded letters), in the style of the 1960s and 1970s (futura); Goom HD (the original GOOM logic, drawn by
+  palettes), ray wreath (pleated rays of light around a yellow core, blue, red or green,
+  with the station name in extruded letters) and mandala (rings of ornaments drifting out of
+  a dark elliptical hole, after a colour television teaser of the late sixties), in the style of the 1960s and 1970s (futura); Goom HD (the original GOOM logic, drawn by
   shaders natively up to 4K), LED spectrum analyser, VU meters and oscilloscope (classic);
   plugins can add their own.
   A button at the bottom right of the control bar picks the visualisation; it

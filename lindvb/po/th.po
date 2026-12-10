@@ -1962,6 +1962,9 @@ msgstr "คลื่น (futura)"
 msgid "Ray wreath (futura)"
 msgstr "วงรัศมี (futura)"
 
+msgid "Mandala (futura)"
+msgstr "มณฑล (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

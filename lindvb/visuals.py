@@ -3665,6 +3665,276 @@ class RayWreath(Style):
         cr.restore()
 
 
+def _smooth(e0, e1, x):
+    t = max(0.0, min(1.0, (x - e0) / (e1 - e0)))
+    return t * t * (3 - 2 * t)
+
+
+# -- the ornaments of the mandala, drawn in a cell of a ring: u across (cell
+#    widths, -0.5..0.5), w outwards (cell widths from the ring's inner edge) --
+def _bezier(p0, p1, p2, p3, steps=14):
+    out = []
+    for i in range(steps + 1):
+        t = i / steps
+        a, b, c, d = (1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3
+        out.append((a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]))
+    return out
+
+
+def _spiral(cx, cy, r0, r1, a0, a1, steps=28):
+    """From radius r0 at angle a0 to radius r1 at angle a1 (radians, w up)."""
+    return [(cx + (r0 + (r1 - r0) * i / steps) * math.cos(a0 + (a1 - a0) * i / steps),
+             cy + (r0 + (r1 - r0) * i / steps) * math.sin(a0 + (a1 - a0) * i / steps)) for i in range(steps + 1)]
+
+
+def _ribbon(pts, w0, w1):
+    """A brush stroke along ``pts``, ``w0`` wide at the start and ``w1`` at the end."""
+    lengths = [0.0]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        lengths.append(lengths[-1] + math.hypot(x1 - x0, y1 - y0))
+    total = lengths[-1] or 1.0
+    left, right = [], []
+    for i, (x, y) in enumerate(pts):
+        (xa, ya), (xb, yb) = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+        dx, dy = xb - xa, yb - ya
+        d = math.hypot(dx, dy) or 1.0
+        nx, ny = -dy / d, dx / d
+        half = (w0 + (w1 - w0) * lengths[i] / total) / 2
+        left.append((x + nx * half, y + ny * half))
+        right.append((x - nx * half, y - ny * half))
+    return left + right[::-1]
+
+
+def _leaf(p0, p1, width, steps=14):
+    """A pointed leaf from p0 to p1."""
+    (x0, y0), (x1, y1) = p0, p1
+    d = math.hypot(x1 - x0, y1 - y0) or 1.0
+    nx, ny = -(y1 - y0) / d, (x1 - x0) / d
+    side = [(math.sin(math.pi * i / steps) ** 0.8 * width / 2, i / steps) for i in range(steps + 1)]
+    return [(x0 + (x1 - x0) * t + nx * h, y0 + (y1 - y0) * t + ny * h) for h, t in side] + \
+           [(x0 + (x1 - x0) * t - nx * h, y0 + (y1 - y0) * t - ny * h) for h, t in reversed(side)]
+
+
+def _oval(cx, cy, rx, ry, steps=20):
+    return [(cx + rx * math.cos(i * TAU / steps), cy + ry * math.sin(i * TAU / steps)) for i in range(steps)]
+
+
+def _mirror(pts):
+    return [(-x, y) for x, y in reversed(pts)]
+
+
+def _band(top, bottom=0.0):
+    """A cell's piece of the ring the ornaments sit on."""
+    return [(-0.52, bottom), (0.52, bottom), (0.52, top), (-0.52, top)]
+
+
+def _ornaments():
+    """name: (repeats around the ring, [(outline, tone)]), tone 0 dark, 0.5
+    the ring's colour, 1 light, below 0 black; the parts are drawn in this
+    order. Every ornament sits on a ring of its own, as in the original."""
+    scroll = _bezier((0.04, 0.18), (0.1, 0.55), (0.35, 0.82), (0.42, 0.6)) + \
+        _spiral(0.32, 0.56, 0.108, 0.02, math.atan2(0.04, 0.1), math.atan2(0.04, 0.1) - 1.4 * math.pi)[1:]
+    heart = _bezier((0.02, 0.22), (0.3, 0.3), (0.5, 0.7), (0.36, 0.95)) + \
+        _spiral(0.2, 0.88, 0.175, 0.04, math.atan2(0.07, 0.16), math.atan2(0.07, 0.16) + 1.25 * math.pi)[1:]
+    wave = _bezier((-0.3, 0.25), (-0.3, 0.65), (-0.1, 0.95), (0.12, 0.95)) + \
+        _spiral(0.12, 0.72, 0.23, 0.05, math.pi / 2, math.pi / 2 - 2.0 * math.pi)[1:]
+    tendril = _bezier((-0.2, 0.05), (-0.2, 0.3), (0.0, 0.38), (0.1, 0.3)) + \
+        _spiral(0.1, 0.22, 0.08, 0.02, math.pi / 2, math.pi / 2 - 1.5 * math.pi)[1:]
+    ray = _bezier((0.32, 0.25), (0.25, 0.6), (0.1, 1.0), (0.0, 1.45))
+    return {
+        # a ring with pairs of big scrolls curling outwards and spikes between them
+        "frame": (10, [(_band(0.28), 0.5), (_ribbon(scroll, 0.13, 0.035), 0.5),
+                       (_mirror(_ribbon(scroll, 0.13, 0.035)), 0.5), (_leaf((0.5, 0.1), (0.5, 0.62), 0.13), 0.8),
+                       (_leaf((0, 0.18), (0, 0.52), 0.11), 0.85), (_oval(0.32, 0.56, 0.035, 0.035), -1)]),
+        # a lattice of hearts, each of two scrolls, with dark eyes between
+        "lattice": (12, [(_band(0.36), 0.5), (_oval(0.5, 0.6, 0.09, 0.14), -1),
+                         (_ribbon(heart, 0.17, 0.05), 0.35), (_mirror(_ribbon(heart, 0.17, 0.05)), 0.35),
+                         (_leaf((0, 0.45), (0, 1.05), 0.17), 0.7)]),
+        # a sun of curling waves, with light petals between
+        "sun": (12, [(_leaf((0.5, 0.05), (0.5, 1.06), 0.42), 0.75), (_band(0.42), 0.5),
+                     (_oval(0.12, 0.72, 0.08, 0.08), -1), (_ribbon(wave, 0.22, 0.07), 0.55)]),
+        # a crown of trefoils with black dots
+        "crown": (12, [(_band(0.36), 0.5), (_leaf((0.5, 0.2), (0.5, 0.78), 0.11), 0.85),
+                       (_oval(0, 0.32, 0.12, 0.12), 0.6), (_oval(0.22, 0.47, 0.14, 0.14), 0.6),
+                       (_oval(-0.22, 0.47, 0.14, 0.14), 0.6), (_oval(0, 0.66, 0.2, 0.27), 0.7),
+                       (_oval(0, 0.66, 0.06, 0.06), -1)]),
+        # a flower of many pointed petals, light tendrils on its ring
+        "flower": (20, [(_leaf((0, 0.2), (0, 1.7), 0.7), 0.55), (_leaf((0, 0.45), (0, 1.4), 0.12), 0.35),
+                        (_band(0.5), 0.5), (_ribbon(tendril, 0.07, 0.02), 0.95)]),
+        # a star of sharp rays with black wedges between them
+        "star": (16, [(_band(0.42), 0.5), (ray + _mirror(ray), 0.55),
+                      ([(0.39, 0.3), (0.61, 0.3), (0.5, 0.9)], -1)]),
+    }
+
+
+def tone_colour(c, t):
+    """The ring's colour ``c`` at tone ``t``: 0 dark, 0.5 itself, 1 light,
+    below 0 black."""
+    if t < 0.0:
+        return (c[0] * 0.06, c[1] * 0.06, c[2] * 0.06)
+    if t < 0.5:
+        k = 0.25 + 1.5 * t
+        return (c[0] * k, c[1] * k, c[2] * k)
+    return _mix(c, (1.0, 1.0, 1.0), (t - 0.5) * 0.9)
+
+
+class Mandala(Style):
+    """A colour television teaser of the late sixties: rings of ornaments
+    come out of a dark elliptical hole in the middle and drift steadily
+    outwards as through a kaleidoscope. Every ornament sits on a ring of
+    its own: pairs of big scrolls with spikes between them, a lattice of
+    hearts, a crown of trefoils, a sun of curling waves, a star of sharp
+    rays and a flower of pointed petals, each repeated ten to twenty times
+    around. The rings come in the original's order of ornaments and
+    colours: magenta, navy, teal, yellow, orange, pink, light pink, green,
+    cream, red, and again. The zoom keeps one steady pace; new rings come
+    only while there is sound, so the first one appears with the first
+    sound, every new ring fades in and when the sound stops all of them
+    fade out while they drift on. The bass and
+    every beat light the colours up and flash the hole's rim; every ring
+    shines a little with its part of the spectrum (bass inside, treble
+    outside). Without sound and rings the picture stands still."""
+    id, label = "mandala", "Mandala (futura)"
+    font = fonts.JOST
+
+    ASPECT = 1.3                   # the hole and the rings are this much wider than high
+    CORE = 0.2                     # radius of the hole, 1: half the shorter side
+    SPACING = 1.25                 # a new ring when the last one is this much bigger
+    GROW = 1.8                     # a ring's ornaments reach this many times its inner radius
+    FAR = 3.6                      # rings beyond this are gone
+    RATE = 0.28                    # the steady zoom: growth of the log of the radius per second
+    ALPHA = 0.88                   # the rings are a little transparent
+    FADE_IN, FADE_OUT = 1.0, 2.5   # seconds a new ring takes to appear, the rings to go when the sound stops
+    ORNAMENTS = _ornaments()
+    # the rings as they come out, ornament and colour, after the original:
+    # magenta, navy, teal, yellow, orange, pink, light pink, green, cream, red
+    SEQUENCE = tuple((name, rgb(c)) for name, c in (
+        ("frame", "#D82C7C"), ("lattice", "#28348A"), ("crown", "#1E8C84"), ("sun", "#F0C44C"),
+        ("star", "#F08A3A"), ("flower", "#E8407E"), ("lattice", "#F2BCD4"), ("crown", "#2A9A78"),
+        ("sun", "#F4DC8C"), ("frame", "#E0403C")))
+
+    def __init__(self, seed=None):
+        self.spectrum = _Spectrum(rise=8.0, fall=2.0, blur=2)
+        self.energy = [0.0, 0.0, 0.0]
+        self.pulse = 0.0
+        self.count = 0
+        self.rings = []                 # outermost first; the first comes with the first sound
+
+    def _ring(self, s):
+        name, colour = self.SEQUENCE[self.count % len(self.SEQUENCE)]
+        self.count += 1
+        return {"s": s, "name": name, "n": self.ORNAMENTS[name][0], "turn": 0.0, "shown": 0.0,
+                "spin": 0.012 * (1 if self.count % 2 else -1), "colour": colour}
+
+    def unit(self, w, h):
+        return min(w, h) * 0.5
+
+    def overlay_layout(self, w, h):
+        """The mandala keeps the middle: the station logo small in the top left
+        corner, the clock as usual at the top right, the album cover in the
+        bottom left corner with the song lines beside it, flush left, on a
+        soft dark shade so they read over the bright rings."""
+        m = h * 0.045
+        cover = h * 0.22
+        text_h = h * 0.1
+        return {"logo": (m, m, h * 0.12), "cover": (m, h - m - cover, cover),
+                "text": (m + cover + h * 0.03, h - m - cover / 2 - text_h / 2, min(w * 0.5, h)),
+                "align": "left", "text_scale": 0.6,
+                "backdrop": (m + cover * 0.9, h - m - cover / 2, h * 0.62)}
+
+    def params(self, f):
+        """Advance the state; returns (rings, core). rings, outermost first,
+        as dicts: s (inner radius, 1: half the shorter side, before the
+        aspect), name and n (repeats) of the ornament, turn, colour, bright
+        (with the fade at the edge), light (how much the bright parts are
+        lightened), opacity (with the fade in and out).
+        core: (radius, rim colour, rim brightness)."""
+        self.spectrum.update(f)
+        _ease(self.energy, f, 4)
+        bass, mid, treble = self.energy
+        self.pulse += (f.beat - self.pulse) * min(1.0, f.dt * 8)
+        # the zoom never stops while there are rings; new ones come only with sound
+        grow = math.exp(f.dt * self.RATE) if self.rings else 1.0
+        for ring in self.rings:
+            ring["s"] *= grow
+            ring["turn"] += f.dt * ring["spin"]
+            # new rings fade in; when the sound stops, all of them fade out
+            if f.silent:
+                ring["shown"] = max(0.0, ring["shown"] - f.dt / self.FADE_OUT)
+            else:
+                ring["shown"] = min(1.0, ring["shown"] + f.dt / self.FADE_IN)
+        self.rings = [r for r in self.rings if r["s"] < self.FAR and (r["shown"] > 0 or not f.silent)]
+        birth = self.CORE * 0.85
+        if not f.silent:
+            if not self.rings:
+                self.count = 0                            # from the start of the order again
+            if not self.rings or self.rings[-1]["s"] > birth * self.SPACING ** 2:
+                self.rings.append(self._ring(birth))      # the first, or the first after a pause
+            while self.rings[-1]["s"] >= birth * self.SPACING:
+                self.rings.append(self._ring(self.rings[-1]["s"] / self.SPACING))
+        span = math.log(self.FAR / birth)
+        out = []
+        for ring in self.rings:
+            s = ring["s"]
+            v = min(1.0, self.spectrum.at(math.log(s / birth) / span) * 1.3)
+            fade = 1.0 - _smooth(2.4, self.FAR, s)          # the outermost fade into the dark
+            # the bass and the beat light the colours up, the treble a little too
+            out.append({"s": s, "name": ring["name"], "n": ring["n"], "turn": ring["turn"],
+                        "colour": ring["colour"], "light": 0.25 * bass + 0.25 * self.pulse + 0.1 * treble,
+                        "bright": fade * (0.9 + 0.15 * v + 0.1 * bass),
+                        "opacity": self.ALPHA * ring["shown"] * ring["shown"] * (3 - 2 * ring["shown"])})
+        newest = self.rings[-1]["colour"] if self.rings else self.SEQUENCE[0][1]
+        rim = _mix(newest, (0.95, 0.25, 0.15), 0.5)
+        return out, (self.CORE, rim, 0.5 + 0.2 * mid + 0.6 * self.pulse)
+
+    @classmethod
+    def depth(cls, n):
+        """Height of a ring's cell in cell widths."""
+        return math.log(cls.GROW) * n / TAU
+
+    def draw(self, cr, w, h, f):
+        rings, (core, rim, rim_bright) = self.params(f)
+        u = self.unit(w, h)
+        cr.set_source_rgb(0, 0, 0)
+        cr.paint()
+        cr.save()
+        cr.translate(w / 2, h / 2)
+        cr.scale(u * self.ASPECT, u)
+        ln = math.log(self.GROW)
+        for ring in rings:
+            if ring["bright"] <= 0.01 or ring["opacity"] <= 0.003:
+                continue
+            n = ring["n"]
+            cw, height = TAU / n, self.depth(n)
+            s, turn = ring["s"], ring["turn"]
+            step = 1 if s * cw * u > 40 else 2 if s * cw * u > 12 else 4      # fewer points for tiny cells
+            cr.push_group()
+            for outline, t in self.ORNAMENTS[ring["name"]][1]:
+                c = tone_colour(ring["colour"], min(1.0, t + ring["light"] * t))
+                cr.set_source_rgb(*(min(1.0, x * ring["bright"]) for x in c))
+                pts = outline[::step]
+                for i in range(n):
+                    a0 = turn + (i + 0.5) * cw
+                    for j, (x, y) in enumerate(pts):
+                        rr = s * math.exp(y / height * ln)
+                        (cr.line_to if j else cr.move_to)(math.cos(a0 + x * cw) * rr, math.sin(a0 + x * cw) * rr)
+                    cr.close_path()
+                cr.fill()
+            cr.pop_group_to_source()
+            cr.paint_with_alpha(ring["opacity"])
+        # the hole: almost black, with a dark red rim that flashes on the beat
+        g = cairo.RadialGradient(0, 0, core * 0.8, 0, 0, core * 1.25)
+        g.add_color_stop_rgba(0.0, 0.03, 0.0, 0.02, 1.0)
+        g.add_color_stop_rgba(0.42, 0.03, 0.0, 0.02, 1.0)
+        g.add_color_stop_rgba(0.62, *rim, min(1.0, rim_bright))
+        g.add_color_stop_rgba(1.0, *rim, 0.0)
+        cr.arc(0, 0, core * 1.25, 0, TAU)
+        cr.set_source(g)
+        cr.fill()
+        cr.restore()
+        footer(cr, w, h, f.caption, family=self.font)
+
+
 class GoomHD(Style):
     """GOOM 2k4 at the screen's own resolution.
 
@@ -3756,7 +4026,7 @@ class GoomHD(Style):
 
 STYLES = [GlowWaves, Nebula, LightRibbons, Pulsar, Spirograph, Supernova, OccasusSolis, AuroraBorealis,
           OpArt, RadioTower, StationClock, WorldClock, StripeFan, Resonance,
-          Kaleidoscope, TileFlight, Wave, RayWreath, GoomHD,
+          Kaleidoscope, TileFlight, Wave, RayWreath, Mandala, GoomHD,
           SpectrumBars, VUMeters, Oscilloscope, Blank]
 DEFAULT_STYLE = GlowWaves.id
 

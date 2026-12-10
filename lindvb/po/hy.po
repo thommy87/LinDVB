@@ -1962,6 +1962,9 @@ msgstr "Ալիք (futura)"
 msgid "Ray wreath (futura)"
 msgstr "Ճառագայթների պսակ (futura)"
 
+msgid "Mandala (futura)"
+msgstr "Մանդալա (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

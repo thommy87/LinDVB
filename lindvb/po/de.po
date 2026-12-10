@@ -1971,6 +1971,9 @@ msgstr "Wave (futura)"
 msgid "Ray wreath (futura)"
 msgstr "Strahlenkranz (futura)"
 
+msgid "Mandala (futura)"
+msgstr "Mandala (futura)"
+
 msgid "Goom HD (GPU)"
 msgstr "Goom HD (GPU)"
 

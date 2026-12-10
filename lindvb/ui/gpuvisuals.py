@@ -1465,6 +1465,61 @@ void main() {
 }
 """
 
+# --- Mandala: the ornaments, drawn once with cairo into an atlas (one tile per
+#     ornament, a cell wide), laid around the rings in log-polar coordinates ---------------
+MANDALA = PRELUDE + """
+uniform sampler2D u_atlas;
+uniform vec4 u_geo;          // centre x, y, unit (pixels), aspect
+uniform vec4 u_core;         // radius, rim brightness, depth of a ring (log), -
+uniform vec3 u_rim;
+uniform vec3 u_tiles;        // tile height, padding, atlas height (texels)
+uniform int u_rings;
+uniform vec4 u_ra[24];       // inner radius, repeats, tile, turn
+uniform vec4 u_rb[24];       // brightness, light, opacity, -
+uniform vec3 u_rcol[24];
+const float TAU = 6.2831853;
+vec3 tone(vec3 c, float t) {
+    return t < 0.5 ? c * (0.25 + 1.5 * t) : mix(c, vec3(1.0), (t - 0.5) * 0.9);
+}
+void main() {
+    vec2 px = v_uv * u_res;
+    vec2 q = (px - u_geo.xy) / u_geo.z;
+    q.x /= u_geo.w;
+    float rho2 = max(dot(q, q), 1e-8);
+    float lr = 0.5 * log(rho2);
+    float ang = atan(q.y, q.x);
+    // derivatives of the angle and the log radius without the jump of atan
+    vec2 qx = dFdx(q), qy = dFdy(q);
+    vec2 dang = vec2(q.x * qx.y - q.y * qx.x, q.x * qy.y - q.y * qy.x) / rho2;
+    vec2 dlr = vec2(dot(q, qx), dot(q, qy)) / rho2;
+    float ln = u_core.z;
+    vec3 col = vec3(0.0);
+    for (int k = 0; k < 24; k++) {
+        if (k >= u_rings) break;
+        vec4 ra = u_ra[k], rb = u_rb[k];
+        float v = (lr - log(ra.x)) / ln;
+        if (v < 0.0 || v > 1.0 || rb.x <= 0.005 || rb.z <= 0.003) continue;
+        float x = (ang - ra.w) * ra.y / TAU;                 // in cells, the texture repeats
+        float y = (ra.z * (u_tiles.x + u_tiles.y) + 0.5 * u_tiles.y + v * u_tiles.x) / u_tiles.z;
+        float sy = u_tiles.x / (ln * u_tiles.z);
+        vec4 t = textureGrad(u_atlas, vec2(x, y), vec2(dang.x * ra.y / TAU, dlr.x * sy),
+                             vec2(dang.y * ra.y / TAU, dlr.y * sy));
+        if (t.a <= 0.001) continue;
+        float shade = t.r / t.a;
+        vec3 c = min(tone(u_rcol[k], min(1.0, shade * (1.0 + rb.y))) * rb.x, vec3(1.0));
+        col = mix(col, c, t.a * rb.z);
+    }
+    // the hole: almost black, with a dark red rim that flashes on the beat
+    float r = sqrt(rho2) / (u_core.x * 1.25);
+    vec3 hole = vec3(0.03, 0.0, 0.02);
+    vec4 g = r < 0.42 ? vec4(hole, 1.0)
+           : r < 0.62 ? mix(vec4(hole, 1.0), vec4(u_rim, min(1.0, u_core.y)), (r - 0.42) / 0.2)
+           : mix(vec4(u_rim, min(1.0, u_core.y)), vec4(u_rim, 0.0), clamp((r - 0.62) / 0.38, 0.0, 1.0));
+    col = mix(col, g.rgb, g.a);
+    fragColor = vec4(col + dither(), 1.0);
+}
+"""
+
 # --- Tile flight: tiles as instanced quads with a glow around them -----------------------
 QUAD_VERTEX = """
 in vec2 a_corner;
@@ -2706,6 +2761,77 @@ class RayWreathRenderer(Renderer):
             ctx.blend(None)
 
 
+class MandalaRenderer(Renderer):
+    """The ornaments are drawn once with cairo into an atlas, the same
+    outlines as the cairo version, one tile a cell wide per ornament; the
+    shader lays them around the rings, so the edges stay as sharp."""
+
+    TILE_W, TILE_H, PAD = 512, 768, 16
+
+    def __init__(self, ctx, style):
+        super().__init__(ctx, style)
+        self.atlas = None
+        self.tiles = {}
+
+    def _atlas(self):
+        st, gl = self.style, self.gl
+        names = list(st.ORNAMENTS)
+        tw, th, pad = self.TILE_W, self.TILE_H, self.PAD
+        height = len(names) * (th + pad)
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, tw, height)
+        cr = cairo.Context(surf)
+        for m, name in enumerate(names):
+            n, parts = st.ORNAMENTS[name]
+            depth = st.depth(n)
+            top = m * (th + pad) + pad / 2
+            cr.save()
+            cr.rectangle(0, top - pad / 4, tw, th + pad / 2)
+            cr.clip()
+            for outline, tone in parts:
+                cr.set_source_rgb(tone, tone, tone)
+                for shift in (-1, 0, 1):             # the texture repeats across: wrap the outlines
+                    for j, (x, y) in enumerate(outline):
+                        (cr.line_to if j else cr.move_to)((x + 0.5 + shift) * tw, top + y / depth * th)
+                    cr.close_path()
+                cr.fill()
+            cr.restore()
+            self.tiles[name] = m
+        surf.flush()
+        tex = gl.texture()
+        gl.upload_rgba(tex, tw, height, surf.get_data())
+        gl.glTexParameteri(G.TEXTURE_2D, G.TEXTURE_WRAP_S, G.REPEAT)
+        gl.glTexParameteri(G.TEXTURE_2D, G.TEXTURE_MIN_FILTER, G.LINEAR_MIPMAP_LINEAR)
+        gl.glGenerateMipmap(G.TEXTURE_2D)
+        self.atlas_height = height
+        return tex
+
+    def render(self, f):
+        ctx, st = self.ctx, self.style
+        w, h = ctx.width, ctx.height
+        if self.atlas is None:
+            self.atlas = self._atlas()
+        rings, (core, rim, rim_bright) = st.params(f)
+        rings = rings[-24:]                 # the innermost, should there ever be more
+        prog = ctx.program("mandala", MANDALA).use()
+        self.gl.bind_texture(0, self.atlas)
+        prog.set_int("u_atlas", 0)
+        prog.set("u_geo", w / 2, h / 2, st.unit(w, h), st.ASPECT)
+        prog.set("u_core", core, rim_bright, math.log(st.GROW), 0.0)
+        prog.set("u_rim", *rim)
+        prog.set("u_tiles", self.TILE_H, self.PAD, self.atlas_height)
+        prog.set_int("u_rings", len(rings))
+        prog.set_array("u_ra", [v for r in rings for v in (r["s"], r["n"], self.tiles[r["name"]], r["turn"])], 4)
+        prog.set_array("u_rb", [v for r in rings for v in (r["bright"], r["light"], r["opacity"], 0.0)], 4)
+        prog.set_array("u_rcol", [c for r in rings for c in r["colour"]], 3)
+        ctx.fullscreen(prog)
+        ctx.footer(f.caption, self.style.font)
+
+    def free(self):
+        if self.atlas is not None:
+            self.gl.delete_texture(self.atlas)
+            self.atlas = None
+
+
 RENDERERS = {
     visuals.Blank: BlankRenderer,
     visuals.GlowWaves: GlowRenderer,
@@ -2729,6 +2855,7 @@ RENDERERS = {
     visuals.TileFlight: TilesRenderer,
     visuals.Wave: WaveRenderer,
     visuals.RayWreath: RayWreathRenderer,
+    visuals.Mandala: MandalaRenderer,
     visuals.GoomHD: GoomRenderer,
 }
 
