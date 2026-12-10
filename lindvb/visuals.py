@@ -3829,6 +3829,19 @@ class Mandala(Style):
     def unit(self, w, h):
         return min(w, h) * 0.5
 
+    def overlay_layout(self, w, h):
+        """The mandala keeps the middle: the station logo small in the top left
+        corner, the clock as usual at the top right, the album cover in the
+        bottom left corner with the song lines beside it, flush left, on a
+        soft dark shade so they read over the bright rings."""
+        m = h * 0.045
+        cover = h * 0.22
+        text_h = h * 0.1
+        return {"logo": (m, m, h * 0.12), "cover": (m, h - m - cover, cover),
+                "text": (m + cover + h * 0.03, h - m - cover / 2 - text_h / 2, min(w * 0.5, h)),
+                "align": "left", "text_scale": 0.6,
+                "backdrop": (m + cover * 0.9, h - m - cover / 2, h * 0.62)}
+
     def params(self, f):
         """Advance the state; returns (rings, core). rings, outermost first,
         as dicts: s (inner radius, 1: half the shorter side, before the

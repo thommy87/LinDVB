@@ -331,10 +331,10 @@ def test_sunset_clouds_drift_right_and_grow_from_the_music():
     assert sum(loud.clouds[:16]) > sum(quiet.clouds[:16])   # newest (left) columns: louder, cloudier
 
 
-@pytest.mark.parametrize("style_id", ["resonance", "kaleidoscope", "tiles", "wave", "raywreath"])
+@pytest.mark.parametrize("style_id", ["resonance", "kaleidoscope", "tiles", "wave", "raywreath", "mandala"])
 def test_new_styles_follow_the_music_and_rest_in_silence(style_id):
-    """Resonance, kaleidoscope, tile flight, wave and ray wreath move
-    with the music and stand still in silence."""
+    """Resonance, kaleidoscope, tile flight, wave, ray wreath and mandala
+    move with the music and stand still in silence."""
     cairo = pytest.importorskip("cairo")
     from lindvb.visuals import style_by_id
 
@@ -424,3 +424,73 @@ def test_palette_changes_with_every_new_song(style_id):
             first = style.palette.index
     assert first == 0 and style.palette.index == 1
     assert style.palette.colour(0) == style.palette.palettes[1][0]   # after the cross-fade
+
+
+def test_mandala_rings_come_with_sound_in_order_and_fade_out_in_silence():
+    """No ring without sound; with sound they come out of the hole in the
+    original's order at one steady pace, whatever the bass, and fade in; when
+    the sound stops they fade out and are gone; with sound again the order
+    starts anew."""
+    from lindvb.audioviz import Frame
+    from lindvb.visuals import Mandala
+
+    def run(style, seconds, silent, bass=0.5):
+        for _k in range(int(seconds * 30)):
+            f = Frame(dt=1 / 30, silent=silent)
+            f.bands = [0.0 if silent else bass] * len(f.bands)
+            f.bass = 0.0 if silent else bass
+            out = style.params(f)
+        return out
+
+    style = Mandala()
+    rings, _core = run(style, 3, True)
+    assert rings == []
+    rings, _core = run(style, 4, False)
+    names = [r["name"] for r in rings]                     # outermost (oldest) first
+    assert names == [n for n, _c in Mandala.SEQUENCE[:len(names)]]
+    assert rings[0]["colour"] == Mandala.SEQUENCE[0][1]
+    assert rings[0]["opacity"] == pytest.approx(Mandala.ALPHA)
+    assert rings[-1]["opacity"] < Mandala.ALPHA - 0.05     # the newest is still fading in
+    soft, loud = Mandala(), Mandala()
+    a, _ = run(soft, 4, False, bass=0.05)
+    b, _ = run(loud, 4, False, bass=1.0)
+    assert [r["s"] for r in a] == pytest.approx([r["s"] for r in b])    # the bass does not drive the zoom
+    rings, _core = run(style, 1, True)
+    assert rings and all(r["opacity"] < 0.8 * Mandala.ALPHA for r in rings)
+    rings, _core = run(style, 2, True)
+    assert rings == []
+    rings, _core = run(style, 0.2, False)
+    assert [r["name"] for r in rings] == [Mandala.SEQUENCE[0][0]]
+
+
+def test_mandala_atlas_holds_every_ornament():
+    """The GPU draws the same outlines as cairo, from one atlas tile per ornament."""
+    pytest.importorskip("cairo")
+    from lindvb.ui.gpuvisuals import MANDALA, MandalaRenderer
+    from lindvb.visuals import Mandala
+
+    class FakeGL:
+        def texture(self):
+            return 1
+
+        def upload_rgba(self, tex, w, h, data):
+            self.size, self.data = (w, h), bytes(data)
+
+        def glTexParameteri(self, *args):
+            pass
+
+        def glGenerateMipmap(self, *args):
+            pass
+
+    class Ctx:
+        gl = FakeGL()
+
+    r = MandalaRenderer(Ctx(), Mandala())
+    r._atlas()
+    w, h = Ctx.gl.size
+    assert sorted(r.tiles.values()) == list(range(len(Mandala.ORNAMENTS)))
+    step = MandalaRenderer.TILE_H + MandalaRenderer.PAD
+    for name, m in r.tiles.items():                  # every tile has something drawn in it
+        rows = Ctx.gl.data[m * step * w * 4:(m + 1) * step * w * 4]
+        assert any(rows[3::4]), name
+    assert "textureGrad" in MANDALA and "u_atlas" in MANDALA
