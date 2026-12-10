@@ -996,10 +996,11 @@ class GstReader:
         those that did."""
         with self._lock:
             self._gate_timer = 0
-            if gen != self._gen:
-                return False
-            release, self._held, self._expected = self._held, [], 0
-        self._release(release)
+            release = []
+            if gen == self._gen:
+                release, self._held, self._expected = self._held, [], 0
+        if release:
+            self._release(release)
         return False
 
     def _release(self, held):
