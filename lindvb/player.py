@@ -26,7 +26,7 @@ from .media_info import (AudioTrack, audio_track_labels, hls_has_alternate_audio
 from .audioviz import AudioAnalysis, parse_spectrum  # noqa: E402
 from .loudness import LoudnessMeter, k_weighting  # noqa: E402
 from . import (captions, compat, debuglog, flowwatch, hwaccel, passthrough,  # noqa: E402
-               subrender, trackcatalog, tsclock, vttdraw, vttload)
+               subrender, trackcatalog, tsclock, vttdraw, vttload, widevine)
 from .teletext import (DEFAULT_SUBTITLE_PAGES, TeletextPage, subtitle_pages_from_pmt,  # noqa: E402
                        teletext_in_pmt)
 from .ca import parse_pmt  # noqa: E402
@@ -319,6 +319,8 @@ def describe_error(err, debug=""):
             return (f"{who} refused the stream (HTTP {code}). It may be "
                     "limited to certain countries or devices.")
         return f"The stream was not found on the server (HTTP {code})."
+    if widevine.is_decrypt_error(err):
+        return widevine.describe(err.message)
     return err.message
 
 
@@ -719,6 +721,8 @@ class Player(GObject.Object):
             self._dvbsub_shadow_hook(pb)
             self._flow_hook(pb)
         self._ts_clock_hook(pb)
+        widevine.prepare()              # the decryptor, should the stream need it
+        pb.connect("deep-element-added", self._on_drm_element)
         pb.set_property("video-sink", self.video.sink)
         # subtitles start switched off; the user turns them on in Subtitles
         if not self._text_wanted():
@@ -2232,6 +2236,12 @@ class Player(GObject.Object):
             return False
         GLib.idle_add(done)
 
+    def _on_drm_element(self, _bin, _sub, element):
+        """The Widevine decryptor (a protected DASH stream): its licences."""
+        f = element.get_factory()
+        if f is not None and f.get_name() == widevine.ELEMENT and self.uri:
+            widevine.attach(element, self.uri, log=lambda t: debuglog.write("Player", t))
+
     def _engine_pb3(self, uri):
         """True to open *uri* with playbin3."""
         engine = self.settings.get("stream_engine", "auto")
@@ -3409,6 +3419,15 @@ class Player(GObject.Object):
 
     def _on_message(self, bus, msg):
         t = msg.type
+        if t == Gst.MessageType.ELEMENT and widevine.failure(msg) is not None:
+            # the Widevine decryptor failed inside the adaptive demuxer
+            # (which keeps the error itself): say why, once per playback
+            text = widevine.describe(widevine.failure(msg), self.uri or "")
+            debuglog.write("Player", f"Widevine: {text}")
+            if self._error_token != self._token:
+                self._error_token = self._token
+                self.emit("error", text)
+            return
         if t == Gst.MessageType.ERROR:
             err, _dbg = msg.parse_error()
             debuglog.write("Player", f"error from {msg.src.get_name() if msg.src else '?'}: "

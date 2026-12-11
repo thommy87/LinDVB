@@ -5915,3 +5915,127 @@ msgstr "Δέκτης"
 #: lindvb/ui/spectrum.py
 msgid "No tuner"
 msgstr "Χωρίς δέκτη"
+
+#: lindvb/widevine.py
+msgid "system package"
+msgstr "πακέτο συστήματος"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor ({m})."
+msgstr "Η Google δεν προσφέρει μονάδα Widevine για αυτόν τον επεξεργαστή ({m})."
+
+#: lindvb/widevine.py
+msgid "Google's update server sent no Widevine module ({s})."
+msgstr "Ο διακομιστής ενημερώσεων της Google δεν έστειλε μονάδα Widevine ({s})."
+
+#: lindvb/widevine.py
+msgid "The download is too large."
+msgstr "Η λήψη είναι πολύ μεγάλη."
+
+#: lindvb/widevine.py
+msgid "No download address worked."
+msgstr "Καμία διεύθυνση λήψης δεν λειτούργησε."
+
+#: lindvb/widevine.py
+msgid "The downloaded file is damaged (checksum mismatch)."
+msgstr "Το αρχείο που λήφθηκε είναι κατεστραμμένο (το άθροισμα ελέγχου δεν ταιριάζει)."
+
+#: lindvb/widevine.py
+msgid "The download has no Widevine module for this processor."
+msgstr "Η λήψη δεν περιέχει μονάδα Widevine για αυτόν τον επεξεργαστή."
+
+#: lindvb/widevine.py
+msgid "The download is not a Widevine component."
+msgstr "Η λήψη δεν είναι στοιχείο Widevine."
+
+#: lindvb/widevine.py
+msgid "No licence server is set for this channel."
+msgstr "Δεν έχει οριστεί διακομιστής αδειών για αυτό το κανάλι."
+
+#: lindvb/widevine.py
+msgid "The licence server's answer could not be read: {e}"
+msgstr "Η απάντηση του διακομιστή αδειών δεν μπορεί να διαβαστεί: {e}"
+
+#: lindvb/widevine.py
+msgid "No licence server is known for this channel. Enter it as the channel's licence (an M3U playlist gives it with #KODIPROP:inputstream.adaptive.license_key=…)."
+msgstr "Δεν είναι γνωστός διακομιστής αδειών για αυτό το κανάλι. Εισαγάγετέ τον ως άδεια του καναλιού (μια λίστα M3U τον δίνει με #KODIPROP:inputstream.adaptive.license_key=…)."
+
+#: lindvb/widevine.py
+msgid "The licence server refused the licence: {e}"
+msgstr "Ο διακομιστής αδειών αρνήθηκε την άδεια: {e}"
+
+#: lindvb/widevine.py
+msgid "This channel is protected with Widevine. LinDVB needs Google's Widevine module for it: install Chrome or Firefox, or download it under Preferences › Internet › Widevine."
+msgstr "Αυτό το κανάλι προστατεύεται με Widevine. Το LinDVB χρειάζεται γι' αυτό τη μονάδα Widevine της Google: εγκαταστήστε το Chrome ή το Firefox ή κατεβάστε την από Προτιμήσεις › Διαδίκτυο › Widevine."
+
+#: lindvb/widevine.py
+msgid "The licence server of this channel refused the licence. The channel may need a login, or may not be available for Linux (Widevine L3)."
+msgstr "Ο διακομιστής αδειών αυτού του καναλιού αρνήθηκε την άδεια. Το κανάλι ίσως απαιτεί σύνδεση ή δεν είναι διαθέσιμο για Linux (Widevine L3)."
+
+#: lindvb/widevine.py
+msgid "The licence has no key for this picture quality. Services often allow Linux (Widevine L3) only SD or 720p."
+msgstr "Η άδεια δεν έχει κλειδί για αυτή την ποιότητα εικόνας. Οι υπηρεσίες συχνά επιτρέπουν στο Linux (Widevine L3) μόνο SD ή 720p."
+
+#: lindvb/ui/widevine.py
+msgid "Some internet channels are protected with Google's Widevine DRM. LinDVB plays them with Google's Widevine module, the one Chrome and Firefox use. It is not part of LinDVB: LinDVB uses the one of an installed Chrome, Chromium or Firefox, or downloads it from Google once if you agree. On Linux the module only gets the keys services allow for software playback (Widevine L3), often SD or 720p."
+msgstr "Ορισμένα κανάλια διαδικτύου προστατεύονται με το DRM Widevine της Google. Το LinDVB τα αναπαράγει με τη μονάδα Widevine της Google, την ίδια που χρησιμοποιούν το Chrome και το Firefox. Δεν αποτελεί μέρος του LinDVB: το LinDVB χρησιμοποιεί τη μονάδα ενός εγκατεστημένου Chrome, Chromium ή Firefox ή την κατεβάζει μία φορά από την Google αν συμφωνήσετε. Στο Linux η μονάδα λαμβάνει μόνο τα κλειδιά που επιτρέπουν οι υπηρεσίες για αναπαραγωγή μέσω λογισμικού (Widevine L3), συχνά SD ή 720p."
+
+#: lindvb/ui/widevine.py
+msgid "Download from Google…"
+msgstr "Λήψη από την Google…"
+
+#: lindvb/ui/widevine.py
+msgid "Widevine module"
+msgstr "Μονάδα Widevine"
+
+#: lindvb/ui/widevine.py
+msgid "This LinDVB package has no Widevine decryptor, so protected channels cannot play."
+msgstr "Αυτό το πακέτο LinDVB δεν έχει αποκρυπτογραφητή Widevine, οπότε τα προστατευμένα κανάλια δεν μπορούν να αναπαραχθούν."
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor."
+msgstr "Η Google δεν προσφέρει μονάδα Widevine για αυτόν τον επεξεργαστή."
+
+#: lindvb/ui/widevine.py
+msgid "No Widevine module found. Install Chrome or Firefox, or download it from Google."
+msgstr "Δεν βρέθηκε μονάδα Widevine. Εγκαταστήστε το Chrome ή το Firefox ή κατεβάστε την από την Google."
+
+#: lindvb/ui/widevine.py
+msgid "In use: version {v} ({where})"
+msgstr "Σε χρήση: έκδοση {v} ({where})"
+
+#: lindvb/ui/widevine.py
+msgid "Update from Google…"
+msgstr "Ενημέρωση από την Google…"
+
+#: lindvb/ui/widevine.py
+msgid "Download Google's Widevine module?"
+msgstr "Λήψη της μονάδας Widevine της Google;"
+
+#: lindvb/ui/widevine.py
+msgid "LinDVB downloads the Widevine Content Decryption Module (about 22 MB) from Google's update server, the same file Chrome and Firefox download. It is proprietary software by Google, under Google's terms, and not part of LinDVB. LinDVB keeps it in your personal data folder and loads it only for channels protected with Widevine."
+msgstr "Το LinDVB κατεβάζει το Widevine Content Decryption Module (περίπου 22 MB) από τον διακομιστή ενημερώσεων της Google, το ίδιο αρχείο που κατεβάζουν το Chrome και το Firefox. Είναι ιδιόκτητο λογισμικό της Google, υπόκειται στους όρους της Google και δεν αποτελεί μέρος του LinDVB. Το LinDVB το φυλάσσει στον προσωπικό σας φάκελο δεδομένων και το φορτώνει μόνο για κανάλια που προστατεύονται με Widevine."
+
+#: lindvb/ui/widevine.py
+msgid "Downloading…"
+msgstr "Λήψη…"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading… {p} %"
+msgstr "Λήψη… {p} %"
+
+#: lindvb/ui/widevine.py
+msgid "The download failed: {e}"
+msgstr "Η λήψη απέτυχε: {e}"
+
+#: lindvb/ui/dialogs.py
+msgid "Widevine licence"
+msgstr "Άδεια Widevine"
+
+#: lindvb/ui/dialogs.py
+msgid "For streams protected with Widevine: the licence server, optionally with headers in Kodi's form “URL|Header=value&…”. Leave it empty when the stream is not protected or its manifest names the server."
+msgstr "Για ροές που προστατεύονται με Widevine: ο διακομιστής αδειών, προαιρετικά με κεφαλίδες στη μορφή του Kodi «URL|Κεφαλίδα=τιμή&…». Αφήστε το κενό αν η ροή δεν προστατεύεται ή αν το manifest της αναφέρει τον διακομιστή."
+
+#: lindvb/widevine.py
+msgid "downloaded from Google"
+msgstr "λήφθηκε από την Google"

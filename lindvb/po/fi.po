@@ -5915,3 +5915,127 @@ msgstr "Viritin"
 #: lindvb/ui/spectrum.py
 msgid "No tuner"
 msgstr "Ei viritintä"
+
+#: lindvb/widevine.py
+msgid "system package"
+msgstr "järjestelmäpaketti"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor ({m})."
+msgstr "Google ei tarjoa Widevine-moduulia tälle suorittimelle ({m})."
+
+#: lindvb/widevine.py
+msgid "Google's update server sent no Widevine module ({s})."
+msgstr "Googlen päivityspalvelin ei lähettänyt Widevine-moduulia ({s})."
+
+#: lindvb/widevine.py
+msgid "The download is too large."
+msgstr "Lataus on liian suuri."
+
+#: lindvb/widevine.py
+msgid "No download address worked."
+msgstr "Mikään latausosoite ei toiminut."
+
+#: lindvb/widevine.py
+msgid "The downloaded file is damaged (checksum mismatch)."
+msgstr "Ladattu tiedosto on vioittunut (tarkistussumma ei täsmää)."
+
+#: lindvb/widevine.py
+msgid "The download has no Widevine module for this processor."
+msgstr "Latauksessa ei ole Widevine-moduulia tälle suorittimelle."
+
+#: lindvb/widevine.py
+msgid "The download is not a Widevine component."
+msgstr "Lataus ei ole Widevine-komponentti."
+
+#: lindvb/widevine.py
+msgid "No licence server is set for this channel."
+msgstr "Tälle kanavalle ei ole asetettu lisenssipalvelinta."
+
+#: lindvb/widevine.py
+msgid "The licence server's answer could not be read: {e}"
+msgstr "Lisenssipalvelimen vastausta ei voitu lukea: {e}"
+
+#: lindvb/widevine.py
+msgid "No licence server is known for this channel. Enter it as the channel's licence (an M3U playlist gives it with #KODIPROP:inputstream.adaptive.license_key=…)."
+msgstr "Tälle kanavalle ei tunneta lisenssipalvelinta. Anna se kanavan lisenssiksi (M3U-luettelo ilmoittaa sen rivillä #KODIPROP:inputstream.adaptive.license_key=…)."
+
+#: lindvb/widevine.py
+msgid "The licence server refused the licence: {e}"
+msgstr "Lisenssipalvelin hylkäsi lisenssin: {e}"
+
+#: lindvb/widevine.py
+msgid "This channel is protected with Widevine. LinDVB needs Google's Widevine module for it: install Chrome or Firefox, or download it under Preferences › Internet › Widevine."
+msgstr "Tämä kanava on suojattu Widevinella. LinDVB tarvitsee siihen Googlen Widevine-moduulin: asenna Chrome tai Firefox tai lataa se kohdasta Asetukset › Internet › Widevine."
+
+#: lindvb/widevine.py
+msgid "The licence server of this channel refused the licence. The channel may need a login, or may not be available for Linux (Widevine L3)."
+msgstr "Kanavan lisenssipalvelin hylkäsi lisenssin. Kanava saattaa vaatia kirjautumisen tai se ei ole saatavilla Linuxille (Widevine L3)."
+
+#: lindvb/widevine.py
+msgid "The licence has no key for this picture quality. Services often allow Linux (Widevine L3) only SD or 720p."
+msgstr "Lisenssissä ei ole avainta tälle kuvanlaadulle. Palvelut sallivat Linuxissa (Widevine L3) usein vain SD:n tai 720p:n."
+
+#: lindvb/ui/widevine.py
+msgid "Some internet channels are protected with Google's Widevine DRM. LinDVB plays them with Google's Widevine module, the one Chrome and Firefox use. It is not part of LinDVB: LinDVB uses the one of an installed Chrome, Chromium or Firefox, or downloads it from Google once if you agree. On Linux the module only gets the keys services allow for software playback (Widevine L3), often SD or 720p."
+msgstr "Osa internetkanavista on suojattu Googlen Widevine-DRM:llä. LinDVB toistaa ne Googlen Widevine-moduulilla, samalla jota Chrome ja Firefox käyttävät. Se ei ole osa LinDVB:tä: LinDVB käyttää asennetun Chromen, Chromiumin tai Firefoxin moduulia tai lataa sen kerran Googlelta, jos hyväksyt. Linuxissa moduuli saa vain avaimet, jotka palvelut sallivat ohjelmistotoistoon (Widevine L3), usein SD tai 720p."
+
+#: lindvb/ui/widevine.py
+msgid "Download from Google…"
+msgstr "Lataa Googlelta…"
+
+#: lindvb/ui/widevine.py
+msgid "Widevine module"
+msgstr "Widevine-moduuli"
+
+#: lindvb/ui/widevine.py
+msgid "This LinDVB package has no Widevine decryptor, so protected channels cannot play."
+msgstr "Tästä LinDVB-paketista puuttuu Widevine-salauksenpurkaja, joten suojattuja kanavia ei voi toistaa."
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor."
+msgstr "Google ei tarjoa Widevine-moduulia tälle suorittimelle."
+
+#: lindvb/ui/widevine.py
+msgid "No Widevine module found. Install Chrome or Firefox, or download it from Google."
+msgstr "Widevine-moduulia ei löytynyt. Asenna Chrome tai Firefox tai lataa se Googlelta."
+
+#: lindvb/ui/widevine.py
+msgid "In use: version {v} ({where})"
+msgstr "Käytössä: versio {v} ({where})"
+
+#: lindvb/ui/widevine.py
+msgid "Update from Google…"
+msgstr "Päivitä Googlelta…"
+
+#: lindvb/ui/widevine.py
+msgid "Download Google's Widevine module?"
+msgstr "Ladataanko Googlen Widevine-moduuli?"
+
+#: lindvb/ui/widevine.py
+msgid "LinDVB downloads the Widevine Content Decryption Module (about 22 MB) from Google's update server, the same file Chrome and Firefox download. It is proprietary software by Google, under Google's terms, and not part of LinDVB. LinDVB keeps it in your personal data folder and loads it only for channels protected with Widevine."
+msgstr "LinDVB lataa Widevine Content Decryption Modulen (noin 22 Mt) Googlen päivityspalvelimelta, saman tiedoston jonka Chrome ja Firefox lataavat. Se on Googlen suljettua ohjelmistoa, Googlen ehtojen alainen, eikä osa LinDVB:tä. LinDVB säilyttää sen henkilökohtaisessa datakansiossasi ja lataa sen vain Widevinella suojatuille kanaville."
+
+#: lindvb/ui/widevine.py
+msgid "Downloading…"
+msgstr "Ladataan…"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading… {p} %"
+msgstr "Ladataan… {p} %"
+
+#: lindvb/ui/widevine.py
+msgid "The download failed: {e}"
+msgstr "Lataus epäonnistui: {e}"
+
+#: lindvb/ui/dialogs.py
+msgid "Widevine licence"
+msgstr "Widevine-lisenssi"
+
+#: lindvb/ui/dialogs.py
+msgid "For streams protected with Widevine: the licence server, optionally with headers in Kodi's form “URL|Header=value&…”. Leave it empty when the stream is not protected or its manifest names the server."
+msgstr "Widevinella suojatuille virroille: lisenssipalvelin, valinnaisesti otsakkeineen Kodin muodossa ”URL|Otsake=arvo&…”. Jätä tyhjäksi, jos virta ei ole suojattu tai sen manifesti nimeää palvelimen."
+
+#: lindvb/widevine.py
+msgid "downloaded from Google"
+msgstr "ladattu Googlelta"

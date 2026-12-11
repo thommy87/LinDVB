@@ -51,7 +51,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import sourcestate
+from . import sourcestate, widevine
 from .i18n import _
 
 # Captures of internet streams get adapter numbers from here up: no
@@ -83,6 +83,10 @@ STALL_CHECK = 2                  # seconds between two looks
 # the pipeline is built again at once, a few times, before the first data
 MUX_RESTARTS = 3
 MUX_RESTART_DELAY_MS = 100
+# an adaptive stream's streams reach the muxer together (see
+# GstReader._leave_out_text), waiting this long at most for each other
+GATE_TIMEOUT_MS = 3000
+GATE_QUEUE_NS = 10 * 1000 ** 3       # what a waiting stream's queue holds
 
 QUALITIES = ("auto", "best")
 
@@ -707,6 +711,10 @@ class GstReader:
         self.source_uri = None           # what GStreamer opens instead of url
         self._manifest_checked = False   # looked for a compressed playlist
         self._mux_restarts = 0           # muxer failures before the first data
+        self._expected = 0
+        self._parsed = 0
+        self._held = []
+        self._gate_timer = 0
         self._watch = 0                  # FIRST_DATA_TIMEOUT timer
         self._stall_watch = 0            # STALL_TIMEOUT timer
         self._last_data = 0.0            # time.monotonic() of the last data
@@ -749,6 +757,7 @@ class GstReader:
     # -- pipeline ----------------------------------------------------------------
     def _build(self):
         Gst = self.Gst
+        widevine.prepare()               # the decryptor, should the stream need it
         self._gen += 1
         gen = self._gen
         self.passthrough = None
@@ -773,6 +782,13 @@ class GstReader:
         self._sink = sink
         self._mux = None
         self._rendition_pids = set()
+        with self._lock:
+            self._expected = 0               # streams the muxer waits for
+            self._parsed = 0                 # streams parsebin handed on
+            self._held = []
+            if self._gate_timer:
+                self.GLib.source_remove(self._gate_timer)
+                self._gate_timer = 0
         if self.cues is not None:
             self.cues.restart()             # the new muxer starts its PTS again
         pl.connect("deep-element-added", self._on_element)
@@ -829,6 +845,11 @@ class GstReader:
         """The adaptive demuxer: the variant choice (auto or the best one).
         A tsdemux in it: the segments for the cue writer's clock."""
         f = element.get_factory()
+        if f is not None and f.get_name() == widevine.ELEMENT:
+            # a Widevine-protected stream (DASH with CENC): the licence
+            from . import debuglog
+            widevine.attach(element, self.url, log=lambda t: debuglog.write("Stream", t))
+            return
         if f is not None and f.get_name() == "tsdemux" and self.cues is not None:
             self.cues.watch_input(element)
             return
@@ -946,24 +967,80 @@ class GstReader:
             pad.link(chain[0].get_static_pad("sink"))
             out = chain[-1].get_static_pad("src")
             out.add_probe(Gst.PadProbeType.EVENT_DOWNSTREAM, self._clean_language)
-            tmpl = self._mux.get_pad_template("sink_%d")
-            caps = pad.get_current_caps() or pad.query_caps(None)
-            mpad = None
-            if fmt or (tmpl is not None and caps is not None and
-                       caps.can_intersect(tmpl.get_caps())):
-                mpad = self._audio_rendition_pad(pad, name, tmpl, chain[0])
-                if mpad is None:
-                    mpad = self._mux.request_pad_simple("sink_%d")
-            if mpad is None or out.link(mpad) != Gst.PadLinkReturn.OK:
-                # a stream mpegtsmux does not take (e.g. TTML subtitles): drop it
-                if mpad is not None:
-                    self._mux.release_request_pad(mpad)
-                fake = Gst.ElementFactory.make("fakesink")
-                fake.set_property("sync", False)
-                fake.set_property("async", False)
-                pl.add(fake)
-                fake.sync_state_with_parent()
-                out.link(fake.get_static_pad("sink"))
+            self._parsed += 1
+            held = self._expected > 0
+            if held:
+                # wait for the other streams (see _leave_out_text) before the
+                # muxer sees this one
+                q = chain[0]
+                q.set_property("max-size-buffers", 0)
+                q.set_property("max-size-bytes", 0)
+                q.set_property("max-size-time", GATE_QUEUE_NS)
+                block = out.add_probe(Gst.PadProbeType.BLOCK_DOWNSTREAM,
+                                      lambda *_a: Gst.PadProbeReturn.OK)
+                self._held.append((pl, pad, name, fmt, chain[0], out, block))
+                if self._parsed >= self._expected:
+                    release, self._held, self._expected = self._held, [], 0
+                else:
+                    release = None
+                    if not self._gate_timer:
+                        self._gate_timer = self.GLib.timeout_add(
+                            GATE_TIMEOUT_MS, self._open_gate, self._gen)
+        if not held:
+            self._to_mux(pl, pad, name, fmt, chain[0], out)
+        elif release:
+            self._release(release)
+
+    def _open_gate(self, gen):
+        """Main thread: not every stream came in GATE_TIMEOUT_MS; go on with
+        those that did."""
+        with self._lock:
+            self._gate_timer = 0
+            release = []
+            if gen == self._gen:
+                release, self._held, self._expected = self._held, [], 0
+        if release:
+            self._release(release)
+        return False
+
+    def _release(self, held):
+        """Hand the held streams to the muxer together, so its first program
+        has them all."""
+        Gst = self.Gst
+        with self._lock:
+            if self._gate_timer:
+                self.GLib.source_remove(self._gate_timer)
+                self._gate_timer = 0
+        # every stream gets its muxer pad before any of them flows: the
+        # muxer waits for data on all its pads before its first output
+        for pl, pad, name, fmt, first, out, _block in held:
+            self._to_mux(pl, pad, name, fmt, first, out)
+        for _pl, _pad, _name, _fmt, first, out, block in held:
+            first.set_property("max-size-buffers", 200)
+            first.set_property("max-size-bytes", 10 * 1024 * 1024)
+            first.set_property("max-size-time", Gst.SECOND)
+            out.remove_probe(block)
+
+    def _to_mux(self, pl, pad, name, fmt, first, out):
+        Gst = self.Gst
+        tmpl = self._mux.get_pad_template("sink_%d")
+        caps = pad.get_current_caps() or pad.query_caps(None)
+        mpad = None
+        if fmt or (tmpl is not None and caps is not None and
+                   caps.can_intersect(tmpl.get_caps())):
+            mpad = self._audio_rendition_pad(pad, name, tmpl, first)
+            if mpad is None:
+                mpad = self._mux.request_pad_simple("sink_%d")
+        if mpad is None or out.link(mpad) != Gst.PadLinkReturn.OK:
+            # a stream mpegtsmux does not take (e.g. TTML subtitles): drop it
+            if mpad is not None:
+                self._mux.release_request_pad(mpad)
+            fake = Gst.ElementFactory.make("fakesink")
+            fake.set_property("sync", False)
+            fake.set_property("async", False)
+            pl.add(fake)
+            fake.sync_state_with_parent()
+            out.link(fake.get_static_pad("sink"))
 
     def _audio_rendition_pad(self, pad, name, tmpl, first):
         """An HLS audio rendition (hlsdemux2 names its stream ".../audio-NAME"):
@@ -1065,6 +1142,11 @@ class GstReader:
         Gst = self.Gst
         if gen != self._gen or self.closed:
             return
+        if msg.type == Gst.MessageType.ELEMENT:
+            text = widevine.failure(msg)
+            if text is not None:
+                self._broken(gen, widevine.describe(text, self.url), sourcestate.UNSUPPORTED)
+            return
         if msg.type == Gst.MessageType.ERROR:
             err, dbg = msg.parse_error()
             if self._muxer_start_failed(msg, err):
@@ -1072,6 +1154,8 @@ class GstReader:
             event = sourcestate.from_gst_error(err, dbg)
             reason = sourcestate.refused_text(f"{err.message} {dbg or ''}") \
                 if event == sourcestate.REFUSED else err.message
+            if widevine.is_decrypt_error(err):
+                reason = widevine.describe(err.message, self.url)
             self._broken(gen, reason, event)
         elif msg.type == Gst.MessageType.EOS:
             self._broken(gen, _("the server ended the stream"), sourcestate.ENDED)
@@ -1123,8 +1207,19 @@ class GstReader:
         keep = [st.get_stream_id() for st in without_variant_sound(streams)
                 if not st.get_stream_type() & Gst.StreamType.TEXT]
         sounds = sum(1 for st in streams if st.get_stream_type() & Gst.StreamType.AUDIO)
-        if keep and (len(keep) < len(streams) or sounds > 1):
+        chosen = keep and (len(keep) < len(streams) or sounds > 1)
+        if chosen:
             msg.src.send_event(Gst.Event.new_select_streams(keep))
+        # the muxer writes its program table with its first output: a stream
+        # that comes after it changes the table, and the player's tsdemux then
+        # starts all its streams anew, ending a picture that had no key frame
+        # yet with an error (a Widevine sound comes later than the picture).
+        # So the streams wait for each other, GATE_TIMEOUT_MS at most.
+        types = {st.get_stream_type() for st in streams
+                 if st.get_stream_id() in keep}
+        with self._lock:
+            if not self._parsed and self.passthrough is None:
+                self._expected = len(keep) if chosen else len(types)
 
     def _teardown(self):
         if self._watch:

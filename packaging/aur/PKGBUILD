@@ -5,7 +5,7 @@ pkgname=lindvb
 pkgver=0.14.0
 pkgrel=1
 pkgdesc="Digital TV and radio app for GNOME: watch and record DVB and internet TV and radio"
-arch=('any')
+arch=('x86_64' 'aarch64')
 url="https://github.com/thommy87/LinDVB"
 license=('GPL-2.0-or-later')
 depends=(
@@ -19,13 +19,17 @@ optdepends=(
   'gst-plugins-ugly: more audio and video formats'
   'gst-plugin-pipewire: audio output through PipeWire'
 )
-makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel')
+makedepends=('python-build' 'python-installer' 'python-setuptools' 'python-wheel' 'meson')
 source=("https://github.com/thommy87/LinDVB/releases/download/v${pkgver}/lindvb-${pkgver}.tar.gz")
 sha256sums=('SKIP')
 
 build() {
   cd "lindvb-${pkgver}"
   python -m build --wheel --no-isolation
+  # the Widevine decryptor (native/widevine); Google's Widevine module is not
+  # packaged: LinDVB uses Chrome's or Firefox's, or downloads it on request
+  meson setup build-widevine native/widevine --buildtype=release --prefix=/usr
+  meson compile -C build-widevine
 }
 
 package() {
@@ -35,5 +39,6 @@ package() {
   local site
   site="$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')"
   printf '{"package": "aur", "channel": "release"}\n' > "$pkgdir$site/lindvb/_build.json"
+  install -Dm644 build-widevine/libgstlindvbwidevine.so -t "$pkgdir$site/lindvb/native"
   install -Dm644 THIRD-PARTY-NOTICES.md -t "$pkgdir/usr/share/doc/$pkgname"
 }

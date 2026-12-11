@@ -73,12 +73,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # the Widevine decryptor (native/widevine) is compiled into the .deb
+      - name: Install build tools
+        uses: ./.github/actions/apt-install
+        with:
+          name: deb-build
+          packages: meson ninja-build g++ libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+
       - name: Build the .deb
         run: packaging/build-deb.sh
 
       - name: Find the .deb
         id: deb
-        run: echo "path=$(ls "$PWD"/build/lindvb_*_all.deb | head -1)" >> "$GITHUB_OUTPUT"
+        run: echo "path=$(ls "$PWD"/build/lindvb_*.deb | head -1)" >> "$GITHUB_OUTPUT"
 
       # apt pulls the Depends from the Ubuntu archive, as on a user's system;
       # their downloads are cached, the versions are always the archive's
@@ -103,7 +110,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ID: ${{ inputs.release_id }}
         run: |
-          f="$(ls build/lindvb_*_all.deb | head -1)"
+          f="$(ls build/lindvb_*.deb | head -1)"
           name="$(basename "$f")"
           curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" \
             -H "Content-Type: application/vnd.debian.binary-package" --data-binary "@$f" \
@@ -114,4 +121,4 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" build/lindvb_*_all.deb --clobber
+        run: gh release upload "$GITHUB_REF_NAME" build/lindvb_*.deb --clobber

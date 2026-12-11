@@ -242,6 +242,13 @@ them.
   2.2 with regione, CAP, packages and the Main Overflow; New Zealand: Freeview NextGen), with
   channel numbers (LCN), logos and a daily update; each channel uses your antenna/cable/satellite channel where the
   channel search found it and the internet stream otherwise ([docs/DVB-I.md](docs/DVB-I.md))
+* Widevine: channels protected with Widevine (MPEG-DASH)
+  play, timeshift and record like any other once the channel has its licence
+  server (channel editor, or `#KODIPROP:inputstream.adaptive.license_key` in an
+  M3U list). LinDVB uses the Widevine module of an installed Chrome or Firefox,
+  or downloads it from Google when you ask for it (Preferences ▸ Internet ▸
+  Widevine); it is never shipped with LinDVB. Linux only gets Widevine's software
+  level (L3), so services that insist on hardware protection refuse the licence
 * HbbTV 2.0.4 (red button, F5): the channels' interactive services in a transparent
   WebKitGTK view over the picture: media libraries (MPEG-DASH with subtitles),
   applications from the broadcast (object carousel), stream events, digital teletext,
@@ -358,10 +365,10 @@ state instead. To build it yourself: `snapcraft` in the source tree.
 
 ### Debian package (Ubuntu 24.04 LTS and newer, Debian 13)
 
-Download `lindvb_…_all.deb` from the [releases](https://github.com/thommy87/LinDVB/releases), then:
+Download `lindvb_…_amd64.deb` (or `_arm64.deb`) from the [releases](https://github.com/thommy87/LinDVB/releases), then:
 
 ```sh
-sudo apt install ./lindvb_*_all.deb
+sudo apt install ./lindvb_*.deb
 ```
 
 apt pulls in GTK 4, GStreamer and PyGObject from your distribution. Optional extras
@@ -403,6 +410,9 @@ python3 -m lindvb
 # or
 pip install --user .   &&   lindvb    # PyGObject comes from the distro packages above
 ```
+
+For Widevine channels, build the decryptor as well (needs `meson`, `ninja-build`,
+`g++` and `libgstreamer-plugins-base1.0-dev`): `packaging/build-widevine.sh`.
 
 Your user needs access to `/dev/dvb` (usually the `video` group).
 
@@ -546,6 +556,9 @@ compatible with this one:
 * `lindvb/goom.py` is a port of GOOM 2k4 (Copyright (C) 2000-2004 Jean-Christophe
   Hoelt and the GOOM authors, from gst-plugins-good, GNU LGPL 2.1 or later)
 * `lindvb/vendor` holds dash.js by the DASH Industry Forum (BSD 3-Clause)
+* `native/widevine/cdm_api.h` follows Chromium's CDM interface (BSD 3-Clause); the
+  Widevine decryptor in `native/widevine` comes with an additional permission to
+  load Google's Widevine module, which is not part of LinDVB
 
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists these and the libraries,
 presets and icons LinDVB uses or ships, with their licences. The About dialog

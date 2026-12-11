@@ -6303,3 +6303,127 @@ msgstr "調諧器"
 #: lindvb/ui/spectrum.py
 msgid "No tuner"
 msgstr "無調諧器"
+
+#: lindvb/widevine.py
+msgid "system package"
+msgstr "系統套件"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor ({m})."
+msgstr "Google 未為此處理器提供 Widevine 模組（{m}）。"
+
+#: lindvb/widevine.py
+msgid "Google's update server sent no Widevine module ({s})."
+msgstr "Google 的更新伺服器沒有傳送 Widevine 模組（{s}）。"
+
+#: lindvb/widevine.py
+msgid "The download is too large."
+msgstr "下載檔案太大。"
+
+#: lindvb/widevine.py
+msgid "No download address worked."
+msgstr "所有下載位址都無法使用。"
+
+#: lindvb/widevine.py
+msgid "The downloaded file is damaged (checksum mismatch)."
+msgstr "下載的檔案已損壞（校驗和不符）。"
+
+#: lindvb/widevine.py
+msgid "The download has no Widevine module for this processor."
+msgstr "下載內容不含適用於此處理器的 Widevine 模組。"
+
+#: lindvb/widevine.py
+msgid "The download is not a Widevine component."
+msgstr "下載內容不是 Widevine 元件。"
+
+#: lindvb/widevine.py
+msgid "No licence server is set for this channel."
+msgstr "此頻道未設定授權伺服器。"
+
+#: lindvb/widevine.py
+msgid "The licence server's answer could not be read: {e}"
+msgstr "無法讀取授權伺服器的回應：{e}"
+
+#: lindvb/widevine.py
+msgid "No licence server is known for this channel. Enter it as the channel's licence (an M3U playlist gives it with #KODIPROP:inputstream.adaptive.license_key=…)."
+msgstr "不知道此頻道的授權伺服器。請將其填為頻道的授權（M3U 清單以 #KODIPROP:inputstream.adaptive.license_key=… 提供）。"
+
+#: lindvb/widevine.py
+msgid "The licence server refused the licence: {e}"
+msgstr "授權伺服器拒絕了授權：{e}"
+
+#: lindvb/widevine.py
+msgid "This channel is protected with Widevine. LinDVB needs Google's Widevine module for it: install Chrome or Firefox, or download it under Preferences › Internet › Widevine."
+msgstr "此頻道受 Widevine 保護。LinDVB 需要 Google 的 Widevine 模組：請安裝 Chrome 或 Firefox，或在 偏好設定 › 網路 › Widevine 中下載。"
+
+#: lindvb/widevine.py
+msgid "The licence server of this channel refused the licence. The channel may need a login, or may not be available for Linux (Widevine L3)."
+msgstr "此頻道的授權伺服器拒絕了授權。該頻道可能需要登入，或不支援 Linux（Widevine L3）。"
+
+#: lindvb/widevine.py
+msgid "The licence has no key for this picture quality. Services often allow Linux (Widevine L3) only SD or 720p."
+msgstr "授權中沒有此畫質的金鑰。服務在 Linux（Widevine L3）上通常只允許 SD 或 720p。"
+
+#: lindvb/ui/widevine.py
+msgid "Some internet channels are protected with Google's Widevine DRM. LinDVB plays them with Google's Widevine module, the one Chrome and Firefox use. It is not part of LinDVB: LinDVB uses the one of an installed Chrome, Chromium or Firefox, or downloads it from Google once if you agree. On Linux the module only gets the keys services allow for software playback (Widevine L3), often SD or 720p."
+msgstr "部分網路頻道受 Google 的 Widevine DRM 保護。LinDVB 使用 Google 的 Widevine 模組播放，即 Chrome 和 Firefox 所用的模組。它不屬於 LinDVB：LinDVB 使用已安裝的 Chrome、Chromium 或 Firefox 中的模組，或在您同意後從 Google 下載一次。在 Linux 上，此模組只能取得服務允許軟體播放的金鑰（Widevine L3），通常為 SD 或 720p。"
+
+#: lindvb/ui/widevine.py
+msgid "Download from Google…"
+msgstr "從 Google 下載…"
+
+#: lindvb/ui/widevine.py
+msgid "Widevine module"
+msgstr "Widevine 模組"
+
+#: lindvb/ui/widevine.py
+msgid "This LinDVB package has no Widevine decryptor, so protected channels cannot play."
+msgstr "此 LinDVB 套件沒有 Widevine 解密器，因此無法播放受保護的頻道。"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor."
+msgstr "Google 未為此處理器提供 Widevine 模組。"
+
+#: lindvb/ui/widevine.py
+msgid "No Widevine module found. Install Chrome or Firefox, or download it from Google."
+msgstr "找不到 Widevine 模組。請安裝 Chrome 或 Firefox，或從 Google 下載。"
+
+#: lindvb/ui/widevine.py
+msgid "In use: version {v} ({where})"
+msgstr "使用中：版本 {v}（{where}）"
+
+#: lindvb/ui/widevine.py
+msgid "Update from Google…"
+msgstr "從 Google 更新…"
+
+#: lindvb/ui/widevine.py
+msgid "Download Google's Widevine module?"
+msgstr "要下載 Google 的 Widevine 模組嗎？"
+
+#: lindvb/ui/widevine.py
+msgid "LinDVB downloads the Widevine Content Decryption Module (about 22 MB) from Google's update server, the same file Chrome and Firefox download. It is proprietary software by Google, under Google's terms, and not part of LinDVB. LinDVB keeps it in your personal data folder and loads it only for channels protected with Widevine."
+msgstr "LinDVB 會從 Google 的更新伺服器下載 Widevine Content Decryption Module（約 22 MB），與 Chrome 和 Firefox 下載的是同一個檔案。它是 Google 的專有軟體，受 Google 條款約束，不屬於 LinDVB。LinDVB 會將其存放在您的個人資料夾中，只在播放受 Widevine 保護的頻道時載入。"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading…"
+msgstr "正在下載…"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading… {p} %"
+msgstr "正在下載… {p} %"
+
+#: lindvb/ui/widevine.py
+msgid "The download failed: {e}"
+msgstr "下載失敗：{e}"
+
+#: lindvb/ui/dialogs.py
+msgid "Widevine licence"
+msgstr "Widevine 授權"
+
+#: lindvb/ui/dialogs.py
+msgid "For streams protected with Widevine: the licence server, optionally with headers in Kodi's form “URL|Header=value&…”. Leave it empty when the stream is not protected or its manifest names the server."
+msgstr "用於受 Widevine 保護的串流：授權伺服器，可依 Kodi 格式附加標頭「URL|Header=value&…」。若串流未受保護或其資訊清單已指明伺服器，請留空。"
+
+#: lindvb/widevine.py
+msgid "downloaded from Google"
+msgstr "從 Google 下載"

@@ -448,6 +448,10 @@ class PrefsWindow(Gtk.Window):
         radio = IPTVPanel(app, _row, radio=True)
         pg.append(radio)
         tv.peers = radio.peers = [tv, radio]
+        from .widevine import WidevinePanel
+        pg.append(Gtk.Label(label="Widevine", xalign=0, css_classes=["lv-section-title"],
+                            margin_top=4))
+        pg.append(WidevinePanel(app, _row))
         pg.append(Gtk.Label(label="DVB-I", xalign=0, css_classes=["lv-section-title"],
                             margin_top=4))
         self._dvbi = DVBIPanel(app)
@@ -1906,10 +1910,15 @@ class EditorWindow(Gtk.Window):
         for r, (k, lbl) in enumerate([("name", _("Name")), ("root", _("Group")),
                                       ("category", _("Category")), ("url", _("Stream URL"))]):
             self.f[k] = field(g, r, lbl, Gtk.Entry())
-        self.radio = field(g, 4, _("Radio"), Gtk.Switch())
+        self.f["drm_license"] = field(g, 4, _("Widevine licence"), Gtk.Entry(
+            placeholder_text="https://…/license", tooltip_text=_(
+                "For streams protected with Widevine: the licence server, optionally with "
+                "headers in Kodi's form “URL|Header=value&…”. Leave it empty when the stream "
+                "is not protected or its manifest names the server.")))
+        self.radio = field(g, 5, _("Radio"), Gtk.Switch())
         self.radio.set_tooltip_text(_("For channels whose type was guessed wrong, e.g. "
                                       "internet streams or imported lists"))
-        self.enc = field(g, 5, _("Encrypted"), Gtk.Switch())
+        self.enc = field(g, 6, _("Encrypted"), Gtk.Switch())
 
         g = section("tuning", _("Tuning"))
         self.delsys = field(g, 0, _("System"), dropdown(DELSYS))

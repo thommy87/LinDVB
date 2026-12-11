@@ -5915,3 +5915,127 @@ msgstr "Tuner"
 #: lindvb/ui/spectrum.py
 msgid "No tuner"
 msgstr "Nincs tuner"
+
+#: lindvb/widevine.py
+msgid "system package"
+msgstr "rendszercsomag"
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor ({m})."
+msgstr "A Google nem kínál Widevine-modult ehhez a processzorhoz ({m})."
+
+#: lindvb/widevine.py
+msgid "Google's update server sent no Widevine module ({s})."
+msgstr "A Google frissítési kiszolgálója nem küldött Widevine-modult ({s})."
+
+#: lindvb/widevine.py
+msgid "The download is too large."
+msgstr "A letöltés túl nagy."
+
+#: lindvb/widevine.py
+msgid "No download address worked."
+msgstr "Egyik letöltési cím sem működött."
+
+#: lindvb/widevine.py
+msgid "The downloaded file is damaged (checksum mismatch)."
+msgstr "A letöltött fájl sérült (az ellenőrzőösszeg nem egyezik)."
+
+#: lindvb/widevine.py
+msgid "The download has no Widevine module for this processor."
+msgstr "A letöltés nem tartalmaz Widevine-modult ehhez a processzorhoz."
+
+#: lindvb/widevine.py
+msgid "The download is not a Widevine component."
+msgstr "A letöltés nem Widevine-összetevő."
+
+#: lindvb/widevine.py
+msgid "No licence server is set for this channel."
+msgstr "Ehhez a csatornához nincs licenckiszolgáló megadva."
+
+#: lindvb/widevine.py
+msgid "The licence server's answer could not be read: {e}"
+msgstr "A licenckiszolgáló válasza nem olvasható: {e}"
+
+#: lindvb/widevine.py
+msgid "No licence server is known for this channel. Enter it as the channel's licence (an M3U playlist gives it with #KODIPROP:inputstream.adaptive.license_key=…)."
+msgstr "Ehhez a csatornához nem ismert licenckiszolgáló. Adja meg a csatorna licenceként (egy M3U-lista a #KODIPROP:inputstream.adaptive.license_key=… sorral adja meg)."
+
+#: lindvb/widevine.py
+msgid "The licence server refused the licence: {e}"
+msgstr "A licenckiszolgáló elutasította a licencet: {e}"
+
+#: lindvb/widevine.py
+msgid "This channel is protected with Widevine. LinDVB needs Google's Widevine module for it: install Chrome or Firefox, or download it under Preferences › Internet › Widevine."
+msgstr "Ez a csatorna Widevine-nal védett. A LinDVB-nek ehhez a Google Widevine-moduljára van szüksége: telepítse a Chrome-ot vagy a Firefoxot, vagy töltse le a Beállítások › Internet › Widevine alatt."
+
+#: lindvb/widevine.py
+msgid "The licence server of this channel refused the licence. The channel may need a login, or may not be available for Linux (Widevine L3)."
+msgstr "A csatorna licenckiszolgálója elutasította a licencet. A csatorna talán bejelentkezést kér, vagy nem érhető el Linuxra (Widevine L3)."
+
+#: lindvb/widevine.py
+msgid "The licence has no key for this picture quality. Services often allow Linux (Widevine L3) only SD or 720p."
+msgstr "A licenc nem tartalmaz kulcsot ehhez a képminőséghez. A szolgáltatások Linuxon (Widevine L3) gyakran csak SD-t vagy 720p-t engedélyeznek."
+
+#: lindvb/ui/widevine.py
+msgid "Some internet channels are protected with Google's Widevine DRM. LinDVB plays them with Google's Widevine module, the one Chrome and Firefox use. It is not part of LinDVB: LinDVB uses the one of an installed Chrome, Chromium or Firefox, or downloads it from Google once if you agree. On Linux the module only gets the keys services allow for software playback (Widevine L3), often SD or 720p."
+msgstr "Egyes internetes csatornákat a Google Widevine DRM-je véd. A LinDVB ezeket a Google Widevine-moduljával játssza le, ugyanazzal, amelyet a Chrome és a Firefox használ. Ez nem része a LinDVB-nek: a LinDVB egy telepített Chrome, Chromium vagy Firefox modulját használja, vagy beleegyezése esetén egyszer letölti a Google-tól. Linuxon a modul csak azokat a kulcsokat kapja meg, amelyeket a szolgáltatások szoftveres lejátszáshoz engedélyeznek (Widevine L3), gyakran SD-t vagy 720p-t."
+
+#: lindvb/ui/widevine.py
+msgid "Download from Google…"
+msgstr "Letöltés a Google-tól…"
+
+#: lindvb/ui/widevine.py
+msgid "Widevine module"
+msgstr "Widevine-modul"
+
+#: lindvb/ui/widevine.py
+msgid "This LinDVB package has no Widevine decryptor, so protected channels cannot play."
+msgstr "Ebből a LinDVB-csomagból hiányzik a Widevine-visszafejtő, így a védett csatornák nem játszhatók le."
+
+#: lindvb/widevine.py
+msgid "Google offers no Widevine module for this processor."
+msgstr "A Google nem kínál Widevine-modult ehhez a processzorhoz."
+
+#: lindvb/ui/widevine.py
+msgid "No Widevine module found. Install Chrome or Firefox, or download it from Google."
+msgstr "Nem található Widevine-modul. Telepítse a Chrome-ot vagy a Firefoxot, vagy töltse le a Google-tól."
+
+#: lindvb/ui/widevine.py
+msgid "In use: version {v} ({where})"
+msgstr "Használatban: {v} verzió ({where})"
+
+#: lindvb/ui/widevine.py
+msgid "Update from Google…"
+msgstr "Frissítés a Google-tól…"
+
+#: lindvb/ui/widevine.py
+msgid "Download Google's Widevine module?"
+msgstr "Letölti a Google Widevine-modulját?"
+
+#: lindvb/ui/widevine.py
+msgid "LinDVB downloads the Widevine Content Decryption Module (about 22 MB) from Google's update server, the same file Chrome and Firefox download. It is proprietary software by Google, under Google's terms, and not part of LinDVB. LinDVB keeps it in your personal data folder and loads it only for channels protected with Widevine."
+msgstr "A LinDVB letölti a Widevine Content Decryption Module-t (kb. 22 MB) a Google frissítési kiszolgálójáról, ugyanazt a fájlt, amelyet a Chrome és a Firefox is letölt. Ez a Google zárt szoftvere, a Google feltételei vonatkoznak rá, és nem része a LinDVB-nek. A LinDVB a személyes adatmappájában tárolja, és csak Widevine-nal védett csatornákhoz tölti be."
+
+#: lindvb/ui/widevine.py
+msgid "Downloading…"
+msgstr "Letöltés…"
+
+#: lindvb/ui/widevine.py
+msgid "Downloading… {p} %"
+msgstr "Letöltés… {p} %"
+
+#: lindvb/ui/widevine.py
+msgid "The download failed: {e}"
+msgstr "A letöltés nem sikerült: {e}"
+
+#: lindvb/ui/dialogs.py
+msgid "Widevine licence"
+msgstr "Widevine-licenc"
+
+#: lindvb/ui/dialogs.py
+msgid "For streams protected with Widevine: the licence server, optionally with headers in Kodi's form “URL|Header=value&…”. Leave it empty when the stream is not protected or its manifest names the server."
+msgstr "Widevine-nal védett adásfolyamokhoz: a licenckiszolgáló, igény szerint fejlécekkel a Kodi formájában: „URL|Fejléc=érték&…”. Hagyja üresen, ha az adásfolyam nem védett, vagy a manifestje megnevezi a kiszolgálót."
+
+#: lindvb/widevine.py
+msgid "downloaded from Google"
+msgstr "a Google-tól letöltve"

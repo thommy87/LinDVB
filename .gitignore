@@ -12,3 +12,4 @@ prime/
 stage/
 *.snap
 lindvb/_build.json
+lindvb/native/*.so

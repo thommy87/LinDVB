@@ -46,6 +46,7 @@ jobs:
             adwaita-icon-theme libgdk-pixbuf2.0-bin librsvg2-common file desktop-file-utils
             gir1.2-webkit-6.0 xvfb xauth
             cargo librust-gst-plugin-gtk4-dev
+            meson ninja-build g++ libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
 
       - name: Run tests
         # Under a virtual display, so the HbbTV browser tests run in WebKitGTK.
