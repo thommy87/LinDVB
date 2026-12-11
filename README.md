@@ -249,6 +249,7 @@ them.
   or downloads it from Google when you ask for it (Preferences ▸ Internet ▸
   Widevine); it is never shipped with LinDVB. Linux only gets Widevine's software
   level (L3), so services that insist on hardware protection refuse the licence
+  ([docs/WIDEVINE.md](docs/WIDEVINE.md))
 * HbbTV 2.0.4 (red button, F5): the channels' interactive services in a transparent
   WebKitGTK view over the picture: media libraries (MPEG-DASH with subtitles),
   applications from the broadcast (object carousel), stream events, digital teletext,
