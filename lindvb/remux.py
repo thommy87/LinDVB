@@ -89,7 +89,9 @@ class Remuxer:
             self.appsrc = None
             self.parse = None
             src = Gst.ElementFactory.make("urisourcebin")
-            src.set_property("uri", url)
+            from . import dashlive
+            # a live DASH manifest LinDVB already plays rewritten
+            src.set_property("uri", dashlive.known(url) or url)
             # a Tvheadend stream needs the server's login
             from .tvheadend import set_login
             src.connect("source-setup", lambda _b, el: set_login(el, url))

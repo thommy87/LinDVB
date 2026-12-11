@@ -289,6 +289,18 @@ def hls_handover(url, timeout=REDIRECT_TIMEOUT):
     return handover_master(text, final, compressed)
 
 
+def dash_handover(url):
+    """``(local address, why)`` to start the DASH manifest *url* from
+    instead of *url*, or ``(None, "")``: a live manifest whose segment
+    numbers GStreamer works out wrong (lindvb.dashlive). Blocking."""
+    from . import dashlive
+    return dashlive.check(url)
+
+
+def is_dash(url):
+    return ".mpd" in (url or "").split("?")[0].lower()
+
+
 def _iso639_2(code):
     """'de' -> 'ger' for the PMT; None for what is no language code."""
     code = (code or "").strip().lower()
@@ -743,12 +755,14 @@ class GstReader:
         if self.cues is not None:
             threading.Thread(target=self._load_subtitles, name="lindvb-cues",
                              daemon=True).start()
-        if stream_kind(self.url) == "adaptive" and ".m3u8" in self.url.lower() and \
+        if stream_kind(self.url) == "adaptive" and \
+                (".m3u8" in self.url.lower() or is_dash(self.url)) and \
                 self.url.lower().startswith(("http://", "https://")):
             # an HLS playlist the server sends compressed reaches the demuxer
             # cut short or garbled (variants and renditions missing, or
             # "Invalid manifest"), and hlsdemux2 leaves out audio renditions
-            # that share a language: look at it first, in the background
+            # that share a language: look at it first, in the background.
+            # A live DASH manifest may need rewriting (lindvb.dashlive).
             self._manifest_checked = True
             threading.Thread(target=self._check_manifest, args=(None,), daemon=True).start()
         else:
@@ -1349,7 +1363,7 @@ class GstReader:
             return data
 
     def _check_manifest(self, reason):
-        uri, why = hls_handover(self.url)
+        uri, why = dash_handover(self.url) if is_dash(self.url) else hls_handover(self.url)
         self.GLib.idle_add(self._manifest_checked_done, uri, reason, why)
 
     def _manifest_checked_done(self, uri, reason, why=""):
@@ -1358,7 +1372,8 @@ class GstReader:
             return False
         if uri:
             from . import debuglog
-            debuglog.write("Stream", f"{self.host}: {why}; handing GStreamer the playlist itself")
+            what = "the manifest rewritten" if is_dash(self.url) else "the playlist itself"
+            debuglog.write("Stream", f"{self.host}: {why}; handing GStreamer {what}")
             self.source_uri = uri
             self._build()
         elif reason is None:

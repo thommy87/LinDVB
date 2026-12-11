@@ -25,8 +25,8 @@ from .media_info import (AudioTrack, audio_track_labels, hls_has_alternate_audio
                          language_track, playback_language, is_audio_description)
 from .audioviz import AudioAnalysis, parse_spectrum  # noqa: E402
 from .loudness import LoudnessMeter, k_weighting  # noqa: E402
-from . import (captions, compat, debuglog, flowwatch, hwaccel, passthrough,  # noqa: E402
-               subrender, trackcatalog, tsclock, vttdraw, vttload, widevine)
+from . import (captions, compat, dashlive, debuglog, flowwatch, hwaccel,  # noqa: E402
+               passthrough, subrender, trackcatalog, tsclock, vttdraw, vttload, widevine)
 from .teletext import (DEFAULT_SUBTITLE_PAGES, TeletextPage, subtitle_pages_from_pmt,  # noqa: E402
                        teletext_in_pmt)
 from .ca import parse_pmt  # noqa: E402
@@ -656,6 +656,7 @@ class Player(GObject.Object):
         self._token = 0                 # bumps on every play/stop, cancels stale probes
         self._hls_alt_audio = {}        # url -> master playlist has audio renditions
         self._hls_unpacked = {}         # url -> data: address of its compressed playlist
+        self._dash_local = {}           # url -> its manifest rewritten (lindvb.dashlive), or None
         self._fallback_done = False
         self._error_token = -1          # playback that already reported an error
         self._resolve_token = -1        # playback whose address was resolved once
@@ -2213,28 +2214,44 @@ class Player(GObject.Object):
             self._teardown()
             threading.Thread(target=self._probe_hls, args=(uri, self._token),
                              daemon=True).start()
+        elif _is_dash_url(uri) and uri.startswith(("http://", "https://")) and \
+                uri not in self._dash_local:
+            # look at the manifest first (in the background): the names of
+            # its audio sets, and a live manifest whose segments GStreamer
+            # would count wrong is handed to it rewritten (lindvb.dashlive)
+            self._teardown()
+            threading.Thread(target=self._probe_dash, args=(uri, self._token),
+                             daemon=True).start()
         else:
-            if _is_dash_url(uri) and uri not in self.renditions:
-                threading.Thread(target=self._probe_dash, args=(uri,), daemon=True).start()
             self._start_uri(self._engine_pb3(uri))
 
-    def _probe_dash(self, uri):
+    def _probe_dash(self, uri, token):
         """Thread: the audio adaptation sets of a DASH stream with their
-        labels and roles (dashdemux2 hands on only their languages)."""
+        labels and roles (dashdemux2 hands on only their languages), and
+        whether GStreamer gets the manifest rewritten."""
+        media, local, why, fetched = None, None, "", False
         try:
-            text, _final, _z = fetch_manifest(uri, 256 * 1024, 4)
+            text, _final, _z = fetch_manifest(uri, dashlive.MANIFEST_LIMIT, 4)
+            fetched = True
+            local, why = dashlive.check(uri, text)
             media = parse_dash_audio(text)
         except (OSError, ValueError):
-            return
+            pass
+        GLib.idle_add(self._dash_probed, uri, token, fetched, media, local, why)
 
-        def done():
-            from .streaminfo import dash_audio_log_lines
-            if uri not in self.renditions:
-                for line in dash_audio_log_lines(media):
-                    debuglog.write("Player", line)
+    def _dash_probed(self, uri, token, fetched, media, local, why):
+        from .streaminfo import dash_audio_log_lines
+        if media is not None and uri not in self.renditions:
+            for line in dash_audio_log_lines(media):
+                debuglog.write("Player", line)
             self.renditions.setdefault(uri, media)
-            return False
-        GLib.idle_add(done)
+        if fetched:
+            self._dash_local[uri] = local
+        if local:
+            debuglog.write("Player", f"DASH: {why}; handing GStreamer the manifest rewritten")
+        if token == self._token and self.uri == uri and not self.capture:
+            self._start_uri(self._engine_pb3(uri))
+        return False
 
     def _on_drm_element(self, _bin, _sub, element):
         """The Widevine decryptor (a protected DASH stream): its licences."""
@@ -2276,7 +2293,7 @@ class Player(GObject.Object):
         return False
 
     def _start_uri(self, pb3):
-        uri = self._hls_unpacked.get(self.uri) or self.uri
+        uri = self._hls_unpacked.get(self.uri) or self._dash_local.get(self.uri) or self.uri
         debuglog.write("Player", f"open with {'playbin3' if pb3 else 'playbin'}")
         real, self._ssm_source = ssm_rtp_to_udp(uri) if uri.startswith(("rtp://", "udp://")) \
             else (uri, None)
