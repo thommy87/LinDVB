@@ -230,3 +230,38 @@ def test_match_all_skips_channels_that_found_nothing_before(tmp_path, monkeypatc
     # another guide: compared again
     xmltvmatch.match_all(infos, dict(guide, **{"Unknown.de": ["Unknown TV"]}), cache_path=cache)
     assert ("Unknown TV", "", "") in calls
+
+
+def test_match_all_compares_missed_channels_only_with_new_guide_channels(tmp_path, monkeypatch):
+    cache = tmp_path / "nomatch.json"
+    guide = {"DasErste.de": ["Das Erste"], "ZDF.de": ["ZDF"]}
+    infos = [("k1", "Unknown TV", "", "", ""), ("k2", "Arte", "", "", "")]
+    xmltvmatch.match_all(infos, guide, cache_path=cache)
+    sizes = []
+    real_init = xmltvmatch.Matcher.__init__
+
+    def init(self, channels):
+        sizes.append(sorted(channels))
+        real_init(self, channels)
+    monkeypatch.setattr(xmltvmatch.Matcher, "__init__", init)
+    more = dict(guide, **{"arte.fr": ["Arte"]})
+    new, matched, unmatched = xmltvmatch.match_all(infos, more, cache_path=cache)
+    assert new == {"k2": "arte.fr"} and (matched, unmatched) == (1, 1)
+    # the full guide for the index, only the new channel for the missed ones
+    assert sizes == [sorted(more), ["arte.fr"]]
+    # a guide that shrank: nothing new to compare, still found nothing
+    sizes.clear()
+    new, _m, unmatched = xmltvmatch.match_all(infos[:1], guide, cache_path=cache)
+    assert new == {} and unmatched == 1 and sizes == [sorted(guide), []]
+    # renamed guide channel: compared again
+    new, _m, _u = xmltvmatch.match_all(infos[:1], dict(guide, **{"ZDF.de": ["Unknown TV"]}),
+                                       cache_path=cache)
+    assert new == {"k1": "ZDF.de"}
+
+
+def test_match_all_reads_an_old_cache(tmp_path):
+    cache = tmp_path / "nomatch.json"
+    cache.write_text('{"sig": "abc", "none": ["Unknown TV\\u0001\\u0001"]}')
+    new, matched, _u = xmltvmatch.match_all([("k1", "ZDF", "", "", "")], {"ZDF.de": ["ZDF"]},
+                                            cache_path=cache)
+    assert new == {"k1": "ZDF.de"} and matched == 1
