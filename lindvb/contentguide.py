@@ -117,6 +117,10 @@ class Programme:
     min_age: int = 0
     image: str = ""
     access: list = field(default_factory=list)
+    genres: list = field(default_factory=list)
+    credits: list = field(default_factory=list)     # [role, name, character]
+    year: int = 0
+    country: str = ""
 
 
 def _access(el):
@@ -147,6 +151,37 @@ def _synopsis(desc):
     return ""
 
 
+# TV-Anytime roles (TVARoleCS and the like) by the words of their terms
+_ROLE_WORDS = [("director", ("director", "regie")), ("actor", ("actor", "performer", "cast")),
+               ("presenter", ("presenter", "host", "anchor", "moderat")),
+               ("writer", ("author", "writer", "screenplay")),
+               ("composer", ("composer", "music")), ("producer", ("producer",)),
+               ("guest", ("guest",)), ("commentator", ("commentator",))]
+
+
+def _credits(credits_list):
+    """[role, name, character] of a TV-Anytime CreditsList."""
+    out = []
+    for item in _kids(credits_list, "CreditsItem") if credits_list is not None else ():
+        term = (item.get("role") or "").rsplit(":", 1)[-1].casefold()
+        role = next((r for r, words in _ROLE_WORDS if any(w in term for w in words)), "")
+        if not role:
+            continue
+        person = _kid(item, "PersonName")
+        if person is not None:
+            name = " ".join(_text(_kid(person, n)) for n in ("GivenName", "FamilyName")
+                            if _kid(person, n) is not None and _text(_kid(person, n)))
+        else:
+            name = _text(_kid(item, "OrganizationName")) if _kid(item, "OrganizationName") is not None else ""
+        char = _kid(item, "Character")
+        character = " ".join(_text(_kid(char, n)) for n in ("GivenName", "FamilyName")
+                             if char is not None and _kid(char, n) is not None
+                             and _text(_kid(char, n))) if char is not None else ""
+        if name:
+            out.append([role, name, character])
+    return out
+
+
 def parse_programme(pi):
     p = Programme(pid=pi.get("programId", ""))
     desc = _kid(pi, "BasicDescription")
@@ -155,9 +190,15 @@ def parse_programme(pi):
     p.subtitle = pick_text([t for t in titles if t.get("type") in ("secondary", "episodeTitle")])
     p.synopsis = _synopsis(desc)
     for g in _kids(desc, "Genre"):
-        p.genre = genre_name(g.get("href"))
-        if p.genre:
-            break
+        name = genre_name(g.get("href"))
+        if name and name not in p.genres:
+            p.genres.append(name)
+    p.genre = p.genres[0] if p.genres else ""
+    p.credits = _credits(_kid(desc, "CreditsList"))
+    date = _text(_kid(_kid(desc, "ProductionDate"), "TimePoint")) \
+        if _kid(desc, "ProductionDate") is not None else ""
+    p.year = int(date[:4]) if date[:4].isdigit() else 0
+    p.country = " / ".join(_text(c) for c in _kids(desc, "ProductionLocation") if _text(c))
     ages = [dvbi._int(_text(a)) for a in _all(desc, "MinimumAge")]
     ages = [a for a in ages if a is not None]
     p.min_age = max(ages) if ages else 0
@@ -209,7 +250,8 @@ def parse_tva(data):
             ev = Event(start=start, duration=max(0, dur), title=title or p.title or "",
                        subtitle=p.subtitle, description=p.synopsis, genre=p.genre,
                        programme_id=pid, image=p.image, min_age=p.min_age,
-                       access=list(p.access))
+                       access=list(p.access), categories=list(p.genres),
+                       credits=[list(c) for c in p.credits], year=p.year, country=p.country)
             items.append(GuideItem(service, ev))
     return programmes, items
 
@@ -223,6 +265,10 @@ def complete(ev, programme):
     ev.image = ev.image or programme.image
     ev.min_age = ev.min_age or programme.min_age
     ev.access = ev.access or list(programme.access)
+    ev.categories = ev.categories or list(programme.genres)
+    ev.credits = ev.credits or [list(c) for c in programme.credits]
+    ev.year = ev.year or programme.year
+    ev.country = ev.country or programme.country
 
 
 # Subtitles in internet streams (EBU-TT-D in DASH) play when GStreamer's TTML
@@ -304,7 +350,8 @@ def load_guide(src, fetcher=dvbi.fetch, now=None, days=True, details=True):
             if old is not None and old.programme_id == it.event.programme_id:
                 complete(it.event, Programme(old.programme_id, old.title, old.subtitle,
                                              old.description, old.genre, old.min_age,
-                                             old.image, old.access))
+                                             old.image, old.access, list(old.categories),
+                                             list(old.credits), old.year, old.country))
             events[it.event.start] = it.event
             evs.append(it.event)
         return evs

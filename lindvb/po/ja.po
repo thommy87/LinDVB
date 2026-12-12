@@ -6359,3 +6359,90 @@ msgstr "Widevine で保護されたストリーム用: ライセンスサーバ�
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "Google からダウンロード"
+
+msgid "Programme Magazine"
+msgstr "テレビ番組誌"
+
+msgid "Channels on a page"
+msgstr "1ページのチャンネル数"
+
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} / {n}"
+
+msgid "Hide the details"
+msgstr "詳細を隠す"
+
+msgid "MOVIE"
+msgstr "映画"
+
+msgid "SERIES"
+msgstr "ドラマ"
+
+msgid "SPORT"
+msgstr "スポーツ"
+
+msgid "KIDS"
+msgstr "キッズ"
+
+msgid "DOCU"
+msgstr "ドキュメンタリー"
+
+msgid "MUSIC"
+msgstr "音楽"
+
+msgid "SHOW"
+msgstr "バラエティ"
+
+msgid "NEWS"
+msgstr "ニュース"
+
+msgid "(from {age})"
+msgstr "({age}歳以上)"
+
+msgid "with {names} and others"
+msgstr "出演：{names} ほか"
+
+msgid "with {names}"
+msgstr "出演：{names}"
+
+msgid "Presented by {names}"
+msgstr "司会：{names}"
+
+msgid "Director: {names}"
+msgstr "監督：{names}"
+
+msgid "(rpt.)"
+msgstr "(再)"
+
+msgid "{n} min."
+msgstr "{n}分"
+
+msgid "Repeat broadcast"
+msgstr "再放送"
+
+msgid "Premiere"
+msgstr "初回放送"
+
+msgid "Director"
+msgstr "監督"
+
+msgid "Writer"
+msgstr "脚本"
+
+msgid "Presenter"
+msgstr "司会"
+
+msgid "Commentator"
+msgstr "解説"
+
+msgid "Cast"
+msgstr "出演"
+
+msgid "Guests"
+msgstr "ゲスト"
+
+msgid "Music"
+msgstr "音楽"
+
+msgid "Producer"
+msgstr "製作"

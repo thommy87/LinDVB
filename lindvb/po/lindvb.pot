@@ -7518,3 +7518,90 @@ msgstr ""
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr ""
+
+msgid "Programme Magazine"
+msgstr ""
+
+msgid "Channels on a page"
+msgstr ""
+
+msgid "{first}–{last} of {n}"
+msgstr ""
+
+msgid "Hide the details"
+msgstr ""
+
+msgid "MOVIE"
+msgstr ""
+
+msgid "SERIES"
+msgstr ""
+
+msgid "SPORT"
+msgstr ""
+
+msgid "KIDS"
+msgstr ""
+
+msgid "DOCU"
+msgstr ""
+
+msgid "MUSIC"
+msgstr ""
+
+msgid "SHOW"
+msgstr ""
+
+msgid "NEWS"
+msgstr ""
+
+msgid "(from {age})"
+msgstr ""
+
+msgid "with {names} and others"
+msgstr ""
+
+msgid "with {names}"
+msgstr ""
+
+msgid "Presented by {names}"
+msgstr ""
+
+msgid "Director: {names}"
+msgstr ""
+
+msgid "(rpt.)"
+msgstr ""
+
+msgid "{n} min."
+msgstr ""
+
+msgid "Repeat broadcast"
+msgstr ""
+
+msgid "Premiere"
+msgstr ""
+
+msgid "Director"
+msgstr ""
+
+msgid "Writer"
+msgstr ""
+
+msgid "Presenter"
+msgstr ""
+
+msgid "Commentator"
+msgstr ""
+
+msgid "Cast"
+msgstr ""
+
+msgid "Guests"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Producer"
+msgstr ""

@@ -6039,3 +6039,90 @@ msgstr "Para fluxos protegidos com Widevine: o servidor de licenças, opcionalme
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "transferido da Google"
+
+msgid "Programme Magazine"
+msgstr "Revista de TV"
+
+msgid "Channels on a page"
+msgstr "Canais por página"
+
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} de {n}"
+
+msgid "Hide the details"
+msgstr "Ocultar os detalhes"
+
+msgid "MOVIE"
+msgstr "FILME"
+
+msgid "SERIES"
+msgstr "SÉRIE"
+
+msgid "SPORT"
+msgstr "ESPORTE"
+
+msgid "KIDS"
+msgstr "INFANTIL"
+
+msgid "DOCU"
+msgstr "DOC"
+
+msgid "MUSIC"
+msgstr "MÚSICA"
+
+msgid "SHOW"
+msgstr "SHOW"
+
+msgid "NEWS"
+msgstr "NOTÍCIAS"
+
+msgid "(from {age})"
+msgstr "({age} anos)"
+
+msgid "with {names} and others"
+msgstr "com {names} e outros"
+
+msgid "with {names}"
+msgstr "com {names}"
+
+msgid "Presented by {names}"
+msgstr "Apresentação: {names}"
+
+msgid "Director: {names}"
+msgstr "Direção: {names}"
+
+msgid "(rpt.)"
+msgstr "(reprise)"
+
+msgid "{n} min."
+msgstr "{n} min."
+
+msgid "Repeat broadcast"
+msgstr "Reprise"
+
+msgid "Premiere"
+msgstr "Estreia"
+
+msgid "Director"
+msgstr "Direção"
+
+msgid "Writer"
+msgstr "Roteiro"
+
+msgid "Presenter"
+msgstr "Apresentação"
+
+msgid "Commentator"
+msgstr "Comentarista"
+
+msgid "Cast"
+msgstr "Elenco"
+
+msgid "Guests"
+msgstr "Convidados"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Producer"
+msgstr "Produção"
