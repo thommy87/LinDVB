@@ -264,7 +264,7 @@ class EPGPrefs:
         apply_timezone(s)
         self.app.apply_epg_priority()
         self.app.epg.persist = s["epg_save"]
-        self.app.epg.save()
+        self.app.epg.save_async()
         self.app.epg.notify()
         if s["radiodns"]:
             self.app.update_radiodns()

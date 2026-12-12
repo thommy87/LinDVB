@@ -1,14 +1,18 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Electronic programme guide: DVB EIT parsing (via GstMpegts) and XMLTV import."""
 
+import bisect
+import gc
 import gzip
 import html
+import io
 import json
 import os
 import re
+import threading
 import time
 import xml.etree.ElementTree as ET
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 from .config import CACHE_DIR
@@ -82,10 +86,21 @@ class EPGStore:
         self._version = 0
         self._key_versions = {}
         self._cache = {}
+        # save_async(): one writer at a time; *main_call(fn)* runs fn on the
+        # main loop (GLib.idle_add), for a save asked for while one was running
+        self.main_call = None
+        self._write_lock = threading.Lock()
+        self._saving = False
+        self._save_again = False
         if persist:
             self.load()
 
     def load(self):
+        for old in self.path.parent.glob(self.path.name + ".*.tmp"):
+            try:                        # a write cut off when LinDVB ended
+                old.unlink()
+            except OSError:
+                pass
         try:
             data = json.loads(self.path.read_text())
             now = time.time()
@@ -105,18 +120,81 @@ class EPGStore:
         self._changed()
 
     def save(self):
+        """Write the guide now (the main loop waits for it): at the end."""
         if not self.persist:
+            self._remove_file()
+            return
+        snap = self._snapshot()
+        with self._write_lock:
+            self._write(snap)
+
+    def save_async(self):
+        """Write the guide in a background thread, so a big guide (hundreds
+        of thousands of programmes) does not stop the window. The file is
+        replaced only when complete: LinDVB ended while writing keeps the
+        last whole guide."""
+        if not self.persist:
+            self._remove_file()
+            return
+        if self._saving:
+            self._save_again = True
+            return
+        self._saving, self._save_again = True, False
+        snap = self._snapshot()
+
+        def work():
+            lower_priority()
             try:
-                self.path.unlink()
+                with self._write_lock:
+                    self._write(snap, gentle=True)
             except OSError:
                 pass
-            return
+            finally:
+                self._saving = False
+                if self._save_again and self.main_call is not None:
+                    self.main_call(lambda: (self.save_async(), False)[1])
+        threading.Thread(target=work, daemon=True, name="epg-save").start()
+
+    def _remove_file(self):
+        try:
+            self.path.unlink()
+        except OSError:
+            pass
+
+    def _snapshot(self):
+        """(key, source, [Event]) of the whole guide: quick, on the main loop;
+        the events themselves are not changed after they were added."""
+        return [(k, src, list(b.values())) for k, v in list(self.events.items())
+                for src, b in list(v.items())]
+
+    def _write(self, snap, gentle=False):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         now = time.time()
-        data = {k: {src: [asdict(e) for e in b.values() if e.end > now]
-                    for src, b in v.items()}
-                for k, v in self.events.items()}
-        self.path.write_text(json.dumps({"version": 2, "events": data}))
+        by_key = {}
+        for k, src, evs in snap:
+            by_key.setdefault(k, []).append((src, evs))
+        tmp = self.path.with_name(f"{self.path.name}.{os.getpid()}.tmp")
+        try:
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write('{"version": 2, "events": {')
+                first = True
+                for n, (k, items) in enumerate(by_key.items()):
+                    data = {src: [dict(vars(e)) for e in evs if e.start + e.duration > now]
+                            for src, evs in items}
+                    f.write(("" if first else ", ") + json.dumps(k) + ": " + json.dumps(data))
+                    first = False
+                    if gentle and n % 50 == 49:
+                        time.sleep(0.001)        # let the main loop have the GIL
+                f.write("}}")
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.path)
+        except OSError:
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+            raise
 
     def add(self, key, ev, source=None):
         """Add a programme of *source* (default: guessed from the key)."""
@@ -126,6 +204,18 @@ class EPGStore:
                   if s != ev.start and s < ev.end and e.end > ev.start]:
             del bucket[s]
         bucket[ev.start] = ev
+        self._changed(key)
+
+    def add_many(self, key, events, source=None):
+        """Add many programmes of *source* for *key* at once: as add() for
+        each of them, but sorted once instead of compared with every
+        programme already there (a 7-day XMLTV guide: 250,000 programmes)."""
+        if not events:
+            return
+        bucket = self.events.setdefault(key, {}).setdefault(source or source_for_key(key), {})
+        merged = merge_events(bucket.values(), events)
+        bucket.clear()
+        bucket.update(merged)
         self._changed(key)
 
     def drop(self, key, source):
@@ -229,6 +319,65 @@ class EPGStore:
                     hay = hay.lower()
                 if needle in hay:
                     yield key, e
+
+
+def merge_events(old, new):
+    """{start: Event} of the programmes *old* with *new* added: a new
+    programme replaces the old ones it overlaps (rescheduled programmes), and
+    of new ones that overlap, the later one stays (as EPGStore.add one by
+    one)."""
+    fresh = {}
+    for ev in new:
+        fresh[ev.start] = ev
+    kept = []
+    for ev in sorted(fresh.values(), key=lambda e: e.start):
+        while kept and kept[-1].end > ev.start:
+            kept.pop()
+        kept.append(ev)
+    starts = [e.start for e in kept]
+    out = {}
+    for ev in old:
+        if ev.start in fresh:
+            continue
+        i = bisect.bisect_left(starts, ev.end) - 1
+        if i >= 0 and kept[i].end > ev.start:
+            continue                    # overlaps a new programme
+        out[ev.start] = ev
+    for ev in kept:
+        out[ev.start] = ev
+    return dict(sorted(out.items()))
+
+
+_gc_holds = 0
+
+
+def hold_gc():
+    """While a big guide is read and stored: no full garbage collections
+    (with hundreds of thousands of programmes in memory each one stopped
+    the window for 0.1 to 0.35 s). Reference counting still frees what is
+    no longer used."""
+    global _gc_holds
+    _gc_holds += 1
+    gc.disable()
+
+
+def release_gc():
+    """After hold_gc(): the guide is stored; its programmes stay for long,
+    so later collections need not look at them again (gc.freeze)."""
+    global _gc_holds
+    _gc_holds = max(0, _gc_holds - 1)
+    if not _gc_holds:
+        gc.freeze()
+        gc.enable()
+
+
+def lower_priority():
+    """Give the calling thread a lower CPU priority (Linux: per thread), so
+    guide work in the background never slows down the system."""
+    try:
+        os.setpriority(os.PRIO_PROCESS, threading.get_native_id(), 10)
+    except (AttributeError, OSError):
+        pass
 
 
 # ----------------------------------------------------------------------------
@@ -341,38 +490,67 @@ def _pick_text(elem, tag, language, single_line=False):
     return pick_language([o for o in opts if o[1]], language) or ""
 
 
-def read_xmltv(data: bytes, language=""):
+def read_xmltv(data: bytes, language="", gentle=False):
     """Parse an XMLTV guide.
 
     Returns (channels, items): *channels* maps each XMLTV channel id to its
     list of display names, *items* is a list of (channel id, Event).
+
+    The guide is read piece by piece (not as one tree): big guides need far
+    less memory, and a background thread lets the main loop run in between
+    (*gentle*: with a short pause after each piece).
     """
-    if data[:2] == b"\x1f\x8b":
-        data = gzip.decompress(data)
-    root = ET.fromstring(data)
-    channels = {}
-    for ch in root.findall("channel"):
-        cid = ch.get("id") or ""
-        names = [(d.text or "").strip() for d in ch.findall("display-name")]
-        channels[cid] = [n for n in names if n] or [cid]
-    items = []
-    for p in root.findall("programme"):
-        start, stop = _xmltv_time(p.get("start", "")), _xmltv_time(p.get("stop", ""))
-        if not start or stop <= start:
-            continue
-        cid = p.get("channel", "")
-        date = (p.findtext("date") or "").strip()
-        channels.setdefault(cid, [cid])
-        items.append((cid, Event(
-            start, stop - start, _pick_text(p, "title", language, True),
-            _pick_text(p, "sub-title", language, True), _pick_text(p, "desc", language),
-            _pick_text(p, "category", language, True),
-            country=(p.findtext("country") or "").strip(),
-            year=int(date[:4]) if date[:4].isdigit() else 0,
-            bw=(p.findtext("video/colour") or "").strip().lower() == "no",
-            features=progfeatures.ordered(progfeatures.xmltv_features(p) - {progfeatures.BW}),
-            ratings=symbolstyles.xmltv_ratings(p))))
+    if isinstance(data, str):
+        data = data.encode("utf-8")
+    raw = gzip.GzipFile(fileobj=io.BytesIO(data)) if data[:2] == b"\x1f\x8b" else io.BytesIO(data)
+    parser = ET.XMLPullParser(events=("start", "end"))
+    channels, items = {}, []
+    root = None
+    while True:
+        chunk = raw.read(1 << 16)
+        if chunk:
+            parser.feed(chunk)
+        else:
+            parser.close()
+        for event, elem in parser.read_events():
+            if event == "start":
+                if root is None:
+                    root = elem
+                continue
+            if elem.tag == "channel" and root is not None and elem in root:
+                cid = elem.get("id") or ""
+                names = [(d.text or "").strip() for d in elem.findall("display-name")]
+                channels[cid] = [n for n in names if n] or [cid]
+                root.remove(elem)
+            elif elem.tag == "programme" and root is not None and elem in root:
+                item = _xmltv_programme(elem, language)
+                if item:
+                    channels.setdefault(item[0], [item[0]])
+                    items.append(item)
+                root.remove(elem)
+        if not chunk:
+            break
+        if gentle:
+            time.sleep(0.001)
+    if root is None:
+        raise ET.ParseError("no XMLTV data")
     return channels, items
+
+
+def _xmltv_programme(p, language):
+    start, stop = _xmltv_time(p.get("start", "")), _xmltv_time(p.get("stop", ""))
+    if not start or stop <= start:
+        return None
+    date = (p.findtext("date") or "").strip()
+    return p.get("channel", ""), Event(
+        start, stop - start, _pick_text(p, "title", language, True),
+        _pick_text(p, "sub-title", language, True), _pick_text(p, "desc", language),
+        _pick_text(p, "category", language, True),
+        country=(p.findtext("country") or "").strip(),
+        year=int(date[:4]) if date[:4].isdigit() else 0,
+        bw=(p.findtext("video/colour") or "").strip().lower() == "no",
+        features=progfeatures.ordered(progfeatures.xmltv_features(p) - {progfeatures.BW}),
+        ratings=symbolstyles.xmltv_ratings(p))
 
 
 def _xmltv_stamp(t):

@@ -21,6 +21,7 @@ automatic matcher never overrides it.
 
 import difflib
 import json
+import os
 import re
 import unicodedata
 
@@ -149,3 +150,67 @@ def load_channels():
         return {str(k): list(v) for k, v in data.items()}
     except (OSError, ValueError, AttributeError):
         return {}
+
+
+# -- matching in the background ---------------------------------------------------
+
+NOMATCH_CACHE = CACHE_DIR / "xmltv_nomatch.json"
+
+
+def guide_signature(xmltv_channels):
+    """A short fingerprint of the guide channels (ids and names)."""
+    import hashlib
+    h = hashlib.sha256()
+    for cid in sorted(xmltv_channels):
+        h.update(cid.encode("utf-8", "replace") + b"\0")
+        h.update("\1".join(xmltv_channels[cid]).encode("utf-8", "replace") + b"\0")
+    return h.hexdigest()
+
+
+def channel_infos(channels):
+    """What match_all() needs of the IPTV channels, read on the main loop:
+    [(key, name, tvg_id, tvg_name, xmltv_id)] without hand-made matches
+    and Tvheadend channels."""
+    return [(c.key, c.name, c.tvg_id, c.tvg_name, c.xmltv_id) for c in channels
+            if c.is_iptv and not c.xmltv_manual and not c.tvh_server]
+
+
+def match_all(infos, xmltv_channels, overwrite=False, cache_path=None):
+    """auto_match() for a background thread: *infos* from channel_infos().
+    Returns ({channel key: xmltv id or ""}, matched, unmatched).
+
+    Channels that found no guide channel are remembered with the guide's
+    fingerprint: while the guide channels stay the same they are not
+    compared (fuzzy, slow with thousands of channels) again."""
+    path = cache_path or NOMATCH_CACHE
+    sig = guide_signature(xmltv_channels)
+    try:
+        cache = json.loads(path.read_text())
+        missed = set(cache.get("none", [])) if cache.get("sig") == sig else set()
+    except (OSError, ValueError, AttributeError):
+        missed = set()
+    m = Matcher(xmltv_channels)
+    out, matched, unmatched, still = {}, 0, 0, set()
+    for key, name, tvg_id, tvg_name, xmltv_id in infos:
+        if xmltv_id and xmltv_id in m.channels and not overwrite:
+            matched += 1
+            continue
+        probe = "\1".join((name or "", tvg_id or "", tvg_name or ""))
+        cid = None
+        if probe not in missed:
+            cid, _method, _score = m.match(name, tvg_id, tvg_name)
+        if cid:
+            matched += 1
+        else:
+            unmatched += 1
+            still.add(probe)
+        if (cid or "") != (xmltv_id or ""):
+            out[key] = cid or ""
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps({"sig": sig, "none": sorted(still)}))
+        os.replace(tmp, path)
+    except OSError:
+        pass
+    return out, matched, unmatched

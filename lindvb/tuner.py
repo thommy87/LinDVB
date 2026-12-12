@@ -7,9 +7,11 @@ recorder all read from those segments, so one tuner feeds all of them.
 """
 
 import os
+import collections
 import random
 import shutil
 import tempfile
+import threading
 import time
 import weakref
 from pathlib import Path
@@ -459,6 +461,10 @@ class Capture(GObject.Object):
 
         # DVB EIT, reassembled from the packets (see lindvb.epgsources.EITCollector)
         self.eit = None
+        # sections waiting for the main loop, handed over in batches
+        self._eit_queue = collections.deque()
+        self._eit_lock = threading.Lock()
+        self._eit_pending = False
         if self._atsc is None:
             self.eit = EITCollector(self._on_eit_events, self.epg_language,
                                     isdb=channel.delsys.startswith("isdb"))
@@ -663,17 +669,41 @@ class Capture(GObject.Object):
                     buf.unmap(mapinfo)
         return Gst.PadProbeReturn.OK
 
+    EIT_SLICE = 0.006       # s of the main loop per batch of EIT sections
+
     def _on_eit_events(self, key, events, table_id, sid):
         """Streaming thread: events of an EIT section; the store gets them in
-        the main loop."""
-        def deliver():
-            k = key
-            if self._tvh is not None:
-                k = self._tvh_eit_key(table_id, sid)
-            if k:
-                self.emit("eit", k, events)
+        the main loop. Right after tuning a busy carousel (the full schedule
+        of a cable network) brings thousands of sections in a few seconds:
+        they are queued and handed over in short batches, so the guide fills
+        at once without making the window stutter."""
+        self._eit_queue.append((key, events, table_id, sid))
+        with self._eit_lock:
+            if self._eit_pending:
+                return
+            self._eit_pending = True
+        GLib.idle_add(self._deliver_eit)
+
+    def _deliver_eit(self):
+        end = time.monotonic() + self.EIT_SLICE
+        queue = self._eit_queue
+        while queue and time.monotonic() < end:
+            batch = {}
+            for _i in range(64):
+                if not queue:
+                    break
+                key, events, table_id, sid = queue.popleft()
+                if self._tvh is not None:
+                    key = self._tvh_eit_key(table_id, sid)
+                if key:
+                    batch.setdefault(key, []).extend(events)
+            for key, events in batch.items():
+                self.emit("eit", key, events)
+        with self._eit_lock:
+            if queue:
+                return True              # more: in the next round of the main loop
+            self._eit_pending = False
             return False
-        GLib.idle_add(deliver)
 
     def _ait_probe(self, pad, info):
         buf = info.get_buffer()

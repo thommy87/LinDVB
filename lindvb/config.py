@@ -211,6 +211,9 @@ DEFAULTS = {
     # on the CPU is used when this is off or OpenGL is not available.
     "visualizer_gpu": True,
     "xmltv_sources": [],             # added internet guides (lindvb.xmltvsources)
+    # load the web guides again by themselves in the background, one at a
+    # time, every 12 hours (lindvb.guidejobs); off: only with "Update"
+    "xmltv_auto": True,
     "epg_search_urls": [
         ["Wikipedia (en)", "https://en.wikipedia.org/wiki/Special:Search/{q}"],
         ["IMDb", "https://www.imdb.com/find?q={q}"],

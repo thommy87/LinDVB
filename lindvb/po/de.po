@@ -25,6 +25,9 @@ msgstr "Bitte zuerst eine XMLTV-Adresse in den Einstellungen eintragen"
 msgid "Downloading XMLTV guide…"
 msgstr "XMLTV-Programmführer wird geladen…"
 
+msgid "The XMLTV guide is already being loaded…"
+msgstr "Der XMLTV-Programmführer wird bereits geladen…"
+
 msgid ", {unmatched} without guide (Preferences ▸ EPG ▸ Match IPTV Channels)"
 msgstr ", {unmatched} ohne Programmführer (Einstellungen ▸ EPG ▸ IPTV-Sender zuordnen)"
 
