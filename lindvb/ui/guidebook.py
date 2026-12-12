@@ -501,14 +501,24 @@ def _symbols(tx, ev, size):
 
 def _flow(items, x, y, width, gap, right=True):
     """Place blocks in rows of *width*, right-aligned to *x* (or left-aligned
-    from *x*); returns ([(x, y, block)], bottom)."""
-    rows, row, row_w = [], [], 0
+    from *x*); returns ([(x, y, block)], bottom). A block whose fifth item
+    is true stays in one row with the next (a mark and its legend)."""
+    units, unit = [], []
     for b in items:
-        if row and row_w + gap + b[1] > width:
+        unit.append(b[:4])
+        if not (len(b) > 4 and b[4]):
+            units.append(unit)
+            unit = []
+    if unit:
+        units.append(unit)
+    rows, row, row_w = [], [], 0
+    for unit in units:
+        uw = sum(b[1] for b in unit) + gap * (len(unit) - 1)
+        if row and row_w + gap + uw > width:
             rows.append(row)
             row, row_w = [], 0
-        row.append(b)
-        row_w += (gap if row_w else 0) + b[1]
+        row += unit
+        row_w += (gap if row_w else 0) + uw
     if row:
         rows.append(row)
     placed = []

@@ -120,7 +120,7 @@ def layout_page(pctx, width, channels, day_start, per_page=5, now=None, selected
     # what the marks mean
     legend = []
     for mk in styles.legend("jpn"):
-        legend += _mark_blocks(tx, [mk], 11)
+        legend += [tuple(b) + (True,) for b in _mark_blocks(tx, [mk], 11)]
         lay = tx.layout(_(mk.legend), 11.5)
         tw, th = tx.size(lay)
         legend.append(("textmark", tw + 12 * s, th, lay))

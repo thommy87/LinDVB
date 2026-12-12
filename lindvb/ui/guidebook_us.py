@@ -367,7 +367,7 @@ def _sidebar(page, tx, x, y, w, channels, day_start, pick, selected, image):
     y += 7 * s
     legend = []
     for m in styles.legend("usa"):
-        legend.append(mark_block(tx, m, 10.8))
+        legend.append(tuple(mark_block(tx, m, 10.8)) + (True,))
         tl = tx.layout(_(m.legend), 11.5)
         tw, th = tx.size(tl)
         legend.append(("textmark", tw + 8 * s, th, tl))
