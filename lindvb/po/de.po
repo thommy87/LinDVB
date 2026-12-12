@@ -6936,3 +6936,87 @@ msgstr "Musik"
 
 msgid "Producer"
 msgstr "Produktion"
+
+msgid "Europe"
+msgstr "Europa"
+
+msgid "US"
+msgstr "USA"
+
+msgid "Japan"
+msgstr "Japan"
+
+msgid "Style of the magazine"
+msgstr "Stil des Programmhefts"
+
+msgid "Part of the day"
+msgstr "Tageszeit"
+
+msgid "Morning"
+msgstr "Vormittag"
+
+msgid "Afternoon"
+msgstr "Nachmittag"
+
+msgid "Prime Time"
+msgstr "Hauptabend"
+
+msgid "Late Night"
+msgstr "Nacht"
+
+msgid "NEW"
+msgstr "NEU"
+
+msgid "(Live)"
+msgstr "(live)"
+
+msgid "(cont’d)"
+msgstr "(Forts.)"
+
+msgid "All times local · Subject to change"
+msgstr "Alle Zeiten Ortszeit · Änderungen vorbehalten"
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Schraffiert: Spielfilme · Roter Rahmen: Tipp des Abends"
+
+msgid "{n} hrs"
+msgstr "{n} Std."
+
+msgid "1 hr"
+msgstr "1 Std."
+
+msgid "Tonight's Pick"
+msgstr "Tipp des Abends"
+
+msgid "Movies Tonight"
+msgstr "Spielfilme heute Abend"
+
+msgid "Closed captioned"
+msgstr "Untertitel für Hörgeschädigte"
+
+msgid "Parental rating"
+msgstr "Altersfreigabe"
+
+msgid "New episode"
+msgstr "Neue Folge"
+
+msgid "{month}/{day}"
+msgstr "{day}.{month}."
+
+msgid "TV listings"
+msgstr "Fernsehprogramm"
+
+msgid "Programmes are subject to change"
+msgstr "Änderungen vorbehalten"
+
+msgid "Bilingual"
+msgstr "Zweisprachig"
+
+msgid "Data broadcast"
+msgstr "Datenrundfunk"
+
+msgid "New programme"
+msgstr "Neue Sendung"
+
+msgid "Final episode"
+msgstr "Letzte Folge"

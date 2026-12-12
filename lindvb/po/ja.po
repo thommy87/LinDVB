@@ -6446,3 +6446,87 @@ msgstr "音楽"
 
 msgid "Producer"
 msgstr "製作"
+
+msgid "Europe"
+msgstr "ヨーロッパ"
+
+msgid "US"
+msgstr "米国"
+
+msgid "Japan"
+msgstr "日本"
+
+msgid "Style of the magazine"
+msgstr "番組表のスタイル"
+
+msgid "Part of the day"
+msgstr "時間帯"
+
+msgid "Morning"
+msgstr "朝"
+
+msgid "Afternoon"
+msgstr "昼"
+
+msgid "Prime Time"
+msgstr "ゴールデンタイム"
+
+msgid "Late Night"
+msgstr "深夜"
+
+msgid "NEW"
+msgstr "新"
+
+msgid "(Live)"
+msgstr "（生）"
+
+msgid "(cont’d)"
+msgstr "（続き）"
+
+msgid "All times local · Subject to change"
+msgstr "時刻は現地時間・番組は変更になる場合があります"
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "斜線：映画・赤枠：今夜のおすすめ"
+
+msgid "{n} hrs"
+msgstr "{n}時間"
+
+msgid "1 hr"
+msgstr "1時間"
+
+msgid "Tonight's Pick"
+msgstr "今夜のおすすめ"
+
+msgid "Movies Tonight"
+msgstr "今夜の映画"
+
+msgid "Closed captioned"
+msgstr "字幕放送"
+
+msgid "Parental rating"
+msgstr "年齢制限"
+
+msgid "New episode"
+msgstr "新エピソード"
+
+msgid "{month}/{day}"
+msgstr "{month}月{day}日"
+
+msgid "TV listings"
+msgstr "テレビ番組表"
+
+msgid "Programmes are subject to change"
+msgstr "番組は変更になる場合があります"
+
+msgid "Bilingual"
+msgstr "二か国語"
+
+msgid "Data broadcast"
+msgstr "データ放送"
+
+msgid "New programme"
+msgstr "新番組"
+
+msgid "Final episode"
+msgstr "最終回"

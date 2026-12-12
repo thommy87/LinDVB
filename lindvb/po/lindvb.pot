@@ -7605,3 +7605,87 @@ msgstr ""
 
 msgid "Producer"
 msgstr ""
+
+msgid "Europe"
+msgstr ""
+
+msgid "US"
+msgstr ""
+
+msgid "Japan"
+msgstr ""
+
+msgid "Style of the magazine"
+msgstr ""
+
+msgid "Part of the day"
+msgstr ""
+
+msgid "Morning"
+msgstr ""
+
+msgid "Afternoon"
+msgstr ""
+
+msgid "Prime Time"
+msgstr ""
+
+msgid "Late Night"
+msgstr ""
+
+msgid "NEW"
+msgstr ""
+
+msgid "(Live)"
+msgstr ""
+
+msgid "(cont’d)"
+msgstr ""
+
+msgid "All times local · Subject to change"
+msgstr ""
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr ""
+
+msgid "{n} hrs"
+msgstr ""
+
+msgid "1 hr"
+msgstr ""
+
+msgid "Tonight's Pick"
+msgstr ""
+
+msgid "Movies Tonight"
+msgstr ""
+
+msgid "Closed captioned"
+msgstr ""
+
+msgid "Parental rating"
+msgstr ""
+
+msgid "New episode"
+msgstr ""
+
+msgid "{month}/{day}"
+msgstr ""
+
+msgid "TV listings"
+msgstr ""
+
+msgid "Programmes are subject to change"
+msgstr ""
+
+msgid "Bilingual"
+msgstr ""
+
+msgid "Data broadcast"
+msgstr ""
+
+msgid "New programme"
+msgstr ""
+
+msgid "Final episode"
+msgstr ""

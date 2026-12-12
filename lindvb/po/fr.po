@@ -6126,3 +6126,87 @@ msgstr "Musique"
 
 msgid "Producer"
 msgstr "Production"
+
+msgid "Europe"
+msgstr "Europe"
+
+msgid "US"
+msgstr "États-Unis"
+
+msgid "Japan"
+msgstr "Japon"
+
+msgid "Style of the magazine"
+msgstr "Style du magazine"
+
+msgid "Part of the day"
+msgstr "Moment de la journée"
+
+msgid "Morning"
+msgstr "Matin"
+
+msgid "Afternoon"
+msgstr "Après-midi"
+
+msgid "Prime Time"
+msgstr "Première partie de soirée"
+
+msgid "Late Night"
+msgstr "Nuit"
+
+msgid "NEW"
+msgstr "NOUVEAU"
+
+msgid "(Live)"
+msgstr "(en direct)"
+
+msgid "(cont’d)"
+msgstr "(suite)"
+
+msgid "All times local · Subject to change"
+msgstr "Heures locales · Sous réserve de modifications"
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Hachuré : films · Cadre rouge : choix de la soirée"
+
+msgid "{n} hrs"
+msgstr "{n} h"
+
+msgid "1 hr"
+msgstr "1 h"
+
+msgid "Tonight's Pick"
+msgstr "Choix de la soirée"
+
+msgid "Movies Tonight"
+msgstr "Films ce soir"
+
+msgid "Closed captioned"
+msgstr "Sous-titres pour sourds"
+
+msgid "Parental rating"
+msgstr "Classification par âge"
+
+msgid "New episode"
+msgstr "Nouvel épisode"
+
+msgid "{month}/{day}"
+msgstr "{day}/{month}"
+
+msgid "TV listings"
+msgstr "Programmes TV"
+
+msgid "Programmes are subject to change"
+msgstr "Programmes sous réserve de modifications"
+
+msgid "Bilingual"
+msgstr "Bilingue"
+
+msgid "Data broadcast"
+msgstr "Diffusion de données"
+
+msgid "New programme"
+msgstr "Nouvelle émission"
+
+msgid "Final episode"
+msgstr "Dernier épisode"

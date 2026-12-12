@@ -124,6 +124,11 @@ def marks(ev):
     return out
 
 
+def display_title(ev):
+    """The title without the marks a guide put into it ("[字]", "(Wdh.)")."""
+    return progfeatures.title_marks(ev.title)[0] or ev.title
+
+
 def age_text(ev):
     return _("(from {age})").format(age=ev.min_age) if getattr(ev, "min_age", 0) else ""
 
@@ -235,6 +240,8 @@ class Page:
     items: list = field(default_factory=list)
     hits: list = field(default_factory=list)
     images: list = field(default_factory=list)      # (url, from DVB-I) of its pictures
+    paper: tuple = PAPER
+    anchor: float = 0               # where to scroll to on a new page (the evening)
 
     def hit(self, x, y):
         for h in reversed(self.hits):
@@ -246,14 +253,15 @@ class Page:
 class _Text:
     """Pango layouts in the magazine's type."""
 
-    def __init__(self, pctx, scale):
+    def __init__(self, pctx, scale, family=FAMILY):
         self.pctx = pctx
         self.s = scale
+        self.family = family
 
     def layout(self, text, size, weight=Pango.Weight.NORMAL, width=None, style=Pango.Style.NORMAL,
-               justify=False, align=Pango.Alignment.LEFT, markup=False, lines=0):
+               justify=False, align=Pango.Alignment.LEFT, markup=False, lines=0, height=0):
         lay = Pango.Layout.new(self.pctx)
-        fd = Pango.FontDescription.from_string(FAMILY)
+        fd = Pango.FontDescription.from_string(self.family)
         fd.set_absolute_size(size * self.s * Pango.SCALE)
         fd.set_weight(weight)
         fd.set_style(style)
@@ -265,6 +273,9 @@ class _Text:
         lay.set_justify(justify)
         if lines:
             lay.set_height(-lines)
+            lay.set_ellipsize(Pango.EllipsizeMode.END)
+        elif height:
+            lay.set_height(int(max(1, height) * Pango.SCALE))
             lay.set_ellipsize(Pango.EllipsizeMode.END)
         if markup:
             lay.set_markup(text, -1)
@@ -502,7 +513,7 @@ def _detail_markup(ev, wide, long=False):
                 parts.append(_esc(cr))
     text = " · ".join(parts)
     extra = []
-    if getattr(ev, "repeat", False):
+    if "repeat" in progfeatures.event_flags(ev):
         extra.append(_esc(_("(rpt.)")))
     age = age_text(ev)
     if age:
@@ -545,7 +556,7 @@ def _layout_event(page, tx, x, y, w, c, ev, now, selected, prime=False):
     code_lay = tx.layout(num, 10.5) if num and wide else None
     code_w = tx.size(code_lay)[0] + 6 * s if code_lay else 0
     detail = _detail_markup(ev, wide)
-    title = _fitting_title(tx, ev.title, size, Pango.Weight.BOLD, text_w)
+    title = _fitting_title(tx, display_title(ev), size, Pango.Weight.BOLD, text_w)
     title_w, title_h = tx.size(title)
     d_lay = tx.layout(detail, 12.5 if wide else 11.5, width=text_w, markup=True) \
         if detail else None
@@ -606,7 +617,7 @@ def _layout_prime(page, tx, x, y, w, c, ev, now, selected, image):
     tw_, th_ = tx.size(t_lay)
     box_w = tw_ + 10 * s
     it.append(Item("timebox", x, y, box_w, th_ + 2 * s, data=t_lay))
-    title = _fitting_title(tx, ev.title, 21, Pango.Weight.HEAVY, w - box_w - 7 * s)
+    title = _fitting_title(tx, display_title(ev), 21, Pango.Weight.HEAVY, w - box_w - 7 * s)
     _tw, title_h = tx.size(title)
     it.append(Item("text", x + box_w + 7 * s, y - 1 * s, data=title))
     y += max(th_ + 2 * s, title_h) + 5 * s
@@ -715,7 +726,7 @@ def _halftone(cr, x, y, w, h):
 def draw_page(cr, page, clip=None, logo_surface=None, image_surface=None, scale=1.0):
     """Draw *page* with cairo. *logo_surface(channel)* and *image_surface(url)*
     give cairo surfaces (or None). *clip* is (y0, y1), the part on screen."""
-    _rgba(cr, PAPER)
+    _rgba(cr, page.paper)
     cr.paint()
     y0, y1 = clip if clip else (-1e9, 1e9)
     for item in page.items:
@@ -782,6 +793,63 @@ def draw_page(cr, page, clip=None, logo_surface=None, image_surface=None, scale=
             cr.set_line_width(1.3)
             cr.rectangle(x + 0.65, y + 0.65, w - 1.3, h - 1.3)
             cr.stroke()
+            lw, lh = _Text.size(item.data)
+            cr.move_to(x + (w - lw) / 2, y + (h - lh) / 2)
+            PangoCairo.show_layout(cr, item.data)
+        elif item.kind == "frame":
+            _rgba(cr, item.colour)
+            lw = item.data or 1
+            cr.set_line_width(lw)
+            cr.rectangle(x + lw / 2, y + lw / 2, w - lw, h - lw)
+            cr.stroke()
+        elif item.kind == "hline":
+            _rgba(cr, item.colour)
+            cr.set_line_width(item.h or 1)
+            if item.data:
+                cr.set_dash([3, 3])
+            cr.move_to(x, y)
+            cr.line_to(x + w, y)
+            cr.stroke()
+            cr.set_dash([])
+        elif item.kind == "hatch":
+            # shaded like a newspaper's movie cells: thin diagonal lines
+            cr.save()
+            cr.rectangle(x, y, w, h)
+            cr.clip()
+            _rgba(cr, item.colour)
+            cr.set_line_width(1.1)
+            k = -h
+            while k < w:
+                cr.move_to(x + k, y + h)
+                cr.line_to(x + k + h, y)
+                k += 5
+            cr.stroke()
+            cr.restore()
+        elif item.kind in ("circlemark", "invmark", "roundmark"):
+            # a letter in a black disc ("S"), white on black ("新") or in a
+            # rounded frame ("CC")
+            _rgba(cr, item.colour)
+            if item.kind == "circlemark":
+                cr.arc(x + w / 2, y + h / 2, min(w, h) / 2, 0, 2 * math.pi)
+                cr.fill()
+            elif item.kind == "invmark":
+                cr.rectangle(x, y, w, h)
+                cr.fill()
+            else:
+                cr.set_line_width(1.3)
+                _rounded(cr, x + 0.65, y + 0.65, w - 1.3, h - 1.3, 2.5)
+                cr.stroke()
+            if item.kind != "roundmark":
+                cr.set_source_rgb(1, 1, 1)
+            lw, lh = _Text.size(item.data)
+            cr.move_to(x + (w - lw) / 2, y + (h - lh) / 2)
+            PangoCairo.show_layout(cr, item.data)
+        elif item.kind == "numplate":
+            # a channel number white on black, slightly rounded
+            _rgba(cr, item.colour)
+            _rounded(cr, x, y, w, h, min(5, h / 4))
+            cr.fill()
+            cr.set_source_rgb(1, 1, 1)
             lw, lh = _Text.size(item.data)
             cr.move_to(x + (w - lw) / 2, y + (h - lh) / 2)
             PangoCairo.show_layout(cr, item.data)
@@ -912,7 +980,35 @@ def register_fonts():
 # -- the page in the programme guide window -------------------------------------
 
 PER_PAGE_KEY = "epg_magazine_channels"
+STYLE_KEY = "epg_magazine_style"
+US_WINDOW_KEY = "epg_magazine_us_window"
 DAYS = 7
+# the magazine's styles: a European magazine of the 1990s, a US newspaper's
+# grid, a Japanese newspaper's TV page; with the settings key of their size
+STYLES = (("europe", N_("Europe")), ("us", N_("US")), ("japan", N_("Japan")))
+_SIZE_KEYS = {"europe": PER_PAGE_KEY, "us": "epg_magazine_rows_us",
+              "japan": "epg_magazine_channels_jp"}
+_US_COUNTRIES = {"USA", "CAN", "MEX", "KOR", "US", "CA", "MX", "KR"}
+
+
+def default_style(settings, channels):
+    """The style that fits the channels: ATSC channels a US grid, ISDB
+    channels (outside South America) a Japanese page, else Europe."""
+    country = (settings.get("hbbtv_country") or "").upper()
+    systems = [(getattr(c, "delsys", "") or "").lower() for c in channels]
+    atsc = sum(1 for d in systems if d.startswith("atsc") or d == "dvbc_annex_b")
+    isdb = sum(1 for d in systems if d.startswith("isdb"))
+    if country in ("JPN", "JP") or (isdb > atsc and isdb * 2 >= len(systems) and
+                                    country not in ("BRA", "ARG", "CHL", "PER", "BR")):
+        return "japan"
+    if country in _US_COUNTRIES or (atsc and atsc * 2 >= len(systems)):
+        return "us"
+    return "europe"
+
+
+def page_sizes(style):
+    from . import guidebook_jp, guidebook_us
+    return {"us": guidebook_us.PAGE_SIZES, "japan": guidebook_jp.PAGE_SIZES}.get(style, PAGE_SIZES)
 
 
 class MagazineView:
@@ -968,9 +1064,25 @@ class MagazineView:
             self.fav_dd.set_selected(i + 1)
         self.fav_dd.connect("notify::selected", lambda *_a: self._on_list())
         top.append(self.fav_dd)
-        self.size_dd = dropdown([_("{n} channels").format(n=n) for n in PAGE_SIZES])
-        per = app.settings.get(PER_PAGE_KEY)
-        self.size_dd.set_selected(PAGE_SIZES.index(per) if per in PAGE_SIZES else 0)
+        style = app.settings.get(STYLE_KEY)
+        if style not in dict(STYLES):
+            style = default_style(app.settings, channels)
+        self.style = style
+        self.style_dd = dropdown([_(name) for _key, name in STYLES])
+        self.style_dd.set_selected([k for k, _n in STYLES].index(style))
+        self.style_dd.set_tooltip_text(_("Style of the magazine"))
+        self.style_dd.connect("notify::selected", lambda *_a: self._on_style())
+        top.append(self.style_dd)
+        from . import guidebook_us
+        self.window_dd = dropdown([_(name) for _h, name in guidebook_us.WINDOWS])
+        w = app.settings.get(US_WINDOW_KEY)
+        self.window_dd.set_selected(w if isinstance(w, int) and 0 <= w < len(guidebook_us.WINDOWS)
+                                    else guidebook_us.DEFAULT_WINDOW)
+        self.window_dd.set_tooltip_text(_("Part of the day"))
+        self.window_dd.connect("notify::selected", lambda *_a: self._on_window())
+        top.append(self.window_dd)
+        self.size_dd = dropdown([])
+        self._fill_sizes()
         self.size_dd.set_tooltip_text(_("Channels on a page"))
         self.size_dd.connect("notify::selected", lambda *_a: self._on_size())
         top.append(self.size_dd)
@@ -1004,14 +1116,62 @@ class MagazineView:
                                      hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.sw.set_child(self.area)
         self.sw.get_vadjustment().connect("value-changed", lambda *_a: self.area.queue_draw())
+        # the page's new height reaches the adjustment with the next allocation
+        self._anchor = None
+        self.sw.get_vadjustment().connect("changed", self._apply_anchor)
         box.append(self.sw)
         self.widget = box
+        self._want_anchor = True
+
+    def _apply_anchor(self, adj):
+        """Scroll to where a new page opens (the evening, now) once the
+        scrolled window knows the page's height."""
+        if self._anchor is None:
+            return
+        if adj.get_upper() - adj.get_page_size() >= self._anchor or \
+                adj.get_upper() >= self._page.height - 1:
+            adj.set_value(self._anchor)
+            self._anchor = None
+
+    # -- style ------------------------------------------------------------------------
+    def _fill_sizes(self):
+        from gi.repository import Gtk
+        sizes = page_sizes(self.style)
+        self._filling = True
+        self.size_dd.set_model(Gtk.StringList.new([_("{n} channels").format(n=n) for n in sizes]))
+        per = self.app.settings.get(_SIZE_KEYS[self.style])
+        self.size_dd.set_selected(sizes.index(per) if per in sizes else 0)
+        self._filling = False
+        self.window_dd.set_visible(self.style == "us")
+
+    def _save(self):
+        try:
+            self.app.settings.save()
+        except (OSError, AttributeError):
+            pass
+
+    def _on_style(self):
+        i = self.style_dd.get_selected()
+        if i >= len(STYLES) or STYLES[i][0] == self.style:
+            return
+        self.style = STYLES[i][0]
+        self.app.settings[STYLE_KEY] = self.style
+        self._save()
+        self._fill_sizes()
+        self.start = None
+        self.refresh(scroll_top=True)
+
+    def _on_window(self):
+        self.app.settings[US_WINDOW_KEY] = self.window_dd.get_selected()
+        self._save()
+        self.refresh(scroll_top=True)
 
     # -- the channels of the page ------------------------------------------------
     @property
     def per_page(self):
+        sizes = page_sizes(self.style)
         i = self.size_dd.get_selected()
-        return PAGE_SIZES[i] if i < len(PAGE_SIZES) else PAGE_SIZES[0]
+        return sizes[i] if i < len(sizes) else sizes[0]
 
     def channels(self):
         i = self.fav_dd.get_selected() - 1
@@ -1046,14 +1206,13 @@ class MagazineView:
         self.refresh(scroll_top=True)
 
     def _on_size(self):
+        if getattr(self, "_filling", False):
+            return
         per = self.per_page
         if self.start is not None:
             self.start = (self.start // per) * per
-        self.app.settings[PER_PAGE_KEY] = per
-        try:
-            self.app.settings.save()
-        except (OSError, AttributeError):
-            pass
+        self.app.settings[_SIZE_KEYS[self.style]] = per
+        self._save()
         self.refresh()
 
     def day_start(self):
@@ -1064,9 +1223,9 @@ class MagazineView:
     def refresh(self, scroll_top=False):
         """The guide or the choices changed: lay out the page again."""
         self._pages.clear()
-        self._relayout()
         if scroll_top:
-            self.sw.get_vadjustment().set_value(0)
+            self._want_anchor = True
+        self._relayout()
 
     def _page_channels(self, start):
         chans = self.channels()
@@ -1079,14 +1238,24 @@ class MagazineView:
         return out
 
     def _build(self, start):
-        key = (start, self.per_page, self.day_start(), self._width, self.selected)
+        window = self.window_dd.get_selected()
+        key = (self.style, window, start, self.per_page, self.day_start(), self._width,
+               self.selected)
         page = self._pages.get(key)
         if page is None:
             ds = self.day_start()
             title = time.strftime("%A, %d. %B %Y", time.localtime(ds + 12 * 3600))
-            page = layout_page(self.pctx, self._width, self._page_channels(start), ds,
-                               self.per_page, selected=self.selected, logo=self._logo_size,
-                               image=self.pictures.size, title=title)
+            args = (self.pctx, self._width, self._page_channels(start), ds, self.per_page)
+            kw = dict(selected=self.selected, logo=self._logo_size, image=self.pictures.size,
+                      title=title)
+            if self.style == "us":
+                from . import guidebook_us
+                page = guidebook_us.layout_page(*args, window=window, **kw)
+            elif self.style == "japan":
+                from . import guidebook_jp
+                page = guidebook_jp.layout_page(*args, **kw)
+            else:
+                page = layout_page(*args, **kw)
             self._pages[key] = page
             while len(self._pages) > 3:
                 self._pages.pop(next(iter(self._pages)))
@@ -1106,6 +1275,14 @@ class MagazineView:
         self.next_btn.set_sensitive(start + per < n)
         self.area.set_content_height(int(math.ceil(self._page.height)))
         self.area.queue_draw()
+        if self._want_anchor:
+            self._want_anchor = False
+            self._anchor = self._page.anchor
+            self._apply_anchor(self.sw.get_vadjustment())
+            if self._anchor is not None:
+                # a new height set while the window lays itself out waits for
+                # the next layout: ask for it
+                GLib.idle_add(lambda: self.area.queue_resize() and False)
         for url, dvbi in self._page.images:
             self.pictures.get(url, dvbi)
         if self._prefetch_id:

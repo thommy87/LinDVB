@@ -221,6 +221,13 @@ class GuideItem:
     event: Event
 
 
+def _flag(se, name):
+    """A ScheduleEvent's TV-Anytime flag (Live, Repeat, FirstShowing,
+    LastShowing): set when present, unless its value is false."""
+    el = _kid(se, name)
+    return el is not None and (el.get("value") or "true").strip().lower() not in ("false", "0")
+
+
 def parse_tva(data):
     """(programmes by id, [GuideItem]) from a TVAMain document."""
     root = _parse(data)
@@ -251,7 +258,9 @@ def parse_tva(data):
                        subtitle=p.subtitle, description=p.synopsis, genre=p.genre,
                        programme_id=pid, image=p.image, min_age=p.min_age,
                        access=list(p.access), categories=list(p.genres),
-                       credits=[list(c) for c in p.credits], year=p.year, country=p.country)
+                       credits=[list(c) for c in p.credits], year=p.year, country=p.country,
+                       live=_flag(se, "Live"), repeat=_flag(se, "Repeat"),
+                       premiere=_flag(se, "FirstShowing"), final=_flag(se, "LastShowing"))
             items.append(GuideItem(service, ev))
     return programmes, items
 

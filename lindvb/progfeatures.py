@@ -9,6 +9,8 @@ DVB-I content guide with its accessibility attributes (lindvb.contentguide).
 The EPG's programme details and the OSD show them with the same symbols
 (:data:`ICONS`); what has no symbol is a short text."""
 
+import re
+
 from .i18n import N_
 
 # feature keys (stored in epg.Event.features)
@@ -144,6 +146,8 @@ def event_features(ev):
     access = set(getattr(ev, "access", None) or ())
     found |= {f for a, f in ((AUDIO_DESCRIPTION, DESCRIPTION), (DVBI_SUBTITLES, SUBTITLES),
                              (SIGN_LANGUAGE, SIGN)) if a in access}
+    _title, marks = title_marks(getattr(ev, "title", ""))
+    found |= {MARK_FEATURES[m] for m in marks if m in MARK_FEATURES}
     return ordered(found)
 
 
@@ -168,3 +172,65 @@ def on_air(ev, tracks):
         _lang, roles = language_and_roles(getattr(t, "language", ""), getattr(t, "title", ""))
         found |= {_ROLES[r] for r in roles if r in _ROLES} & {ORIGINAL, CLEAR_SPEECH}
     return found
+
+
+# -- marks in the title ------------------------------------------------------------
+# Japanese guides (ISDB, ARIB STD-B24) put the programme's marks into the
+# title: the enclosed ideographs U+1F210-U+1F231 and U+1F14A-U+1F14F
+# (Unicode 5.2 took them from ARIB), or, in many XMLTV guides, the same
+# characters in brackets ("[字]", "【再】"). European guides sometimes end a
+# title with "(Wdh.)".
+ARIB_MARKS = "手字双デ二多解天交映無料前後再新初終生販声吹演投捕一三遊左中右指走打"
+_ARIB_LATIN = {"\U0001F14A": "HV", "\U0001F14B": "MV", "\U0001F14C": "SD",
+               "\U0001F14D": "SS", "\U0001F14E": "PPV", "\U0001F14F": "WC",
+               "\U0001F13F": "P", "\U0001F142": "S", "\U0001F146": "W",
+               "\U0001F13D": "N", "\U0001F12B": "C"}
+_ENCLOSED = {chr(0x1F210 + i): m for i, m in enumerate(ARIB_MARKS)} | _ARIB_LATIN
+_BRACKETED = re.compile(r"[\[【〔(（]\s*([" + ARIB_MARKS + r"])\s*[\]】〕)）]"
+                        r"|[\[【]\s*(HV|SD|SS|PPV|S|N|5\.1)\s*[\]】]")
+_REPEAT_WORDS = re.compile(r"\s*[(\[](?:Wdh\.?|Whg\.?|Wiederholung|rpt\.?|repeat|"
+                           r"rediff(?:usion)?|replica|reposición)[)\]]\s*$", re.I)
+
+# what the marks mean for the guide (the rest are shown as they are)
+MARK_FEATURES = {"字": SUBTITLES, "二": ORIGINAL, "双": ORIGINAL, "解": DESCRIPTION,
+                 "手": SIGN, "S": STEREO, "SS": SURROUND, "5.1": SURROUND, "HV": HD}
+NEW_MARKS = ("新", "初")
+
+
+def title_marks(title):
+    """(title without its marks, [marks in their order]): "ドラマ[字][再]" ->
+    ("ドラマ", ["字", "再"]); "Tatort (Wdh.)" -> ("Tatort", ["再"])."""
+    found = []
+    text = title or ""
+    if any(ch in _ENCLOSED for ch in text):
+        out = []
+        for ch in text:
+            if ch in _ENCLOSED:
+                found.append(_ENCLOSED[ch])
+            else:
+                out.append(ch)
+        text = "".join(out)
+    if "[" in text or "【" in text or "(" in text or "（" in text or "〔" in text:
+        found += [a or b for a, b in _BRACKETED.findall(text)]
+        text = _BRACKETED.sub("", text)
+    m = _REPEAT_WORDS.search(text)
+    if m:
+        found.append("再")
+        text = text[:m.start()]
+    return re.sub(r"\s{2,}", " ", text).strip(), list(dict.fromkeys(found))
+
+
+def event_flags(ev):
+    """What a programme is, from its guide's flags and its title's marks:
+    a set of "new", "repeat", "final", "live"."""
+    _title, found = title_marks(getattr(ev, "title", ""))
+    flags = set()
+    if getattr(ev, "premiere", False) or any(m in found for m in NEW_MARKS):
+        flags.add("new")
+    if getattr(ev, "repeat", False) or "再" in found:
+        flags.add("repeat")
+    if getattr(ev, "final", False) or "終" in found:
+        flags.add("final")
+    if getattr(ev, "live", False) or "生" in found:
+        flags.add("live")
+    return flags

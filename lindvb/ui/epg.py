@@ -448,7 +448,9 @@ class EPGWindow(Gtk.Window):
         self._update_remind_button()
         self._update_rec_button()
         c, e = row
-        title, episode = _split_episode(e.title)
+        # without the marks a guide put into the title ("[字]", "(Wdh.)"):
+        # the symbols below show them
+        title, episode = _split_episode(progfeatures.title_marks(e.title)[0] or e.title)
         self.title_lbl.set_text(title)
         self.episode_lbl.set_text(episode)
         self.episode_lbl.set_visible(bool(episode))

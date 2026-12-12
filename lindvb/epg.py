@@ -48,6 +48,11 @@ class Event:
     episode: str = ""
     repeat: bool = False
     premiere: bool = False
+    # live, the last showing or episode (XMLTV <last-chance>, DVB-I
+    # LastShowing), the age rating as the guide names it ("TV-PG", "PG-13")
+    live: bool = False
+    final: bool = False
+    rating_label: str = ""
     # DVB-I content guide: programme id (CRID), image, minimum age and the
     # accessibility features (see lindvb.contentguide)
     programme_id: str = ""
@@ -561,6 +566,7 @@ def _xmltv_programme(p, language):
         star_rating=_xmltv_star_rating(p), episode=_xmltv_episode(p),
         repeat=p.find("previously-shown") is not None,
         premiere=p.find("premiere") is not None or p.find("new") is not None,
+        final=p.find("last-chance") is not None, rating_label=_xmltv_rating_label(p),
         image=(icon.get("src") or "").strip() if icon is not None else "",
         min_age=_xmltv_min_age(p),
         bw=(p.findtext("video/colour") or "").strip().lower() == "no",
@@ -629,6 +635,23 @@ def _xmltv_min_age(p):
         if m and int(m.group(1)) <= 21:
             ages.append(int(m.group(1)))
     return max(ages) if ages else 0
+
+
+# rating systems whose labels a guide prints as they are ("TV-PG", "PG-13")
+_LABEL_SYSTEMS = ("vchip", "mpaa", "us", "ca", "chvrs", "jp")
+
+
+def _xmltv_rating_label(p):
+    """The age rating as the guide names it: 'TV-PG' (VCHIP), 'PG-13' (MPAA),
+    else the first rating that is more than a number ('FSK 12')."""
+    found = []
+    for r in p.findall("rating"):
+        v = (r.findtext("value") or "").strip()
+        if v and not v.isdigit():
+            system = (r.get("system") or "").casefold()
+            found.append((0 if "vchip" in system else 1 if any(
+                s in system for s in _LABEL_SYSTEMS) else 2, v))
+    return min(found, key=lambda f: f[0])[1] if found else ""
 
 
 def _xmltv_stamp(t):
@@ -701,7 +724,13 @@ def write_xmltv(store, channels, since=None):
             ET.SubElement(p, "previously-shown")
         if e.premiere:
             ET.SubElement(p, "premiere")
-        if e.min_age:
+        if e.final:
+            ET.SubElement(p, "last-chance")
+        if e.rating_label:
+            system = "VCHIP" if e.rating_label.upper().startswith("TV-") else ""
+            el = ET.SubElement(p, "rating", {"system": system} if system else {})
+            ET.SubElement(el, "value").text = e.rating_label
+        if e.min_age and not any(ch.isdigit() for ch in e.rating_label):
             ET.SubElement(ET.SubElement(p, "rating"), "value").text = str(e.min_age)
         if e.star_rating:
             ET.SubElement(ET.SubElement(p, "star-rating"), "value").text = e.star_rating
