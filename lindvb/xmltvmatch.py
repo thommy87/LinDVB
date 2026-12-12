@@ -23,6 +23,7 @@ import difflib
 import json
 import os
 import re
+import time
 import unicodedata
 
 from .config import CACHE_DIR
@@ -139,6 +140,26 @@ def auto_match(channels, xmltv_channels, overwrite=False):
     return matched, unmatched
 
 
+def rematch(infos, xmltv_channels, lost):
+    """The IPTV channels whose guide channel went away (a removed XMLTV
+    source): {channel key: new xmltv id or ""} for those of *infos* (from
+    channel_infos()) matched to an id in *lost*. Only they are compared
+    again: the guide only got smaller, so channels without a guide before
+    find none now either, and comparing those (thousands, fuzzy) is what
+    made removing a guide take minutes."""
+    lost = set(lost)
+    todo = [i for i in infos if i[4] and i[4] in lost]
+    if not todo:
+        return {}
+    m = Matcher(xmltv_channels) if xmltv_channels else None
+    out, pace = {}, [time.monotonic()]
+    for key, name, tvg_id, tvg_name, _xmltv_id in todo:
+        cid = m.match(name, tvg_id, tvg_name)[0] if m else None
+        out[key] = cid or ""
+        _breathe(pace)
+    return out
+
+
 def save_channels(xmltv_channels):
     CHANNELS_CACHE.parent.mkdir(parents=True, exist_ok=True)
     CHANNELS_CACHE.write_text(json.dumps(xmltv_channels))
@@ -157,14 +178,21 @@ def load_channels():
 NOMATCH_CACHE = CACHE_DIR / "xmltv_nomatch.json"
 
 
-def guide_signature(xmltv_channels):
-    """A short fingerprint of the guide channels (ids and names)."""
-    import hashlib
-    h = hashlib.sha256()
-    for cid in sorted(xmltv_channels):
-        h.update(cid.encode("utf-8", "replace") + b"\0")
-        h.update("\1".join(xmltv_channels[cid]).encode("utf-8", "replace") + b"\0")
-    return h.hexdigest()
+def _entries(xmltv_channels):
+    """Each guide channel as one string, its id with its names: a channel
+    that is new or got other names gives a new string."""
+    return {"\1".join([cid] + list(names)) for cid, names in xmltv_channels.items()}
+
+
+def _breathe(state, every=0.02, pause=0.005):
+    """Pause the matching thread for *pause* seconds after *every* seconds of
+    work. Fuzzy matching is pure Python and holds the GIL: without the pause
+    the window waited for it (the watchdog saw minutes of "not responding"
+    while a guide loaded)."""
+    now = time.monotonic()
+    if now - state[0] >= every:
+        time.sleep(pause)
+        state[0] = time.monotonic()
 
 
 def channel_infos(channels):
@@ -179,26 +207,37 @@ def match_all(infos, xmltv_channels, overwrite=False, cache_path=None):
     """auto_match() for a background thread: *infos* from channel_infos().
     Returns ({channel key: xmltv id or ""}, matched, unmatched).
 
-    Channels that found no guide channel are remembered with the guide's
-    fingerprint: while the guide channels stay the same they are not
-    compared (fuzzy, slow with thousands of channels) again."""
+    Channels that found no guide channel are remembered together with the
+    guide channels they were compared with. The next time they are only
+    compared with the guide channels that came since: one that matched none
+    of the old ones still matches none of them. Loading a guide again or
+    adding one no longer compares thousands of channels with every guide
+    channel (fuzzy, slow)."""
     path = cache_path or NOMATCH_CACHE
-    sig = guide_signature(xmltv_channels)
+    entries = _entries(xmltv_channels)
     try:
         cache = json.loads(path.read_text())
-        missed = set(cache.get("none", [])) if cache.get("sig") == sig else set()
-    except (OSError, ValueError, AttributeError):
-        missed = set()
+        missed = set(cache.get("none", []))
+        seen = set(cache.get("seen", []))
+    except (OSError, ValueError, AttributeError, TypeError):
+        missed, seen = set(), set()
     m = Matcher(xmltv_channels)
+    added = None                        # Matcher of the guide channels new since then
     out, matched, unmatched, still = {}, 0, 0, set()
+    pace = [time.monotonic()]
     for key, name, tvg_id, tvg_name, xmltv_id in infos:
         if xmltv_id and xmltv_id in m.channels and not overwrite:
             matched += 1
             continue
         probe = "\1".join((name or "", tvg_id or "", tvg_name or ""))
-        cid = None
-        if probe not in missed:
-            cid, _method, _score = m.match(name, tvg_id, tvg_name)
+        if probe in missed:
+            if added is None:
+                fresh = entries - seen
+                added = Matcher({e.split("\1")[0]: e.split("\1")[1:] for e in fresh})
+            cid = added.match(name, tvg_id, tvg_name)[0] if added.channels else None
+        else:
+            cid = m.match(name, tvg_id, tvg_name)[0]
+        _breathe(pace)
         if cid:
             matched += 1
         else:
@@ -209,7 +248,7 @@ def match_all(infos, xmltv_channels, overwrite=False, cache_path=None):
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_name(path.name + ".tmp")
-        tmp.write_text(json.dumps({"sig": sig, "none": sorted(still)}))
+        tmp.write_text(json.dumps({"seen": sorted(entries), "none": sorted(still)}))
         os.replace(tmp, path)
     except OSError:
         pass

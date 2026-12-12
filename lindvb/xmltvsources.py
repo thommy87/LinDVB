@@ -163,3 +163,13 @@ def orphaned(by_source, sources, location):
         if s.get("location") != location:
             others.update(by_source.get(s.get("location", ""), {}))
     return [cid for cid in by_source.get(location, {}) if cid not in others]
+
+
+def removal(by_source, sources, location):
+    """What removing the source at *location* leaves: (the guide channels
+    per source without it, the guide channels of the other *sources*, the
+    guide channel ids only it had). *sources* may still list it."""
+    gone = orphaned(by_source, sources, location)
+    by_source = {loc: chans for loc, chans in by_source.items() if loc != location}
+    rest = [s for s in sources if s.get("location") != location]
+    return by_source, all_channels(by_source, rest), gone
