@@ -151,6 +151,6 @@ def test_appimage_build_stamps_release_or_nightly(tmp_path):
 
 def test_flathub_manifest_has_no_update_check():
     text = (ROOT / "flatpak" / "io.github.thommy87.LinDVB.yml").read_text()
-    assert text.count('"package":"flatpak"') == 1          # flathub-manifest.sh swaps it
+    assert text.count('"package":"flatpak"') == 1          # a Flathub build writes "flathub"
     assert "_build.json" in (ROOT / "packaging" / "build-deb.sh").read_text()
     assert '"package": "aur"' in (ROOT / "packaging" / "aur" / "PKGBUILD").read_text()
