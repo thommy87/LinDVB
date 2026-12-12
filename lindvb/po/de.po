@@ -6870,3 +6870,174 @@ msgstr "Programmsymbole"
 
 msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
 msgstr "Wie Programmführer und Programminfo Untertitel, Gebärdensprache, Audiodeskription und Originalton kennzeichnen: mit den LinDVB-Symbolen oder so, wie es Programmzeitschriften eines Landes tun (S, SL und AD in Großbritannien, „Dual“ in Spanien, 字 und 解 in Japan). Altersfreigaben richten sich immer nach dem Land des Senders."
+
+msgid "Programme Magazine"
+msgstr "Programmheft"
+
+msgid "Channels on a page"
+msgstr "Sender pro Seite"
+
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} von {n}"
+
+msgid "Hide the details"
+msgstr "Details ausblenden"
+
+msgid "MOVIE"
+msgstr "FILM"
+
+msgid "SERIES"
+msgstr "SERIE"
+
+msgid "SPORT"
+msgstr "SPORT"
+
+msgid "KIDS"
+msgstr "KINDER"
+
+msgid "DOCU"
+msgstr "DOKU"
+
+msgid "MUSIC"
+msgstr "MUSIK"
+
+msgid "SHOW"
+msgstr "SHOW"
+
+msgid "NEWS"
+msgstr "INFO"
+
+msgid "(from {age})"
+msgstr "(ab {age})"
+
+msgid "with {names} and others"
+msgstr "mit {names} u. a."
+
+msgid "with {names}"
+msgstr "mit {names}"
+
+msgid "Presented by {names}"
+msgstr "Moderation: {names}"
+
+msgid "Director: {names}"
+msgstr "Regie: {names}"
+
+msgid "(rpt.)"
+msgstr "(Wh.)"
+
+msgid "{n} min."
+msgstr "{n} Min."
+
+msgid "Repeat broadcast"
+msgstr "Wiederholung"
+
+msgid "Premiere"
+msgstr "Erstausstrahlung"
+
+msgid "Director"
+msgstr "Regie"
+
+msgid "Writer"
+msgstr "Drehbuch"
+
+msgid "Presenter"
+msgstr "Moderation"
+
+msgid "Commentator"
+msgstr "Kommentar"
+
+msgid "Cast"
+msgstr "Darsteller"
+
+msgid "Guests"
+msgstr "Gäste"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Producer"
+msgstr "Produktion"
+
+msgid "Europe"
+msgstr "Europa"
+
+msgid "US"
+msgstr "USA"
+
+msgid "Japan"
+msgstr "Japan"
+
+msgid "Style of the magazine"
+msgstr "Stil des Programmhefts"
+
+msgid "Part of the day"
+msgstr "Tageszeit"
+
+msgid "Morning"
+msgstr "Vormittag"
+
+msgid "Afternoon"
+msgstr "Nachmittag"
+
+msgid "Prime Time"
+msgstr "Hauptabend"
+
+msgid "Late Night"
+msgstr "Nacht"
+
+msgid "NEW"
+msgstr "NEU"
+
+msgid "(Live)"
+msgstr "(live)"
+
+msgid "(cont’d)"
+msgstr "(Forts.)"
+
+msgid "All times local · Subject to change"
+msgstr "Alle Zeiten Ortszeit · Änderungen vorbehalten"
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Schraffiert: Spielfilme · Roter Rahmen: Tipp des Abends"
+
+msgid "{n} hrs"
+msgstr "{n} Std."
+
+msgid "1 hr"
+msgstr "1 Std."
+
+msgid "Tonight's Pick"
+msgstr "Tipp des Abends"
+
+msgid "Movies Tonight"
+msgstr "Spielfilme heute Abend"
+
+msgid "Closed captioned"
+msgstr "Untertitel für Hörgeschädigte"
+
+msgid "Parental rating"
+msgstr "Altersfreigabe"
+
+msgid "New episode"
+msgstr "Neue Folge"
+
+msgid "{month}/{day}"
+msgstr "{day}.{month}."
+
+msgid "TV listings"
+msgstr "Fernsehprogramm"
+
+msgid "Programmes are subject to change"
+msgstr "Änderungen vorbehalten"
+
+msgid "Bilingual"
+msgstr "Zweisprachig"
+
+msgid "Data broadcast"
+msgstr "Datenrundfunk"
+
+msgid "New programme"
+msgstr "Neue Sendung"
+
+msgid "Final episode"
+msgstr "Letzte Folge"

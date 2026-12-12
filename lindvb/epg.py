@@ -38,6 +38,21 @@ class Event:
     event_id: int = 0
     country: str = ""     # production country (XMLTV <country>)
     year: int = 0         # production year (XMLTV <date>)
+    # more of what a guide tells (XMLTV, DVB-I, EIT extended event items):
+    # every genre, the people ([role, name]; role director, actor, presenter,
+    # writer, guest ...), the critics' rating ("3/5"), the episode ("S2 E5",
+    # "Folge 12"), whether it is a repeat or new
+    categories: list = field(default_factory=list)
+    credits: list = field(default_factory=list)
+    star_rating: str = ""
+    episode: str = ""
+    repeat: bool = False
+    premiere: bool = False
+    # live, the last showing or episode (XMLTV <last-chance>, DVB-I
+    # LastShowing), the age rating as the guide names it ("TV-PG", "PG-13")
+    live: bool = False
+    final: bool = False
+    rating_label: str = ""
     # DVB-I content guide: programme id (CRID), image, minimum age and the
     # accessibility features (see lindvb.contentguide)
     programme_id: str = ""
@@ -542,15 +557,105 @@ def _xmltv_programme(p, language):
     if not start or stop <= start:
         return None
     date = (p.findtext("date") or "").strip()
+    icon = p.find("icon")
+    categories = _xmltv_categories(p, language)
     return p.get("channel", ""), Event(
         start, stop - start, _pick_text(p, "title", language, True),
         _pick_text(p, "sub-title", language, True), _pick_text(p, "desc", language),
-        _pick_text(p, "category", language, True),
+        categories[0] if categories else "",
         country=(p.findtext("country") or "").strip(),
         year=int(date[:4]) if date[:4].isdigit() else 0,
+        categories=categories, credits=_xmltv_credits(p),
+        star_rating=_xmltv_star_rating(p), episode=_xmltv_episode(p),
+        repeat=p.find("previously-shown") is not None,
+        premiere=p.find("premiere") is not None or p.find("new") is not None,
+        final=p.find("last-chance") is not None, rating_label=_xmltv_rating_label(p),
+        image=(icon.get("src") or "").strip() if icon is not None else "",
+        min_age=_xmltv_min_age(p),
         bw=(p.findtext("video/colour") or "").strip().lower() == "no",
         features=progfeatures.ordered(progfeatures.xmltv_features(p) - {progfeatures.BW}),
         ratings=symbolstyles.xmltv_ratings(p))
+
+
+# XMLTV <credits> children, in the order the guide shows them
+CREDIT_ROLES = ("director", "actor", "presenter", "commentator", "guest", "writer",
+                "adapter", "producer", "composer", "editor")
+
+
+def _xmltv_categories(p, language):
+    """Every <category> once, in the guide's language where it gives several."""
+    from .epgsources import norm_lang
+    want = norm_lang(language) if language else ""
+    by_lang = {}
+    for c in p.findall("category"):
+        text = clean_text((c.text or "").strip(), True)
+        if text:
+            by_lang.setdefault(norm_lang(c.get("lang", "")) if c.get("lang") else "", []).append(text)
+    picked = by_lang.get(want) or by_lang.get("") or next(iter(by_lang.values()), [])
+    return list(dict.fromkeys(picked))
+
+
+def _xmltv_credits(p):
+    cr = p.find("credits")
+    if cr is None:
+        return []
+    out = []
+    for e in cr:
+        name = clean_text((e.text or "").strip(), True)
+        if e.tag in CREDIT_ROLES and name:
+            out.append([e.tag, name, (e.get("role") or "").strip()])
+    return out
+
+
+def _xmltv_star_rating(p):
+    """'7.2/10': the IMDb rating where the guide gives one, else its first."""
+    found = []
+    for sr in p.findall("star-rating"):
+        v = (sr.findtext("value") or "").strip().replace(",", ".")
+        if re.fullmatch(r"\d+(?:\.\d+)?\s*/\s*\d+", v):
+            found.append(("imdb" not in (sr.get("system") or "").casefold(), re.sub(r"\s+", "", v)))
+    return min(found, key=lambda f: f[0])[1] if found else ""
+
+
+def _xmltv_episode(p):
+    """'S2 E5' from xmltv_ns, else the guide's own on-screen text."""
+    nums = {e.get("system", ""): (e.text or "").strip() for e in p.findall("episode-num")}
+    ns = nums.get("xmltv_ns", "")
+    if ns:
+        parts = [x.split("/")[0].strip() for x in ns.split(".")]
+        if len(parts) >= 2 and (parts[0] or parts[1]):
+            season = int(parts[0]) + 1 if parts[0].isdigit() else 0
+            ep = int(parts[1]) + 1 if parts[1].isdigit() else 0
+            return " ".join(x for x in (f"S{season}" if season else "",
+                                        f"E{ep}" if ep else "") if x)
+    return nums.get("onscreen", "")
+
+
+def _xmltv_min_age(p):
+    """The lowest age a <rating> allows: 'FSK 12', '12', 'PG-13', 'TV-14' ..."""
+    ages = []
+    for r in p.findall("rating"):
+        m = re.search(r"(\d{1,2})", (r.findtext("value") or ""))
+        if m and int(m.group(1)) <= 21:
+            ages.append(int(m.group(1)))
+    return max(ages) if ages else 0
+
+
+# rating systems whose labels a guide prints as they are ("TV-PG", "PG-13")
+_LABEL_SYSTEMS = ("vchip", "mpaa", "us", "ca", "chvrs", "jp")
+
+
+def _xmltv_rating_label(p):
+    """The age rating as the guide names it: 'TV-PG' (VCHIP), 'PG-13' (MPAA),
+    else the first rating that is more than a number ('FSK 12')."""
+    found = []
+    for r in p.findall("rating"):
+        v = (r.findtext("value") or "").strip()
+        if v and not v.isdigit():
+            system = (r.get("system") or "").casefold()
+            found.append((0 if "vchip" in system else 1 if any(
+                s in system for s in _LABEL_SYSTEMS) else 2, v))
+    return min(found, key=lambda f: f[0])[1] if found else ""
 
 
 def _xmltv_stamp(t):
@@ -599,12 +704,40 @@ def write_xmltv(store, channels, since=None):
             ET.SubElement(p, "sub-title").text = e.subtitle
         if e.description:
             ET.SubElement(p, "desc").text = e.description
-        if e.genre:
-            ET.SubElement(p, "category").text = e.genre
+        # in the order of the XMLTV DTD
+        if e.credits:
+            cr = ET.SubElement(p, "credits")
+            for role in CREDIT_ROLES:
+                for c in e.credits:
+                    if c[0] == role:
+                        el = ET.SubElement(cr, role)
+                        el.text = c[1]
+                        if len(c) > 2 and c[2] and role == "actor":
+                            el.set("role", c[2])
         if e.year:
             ET.SubElement(p, "date").text = str(e.year)
+        for cat in (e.categories or ([e.genre] if e.genre else [])):
+            ET.SubElement(p, "category").text = cat
+        if e.image:
+            ET.SubElement(p, "icon", {"src": e.image})
         if e.country:
             ET.SubElement(p, "country").text = e.country
+        if e.episode:
+            ET.SubElement(p, "episode-num", {"system": "onscreen"}).text = e.episode
+        if e.repeat:
+            ET.SubElement(p, "previously-shown")
+        if e.premiere:
+            ET.SubElement(p, "premiere")
+        if e.final:
+            ET.SubElement(p, "last-chance")
+        if e.rating_label:
+            system = "VCHIP" if e.rating_label.upper().startswith("TV-") else ""
+            el = ET.SubElement(p, "rating", {"system": system} if system else {})
+            ET.SubElement(el, "value").text = e.rating_label
+        if e.min_age and not any(ch.isdigit() for ch in e.rating_label):
+            ET.SubElement(ET.SubElement(p, "rating"), "value").text = str(e.min_age)
+        if e.star_rating:
+            ET.SubElement(ET.SubElement(p, "star-rating"), "value").text = e.star_rating
     ET.indent(root)
     return b'<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n' + \
         ET.tostring(root, encoding="utf-8")

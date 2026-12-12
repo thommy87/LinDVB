@@ -358,7 +358,7 @@ def parse_eit_raw(section, language="", isdb=False):
         dlen = ((section[pos + 10] & 0x0F) << 8) | section[pos + 11]
         dpos, dend = pos + 12, min(pos + 12 + dlen, end)
         pos = dend
-        shorts, extended, genre, bw, features, ratings = [], {}, "", False, set(), []
+        shorts, extended, genre, bw, features, items, ratings = [], {}, "", False, set(), {}, []
         while dpos + 2 <= dend:
             tag, ln = section[dpos], section[dpos + 1]
             body = section[dpos + 2:dpos + 2 + ln]
@@ -377,6 +377,7 @@ def parse_eit_raw(section, language="", isdb=False):
                 tl = body[tpos] if len(body) > tpos else 0
                 extended.setdefault(lang, []).append(
                     (body[0] >> 4, dvb_text(body[tpos + 1:tpos + 1 + tl], strip=False)))
+                items.setdefault(lang, []).extend(_extended_items(body[5:min(tpos, len(body))]))
             elif tag == 0x54 and body:
                 genre = GENRES.get(body[0] >> 4, "")
                 # content 0xB1: "black and white" (EN 300 468 table 29)
@@ -397,9 +398,61 @@ def parse_eit_raw(section, language="", isdb=False):
         if len(sub) > 80 and not desc:
             sub, desc = "", sub
         if title:
-            events.append(Event(start, dur, title, sub, desc, genre, event_id, bw=bw,
-                                features=ordered(features), ratings=ratings))
+            ev = Event(start, dur, title, sub, desc, genre, event_id, bw=bw,
+                       features=ordered(features), ratings=ratings)
+            _apply_items(ev, pick_language(list(items.items()), language) or [])
+            events.append(ev)
     return f"{tsid}:{sid}", events
+
+
+def _extended_items(data):
+    """[(description, text)] of the items of an extended event descriptor."""
+    out, i = [], 0
+    while i < len(data):
+        dl = data[i]
+        desc = dvb_text(data[i + 1:i + 1 + dl])
+        i += 1 + dl
+        if i >= len(data):
+            break
+        il = data[i]
+        out.append((desc, dvb_text(data[i + 1:i + 1 + il])))
+        i += 1 + il
+    return out
+
+
+# item descriptions of extended events (EN 300 468 6.2.15) as broadcasters
+# write them -> credit role, or year / country
+_ITEM_ROLES = [("director", ("regie", "director", "réalisat", "regia", "dirección")),
+               ("actor", ("darsteller", "schauspieler", "mitwirkende", "actor", "cast",
+                          "acteur", "interpreti", "reparto")),
+               ("presenter", ("moderation", "presenter", "host", "présentat", "conduce")),
+               ("writer", ("drehbuch", "buch", "writer", "autor", "author", "scénario")),
+               ("composer", ("musik", "music", "musique", "musica")),
+               ("guest", ("gäste", "gast", "guest"))]
+_ITEM_YEAR = ("jahr", "year", "année", "anno", "año")
+_ITEM_COUNTRY = ("land", "country", "pays", "paese", "país")
+
+
+def _apply_items(ev, items):
+    """Credits, year and country from the items of an extended event."""
+    for desc, text in items:
+        key = desc.casefold()
+        text = text.strip()
+        if not text:
+            continue
+        if any(w in key for w in _ITEM_YEAR):
+            m = re.search(r"(19|20)\d\d", text)
+            if m and not ev.year:
+                ev.year = int(m.group(0))
+            continue
+        if any(w in key for w in _ITEM_COUNTRY):
+            ev.country = ev.country or text
+            continue
+        role = next((r for r, words in _ITEM_ROLES if any(w in key for w in words)), "")
+        if role:
+            for name in re.split(r"\s*[,;]\s*|\s+und\s+|\s+and\s+", text):
+                if name:
+                    ev.credits.append([role, name, ""])
 
 
 # -- MediaHighway -------------------------------------------------------------------
