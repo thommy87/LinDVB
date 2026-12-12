@@ -6,11 +6,10 @@ KDE Discover) show what changed in each version.
 Headings (###) become paragraphs, list items become <ul>; issue references
 "(#123)" and Markdown markup are dropped. Releases without a changelog file are
 left as they are. Run it after adding a <release> entry for a new version.
-Usage: packaging/metainfo-releases.py [metainfo file]
+Usage: packaging/metainfo-releases.py
 """
 import pathlib
 import re
-import sys
 from xml.sax.saxutils import escape
 
 SRC = pathlib.Path(__file__).resolve().parent.parent
@@ -57,8 +56,7 @@ def description(md, indent):
 
 
 def main():
-    path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else METAINFO
-    text = path.read_text(encoding="utf-8")
+    text = METAINFO.read_text(encoding="utf-8")
     release = re.compile(
         r'^(?P<indent>[ \t]*)<release version="(?P<v>[^"]+)"(?P<attrs>[^>]*?)'
         r'(?:/>|>.*?</release>)', re.M | re.S)
@@ -72,7 +70,7 @@ def main():
                 f"{description(md.read_text(encoding='utf-8'), indent + '  ')}\n"
                 f"{indent}</release>")
 
-    path.write_text(release.sub(fill, text), encoding="utf-8")
+    METAINFO.write_text(release.sub(fill, text), encoding="utf-8")
 
 
 if __name__ == "__main__":
