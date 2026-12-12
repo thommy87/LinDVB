@@ -551,7 +551,9 @@ def _layout_event(page, tx, x, y, w, c, ev, now, selected, prime=False):
         if detail else None
     d_h = tx.size(d_lay)[1] if d_lay else 0
     # under the time: the genre, below it the rating, below that the symbols
-    sym, sym_bottom = [], y + th_ + 2 * s
+    # (below a framed time the gap is the one under a plain time's digits:
+    # the frame ends below the text's descent)
+    sym, sym_bottom = [], y + th_ + (5 if prime else 2) * s
     blocks = _symbols(tx, ev, 11)
     for group in ([b for b in blocks if b[0] == "plaque"],
                   [b for b in blocks if b[0] == "textmark"],
