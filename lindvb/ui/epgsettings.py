@@ -337,10 +337,10 @@ class XMLTVSources(Gtk.Box):
         self.update_all_btn.connect("clicked", lambda *_: self._update(every=True))
         rename = Gtk.Button(label=_("Rename"))
         rename.connect("clicked", lambda *_: self._rename())
-        remove = Gtk.Button(label=_("Remove"))
-        remove.set_tooltip_text(_("Remove the guide and the programmes only it had"))
-        remove.connect("clicked", lambda *_: self._remove())
-        for b in (self.update_btn, self.update_all_btn, rename, remove):
+        self.remove_btn = Gtk.Button(label=_("Remove"))
+        self.remove_btn.set_tooltip_text(_("Remove the guide and the programmes only it had"))
+        self.remove_btn.connect("clicked", lambda *_: self._remove())
+        for b in (self.update_btn, self.update_all_btn, rename, self.remove_btn):
             btns.append(b)
         spacer = Gtk.Box(hexpand=True)
         btns.append(spacer)
@@ -463,9 +463,16 @@ class XMLTVSources(Gtk.Box):
         src = selected(self.sel)
         if not src:
             return
-        self.app.remove_xmltv_source(src.get("location"))
+        name = src.get("name", "")
+        self.remove_btn.set_sensitive(False)     # one removal at a time
+
+        def done(_count):
+            self.remove_btn.set_sensitive(True)
+            self.status.set_text(_("Guide {name} removed").format(name=name))
+
+        self.app.remove_xmltv_source(src.get("location"), done=done)
         self._refresh()
-        self.status.set_text(_("Guide {name} removed").format(name=src.get("name", "")))
+        self.status.set_text(_("Removing guide {name}…").format(name=name))
 
 
 def _search_dropdown(strings):

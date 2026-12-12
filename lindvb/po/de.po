@@ -5071,6 +5071,11 @@ msgid "Guide {name} removed"
 msgstr "Programmführer {name} entfernt"
 
 #: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "Programmführer {name} wird entfernt…"
+
+#: lindvb/ui/epgsettings.py
 msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
 msgstr "Programmführer aus dem Internet (XMLTV) für deine IPTV-Sender, zusätzlich zum EPG der Sender. Viele Playlists haben einen eigenen Programmführer; du kannst beliebig viele hinzufügen."
 

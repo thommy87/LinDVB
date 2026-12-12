@@ -139,6 +139,25 @@ def auto_match(channels, xmltv_channels, overwrite=False):
     return matched, unmatched
 
 
+def rematch(infos, xmltv_channels, lost):
+    """The IPTV channels whose guide channel went away (a removed XMLTV
+    source): {channel key: new xmltv id or ""} for those of *infos* (from
+    channel_infos()) matched to an id in *lost*. Only they are compared
+    again: the guide only got smaller, so channels without a guide before
+    find none now either, and comparing those (thousands, fuzzy) is what
+    made removing a guide take minutes."""
+    lost = set(lost)
+    todo = [i for i in infos if i[4] and i[4] in lost]
+    if not todo:
+        return {}
+    m = Matcher(xmltv_channels) if xmltv_channels else None
+    out = {}
+    for key, name, tvg_id, tvg_name, _xmltv_id in todo:
+        cid = m.match(name, tvg_id, tvg_name)[0] if m else None
+        out[key] = cid or ""
+    return out
+
+
 def save_channels(xmltv_channels):
     CHANNELS_CACHE.parent.mkdir(parents=True, exist_ok=True)
     CHANNELS_CACHE.write_text(json.dumps(xmltv_channels))

@@ -137,6 +137,7 @@ class LinDVBApp(Gtk.Application):
         # the other (lindvb.guidejobs)
         self._radiodns_busy = False
         self._xmltv_busy = False
+        self._xmltv_remove_lock = threading.Lock()
         self.radiodns_new = []      # working servers not on the community list (to share)
         self._bg_tried = {}         # guide job -> when it last started in this run
         self._bg_running = None
@@ -449,9 +450,13 @@ class LinDVBApp(Gtk.Application):
                 start(i + 1)
 
             def keep():
-                self._xmltv_store(xmltvsources.touch(
-                    list(self.settings.get("xmltv_sources") or []), loc,
-                    len(channels), count), by_source, guide)
+                # only the sources still listed: one removed while this one
+                # loaded must not come back into the guide channels
+                now = list(self.settings.get("xmltv_sources") or [])
+                locs = {s.get("location") for s in now}
+                kept = {k: v for k, v in by_source.items() if k in locs}
+                self._xmltv_store(xmltvsources.touch(now, loc, len(channels), count),
+                                  kept, xmltvsources.all_channels(kept, now))
                 new, matched, unmatched = matches
                 changed = False
                 for c in self.db.channels:
@@ -506,38 +511,65 @@ class LinDVBApp(Gtk.Application):
         except OSError:
             pass
 
-    def remove_xmltv_source(self, location):
-        """Forget the guide at *location*, with the programmes only it had."""
+    def remove_xmltv_source(self, location, done=None):
+        """Forget the guide at *location*, with the programmes only it had.
+        The source leaves the list at once; reading the guide channels of
+        the other sources, writing them and matching the IPTV channels that
+        lose their guide run in a thread with a low priority, and the
+        programmes leave the guide in small slices, so the window stays
+        responsive (with thousands of IPTV channels this took minutes on
+        the main loop). *done(count)* runs on the main thread afterwards
+        with the number of guide channels that went."""
         from . import xmltvmatch, xmltvsources
-        by_source = xmltvsources.load_channels()
-        sources = list(self.settings.get("xmltv_sources") or [])
-        gone = xmltvsources.orphaned(by_source, sources, location)
-        for cid in gone:
-            self.epg.drop("xmltv:" + cid, "xmltv")
-        by_source.pop(location, None)
-        sources = xmltvsources.forget(sources, location)
-        self.settings["xmltv_sources"] = sources
-        try:
-            self.settings.save()
-            xmltvsources.save_channels(by_source)
-        except OSError:
-            pass
-        guide = xmltvsources.all_channels(by_source, sources)
-        xmltvmatch.save_channels(guide)
-        # IPTV channels matched to a guide channel that is gone lose the match,
-        # unless the user chose it by hand
-        ids = set(guide)
-        for c in self.db.channels:
-            if c.is_iptv and c.xmltv_id in gone and c.xmltv_id not in ids and \
-                    not c.xmltv_manual and not c.tvh_server:
-                c.xmltv_id = ""
-        if guide:
-            xmltvmatch.auto_match(self.db.channels, guide)
-        self.db.save()
-        self.epg.relink()
-        self.epg.notify()
-        self.epg.save_async()
-        return len(gone)
+        self.settings["xmltv_sources"] = xmltvsources.forget(
+            list(self.settings.get("xmltv_sources") or []), location)
+        self._save_settings()
+        infos = xmltvmatch.channel_infos(self.db.channels)
+
+        def work():
+            lower_priority()
+            gone, new = [], {}
+            try:
+                with self._xmltv_remove_lock:   # removals one after the other
+                    # the list as it is now: another source may have gone meanwhile
+                    sources = list(self.settings.get("xmltv_sources") or [])
+                    by_source, guide, gone = xmltvsources.removal(
+                        xmltvsources.load_channels(), sources, location)
+                    try:
+                        xmltvsources.save_channels(by_source)
+                        xmltvmatch.save_channels(guide)
+                    except OSError:
+                        pass
+                    new = xmltvmatch.rematch(infos, guide, gone)
+            finally:
+                GLib.idle_add(apply, gone, new)
+
+        def apply(gone, new):
+            def steps():
+                for cid in gone:
+                    self.epg.drop("xmltv:" + cid, "xmltv")
+                    yield
+            self.run_sliced(steps(), lambda: finish(gone, new))
+            return False
+
+        def finish(gone, new):
+            lost = set(gone)
+            changed = False
+            for c in self.db.channels:
+                # IPTV channels matched to a guide channel that is gone get
+                # another one or none, unless the user chose it by hand
+                if c.key in new and c.xmltv_id in lost and c.is_iptv and \
+                        not c.xmltv_manual and not c.tvh_server:
+                    c.xmltv_id, changed = new[c.key], True
+            if changed:
+                self.db.save()
+            self.epg.relink()
+            self.epg.notify()
+            self.epg.save_async()
+            if done:
+                done(len(gone))
+
+        threading.Thread(target=work, daemon=True, name="xmltv-remove").start()
 
     # -- Tvheadend ---------------------------------------------------------------
     def refresh_tvheadend_lists(self, done=None):

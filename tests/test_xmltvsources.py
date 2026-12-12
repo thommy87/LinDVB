@@ -76,3 +76,28 @@ def test_store_drops_a_source():
     store.drop("xmltv:bbc.uk", "eit")
     assert "xmltv:bbc.uk" not in store.events
     store.drop("missing", "xmltv")
+
+
+def test_removal_keeps_the_channels_of_the_other_sources():
+    by_source = {"a": {"cnn.us": ["CNN"], "bbc1.uk": ["BBC One"]},
+                 "b": {"cnn.us": ["CNN"], "zdf.de": ["ZDF"]}}
+    sources = [{"location": "a"}, {"location": "b"}]
+    left, guide, gone = xmltvsources.removal(by_source, sources, "a")
+    assert gone == ["bbc1.uk"]
+    assert left == {"b": by_source["b"]} and "a" in by_source
+    assert guide == {"cnn.us": ["CNN"], "zdf.de": ["ZDF"]}
+    # the list may already be without it
+    assert xmltvsources.removal(by_source, sources[1:], "a") == (left, guide, gone)
+
+
+def test_rematch_only_the_channels_that_lost_their_guide():
+    from lindvb import xmltvmatch
+    infos = [("k1", "BBC One HD", "", "", "bbc1.uk"),       # lost its guide
+             ("k2", "CNN", "", "", "cnn.us"),               # keeps it
+             ("k3", "Some Channel", "", "", ""),            # had none
+             ("k4", "Das Erste", "", "", "old.de")]         # lost, finds another
+    guide = {"cnn.us": ["CNN"], "DasErste.de": ["Das Erste"]}
+    assert xmltvmatch.rematch(infos, guide, ["bbc1.uk", "old.de"]) == \
+        {"k1": "", "k4": "DasErste.de"}
+    assert xmltvmatch.rematch(infos, guide, []) == {}
+    assert xmltvmatch.rematch(infos, {}, ["bbc1.uk"]) == {"k1": ""}
