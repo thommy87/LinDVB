@@ -161,3 +161,40 @@ def test_isdb_eit():
     assert set(ev.features) == {pf.HD, pf.ORIGINAL, pf.SUBTITLES}
     ev, = parse_eit_raw(sec)[1]
     assert set(ev.features) & {pf.ORIGINAL, pf.SUBTITLES} == set()
+
+
+def test_uk_and_ireland_text_badges():
+    """Neutral text badges whatever source gave the rating: the country's
+    own names stay, ages are told in the country's way."""
+    assert ss.rating_badge("GBR", 0, "15") == ("15", "")
+    assert ss.rating_badge("GBR", 0, "pg") == ("PG", "")
+    assert ss.rating_badge("GBR", 0, "12A") == ("12A", "")
+    assert ss.rating_badge("GBR", 0, "16+") == ("15", "")          # unknown scale: by age
+    assert ss.rating_badge("IRL", 0, "PS") == ("PS", "")            # RTÉ
+    assert ss.rating_badge("IRL", 0, "15A") == ("15A", "")          # IFCO
+    assert ss.rating_badge("IRL", 0, "16") == ("16", "")
+    assert ss.rating_badge("IRL", 0, "18+") == ("MA", "")
+    assert ss.rating_badge("IRL", 12) == ("PS", "")                 # DVB age
+    assert [ss.label_age(t) for t in ("U", "PG", "12A", "15A", "R18", "12+", "x")] == \
+        [0, 8, 12, 15, 18, 12, 0]
+
+
+def test_xmltv_ratings():
+    import xml.etree.ElementTree as ET
+    p = ET.fromstring('<programme><rating system="BBFC"><value>15</value></rating>'
+                      '<rating><value>PG</value></rating>'
+                      '<rating system="VCHIP"><value>TV-14</value></rating>'
+                      '<rating system="IFCO"><value>12A</value></rating></programme>')
+    assert ss.xmltv_ratings(p) == [["GBR", 15, "15"], ["", 8, "PG"], ["IRL", 12, "12A"]]
+    # without a system: the channel's country tells how it is shown
+    ev = NS(ratings=[["", 8, "PG"]], min_age=0)
+    assert ss.event_rating(ev, "GBR") == ("PG", "")
+    assert ss.event_rating(NS(ratings=[["", 12, "12"]]), "IRL") == ("PS", "")
+    assert ss.event_rating(NS(ratings=[["", 12, "12"]]), "DEU") == ("12", "")    # as given
+    # read with the guide
+    from lindvb.epg import read_xmltv
+    data = (b'<tv><programme start="20300101201500 +0000" stop="20300101220000 +0000" '
+            b'channel="bbc1"><title>Film</title><rating system="BBFC"><value>18</value>'
+            b'</rating></programme></tv>')
+    (_cid, ev), = read_xmltv(data)[1]
+    assert ev.ratings == [["GBR", 18, "18"]]

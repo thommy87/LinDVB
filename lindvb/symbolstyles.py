@@ -119,6 +119,41 @@ _CLASSIND = ((18, "18", "#1d1815"), (16, "16", "#d8232a"), (14, "14", "#e5792b")
              (12, "12", "#f6c215"), (10, "10", "#1f7ec2"), (0, "L", "#0b9444"))
 
 
+# names of the UK's (BBFC) and Ireland's (RTÉ television, IFCO films)
+# scales, shown as neutral text badges whatever source gave them
+_LABELS = {"GBR": {"U", "PG", "12A", "12", "15", "18", "R18"},
+           "IRL": {"GA", "CH", "YA", "PS", "MA", "G", "12A", "15A", "16", "18"}}
+_LABEL_AGES = {"U": 0, "G": 0, "GA": 0, "CH": 0, "PG": 8, "YA": 12, "PS": 12, "12A": 12,
+               "15A": 15, "MA": 15, "R18": 18}
+# XMLTV <rating system="..."> -> country; ratings of other named systems
+# (VCHIP, MPAA: the guide view's rating_label) are not read here
+_XMLTV_SYSTEMS = {"BBFC": "GBR", "IFCO": "IRL", "RTE": "IRL", "RTÉ": "IRL"}
+
+
+def label_age(label):
+    """The age a rating name stands for ("PG" 8, "15A" 15, "12+" 12), 0 if unknown."""
+    text = (label or "").strip().upper()
+    if text in _LABEL_AGES:
+        return _LABEL_AGES[text]
+    digits = "".join(c for c in text if c.isdigit())
+    return int(digits) if digits and int(digits) <= 21 else 0
+
+
+def xmltv_ratings(programme):
+    """[[country, age, label]] of the <rating> elements of an XMLTV
+    programme: BBFC and IFCO/RTÉ for the UK and Ireland, a rating without a
+    system (or of a system LinDVB does not know) with country "" (the
+    channel's country tells how to show it)."""
+    out = []
+    for r in programme.findall("rating"):
+        value = (r.findtext("value") or "").strip()
+        system = (r.get("system") or "").strip().upper()
+        if not value or system in ("VCHIP", "MPAA", "TV PARENTAL GUIDELINES"):
+            continue
+        out.append([_XMLTV_SYSTEMS.get(system, ""), label_age(value), value])
+    return out
+
+
 def _steps(age, steps, below=""):
     """The label of the highest step *age* reaches; *below* under all."""
     for at, label in steps:
@@ -132,6 +167,13 @@ def rating_badge(country, age, label=""):
     alpha-3) writes it; ("", "") when it says nothing. *label* is a name the
     broadcast gave itself (ATSC: "TV-14"), which wins."""
     country = (country or "").upper()
+    if label and country in _LABELS:
+        # the UK and Ireland: a name of the country's own scale stays,
+        # anything else ("12+", a bare age) is told in the country's way
+        if label.strip().upper() in _LABELS[country]:
+            return label.strip().upper(), ""
+        age = label_age(label) if age <= 0 else age
+        label = ""
     if label:
         return label, ""
     if age <= 0 and country not in ("BRA", "ESP", "ITA", "GBR", "USA"):
@@ -162,7 +204,8 @@ def rating_badge(country, age, label=""):
 def pick_rating(ratings, country=""):
     """The rating to show of [(country, age, label)]: the viewer's country
     (*country*) first, else the first one the broadcast gives."""
-    ratings = [tuple(r) for r in ratings or ()]
+    # a rating of unknown origin is told in *country*'s way
+    ratings = [((r[0] or country or "").upper(),) + tuple(r[1:]) for r in ratings or ()]
     if not ratings:
         return None
     mine = [r for r in ratings if r[0].upper() == (country or "").upper()]
