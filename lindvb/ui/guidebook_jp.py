@@ -13,6 +13,7 @@ them into the title as enclosed ideographs (🈑) or, in XMLTV, in brackets
 audio description, repeat, new and final from any other guide (XMLTV,
 DVB-I, the EIT) give the same marks."""
 
+import bisect
 import time
 
 from gi.repository import Pango
@@ -82,14 +83,16 @@ def layout_page(pctx, width, channels, day_start, per_page=5, now=None, selected
     head_h = 56 * s
     ppm = PX_PER_MIN * s
     body_y = y + head_h
-    body_h = (de - ds) / 60 * ppm
-
-    def ty(t):
-        return body_y + (t - ds) / 60 * ppm
+    # a fixed height per minute, but a stretch where a programme would not
+    # have room for its title line grows (and with it the whole row)
+    probe = tx.layout("Xg", 13.5, Pango.Weight.HEAVY)
+    min_h = tx.size(probe)[1] + 5 * s
+    ty = time_axis(ds, de, [ev for _c, evs in channels for ev in evs], ppm / 60, min_h,
+                   body_y)
+    body_h = ty(de) - body_y
 
     for ax in (gx, gx + gw - axis_w):
         it.append(Item("rect", ax, y, axis_w, head_h + body_h, colour=AXIS))
-    it.append(Item("rect", gx + axis_w, y, gw - 2 * axis_w, head_h, colour=(1, 1, 1)))
     t = ds
     while t < de:
         hour = time.localtime(t).tm_hour
@@ -102,17 +105,35 @@ def layout_page(pctx, width, channels, day_start, per_page=5, now=None, selected
         t += 3600
     for i, (c, evs) in enumerate(channels):
         cx = gx + axis_w + i * col_w
-        _column_head(page, tx, cx, y, col_w, head_h, c, logo)
         for ev in evs:
             _block(page, tx, cx, col_w, ev, c, ds, de, ty, selected)
         if i:
             it.append(Item("rect", cx - 0.5, y, 1, head_h + body_h, colour=INK))
     for ax in (gx + axis_w - 0.75, gx + gw - axis_w - 0.75):
         it.append(Item("rect", ax, y, 1.5, head_h + body_h, colour=INK))
+    # the column heads stay at the top while the day scrolls by
+    first = len(it)
+    for ax in (gx, gx + gw - axis_w):
+        it.append(Item("rect", ax, y, axis_w, head_h, colour=AXIS))
+    it.append(Item("rect", gx + axis_w, y, gw - 2 * axis_w, head_h, colour=(1, 1, 1)))
+    for i, (c, _evs) in enumerate(channels):
+        cx = gx + axis_w + i * col_w
+        _column_head(page, tx, cx, y, col_w, head_h, c, logo)
+        if i:
+            it.append(Item("rect", cx - 0.5, y, 1, head_h, colour=INK))
+    for ax in (gx + axis_w - 0.75, gx + gw - axis_w - 0.75):
+        it.append(Item("rect", ax, y, 1.5, head_h, colour=INK))
+    it.append(Item("rect", gx, y, gw, 2 * s, colour=INK))
     it.append(Item("rect", gx, body_y - 2 * s, gw, 2 * s, colour=INK))
+    for ax in (gx, gx + gw - 2 * s):
+        it.append(Item("rect", ax, y, 2 * s, head_h, colour=INK))
+    for item in it[first:]:
+        item.top = True
+    page.pin_y = y
+    page.top_covers.append((gx, y, gw, head_h))
     if ds <= now < de:
         it.append(Item("rect", gx + axis_w, ty(now) - 1, gw - 2 * axis_w, 2, colour=RED))
-        page.anchor = max(0, ty(now) - 60 * ppm)
+        page.anchor = max(0, ty(now) - 60 * ppm - head_h)
     else:
         page.anchor = max(0, ty(ds + (EVENING - time.localtime(ds).tm_hour) * 3600) - head_h)
     it.append(Item("frame", gx, y, gw, head_h + body_h, data=2 * s))
@@ -128,6 +149,38 @@ def layout_page(pctx, width, channels, day_start, per_page=5, now=None, selected
     _put_symbols(page, placed)
     page.height = y + m
     return page
+
+
+def time_axis(ds, de, events, px_per_s, min_h, y0):
+    """The y of a time between *ds* and *de*: *px_per_s* apart, but every
+    programme of *events* gets at least *min_h* (the rows it shares stretch)."""
+    cuts = {ds, de}
+    for ev in events:
+        for t in (ev.start, ev.end):
+            if ds < t < de:
+                cuts.add(t)
+    cuts = sorted(cuts)
+    index = {t: i for i, t in enumerate(cuts)}
+    extra = [0.0] * len(cuts)           # added to the stretch that starts at cut i
+    for ev in sorted(events, key=lambda e: e.end):
+        a, b = max(ev.start, ds), min(ev.end, de)
+        if b <= a:
+            continue
+        i, j = index[a], index[b]
+        have = sum((cuts[k + 1] - cuts[k]) * px_per_s + extra[k] for k in range(i, j))
+        if have < min_h:
+            extra[j - 1] += min_h - have
+    ys = [y0]
+    for k in range(len(cuts) - 1):
+        ys.append(ys[-1] + (cuts[k + 1] - cuts[k]) * px_per_s + extra[k])
+
+    def ty(t):
+        t = min(max(t, ds), de)
+        k = max(0, bisect.bisect_right(cuts, t) - 1)
+        if k >= len(cuts) - 1:
+            return ys[-1]
+        return ys[k] + (ys[k + 1] - ys[k]) * (t - cuts[k]) / (cuts[k + 1] - cuts[k])
+    return ty
 
 
 def _column_head(page, tx, x, y, w, h, c, logo):

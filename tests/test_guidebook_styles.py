@@ -77,9 +77,34 @@ def test_us_grid_pick_and_movies():
     assert page.images == [("https://img/x.jpg", False)]
     hit = next(h for h in page.hits if h.event.title == "Quiz Kings")
     assert page.hit(hit.x + 3, hit.y + 3).event.title == "Quiz Kings"
-    # the morning has nothing of it
-    late = us.layout_page(gb.text_context(), 900, chans, day0, 8, now=at(19), window=0)
-    assert not late.hits
+    # the whole day (5.00 to 5.00) scrolls sideways; six hours fit the screen
+    assert page.width > 1600 * 3
+    assert page.x_of(day0) == 0
+    assert page.x_of(at(11)) == pytest.approx(page.x_of(at(8)) * 2)
+    assert page.anchor_x == pytest.approx(page.x_of(at(18, 30)))          # now: 19.00
+    other = us.layout_page(gb.text_context(), 1600, chans, day0, 8, now=at(10) + 86400,
+                           window=0)
+    assert other.anchor_x == pytest.approx(other.x_of(at(6)))              # the morning
+    # the channel column and the sidebar stay in place and catch the clicks
+    cell = next(h for h in page.hits if not h.sticky and h.event.title == "Quiz Kings")
+    scroll = page.x_of(at(18))
+    assert page.hit(cell.x + 5, cell.y + 5, scroll).event.title == "Quiz Kings"
+    pick_box = next(h for h in page.hits if h.sticky)
+    assert page.hit(pick_box.x + scroll + 5, pick_box.y + 5, scroll).sticky
+    column = next(i for i in page.items if i.kind == "numplate")
+    assert column.sticky
+    assert page.hit(column.x + scroll + 2, column.y + 2, scroll) is None
+    # the day as a scrollbar right under the grid
+    bx, by, bw, bh, span = page.hbar
+    grid = [i for i in page.items if i.kind == "frame" and i.sticky and i.x < bx][-1]
+    assert grid.y + grid.h < by < grid.y + grid.h + 30 and by + bh < page.height
+    tx, tw = page.hbar_thumb(0)
+    assert tx == pytest.approx(bx) and tw == pytest.approx(bw / 4)      # 6 of 24 hours
+    assert page.hbar_thumb(page.width - page.width_seen)[0] + tw == pytest.approx(bx + bw)
+    assert page.hbar_scroll(bx + bw / 2, 0) == pytest.approx(page.x_of(at(17)))   # noon + 5
+    assert page.hbar_scroll(bx + bw * 2, 0) == pytest.approx(page.width - page.width_seen)
+    assert page.on_hbar(bx + 5 + scroll, by + 2, scroll)
+    assert not page.on_hbar(bx + 5, by - 20)
 
 
 def test_japanese_page_blocks_and_marks():
@@ -103,6 +128,31 @@ def test_japanese_page_blocks_and_marks():
     assert page.anchor > 0                                       # opens at now
     other = jp.layout_page(gb.text_context(), 1400, chans, day0, 5, now=at(10) + 3 * 86400)
     assert other.anchor > page.anchor                            # another day: the evening
+
+
+def test_japanese_rows_grow_for_short_programmes_and_heads_stay_on_top():
+    day0 = gb.day_bounds(at(12))[0]
+    evs = [Event(at(2, 30) + 86400, 25 * 60, "観察記録"),
+           Event(at(2, 55) + 86400, 5 * 60, "DRIVING SCHOOL"),
+           Event(at(3) + 86400, 30 * 60, "ショッピング")]
+    plain = [Event(at(2) + 86400, 7200, "深夜映画")]
+    chans = [(_ch(0, "東和総合", ""), evs), (_ch(1, "中央", ""), plain)]
+    page = jp.layout_page(gb.text_context(), 1400, chans, day0, 5, now=at(10))
+    short = next(h for h in page.hits if h.event is evs[1])
+    long_ = next(h for h in page.hits if h.event is evs[2])
+    probe = gb._Text(gb.text_context(), 1400 / 1600, jp.FAMILY)
+    line = probe.size(probe.layout("Xg", 13.5))[1]
+    assert short.h >= line                                       # room for its title
+    assert long_.h == pytest.approx(30 * jp.PX_PER_MIN * 1400 / 1600)   # others unchanged
+    film = next(h for h in page.hits if h.event is plain[0])
+    assert film.y + film.h == pytest.approx(long_.y + long_.h + 30 * jp.PX_PER_MIN * 1400 / 1600)
+    head = [i for i in page.items if i.top]
+    assert head and page.pin_y is not None
+    assert page.top_shift(0) == 0 and page.top_shift(page.pin_y + 500) == 500
+    # a click on the head that moved down does not reach the programme below it
+    scroll = short.y                          # the head now starts at its top
+    assert page.hit(short.x + 2, short.y + 2, 0, scroll) is None
+    assert page.hit(short.x + 2, short.y + 2) is short
 
 
 @pytest.mark.parametrize("style", ["europe", "us", "japan"])
@@ -137,5 +187,87 @@ def test_magazine_switches_its_style(style):
         hit = next(h for h in mag._page.hits if h.event.title.startswith("Harbor Patrol"))
         mag._on_click(None, 1, hit.x + 2, hit.y + 2)
         assert win.selected_event[1].title.startswith("Harbor Patrol")
+    finally:
+        win.destroy()
+
+
+def test_us_cells_keep_their_text_inside():
+    day0 = gb.day_bounds(at(12))[0]
+    c = _ch(0)
+    evs = [Event(at(18), 3420, "Sportschau", "Fußball-Bundesliga"),
+           Event(at(18, 57), 180, "Lotto am Samstag", "Gewinnzahlen der 50. Ausspielung"),
+           Event(at(19), 900, "Tagesschau", categories=["News/Current affairs"]),
+           Event(at(19, 10), 3600, "Überlappend"),                 # overlaps in the guide
+           Event(at(20), 3600, "BR24", categories=["Social/Political/Economics"])]
+    page = us.layout_page(gb.text_context(), 1400, [(c, evs)], day0, 8, now=at(10))
+    texts = [i for i in page.items if i.kind == "text" and i.w > 0]
+    assert texts and all(i.h > 0 for i in texts)                 # clipped to their cell
+    shown = [i.data.get_text() for i in texts]
+    assert not any("Lotto" in t for t in shown)                   # 3 minutes: no room
+    assert not any("Social/Political" in t for t in shown)        # no EIT genre class
+    cells = {h.event.title: h for h in page.hits if h.event in evs}
+    assert cells["Tagesschau"].x + cells["Tagesschau"].w <= cells["Überlappend"].x + 0.01
+    assert "Lotto am Samstag" in cells                            # still opens on a click
+
+
+def test_texture_becomes_a_surface():
+    gi.require_version("Gdk", "4.0")
+    from gi.repository import Gdk, GdkPixbuf
+    pb = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, 8, 4)
+    pb.fill(0xFF0000FF)
+    tex = Gdk.Texture.new_for_pixbuf(pb)
+    surf = gb.texture_surface(tex)
+    assert surf.get_width() == 8 and bytes(surf.get_data()[:4]) == b"\x00\x00\xff\xff"
+
+
+def test_details_line_is_not_repeated():
+    ev = Event(0, 60, "Der wunderbare Wiplala", "Spielfilm Niederlande 2014",
+               genre="Movie/Drama", categories=["Movie/Drama", "Spielfilm"])
+    assert gb._detail_markup(ev, True) == "Spielfilm Niederlande 2014"
+    ev = Event(0, 60, "X", "Teil 2", genre="Movie/Drama", categories=["Movie/Drama", "Thriller"],
+               country="USA", year=1995)
+    assert gb._detail_markup(ev, True) == "Teil 2 · Thriller, USA 1995"
+
+
+def test_the_guide_keeps_what_ran_today(tmp_path, monkeypatch):
+    from lindvb import epg
+    now = at(18)
+    monkeypatch.setattr(epg.time, "time", lambda: now)
+    assert epg.day_start(now) == at(5)
+    assert epg.day_start(at(3)) == at(5) - 86400
+    path = tmp_path / "epg.json"
+    monkeypatch.setattr(epg.EPGStore, "path", path)
+    store = epg.EPGStore()
+    store.add_many("k", [Event(at(4), 1800, "Gestern"), Event(at(6), 1800, "Morgens"),
+                         Event(at(20), 1800, "Abends")], "eit")
+    store._write(store._snapshot())
+    again = epg.EPGStore()
+    again.load()
+    assert [e.title for e in again.for_key("k", at(5))] == ["Morgens", "Abends"]
+
+
+def test_magazine_tab_makes_the_window_bigger():
+    gi.require_version("Gtk", "4.0")
+    gi.require_version("Gst", "1.0")
+    from gi.repository import GLib, Gtk
+    if not Gtk.init_check():
+        pytest.skip("no display")
+    from windowsmoke import headless_app
+    from lindvb.ui.epg import MAGAZINE_SIZE_KEY, EPGWindow
+    app = headless_app()
+    app.reminders = types.SimpleNamespace(has=lambda *a: False)
+    app.settings.pop(MAGAZINE_SIZE_KEY, None)
+    win = EPGWindow(app, None)
+    try:
+        win.present()
+        ctx = GLib.MainContext.default()
+        for _i in range(20):
+            ctx.iteration(False)
+        normal = win.get_default_size()
+        win.nb.set_current_page(win.magazine_page)
+        big = win.get_default_size()
+        assert big[0] > normal[0] and big[1] > normal[1]
+        win.nb.set_current_page(0)
+        assert tuple(win.get_default_size()) == tuple(normal)
     finally:
         win.destroy()
