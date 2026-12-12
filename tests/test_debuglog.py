@@ -110,7 +110,8 @@ def test_gstreamer_warnings_land_in_the_log(log):
 
 def test_the_same_gstreamer_warning_is_counted(log, monkeypatch):
     """h264parse warned ~300 times at every stream start (log of 01.12.):
-    warnings from one place that follow each other become one line and a count."""
+    warnings from one place become one line and a count, also with another
+    warning in between."""
     monkeypatch.setattr(debuglog, "_repeat", None)
     debuglog.configure({"debug_mode": True}, log_path=log)
     nal = "WARNING h264parse gst_h264_parse_handle_frame:1529"
@@ -121,11 +122,46 @@ def test_the_same_gstreamer_warning_is_counted(log, monkeypatch):
     debuglog.write("Player", "playing")
     lines = log.read_text(encoding="utf-8").splitlines()
     gst = [ln.split(": ", 1)[1] for ln in lines if " GStreamer: " in ln]
-    assert len(gst) == 4, gst
+    assert len(gst) == 3, gst
     assert gst[0].endswith("Size: 0 will be dropped")
-    assert gst[1].startswith("… ×297 within ") and gst[1].endswith("Size: 296 will be dropped")
-    assert gst[2] == "WARNING bin x" and gst[3].endswith("once more")
+    assert gst[1] == "WARNING bin x"
+    assert gst[2].startswith("… ×298 within ") and gst[2].endswith("once more")
     assert lines[-1].endswith("Player: playing")
+
+
+def test_warnings_from_places_in_turn_are_counted(log, monkeypatch):
+    """h264parse warned about every picture's SEI from four places in turn
+    (log of 12.12.: 3,000 lines per channel): four lines and four counts."""
+    monkeypatch.setattr(debuglog, "_repeat", None)
+    debuglog.configure({"debug_mode": True}, log_path=log)
+    places = ["WARNING codecparsers_h264 gst_h264_parser_parse_buffering_period:867",
+              "WARNING codecparsers_h264 gst_h264_parser_parse_buffering_period:911",
+              "WARNING codecparsers_h264 gst_h264_parser_parse_sei_message:1394",
+              "WARNING h264parse gst_h264_parse_process_sei:642"]
+    for _ in range(750):
+        for p in places:
+            debuglog._gst_line(p, f"{p} text")
+    debuglog.write("Player", "stop")
+    lines = log.read_text(encoding="utf-8").splitlines()
+    gst = [ln.split(": ", 1)[1] for ln in lines if " GStreamer: " in ln]
+    assert len(gst) == 8, gst
+    assert all(g.startswith("… ×750 within ") for g in gst[4:])
+
+
+def test_a_place_warning_again_later_is_written_again(log, monkeypatch):
+    monkeypatch.setattr(debuglog, "_repeat", None)
+    debuglog.configure({"debug_mode": True}, log_path=log)
+    clock = [1000.0]
+    monkeypatch.setattr(debuglog.time, "time", lambda: clock[0])
+    key = "WARNING x f:1"
+    debuglog._gst_line(key, "first")
+    debuglog._gst_line(key, "second")
+    clock[0] += debuglog.REPEAT_SPAN + 1
+    debuglog._gst_line(key, "much later")
+    debuglog.write("Player", "stop")
+    gst = [ln.split(": ", 1)[1] for ln in log.read_text(encoding="utf-8").splitlines()
+           if " GStreamer: " in ln]
+    assert gst[0] == "first" and gst[1].startswith("… ×2 ") and gst[2] == "much later"
 
 
 def test_hbbtv_diagnostic_log_becomes_debug_mode(tmp_path, monkeypatch):
