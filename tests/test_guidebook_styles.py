@@ -94,6 +94,17 @@ def test_us_grid_pick_and_movies():
     column = next(i for i in page.items if i.kind == "numplate")
     assert column.sticky
     assert page.hit(column.x + scroll + 2, column.y + 2, scroll) is None
+    # the day as a scrollbar right under the grid
+    bx, by, bw, bh, span = page.hbar
+    grid = [i for i in page.items if i.kind == "frame" and i.sticky and i.x < bx][-1]
+    assert grid.y + grid.h < by < grid.y + grid.h + 30 and by + bh < page.height
+    tx, tw = page.hbar_thumb(0)
+    assert tx == pytest.approx(bx) and tw == pytest.approx(bw / 4)      # 6 of 24 hours
+    assert page.hbar_thumb(page.width - page.width_seen)[0] + tw == pytest.approx(bx + bw)
+    assert page.hbar_scroll(bx + bw / 2, 0) == pytest.approx(page.x_of(at(17)))   # noon + 5
+    assert page.hbar_scroll(bx + bw * 2, 0) == pytest.approx(page.width - page.width_seen)
+    assert page.on_hbar(bx + 5 + scroll, by + 2, scroll)
+    assert not page.on_hbar(bx + 5, by - 20)
 
 
 def test_japanese_page_blocks_and_marks():

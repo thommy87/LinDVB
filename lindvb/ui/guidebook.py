@@ -276,8 +276,28 @@ class Page:
     anchor_x: float = 0             # the same sideways (a page wider than the screen)
     covers: list = field(default_factory=list)      # sticky (x, y, w, h) over the rest
     timeline: tuple = ()            # (time at x 0 of the scrolled part, px per second)
+    width_seen: float = 0           # the width on screen of a page that scrolls sideways
     pin_y: float = None             # where the "top" items start (column heads)
     top_covers: list = field(default_factory=list)  # (x, y, w, h) of the top items
+    hbar: tuple = ()                # (x, y, w, h, span): the page's own sideways scrollbar
+
+    def hbar_thumb(self, scroll_x):
+        """(x, w) of the scrollbar's thumb when the page is scrolled by *scroll_x*."""
+        bx, _by, bw, _bh, span = self.hbar
+        seen = span - (self.width - self.width_seen)
+        return bx + bw * scroll_x / span, max(8.0, bw * seen / span)
+
+    def hbar_scroll(self, x, grab):
+        """The sideways scroll that puts the thumb's point *grab* under *x*."""
+        bx, _by, bw, _bh, span = self.hbar
+        return max(0.0, min(self.width - self.width_seen, (x - grab - bx) / bw * span))
+
+    def on_hbar(self, x, y, scroll_x=0):
+        if not self.hbar:
+            return False
+        bx, by, bw, bh, _span = self.hbar
+        sx = x - scroll_x
+        return bx <= sx < bx + bw and by - 4 <= y < by + bh + 4
 
     def top_shift(self, scroll_y):
         """How far the "top" items move down to stay on screen at *scroll_y*."""
@@ -811,6 +831,12 @@ def draw_page(cr, page, clip=None, logo_surface=None, image_surface=None, scale=
         cr.translate(scroll_x, 0)
         _draw_items(cr, sticky, y0, y1, logo_surface, image_surface, scale)
         cr.restore()
+    if page.hbar:
+        bx, by, bw, bh, _span = page.hbar
+        tx, tw = page.hbar_thumb(scroll_x)
+        _rgba(cr, INK)
+        cr.rectangle(scroll_x + tx, by + 2, tw, bh - 4)
+        cr.fill()
     top = [i for i in page.items if i.top]
     if top:
         dy = page.top_shift(scroll_y)
@@ -1201,8 +1227,15 @@ class MagazineView:
         keys.connect("key-pressed", self._on_key)
         self.area.add_controller(keys)
         self.sw = Gtk.ScrolledWindow(vexpand=True, hexpand=True,
-                                     hscrollbar_policy=Gtk.PolicyType.AUTOMATIC)
+                                     hscrollbar_policy=Gtk.PolicyType.EXTERNAL)
         self.sw.set_child(self.area)
+        # a page that scrolls sideways draws its own scrollbar (right under the US grid)
+        drag = Gtk.GestureDrag()
+        drag.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        drag.connect("drag-begin", self._on_hbar_begin)
+        drag.connect("drag-update", self._on_hbar_update)
+        self.sw.add_controller(drag)
+        self._hbar_grab = None
         self.sw.get_vadjustment().connect("value-changed", lambda *_a: self.area.queue_draw())
         # the page's new height reaches the adjustment with the next allocation
         self._anchor = None
@@ -1496,10 +1529,34 @@ class MagazineView:
         if hit.what == "record":
             self.on_record(hit.channel, hit.event)
 
+    def _on_hbar_begin(self, gesture, x, y):
+        """A press on the page's scrollbar (in the scrolled window's coordinates)."""
+        from gi.repository import Gtk
+        hadj = self.sw.get_hadjustment()
+        sx = hadj.get_value()
+        page = self._page
+        if page is None or not page.on_hbar(x + sx, y + self.sw.get_vadjustment().get_value(),
+                                            sx):
+            self._hbar_grab = None
+            gesture.set_state(Gtk.EventSequenceState.DENIED)
+            return
+        gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+        tx, tw = page.hbar_thumb(sx)
+        self._hbar_grab = (x, x - tx if tx <= x < tx + tw else tw / 2)
+        hadj.set_value(page.hbar_scroll(x, self._hbar_grab[1]))
+
+    def _on_hbar_update(self, _gesture, dx, _dy):
+        if self._hbar_grab is None or self._page is None or not self._page.hbar:
+            return
+        x, grab = self._hbar_grab
+        self.sw.get_hadjustment().set_value(self._page.hbar_scroll(x + dx, grab))
+
     def _on_motion(self, _ctl, x, y):
         hit = self._page.hit(x, y, self.sw.get_hadjustment().get_value(),
                                 self.sw.get_vadjustment().get_value()) if self._page else None
-        self.area.set_cursor_from_name("pointer" if hit else None)
+        bar = self._page is not None and self._page.on_hbar(
+            x, y, self.sw.get_hadjustment().get_value())
+        self.area.set_cursor_from_name("pointer" if hit or bar else None)
 
     def _on_key(self, _ctl, keyval, _code, _state):
         if keyval == Gdk.KEY_Right:

@@ -79,6 +79,29 @@ def rating_value(ev):
         return 0
 
 
+def _scrollbar(page, tx, x, y, w, w0, w1, span):
+    """The whole day as a bar right under the grid, with the hours marked:
+    the thumb (drawn with the page) shows the part on screen; drag or click."""
+    s = tx.s
+    it = page.items
+    h = 14 * s
+    page.hbar = (x, y, w, h, span)
+    it.append(Item("rect", x, y, w, h, colour=(0.86, 0.84, 0.79), sticky=True))
+    it.append(Item("frame", x, y, w, h, data=1.5 * s, sticky=True))
+    label_y = y + h + 2 * s
+    lh = 0
+    t = w0
+    while t <= w1:
+        px = x + w * (t - w0) / (w1 - w0)
+        it.append(Item("rect", px - 0.5, y + h, 1, 4 * s, colour=INK, sticky=True))
+        lay = tx.layout(ampm(t, True), 10.5, Pango.Weight.BOLD)
+        lw, lh = tx.size(lay)
+        lx = min(max(px - lw / 2, x), x + w - lw)
+        it.append(Item("text", lx, label_y + 3 * s, data=lay, sticky=True))
+        t += 3 * 3600
+    return label_y + 3 * s + lh
+
+
 def tonights_pick(channels, day_start):
     """(channel, event) of tonight's pick, or None: an evening programme
     (starting 8 to 11 PM) with the best rating, else a new one with a
@@ -186,6 +209,7 @@ def layout_page(pctx, width, channels, day_start, per_page=8, now=None, selected
     x0 = gx + chan_w                    # where the scrolled part starts
     page.width = x0 + slots * col_w + (width - gx - gw)
     page.timeline = (w0, col_w / 1800)
+    page.width_seen = width
     pick = tonights_pick(channels, day_start)
     top = y
     # the head: times on black (on the hour with AM / PM)
@@ -229,6 +253,8 @@ def layout_page(pctx, width, channels, day_start, per_page=8, now=None, selected
             h.sticky = True
         page.covers.append((sx, top, width - sx, bottom - top + m))
     it.append(Item("frame", gx, top, gw, y - top, data=2 * s, sticky=True))
+    bottom = max(bottom, _scrollbar(page, tx, x0, y + 8 * s, gx + gw - x0, w0, w1,
+                                    slots * col_w))
     page.height = bottom + m
     return page
 
