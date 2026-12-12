@@ -1,109 +1,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""The programme magazine's styles (Europe, US, Japan) and the marks they
-print: closed captions, sound, rating label, live, premiere and repeat from
-the ATSC EIT, DVB-I and XMLTV, and the ARIB marks of Japanese titles."""
+"""The programme magazine's layouts (Europe, US, Japan) with the marks of
+lindvb.descriptors.styles."""
 
-import struct
 import time
 import types
 
 import pytest
 
-from lindvb import atsc
-from lindvb import contentguide as cg
-from lindvb import progfeatures as pf
-from lindvb.epg import Event, read_xmltv, write_xmltv
-
-
-def _desc(tag, body):
-    return bytes([tag, len(body)]) + bytes(body)
-
-
-def test_atsc_event_descriptors():
-    text = b"\x01eng\x01\x00\x00\x05TV-PG"          # a multiple string "TV-PG"
-    advisory_text = [1, 1, 1, 0, 3, len(text)] + list(text)
-    descriptors = (_desc(atsc.CAPTION_SERVICE, [0xC1, 0x65, 0x6E, 0x67, 0x00, 0x00, 0x00]) +
-                   _desc(atsc.AC3_AUDIO, [0x08, 0x40, (5 << 5) | (2 << 1)]) +
-                   _desc(atsc.CONTENT_ADVISORY, advisory_text) +
-                   _desc(atsc.GENRE, [0xE3, 0x22, 0x6E, 0x3C]))
-    e = atsc.event_details(Event(0, 60, "x"), descriptors)
-    assert pf.SUBTITLES in e.features and pf.STEREO in e.features
-    assert e.rating_label == "TV-PG"
-    assert e.repeat and not e.premiere and not e.live
-    assert e.genre == "Movie" and e.categories == ["Movie", "Drama"]
-    # without a text the label comes from the US region's values
-    values = [1, 1, 2, 0, 4, 7, 3, 0]                 # TV-14 and PG
-    e = atsc.event_details(Event(0, 60, "x"), _desc(atsc.CONTENT_ADVISORY, values) +
-                           _desc(atsc.GENRE, [0xE2, 0x59, 0x66]) +
-                           _desc(atsc.AC3_AUDIO, [0x08, 0x40, 7 << 1]))
-    assert (e.rating_label, e.min_age) == ("TV-14", 14)
-    assert e.live and e.premiere and not e.categories
-    assert pf.SURROUND in e.features
-    # broken descriptors cost nothing
-    atsc.event_details(Event(0, 60, "x"), _desc(atsc.CONTENT_ADVISORY, [5, 1]) + b"\x86")
-
-
-def test_atsc_eit_reads_the_descriptors():
-    g = atsc.AtscGuide()
-    g.sources[3] = (1, 2)
-    title = b"\x01eng\x01\x00\x00\x04News"
-    desc = _desc(atsc.CAPTION_SERVICE, [0xC1, 0x65, 0x6E, 0x67, 0, 0, 0])
-    ev = (struct.pack(">H", 0xC000 | 7) + struct.pack(">I", 1_000_000_000) +
-          (0xC00000 | 1800).to_bytes(3, "big") + bytes([len(title)]) + title +
-          struct.pack(">H", 0xF000 | len(desc)) + desc)
-    body = bytes([0xCB, 0, 0, 0, 3, 0xC1, 0, 0, 0, 1]) + ev
-    section = body[:1] + (0xF000 | (len(body) - 3 + 4)).to_bytes(2, "big") + body[3:] + b"\0" * 4
-    out = g.feed_bytes(section)
-    assert out and pf.SUBTITLES in out[0][1][0].features
-
-
-TVA = b"""<TVAMain xmlns="urn:tva:metadata:2024"><ProgramDescription><ProgramLocationTable>
-<Schedule serviceIDRef="s"><ScheduleEvent><Program crid="crid://a"/>
-<PublishedStartTime>2026-12-12T19:00:00Z</PublishedStartTime><PublishedDuration>PT1H</PublishedDuration>
-<Live value="true"/><Repeat/><LastShowing value="false"/></ScheduleEvent>
-<ScheduleEvent><Program crid="crid://b"/>
-<PublishedStartTime>2026-12-12T20:00:00Z</PublishedStartTime><PublishedDuration>PT1H</PublishedDuration>
-<FirstShowing value="true"/><LastShowing value="true"/></ScheduleEvent>
-</Schedule></ProgramLocationTable></ProgramDescription></TVAMain>"""
-
-
-def test_dvbi_schedule_flags():
-    _p, items = cg.parse_tva(TVA)
-    a, b = (i.event for i in items)
-    assert (a.live, a.repeat, a.premiere, a.final) == (True, True, False, False)
-    assert (b.live, b.repeat, b.premiere, b.final) == (False, False, True, True)
-
-
-XMLTV = b"""<tv><programme start="20261212200000 -0500" stop="20261212210000 -0500" channel="a">
-<title>Harbor Patrol</title><new/><last-chance/><subtitles type="teletext"/>
-<rating system="MPAA"><value>PG</value></rating>
-<rating system="VCHIP"><value>TV-PG</value></rating></programme></tv>"""
-
-
-def test_xmltv_rating_label_and_last_chance():
-    _ch, items = read_xmltv(XMLTV)
-    ev = items[0][1]
-    assert (ev.rating_label, ev.premiere, ev.final) == ("TV-PG", True, True)
-    ch = types.SimpleNamespace(epg_key="k", name="A", number=1, xmltv_id="a")
-    store = types.SimpleNamespace(for_key=lambda key, since=None: [ev])
-    data = write_xmltv(store, [ch], since=0)
-    _ch, back = read_xmltv(data)
-    assert (back[0][1].rating_label, back[0][1].final) == ("TV-PG", True)
-
-
-def test_arib_marks_in_titles():
-    assert pf.title_marks("ドラマ[字][再]") == ("ドラマ", ["字", "再"])
-    assert pf.title_marks("\U0001F21FNHKニュース7\U0001F211") == ("NHKニュース7", ["新", "字"])
-    assert pf.title_marks("映画「X」【字】【解】") == ("映画「X」", ["字", "解"])
-    assert pf.title_marks("Tatort (Wdh.)") == ("Tatort", ["再"])
-    assert pf.title_marks("News (S)") == ("News (S)", [])          # no Japanese mark
-    ev = Event(0, 60, "ドラマ\U0001F211\U0001F214[S]\U0001F221")
-    assert pf.event_features(ev) == [pf.STEREO, pf.ORIGINAL, pf.SUBTITLES]
-    assert pf.event_flags(ev) == {"final"}
-    assert pf.event_flags(Event(0, 60, "x", premiere=True, live=True)) == {"new", "live"}
-
-
-# -- the styles ----------------------------------------------------------------------
+from lindvb.descriptors import features as pf
+from lindvb.epg import Event
 
 gi = pytest.importorskip("gi")
 gb = pytest.importorskip("lindvb.ui.guidebook")
@@ -119,20 +24,30 @@ def _ch(i, name="WLDV", vch="2"):
     return types.SimpleNamespace(name=name, key=f"k{i}", number=i + 1, vchannel=vch)
 
 
-def test_default_style_follows_the_channels():
+def test_default_layout_follows_the_symbol_style(monkeypatch):
+    """The layout of the viewer's symbol style (lindvb.descriptors.styles):
+    the US grid, the Japanese page, else the European magazine."""
     def chans(*systems):
         return [types.SimpleNamespace(delsys=d) for d in systems]
+    assert gb.default_style({"symbol_style": "usa"}, []) == "us"
+    assert gb.default_style({"symbol_style": "jpn"}, []) == "japan"
+    assert gb.default_style({"symbol_style": "gbr"}, chans("atsc")) == "europe"
+    # a locale without a region: the reception decides
+    for var in ("LC_ALL", "LC_MESSAGES", "LANGUAGE"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("LANG", "C.UTF-8")
     assert gb.default_style({}, chans("dvb-s2", "dvb-t2")) == "europe"
     assert gb.default_style({}, chans("atsc", "atsc", "dvb-t")) == "us"
-    assert gb.default_style({}, chans("isdb-t", "isdb-t")) == "japan"
-    assert gb.default_style({"hbbtv_country": "BRA"}, chans("isdb-t")) == "europe"
-    assert gb.default_style({"hbbtv_country": "JPN"}, chans("dvb-s2")) == "japan"
+    assert gb.default_style({}, chans("isdb-s", "isdb-s")) == "japan"
+    assert gb.default_style({}, chans("isdb-t")) == "europe"         # Brazil's marks
+    monkeypatch.setenv("LANG", "ja_JP.UTF-8")
+    assert gb.default_style({}, chans("isdb-t")) == "japan"
     assert gb.page_sizes("us") == us.PAGE_SIZES and gb.page_sizes("europe") == gb.PAGE_SIZES
 
 
 def _us_channels():
     movie = Event(at(20), 7200, "The House on the Cliff", genre="Movie", categories=["Movie"],
-                  star_rating="8.1/10", year=1993, rating_label="TV-PG",
+                  star_rating="8.1/10", year=1993, ratings=[["USA", 10, "TV-PG"]],
                   features=[pf.SUBTITLES, pf.STEREO], image="https://img/x.jpg",
                   description="A storm.")
     return [(_ch(0), [Event(at(18), 1800, "Local News", features=[pf.SUBTITLES]),
@@ -173,8 +88,8 @@ def test_japanese_page_blocks_and_marks():
            Event(at(19, 30), 6300, "\U0001F21Fドラマ　崖の上の家\U0001F211", "第1話",
                  features=[pf.DESCRIPTION]),
            Event(at(21, 15), 2700, "音楽の夕べ", repeat=True, features=[pf.STEREO])]
-    assert jp.jp_marks(evs[1]) == ["字", "解", "新"]
-    assert jp.jp_marks(evs[2]) == ["S", "再"]
+    assert [m.text for m in jp.jp_marks(evs[1])] == ["字", "解", "新"]
+    assert [m.text for m in jp.jp_marks(evs[2])] == ["S", "再"]
     chans = [(_ch(i, "東和総合", ""), evs) for i in range(5)]
     page = jp.layout_page(gb.text_context(), 1400, chans, day0, 5, now=at(10))
     assert page.paper == jp.PAPER

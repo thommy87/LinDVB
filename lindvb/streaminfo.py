@@ -294,7 +294,7 @@ def parse_mpd(text):
 _DASH_ROLE_SCHEME = "urn:mpeg:dash:role:2011"
 _AUDIO_PURPOSE_SCHEME = "urn:tva:metadata:cs:AudioPurposeCS:2007"
 # the names a sound gets from them: the OSD's own names for these features
-# (lindvb.progfeatures.LABELS), translated where the menu shows them
+# (lindvb.descriptors.features.LABELS), translated where the menu shows them
 DASH_DESCRIPTION = "Audio description"
 DASH_EASY = "Clear speech"
 DASH_ORIGINAL = "Original language"

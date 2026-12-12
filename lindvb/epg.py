@@ -17,7 +17,9 @@ from datetime import datetime, timezone
 
 from .config import CACHE_DIR
 from .epgmerge import DEFAULT_ORDER, merge, normalize_order, source_for_key
-from . import progfeatures, symbolstyles
+from .descriptors import features as dfeatures
+from .descriptors import ratings as dratings
+from .descriptors import xmltv as dxmltv
 
 GENRES = {
     0x1: "Movie/Drama", 0x2: "News/Current affairs", 0x3: "Show/Game show",
@@ -49,10 +51,10 @@ class Event:
     repeat: bool = False
     premiere: bool = False
     # live, the last showing or episode (XMLTV <last-chance>, DVB-I
-    # LastShowing), the age rating as the guide names it ("TV-PG", "PG-13")
+    # LastShowing); with repeat and premiere the flags of
+    # lindvb.descriptors.features.event_flags
     live: bool = False
     final: bool = False
-    rating_label: str = ""
     # DVB-I content guide: programme id (CRID), image, minimum age and the
     # accessibility features (see lindvb.contentguide)
     programme_id: str = ""
@@ -60,10 +62,10 @@ class Event:
     min_age: int = 0
     access: list = field(default_factory=list)
     bw: bool = False      # black and white (EIT content 0xB1, XMLTV <colour>no)
-    # sound, subtitles, HD ... as the guide signals them (lindvb.progfeatures)
+    # sound, subtitles, HD ... as the guide signals them (lindvb.descriptors.features)
     features: list = field(default_factory=list)
     # age ratings of the broadcast: [country (ISO 3166 alpha-3), age, label]
-    # (DVB parental rating, ATSC content advisory; lindvb.symbolstyles)
+    # (DVB parental rating, ATSC content advisory, XMLTV; lindvb.descriptors.ratings)
     ratings: list = field(default_factory=list)
 
     @property
@@ -559,6 +561,7 @@ def _xmltv_programme(p, language):
     date = (p.findtext("date") or "").strip()
     icon = p.find("icon")
     categories = _xmltv_categories(p, language)
+    ratings = dxmltv.ratings(p)
     return p.get("channel", ""), Event(
         start, stop - start, _pick_text(p, "title", language, True),
         _pick_text(p, "sub-title", language, True), _pick_text(p, "desc", language),
@@ -569,12 +572,11 @@ def _xmltv_programme(p, language):
         star_rating=_xmltv_star_rating(p), episode=_xmltv_episode(p),
         repeat=p.find("previously-shown") is not None,
         premiere=p.find("premiere") is not None or p.find("new") is not None,
-        final=p.find("last-chance") is not None, rating_label=_xmltv_rating_label(p),
+        final=p.find("last-chance") is not None,
         image=(icon.get("src") or "").strip() if icon is not None else "",
-        min_age=_xmltv_min_age(p),
+        min_age=dratings.max_age(ratings), ratings=ratings,
         bw=(p.findtext("video/colour") or "").strip().lower() == "no",
-        features=progfeatures.ordered(progfeatures.xmltv_features(p) - {progfeatures.BW}),
-        ratings=symbolstyles.xmltv_ratings(p))
+        features=dfeatures.ordered(dxmltv.features(p) - {dfeatures.BW}))
 
 
 # XMLTV <credits> children, in the order the guide shows them
@@ -630,32 +632,6 @@ def _xmltv_episode(p):
                                         f"E{ep}" if ep else "") if x)
     return nums.get("onscreen", "")
 
-
-def _xmltv_min_age(p):
-    """The lowest age a <rating> allows: 'FSK 12', '12', 'PG-13', 'TV-14' ..."""
-    ages = []
-    for r in p.findall("rating"):
-        m = re.search(r"(\d{1,2})", (r.findtext("value") or ""))
-        if m and int(m.group(1)) <= 21:
-            ages.append(int(m.group(1)))
-    return max(ages) if ages else 0
-
-
-# rating systems whose labels a guide prints as they are ("TV-PG", "PG-13")
-_LABEL_SYSTEMS = ("vchip", "mpaa", "us", "ca", "chvrs", "jp")
-
-
-def _xmltv_rating_label(p):
-    """The age rating as the guide names it: 'TV-PG' (VCHIP), 'PG-13' (MPAA),
-    else the first rating that is more than a number ('FSK 12')."""
-    found = []
-    for r in p.findall("rating"):
-        v = (r.findtext("value") or "").strip()
-        if v and not v.isdigit():
-            system = (r.get("system") or "").casefold()
-            found.append((0 if "vchip" in system else 1 if any(
-                s in system for s in _LABEL_SYSTEMS) else 2, v))
-    return min(found, key=lambda f: f[0])[1] if found else ""
 
 
 def _xmltv_stamp(t):
@@ -730,12 +706,7 @@ def write_xmltv(store, channels, since=None):
             ET.SubElement(p, "premiere")
         if e.final:
             ET.SubElement(p, "last-chance")
-        if e.rating_label:
-            system = "VCHIP" if e.rating_label.upper().startswith("TV-") else ""
-            el = ET.SubElement(p, "rating", {"system": system} if system else {})
-            ET.SubElement(el, "value").text = e.rating_label
-        if e.min_age and not any(ch.isdigit() for ch in e.rating_label):
-            ET.SubElement(ET.SubElement(p, "rating"), "value").text = str(e.min_age)
+        dxmltv.write_ratings(p, e.ratings, e.min_age, ET.SubElement)
         if e.star_rating:
             ET.SubElement(ET.SubElement(p, "star-rating"), "value").text = e.star_rating
     ET.indent(root)

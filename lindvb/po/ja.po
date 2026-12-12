@@ -5336,31 +5336,31 @@ msgstr "XDS 番組データ: {size}"
 msgid "only padding, no captions"
 msgstr "パディングのみ、字幕なし"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr "モノラル"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr "ステレオ"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr "サラウンド 5.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr "サラウンド 7.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr "オリジナル言語"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr "聞き取りやすい音声"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 msgstr "手話"
 
@@ -6494,12 +6494,6 @@ msgstr "ゴールデンタイム"
 
 msgid "Late Night"
 msgstr "深夜"
-
-msgid "NEW"
-msgstr "新"
-
-msgid "(Live)"
-msgstr "（生）"
 
 msgid "(cont’d)"
 msgstr "（続き）"

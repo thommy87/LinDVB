@@ -35,7 +35,8 @@ gi.require_version("Pango", "1.0")
 gi.require_version("PangoCairo", "1.0")
 from gi.repository import Gdk, GdkPixbuf, GLib, Pango, PangoCairo  # noqa: E402
 
-from .. import fonts, progfeatures  # noqa: E402
+from .. import fonts  # noqa: E402
+from ..descriptors import features, styles  # noqa: E402
 from ..epg import programme_details  # noqa: E402
 from ..i18n import N_, _  # noqa: E402
 
@@ -115,18 +116,46 @@ def _decimal(num):
     return num.replace(".", point if point in (".", ",") else ".")
 
 
-def marks(ev):
+def marks(ev, style=styles.LINDVB):
     """The programme's symbols, as in the OSD and the guide's details:
-    [(icon name or None, text)]. Placeholder for the country styles."""
+    [(icon name, None) or (None, Mark)]: the mark of the symbol *style*
+    (lindvb.descriptors.styles), else LinDVB's symbol, else the feature's
+    name in a frame."""
     out = []
-    for f in progfeatures.event_features(ev):
-        out.append((progfeatures.ICONS.get(f), _(progfeatures.LABELS.get(f, f))))
+    for f in features.event_features(ev):
+        m = styles.mark(style, f)
+        if m is None and f in features.ICONS:
+            out.append((features.ICONS[f], None))
+        else:
+            out.append((None, m or styles.Mark(f, _(features.LABELS.get(f, f)))))
     return out
+
+
+# how the page draws each shape of a mark
+_KINDS = {styles.FRAME: "boxmark", styles.ROUND: "roundmark", styles.DISC: "circlemark",
+          styles.INVERTED: "invmark", styles.TEXT: "textmark"}
+
+
+def mark_block(tx, mark, size, k=0.72, pad=5, square=False):
+    """A mark (lindvb.descriptors.styles.Mark) as a block (kind, w, h,
+    layout): its text in its shape, *size* high; *square*: at least as
+    wide as high."""
+    s = tx.s
+    if mark.shape == styles.TEXT:
+        lay = tx.layout(mark.text, size * k * 1.18, style=Pango.Style.ITALIC)
+        w, lh = tx.size(lay)
+        return ("textmark", w, lh, lay)
+    lay = tx.layout(mark.text, size * k, Pango.Weight.HEAVY)
+    h = size * 1.25 * s
+    w = tx.size(lay)[0] + (0 if mark.shape == styles.DISC else pad) * s
+    if square or mark.shape == styles.DISC:
+        w = max(h, w)
+    return (_KINDS.get(mark.shape, "boxmark"), w, h, lay)
 
 
 def display_title(ev):
     """The title without the marks a guide put into it ("[字]", "(Wdh.)")."""
-    return progfeatures.title_marks(ev.title)[0] or ev.title
+    return features.title_marks(ev.title)[0] or ev.title
 
 
 def age_text(ev):
@@ -253,10 +282,11 @@ class Page:
 class _Text:
     """Pango layouts in the magazine's type."""
 
-    def __init__(self, pctx, scale, family=FAMILY):
+    def __init__(self, pctx, scale, family=FAMILY, symbols=styles.LINDVB):
         self.pctx = pctx
         self.s = scale
         self.family = family
+        self.symbols = symbols          # the symbol style of the page's marks
 
     def layout(self, text, size, weight=Pango.Weight.NORMAL, width=None, style=Pango.Style.NORMAL,
                justify=False, align=Pango.Alignment.LEFT, markup=False, lines=0, height=0):
@@ -309,8 +339,11 @@ def text_context():
 
 
 def layout_page(pctx, width, channels, day_start, per_page=4, now=None, selected=None,
-                logo=None, image=None, title=""):
+                logo=None, image=None, title="", symbols=styles.LINDVB):
     """Lay out a page: *channels* is [(channel, events of the day)].
+
+    *symbols* is the symbol style of the programmes' marks
+    (lindvb.descriptors.styles: the viewer's).
 
     *logo(channel)* gives (width, height) of its logo or None, *image(url)*
     the (width, height) of a loaded programme picture or None (then the
@@ -323,7 +356,7 @@ def layout_page(pctx, width, channels, day_start, per_page=4, now=None, selected
     cols_w = width - 2 * margin - 2 * (tab_w + gap)
     cw = max(120.0, (cols_w - gap * (n - 1) - 4) / n)
     s = max(0.8, min(1.3, cw / (360 if wide else 235)))
-    tx = _Text(pctx, s)
+    tx = _Text(pctx, s, symbols=symbols)
     page = Page(width)
     it = page.items
     y0 = margin
@@ -458,13 +491,11 @@ def _symbols(tx, ev, size):
                         Pango.Weight.BOLD, markup=True)
         w, h = tx.size(lay)
         out.append(("textmark", w, h, lay))
-    for icon, label in marks(ev):
+    for icon, mark in marks(ev, getattr(tx, "symbols", styles.LINDVB)):
         if icon:
             out.append(("icon", size * 1.1 * s, size * 1.1 * s, icon))
         else:
-            lay = tx.layout(label, size * 0.66, Pango.Weight.HEAVY)
-            w, h = tx.size(lay)
-            out.append(("boxmark", w + 4 * s, h, lay))
+            out.append(mark_block(tx, mark, size, k=0.66, pad=4))
     return out
 
 
@@ -513,7 +544,7 @@ def _detail_markup(ev, wide, long=False):
                 parts.append(_esc(cr))
     text = " · ".join(parts)
     extra = []
-    if "repeat" in progfeatures.event_flags(ev):
+    if features.REPEAT in features.event_flags(ev):
         extra.append(_esc(_("(rpt.)")))
     age = age_text(ev)
     if age:
@@ -988,22 +1019,10 @@ DAYS = 7
 STYLES = (("europe", N_("Europe")), ("us", N_("US")), ("japan", N_("Japan")))
 _SIZE_KEYS = {"europe": PER_PAGE_KEY, "us": "epg_magazine_rows_us",
               "japan": "epg_magazine_channels_jp"}
-_US_COUNTRIES = {"USA", "CAN", "MEX", "KOR", "US", "CA", "MX", "KR"}
-
-
 def default_style(settings, channels):
-    """The style that fits the channels: ATSC channels a US grid, ISDB
-    channels (outside South America) a Japanese page, else Europe."""
-    country = (settings.get("hbbtv_country") or "").upper()
-    systems = [(getattr(c, "delsys", "") or "").lower() for c in channels]
-    atsc = sum(1 for d in systems if d.startswith("atsc") or d == "dvbc_annex_b")
-    isdb = sum(1 for d in systems if d.startswith("isdb"))
-    if country in ("JPN", "JP") or (isdb > atsc and isdb * 2 >= len(systems) and
-                                    country not in ("BRA", "ARG", "CHL", "PER", "BR")):
-        return "japan"
-    if country in _US_COUNTRIES or (atsc and atsc * 2 >= len(systems)):
-        return "us"
-    return "europe"
+    """The magazine's layout for the viewer's symbol style
+    (lindvb.descriptors.styles.Style.layout)."""
+    return styles.layout(styles.app_style(settings, channels))
 
 
 def page_sizes(style):
@@ -1239,7 +1258,8 @@ class MagazineView:
 
     def _build(self, start):
         window = self.window_dd.get_selected()
-        key = (self.style, window, start, self.per_page, self.day_start(), self._width,
+        symbols = styles.app_style(self.app.settings, self.app.db.channels)
+        key = (self.style, symbols, window, start, self.per_page, self.day_start(), self._width,
                self.selected)
         page = self._pages.get(key)
         if page is None:
@@ -1255,7 +1275,7 @@ class MagazineView:
                 from . import guidebook_jp
                 page = guidebook_jp.layout_page(*args, **kw)
             else:
-                page = layout_page(*args, **kw)
+                page = layout_page(*args, symbols=symbols, **kw)
             self._pages[key] = page
             while len(self._pages) > 3:
                 self._pages.pop(next(iter(self._pages)))

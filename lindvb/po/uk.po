@@ -5016,31 +5016,31 @@ msgstr "Дані програми XDS: {size}"
 msgid "only padding, no captions"
 msgstr "лише заповнення, субтитрів немає"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr "Моно"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr "Стерео"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr "Об'ємний звук 5.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr "Об'ємний звук 7.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr "Мова оригіналу"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr "Чітке мовлення"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 msgstr "Мова жестів"
 

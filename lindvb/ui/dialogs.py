@@ -189,11 +189,11 @@ class PrefsWindow(Gtk.Window):
             [_("Like the colour scheme"), _("Light"), _("Dark")],
             OSD_SCHEMES.index(osd_theme) if osd_theme in OSD_SCHEMES else 0),
             _("The programme info and the channel number over the picture."))
-        from .. import symbolstyles
+        from ..descriptors import styles as symbolstyles
         style = s.get("symbol_style", symbolstyles.AUTO)
-        self._style_codes = list(symbolstyles.STYLES)
+        self._style_codes = list(symbolstyles.codes())
         self._style_drop = _row(g, _("Programme symbols"), dropdown(
-            [_(symbolstyles.STYLE_NAMES[c]) for c in self._style_codes],
+            [_(symbolstyles.name(c)) for c in self._style_codes],
             self._style_codes.index(style) if style in self._style_codes else 0),
             _("How the guide and the programme info mark subtitles, sign language, audio "
               "description and the original sound: with LinDVB's symbols or the way listings "

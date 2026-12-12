@@ -9,7 +9,7 @@ marks a US guide prints (CC, a stereo S, (R), New, TV-PG). Beside the grid
 
 What it shows comes from the guide: closed captions, sound, the rating
 label and the live, premiere and repeat genres of the ATSC EIT
-(lindvb.atsc), or XMLTV's <subtitles>, <audio>, <rating system="VCHIP">,
+(lindvb.descriptors.atsc), or XMLTV's <subtitles>, <audio>, <rating system="VCHIP">,
 <previously-shown> and <new>. Nobody picks "Tonight's Pick" for us: it is
 the evening programme of the page with the best rating, else a new
 programme with a picture, else the longest one with a picture."""
@@ -18,11 +18,11 @@ import time
 
 from gi.repository import Pango
 
-from .. import progfeatures
+from ..descriptors import features, styles
 from ..i18n import N_, _
 from .guidebook import (
     FAMILY, INK, RED, Hit, Item, Page, _esc, _flow, _put_symbols, _Text, display_title,
-    plaque, star_rating)
+    mark_block, plaque, star_rating)
 
 PAPER = (0.937, 0.925, 0.890)
 ROW_ALT = (0.902, 0.886, 0.843)
@@ -88,7 +88,7 @@ def tonights_pick(channels, day_start):
     if rated:
         return max(rated, key=lambda ce: (rating_value(ce[1]), ce[1].duration))
     pictured = [ce for ce in cands if getattr(ce[1], "image", "")]
-    new = [ce for ce in pictured if "new" in progfeatures.event_flags(ce[1])]
+    new = [ce for ce in pictured if features.NEW in features.event_flags(ce[1])]
     pool = new or pictured
     return max(pool, key=lambda ce: ce[1].duration) if pool else None
 
@@ -98,42 +98,9 @@ def channel_number(c):
 
 
 def us_marks(tx, ev, size):
-    """The printed marks of a programme as blocks [(kind, w, h, data)]."""
-    s = tx.s
-    out = []
-    feats = set(progfeatures.event_features(ev))
-    flags = progfeatures.event_flags(ev)
-    h = size * 1.25 * s
-
-    def text_block(kind, text, pad, weight=Pango.Weight.HEAVY, style=Pango.Style.NORMAL, k=0.72):
-        lay = tx.layout(text, size * k, weight, style=style)
-        w, lh = tx.size(lay)
-        return (kind, max(h, w + pad * s) if kind == "circlemark" else w + pad * s,
-                h if kind != "textmark" else lh, lay)
-
-    if "new" in flags:
-        out.append(text_block("invmark", _("NEW"), 5))
-    if progfeatures.SUBTITLES in feats:
-        out.append(text_block("roundmark", "CC", 5))
-    if feats & {progfeatures.STEREO}:
-        out.append(text_block("circlemark", "S", 0))
-    if feats & {progfeatures.SURROUND, progfeatures.SURROUND_71}:
-        out.append(text_block("roundmark", "5.1", 5))
-    if progfeatures.DESCRIPTION in feats:
-        out.append(text_block("roundmark", "DVS", 5))
-    if progfeatures.HD in feats:
-        out.append(text_block("roundmark", "HD", 5))
-    label = getattr(ev, "rating_label", "")
-    if label:
-        out.append(text_block("boxmark", label, 4))
-    if progfeatures.BW in feats:
-        out.append(text_block("textmark", "(B&W)", 0, Pango.Weight.NORMAL, Pango.Style.ITALIC, 0.85))
-    if "live" in flags:
-        out.append(text_block("textmark", _("(Live)"), 0, Pango.Weight.NORMAL,
-                              Pango.Style.ITALIC, 0.85))
-    if "repeat" in flags:
-        out.append(text_block("textmark", "(R)", 0, Pango.Weight.NORMAL, Pango.Style.ITALIC, 0.85))
-    return out
+    """The printed marks of a programme as blocks [(kind, w, h, data)]
+    (lindvb.descriptors.styles, the US style)."""
+    return [mark_block(tx, m, size) for m in styles.marks("usa", ev, "USA")]
 
 
 def _cell_markup(ev, cont):
@@ -399,17 +366,9 @@ def _sidebar(page, tx, x, y, w, channels, day_start, pick, selected, image):
     it.append(Item("rect", x, y, w, 2 * s, colour=INK))
     y += 7 * s
     legend = []
-    for kind, mark, text in (("roundmark", "CC", _("Closed captioned")),
-                             ("circlemark", "S", _("Stereo")),
-                             ("textmark", "(R)", _("Repeat")),
-                             ("boxmark", "TV-PG", _("Parental rating")),
-                             ("invmark", _("NEW"), _("New episode"))):
-        lay = tx.layout(mark, 8, Pango.Weight.HEAVY, style=Pango.Style.ITALIC if kind == "textmark"
-                        else Pango.Style.NORMAL)
-        mw, mh = tx.size(lay)
-        bh = 13.5 * s
-        legend.append((kind, max(bh, mw + 5 * s) if kind != "textmark" else mw, bh, lay))
-        tl = tx.layout(text, 11.5)
+    for m in styles.legend("usa"):
+        legend.append(mark_block(tx, m, 10.8))
+        tl = tx.layout(_(m.legend), 11.5)
         tw, th = tx.size(tl)
         legend.append(("textmark", tw + 8 * s, th, tl))
     placed, y = _flow(legend, x, y, w, 3 * s, right=False)

@@ -6669,31 +6669,31 @@ msgstr ""
 msgid "The WebVTT subtitles of an HLS channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 
 #: lindvb/ui/window.py
@@ -7519,31 +7519,31 @@ msgstr ""
 msgid "downloaded from Google"
 msgstr ""
 
-#: lindvb/symbolstyles.py
+#: lindvb/descriptors/styles.py
 msgid "Automatic (region of the system)"
 msgstr ""
 
-#: lindvb/symbolstyles.py
+#: lindvb/descriptors/styles.py
 msgid "LinDVB symbols"
 msgstr ""
 
-#: lindvb/symbolstyles.py
+#: lindvb/descriptors/styles.py
 msgid "United Kingdom and Ireland"
 msgstr ""
 
-#: lindvb/symbolstyles.py
+#: lindvb/descriptors/styles.py
 msgid "USA"
 msgstr ""
 
-#: lindvb/symbolstyles.py
+#: lindvb/descriptors/styles.py
 msgid "Japan (ARIB)"
 msgstr ""
 
-#: lindvb/symbolstyles.py
+#: lindvb/descriptors/styles.py
 msgid "Programme symbols"
 msgstr ""
 
-#: lindvb/symbolstyles.py
+#: lindvb/descriptors/styles.py
 msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
 
 msgid "Programme Magazine"
@@ -7658,12 +7658,6 @@ msgid "Prime Time"
 msgstr ""
 
 msgid "Late Night"
-msgstr ""
-
-msgid "NEW"
-msgstr ""
-
-msgid "(Live)"
 msgstr ""
 
 msgid "(cont’d)"

@@ -29,8 +29,8 @@ import unicodedata
 import zlib
 
 from .epg import GENRES, Event
-from .progfeatures import arib_features, component_features, ordered
-from .symbolstyles import dvb_parental_rating
+from .descriptors import arib, dvb
+from .descriptors.features import ordered
 
 # -- provider list -----------------------------------------------------------
 
@@ -328,12 +328,13 @@ def mjd_utc(mjd, h=0, m=0, s=0, is_bcd=True):
     return (mjd - 40587) * 86400 + h * 3600 + m * 60 + s
 
 
-def parse_eit_raw(section, language="", isdb=False):
+def parse_eit_raw(section, language="", descriptors="dvb"):
     """Parse a raw EIT section (bytes). Returns ("tsid:sid", [Event]) or None.
 
-    *isdb*: the section comes from ISDB (ARIB STD-B10), whose component
-    descriptors use ARIB's types and which adds audio component (0xC4) and
-    data content (0xC7) descriptors.
+    *descriptors*: the reader of the programme descriptors, by the delivery
+    system (lindvb.delivery, ``Delivery.descriptors``): "dvb" (EN 300 468)
+    or "arib" (ISDB: ARIB's component types, audio component 0xC4 and data
+    content 0xC7; lindvb.descriptors.arib).
 
     Used for EIT on non-standard PIDs (Freesat) that GStreamer does not parse.
     """
@@ -343,6 +344,7 @@ def parse_eit_raw(section, language="", isdb=False):
         return None
     length = ((section[1] & 0x0F) << 8) | section[2]
     end = 3 + length - 4                          # without CRC
+    reader = arib.eit_features if descriptors == "arib" else dvb.eit_features
     if end > len(section) or length > 4093:
         return None
     sid = (section[3] << 8) | section[4]
@@ -378,18 +380,14 @@ def parse_eit_raw(section, language="", isdb=False):
                 extended.setdefault(lang, []).append(
                     (body[0] >> 4, dvb_text(body[tpos + 1:tpos + 1 + tl], strip=False)))
                 items.setdefault(lang, []).extend(_extended_items(body[5:min(tpos, len(body))]))
-            elif tag == 0x54 and body:
+            elif tag == dvb.CONTENT and body:
                 genre = GENRES.get(body[0] >> 4, "")
-                # content 0xB1: "black and white" (EN 300 468 table 29)
-                bw = bw or any(body[i] == 0xB1 for i in range(0, len(body), 2))
-            elif isdb and tag in (0x50, 0xC4, 0xC7):
-                features |= arib_features(tag, body)
-            elif tag == 0x50 and len(body) >= 6:
-                # component: what sound, subtitles and picture the programme has
-                features |= component_features(body[0], body[0] >> 4, body[1],
-                                               body[3:6].decode("latin-1"), dvb_text(body[6:]))
-            elif tag == 0x55:
-                ratings += [list(r) for r in dvb_parental_rating(body)]
+                bw = bw or dvb.black_and_white(body)
+            elif tag == dvb.PARENTAL_RATING:
+                ratings += [list(r) for r in dvb.parental_rating(body)]
+            else:
+                # what sound, subtitles and picture the programme has
+                features |= reader(tag, body)
         if not start or not shorts:
             continue
         title, sub = pick_language(shorts, language)
@@ -720,11 +718,11 @@ class EITCollector:
     service_id)`` is called from the streaming thread.
     """
 
-    def __init__(self, on_events, language="", isdb=False):
+    def __init__(self, on_events, language="", descriptors="dvb"):
         from .ca import SectionAssembler
         self.on_events = on_events
         self.language = language
-        self.isdb = isdb                  # ARIB descriptors (lindvb.progfeatures.arib_features)
+        self.descriptors = descriptors    # the reader (lindvb.delivery, Delivery.descriptors)
         self._asm = SectionAssembler()
         self._seen = set()
 
@@ -740,7 +738,7 @@ class EITCollector:
             self._seen.clear()
         self._seen.add(sig)
         try:
-            res = parse_eit_raw(section, self.language, self.isdb)
+            res = parse_eit_raw(section, self.language, self.descriptors)
         except (IndexError, ValueError, TypeError, OverflowError):
             return
         if res and res[1]:

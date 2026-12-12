@@ -9,7 +9,7 @@ start minute, the title in bold, its marks in small boxes (字 二 解 手 S
 
 The marks come from the guide: Japanese guides (ISDB, ARIB STD-B24) put
 them into the title as enclosed ideographs (🈑) or, in XMLTV, in brackets
-("[字]"); lindvb.progfeatures takes them out of the title. Subtitles, sound,
+("[字]"); lindvb.descriptors takes them out of the title. Subtitles, sound,
 audio description, repeat, new and final from any other guide (XMLTV,
 DVB-I, the EIT) give the same marks."""
 
@@ -17,9 +17,9 @@ import time
 
 from gi.repository import Pango
 
-from .. import progfeatures as pf
-from ..i18n import N_, _
-from .guidebook import INK, RED, Hit, Item, Page, _esc, _flow, _put_symbols, _Text
+from ..descriptors import features, styles
+from ..i18n import _
+from .guidebook import INK, RED, Hit, Item, Page, _esc, _flow, _put_symbols, _Text, mark_block
 
 FAMILY = ("Noto Sans CJK JP, Noto Sans JP, Source Han Sans JP, IPAGothic, TakaoGothic, "
           "VL Gothic, Roboto Condensed, Sans")
@@ -33,40 +33,15 @@ PX_PER_MIN = 2.7
 LONG = 90 * 60                      # a long programme: bigger title, lighter paper
 EVENING = 17                        # where a page of another day opens
 
-# the marks a Japanese page prints, in its order, by feature and by flag
-_FEATURE_MARKS = ((pf.SUBTITLES, "字"), (pf.ORIGINAL, "二"), (pf.DESCRIPTION, "解"),
-                  (pf.SIGN, "手"), (pf.STEREO, "S"), (pf.SURROUND, "5.1"))
-_FLAG_MARKS = (("repeat", "再"), ("new", "新"), ("final", "終"), ("live", "生"))
-ORDER = "字二双解手S5.1デ多再新初終生"
-INVERTED = {"新", "初", "終"}
-LEGEND = (("字", N_("Subtitles")), ("二", N_("Bilingual")), ("解", N_("Audio description")),
-          ("手", N_("Sign language")), ("S", N_("Stereo")), ("デ", N_("Data broadcast")),
-          ("再", N_("Repeat broadcast")), ("新", N_("New programme")), ("終", N_("Final episode")))
-
-
 def jp_marks(ev):
-    """The marks of a programme in their order: ["字", "二", "新"]."""
-    feats = set(pf.event_features(ev))
-    flags = pf.event_flags(ev)
-    found = [m for f, m in _FEATURE_MARKS if f in feats]
-    found += [m for f, m in _FLAG_MARKS if f in flags]
-    _title, in_title = pf.title_marks(ev.title)
-    found += in_title
-    if "5.1" in found and "S" in found:
-        found.remove("S")
-    found = list(dict.fromkeys(found))
-    return sorted(found, key=lambda m: ORDER.find(m) if m in ORDER else len(ORDER))
+    """The marks of a programme in their order (lindvb.descriptors.styles,
+    the Japanese style): [Mark]."""
+    return styles.marks("jpn", ev, "JPN")
 
 
 def _mark_blocks(tx, marks, size):
-    s = tx.s
-    out = []
-    h = size * 1.28 * s
-    for m in marks:
-        lay = tx.layout(m, size * (0.82 if len(m) == 1 else 0.66), Pango.Weight.BOLD)
-        w = max(h, tx.size(lay)[0] + 4 * s)
-        out.append(("invmark" if m in INVERTED else "boxmark", w, h, lay))
-    return out
+    return [mark_block(tx, m, size, k=0.82 if len(m.text) == 1 else 0.66, pad=4, square=True)
+            for m in marks]
 
 
 def layout_page(pctx, width, channels, day_start, per_page=5, now=None, selected=None,
@@ -144,9 +119,9 @@ def layout_page(pctx, width, channels, day_start, per_page=5, now=None, selected
     y += head_h + body_h + 7 * s
     # what the marks mean
     legend = []
-    for mark, text in LEGEND:
-        legend += _mark_blocks(tx, [mark], 11)
-        lay = tx.layout(_(text), 11.5)
+    for mk in styles.legend("jpn"):
+        legend += _mark_blocks(tx, [mk], 11)
+        lay = tx.layout(_(mk.legend), 11.5)
         tw, th = tx.size(lay)
         legend.append(("textmark", tw + 12 * s, th, lay))
     placed, y = _flow(legend, m, y, width - 2 * m, 3 * s, right=False)
@@ -200,7 +175,7 @@ def _block(page, tx, x, w, ev, c, ds, de, ty, selected):
     text_x = x + 24 * s
     text_w = w - 28 * s
     avail = h - 3 * s
-    title_text = pf.title_marks(ev.title)[0] or ev.title
+    title_text = features.title_marks(ev.title)[0] or ev.title
     title = tx.layout(_esc(title_text), 16.5 if long else 13.5, Pango.Weight.HEAVY,
                       width=text_w, markup=True, height=max(1, avail))
     tw, th = tx.size(title)

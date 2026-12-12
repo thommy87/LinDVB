@@ -467,7 +467,7 @@ class Capture(GObject.Object):
         self._eit_pending = False
         if self._atsc is None:
             self.eit = EITCollector(self._on_eit_events, self.epg_language,
-                                    isdb=channel.delsys.startswith("isdb"))
+                                    delivery.info(channel.delsys).descriptors or "dvb")
             self._probe(parse.get_static_pad("src"), self._eit_probe)
 
         # HbbTV: watch the PMT for the AIT and the AIT for applications

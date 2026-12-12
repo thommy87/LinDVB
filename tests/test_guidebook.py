@@ -10,7 +10,7 @@ import types
 import pytest
 
 from lindvb import contentguide as cg
-from lindvb import progfeatures as pf
+from lindvb.descriptors import features as pf
 from lindvb.epg import Event, read_xmltv, write_xmltv
 from lindvb.epgsources import _apply_items, _extended_items
 

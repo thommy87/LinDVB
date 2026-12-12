@@ -5016,31 +5016,31 @@ msgstr "Données de programme XDS : {size}"
 msgid "only padding, no captions"
 msgstr "seulement du remplissage, pas de sous-titres"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr "Mono"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr "Stéréo"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr "Son surround 5.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr "Son surround 7.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr "Langue originale"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr "Dialogues clairs"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 msgstr "Langue des signes"
 
@@ -6174,12 +6174,6 @@ msgstr "Première partie de soirée"
 
 msgid "Late Night"
 msgstr "Nuit"
-
-msgid "NEW"
-msgstr "NOUVEAU"
-
-msgid "(Live)"
-msgstr "(en direct)"
 
 msgid "(cont’d)"
 msgstr "(suite)"

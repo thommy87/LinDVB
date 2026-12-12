@@ -10,7 +10,7 @@ _rating_provider = None
 
 
 def rating_label(text, colour="", css=()):
-    """A label for an age rating (lindvb.symbolstyles.rating_badge): the
+    """A label for an age rating (lindvb.descriptors.ratings.rating_badge): the
     text, on its colour where the country gives one (Brazil's ClassInd)."""
     global _rating_provider
     classes = list(css) + ["lv-rating"]
@@ -30,6 +30,27 @@ def rating_label(text, colour="", css=()):
                 _rating_provider.load_from_data(rules.encode())
         classes += ["lv-rating-coloured", name]
     return Gtk.Label(label=text, halign=Gtk.Align.START, css_classes=classes)
+
+
+def mark_label(mark, css=()):
+    """A label for a programme mark (lindvb.descriptors.styles.Mark), drawn
+    in its shape: a frame, a rounded frame, a disc, white on black or plain
+    italic text."""
+    return Gtk.Label(label=mark.text, valign=Gtk.Align.CENTER,
+                     css_classes=list(css) + ["lv-mark", "lv-mark-" + mark.shape])
+
+
+def feature_sign(style, feature, css=(), pixel_size=16):
+    """The sign of a programme feature: the mark of *style* (S, AD, 字 ...),
+    else LinDVB's symbol, else None (the feature has neither)."""
+    from ..descriptors import features, styles
+    m = styles.mark(style, feature)
+    if m is not None:
+        return mark_label(m, css)
+    if feature in features.ICONS:
+        return Gtk.Image(icon_name=features.ICONS[feature], pixel_size=pixel_size,
+                         css_classes=list(css))
+    return None
 
 
 class Row(GObject.Object):
