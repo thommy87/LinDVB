@@ -139,3 +139,85 @@ def test_magazine_switches_its_style(style):
         assert win.selected_event[1].title.startswith("Harbor Patrol")
     finally:
         win.destroy()
+
+
+def test_us_cells_keep_their_text_inside():
+    day0 = gb.day_bounds(at(12))[0]
+    c = _ch(0)
+    evs = [Event(at(18), 3420, "Sportschau", "Fußball-Bundesliga"),
+           Event(at(18, 57), 180, "Lotto am Samstag", "Gewinnzahlen der 50. Ausspielung"),
+           Event(at(19), 900, "Tagesschau", categories=["News/Current affairs"]),
+           Event(at(19, 10), 3600, "Überlappend"),                 # overlaps in the guide
+           Event(at(20), 3600, "BR24", categories=["Social/Political/Economics"])]
+    page = us.layout_page(gb.text_context(), 1400, [(c, evs)], day0, 8, now=at(10))
+    texts = [i for i in page.items if i.kind == "text" and i.w > 0]
+    assert texts and all(i.h > 0 for i in texts)                 # clipped to their cell
+    shown = [i.data.get_text() for i in texts]
+    assert not any("Lotto" in t for t in shown)                   # 3 minutes: no room
+    assert not any("Social/Political" in t for t in shown)        # no EIT genre class
+    cells = {h.event.title: h for h in page.hits if h.event in evs}
+    assert cells["Tagesschau"].x + cells["Tagesschau"].w <= cells["Überlappend"].x + 0.01
+    assert "Lotto am Samstag" in cells                            # still opens on a click
+
+
+def test_texture_becomes_a_surface():
+    gi.require_version("Gdk", "4.0")
+    from gi.repository import Gdk, GdkPixbuf
+    pb = GdkPixbuf.Pixbuf.new(GdkPixbuf.Colorspace.RGB, True, 8, 8, 4)
+    pb.fill(0xFF0000FF)
+    tex = Gdk.Texture.new_for_pixbuf(pb)
+    surf = gb.texture_surface(tex)
+    assert surf.get_width() == 8 and bytes(surf.get_data()[:4]) == b"\x00\x00\xff\xff"
+
+
+def test_details_line_is_not_repeated():
+    ev = Event(0, 60, "Der wunderbare Wiplala", "Spielfilm Niederlande 2014",
+               genre="Movie/Drama", categories=["Movie/Drama", "Spielfilm"])
+    assert gb._detail_markup(ev, True) == "Spielfilm Niederlande 2014"
+    ev = Event(0, 60, "X", "Teil 2", genre="Movie/Drama", categories=["Movie/Drama", "Thriller"],
+               country="USA", year=1995)
+    assert gb._detail_markup(ev, True) == "Teil 2 · Thriller, USA 1995"
+
+
+def test_the_guide_keeps_what_ran_today(tmp_path, monkeypatch):
+    from lindvb import epg
+    now = at(18)
+    monkeypatch.setattr(epg.time, "time", lambda: now)
+    assert epg.day_start(now) == at(5)
+    assert epg.day_start(at(3)) == at(5) - 86400
+    path = tmp_path / "epg.json"
+    monkeypatch.setattr(epg.EPGStore, "path", path)
+    store = epg.EPGStore()
+    store.add_many("k", [Event(at(4), 1800, "Gestern"), Event(at(6), 1800, "Morgens"),
+                         Event(at(20), 1800, "Abends")], "eit")
+    store._write(store._snapshot())
+    again = epg.EPGStore()
+    again.load()
+    assert [e.title for e in again.for_key("k", at(5))] == ["Morgens", "Abends"]
+
+
+def test_magazine_tab_makes_the_window_bigger():
+    gi.require_version("Gtk", "4.0")
+    gi.require_version("Gst", "1.0")
+    from gi.repository import GLib, Gtk
+    if not Gtk.init_check():
+        pytest.skip("no display")
+    from windowsmoke import headless_app
+    from lindvb.ui.epg import MAGAZINE_SIZE_KEY, EPGWindow
+    app = headless_app()
+    app.reminders = types.SimpleNamespace(has=lambda *a: False)
+    app.settings.pop(MAGAZINE_SIZE_KEY, None)
+    win = EPGWindow(app, None)
+    try:
+        win.present()
+        ctx = GLib.MainContext.default()
+        for _i in range(20):
+            ctx.iteration(False)
+        normal = win.get_default_size()
+        win.nb.set_current_page(win.magazine_page)
+        big = win.get_default_size()
+        assert big[0] > normal[0] and big[1] > normal[1]
+        win.nb.set_current_page(0)
+        assert tuple(win.get_default_size()) == tuple(normal)
+    finally:
+        win.destroy()

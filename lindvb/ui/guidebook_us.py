@@ -19,6 +19,7 @@ import time
 from gi.repository import Pango
 
 from ..descriptors import features, styles
+from ..epg import GENRES
 from ..i18n import N_, _
 from .guidebook import (
     FAMILY, INK, RED, Hit, Item, Page, _esc, _flow, _put_symbols, _Text, display_title,
@@ -103,14 +104,17 @@ def us_marks(tx, ev, size):
     return [mark_block(tx, m, size) for m in styles.marks("usa", ev, "USA")]
 
 
-def _cell_markup(ev, cont):
+def _cell_markup(ev, cont, title_only=False):
     kind = plaque(ev)
     title = display_title(ev)
     if kind == "SPORT":
         title = title.upper()
     head = f"<b>{_esc(title)}</b>"
     if kind == "MOVIE":
-        head = f"<b><i>{_esc(_('MOVIE'))}: {_esc(title)}</i></b>"
+        head = f"<b><i>{_esc(title)}</i></b>" if title_only else \
+            f"<b><i>{_esc(_('MOVIE'))}: {_esc(title)}</i></b>"
+    if title_only:
+        return head
     if cont:
         head += f" <b>{_esc(_('(cont’d)'))}</b>"
     small = []
@@ -125,9 +129,13 @@ def _cell_markup(ev, cont):
             small.append(", ".join(actors) + ".")
     elif ev.subtitle:
         small.append(ev.subtitle)
-    elif getattr(ev, "categories", None) and \
-            ev.categories[0].casefold() not in ("sports", "sport", "news", "movie", "movies"):
-        small.append(ev.categories[0])
+    else:
+        # a genre of its own, not the guide's genre class (the EIT's
+        # "Social/Political/Economics") nor what the cell shows anyway
+        cats = [c for c in (getattr(ev, "categories", None) or []) if c not in GENRES.values()
+                and c.casefold() not in ("sports", "sport", "news", "movie", "movies")]
+        if cats:
+            small.append(cats[0])
     if getattr(ev, "episode", "") and kind != "MOVIE":
         small.append(ev.episode)
     if small:
@@ -208,17 +216,27 @@ def _row(page, tx, gx, y, gw, chan_w, col_w, w0, w1, i, c, evs, selected, pick, 
     s = tx.s
     it = page.items
     cells = []
-    for ev in evs:
-        if ev.end <= w0 or ev.start >= w1:
-            continue
+    shown = sorted((e for e in evs if e.end > w0 and e.start < w1), key=lambda e: e.start)
+    for k, ev in enumerate(shown):
         a, b = max(ev.start, w0), min(ev.end, w1)
+        if k + 1 < len(shown):
+            b = min(b, max(a, shown[k + 1].start))   # guides that overlap: up to the next
+        if b <= a:
+            continue
         cx = gx + chan_w + (a - w0) / 1800 * col_w
-        cw = max(6 * s, (b - a) / 1800 * col_w)
+        cw = max(2 * s, (b - a) / 1800 * col_w)
         inner = cw - 12 * s
-        lay = tx.layout(_cell_markup(ev, ev.start < w0), 14, width=max(10, inner), markup=True)
+        if inner < 22 * s:
+            # a few minutes only: no room for text (the click still opens it)
+            cells.append((ev, cx, cw, None, [], 0))
+            continue
+        narrow = inner < 64 * s
+        markup = _cell_markup(ev, ev.start < w0, title_only=narrow)
+        lay = tx.layout(markup, 12.5 if narrow else 14, width=inner, markup=True,
+                        lines=3 if narrow else 5)
         lw, lh = tx.size(lay)
-        marks = us_marks(tx, ev, 11)
-        placed, mb = _flow(marks, 0, lh + 2 * s, max(10, inner), 2 * s, right=False) \
+        marks = [] if narrow else us_marks(tx, ev, 11)
+        placed, mb = _flow(marks, 0, lh + 2 * s, inner, 2 * s, right=False) \
             if marks else ([], lh)
         cells.append((ev, cx, cw, lay, placed, mb + 8 * s))
     row_h = max([58 * s] + [c_[5] for c_ in cells])
@@ -262,8 +280,11 @@ def _row(page, tx, gx, y, gw, chan_w, col_w, w0, w1, i, c, evs, selected, pick, 
         if is_pick:
             it.append(Item("frame", cx + 1, y + 1, cw - 1, row_h - 1, data=3 * s, colour=RED))
         it.append(Item("rect", cx, y, 1, row_h, colour=INK))
-        it.append(Item("text", cx + 6 * s, y + 5 * s, data=lay))
-        _put_symbols(page, [(cx + 6 * s + px, y + 5 * s + py, b) for px, py, b in placed])
+        if lay is not None:
+            # kept inside its cell, whatever the guide's texts are like
+            it.append(Item("text", cx + 6 * s, y + 5 * s, cw - 9 * s, row_h - 7 * s, data=lay))
+            _put_symbols(page, [(cx + 6 * s + px, y + 5 * s + py, b) for px, py, b in placed
+                                if px + b[1] <= cw - 9 * s])
         page.hits.append(Hit(cx, y, cw, row_h, c, ev))
     return y + row_h
 

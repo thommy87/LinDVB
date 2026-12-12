@@ -43,6 +43,9 @@ WIDTHS_KEY = "epg_column_widths"
 PANE_KEY = "epg_details_divider"
 
 
+MAGAZINE_SIZE_KEY = "epg_magazine_window"
+
+
 class EPGWindow(Gtk.Window):
     def __init__(self, app, parent, channel=None):
         super().__init__(title=_("Programme Guide"), transient_for=parent,
@@ -56,6 +59,8 @@ class EPGWindow(Gtk.Window):
         focus = channel or getattr(app.window, "current", None)
         self.focus_key = focus.key if focus else None
         self._initial = True
+        self._normal_size = None        # the size before the magazine made it bigger
+        self._big_size = None
 
         saved = app.settings.get(WIDTHS_KEY)
         self._saved_widths = saved if isinstance(saved, dict) else {}
@@ -146,6 +151,7 @@ class EPGWindow(Gtk.Window):
         """Show the channel focused on "Now / Next" on "Per Channel" too; the
         magazine shows its details only once a programme is clicked."""
         on_magazine = num == getattr(self, "magazine_page", -1)
+        self._magazine_size(on_magazine)
         self.close_details.set_visible(on_magazine)
         self.lower.set_visible(not on_magazine or self.magazine.selected is not None)
         if num != 1:
@@ -159,6 +165,48 @@ class EPGWindow(Gtk.Window):
             self.ch_dd.set_selected(idx)
         else:
             self._select(selected(self.ch_sel))
+
+    def _magazine_size(self, on_magazine):
+        """The magazine opens the window to a bigger frame (a page of a
+        printed magazine needs room); the other tabs go back to the size the
+        window had. The magazine's own size is kept once the user changes it."""
+        if self.is_maximized() or self.is_fullscreen():
+            return
+        w, h = self.get_width() or self.get_default_size()[0], \
+            self.get_height() or self.get_default_size()[1]
+        if on_magazine and self._normal_size is None:
+            self._normal_size = (w, h)
+            self.set_default_size(*self._magazine_frame())
+        elif not on_magazine and self._normal_size is not None:
+            if (w, h) not in (tuple(self._big_size or ()), self._normal_size):
+                # the user gave the magazine a size of its own
+                self.app.settings[MAGAZINE_SIZE_KEY] = [w, h]
+                try:
+                    self.app.settings.save()
+                except (OSError, AttributeError):
+                    pass
+            self.set_default_size(*self._normal_size)
+            self._normal_size = None
+
+    def _magazine_frame(self):
+        """The magazine's size: the one the user left it at, else most of
+        the screen (at most 1600 x 1050)."""
+        saved = self.app.settings.get(MAGAZINE_SIZE_KEY)
+        area = None
+        try:
+            surface = self.get_surface()
+            mon = self.get_display().get_monitor_at_surface(surface) if surface else None
+            area = mon.get_geometry() if mon is not None else None
+        except (AttributeError, TypeError):
+            area = None
+        max_w, max_h = (int(area.width * 0.94), int(area.height * 0.9)) if area else (1600, 1050)
+        if isinstance(saved, (list, tuple)) and len(saved) == 2:
+            size = (min(int(saved[0]), max_w), min(int(saved[1]), max_h))
+        else:
+            size = (min(1600, max_w), min(1050, max_h))
+        size = (max(size[0], self.get_width()), max(size[1], self.get_height()))
+        self._big_size = size
+        return size
 
     # -- details --------------------------------------------------------------
     def _actions(self):

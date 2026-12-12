@@ -29,6 +29,22 @@ GENRES = {
 }
 
 
+# a broadcast day runs from 5.00 to 5.00; the guide keeps what has already
+# run today (the programme magazine shows the whole day)
+DAY_START_HOUR = 5
+
+
+def day_start(t=None):
+    """Start (5.00 local time) of the broadcast day *t* falls in."""
+    t = time.time() if t is None else t
+    lt = time.localtime(t)
+    start = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, DAY_START_HOUR, 0, 0, 0, 0, -1))
+    if t < start:
+        lt = time.localtime(start - 12 * 3600)
+        start = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, DAY_START_HOUR, 0, 0, 0, 0, -1))
+    return int(start)
+
+
 @dataclass
 class Event:
     start: int            # unix time
@@ -120,7 +136,7 @@ class EPGStore:
                 pass
         try:
             data = json.loads(self.path.read_text())
-            now = time.time()
+            keep = day_start()
             if isinstance(data, dict) and data.get("version") == 2:
                 items = [(k, src, evs) for k, by_src in data["events"].items()
                          for src, evs in by_src.items()]
@@ -129,7 +145,7 @@ class EPGStore:
             for key, src, evs in items:
                 # guides cached before clean_text() existed may hold markup
                 bucket = {e["start"]: clean_event(Event(**e)) if src == "xmltv" else Event(**e)
-                          for e in evs if e["start"] + e["duration"] > now}
+                          for e in evs if e["start"] + e["duration"] > keep}
                 if bucket:
                     self.events.setdefault(key, {})[src] = bucket
         except (OSError, ValueError, TypeError, KeyError, AttributeError):
@@ -186,7 +202,7 @@ class EPGStore:
 
     def _write(self, snap, gentle=False):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        now = time.time()
+        keep = day_start()
         by_key = {}
         for k, src, evs in snap:
             by_key.setdefault(k, []).append((src, evs))
@@ -196,7 +212,7 @@ class EPGStore:
                 f.write('{"version": 2, "events": {')
                 first = True
                 for n, (k, items) in enumerate(by_key.items()):
-                    data = {src: [dict(vars(e)) for e in evs if e.start + e.duration > now]
+                    data = {src: [dict(vars(e)) for e in evs if e.start + e.duration > keep]
                             for src, evs in items}
                     f.write(("" if first else ", ") + json.dumps(k) + ": " + json.dumps(data))
                     first = False

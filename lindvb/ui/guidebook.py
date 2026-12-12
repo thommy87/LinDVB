@@ -37,7 +37,7 @@ from gi.repository import Gdk, GdkPixbuf, GLib, Pango, PangoCairo  # noqa: E402
 
 from .. import fonts  # noqa: E402
 from ..descriptors import features, styles  # noqa: E402
-from ..epg import programme_details  # noqa: E402
+from ..epg import GENRES, DAY_START_HOUR, day_start, programme_details  # noqa: E402
 from ..i18n import N_, _  # noqa: E402
 
 FAMILY = "Roboto Condensed, Archivo Narrow, DejaVu Sans Condensed, Liberation Sans Narrow, Sans"
@@ -58,7 +58,6 @@ PASTELS = [
 ]
 
 # A broadcast day runs from 5 in the morning to 5 the next morning.
-DAY_START_HOUR = 5
 PRIME_TIME = (20, 15)
 # the main programme: one starting this close to 20.15, else the one on air then
 PRIME_WINDOW = 30 * 60
@@ -182,9 +181,13 @@ def credit_text(ev, actors=3):
 
 def origin_text(ev):
     """"Thriller, USA 1995" (genre, country, year as the guide gives them)."""
-    genre, country, year, _used = programme_details(ev)
-    cats = list(getattr(ev, "categories", None) or [])
-    if cats and (not genre or genre == (ev.genre or "").split("/")[0].strip()):
+    genre, country, year, used = programme_details(ev)
+    if used:
+        return ""                       # the subtitle is that line already
+    cats = [c for c in (getattr(ev, "categories", None) or []) if c not in GENRES.values()]
+    if genre and (genre in GENRES.values() or genre == (ev.genre or "").split("/")[0].strip()):
+        genre = ""                      # the guide's genre class: the plaque says it
+    if cats and not genre:
         genre = cats[-1] if len(cats) > 1 else cats[0]
     head = " ".join(x for x in (country, str(year) if year else "") if x)
     if not head:
@@ -213,14 +216,10 @@ def code(ev):
 
 def day_bounds(t):
     """(start, end) of the broadcast day *t* falls in (5.00 to 5.00)."""
-    lt = time.localtime(t)
-    start = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, DAY_START_HOUR, 0, 0, 0, 0, -1))
-    if t < start:
-        lt = time.localtime(start - 12 * 3600)
-        start = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, DAY_START_HOUR, 0, 0, 0, 0, -1))
+    start = day_start(t)
     nxt = time.localtime(start + 30 * 3600)
     end = time.mktime((nxt.tm_year, nxt.tm_mon, nxt.tm_mday, DAY_START_HOUR, 0, 0, 0, 0, -1))
-    return int(start), int(end)
+    return start, int(end)
 
 
 def day_events(events, start, end):
@@ -779,9 +778,15 @@ def draw_page(cr, page, clip=None, logo_surface=None, image_surface=None, scale=
             cr.rectangle(x, y, w, h)
             cr.fill()
         elif item.kind == "text":
+            if w > 0 and h > 0:             # kept inside its box
+                cr.save()
+                cr.rectangle(x, y, w, h)
+                cr.clip()
             _rgba(cr, item.colour)
             cr.move_to(x, y)
             PangoCairo.show_layout(cr, item.data)
+            if w > 0 and h > 0:
+                cr.restore()
         elif item.kind == "timebox":
             # the framed time of the main programme: centred, slightly rounded
             cr.set_source_rgb(1, 1, 1)
@@ -932,14 +937,16 @@ def draw_page(cr, page, clip=None, logo_surface=None, image_surface=None, scale=
 
 
 def texture_surface(texture):
-    """A Gdk.Texture as a cairo surface (premultiplied BGRA = cairo ARGB32)."""
+    """A Gdk.Texture as a cairo surface (through PNG: PyGObject's
+    Texture.download() fills a copy of the buffer, not the buffer given)."""
     if texture is None:
         return None
-    w, h = texture.get_width(), texture.get_height()
-    stride = cairo.ImageSurface.format_stride_for_width(cairo.FORMAT_ARGB32, w)
-    data = bytearray(stride * h)
-    texture.download(data, stride)
-    return cairo.ImageSurface.create_for_data(data, cairo.FORMAT_ARGB32, w, h, stride)
+    import io
+    try:
+        data = texture.save_to_png_bytes().get_data()
+        return cairo.ImageSurface.create_from_png(io.BytesIO(bytes(data)))
+    except (GLib.Error, cairo.Error, MemoryError, AttributeError):
+        return None
 
 
 def pixbuf_surface(pb):
