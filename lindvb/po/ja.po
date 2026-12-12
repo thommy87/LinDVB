@@ -5336,31 +5336,31 @@ msgstr "XDS 番組データ: {size}"
 msgid "only padding, no captions"
 msgstr "パディングのみ、字幕なし"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr "モノラル"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr "ステレオ"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr "サラウンド 5.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr "サラウンド 7.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr "オリジナル言語"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr "聞き取りやすい音声"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 msgstr "手話"
 
@@ -6359,3 +6359,189 @@ msgstr "Widevine で保護されたストリーム用: ライセンスサーバ�
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "Google からダウンロード"
+
+msgid "Automatic (region of the system)"
+msgstr "自動（システムの地域）"
+
+msgid "LinDVB symbols"
+msgstr "LinDVB の記号"
+
+msgid "United Kingdom and Ireland"
+msgstr "イギリス・アイルランド"
+
+msgid "USA"
+msgstr "アメリカ"
+
+msgid "Japan (ARIB)"
+msgstr "日本（ARIB）"
+
+msgid "Programme symbols"
+msgstr "番組の記号"
+
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "番組表と番組情報で字幕、手話、解説放送、原語音声をどう示すか：LinDVB の記号か、各国の番組表の書き方（イギリスは S・SL・AD、スペインは「Dual」、日本は 字 と 解）。年齢制限は常に放送局の国に従います。"
+
+msgid "Programme Magazine"
+msgstr "テレビ番組誌"
+
+msgid "Channels on a page"
+msgstr "1ページのチャンネル数"
+
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} / {n}"
+
+msgid "Hide the details"
+msgstr "詳細を隠す"
+
+msgid "MOVIE"
+msgstr "映画"
+
+msgid "SERIES"
+msgstr "ドラマ"
+
+msgid "SPORT"
+msgstr "スポーツ"
+
+msgid "KIDS"
+msgstr "キッズ"
+
+msgid "DOCU"
+msgstr "ドキュメンタリー"
+
+msgid "MUSIC"
+msgstr "音楽"
+
+msgid "SHOW"
+msgstr "バラエティ"
+
+msgid "NEWS"
+msgstr "ニュース"
+
+msgid "(from {age})"
+msgstr "({age}歳以上)"
+
+msgid "with {names} and others"
+msgstr "出演：{names} ほか"
+
+msgid "with {names}"
+msgstr "出演：{names}"
+
+msgid "Presented by {names}"
+msgstr "司会：{names}"
+
+msgid "Director: {names}"
+msgstr "監督：{names}"
+
+msgid "(rpt.)"
+msgstr "(再)"
+
+msgid "{n} min."
+msgstr "{n}分"
+
+msgid "Repeat broadcast"
+msgstr "再放送"
+
+msgid "Premiere"
+msgstr "初回放送"
+
+msgid "Director"
+msgstr "監督"
+
+msgid "Writer"
+msgstr "脚本"
+
+msgid "Presenter"
+msgstr "司会"
+
+msgid "Commentator"
+msgstr "解説"
+
+msgid "Cast"
+msgstr "出演"
+
+msgid "Guests"
+msgstr "ゲスト"
+
+msgid "Music"
+msgstr "音楽"
+
+msgid "Producer"
+msgstr "製作"
+
+msgid "Europe"
+msgstr "ヨーロッパ"
+
+msgid "US"
+msgstr "米国"
+
+msgid "Japan"
+msgstr "日本"
+
+msgid "Style of the magazine"
+msgstr "番組表のスタイル"
+
+msgid "Part of the day"
+msgstr "時間帯"
+
+msgid "Morning"
+msgstr "朝"
+
+msgid "Afternoon"
+msgstr "昼"
+
+msgid "Prime Time"
+msgstr "ゴールデンタイム"
+
+msgid "Late Night"
+msgstr "深夜"
+
+msgid "(cont’d)"
+msgstr "（続き）"
+
+msgid "All times local · Subject to change"
+msgstr "時刻は現地時間・番組は変更になる場合があります"
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "斜線：映画・赤枠：今夜のおすすめ"
+
+msgid "{n} hrs"
+msgstr "{n}時間"
+
+msgid "1 hr"
+msgstr "1時間"
+
+msgid "Tonight's Pick"
+msgstr "今夜のおすすめ"
+
+msgid "Movies Tonight"
+msgstr "今夜の映画"
+
+msgid "Closed captioned"
+msgstr "字幕放送"
+
+msgid "Parental rating"
+msgstr "年齢制限"
+
+msgid "New episode"
+msgstr "新エピソード"
+
+msgid "{month}/{day}"
+msgstr "{month}月{day}日"
+
+msgid "TV listings"
+msgstr "テレビ番組表"
+
+msgid "Programmes are subject to change"
+msgstr "番組は変更になる場合があります"
+
+msgid "Bilingual"
+msgstr "二か国語"
+
+msgid "Data broadcast"
+msgstr "データ放送"
+
+msgid "New programme"
+msgstr "新番組"
+
+msgid "Final episode"
+msgstr "最終回"

@@ -6669,31 +6669,31 @@ msgstr ""
 msgid "The WebVTT subtitles of an HLS channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr ""
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 
 #: lindvb/ui/window.py
@@ -7517,4 +7517,196 @@ msgstr ""
 
 #: lindvb/widevine.py
 msgid "downloaded from Google"
+msgstr ""
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr ""
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr ""
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr ""
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr ""
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr ""
+
+#: lindvb/descriptors/styles.py
+msgid "Programme symbols"
+msgstr ""
+
+#: lindvb/descriptors/styles.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+
+msgid "Programme Magazine"
+msgstr ""
+
+msgid "Channels on a page"
+msgstr ""
+
+msgid "{first}–{last} of {n}"
+msgstr ""
+
+msgid "Hide the details"
+msgstr ""
+
+msgid "MOVIE"
+msgstr ""
+
+msgid "SERIES"
+msgstr ""
+
+msgid "SPORT"
+msgstr ""
+
+msgid "KIDS"
+msgstr ""
+
+msgid "DOCU"
+msgstr ""
+
+msgid "MUSIC"
+msgstr ""
+
+msgid "SHOW"
+msgstr ""
+
+msgid "NEWS"
+msgstr ""
+
+msgid "(from {age})"
+msgstr ""
+
+msgid "with {names} and others"
+msgstr ""
+
+msgid "with {names}"
+msgstr ""
+
+msgid "Presented by {names}"
+msgstr ""
+
+msgid "Director: {names}"
+msgstr ""
+
+msgid "(rpt.)"
+msgstr ""
+
+msgid "{n} min."
+msgstr ""
+
+msgid "Repeat broadcast"
+msgstr ""
+
+msgid "Premiere"
+msgstr ""
+
+msgid "Director"
+msgstr ""
+
+msgid "Writer"
+msgstr ""
+
+msgid "Presenter"
+msgstr ""
+
+msgid "Commentator"
+msgstr ""
+
+msgid "Cast"
+msgstr ""
+
+msgid "Guests"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Producer"
+msgstr ""
+
+msgid "Europe"
+msgstr ""
+
+msgid "US"
+msgstr ""
+
+msgid "Japan"
+msgstr ""
+
+msgid "Style of the magazine"
+msgstr ""
+
+msgid "Part of the day"
+msgstr ""
+
+msgid "Morning"
+msgstr ""
+
+msgid "Afternoon"
+msgstr ""
+
+msgid "Prime Time"
+msgstr ""
+
+msgid "Late Night"
+msgstr ""
+
+msgid "(cont’d)"
+msgstr ""
+
+msgid "All times local · Subject to change"
+msgstr ""
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr ""
+
+msgid "{n} hrs"
+msgstr ""
+
+msgid "1 hr"
+msgstr ""
+
+msgid "Tonight's Pick"
+msgstr ""
+
+msgid "Movies Tonight"
+msgstr ""
+
+msgid "Closed captioned"
+msgstr ""
+
+msgid "Parental rating"
+msgstr ""
+
+msgid "New episode"
+msgstr ""
+
+msgid "{month}/{day}"
+msgstr ""
+
+msgid "TV listings"
+msgstr ""
+
+msgid "Programmes are subject to change"
+msgstr ""
+
+msgid "Bilingual"
+msgstr ""
+
+msgid "Data broadcast"
+msgstr ""
+
+msgid "New programme"
+msgstr ""
+
+msgid "Final episode"
 msgstr ""

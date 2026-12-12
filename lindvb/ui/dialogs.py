@@ -189,6 +189,16 @@ class PrefsWindow(Gtk.Window):
             [_("Like the colour scheme"), _("Light"), _("Dark")],
             OSD_SCHEMES.index(osd_theme) if osd_theme in OSD_SCHEMES else 0),
             _("The programme info and the channel number over the picture."))
+        from ..descriptors import styles as symbolstyles
+        style = s.get("symbol_style", symbolstyles.AUTO)
+        self._style_codes = list(symbolstyles.codes())
+        self._style_drop = _row(g, _("Programme symbols"), dropdown(
+            [_(symbolstyles.name(c)) for c in self._style_codes],
+            self._style_codes.index(style) if style in self._style_codes else 0),
+            _("How the guide and the programme info mark subtitles, sign language, audio "
+              "description and the original sound: with LinDVB's symbols or the way listings "
+              "of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 "
+              "in Japan). Age ratings always follow the broadcaster's country."))
         for drop in (self._theme_drop, self._osd_theme_drop):
             drop.connect("notify::selected", lambda *_: apply_theme(self._theme_settings()))
         mode = s.get("accent_mode", "default")
@@ -1674,6 +1684,7 @@ class PrefsWindow(Gtk.Window):
         s["timeshift_store"] = self._ts_modes[self._ts_mode_drop.get_selected()]
         s["ca_provider"] = self._ca_names[self._ca_drop.get_selected()]
         s["language"] = self._lang_codes[self._lang_drop.get_selected()]
+        s["symbol_style"] = self._style_codes[self._style_drop.get_selected()]
         video_before = (s.get("video_decoder", "auto"), bool(s.get("deinterlace")))
         audio_before = (list(s.get("audio_passthrough") or []),
                         s.get("audio_passthrough_device", ""))

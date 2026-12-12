@@ -29,7 +29,8 @@ import unicodedata
 import zlib
 
 from .epg import GENRES, Event
-from .progfeatures import component_features, ordered
+from .descriptors import arib, dvb
+from .descriptors.features import ordered
 
 # -- provider list -----------------------------------------------------------
 
@@ -327,8 +328,13 @@ def mjd_utc(mjd, h=0, m=0, s=0, is_bcd=True):
     return (mjd - 40587) * 86400 + h * 3600 + m * 60 + s
 
 
-def parse_eit_raw(section, language=""):
+def parse_eit_raw(section, language="", descriptors="dvb"):
     """Parse a raw EIT section (bytes). Returns ("tsid:sid", [Event]) or None.
+
+    *descriptors*: the reader of the programme descriptors, by the delivery
+    system (lindvb.delivery, ``Delivery.descriptors``): "dvb" (EN 300 468)
+    or "arib" (ISDB: ARIB's component types, audio component 0xC4 and data
+    content 0xC7; lindvb.descriptors.arib).
 
     Used for EIT on non-standard PIDs (Freesat) that GStreamer does not parse.
     """
@@ -338,6 +344,7 @@ def parse_eit_raw(section, language=""):
         return None
     length = ((section[1] & 0x0F) << 8) | section[2]
     end = 3 + length - 4                          # without CRC
+    reader = arib.eit_features if descriptors == "arib" else dvb.eit_features
     if end > len(section) or length > 4093:
         return None
     sid = (section[3] << 8) | section[4]
@@ -353,7 +360,7 @@ def parse_eit_raw(section, language=""):
         dlen = ((section[pos + 10] & 0x0F) << 8) | section[pos + 11]
         dpos, dend = pos + 12, min(pos + 12 + dlen, end)
         pos = dend
-        shorts, extended, genre, bw, features = [], {}, "", False, set()
+        shorts, extended, genre, bw, features, items, ratings = [], {}, "", False, set(), {}, []
         while dpos + 2 <= dend:
             tag, ln = section[dpos], section[dpos + 1]
             body = section[dpos + 2:dpos + 2 + ln]
@@ -372,14 +379,15 @@ def parse_eit_raw(section, language=""):
                 tl = body[tpos] if len(body) > tpos else 0
                 extended.setdefault(lang, []).append(
                     (body[0] >> 4, dvb_text(body[tpos + 1:tpos + 1 + tl], strip=False)))
-            elif tag == 0x54 and body:
+                items.setdefault(lang, []).extend(_extended_items(body[5:min(tpos, len(body))]))
+            elif tag == dvb.CONTENT and body:
                 genre = GENRES.get(body[0] >> 4, "")
-                # content 0xB1: "black and white" (EN 300 468 table 29)
-                bw = bw or any(body[i] == 0xB1 for i in range(0, len(body), 2))
-            elif tag == 0x50 and len(body) >= 6:
-                # component: what sound, subtitles and picture the programme has
-                features |= component_features(body[0], body[0] >> 4, body[1],
-                                               body[3:6].decode("latin-1"), dvb_text(body[6:]))
+                bw = bw or dvb.black_and_white(body)
+            elif tag == dvb.PARENTAL_RATING:
+                ratings += [list(r) for r in dvb.parental_rating(body)]
+            else:
+                # what sound, subtitles and picture the programme has
+                features |= reader(tag, body)
         if not start or not shorts:
             continue
         title, sub = pick_language(shorts, language)
@@ -388,9 +396,61 @@ def parse_eit_raw(section, language=""):
         if len(sub) > 80 and not desc:
             sub, desc = "", sub
         if title:
-            events.append(Event(start, dur, title, sub, desc, genre, event_id, bw=bw,
-                                features=ordered(features)))
+            ev = Event(start, dur, title, sub, desc, genre, event_id, bw=bw,
+                       features=ordered(features), ratings=ratings)
+            _apply_items(ev, pick_language(list(items.items()), language) or [])
+            events.append(ev)
     return f"{tsid}:{sid}", events
+
+
+def _extended_items(data):
+    """[(description, text)] of the items of an extended event descriptor."""
+    out, i = [], 0
+    while i < len(data):
+        dl = data[i]
+        desc = dvb_text(data[i + 1:i + 1 + dl])
+        i += 1 + dl
+        if i >= len(data):
+            break
+        il = data[i]
+        out.append((desc, dvb_text(data[i + 1:i + 1 + il])))
+        i += 1 + il
+    return out
+
+
+# item descriptions of extended events (EN 300 468 6.2.15) as broadcasters
+# write them -> credit role, or year / country
+_ITEM_ROLES = [("director", ("regie", "director", "réalisat", "regia", "dirección")),
+               ("actor", ("darsteller", "schauspieler", "mitwirkende", "actor", "cast",
+                          "acteur", "interpreti", "reparto")),
+               ("presenter", ("moderation", "presenter", "host", "présentat", "conduce")),
+               ("writer", ("drehbuch", "buch", "writer", "autor", "author", "scénario")),
+               ("composer", ("musik", "music", "musique", "musica")),
+               ("guest", ("gäste", "gast", "guest"))]
+_ITEM_YEAR = ("jahr", "year", "année", "anno", "año")
+_ITEM_COUNTRY = ("land", "country", "pays", "paese", "país")
+
+
+def _apply_items(ev, items):
+    """Credits, year and country from the items of an extended event."""
+    for desc, text in items:
+        key = desc.casefold()
+        text = text.strip()
+        if not text:
+            continue
+        if any(w in key for w in _ITEM_YEAR):
+            m = re.search(r"(19|20)\d\d", text)
+            if m and not ev.year:
+                ev.year = int(m.group(0))
+            continue
+        if any(w in key for w in _ITEM_COUNTRY):
+            ev.country = ev.country or text
+            continue
+        role = next((r for r, words in _ITEM_ROLES if any(w in key for w in words)), "")
+        if role:
+            for name in re.split(r"\s*[,;]\s*|\s+und\s+|\s+and\s+", text):
+                if name:
+                    ev.credits.append([role, name, ""])
 
 
 # -- MediaHighway -------------------------------------------------------------------
@@ -658,10 +718,11 @@ class EITCollector:
     service_id)`` is called from the streaming thread.
     """
 
-    def __init__(self, on_events, language=""):
+    def __init__(self, on_events, language="", descriptors="dvb"):
         from .ca import SectionAssembler
         self.on_events = on_events
         self.language = language
+        self.descriptors = descriptors    # the reader (lindvb.delivery, Delivery.descriptors)
         self._asm = SectionAssembler()
         self._seen = set()
 
@@ -677,7 +738,7 @@ class EITCollector:
             self._seen.clear()
         self._seen.add(sig)
         try:
-            res = parse_eit_raw(section, self.language)
+            res = parse_eit_raw(section, self.language, self.descriptors)
         except (IndexError, ValueError, TypeError, OverflowError):
             return
         if res and res[1]:

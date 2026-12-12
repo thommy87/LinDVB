@@ -14,7 +14,7 @@ requires-python = ">=3.10"
 lindvb = "lindvb.app:main"
 
 [tool.setuptools]
-packages = ["lindvb", "lindvb.ui", "lindvb.addons"]
+packages = ["lindvb", "lindvb.ui", "lindvb.addons", "lindvb.descriptors"]
 
 [tool.setuptools.package-data]
 lindvb = ["icons/hicolor/*/actions/*.svg", "icons/hicolor/scalable/apps/*.svg", "scantables/*", "radiodns-servers.json", "stationapis.json", "hbbtv.js", "selfcheck.ts", "vendor/*", "po/*.po", "po/*.pot", "fonts/*"]

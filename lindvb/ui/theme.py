@@ -270,6 +270,21 @@ expander.lv-section > title:hover { background: alpha(@lv_line, 0.05); }
 .lv-section-body { margin: 2px 6px 10px 22px; }
 .lv-field-label { color: @lv_text_dim; }
 .lv-hint { color: @lv_text_dim; font-size: 0.85em; }
+/* a country's mark for a programme feature (S, AD, 字 ...) and age ratings
+   (lindvb.descriptors.styles): a short text in a box */
+.lv-mark { font-size: 0.8em; font-weight: 800; border: 1.5px solid currentColor; border-radius: 3px;
+           padding: 0 3px; }
+.lv-mark-round { border-radius: 7px; padding: 0 5px; }
+.lv-mark-disc { border-radius: 999px; padding: 0 4px; }
+.lv-mark-disc, .lv-mark-inverted { background: @lv_text; color: @lv_bg; border-color: @lv_text; }
+.lv-osd-icon.lv-mark-disc, .lv-osd-icon.lv-mark-inverted { background: @lv_osd_text; color: @lv_osd_bg;
+                                                         border-color: @lv_osd_text; }
+.lv-mark-text { border: none; font-weight: 400; font-style: italic; font-size: 0.9em; padding: 0; }
+/* as high as the symbols beside them: 18 px in the OSD, 16 px in the guide */
+.lv-osd-icon.lv-mark { font-size: 11px; min-height: 15px; }
+.epg-chip .lv-mark { font-size: 10px; min-height: 13px; }
+.lv-rating { font-weight: 800; }
+.lv-rating-coloured { color: white; border-radius: 4px; padding: 0 6px; }
 /* add channels: the channels of the frequency against the channel list */
 columnview.tune-result cell.tune-same { background-color: alpha(#b4b4b4, 0.30); }
 columnview.tune-result cell.tune-new { background-color: alpha(#2ec27e, 0.32); }

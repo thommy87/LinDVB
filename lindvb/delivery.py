@@ -17,6 +17,12 @@ checks spread over the code. A new standard is one entry more.
 * ``full_ts``: the whole transport stream is needed (ATSC: the PSIP guide's
   PIDs are only known from the MGT)
 * ``subtitles``: the subtitle kinds the standard carries
+* ``descriptors``: which reader the programme descriptors of its guide
+  get (lindvb.descriptors): "dvb" (EN 300 468, also DTMB), "arib" (ISDB,
+  ARIB STD-B10), "psip" (ATSC A/65); "" for none in the stream
+* ``symbols``: the symbol style (lindvb.descriptors.styles) when the
+  desktop's locale names no region: the country the standard is used in
+  ("" for LinDVB's own symbols)
 """
 
 from dataclasses import dataclass
@@ -31,20 +37,24 @@ class Delivery:
     captions: bool = False
     full_ts: bool = False
     subtitles: tuple = ("teletext", "dvb")
+    descriptors: str = "dvb"
+    symbols: str = ""
 
 
 _DVB_SAT = dict(family="sat")
 _DVB_CAB = dict(family="cab")
 _DVB_TER = dict(family="ter")
-_ATSC = dict(guide="psip", hbbtv=False, captions=True, full_ts=True, subtitles=("cea608", "cea708"))
-_ISDB = dict(hbbtv=False, subtitles=("arib",))
+_ATSC = dict(guide="psip", hbbtv=False, captions=True, full_ts=True, subtitles=("cea608", "cea708"),
+             descriptors="psip", symbols="usa")
+_ISDB = dict(hbbtv=False, subtitles=("arib",), descriptors="arib")
 
 SYSTEMS = {
     "dvb-s": Delivery("DVB-S", **_DVB_SAT),
     "dvb-s2": Delivery("DVB-S2", **_DVB_SAT),
     "turbo": Delivery("DVB-S2", **_DVB_SAT),
     "dss": Delivery("DSS", family="sat", hbbtv=False, subtitles=()),
-    "isdb-s": Delivery("ISDB-S", family="sat", **_ISDB),
+    # ISDB-S is used in Japan only
+    "isdb-s": Delivery("ISDB-S", family="sat", symbols="jpn", **_ISDB),
     "dvb-c": Delivery("DVB-C", **_DVB_CAB),
     "dvb-c-a": Delivery("DVB-C", **_DVB_CAB),
     "dvb-c-c": Delivery("DVB-C", **_DVB_CAB),
@@ -54,9 +64,13 @@ SYSTEMS = {
     "dvb-t": Delivery("DVB-T", **_DVB_TER),
     "dvb-t2": Delivery("DVB-T2", **_DVB_TER),
     "atsc": Delivery("ATSC", family="ter", **_ATSC),
-    "isdb-t": Delivery("ISDB-T", family="ter", **_ISDB),
+    # ISDB-T in LinDVB's reach is the South American variant (Japanese
+    # receivers need a B-CAS card); a Japanese desktop gets Japan's marks
+    # from its locale
+    "isdb-t": Delivery("ISDB-T", family="ter", symbols="bra", **_ISDB),
     "dtmb": Delivery("DTMB", family="ter", hbbtv=False, subtitles=("dvb",)),
-    "iptv": Delivery("IPTV", family="ip", guide="", subtitles=("webvtt", "ttml", "dvb", "teletext")),
+    "iptv": Delivery("IPTV", family="ip", guide="", subtitles=("webvtt", "ttml", "dvb", "teletext"),
+                     descriptors=""),
 }
 
 # an unknown system is treated like DVB: what LinDVB did before this table

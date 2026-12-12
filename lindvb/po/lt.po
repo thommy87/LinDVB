@@ -5016,31 +5016,31 @@ msgstr "XDS programos duomenys: {size}"
 msgid "only padding, no captions"
 msgstr "tik užpildas, subtitrų nėra"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr "Mono"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr "Stereo"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr "Erdvinis garsas 5.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr "Erdvinis garsas 7.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr "Originalo kalba"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr "Aiški kalba"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 msgstr "Gestų kalba"
 

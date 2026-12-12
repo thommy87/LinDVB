@@ -1,9 +1,10 @@
-"""What a programme offers (lindvb.progfeatures): from the EIT component
+"""What a programme offers (lindvb.descriptors.features): from the EIT component
 descriptors, XMLTV and the DVB-I guide, for the EPG details and the OSD."""
 
 from types import SimpleNamespace as NS
 
-from lindvb import progfeatures as pf
+from lindvb.descriptors import dvb
+from lindvb.descriptors import features as pf
 from lindvb.contentguide import AUDIO_DESCRIPTION, SIGN_LANGUAGE, SUBTITLES
 from lindvb.epg import Event, read_xmltv
 from lindvb.epgmerge import merge
@@ -18,44 +19,44 @@ def _component(content, ctype, lang="deu", text="", ext=0):
 
 def test_sound_of_the_component_types():
     """EN 300 468 table 26: MPEG audio, HE-AAC and AC-3 (annex D)."""
-    assert pf.component_features(0x2, 0, 0x01) == {pf.MONO}
-    assert pf.component_features(0x2, 0, 0x02) == {pf.ORIGINAL}        # dual mono, Zweikanalton
-    assert pf.component_features(0x2, 0, 0x03) == {pf.STEREO}
-    assert pf.component_features(0x2, 0, 0x40) == {pf.DESCRIPTION}
-    assert pf.component_features(0x2, 0, 0x41) == {pf.CLEAR_SPEECH}    # for the hard of hearing
-    assert pf.component_features(0x6, 0, 0x43) == {pf.STEREO}          # HE-AAC v2
-    assert pf.component_features(0x6, 0, 0x48) == {pf.DESCRIPTION}
+    assert dvb.component_features(0x2, 0, 0x01) == {pf.MONO}
+    assert dvb.component_features(0x2, 0, 0x02) == {pf.ORIGINAL}        # dual mono, Zweikanalton
+    assert dvb.component_features(0x2, 0, 0x03) == {pf.STEREO}
+    assert dvb.component_features(0x2, 0, 0x40) == {pf.DESCRIPTION}
+    assert dvb.component_features(0x2, 0, 0x41) == {pf.CLEAR_SPEECH}    # for the hard of hearing
+    assert dvb.component_features(0x6, 0, 0x43) == {pf.STEREO}          # HE-AAC v2
+    assert dvb.component_features(0x6, 0, 0x48) == {pf.DESCRIPTION}
     # AC-3: full service 5.1, dual mono, visually and hearing impaired
-    assert pf.component_features(0x4, 0, 0x44) == {pf.SURROUND}
-    assert pf.component_features(0x4, 0, 0x41) == {pf.ORIGINAL}
-    assert pf.component_features(0x4, 0, 0x52) == {pf.DESCRIPTION, pf.STEREO}
-    assert pf.component_features(0x4, 0, 0x5A) == {pf.CLEAR_SPEECH, pf.STEREO}
+    assert dvb.component_features(0x4, 0, 0x44) == {pf.SURROUND}
+    assert dvb.component_features(0x4, 0, 0x41) == {pf.ORIGINAL}
+    assert dvb.component_features(0x4, 0, 0x52) == {pf.DESCRIPTION, pf.STEREO}
+    assert dvb.component_features(0x4, 0, 0x5A) == {pf.CLEAR_SPEECH, pf.STEREO}
     # reserved and unknown types say nothing
-    assert pf.component_features(0x2, 0, 0x04) == set()
-    assert pf.component_features(0x2, 0, 0xB0) == set()
+    assert dvb.component_features(0x2, 0, 0x04) == set()
+    assert dvb.component_features(0x2, 0, 0xB0) == set()
 
 
 def test_sound_of_the_language_and_text():
     """The same codes and names as for the tracks on air (trackcatalog)."""
-    assert pf.component_features(0x2, 0, 0x03, "qaa") == {pf.STEREO, pf.ORIGINAL}
-    assert pf.component_features(0x2, 0, 0x03, "mis", "Originalton") == {pf.STEREO, pf.ORIGINAL}
-    assert pf.component_features(0x2, 0, 0x03, "qad") == {pf.STEREO, pf.DESCRIPTION}
-    assert pf.component_features(0x2, 0, 0x03, "deu", "Klare Sprache") == {pf.STEREO, pf.CLEAR_SPEECH}
-    assert pf.component_features(0x2, 0, 0x03, "deu", "Audiodeskription") == \
+    assert dvb.component_features(0x2, 0, 0x03, "qaa") == {pf.STEREO, pf.ORIGINAL}
+    assert dvb.component_features(0x2, 0, 0x03, "mis", "Originalton") == {pf.STEREO, pf.ORIGINAL}
+    assert dvb.component_features(0x2, 0, 0x03, "qad") == {pf.STEREO, pf.DESCRIPTION}
+    assert dvb.component_features(0x2, 0, 0x03, "deu", "Klare Sprache") == {pf.STEREO, pf.CLEAR_SPEECH}
+    assert dvb.component_features(0x2, 0, 0x03, "deu", "Audiodeskription") == \
         {pf.STEREO, pf.DESCRIPTION}
-    assert pf.component_features(0x2, 0, 0x03, "eng", "English") == {pf.STEREO}
+    assert dvb.component_features(0x2, 0, 0x03, "eng", "English") == {pf.STEREO}
     # a subtitle or picture component in "qaa" is no original sound
-    assert pf.component_features(0x3, 0, 0x10, "qaa") == {pf.SUBTITLES}
+    assert dvb.component_features(0x3, 0, 0x10, "qaa") == {pf.SUBTITLES}
 
 
 def test_picture_and_subtitles():
-    assert pf.component_features(0x1, 0, 0x03) == set()                # SD 16:9
-    assert pf.component_features(0x1, 0, 0x01) == {pf.NARROW}          # SD 4:3
-    assert pf.component_features(0x5, 0, 0x0B) == {pf.HD}             # H.264 HD 16:9
-    assert pf.component_features(0x9, 0, 0x00) == {pf.HD}             # HEVC
-    assert pf.component_features(0x3, 0, 0x01) == {pf.SUBTITLES}       # teletext subtitles
-    assert pf.component_features(0x3, 0, 0x20) == {pf.SUBTITLES}       # for the hard of hearing
-    assert pf.component_features(0x3, 0, 0x30) == {pf.SIGN}
+    assert dvb.component_features(0x1, 0, 0x03) == set()                # SD 16:9
+    assert dvb.component_features(0x1, 0, 0x01) == {pf.NARROW}          # SD 4:3
+    assert dvb.component_features(0x5, 0, 0x0B) == {pf.HD}             # H.264 HD 16:9
+    assert dvb.component_features(0x9, 0, 0x00) == {pf.HD}             # HEVC
+    assert dvb.component_features(0x3, 0, 0x01) == {pf.SUBTITLES}       # teletext subtitles
+    assert dvb.component_features(0x3, 0, 0x20) == {pf.SUBTITLES}       # for the hard of hearing
+    assert dvb.component_features(0x3, 0, 0x30) == {pf.SIGN}
 
 
 def test_eit_component_descriptors_give_the_features():
@@ -125,7 +126,7 @@ def test_osd_trusts_the_guide_over_a_track_on_air_all_day():
 
 def test_symbols_are_installed():
     from pathlib import Path
-    icons = Path(pf.__file__).parent / "icons" / "hicolor"
+    icons = Path(pf.__file__).parent.parent / "icons" / "hicolor"
     for name in pf.ICONS.values():
         # scalable, or drawn per size (16x16, 24x24 and 32x32 for the ears)
         assert any(icons.glob(f"*/actions/{name}.svg")), name

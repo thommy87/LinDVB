@@ -10,9 +10,12 @@ import time
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
 
 from ..config import CACHE_DIR
-from .. import progfeatures
+from ..descriptors import features, ratings, styles
+from ..hbbtv import country_for
 from ..contentguide import AUDIO_DESCRIPTION, SIGN_LANGUAGE, SUBTITLES, access_icons, badges, image_url
-from .common import day, dropdown, fill, hm, make_column_view, scrolled, selected
+from .common import (day, dropdown, feature_sign, fill, hm, make_column_view, rating_label,
+                     scrolled, selected)
+from . import guidebook
 from ..i18n import _
 
 ROW_H = 34
@@ -61,7 +64,14 @@ class EPGWindow(Gtk.Window):
         nb.append_page(self._now_page(), Gtk.Label(label=_("Now / Next")))
         nb.append_page(self._channel_page(focus), Gtk.Label(label=_("Per Channel")))
         nb.append_page(self._timeline_page(), Gtk.Label(label=_("TV Guide")))
+        # the programme magazine: its details open on a click, below
+        self.magazine = guidebook.MagazineView(
+            app, self.chans, self.focus_key, self._magazine_select,
+            lambda _c, _e: self.on_record_button())
+        self.magazine_page = nb.append_page(self.magazine.widget,
+                                            Gtk.Label(label=_("Programme Magazine")))
         nb.append_page(self._search_page(), Gtk.Label(label=_("Search")))
+        self.nb = nb
         if channel:
             nb.set_current_page(1)
             self._synced_key = channel.key
@@ -83,6 +93,7 @@ class EPGWindow(Gtk.Window):
         lower.append(Gtk.Separator())
         lower.append(self._details_area())
         paned.set_end_child(lower)
+        self.lower = lower
         self.set_child(paned)
         self.refresh()
         self._initial = False
@@ -132,7 +143,11 @@ class EPGWindow(Gtk.Window):
             self.app.settings.save()
 
     def _on_switch_page(self, _nb, _page, num):
-        """Show the channel focused on "Now / Next" on "Per Channel" too."""
+        """Show the channel focused on "Now / Next" on "Per Channel" too; the
+        magazine shows its details only once a programme is clicked."""
+        on_magazine = num == getattr(self, "magazine_page", -1)
+        self.close_details.set_visible(on_magazine)
+        self.lower.set_visible(not on_magazine or self.magazine.selected is not None)
         if num != 1:
             return
         row = selected(self.now_sel)
@@ -195,7 +210,21 @@ class EPGWindow(Gtk.Window):
         more.append(_("Search Web"), "epg.web")
         bar.append(Gtk.MenuButton(icon_name="view-more-symbolic", menu_model=more,
                                   tooltip_text=_("More options")))
+        # the programme magazine hides its details again
+        self.close_details = Gtk.Button(icon_name="window-close-symbolic", visible=False,
+                                        tooltip_text=_("Hide the details"),
+                                        css_classes=["flat", "circular"])
+        self.close_details.connect("clicked", lambda _b: self._hide_magazine_details())
+        bar.append(self.close_details)
         return bar
+
+    def _magazine_select(self, channel, event):
+        self.lower.set_visible(True)
+        self._select((channel, event))
+
+    def _hide_magazine_details(self):
+        self.lower.set_visible(False)
+        self.magazine.clear_selection()
 
     def _details_area(self):
         """Picture, title, subheading, facts as chips and the description."""
@@ -375,6 +404,7 @@ class EPGWindow(Gtk.Window):
         self.tl.set_content_width(NAME_W + 24 * 60 * PX_PER_MIN)
         self.tl.set_content_height(max(1, len(self._timeline_rows)) * ROW_H + 24)
         self.tl.queue_draw()
+        self.magazine.refresh()
         if self._initial:
             self._focus_timeline()
 
@@ -420,7 +450,9 @@ class EPGWindow(Gtk.Window):
         self._update_remind_button()
         self._update_rec_button()
         c, e = row
-        title, episode = _split_episode(e.title)
+        # without the marks a guide put into the title ("[字]", "(Wdh.)"):
+        # the symbols below show them
+        title, episode = _split_episode(features.title_marks(e.title)[0] or e.title)
         self.title_lbl.set_text(title)
         self.episode_lbl.set_text(episode)
         self.episode_lbl.set_visible(bool(episode))
@@ -428,29 +460,36 @@ class EPGWindow(Gtk.Window):
         self.sub_lbl.set_visible(bool(e.subtitle))
         self.chips.remove_all()
         facts = [f"{day(e.start)}  {hm(e.start)}–{hm(e.end)}", f"{e.duration // 60} min"]
-        facts += [e.genre] if e.genre else []
+        facts += _more_facts(e)
         facts += [_(a) for a in e.access or []
                   if a not in (AUDIO_DESCRIPTION, SUBTITLES, SIGN_LANGUAGE)]
-        facts += [f"FSK {e.min_age}"] if e.min_age else []
         for i, fact in enumerate([c.name] + facts):
             css = ["epg-chip"] + (["epg-chip-accent"] if i == 0 else [])
             self.chips.append(Gtk.Label(label=fact, halign=Gtk.Align.START, css_classes=css))
             if i == 0:
                 self._rec_chip(c, e)
+        # the age rating, the way the broadcaster's country writes it
+        rating, colour = ratings.event_rating(e, country_for(self.app.settings, c))
+        if rating:
+            self.chips.append(rating_label(rating, colour, ["epg-chip"]))
         # what the programme offers (black and white, 5.1, original language,
-        # clear speech, audio description, subtitles ...), with its symbol
-        for f in progfeatures.event_features(e):
-            label = _(progfeatures.LABELS[f])
+        # clear speech, audio description, subtitles ...), with its symbol or
+        # the mark of the style the viewer knows (lindvb.descriptors.styles)
+        style = styles.app_style(self.app.settings, self.chans)
+        for f in features.event_features(e):
+            label = _(features.LABELS[f])
             chip = Gtk.Box(spacing=5, halign=Gtk.Align.START, css_classes=["epg-chip"],
                            tooltip_text=label)
-            if f in progfeatures.ICONS:
-                chip.append(Gtk.Image(icon_name=progfeatures.ICONS[f], pixel_size=16))
+            sign = feature_sign(style, f)
+            if sign is not None:
+                chip.append(sign)
             chip.append(Gtk.Label(label=label))
             self.chips.append(chip)
-        self.desc_lbl.set_text(e.description or "")
-        self.desc_lbl.set_visible(bool(e.description))
+        desc = "\n\n".join(x for x in (e.description or "", _credits(e)) if x)
+        self.desc_lbl.set_text(desc)
+        self.desc_lbl.set_visible(bool(desc))
         self.desc_sw.get_vadjustment().set_value(0)
-        self._show_image(e.image)
+        self._show_image(e.image, bool(e.programme_id))
 
     def _rec_chip(self, c, e):
         """"● Rec" when a timer records the programme."""
@@ -471,13 +510,14 @@ class EPGWindow(Gtk.Window):
         if self.selected_event:
             self._select(self.selected_event)
 
-    def _show_image(self, url):
-        """Programme image (IT-6, 640 px wide), downloaded once into the cache."""
+    def _show_image(self, url, dvbi=True):
+        """Programme image (DVB-I: IT-6, 640 px wide; XMLTV: as linked),
+        downloaded once into the cache."""
         self._image_url = url
         if not url:
             self.image.set_visible(False)
             return
-        url = image_url(url)
+        url = image_url(url) if dvbi else url
         path = str(IMAGE_DIR / (hashlib.sha1(url.encode(), usedforsecurity=False).hexdigest()[:20] + ".img"))
         if os.path.exists(path):
             self._set_image(path, self._image_url)
@@ -759,6 +799,45 @@ def _series_rec_symbol(size=16):
 
     area.set_draw_func(draw)
     return area
+
+
+def _more_facts(e):
+    """Genres, origin, episode, rating and repeat of a programme as chips."""
+    from ..epg import programme_details
+    genre, country, year, _used = programme_details(e)
+    out = []
+    cats = list(e.categories or [])
+    for g in [e.genre] + cats if e.genre else cats:
+        if g and g not in out:
+            out.append(g)
+    origin = " ".join(x for x in (country, str(year) if year else "") if x)
+    if origin:
+        out.append(origin)
+    if e.episode:
+        out.append(e.episode)
+    rating = guidebook.star_rating(e)
+    if rating:
+        out.append(f"{rating[0]} {rating[1]}")
+    if e.repeat:
+        out.append(_("Repeat broadcast"))
+    if e.premiere:
+        out.append(_("Premiere"))
+    return out
+
+
+def _credits(e):
+    """"Director: …" / "Cast: A (role), B" lines from the guide's credits."""
+    roles = [("director", _("Director")), ("writer", _("Writer")),
+             ("presenter", _("Presenter")), ("commentator", _("Commentator")),
+             ("actor", _("Cast")), ("guest", _("Guests")), ("composer", _("Music")),
+             ("producer", _("Producer"))]
+    lines = []
+    for role, label in roles:
+        names = [c[1] + (f" ({c[2]})" if len(c) > 2 and c[2] else "")
+                 for c in e.credits or [] if c[0] == role]
+        if names:
+            lines.append(f"{label}: {', '.join(names)}")
+    return "\n".join(lines)
 
 
 def _split_episode(title):

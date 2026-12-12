@@ -17,7 +17,7 @@ if not Gtk.init_check():
 
 from windowsmoke import headless_app  # noqa: E402
 
-from lindvb import progfeatures as pf  # noqa: E402
+from lindvb.descriptors import features as pf  # noqa: E402
 from lindvb.channels import Channel  # noqa: E402
 from lindvb.contentguide import SIGN_LANGUAGE  # noqa: E402
 from lindvb.epg import Event  # noqa: E402

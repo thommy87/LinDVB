@@ -5016,31 +5016,31 @@ msgstr "Dados de programa XDS: {size}"
 msgid "only padding, no captions"
 msgstr "apenas preenchimento, sem legendas"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr "Mono"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr "Estéreo"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr "Som surround 5.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr "Som surround 7.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr "Língua original"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr "Diálogo claro"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 msgstr "Língua gestual"
 
@@ -6039,3 +6039,189 @@ msgstr "Para fluxos protegidos com Widevine: o servidor de licenças, opcionalme
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "transferido da Google"
+
+msgid "Automatic (region of the system)"
+msgstr "Automático (região do sistema)"
+
+msgid "LinDVB symbols"
+msgstr "Símbolos do LinDVB"
+
+msgid "United Kingdom and Ireland"
+msgstr "Reino Unido e Irlanda"
+
+msgid "USA"
+msgstr "EUA"
+
+msgid "Japan (ARIB)"
+msgstr "Japão (ARIB)"
+
+msgid "Programme symbols"
+msgstr "Símbolos dos programas"
+
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Como o guia e a informação do programa indicam legendas, língua gestual, audiodescrição e som original: com os símbolos do LinDVB ou como fazem os guias de TV de um país (S, SL e AD no Reino Unido, «Dual» em Espanha, 字 e 解 no Japão). A classificação etária segue sempre o país da emissora."
+
+msgid "Programme Magazine"
+msgstr "Revista de TV"
+
+msgid "Channels on a page"
+msgstr "Canais por página"
+
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} de {n}"
+
+msgid "Hide the details"
+msgstr "Ocultar os detalhes"
+
+msgid "MOVIE"
+msgstr "FILME"
+
+msgid "SERIES"
+msgstr "SÉRIE"
+
+msgid "SPORT"
+msgstr "ESPORTE"
+
+msgid "KIDS"
+msgstr "INFANTIL"
+
+msgid "DOCU"
+msgstr "DOC"
+
+msgid "MUSIC"
+msgstr "MÚSICA"
+
+msgid "SHOW"
+msgstr "SHOW"
+
+msgid "NEWS"
+msgstr "NOTÍCIAS"
+
+msgid "(from {age})"
+msgstr "({age} anos)"
+
+msgid "with {names} and others"
+msgstr "com {names} e outros"
+
+msgid "with {names}"
+msgstr "com {names}"
+
+msgid "Presented by {names}"
+msgstr "Apresentação: {names}"
+
+msgid "Director: {names}"
+msgstr "Direção: {names}"
+
+msgid "(rpt.)"
+msgstr "(reprise)"
+
+msgid "{n} min."
+msgstr "{n} min."
+
+msgid "Repeat broadcast"
+msgstr "Reprise"
+
+msgid "Premiere"
+msgstr "Estreia"
+
+msgid "Director"
+msgstr "Direção"
+
+msgid "Writer"
+msgstr "Roteiro"
+
+msgid "Presenter"
+msgstr "Apresentação"
+
+msgid "Commentator"
+msgstr "Comentarista"
+
+msgid "Cast"
+msgstr "Elenco"
+
+msgid "Guests"
+msgstr "Convidados"
+
+msgid "Music"
+msgstr "Música"
+
+msgid "Producer"
+msgstr "Produção"
+
+msgid "Europe"
+msgstr "Europa"
+
+msgid "US"
+msgstr "EUA"
+
+msgid "Japan"
+msgstr "Japão"
+
+msgid "Style of the magazine"
+msgstr "Estilo da revista"
+
+msgid "Part of the day"
+msgstr "Período do dia"
+
+msgid "Morning"
+msgstr "Manhã"
+
+msgid "Afternoon"
+msgstr "Tarde"
+
+msgid "Prime Time"
+msgstr "Horário nobre"
+
+msgid "Late Night"
+msgstr "Madrugada"
+
+msgid "(cont’d)"
+msgstr "(cont.)"
+
+msgid "All times local · Subject to change"
+msgstr "Horários locais · Sujeito a alterações"
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Hachurado: filmes · Moldura vermelha: destaque da noite"
+
+msgid "{n} hrs"
+msgstr "{n} h"
+
+msgid "1 hr"
+msgstr "1 h"
+
+msgid "Tonight's Pick"
+msgstr "Destaque da noite"
+
+msgid "Movies Tonight"
+msgstr "Filmes esta noite"
+
+msgid "Closed captioned"
+msgstr "Legendas para surdos"
+
+msgid "Parental rating"
+msgstr "Classificação etária"
+
+msgid "New episode"
+msgstr "Episódio novo"
+
+msgid "{month}/{day}"
+msgstr "{day}/{month}"
+
+msgid "TV listings"
+msgstr "Programação de TV"
+
+msgid "Programmes are subject to change"
+msgstr "A programação pode mudar"
+
+msgid "Bilingual"
+msgstr "Bilíngue"
+
+msgid "Data broadcast"
+msgstr "Transmissão de dados"
+
+msgid "New programme"
+msgstr "Programa novo"
+
+msgid "Final episode"
+msgstr "Último episódio"

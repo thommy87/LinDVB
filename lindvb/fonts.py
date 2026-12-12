@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """The fonts LinDVB brings along (``lindvb/fonts``, SIL Open Font License):
 Jost for the retro visualisations named (futura), Josefin Sans for single
-ones. ``register()`` adds the folder to fontconfig as application fonts, so
+ones, Roboto Condensed for the programme magazine. ``register()`` adds the folder to fontconfig as application fonts, so
 Pango and cairo find them by family name ("Jost", "Josefin Sans") without
 installing anything; it must run before the first text is laid out."""
 
@@ -13,6 +13,7 @@ FONT_DIR = Path(__file__).resolve().parent / "fonts"
 
 JOST = "Jost"
 JOSEFIN_SANS = "Josefin Sans"
+ROBOTO_CONDENSED = "Roboto Condensed"
 
 _registered = None
 

@@ -5726,31 +5726,31 @@ msgstr "Untertitel von HLS-Sendern im Puffer"
 msgid "The WebVTT subtitles of an HLS channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
 msgstr "Die WebVTT-Untertitel eines HLS-Senders kommen mit in den Zeitversatz-Puffer, so behält der Sender seinen Zeitversatz bei eingeschalteten Untertiteln. Aus: Der Sender läuft ohne Zeitversatz, solange sie an sind."
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Mono"
 msgstr "Mono"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Stereo"
 msgstr "Stereo"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 5.1"
 msgstr "Raumklang 5.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Surround sound 7.1"
 msgstr "Raumklang 7.1"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Original language"
 msgstr "Originalsprache"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Clear speech"
 msgstr "Klare Sprache"
 
-#: lindvb/progfeatures.py
+#: lindvb/descriptors/features.py
 msgid "Sign language"
 msgstr "Gebärdensprache"
 
@@ -6849,3 +6849,189 @@ msgstr "Für Streams mit Widevine-Schutz: der Lizenzserver, optional mit Headern
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "von Google heruntergeladen"
+
+msgid "Automatic (region of the system)"
+msgstr "Automatisch (Region des Systems)"
+
+msgid "LinDVB symbols"
+msgstr "LinDVB-Symbole"
+
+msgid "United Kingdom and Ireland"
+msgstr "Vereinigtes Königreich und Irland"
+
+msgid "USA"
+msgstr "USA"
+
+msgid "Japan (ARIB)"
+msgstr "Japan (ARIB)"
+
+msgid "Programme symbols"
+msgstr "Programmsymbole"
+
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Wie Programmführer und Programminfo Untertitel, Gebärdensprache, Audiodeskription und Originalton kennzeichnen: mit den LinDVB-Symbolen oder so, wie es Programmzeitschriften eines Landes tun (S, SL und AD in Großbritannien, „Dual“ in Spanien, 字 und 解 in Japan). Altersfreigaben richten sich immer nach dem Land des Senders."
+
+msgid "Programme Magazine"
+msgstr "Programmheft"
+
+msgid "Channels on a page"
+msgstr "Sender pro Seite"
+
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} von {n}"
+
+msgid "Hide the details"
+msgstr "Details ausblenden"
+
+msgid "MOVIE"
+msgstr "FILM"
+
+msgid "SERIES"
+msgstr "SERIE"
+
+msgid "SPORT"
+msgstr "SPORT"
+
+msgid "KIDS"
+msgstr "KINDER"
+
+msgid "DOCU"
+msgstr "DOKU"
+
+msgid "MUSIC"
+msgstr "MUSIK"
+
+msgid "SHOW"
+msgstr "SHOW"
+
+msgid "NEWS"
+msgstr "INFO"
+
+msgid "(from {age})"
+msgstr "(ab {age})"
+
+msgid "with {names} and others"
+msgstr "mit {names} u. a."
+
+msgid "with {names}"
+msgstr "mit {names}"
+
+msgid "Presented by {names}"
+msgstr "Moderation: {names}"
+
+msgid "Director: {names}"
+msgstr "Regie: {names}"
+
+msgid "(rpt.)"
+msgstr "(Wh.)"
+
+msgid "{n} min."
+msgstr "{n} Min."
+
+msgid "Repeat broadcast"
+msgstr "Wiederholung"
+
+msgid "Premiere"
+msgstr "Erstausstrahlung"
+
+msgid "Director"
+msgstr "Regie"
+
+msgid "Writer"
+msgstr "Drehbuch"
+
+msgid "Presenter"
+msgstr "Moderation"
+
+msgid "Commentator"
+msgstr "Kommentar"
+
+msgid "Cast"
+msgstr "Darsteller"
+
+msgid "Guests"
+msgstr "Gäste"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Producer"
+msgstr "Produktion"
+
+msgid "Europe"
+msgstr "Europa"
+
+msgid "US"
+msgstr "USA"
+
+msgid "Japan"
+msgstr "Japan"
+
+msgid "Style of the magazine"
+msgstr "Stil des Programmhefts"
+
+msgid "Part of the day"
+msgstr "Tageszeit"
+
+msgid "Morning"
+msgstr "Vormittag"
+
+msgid "Afternoon"
+msgstr "Nachmittag"
+
+msgid "Prime Time"
+msgstr "Hauptabend"
+
+msgid "Late Night"
+msgstr "Nacht"
+
+msgid "(cont’d)"
+msgstr "(Forts.)"
+
+msgid "All times local · Subject to change"
+msgstr "Alle Zeiten Ortszeit · Änderungen vorbehalten"
+
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Schraffiert: Spielfilme · Roter Rahmen: Tipp des Abends"
+
+msgid "{n} hrs"
+msgstr "{n} Std."
+
+msgid "1 hr"
+msgstr "1 Std."
+
+msgid "Tonight's Pick"
+msgstr "Tipp des Abends"
+
+msgid "Movies Tonight"
+msgstr "Spielfilme heute Abend"
+
+msgid "Closed captioned"
+msgstr "Untertitel für Hörgeschädigte"
+
+msgid "Parental rating"
+msgstr "Altersfreigabe"
+
+msgid "New episode"
+msgstr "Neue Folge"
+
+msgid "{month}/{day}"
+msgstr "{day}.{month}."
+
+msgid "TV listings"
+msgstr "Fernsehprogramm"
+
+msgid "Programmes are subject to change"
+msgstr "Änderungen vorbehalten"
+
+msgid "Bilingual"
+msgstr "Zweisprachig"
+
+msgid "Data broadcast"
+msgstr "Datenrundfunk"
+
+msgid "New programme"
+msgstr "Neue Sendung"
+
+msgid "Final episode"
+msgstr "Letzte Folge"

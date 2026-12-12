@@ -352,7 +352,7 @@ def test_dash_sounds_of_ard_and_zdf_dvbi():
     assert [language_and_roles(m["language"], m["name"], m["characteristics"])[1]
             for m in one] == [set(), {ORIGINAL}, {EASY}]
     # what the OSD shows for them (the DVB-I guide says nothing of the sound)
-    from lindvb import progfeatures
+    from lindvb.descriptors import features as progfeatures
     from lindvb.media_info import AudioTrack, audio_track_labels
     tracks = [AudioTrack(language=m["language"], title=m["name"], channels=2) for m in one]
     assert progfeatures.on_air(None, tracks) == {progfeatures.ORIGINAL,

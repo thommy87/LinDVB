@@ -327,6 +327,10 @@ DEFAULTS = {
     "language": "",
     "theme": "system",              # dark, light or system (lindvb.ui.theme.SCHEMES)
     "osd_theme": "auto",            # OSD colours: auto (as the theme), light or dark
+    # how the guide and the OSD mark subtitles, sign language, audio
+    # description ...: "auto" (region of the locale, then the reception),
+    # "lindvb" or a country's way (lindvb.descriptors.styles.REGISTRY)
+    "symbol_style": "auto",
     "accent_mode": "default",
     "accent_custom": "#119CFF",
     # Channel editor sections that are unfolded.

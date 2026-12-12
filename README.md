@@ -142,7 +142,8 @@ them.
 
 ### Programme guide
 
-* Programme guide: now/next and prime time, per channel, timeline grid, search,
+* Programme guide: now/next and prime time, per channel, timeline grid, a 1990s-style
+  programme magazine of four or six channels a page, search,
   web search links, programme details with the full description; XMLTV for internet channels
   with automatic and manual matching of M3U channels to guide channels;
   MediaHighway 1/2 and Freesat EPG; preferred EPG language and time zone

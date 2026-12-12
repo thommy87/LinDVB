@@ -137,6 +137,7 @@ class AtscGuide:
         return out
 
     def _eit(self, data, source_id):
+        from .descriptors.atsc import event_details
         n = data[9]
         pos = 10
         events = []
@@ -148,12 +149,14 @@ class AtscGuide:
             titles, _end = read_multiple_string(data, pos + 10) if title_len else ([], 0)
             pos += 10 + title_len
             desc_len = ((data[pos] & 0x0F) << 8) | data[pos + 1]
+            descriptors = data[pos + 2:pos + 2 + desc_len]
             pos += 2 + desc_len
             title = pick_text(titles, self.language)
             if not title or not length:
                 continue
             e = Event(gps_to_unix(start, self.leap), length, title, event_id=event_id,
                       description=self.texts.get(etm_id(source_id, event_id), ""))
+            event_details(e, descriptors, self.language)
             self.events[(source_id, event_id)] = e
             events.append(e)
         if not events:
