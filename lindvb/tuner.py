@@ -460,7 +460,8 @@ class Capture(GObject.Object):
         # DVB EIT, reassembled from the packets (see lindvb.epgsources.EITCollector)
         self.eit = None
         if self._atsc is None:
-            self.eit = EITCollector(self._on_eit_events, self.epg_language)
+            self.eit = EITCollector(self._on_eit_events, self.epg_language,
+                                    isdb=channel.delsys.startswith("isdb"))
             self._probe(parse.get_static_pad("src"), self._eit_probe)
 
         # HbbTV: watch the PMT for the AIT and the AIT for applications

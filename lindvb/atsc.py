@@ -71,23 +71,6 @@ def pick_text(texts, language=""):
     return texts[0][1] if texts else ""
 
 
-def _ratings(descriptors):
-    """[["USA", age, label]] of the content advisory descriptors (0x87)
-    of an event."""
-    from .symbolstyles import atsc_content_advisory
-    out, pos = [], 0
-    while pos + 2 <= len(descriptors):
-        tag, ln = descriptors[pos], descriptors[pos + 1]
-        body = descriptors[pos + 2:pos + 2 + ln]
-        pos += 2 + ln
-        if tag == 0x87 and body:
-            try:
-                out += [list(r) for r in atsc_content_advisory(body)]
-            except IndexError:
-                pass                               # a broken descriptor says nothing
-    return out
-
-
 class AtscGuide:
     """Collects PSIP sections of one transport stream and returns guide events."""
 
@@ -165,14 +148,12 @@ class AtscGuide:
             titles, _end = read_multiple_string(data, pos + 10) if title_len else ([], 0)
             pos += 10 + title_len
             desc_len = ((data[pos] & 0x0F) << 8) | data[pos + 1]
-            ratings = _ratings(data[pos + 2:pos + 2 + desc_len])
             pos += 2 + desc_len
             title = pick_text(titles, self.language)
             if not title or not length:
                 continue
             e = Event(gps_to_unix(start, self.leap), length, title, event_id=event_id,
-                      description=self.texts.get(etm_id(source_id, event_id), ""),
-                      ratings=ratings)
+                      description=self.texts.get(etm_id(source_id, event_id), ""))
             self.events[(source_id, event_id)] = e
             events.append(e)
         if not events:

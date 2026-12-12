@@ -1,16 +1,13 @@
 """Programme symbols in the viewer's country's style and age ratings in the
 broadcaster's country's way (lindvb.symbolstyles)."""
 
-import struct
 from types import SimpleNamespace as NS
 
-from lindvb import atsc
 from lindvb import progfeatures as pf
 from lindvb import symbolstyles as ss
 from lindvb.epg import Event
 from lindvb.epgmerge import DETAIL_FIELDS
 from lindvb.epgsources import parse_eit_raw
-from tests.test_atsc import mstring, section, tvct
 from tests.test_epgsources import START, _eit, _short
 
 
@@ -110,6 +107,9 @@ def test_rating_of_an_event():
     assert ss.event_rating(NS(ratings=[], min_age=12), "") == ("FSK 12", "")
     assert ss.event_rating(NS(ratings=[], min_age=0), "DEU") == ("", "")
     assert ss.event_rating(NS(), "DEU") == ("", "")
+    # ATSC: the content advisory's own name
+    assert ss.event_rating(NS(ratings=[], min_age=14, rating_label="TV-14-LV"), "DEU") == \
+        ("TV-14-LV", "")
 
 
 def test_dvb_parental_rating_in_the_eit():
@@ -124,37 +124,40 @@ def test_dvb_parental_rating_in_the_eit():
     assert "ratings" in DETAIL_FIELDS
 
 
-def _advisory(dims, text=""):
-    """A content_advisory_descriptor for rating region 1 (USA)."""
-    body = bytes([0xC0 | 1, 1, len(dims)])
-    for d, v in dims:
-        body += bytes([d, 0xF0 | v])
-    desc = mstring(text) if text else b""
-    body += bytes([len(desc)]) + desc
-    return bytes([0x87, len(body)]) + body
+def _arib_audio(ctype, multilingual=False, lang="jpn"):
+    """An ARIB audio component descriptor (0xC4), AAC."""
+    body = bytes([0xF0 | 0x2, ctype, 0x10, 0x0F, 0xFF,
+                  (0x80 if multilingual else 0) | 0x40 | 0x2F]) + lang.encode()
+    if multilingual:
+        body += b"eng"
+    return bytes([0xC4, len(body)]) + body
 
 
-def _eit_with(source_id, event_id, gps, title, descriptors):
-    t = mstring(title)
-    body = bytes([0, 1]) + struct.pack(">HI", 0xC000 | event_id, gps)
-    body += ((0x3 << 22) | (1 << 20) | 1800).to_bytes(3, "big")
-    body += bytes([len(t)]) + t + struct.pack(">H", 0xF000 | len(descriptors)) + descriptors
-    return section(0xCB, source_id, body)
+def test_isdb_descriptors():
+    """ARIB STD-B10: video types, audio components and captions."""
+    assert pf.arib_features(0x50, bytes([0x01, 0xB3, 0, 0x6A, 0x70, 0x6E])) == {pf.HD}   # 1080i 16:9
+    assert pf.arib_features(0x50, bytes([0x05, 0x01, 0])) == {pf.NARROW}                 # 480i 4:3
+    assert pf.arib_features(0x50, bytes([0x05, 0xC3, 0])) == {pf.HD}                     # 720p
+    assert pf.arib_features(0x50, bytes([0x01, 0x03, 0])) == set()                       # 480i 16:9
+    a = lambda ct, ml=False: pf.arib_features(0xC4, _arib_audio(ct, ml)[2:])            # noqa: E731
+    assert a(0x01) == {pf.MONO}
+    assert a(0x02, True) == {pf.ORIGINAL}              # dual mono, bilingual (二)
+    assert a(0x03) == {pf.STEREO}
+    assert a(0x09) == {pf.SURROUND}                    # 3/2+LFE
+    assert a(0x0C) == {pf.SURROUND_71}
+    assert a(0x23) == {pf.STEREO, pf.DESCRIPTION}      # for the visually impaired (解)
+    assert a(0x43) == {pf.STEREO, pf.CLEAR_SPEECH}     # for the hearing impaired
+    assert pf.arib_features(0xC7, bytes([0x00, 0x08, 0x01])) == {pf.SUBTITLES}  # captions (字)
+    assert pf.arib_features(0xC7, bytes([0x00, 0x0C, 0x01])) == set()          # data broadcast
 
 
-def test_atsc_content_advisory():
-    # TV-14 with language and violence; TV-Y7 with fantasy violence
-    assert ss.atsc_content_advisory(_advisory([(0, 4), (2, 1), (4, 1)])[2:]) == \
-        [("USA", 14, "TV-14-LV")]
-    assert ss.atsc_content_advisory(_advisory([(5, 2), (6, 1)])[2:]) == [("USA", 7, "TV-Y7-FV")]
-    assert ss.atsc_content_advisory(_advisory([(0, 5)], "TV-MA")[2:]) == [("USA", 17, "TV-MA")]
-    # in the PSIP guide
-    guide = atsc.AtscGuide("eng")
-    guide.feed_bytes(tvct(0x0815, [("KABC", 7, 1, 3, 3)]))
-    (_key, (ev,)), = guide.feed_bytes(_eit_with(3, 42, 1_500_000_000, "Movie",
-                                                _advisory([(0, 3)])))
-    assert ev.ratings == [["USA", 10, "TV-PG"]]
-    # a broken descriptor costs nothing
-    (_key, (ev,)), = guide.feed_bytes(_eit_with(3, 43, 1_500_001_800, "News",
-                                                bytes([0x87, 2, 0xC1, 1])))
-    assert ev.ratings == []
+def test_isdb_eit():
+    """The ARIB descriptors count only in an ISDB EIT; in DVB 0xC4 and 0xC7
+    are private and 0x50 has DVB's types."""
+    descs = [_short("jpn", "News", ""), bytes([0x50, 3, 0x01, 0xB3, 0]), _arib_audio(0x02, True),
+             bytes([0xC7, 3, 0x00, 0x08, 0x01])]
+    sec = _eit(1024, 32736, [(1, START, 1800, descs)])
+    ev, = parse_eit_raw(sec, isdb=True)[1]
+    assert set(ev.features) == {pf.HD, pf.ORIGINAL, pf.SUBTITLES}
+    ev, = parse_eit_raw(sec)[1]
+    assert set(ev.features) & {pf.ORIGINAL, pf.SUBTITLES} == set()

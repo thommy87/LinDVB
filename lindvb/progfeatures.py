@@ -105,6 +105,47 @@ def component_features(stream_content, stream_content_ext, component_type, langu
     return found
 
 
+# ISDB (ARIB STD-B10, ABNT NBR 15603): the video component types say the
+# lines in the high nibble (0x0 480i, 0xA 480p, 0xB 1080i, 0xC 720p,
+# 0xD 240p, 0xE 1080p, 0xF 180p) and the aspect in the low one (1 = 4:3)
+_ARIB_HD_LINES = {0xB, 0xC, 0xE}
+# audio component descriptor (0xC4): sound mode, bits 4-0 of component_type
+_ARIB_MODES = {0x01: MONO, 0x02: ORIGINAL, 0x03: STEREO, 0x04: SURROUND, 0x05: SURROUND,
+               0x06: SURROUND, 0x07: SURROUND, 0x08: SURROUND, 0x09: SURROUND}
+# for the handicapped, bits 6-5: 01 visually impaired, 10 hearing impaired
+_ARIB_HANDICAPPED = {1: DESCRIPTION, 2: CLEAR_SPEECH}
+ARIB_CAPTIONS = 0x0008           # data_component_id of ARIB closed captions
+
+
+def arib_features(tag, body):
+    """The features one ISDB EIT descriptor names: a component descriptor
+    (0x50) with ARIB video types, an audio component descriptor (0xC4) or a
+    data content descriptor (0xC7) with captions."""
+    found = set()
+    if tag == 0x50 and len(body) >= 2:
+        sc, ct = body[0] & 0x0F, body[1]
+        if sc in (0x1, 0x5):               # MPEG-2 and H.264 (ISDB-Tb) video
+            if ct >> 4 in _ARIB_HD_LINES:
+                found.add(HD)
+            if ct & 0x0F == 0x1:
+                found.add(NARROW)
+    elif tag == 0xC4 and len(body) >= 6:
+        ct = body[1]
+        mode = ct & 0x1F
+        if mode in _ARIB_MODES:
+            found.add(_ARIB_MODES[mode])
+        elif 0x0A <= mode <= 0x11:         # 3/3.1, 5/2.1 (7.1) ... 22.2
+            found.add(SURROUND_71)
+        if (ct >> 5) & 3 in _ARIB_HANDICAPPED:
+            found.add(_ARIB_HANDICAPPED[(ct >> 5) & 3])
+        if body[5] & 0x80 and mode == 0x02:  # ES_multi_lingual_flag: bilingual
+            found.add(ORIGINAL)
+    elif tag == 0xC7 and len(body) >= 2:
+        if (body[0] << 8) | body[1] == ARIB_CAPTIONS:
+            found.add(SUBTITLES)
+    return found
+
+
 def xmltv_features(programme):
     """The features of an XMLTV <programme> element."""
     found = set()

@@ -29,7 +29,7 @@ import unicodedata
 import zlib
 
 from .epg import GENRES, Event
-from .progfeatures import component_features, ordered
+from .progfeatures import arib_features, component_features, ordered
 from .symbolstyles import dvb_parental_rating
 
 # -- provider list -----------------------------------------------------------
@@ -328,8 +328,12 @@ def mjd_utc(mjd, h=0, m=0, s=0, is_bcd=True):
     return (mjd - 40587) * 86400 + h * 3600 + m * 60 + s
 
 
-def parse_eit_raw(section, language=""):
+def parse_eit_raw(section, language="", isdb=False):
     """Parse a raw EIT section (bytes). Returns ("tsid:sid", [Event]) or None.
+
+    *isdb*: the section comes from ISDB (ARIB STD-B10), whose component
+    descriptors use ARIB's types and which adds audio component (0xC4) and
+    data content (0xC7) descriptors.
 
     Used for EIT on non-standard PIDs (Freesat) that GStreamer does not parse.
     """
@@ -377,6 +381,8 @@ def parse_eit_raw(section, language=""):
                 genre = GENRES.get(body[0] >> 4, "")
                 # content 0xB1: "black and white" (EN 300 468 table 29)
                 bw = bw or any(body[i] == 0xB1 for i in range(0, len(body), 2))
+            elif isdb and tag in (0x50, 0xC4, 0xC7):
+                features |= arib_features(tag, body)
             elif tag == 0x50 and len(body) >= 6:
                 # component: what sound, subtitles and picture the programme has
                 features |= component_features(body[0], body[0] >> 4, body[1],
@@ -661,10 +667,11 @@ class EITCollector:
     service_id)`` is called from the streaming thread.
     """
 
-    def __init__(self, on_events, language=""):
+    def __init__(self, on_events, language="", isdb=False):
         from .ca import SectionAssembler
         self.on_events = on_events
         self.language = language
+        self.isdb = isdb                  # ARIB descriptors (lindvb.progfeatures.arib_features)
         self._asm = SectionAssembler()
         self._seen = set()
 
@@ -680,7 +687,7 @@ class EITCollector:
             self._seen.clear()
         self._seen.add(sig)
         try:
-            res = parse_eit_raw(section, self.language)
+            res = parse_eit_raw(section, self.language, self.isdb)
         except (IndexError, ValueError, TypeError, OverflowError):
             return
         if res and res[1]:

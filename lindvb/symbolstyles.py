@@ -176,41 +176,11 @@ def event_rating(ev, country=""):
     r = pick_rating(getattr(ev, "ratings", None), country)
     if r is not None:
         return rating_badge(*r)
+    # ATSC: the content advisory's name ("TV-14-LV"), always US ratings
+    if getattr(ev, "rating_label", ""):
+        return rating_badge("USA", getattr(ev, "min_age", 0), ev.rating_label)
     age = getattr(ev, "min_age", 0)
     return rating_badge(country or "DEU", age) if age else ("", "")
-
-
-# -- ATSC content advisory (A/65 6.9.5, rating region 1: USA) -------------------------
-
-_US_AUDIENCE = {2: ("TV-G", 0), 3: ("TV-PG", 10), 4: ("TV-14", 14), 5: ("TV-MA", 17)}
-_US_CHILDREN = {1: ("TV-Y", 0), 2: ("TV-Y7", 7)}
-_US_LETTERS = ((1, "D"), (2, "L"), (3, "S"), (4, "V"), (6, "FV"))
-
-
-def atsc_content_advisory(body):
-    """[("USA", age, label)] of a content_advisory_descriptor (0x87) body."""
-    from .atsc import pick_text, read_multiple_string
-    out = []
-    count, pos = body[0] & 0x3F, 1
-    for _ in range(count):
-        region, dims = body[pos], body[pos + 1]
-        pos += 2
-        values = {}
-        for _ in range(dims):
-            values[body[pos]] = body[pos + 1] & 0x0F
-            pos += 2
-        dlen = body[pos]
-        texts = read_multiple_string(body, pos + 1)[0] if dlen else []
-        pos += 1 + dlen
-        if region != 1:
-            continue
-        name, age = _US_CHILDREN.get(values.get(5, 0)) or _US_AUDIENCE.get(values.get(0, 0)) \
-            or ("", 0)
-        letters = "".join(l for d, l in _US_LETTERS if values.get(d))
-        text = pick_text(texts) or (f"{name}-{letters}" if name and letters else name)
-        if text:
-            out.append(("USA", age, text))
-    return out
 
 
 def dvb_parental_rating(body):
