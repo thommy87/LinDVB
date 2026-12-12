@@ -270,6 +270,12 @@ expander.lv-section > title:hover { background: alpha(@lv_line, 0.05); }
 .lv-section-body { margin: 2px 6px 10px 22px; }
 .lv-field-label { color: @lv_text_dim; }
 .lv-hint { color: @lv_text_dim; font-size: 0.85em; }
+/* a country's mark for a programme feature (S, AD, 字 ...) and age ratings
+   (lindvb.symbolstyles): a short text in a box */
+.lv-mark { font-size: 0.8em; font-weight: 800; border: 1.5px solid currentColor; border-radius: 3px;
+           padding: 0 3px; }
+.lv-rating { font-weight: 800; }
+.lv-rating-coloured { color: white; border-radius: 4px; padding: 0 6px; }
 /* add channels: the channels of the frequency against the channel list */
 columnview.tune-result cell.tune-same { background-color: alpha(#b4b4b4, 0.30); }
 columnview.tune-result cell.tune-new { background-color: alpha(#2ec27e, 0.32); }

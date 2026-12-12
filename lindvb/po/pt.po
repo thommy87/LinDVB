@@ -6039,3 +6039,24 @@ msgstr "Para fluxos protegidos com Widevine: o servidor de licenças, opcionalme
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "transferido da Google"
+
+msgid "Automatic (region of the system)"
+msgstr "Automático (região do sistema)"
+
+msgid "LinDVB symbols"
+msgstr "Símbolos do LinDVB"
+
+msgid "United Kingdom and Ireland"
+msgstr "Reino Unido e Irlanda"
+
+msgid "USA"
+msgstr "EUA"
+
+msgid "Japan (ARIB)"
+msgstr "Japão (ARIB)"
+
+msgid "Programme symbols"
+msgstr "Símbolos dos programas"
+
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Como o guia e a informação do programa indicam legendas, língua gestual, audiodescrição e som original: com os símbolos do LinDVB ou como fazem os guias de TV de um país (S, SL e AD no Reino Unido, «Dual» em Espanha, 字 e 解 no Japão). A classificação etária segue sempre o país da emissora."

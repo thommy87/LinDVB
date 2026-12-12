@@ -3,7 +3,33 @@
 
 import time
 
-from gi.repository import Gio, GObject, Gtk
+from gi.repository import Gdk, Gio, GObject, Gtk
+
+_rating_colours = set()
+_rating_provider = None
+
+
+def rating_label(text, colour="", css=()):
+    """A label for an age rating (lindvb.symbolstyles.rating_badge): the
+    text, on its colour where the country gives one (Brazil's ClassInd)."""
+    global _rating_provider
+    classes = list(css) + ["lv-rating"]
+    if colour:
+        name = "lv-rating-" + colour.lstrip("#").lower()
+        if name not in _rating_colours and Gdk.Display.get_default() is not None:
+            _rating_colours.add(name)
+            if _rating_provider is None:
+                _rating_provider = Gtk.CssProvider()
+                Gtk.StyleContext.add_provider_for_display(
+                    Gdk.Display.get_default(), _rating_provider,
+                    Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION + 1)
+            rules = "".join(f".{n} {{ background: #{n[10:]}; }}\n" for n in sorted(_rating_colours))
+            if hasattr(_rating_provider, "load_from_string"):
+                _rating_provider.load_from_string(rules)
+            else:
+                _rating_provider.load_from_data(rules.encode())
+        classes += ["lv-rating-coloured", name]
+    return Gtk.Label(label=text, halign=Gtk.Align.START, css_classes=classes)
 
 
 class Row(GObject.Object):

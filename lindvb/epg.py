@@ -43,6 +43,9 @@ class Event:
     bw: bool = False      # black and white (EIT content 0xB1, XMLTV <colour>no)
     # sound, subtitles, HD ... as the guide signals them (lindvb.progfeatures)
     features: list = field(default_factory=list)
+    # age ratings of the broadcast: [country (ISO 3166 alpha-3), age, label]
+    # (DVB parental rating, ATSC content advisory; lindvb.symbolstyles)
+    ratings: list = field(default_factory=list)
 
     @property
     def end(self):

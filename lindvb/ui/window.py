@@ -12,7 +12,7 @@ from pathlib import Path
 from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 
 from .. import (channelcontext, chansort, debuglog, dvbi, iptvsources, listfilter, logothumbs,
-               progfeatures, satip, sourcestate)
+               progfeatures, satip, sourcestate, symbolstyles)
 from .. import updatecheck
 from ..channels import import_file, is_lindvb_json, parse_lindvb_json, short_text
 from ..config import APP_NAME, CACHE_DIR, old_snap_folder
@@ -24,7 +24,7 @@ from ..library import Positions, delete_info
 from ..recordings import find_recordings, sort_recordings
 from ..signalq import Meter as QualityMeter, NONE as Q_NONE
 from ..visuals import DEFAULT_STYLE, STYLES
-from .common import Row, hm, message
+from .common import Row, hm, message, rating_label
 from .stepmenu import Section, StepMenu
 from .theme import (APPEARANCE, OSD_WIDTH, PORTAL, apply_accent, apply_display, apply_theme,
                     resolve_accent)
@@ -107,6 +107,17 @@ def _space_is_free(focus):
             return False
         w = w.get_parent()
     return True
+
+
+def _osd_mark(style, feature, icon):
+    """The OSD's sign for a programme feature: the mark of the viewer's
+    style (S, AD, 字 ...) or LinDVB's symbol."""
+    tip = _(progfeatures.LABELS[feature])
+    mark = symbolstyles.badge(style, feature)
+    if mark:
+        return Gtk.Label(label=mark, css_classes=["lv-mark", "lv-osd-icon"], tooltip_text=tip,
+                         valign=Gtk.Align.CENTER)
+    return Gtk.Image(icon_name=icon, pixel_size=18, css_classes=["lv-osd-icon"], tooltip_text=tip)
 
 
 class _ChannelRow(Row):
@@ -3094,25 +3105,32 @@ class MainWindow(Gtk.ApplicationWindow):
                 _layouts, names = audio_summary(tracks, cur)
                 self.osd_tags.append(Gtk.Label(label=" · ".join(langs), css_classes=["lv-osd-tag"],
                                                tooltip_text=" / ".join(names) or None))
+            style = symbolstyles.app_style(self.settings, self.app.db.channels)
             for f in (progfeatures.ORIGINAL, progfeatures.CLEAR_SPEECH):
                 if f in sound:
-                    self.osd_tags.append(Gtk.Image(icon_name=progfeatures.ICONS[f], pixel_size=18,
-                                                   css_classes=["lv-osd-icon"],
-                                                   tooltip_text=_(progfeatures.LABELS[f])))
+                    self.osd_tags.append(_osd_mark(style, f, progfeatures.ICONS[f]))
             if any(is_audio_description(t) for t in tracks):
-                self.osd_tags.append(Gtk.Image(icon_name="lindvb-audio-description-symbolic",
-                                               pixel_size=18, css_classes=["lv-osd-icon"],
-                                               tooltip_text=_("Audio description")))
+                self.osd_tags.append(_osd_mark(style, progfeatures.DESCRIPTION,
+                                               "lindvb-audio-description-symbolic"))
             # closed captions (CEA-608/708 in the video) have the CC symbol,
-            # the other subtitles (DVB, teletext, text streams) the ear
-            if self.player.has_subtitles():
-                self.osd_tags.append(Gtk.Image(icon_name="lindvb-hearing-impaired-symbolic",
-                                               pixel_size=18, css_classes=["lv-osd-icon"],
-                                               tooltip_text=_("Subtitles")))
-            if self.player.has_closed_captions():
+            # the other subtitles (DVB, teletext, text streams) the ear; one
+            # CC for both where the style writes subtitles as CC
+            signs = symbolstyles.subtitle_signs(style, self.player.has_subtitles(),
+                                                self.player.has_closed_captions())
+            if "subtitles" in signs:
+                self.osd_tags.append(_osd_mark(style, progfeatures.SUBTITLES,
+                                               "lindvb-hearing-impaired-symbolic"))
+            if "captions" in signs:
                 self.osd_tags.append(Gtk.Image(icon_name="lindvb-closed-captions-symbolic",
                                                pixel_size=18, css_classes=["lv-osd-icon"],
                                                tooltip_text=_("Closed captions")))
+        # the age rating of the programme on now, as its broadcaster's country writes it
+        now = self.app.epg.now_next(c.epg_key)[0]
+        if now is not None:
+            from ..hbbtv import country_for
+            rating, colour = symbolstyles.event_rating(now, country_for(self.settings, c))
+            if rating:
+                self.osd_tags.append(rating_label(rating, colour, ["lv-osd-tag"]))
         self.osd_tech.set_visible(bool(list(_children(self.osd_video)) or list(_children(self.osd_tags))))
         # the picture size is known once the first frame is decoded: look again
         if self.osd.get_visible() and not getattr(self, "_osd_tech_retry", None) and \

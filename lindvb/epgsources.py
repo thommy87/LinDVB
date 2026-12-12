@@ -30,6 +30,7 @@ import zlib
 
 from .epg import GENRES, Event
 from .progfeatures import component_features, ordered
+from .symbolstyles import dvb_parental_rating
 
 # -- provider list -----------------------------------------------------------
 
@@ -353,7 +354,7 @@ def parse_eit_raw(section, language=""):
         dlen = ((section[pos + 10] & 0x0F) << 8) | section[pos + 11]
         dpos, dend = pos + 12, min(pos + 12 + dlen, end)
         pos = dend
-        shorts, extended, genre, bw, features = [], {}, "", False, set()
+        shorts, extended, genre, bw, features, ratings = [], {}, "", False, set(), []
         while dpos + 2 <= dend:
             tag, ln = section[dpos], section[dpos + 1]
             body = section[dpos + 2:dpos + 2 + ln]
@@ -380,6 +381,8 @@ def parse_eit_raw(section, language=""):
                 # component: what sound, subtitles and picture the programme has
                 features |= component_features(body[0], body[0] >> 4, body[1],
                                                body[3:6].decode("latin-1"), dvb_text(body[6:]))
+            elif tag == 0x55:
+                ratings += [list(r) for r in dvb_parental_rating(body)]
         if not start or not shorts:
             continue
         title, sub = pick_language(shorts, language)
@@ -389,7 +392,7 @@ def parse_eit_raw(section, language=""):
             sub, desc = "", sub
         if title:
             events.append(Event(start, dur, title, sub, desc, genre, event_id, bw=bw,
-                                features=ordered(features)))
+                                features=ordered(features), ratings=ratings))
     return f"{tsid}:{sid}", events
 
 
