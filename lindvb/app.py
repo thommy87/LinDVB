@@ -394,6 +394,7 @@ class LinDVBApp(Gtk.Application):
             src = srcs[i]
             infos = xmltvmatch.channel_infos(self.db.channels)
             sources = list(self.settings.get("xmltv_sources") or [])
+            iptv = list(self.settings.get("iptv_sources") or [])
             if len(srcs) > 1 and not quiet and self.window is not None:
                 self.window.set_status(_("Downloading XMLTV guide…") + f" ({i + 1}/{len(srcs)})")
 
@@ -408,7 +409,8 @@ class LinDVBApp(Gtk.Application):
                     by_source = xmltvsources.load_channels()
                     by_source[loc] = channels
                     guide = xmltvsources.all_channels(by_source, sources)
-                    matches = xmltvmatch.match_all(infos, guide)
+                    own = xmltvsources.own_guides(by_source, sources, iptv)
+                    matches = xmltvmatch.match_all(infos, guide, own=own)
                     res = (channels, grouped, len(items), by_source, guide, matches, "")
                 except Exception as e:  # network, file and XML errors are reported to the user
                     res = ({}, {}, 0, None, None, None, str(e) or type(e).__name__)
@@ -511,6 +513,44 @@ class LinDVBApp(Gtk.Application):
         except OSError:
             pass
 
+    def rematch_xmltv(self, done=None):
+        """Match the IPTV channels to the guide channels again (the link of
+        a guide to an IPTV list changed), in a thread with a low priority.
+        *done(matched, unmatched)* runs on the main thread afterwards."""
+        from . import xmltvmatch, xmltvsources
+        infos = xmltvmatch.channel_infos(self.db.channels)
+        sources = list(self.settings.get("xmltv_sources") or [])
+        iptv = list(self.settings.get("iptv_sources") or [])
+
+        def work():
+            lower_priority()
+            res = ({}, 0, 0)
+            try:
+                by_source = xmltvsources.load_channels()
+                guide = xmltvsources.all_channels(by_source, sources)
+                own = xmltvsources.own_guides(by_source, sources, iptv)
+                res = xmltvmatch.match_all(infos, guide, own=own)
+            finally:
+                GLib.idle_add(apply, res)
+
+        def apply(res):
+            new, matched, unmatched = res
+            changed = False
+            for c in self.db.channels:
+                cid = new.get(c.key)
+                if cid is not None and c.is_iptv and not c.xmltv_manual and \
+                        not c.tvh_server and c.xmltv_id != cid:
+                    c.xmltv_id, changed = cid, True
+            if changed:
+                self.db.save()
+                self.epg.relink()
+                self.epg.notify()
+            if done:
+                done(matched, unmatched)
+            return False
+
+        threading.Thread(target=work, daemon=True, name="xmltv-match").start()
+
     def remove_xmltv_source(self, location, done=None):
         """Forget the guide at *location*, with the programmes only it had.
         The source leaves the list at once; reading the guide channels of
@@ -525,6 +565,7 @@ class LinDVBApp(Gtk.Application):
             list(self.settings.get("xmltv_sources") or []), location)
         self._save_settings()
         infos = xmltvmatch.channel_infos(self.db.channels)
+        iptv = list(self.settings.get("iptv_sources") or [])
 
         def work():
             lower_priority()
@@ -540,7 +581,8 @@ class LinDVBApp(Gtk.Application):
                         xmltvmatch.save_channels(guide)
                     except OSError:
                         pass
-                    new = xmltvmatch.rematch(infos, guide, gone)
+                    own = xmltvsources.own_guides(by_source, sources, iptv)
+                    new = xmltvmatch.rematch(infos, guide, gone, own)
             finally:
                 GLib.idle_add(apply, gone, new)
 

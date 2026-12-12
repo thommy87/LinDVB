@@ -15,8 +15,12 @@ class XMLTVMatchWindow(Gtk.Window):
         super().__init__(title=_("Match IPTV Channels to XMLTV"), transient_for=parent,
                          default_width=980, default_height=640)
         self.app = app
+        from .. import xmltvsources
         self.guide = xmltvmatch.load_channels()
-        self.matcher = xmltvmatch.Matcher(self.guide)
+        own = xmltvsources.own_guides(xmltvsources.load_channels(),
+                                      list(app.settings.get("xmltv_sources") or []),
+                                      list(app.settings.get("iptv_sources") or []))
+        self.matcher = xmltvmatch.Matcher(self.guide, own)
         self.chans = [c for c in app.db.channels if c.is_iptv]
         # pending choices: channel key -> [xmltv_id, manual, how]
         self.pending = {c.key: [c.xmltv_id, c.xmltv_manual,
@@ -59,6 +63,8 @@ class XMLTVMatchWindow(Gtk.Window):
         self.choice = Gtk.DropDown.new_from_strings(
             [NONE_LABEL] + [self.matcher.label(i) for i in self._ids[1:]])
         self.choice.set_enable_search(True)
+        if hasattr(self.choice, "set_search_match_mode"):    # GTK 4.12: "Saudia" finds "SA - Saudia 1"
+            self.choice.set_search_match_mode(Gtk.StringFilterMatchMode.SUBSTRING)
         self.choice.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
         self.choice.set_hexpand(True)
         edit.append(self.choice)
@@ -136,7 +142,7 @@ class XMLTVMatchWindow(Gtk.Window):
         c = selected(self.sel)
         if c is None:
             return
-        cid, how, score = self.matcher.match(c.name, c.tvg_id, c.tvg_name)
+        cid, how, score = self.matcher.match(c.name, c.tvg_id, c.tvg_name, c.root)
         self.choice.set_selected(self._ids.index(cid) if cid in self._ids else 0)
         if not cid:
             self.summary.set_text(_("No suggestion for {name}").format(name=c.name))
@@ -145,7 +151,7 @@ class XMLTVMatchWindow(Gtk.Window):
         c = selected(self.sel)
         if c is None:
             return
-        cid, how, score = self.matcher.match(c.name, c.tvg_id, c.tvg_name)
+        cid, how, score = self.matcher.match(c.name, c.tvg_id, c.tvg_name, c.root)
         self.pending[c.key] = [cid or "", False, self._how(how, score)]
         self._changed(c)
         self._load(c)
@@ -154,7 +160,7 @@ class XMLTVMatchWindow(Gtk.Window):
         for c in self.chans:
             if self.pending[c.key][1]:
                 continue
-            cid, how, score = self.matcher.match(c.name, c.tvg_id, c.tvg_name)
+            cid, how, score = self.matcher.match(c.name, c.tvg_id, c.tvg_name, c.root)
             self.pending[c.key] = [cid or "", False, self._how(how, score)]
         self.refresh()
 

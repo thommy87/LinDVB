@@ -173,3 +173,60 @@ def removal(by_source, sources, location):
     by_source = {loc: chans for loc, chans in by_source.items() if loc != location}
     rest = [s for s in sources if s.get("location") != location]
     return by_source, all_channels(by_source, rest), gone
+
+
+# -- the IPTV list a guide belongs to ----------------------------------------------
+# A guide from the same provider as an IPTV list knows its channels under names
+# that are close to the list's ("Saudia 1" / "SAUDIAONE"): its channels are
+# looked for first and more loosely (lindvb.xmltvmatch.Matcher). The setting
+# "iptv_list" of a source: "" automatic, NO_LIST none, else the list's group.
+
+NO_LIST = "-"
+
+
+def _host(location):
+    if "://" not in (location or ""):
+        return ""
+    host = (urllib.parse.urlsplit(location).hostname or "").lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def _same_url(a, b):
+    return a.strip().rstrip("/") == b.strip().rstrip("/")
+
+
+def linked_lists(src, iptv_sources):
+    """The channel groups (roots) of the IPTV lists the guide *src* belongs
+    to: the one chosen by hand, else those whose playlist names the guide
+    (url-tvg) or that come from the same server."""
+    choice = src.get("iptv_list", "")
+    if choice == NO_LIST:
+        return set()
+    lists = [s for s in iptv_sources if s.get("kind") != "tvheadend" and s.get("root")]
+    if choice:
+        return {s["root"] for s in lists if s["root"] == choice}
+    loc = src.get("location", "")
+    host = _host(loc)
+    out = set()
+    for s in lists:
+        if any(_same_url(loc, g) for g in s.get("guides") or []) or \
+                (host and _host(s.get("location", "")) == host):
+            out.add(s["root"])
+    return out
+
+
+def own_guides(by_source, sources, iptv_sources):
+    """{IPTV list root: {guide channel ids}} of the guides that belong to a
+    list (see linked_lists)."""
+    out = {}
+    for src in sources:
+        chans = by_source.get(src.get("location", ""), {})
+        for root in linked_lists(src, iptv_sources):
+            out.setdefault(root, set()).update(chans)
+    return out
+
+
+def set_list(sources, location, root):
+    """*sources* with the guide at *location* linked to the IPTV list *root*
+    ("" automatic, NO_LIST none)."""
+    return [dict(s, iptv_list=root) if s.get("location") == location else s for s in sources]
