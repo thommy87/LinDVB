@@ -63,6 +63,8 @@ class XMLTVMatchWindow(Gtk.Window):
         self.choice = Gtk.DropDown.new_from_strings(
             [NONE_LABEL] + [self.matcher.label(i) for i in self._ids[1:]])
         self.choice.set_enable_search(True)
+        if hasattr(self.choice, "set_search_match_mode"):    # GTK 4.12: "Saudia" finds "SA - Saudia 1"
+            self.choice.set_search_match_mode(Gtk.StringFilterMatchMode.SUBSTRING)
         self.choice.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
         self.choice.set_hexpand(True)
         edit.append(self.choice)
