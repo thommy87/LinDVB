@@ -257,7 +257,8 @@ class LinDVBApp(Gtk.Application):
     def _bg_schedule(self, delay):
         if self._bg_timer:
             GLib.source_remove(self._bg_timer)
-        self._bg_timer = GLib.timeout_add_seconds(max(1, int(delay)), self._bg_tick)
+        self._bg_timer = GLib.timeout_add_seconds(max(1, int(delay)),
+                                                  lambda: (self._bg_tick(), False)[1])
 
     def _bg_kick(self):
         """A guide became due (e.g. new DVB-I channels): soon, but not before
@@ -269,7 +270,7 @@ class LinDVBApp(Gtk.Application):
     def _bg_tick(self):
         self._bg_timer = 0
         if self._bg_running is not None:
-            return False
+            return
         from . import contentguide
         jobs = guidejobs.due_jobs(
             self.settings, time.time(), self._bg_tried,
@@ -287,9 +288,8 @@ class LinDVBApp(Gtk.Application):
                                             quiet=True)
             if started:
                 self._bg_running = job
-                return False
+                return
         self._bg_schedule(guidejobs.CHECK)
-        return False
 
     def _bg_done(self):
         self._bg_running = None
@@ -427,13 +427,13 @@ class LinDVBApp(Gtk.Application):
             loc = src.get("location", "")
             if not xmltvsources.find(self.settings.get("xmltv_sources") or [], loc):
                 start(i + 1)                # removed while it was loading
-                return False
+                return
             if error:
                 summary["errors"].append(f"{src.get('name', loc)}: {error}")
                 self._xmltv_store(xmltvsources.touch(
                     list(self.settings.get("xmltv_sources") or []), loc, 0, 0, error=error))
                 start(i + 1)
-                return False
+                return
 
             def steps():
                 for cid, evs in grouped.items():

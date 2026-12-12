@@ -160,7 +160,7 @@ NOMATCH_CACHE = CACHE_DIR / "xmltv_nomatch.json"
 def guide_signature(xmltv_channels):
     """A short fingerprint of the guide channels (ids and names)."""
     import hashlib
-    h = hashlib.sha1()
+    h = hashlib.sha256()
     for cid in sorted(xmltv_channels):
         h.update(cid.encode("utf-8", "replace") + b"\0")
         h.update("\1".join(xmltv_channels[cid]).encode("utf-8", "replace") + b"\0")
