@@ -229,7 +229,8 @@ def test_magazine_tab_opens_its_details_on_a_click():
         win.nb.set_current_page(win.magazine_page)
         assert not win.lower.get_visible() and win.close_details.get_visible()
         mag._on_resize(None, 1200, 800)
-        hit = next(h for h in mag._page.hits if h.event.title == "Das Haus am Kliff")
+        hit = next(h for h in mag._page.hits if h.event.title == "Das Haus am Kliff"
+                   and mag._page.hit(h.x + 2, h.y + 2) is h)
         mag._on_click(None, 1, hit.x + 2, hit.y + 2)
         assert win.lower.get_visible()
         assert win.selected_event[1].title == "Das Haus am Kliff"

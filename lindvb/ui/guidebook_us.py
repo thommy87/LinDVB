@@ -145,69 +145,90 @@ def _cell_markup(ev, cont, title_only=False):
 
 def layout_page(pctx, width, channels, day_start, per_page=8, now=None, selected=None,
                 logo=None, image=None, title="", window=DEFAULT_WINDOW):
-    """Lay out the grid: *channels* is [(channel, events of the day)],
-    *window* the part of the day (an index of :data:`WINDOWS`)."""
+    """Lay out the grid of the whole broadcast day (5.00 to 5.00): *channels*
+    is [(channel, events of the day)], *width* the width on screen. Six
+    hours fit the screen and the rest scrolls sideways under the channel
+    column and the sidebar, which stay in place; the page opens at now
+    (today) or at the part of the day *window* names (an index of
+    :data:`WINDOWS`)."""
+    from .guidebook import day_bounds
     now = time.time() if now is None else now
     s = max(0.75, min(1.3, width / 1600))
     tx = _Text(pctx, s, FAMILY)
     page = Page(width, paper=PAPER)
     it = page.items
     m = 14 * s
-    hour, wname = WINDOWS[window % len(WINDOWS)]
-    w0 = at_hour(day_start, hour)
-    w1 = w0 + SLOTS * 1800
-    # masthead: SATURDAY PRIME TIME ... DECEMBER 12 · EVENING GRID
-    day = time.strftime("%A", time.localtime(day_start + 12 * 3600)).upper()
-    mast = tx.layout(f"{_esc(day)} <span foreground='#c8202a'>{_esc(_(wname).upper())}</span>",
+    w0, w1 = day_bounds(day_start + 3600)
+    slots = max(1, round((w1 - w0) / 1800))
+    # masthead: SATURDAY DECEMBER 12
+    noon = time.localtime(day_start + 12 * 3600)
+    day = time.strftime("%A", noon).upper()
+    date = time.strftime("%B %d", noon).upper()
+    mast = tx.layout(f"{_esc(day)} <span foreground='#c8202a'>{_esc(date)}</span>",
                      44, Pango.Weight.HEAVY, markup=True)
     mw, mh = tx.size(mast)
-    it.append(Item("text", m, m, data=mast))
-    date = tx.layout(time.strftime("%B %d", time.localtime(day_start + 12 * 3600)).upper(),
-                     17, Pango.Weight.HEAVY)
-    dw, dh = tx.size(date)
-    it.append(Item("text", width - m - dw, m + mh - dh - 4 * s, data=date))
+    it.append(Item("text", m, m, data=mast, sticky=True))
     y = m + mh + 2 * s
-    it.append(Item("rect", m, y, width - 2 * m, 4 * s, colour=INK))
+    it.append(Item("rect", m, y, width - 2 * m, 4 * s, colour=INK, sticky=True))
     y += 6 * s
     note_l = tx.layout(_("All times local · Subject to change"), 11.5)
     note_r = tx.layout(_("Shaded: movies · Red frame: tonight's pick"), 11.5)
-    it.append(Item("text", m, y, data=note_l))
-    it.append(Item("text", width - m - tx.size(note_r)[0], y, data=note_r))
+    it.append(Item("text", m, y, data=note_l, sticky=True))
+    it.append(Item("text", width - m - tx.size(note_r)[0], y, data=note_r, sticky=True))
     y += tx.size(note_l)[1] + 3 * s
-    it.append(Item("rect", m, y, width - 2 * m, 1, colour=INK))
+    it.append(Item("rect", m, y, width - 2 * m, 1, colour=INK, sticky=True))
     y += 8 * s
     side = width >= 1100
     side_w = 300 * s if side else 0
     gx, gw = m, width - 2 * m - (side_w + 12 * s if side else 0)
     chan_w = 78 * s
     col_w = (gw - chan_w) / SLOTS
+    x0 = gx + chan_w                    # where the scrolled part starts
+    page.width = x0 + slots * col_w + (width - gx - gw)
+    page.timeline = (w0, col_w / 1800)
     pick = tonights_pick(channels, day_start)
     top = y
-    # the head: times on black
+    # the head: times on black (on the hour with AM / PM)
     head_h = 30 * s
-    it.append(Item("rect", gx, y, gw, head_h, colour=INK))
-    corner = tx.layout("AM" if hour % 24 < 12 else "PM", 11, Pango.Weight.HEAVY)
-    it.append(Item("text", gx + 6 * s, y + 7 * s, data=corner, colour=(1, 1, 1)))
-    for k in range(SLOTS):
-        cx = gx + chan_w + k * col_w
+    it.append(Item("rect", x0, y, slots * col_w, head_h, colour=INK))
+    for k in range(slots):
+        cx = x0 + k * col_w
+        t = w0 + k * 1800
         it.append(Item("rect", cx, y, 1, head_h, colour=(0.33, 0.33, 0.33)))
-        lay = tx.layout(ampm(w0 + k * 1800), 15, Pango.Weight.HEAVY)
+        lay = tx.layout(ampm(t, time.localtime(t).tm_min == 0), 15, Pango.Weight.HEAVY)
         it.append(Item("text", cx + 6 * s, y + (head_h - tx.size(lay)[1]) / 2, data=lay,
                        colour=(1, 1, 1)))
+    it.append(Item("rect", gx, y, chan_w, head_h, colour=INK, sticky=True))
     y += head_h
     for i, (c, evs) in enumerate(channels):
-        y = _row(page, tx, gx, y, gw, chan_w, col_w, w0, w1, i, c, evs, selected, pick, logo)
+        y = _row(page, tx, gx, y, x0 + slots * col_w - gx, chan_w, col_w, w0, w1, i, c, evs,
+                 selected, pick, logo)
     # now: a red line through the grid
     if w0 <= now < w1:
-        nx = gx + chan_w + (now - w0) / 1800 * col_w
+        nx = x0 + (now - w0) / 1800 * col_w
         it.append(Item("rect", nx - 1, top + head_h, 2, y - top - head_h, colour=RED + (0.45,)))
         it.append(Item("rect", nx - 3 * s, top + head_h - 5 * s, 6 * s, 5 * s, colour=RED))
-    it.append(Item("frame", gx, top, gw, y - top, data=2 * s))
+        page.anchor_x = page.x_of((now - 1800) // 1800 * 1800)
+    else:
+        page.anchor_x = page.x_of(at_hour(day_start, WINDOWS[window % len(WINDOWS)][0]))
+    # what scrolls goes under the margin and the sidebar, which stay
     bottom = y
+    page.covers.append((0, top, gx, y - top + 2 * s))
+    it.append(Item("rect", 0, top, gx, y - top + 2 * s, colour=PAPER, sticky=True))
     if side:
-        sy = _sidebar(page, tx, gx + gw + 12 * s, top, side_w, channels, day_start, pick,
+        sx = gx + gw
+        first = len(it)
+        hits = len(page.hits)
+        sy = _sidebar(page, tx, sx + 12 * s, top, side_w, channels, day_start, pick,
                       selected, image)
         bottom = max(bottom, sy)
+        it.insert(first, Item("rect", sx, top, width - sx, bottom - top + m, colour=PAPER))
+        for item in it[first:]:
+            item.sticky = True
+        for h in page.hits[hits:]:
+            h.sticky = True
+        page.covers.append((sx, top, width - sx, bottom - top + m))
+    it.append(Item("frame", gx, top, gw, y - top, data=2 * s, sticky=True))
     page.height = bottom + m
     return page
 
@@ -242,10 +263,8 @@ def _row(page, tx, gx, y, gw, chan_w, col_w, w0, w1, i, c, evs, selected, pick, 
     row_h = max([58 * s] + [c_[5] for c_ in cells])
     bg = ROW_ALT if i % 2 else PAPER
     it.append(Item("rect", gx, y, gw, row_h, colour=bg))
-    it.append(Item("rect", gx, y, chan_w, row_h, colour=CHANNEL_BG if i % 2 == 0 else
-                   tuple(v - 0.02 for v in CHANNEL_BG)))
     it.append(Item("rect", gx, y, gw, 1, colour=INK))
-    it.append(Item("rect", gx + chan_w - 1, y, 1, row_h, colour=INK))
+    column = len(it)
     # the channel: its number plate (or logo) and its call letters
     num = channel_number(c)
     size = logo(c) if logo else None
@@ -268,6 +287,9 @@ def _row(page, tx, gx, y, gw, chan_w, col_w, w0, w1, i, c, evs, selected, pick, 
     it.append(plate)
     if show_name:
         it.append(Item("text", gx + 3 * s, plate.y + plate.h + 2 * s, data=name))
+    # the channel column stays in place: drawn over the cells that scroll
+    head = it[column:]
+    del it[column:]
     for ev, cx, cw, lay, placed, _h in cells:
         is_pick = pick is not None and pick[1] is ev
         is_sel = selected is not None and selected == (c.key, ev.start)
@@ -286,6 +308,13 @@ def _row(page, tx, gx, y, gw, chan_w, col_w, w0, w1, i, c, evs, selected, pick, 
             _put_symbols(page, [(cx + 6 * s + px, y + 5 * s + py, b) for px, py, b in placed
                                 if px + b[1] <= cw - 9 * s])
         page.hits.append(Hit(cx, y, cw, row_h, c, ev))
+    it.append(Item("rect", gx, y, chan_w, row_h, colour=CHANNEL_BG if i % 2 == 0 else
+                   tuple(v - 0.02 for v in CHANNEL_BG), sticky=True))
+    it.append(Item("rect", gx, y, chan_w, 1, colour=INK, sticky=True))
+    it.append(Item("rect", gx + chan_w - 1, y, 1, row_h, colour=INK, sticky=True))
+    for item in head:
+        item.sticky = True
+        it.append(item)
     return y + row_h
 
 

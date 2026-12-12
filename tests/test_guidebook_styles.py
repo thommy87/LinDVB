@@ -77,9 +77,23 @@ def test_us_grid_pick_and_movies():
     assert page.images == [("https://img/x.jpg", False)]
     hit = next(h for h in page.hits if h.event.title == "Quiz Kings")
     assert page.hit(hit.x + 3, hit.y + 3).event.title == "Quiz Kings"
-    # the morning has nothing of it
-    late = us.layout_page(gb.text_context(), 900, chans, day0, 8, now=at(19), window=0)
-    assert not late.hits
+    # the whole day (5.00 to 5.00) scrolls sideways; six hours fit the screen
+    assert page.width > 1600 * 3
+    assert page.x_of(day0) == 0
+    assert page.x_of(at(11)) == pytest.approx(page.x_of(at(8)) * 2)
+    assert page.anchor_x == pytest.approx(page.x_of(at(18, 30)))          # now: 19.00
+    other = us.layout_page(gb.text_context(), 1600, chans, day0, 8, now=at(10) + 86400,
+                           window=0)
+    assert other.anchor_x == pytest.approx(other.x_of(at(6)))              # the morning
+    # the channel column and the sidebar stay in place and catch the clicks
+    cell = next(h for h in page.hits if not h.sticky and h.event.title == "Quiz Kings")
+    scroll = page.x_of(at(18))
+    assert page.hit(cell.x + 5, cell.y + 5, scroll).event.title == "Quiz Kings"
+    pick_box = next(h for h in page.hits if h.sticky)
+    assert page.hit(pick_box.x + scroll + 5, pick_box.y + 5, scroll).sticky
+    column = next(i for i in page.items if i.kind == "numplate")
+    assert column.sticky
+    assert page.hit(column.x + scroll + 2, column.y + 2, scroll) is None
 
 
 def test_japanese_page_blocks_and_marks():
@@ -103,6 +117,31 @@ def test_japanese_page_blocks_and_marks():
     assert page.anchor > 0                                       # opens at now
     other = jp.layout_page(gb.text_context(), 1400, chans, day0, 5, now=at(10) + 3 * 86400)
     assert other.anchor > page.anchor                            # another day: the evening
+
+
+def test_japanese_rows_grow_for_short_programmes_and_heads_stay_on_top():
+    day0 = gb.day_bounds(at(12))[0]
+    evs = [Event(at(2, 30) + 86400, 25 * 60, "観察記録"),
+           Event(at(2, 55) + 86400, 5 * 60, "DRIVING SCHOOL"),
+           Event(at(3) + 86400, 30 * 60, "ショッピング")]
+    plain = [Event(at(2) + 86400, 7200, "深夜映画")]
+    chans = [(_ch(0, "東和総合", ""), evs), (_ch(1, "中央", ""), plain)]
+    page = jp.layout_page(gb.text_context(), 1400, chans, day0, 5, now=at(10))
+    short = next(h for h in page.hits if h.event is evs[1])
+    long_ = next(h for h in page.hits if h.event is evs[2])
+    probe = gb._Text(gb.text_context(), 1400 / 1600, jp.FAMILY)
+    line = probe.size(probe.layout("Xg", 13.5))[1]
+    assert short.h >= line                                       # room for its title
+    assert long_.h == pytest.approx(30 * jp.PX_PER_MIN * 1400 / 1600)   # others unchanged
+    film = next(h for h in page.hits if h.event is plain[0])
+    assert film.y + film.h == pytest.approx(long_.y + long_.h + 30 * jp.PX_PER_MIN * 1400 / 1600)
+    head = [i for i in page.items if i.top]
+    assert head and page.pin_y is not None
+    assert page.top_shift(0) == 0 and page.top_shift(page.pin_y + 500) == 500
+    # a click on the head that moved down does not reach the programme below it
+    scroll = short.y                          # the head now starts at its top
+    assert page.hit(short.x + 2, short.y + 2, 0, scroll) is None
+    assert page.hit(short.x + 2, short.y + 2) is short
 
 
 @pytest.mark.parametrize("style", ["europe", "us", "japan"])

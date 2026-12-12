@@ -248,6 +248,8 @@ class Item:
     h: float = 0
     data: object = None
     colour: tuple = INK
+    sticky: bool = False            # stays in place when the page scrolls sideways
+    top: bool = False               # stays at the top when the page scrolls down past it
 
 
 @dataclass
@@ -259,6 +261,7 @@ class Hit:
     channel: object
     event: object
     what: str = "select"            # select, record
+    sticky: bool = False
 
 
 @dataclass
@@ -270,12 +273,39 @@ class Page:
     images: list = field(default_factory=list)      # (url, from DVB-I) of its pictures
     paper: tuple = PAPER
     anchor: float = 0               # where to scroll to on a new page (the evening)
+    anchor_x: float = 0             # the same sideways (a page wider than the screen)
+    covers: list = field(default_factory=list)      # sticky (x, y, w, h) over the rest
+    timeline: tuple = ()            # (time at x 0 of the scrolled part, px per second)
+    pin_y: float = None             # where the "top" items start (column heads)
+    top_covers: list = field(default_factory=list)  # (x, y, w, h) of the top items
 
-    def hit(self, x, y):
+    def top_shift(self, scroll_y):
+        """How far the "top" items move down to stay on screen at *scroll_y*."""
+        return 0 if self.pin_y is None else max(0.0, scroll_y - self.pin_y)
+
+    def hit(self, x, y, scroll_x=0, scroll_y=0):
+        """The click target at (*x*, *y*) of the page scrolled by *scroll_x*/*scroll_y*."""
+        dy = self.top_shift(scroll_y)
+        if any(cx <= x < cx + cw and cy + dy <= y < cy + dy + ch
+               for cx, cy, cw, ch in self.top_covers):
+            return None
+        sx = x - scroll_x
         for h in reversed(self.hits):
-            if h.x <= x < h.x + h.w and h.y <= y < h.y + h.h:
+            if h.sticky and h.x <= sx < h.x + h.w and h.y <= y < h.y + h.h:
+                return h
+        if any(cx <= sx < cx + cw and cy <= y < cy + ch for cx, cy, cw, ch in self.covers):
+            return None
+        for h in reversed(self.hits):
+            if not h.sticky and h.x <= x < h.x + h.w and h.y <= y < h.y + h.h:
                 return h
         return None
+
+    def x_of(self, t):
+        """The sideways scroll that brings time *t* to the left edge."""
+        if not self.timeline:
+            return 0
+        t0, per_s = self.timeline
+        return max(0.0, min(self.width, (t - t0) * per_s))
 
 
 class _Text:
@@ -763,13 +793,35 @@ def _halftone(cr, x, y, w, h):
     cr.restore()
 
 
-def draw_page(cr, page, clip=None, logo_surface=None, image_surface=None, scale=1.0):
+def draw_page(cr, page, clip=None, logo_surface=None, image_surface=None, scale=1.0,
+              scroll_x=0, scroll_y=0):
     """Draw *page* with cairo. *logo_surface(channel)* and *image_surface(url)*
-    give cairo surfaces (or None). *clip* is (y0, y1), the part on screen."""
+    give cairo surfaces (or None). *clip* is (y0, y1), the part on screen.
+    A page wider than the screen scrolls sideways by *scroll_x*; its sticky
+    items (channel column, sidebar) stay in place, drawn over the rest; the
+    same for its "top" items (column heads) when it scrolls down by *scroll_y*."""
     _rgba(cr, page.paper)
     cr.paint()
     y0, y1 = clip if clip else (-1e9, 1e9)
-    for item in page.items:
+    _draw_items(cr, [i for i in page.items if not i.sticky and not i.top], y0, y1,
+                logo_surface, image_surface, scale)
+    sticky = [i for i in page.items if i.sticky]
+    if sticky:
+        cr.save()
+        cr.translate(scroll_x, 0)
+        _draw_items(cr, sticky, y0, y1, logo_surface, image_surface, scale)
+        cr.restore()
+    top = [i for i in page.items if i.top]
+    if top:
+        dy = page.top_shift(scroll_y)
+        cr.save()
+        cr.translate(0, dy)
+        _draw_items(cr, top, y0 - dy, y1 - dy, logo_surface, image_surface, scale)
+        cr.restore()
+
+
+def _draw_items(cr, items, y0, y1, logo_surface, image_surface, scale):
+    for item in items:
         if item.kind != "column" and (item.y > y1 or item.y + max(item.h, 40) < y0):
             continue
         x, y, w, h = item.x, item.y, item.w, item.h
@@ -1149,12 +1201,18 @@ class MagazineView:
         keys.connect("key-pressed", self._on_key)
         self.area.add_controller(keys)
         self.sw = Gtk.ScrolledWindow(vexpand=True, hexpand=True,
-                                     hscrollbar_policy=Gtk.PolicyType.NEVER)
+                                     hscrollbar_policy=Gtk.PolicyType.AUTOMATIC)
         self.sw.set_child(self.area)
         self.sw.get_vadjustment().connect("value-changed", lambda *_a: self.area.queue_draw())
         # the page's new height reaches the adjustment with the next allocation
         self._anchor = None
         self.sw.get_vadjustment().connect("changed", self._apply_anchor)
+        # a page wider than the screen (the US grid's whole day) scrolls sideways
+        self._anchor_x = None
+        hadj = self.sw.get_hadjustment()
+        hadj.connect("value-changed", lambda *_a: self.area.queue_draw())
+        hadj.connect("changed", self._apply_anchor_x)
+        hadj.connect("notify::page-size", lambda *_a: self._on_resize(None, 0, 0))
         box.append(self.sw)
         self.widget = box
         self._want_anchor = True
@@ -1168,6 +1226,22 @@ class MagazineView:
                 adj.get_upper() >= self._page.height - 1:
             adj.set_value(self._anchor)
             self._anchor = None
+
+    def _apply_anchor_x(self, adj):
+        if self._anchor_x is None or self._page is None:
+            return
+        if adj.get_upper() - adj.get_page_size() >= self._anchor_x or \
+                adj.get_upper() >= self._page.width - 1:
+            value, self._anchor_x = self._anchor_x, None
+            # The adjustment changes while the viewport allocates; a value set
+            # right here would not move the child, so set it once that is done.
+            from gi.repository import GLib
+
+            def _set():
+                adj.set_value(value)
+                self.area.queue_draw()
+                return False
+            GLib.idle_add(_set)
 
     # -- style ------------------------------------------------------------------------
     def _fill_sizes(self):
@@ -1198,9 +1272,15 @@ class MagazineView:
         self.refresh(scroll_top=True)
 
     def _on_window(self):
-        self.app.settings[US_WINDOW_KEY] = self.window_dd.get_selected()
+        """The US grid holds the whole day: go to the part chosen."""
+        i = self.window_dd.get_selected()
+        self.app.settings[US_WINDOW_KEY] = i
         self._save()
-        self.refresh(scroll_top=True)
+        if self._page is not None and self._page.timeline:
+            from . import guidebook_us
+            hour = guidebook_us.WINDOWS[i % len(guidebook_us.WINDOWS)][0]
+            self._anchor_x = self._page.x_of(guidebook_us.at_hour(self.day_start(), hour))
+            self._apply_anchor_x(self.sw.get_hadjustment())
 
     # -- the channels of the page ------------------------------------------------
     @property
@@ -1276,7 +1356,7 @@ class MagazineView:
     def _build(self, start):
         window = self.window_dd.get_selected()
         symbols = styles.app_style(self.app.settings, self.app.db.channels)
-        key = (self.style, symbols, window, start, self.per_page, self.day_start(), self._width,
+        key = (self.style, symbols, start, self.per_page, self.day_start(), self._width,
                self.selected)
         page = self._pages.get(key)
         if page is None:
@@ -1311,15 +1391,23 @@ class MagazineView:
         self.prev_btn.set_sensitive(start > 0)
         self.next_btn.set_sensitive(start + per < n)
         self.area.set_content_height(int(math.ceil(self._page.height)))
+        wide = self._page.width > self._width + 1
+        # (a size request: the content width alone is only the natural width,
+        # and the viewport gives its child the minimum)
+        self.area.set_size_request(int(math.ceil(self._page.width)) if wide else -1, -1)
+        size = (self.area.get_size_request()[0], self.area.get_content_height())
+        if size != getattr(self, "_size", None):
+            # a size set while the window lays itself out waits for the next
+            # layout: ask for it
+            self._size = size
+            GLib.idle_add(lambda: self.area.queue_resize() and False)
         self.area.queue_draw()
         if self._want_anchor:
             self._want_anchor = False
             self._anchor = self._page.anchor
+            self._anchor_x = self._page.anchor_x if wide else 0
+            self._apply_anchor_x(self.sw.get_hadjustment())
             self._apply_anchor(self.sw.get_vadjustment())
-            if self._anchor is not None:
-                # a new height set while the window lays itself out waits for
-                # the next layout: ask for it
-                GLib.idle_add(lambda: self.area.queue_resize() and False)
         for url, dvbi in self._page.images:
             self.pictures.get(url, dvbi)
         if self._prefetch_id:
@@ -1337,7 +1425,10 @@ class MagazineView:
         return False
 
     def _on_resize(self, _area, w, _h):
-        if w != self._width:
+        # the width on screen (the area itself is wider for a page that scrolls)
+        page_size = self.sw.get_hadjustment().get_page_size()
+        w = int(page_size) if page_size > 0 else (w or self.area.get_width())
+        if w > 0 and w != self._width:
             self._width = w
             self._pages.clear()
             self._relayout()
@@ -1391,11 +1482,12 @@ class MagazineView:
         scale = area.get_scale_factor() if hasattr(area, "get_scale_factor") else 1
         draw_page(cr, self._page, clip=(y0 - 50, y0 + adj.get_page_size() + 50),
                   logo_surface=self._logo_surface, image_surface=self.pictures.get,
-                  scale=scale)
+                  scale=scale, scroll_x=self.sw.get_hadjustment().get_value(), scroll_y=y0)
 
     def _on_click(self, gesture, _n, x, y):
         self.area.grab_focus()
-        hit = self._page.hit(x, y) if self._page else None
+        hit = self._page.hit(x, y, self.sw.get_hadjustment().get_value(),
+                                self.sw.get_vadjustment().get_value()) if self._page else None
         if hit is None:
             return
         self.selected = (hit.channel.key, hit.event.start)
@@ -1405,7 +1497,8 @@ class MagazineView:
             self.on_record(hit.channel, hit.event)
 
     def _on_motion(self, _ctl, x, y):
-        hit = self._page.hit(x, y) if self._page else None
+        hit = self._page.hit(x, y, self.sw.get_hadjustment().get_value(),
+                                self.sw.get_vadjustment().get_value()) if self._page else None
         self.area.set_cursor_from_name("pointer" if hit else None)
 
     def _on_key(self, _ctl, keyval, _code, _state):
