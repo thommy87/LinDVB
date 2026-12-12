@@ -244,5 +244,8 @@ def test_capture_collects_repeated_eit_of_a_busy_carousel(tmp_path, monkeypatch)
     cap.start()
     loop.run()
     cap.destroy()
-    assert keys == [("10002:10301", 2), ("10002:10301", 3), ("10005:20001", 2),
-                    ("10002:10302", 3)]
+    # the main loop gets the sections in batches, a service's events together
+    got = {}
+    for key, n in keys:
+        got[key] = got.get(key, 0) + n
+    assert got == {"10002:10301": 5, "10005:20001": 2, "10002:10302": 3}

@@ -16,7 +16,8 @@ from gi.repository import Gio, GLib, Gst, Gtk  # noqa: E402
 from . import channels as channels_mod  # noqa: E402
 from .channels import ChannelDB, import_file  # noqa: E402
 from .config import APP_ID, Settings  # noqa: E402
-from .epg import EPGStore, apply_timezone, read_xmltv  # noqa: E402
+from .epg import EPGStore, apply_timezone, hold_gc, lower_priority, read_xmltv, release_gc  # noqa: E402
+from . import guidejobs  # noqa: E402
 from .plugins import PluginManager  # noqa: E402
 from .recorder import TimerManager  # noqa: E402
 from .tuner import TunerManager  # noqa: E402
@@ -24,7 +25,7 @@ from . import i18n  # noqa: E402
 from .i18n import _  # noqa: E402
 
 
-GUIDE_INTERVAL = 6 * 3600         # DVB-I content guide refresh
+from .guidejobs import GUIDE_INTERVAL  # noqa: E402  (DVB-I content guide refresh)
 PLUGIN_EPG_DELAY = 25             # s after the start: the plugins' guide sources
 
 
@@ -102,7 +103,10 @@ class LinDVBApp(Gtk.Application):
         Gtk.Application.do_startup(self)
         apply_timezone(self.settings)
         self.epg = EPGStore(persist=self.settings.get("epg_save", True))
+        import gc
+        gc.freeze()                 # the stored guide stays: not looked at by every collection
         self.epg.linker = self._epg_links
+        self.epg.main_call = GLib.idle_add
         self.apply_epg_priority()
         self.tuners = TunerManager(self.settings, ca_factory=self.plugins.make_ca_provider,
                                    plugins=self.plugins)
@@ -128,10 +132,17 @@ class LinDVBApp(Gtk.Application):
         GLib.timeout_add_seconds(20, lambda: (self.refresh_tvheadend_lists(
             done=self.update_tvheadend_guide), False)[1])
         GLib.timeout_add_seconds(GUIDE_INTERVAL, lambda: (self.update_tvheadend_guide(), True)[1])
-        # radio stations: their RadioDNS guide at the start and every few hours
+        # radio stations: their RadioDNS guide, the DVB-I content guide and the
+        # XMLTV sources: in the background a while after the start, one after
+        # the other (lindvb.guidejobs)
         self._radiodns_busy = False
+        self._xmltv_busy = False
         self.radiodns_new = []      # working servers not on the community list (to share)
-        GLib.timeout_add_seconds(30, self._radiodns_check)
+        self._bg_tried = {}         # guide job -> when it last started in this run
+        self._bg_running = None
+        self._bg_timer = 0
+        self._bg_started = time.monotonic()
+        self._bg_schedule(guidejobs.START_DELAY)
         # guide sources of plugins (PluginAPI.add_epg_source): soon after the
         # start, then each at its own interval
         for source in self.plugins.epg_sources:
@@ -221,14 +232,68 @@ class LinDVBApp(Gtk.Application):
 
     # -- EPG -------------------------------------------------------------------
     def on_eit(self, _cap, key, events):
-        for ev in events:
-            self.epg.add(key, ev, "eit")
+        self.epg.add_many(key, events, "eit")
         self._epg_dirty = True
 
     def on_provider_epg(self, _cap, key, events):
-        for ev in events:
-            self.epg.add(key, ev, "provider")
+        self.epg.add_many(key, events, "provider")
         self._epg_dirty = True
+
+    def run_sliced(self, steps, finish=None, budget=0.008):
+        """Work through the iterator *steps* on the main loop in slices of
+        *budget* seconds, so the window stays responsive while a big guide
+        goes into the store; *finish()* runs afterwards."""
+        steps = iter(steps)
+
+        def run():
+            if guidejobs.run_slices(steps, budget, time.monotonic):
+                return True
+            if finish:
+                finish()
+            return False
+        GLib.idle_add(run)
+
+    # -- guides from the internet in the background (lindvb.guidejobs) ------------
+    def _bg_schedule(self, delay):
+        if self._bg_timer:
+            GLib.source_remove(self._bg_timer)
+        self._bg_timer = GLib.timeout_add_seconds(max(1, int(delay)), self._bg_tick)
+
+    def _bg_kick(self):
+        """A guide became due (e.g. new DVB-I channels): soon, but not before
+        the start delay."""
+        if self._bg_running is None:
+            left = guidejobs.START_DELAY - (time.monotonic() - self._bg_started)
+            self._bg_schedule(max(left, 5))
+
+    def _bg_tick(self):
+        self._bg_timer = 0
+        if self._bg_running is not None:
+            return False
+        from . import contentguide
+        jobs = guidejobs.due_jobs(
+            self.settings, time.time(), self._bg_tried,
+            dvbi=bool(contentguide.sources_for(self.db.channels)),
+            radio=any(c.radio for c in self.db.channels))
+        for job in jobs:
+            self._bg_tried[job] = time.time()
+            kind, loc = job
+            if kind == "dvbi":
+                started = self.update_dvbi_guide(done=lambda *_a: self._bg_done())
+            elif kind == "radiodns":
+                started = self.update_radiodns(done=lambda *_a: self._bg_done())
+            else:
+                started = self.update_xmltv(locations=[loc], done=lambda *_a: self._bg_done(),
+                                            quiet=True)
+            if started:
+                self._bg_running = job
+                return False
+        self._bg_schedule(guidejobs.CHECK)
+        return False
+
+    def _bg_done(self):
+        self._bg_running = None
+        self._bg_schedule(guidejobs.GAP)
 
     def _epg_links(self):
         """Store key -> all guide keys of the channel (see Channel.epg_links);
@@ -288,11 +353,16 @@ class LinDVBApp(Gtk.Application):
             self.epg.notify()
         return True
 
-    def update_xmltv(self, locations=None, done=None):
+    def update_xmltv(self, locations=None, done=None, quiet=False):
         """Load the internet guides (Preferences ▸ EPG ▸ XMLTV sources) in the
         background: all of them and the Tvheadend guides, or only those at
-        *locations*. *done(message)* runs on the main thread afterwards."""
-        from . import tvheadend, xmltvsources
+        *locations*. One source after the other: download, reading and the
+        channel matching in a thread with a low priority, the programmes go
+        into the guide in small slices, and each source is stored when it is
+        done (LinDVB ended in between keeps those). *done(message)* runs on
+        the main thread afterwards. *quiet*: no status while loading (the
+        background updates)."""
+        from . import tvheadend, xmltvmatch, xmltvsources
         srcs = list(self.settings.get("xmltv_sources") or [])
         if locations is None:
             if tvheadend.servers(self.settings):
@@ -306,64 +376,135 @@ class LinDVBApp(Gtk.Application):
                 self.window.set_status(_("Add an XMLTV source in the preferences first "
                                          "(EPG ▸ Internet EPG)"))
             return False
-        if self.window is not None:
+        if self._xmltv_busy:
+            if not quiet and self.window is not None:
+                self.window.set_status(_("The XMLTV guide is already being loaded…"))
+            return False
+        self._xmltv_busy = True
+        hold_gc()
+        if self.window is not None and not quiet:
             self.window.set_status(_("Downloading XMLTV guide…"))
         language = self.settings.get("epg_language", "")
+        summary = {"total": 0, "matched": None, "unmatched": 0, "errors": []}
 
-        def work():
-            results = []
-            for src in srcs:
+        def start(i):
+            if i >= len(srcs):
+                return finish_all()
+            src = srcs[i]
+            infos = xmltvmatch.channel_infos(self.db.channels)
+            sources = list(self.settings.get("xmltv_sources") or [])
+            if len(srcs) > 1 and not quiet and self.window is not None:
+                self.window.set_status(_("Downloading XMLTV guide…") + f" ({i + 1}/{len(srcs)})")
+
+            def work():
+                lower_priority()
+                loc = src.get("location", "")
                 try:
-                    channels, items = read_xmltv(xmltvsources.fetch(src), language)
-                    results.append((src, channels, items, ""))
+                    channels, items = read_xmltv(xmltvsources.fetch(src), language, gentle=True)
+                    grouped = {}
+                    for cid, ev in items:
+                        grouped.setdefault(cid, []).append(ev)
+                    by_source = xmltvsources.load_channels()
+                    by_source[loc] = channels
+                    guide = xmltvsources.all_channels(by_source, sources)
+                    matches = xmltvmatch.match_all(infos, guide)
+                    res = (channels, grouped, len(items), by_source, guide, matches, "")
                 except Exception as e:  # network, file and XML errors are reported to the user
-                    results.append((src, {}, [], str(e) or type(e).__name__))
-            GLib.idle_add(self._apply_xmltv, results, done)
-        threading.Thread(target=work, daemon=True).start()
+                    res = ({}, {}, 0, None, None, None, str(e) or type(e).__name__)
+                GLib.idle_add(apply, i, src, res)
+            threading.Thread(target=work, daemon=True, name="xmltv").start()
+
+        def apply(i, src, res):
+            try:
+                store(i, src, res)
+            except Exception as e:  # noqa: BLE001 - the next sources must still load
+                summary["errors"].append(f"{src.get('name', '')}: {e}")
+                start(i + 1)
+            return False
+
+        def store(i, src, res):
+            channels, grouped, count, by_source, guide, matches, error = res
+            loc = src.get("location", "")
+            if not xmltvsources.find(self.settings.get("xmltv_sources") or [], loc):
+                start(i + 1)                # removed while it was loading
+                return False
+            if error:
+                summary["errors"].append(f"{src.get('name', loc)}: {error}")
+                self._xmltv_store(xmltvsources.touch(
+                    list(self.settings.get("xmltv_sources") or []), loc, 0, 0, error=error))
+                start(i + 1)
+                return False
+
+            def steps():
+                for cid, evs in grouped.items():
+                    self.epg.add_many("xmltv:" + cid, evs, "xmltv")
+                    yield
+
+            def stored():
+                try:
+                    if xmltvsources.find(self.settings.get("xmltv_sources") or [], loc):
+                        keep()
+                except Exception as e:  # noqa: BLE001 - the next sources must still load
+                    summary["errors"].append(f"{src.get('name', loc)}: {e}")
+                start(i + 1)
+
+            def keep():
+                self._xmltv_store(xmltvsources.touch(
+                    list(self.settings.get("xmltv_sources") or []), loc,
+                    len(channels), count), by_source, guide)
+                new, matched, unmatched = matches
+                changed = False
+                for c in self.db.channels:
+                    cid = new.get(c.key)
+                    if cid is not None and c.is_iptv and not c.xmltv_manual and \
+                            not c.tvh_server and c.xmltv_id != cid:
+                        c.xmltv_id, changed = cid, True
+                if changed:
+                    self.db.save()
+                summary["total"] += count
+                summary["matched"], summary["unmatched"] = matched, unmatched
+                self.epg.relink()
+                self.epg.notify()
+                self.epg.save_async()
+            self.run_sliced(steps(), stored)
+            return False
+
+        def finish_all():
+            self._xmltv_busy = False
+            release_gc()
+            msg = _("XMLTV: {n} programmes loaded, {matched} IPTV channels matched").format(
+                n=summary["total"], matched=summary["matched"] or 0)
+            if summary["unmatched"]:
+                msg += _(", {unmatched} without guide (Preferences ▸ EPG ▸ Match IPTV Channels)").format(
+                    unmatched=summary["unmatched"])
+            if summary["errors"]:
+                msg += " (" + "; ".join(summary["errors"]) + ")"
+            if self.window is not None and (not quiet or summary["errors"] or summary["total"]):
+                self.window.set_status(msg)
+            if done:
+                done(msg)
+
+        start(0)
         return True
 
-    def _apply_xmltv(self, results, done=None):
+    def _save_settings(self):
+        try:
+            self.settings.save()
+        except OSError:
+            pass
+
+    def _xmltv_store(self, sources, by_source=None, guide=None):
+        """Remember the state of the XMLTV sources (and the guide channels)."""
         from . import xmltvmatch, xmltvsources
-        by_source = xmltvsources.load_channels()
-        sources = list(self.settings.get("xmltv_sources") or [])
-        total, errors = 0, []
-        for src, channels, items, error in results:
-            loc = src.get("location", "")
-            if not xmltvsources.find(sources, loc):
-                continue                    # removed while it was loading
-            if error:
-                errors.append(f"{src.get('name', loc)}: {error}")
-                sources = xmltvsources.touch(sources, loc, 0, 0, error=error)
-                continue
-            for cid, ev in items:
-                self.epg.add("xmltv:" + cid, ev, "xmltv")
-            by_source[loc] = channels
-            sources = xmltvsources.touch(sources, loc, len(channels), len(items))
-            total += len(items)
         self.settings["xmltv_sources"] = sources
         try:
             self.settings.save()
-            xmltvsources.save_channels(by_source)
+            if by_source is not None:
+                xmltvsources.save_channels(by_source)
+            if guide is not None:
+                xmltvmatch.save_channels(guide)
         except OSError:
             pass
-        guide = xmltvsources.all_channels(by_source, sources)
-        xmltvmatch.save_channels(guide)
-        matched, unmatched = xmltvmatch.auto_match(self.db.channels, guide)
-        self.db.save()
-        self.epg.relink()
-        self.epg.notify()
-        self.epg.save()
-        msg = _("XMLTV: {n} programmes loaded, {matched} IPTV channels matched").format(
-            n=total, matched=matched)
-        if unmatched:
-            msg += _(", {unmatched} without guide (Preferences ▸ EPG ▸ Match IPTV Channels)").format(unmatched=unmatched)
-        if errors:
-            msg += " (" + "; ".join(errors) + ")"
-        if self.window is not None:
-            self.window.set_status(msg)
-        if done:
-            done(msg)
-        return False
 
     def remove_xmltv_source(self, location):
         """Forget the guide at *location*, with the programmes only it had."""
@@ -395,7 +536,7 @@ class LinDVBApp(Gtk.Application):
         self.db.save()
         self.epg.relink()
         self.epg.notify()
-        self.epg.save()
+        self.epg.save_async()
         return len(gone)
 
     # -- Tvheadend ---------------------------------------------------------------
@@ -451,6 +592,7 @@ class LinDVBApp(Gtk.Application):
         language = self.settings.get("epg_language", "")
 
         def work():
+            lower_priority()
             results = []
             for src in srcs:
                 base = src.get("location", "")
@@ -466,26 +608,35 @@ class LinDVBApp(Gtk.Application):
 
     def _apply_tvheadend_guide(self, results, done=None):
         from . import tvheadend
-        self._tvh_busy = False
         total, errors = 0, []
+        grouped = {}
         for base, channels, items, error in results:
             if error:
                 errors.append(error)
                 continue
             for cid, ev in items:
-                self.epg.add("xmltv:" + cid, ev, "xmltv")
+                grouped.setdefault(cid, []).append(ev)
             tvheadend.match_guide(self.db.channels, base, channels)
             total += len(items)
-        self.db.save()
-        self.epg.notify()
-        self.epg.save()
-        msg = _("Tvheadend: {n} programmes loaded").format(n=total)
-        if errors:
-            msg += " (" + "; ".join(errors) + ")"
-        if self.window is not None:
-            self.window.set_status(msg)
-        if done:
-            done(msg)
+
+        def steps():
+            for cid, evs in grouped.items():
+                self.epg.add_many("xmltv:" + cid, evs, "xmltv")
+                yield
+
+        def finish():
+            self._tvh_busy = False
+            self.db.save()
+            self.epg.notify()
+            self.epg.save_async()
+            msg = _("Tvheadend: {n} programmes loaded").format(n=total)
+            if errors:
+                msg += " (" + "; ".join(errors) + ")"
+            if self.window is not None:
+                self.window.set_status(msg)
+            if done:
+                done(msg)
+        self.run_sliced(steps(), finish)
         return False
 
     # -- plugin guide sources -----------------------------------------------------
@@ -504,24 +655,19 @@ class LinDVBApp(Gtk.Application):
         return True                     # again after the interval
 
     def _apply_plugin_epg(self, items):
+        grouped = {}
         for key, ev in items:
-            self.epg.add(key, ev, "plugin")
+            grouped.setdefault(key, []).append(ev)
+        for key, evs in grouped.items():
+            self.epg.add_many(key, evs, "plugin")
         if items:
             self._epg_dirty = True
         return False
 
     # -- RadioDNS ----------------------------------------------------------------
-    def _radiodns_check(self):
-        import time
-        if time.time() - float(self.settings.get("radiodns_last") or 0) >= GUIDE_INTERVAL:
-            self.update_radiodns()
-        GLib.timeout_add_seconds(3600, self._radiodns_check)
-        return False
-
     def update_radiodns(self, done=None):
         """Match the radio channels to RadioDNS SPI stations and load their
         programme (today and tomorrow) in the background."""
-        import time
         from . import radiodns
         if self._radiodns_busy or not self.settings.get("radiodns", True):
             return False
@@ -529,12 +675,13 @@ class LinDVBApp(Gtk.Application):
         if not radios:
             return False
         self._radiodns_busy = True
-        self.settings["radiodns_last"] = time.time()
+        hold_gc()
         servers = list(self.settings.get("radiodns_hosts") or [])
         use_list = bool(self.settings.get("radiodns_community", True))
         apis_off = list(self.settings.get("radio_apis_off") or [])
 
         def work():
+            lower_priority()
             cache = radiodns.load_cache()
             try:
                 # the community list from the repository; switched off, the
@@ -565,7 +712,6 @@ class LinDVBApp(Gtk.Application):
     def _apply_radiodns(self, result, done=None):
         from . import radiodns, stationapis
         matched, guides, logos, errors, new = result
-        self._radiodns_busy = False
         shared = set(self.settings.get("radiodns_shared") or [])
         self.radiodns_new = [e for e in new if e not in shared]
         changed = logos_changed = own_logos = False
@@ -586,13 +732,15 @@ class LinDVBApp(Gtk.Application):
             elif logo and c.logo != logo and (not c.logo or c.logo.startswith(own)
                                               or not os.path.exists(c.logo)):
                 c.logo, changed, logos_changed = logo, True, True
-        count = 0
-        for ident, events in guides.items():
-            # a broadcaster's own API ranks after RadioDNS (epgmerge.LAST)
-            src = "api" if ident.startswith(stationapis.HOST + "/") else "spi"
-            for ev in events:
-                self.epg.add("spi:" + ident, ev, src)
-            count += len(events)
+        count = sum(len(events) for events in guides.values())
+
+        def steps():
+            for ident, events in guides.items():
+                # a broadcaster's own API ranks after RadioDNS (epgmerge.LAST)
+                src = "api" if ident.startswith(stationapis.HOST + "/") else "spi"
+                self.epg.add_many("spi:" + ident, events, src)
+                yield
+        self.run_sliced(steps(), lambda: self._radiodns_stored(result, count, done))
         if changed:
             self.db.save()
         if logos_changed and self.window is not None:
@@ -602,9 +750,21 @@ class LinDVBApp(Gtk.Application):
         if own_logos and self.window is not None:
             from .ui.iptv import fetch_logos
             fetch_logos(self)
+        return False
+
+    def _radiodns_stored(self, result, count, done=None):
+        """The RadioDNS programmes are in the guide: store it, report."""
+        _matched, guides, _logos, errors, _new = result
+        self._radiodns_busy = False
+        release_gc()
+        if guides or not errors:
+            # loaded: the next time in GUIDE_INTERVAL; an error (offline) or
+            # LinDVB ended before this: again soon (lindvb.guidejobs)
+            self.settings["radiodns_last"] = time.time()
+            self._save_settings()
         self.epg.relink()
         self.epg.notify()
-        self.epg.save()
+        self.epg.save_async()
         msg = _("RadioDNS: {n} programmes for {m} radio stations").format(
             n=count, m=sum(bool(e) for e in guides.values()))
         if errors and not guides:
@@ -616,7 +776,6 @@ class LinDVBApp(Gtk.Application):
             self.window.set_status(msg)
         if done:
             done(msg)
-        return False
 
     def share_radiodns(self, parent=None, done=None):
         """Offer the new RadioDNS servers for the community list as a prepared
@@ -668,10 +827,9 @@ class LinDVBApp(Gtk.Application):
                             block=block)
 
     def _dvbi_check(self):
-        import time
-        if not self.dvbi_next():
-            if time.time() - float(self.settings.get("dvbi_guide_last") or 0) >= GUIDE_INTERVAL:
-                self.update_dvbi_guide()
+        """The DVB-I service lists, daily; their content guide is loaded with
+        the other internet guides (lindvb.guidejobs)."""
+        self.dvbi_next()
         GLib.timeout_add_seconds(3600, self._dvbi_check)
         return False
 
@@ -694,7 +852,6 @@ class LinDVBApp(Gtk.Application):
     def update_dvbi_guide(self, done=None):
         """Load the DVB-I content guide of all DVB-I channels in the
         background (IT-6: now/next, today and 7 days ahead)."""
-        import time
         from concurrent.futures import ThreadPoolExecutor
         from . import contentguide
         if self._guide_busy or not self.settings.get("dvbi_guide", True) or \
@@ -704,29 +861,43 @@ class LinDVBApp(Gtk.Application):
         if not sources:
             return False
         self._guide_busy = True
-        self.settings["dvbi_guide_last"] = time.time()
+        hold_gc()
+
+        def load(src, **kw):
+            lower_priority()
+            return contentguide.load_guide(src, **kw)
 
         def work():
-            # now/next of all channels first, so the list shows them quickly
-            with ThreadPoolExecutor(4) as pool:
-                first = list(pool.map(lambda s: contentguide.load_guide(s, days=False), sources))
+            # now/next of all channels first, so the list shows them quickly;
+            # two servers at a time (it is read and parsed here too)
+            with ThreadPoolExecutor(2) as pool:
+                first = list(pool.map(lambda s: load(s, days=False), sources))
             GLib.idle_add(add, sources, first, False)
-            with ThreadPoolExecutor(4) as pool:
-                full = list(pool.map(lambda s: contentguide.load_guide(s, details=False), sources))
+            with ThreadPoolExecutor(2) as pool:
+                full = list(pool.map(lambda s: load(s, details=False), sources))
             GLib.idle_add(add, sources, full, True)
 
         def add(srcs, results, last):
-            count, with_guide, failed = 0, 0, 0
-            for src, (events, errors) in zip(srcs, results):
-                for ev in events:
-                    self.epg.add(src.key, ev, "dvbi")
-                count += len(events)
-                with_guide += bool(events)
-                failed += bool(errors and not events)
+            count = sum(len(events) for events, _errors in results)
+            with_guide = sum(bool(events) for events, _errors in results)
+            failed = sum(bool(errors and not events) for events, errors in results)
+
+            def steps():
+                for src, (events, _errors) in zip(srcs, results):
+                    self.epg.add_many(src.key, events, "dvbi")
+                    yield
+            self.run_sliced(steps(), lambda: added(count, with_guide, failed, last))
+            return False
+
+        def added(count, with_guide, failed, last):
             self.epg.notify()
             if last:
                 self._guide_busy = False
-                self.epg.save()
+                release_gc()
+                if with_guide or not failed:
+                    self.settings["dvbi_guide_last"] = time.time()
+                    self._save_settings()
+                self.epg.save_async()
                 msg = f"DVB-I guide: {count} programmes for {with_guide} channels"
                 if failed:
                     msg += f", {failed} guide servers did not answer"

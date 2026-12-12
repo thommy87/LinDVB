@@ -137,48 +137,71 @@ def write(category, *parts):
         msg = " ".join(str(p) for p in parts)
     except Exception:  # noqa: BLE001 - logging must never break LinDVB
         return
-    t = time.time()
-    thread = threading.current_thread()
-    where = "" if thread is threading.main_thread() else f" [{thread.name}]"
     with _lock:
         _flush_repeats()
-        _emit(f"{_stamp(t)} {category}{where}: {scrub(msg)}")
+        _line(category, msg, time.time())
+
+
+def _line(category, msg, t):
+    """With _lock held: one line, with the thread it came from."""
+    thread = threading.current_thread()
+    where = "" if thread is threading.main_thread() else f" [{thread.name}]"
+    _emit(f"{_stamp(t)} {category}{where}: {scrub(msg)}")
 
 
 # -- the same GStreamer warning again and again ---------------------------------
 # h264parse warns once for every picture before the first parameter sets:
 # about 300 lines at each start of an internet stream, four fifths of a log
-# (debug log of 01.12.). Warnings from the same place in GStreamer that
-# follow each other are written once, and then one line with their number.
+# (debug log of 01.12.). Some streams make it warn about every picture's SEI
+# from four places in turn (debug log of 12.12.: 3,000 lines per channel).
+# A warning from a place in GStreamer that warned shortly before (among the
+# last REPEAT_KEYS places, within REPEAT_SPAN seconds) is only counted; the
+# counts are written as one line per place when another line comes.
 
-_repeat = None      # {"key", "n" (more than the first), "t0", "t1", "last"}
+REPEAT_KEYS = 16
+REPEAT_SPAN = 60.0
+_repeat = None      # key -> {"n" (more than the first), "t0", "t1", "last"}
 
 
-def _flush_repeats():
-    """With _lock held: the line that counts the repeated warning, if any."""
-    global _repeat
-    r, _repeat = _repeat, None
-    if r is None or not r["n"]:
-        return
+def _count_line(r):
     _emit(f"{_stamp(r['t1'])} GStreamer: … ×{r['n'] + 1} within {r['t1'] - r['t0']:.1f} s, "
           f"the last: {scrub(r['last'])}")
 
 
+def _flush_repeats():
+    """With _lock held: the lines that count the repeated warnings, if any."""
+    global _repeat
+    pending, _repeat = _repeat, None
+    for r in (pending or {}).values():
+        if r["n"]:
+            _count_line(r)
+
+
 def _gst_line(key, text):
-    """A GStreamer line: written, or counted when the line before it came
-    from the same place (*key*: level, category, function, line)."""
+    """A GStreamer line: written, or counted when the same place (*key*:
+    level, category, function, line) warned shortly before."""
     global _repeat
     if not _on:
         return
     t = time.time()
     with _lock:
-        r = _repeat
-        if r is not None and r["key"] == key:
+        if _repeat is None:
+            _repeat = {}
+        r = _repeat.get(key)
+        if r is not None and t - r["t0"] < REPEAT_SPAN:
             r["n"] += 1
             r["t1"], r["last"] = t, text
             return
-        write("GStreamer", text)
-        _repeat = {"key": key, "n": 0, "t0": t, "t1": t, "last": text}
+        if r is not None:                           # a new period for this place
+            del _repeat[key]
+            if r["n"]:
+                _count_line(r)
+        while len(_repeat) >= REPEAT_KEYS:
+            old = _repeat.pop(next(iter(_repeat)))
+            if old["n"]:
+                _count_line(old)
+        _line("GStreamer", text, t)
+        _repeat[key] = {"n": 0, "t0": t, "t1": t, "last": text}
 
 
 def log(*parts):
