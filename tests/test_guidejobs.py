@@ -226,10 +226,10 @@ def test_match_all_skips_channels_that_found_nothing_before(tmp_path, monkeypatc
     monkeypatch.setattr(xmltvmatch.Matcher, "match",
                         lambda self, *a: calls.append(a) or real(self, *a))
     xmltvmatch.match_all(infos, guide, cache_path=cache)
-    assert ("Unknown TV", "", "") not in calls
+    assert ("Unknown TV", "", "", "") not in calls
     # another guide: compared again
     xmltvmatch.match_all(infos, dict(guide, **{"Unknown.de": ["Unknown TV"]}), cache_path=cache)
-    assert ("Unknown TV", "", "") in calls
+    assert ("Unknown TV", "", "", "") in calls
 
 
 def test_match_all_compares_missed_channels_only_with_new_guide_channels(tmp_path, monkeypatch):
@@ -240,9 +240,9 @@ def test_match_all_compares_missed_channels_only_with_new_guide_channels(tmp_pat
     sizes = []
     real_init = xmltvmatch.Matcher.__init__
 
-    def init(self, channels):
+    def init(self, channels, own=None):
         sizes.append(sorted(channels))
-        real_init(self, channels)
+        real_init(self, channels, own)
     monkeypatch.setattr(xmltvmatch.Matcher, "__init__", init)
     more = dict(guide, **{"arte.fr": ["Arte"]})
     new, matched, unmatched = xmltvmatch.match_all(infos, more, cache_path=cache)

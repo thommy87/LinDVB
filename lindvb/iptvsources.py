@@ -182,6 +182,10 @@ def apply_list(db, sources, kind, location, chans, update=False, now=None, **ext
     channels (see :func:`replace`) instead of merging. Returns
     (sources, added, updated, removed)."""
     old = find(sources, location)
+    # the guides the playlist names (url-tvg): they belong to this list
+    guides = list(getattr(chans, "guides", ()) or (old or {}).get("guides") or [])
+    if guides and "guides" not in extra:
+        extra["guides"] = guides
     root = old.get("root", "") if old else ""
     root = root or unique_name(sources, default_name(kind, location, chans[0].root), location)
     for c in chans:

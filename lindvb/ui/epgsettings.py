@@ -324,6 +324,7 @@ class XMLTVSources(Gtk.Box):
                 (_("Source"), lambda s: s.get("location", ""), True),
                 (_("Channels"), lambda s: str(s.get("channels", 0)), False),
                 (_("Programmes"), lambda s: str(s.get("programmes", 0)), False),
+                (_("IPTV list"), self._list_label, False),
                 (_("Updated"), self._when, False)]
         self.view, self.store, self.sel = make_column_view(cols)
         sw = Gtk.ScrolledWindow(child=self.view, min_content_height=150,
@@ -350,12 +351,73 @@ class XMLTVSources(Gtk.Box):
         btns.append(match)
         self.append(btns)
 
+        # the IPTV list the selected guide belongs to: its channels look there
+        # first, more loosely (lindvb.xmltvsources.linked_lists)
+        link = Gtk.Box(spacing=6, margin_top=6)
+        link.append(Gtk.Label(label=_("Belongs to IPTV list:"), xalign=0))
+        self.link = Gtk.DropDown.new_from_strings([])
+        self.link.set_hexpand(True)
+        self.link.set_tooltip_text(_("A guide from the same provider as an IPTV list names the "
+                                     "channels much like the list. Its channels are matched to "
+                                     "that list first. Automatic: the list whose playlist names "
+                                     "the guide (url-tvg) or that comes from the same server."))
+        self._link_values = []
+        self._link_busy = False
+        self.link.connect("notify::selected", lambda *_: self._link_changed())
+        link.append(self.link)
+        self.append(link)
+        self.sel.connect("notify::selected-item", lambda *_: self._show_link())
+
         self.status = Gtk.Label(xalign=0, wrap=True, selectable=True, css_classes=["lv-hint"],
                                 margin_top=4, margin_bottom=8)
         self.append(self.status)
         self._refresh()
+        self._show_link()
 
     # ------------------------------------------------------------------ helpers
+    def _iptv_lists(self):
+        return [s for s in self.app.settings.get("iptv_sources") or []
+                if s.get("kind") != "tvheadend" and s.get("root")]
+
+    def _list_label(self, src):
+        roots = sorted(xmltvsources.linked_lists(src, self._iptv_lists()))
+        text = ", ".join(roots) or "–"
+        return text if src.get("iptv_list") else (_("auto: {lists}").format(lists=text)
+                                                  if roots else "–")
+
+    def _show_link(self):
+        """The choice of the selected guide in the drop-down."""
+        src = selected(self.sel)
+        roots = sorted({s["root"] for s in self._iptv_lists()})
+        self._link_values = ["", xmltvsources.NO_LIST] + roots
+        labels = [_("Automatic"), _("None")] + roots
+        choice = src.get("iptv_list", "") if src else ""
+        if choice not in self._link_values:
+            self._link_values.append(choice)
+            labels.append(choice)
+        self._link_busy = True
+        self.link.set_model(Gtk.StringList.new(labels))
+        self.link.set_selected(self._link_values.index(choice))
+        self.link.set_sensitive(src is not None)
+        self._link_busy = False
+
+    def _link_changed(self):
+        src = selected(self.sel)
+        i = self.link.get_selected()
+        if self._link_busy or not src or not 0 <= i < len(self._link_values):
+            return
+        value = self._link_values[i]
+        if value == src.get("iptv_list", ""):
+            return
+        loc = src.get("location")
+        self._set_sources(xmltvsources.set_list(self._sources(), loc, value))
+        self._refresh(loc)
+        self.status.set_text(_("Matching the IPTV channels again…"))
+
+        def done(matched, unmatched):
+            self.status.set_text(_("{matched} IPTV channels matched, {unmatched} without "
+                                   "guide").format(matched=matched, unmatched=unmatched))
+        self.app.rematch_xmltv(done)
     @staticmethod
     def _when(s):
         if s.get("error"):

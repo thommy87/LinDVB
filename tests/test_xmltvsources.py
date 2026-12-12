@@ -101,3 +101,40 @@ def test_rematch_only_the_channels_that_lost_their_guide():
         {"k1": "", "k4": "DasErste.de"}
     assert xmltvmatch.rematch(infos, guide, []) == {}
     assert xmltvmatch.rematch(infos, {}, ["bbc1.uk"]) == {"k1": ""}
+
+
+def test_linked_lists_and_own_guides():
+    iptv = [{"kind": "url", "location": "https://prov.example/get.php?u=1", "root": "Prov"},
+            {"kind": "url", "location": "https://other.example/list.m3u", "root": "Other",
+             "guides": ["https://epg.example/guide.xml.gz"]},
+            {"kind": "tvheadend", "location": "http://tvh:9981", "root": "TVH"}]
+    same_server = {"location": "https://www.prov.example/xmltv.php?u=1"}
+    named = {"location": "https://epg.example/guide.xml.gz/"}
+    foreign = {"location": "https://free-epg.de/us.xml.gz"}
+    assert xmltvsources.linked_lists(same_server, iptv) == {"Prov"}
+    assert xmltvsources.linked_lists(named, iptv) == {"Other"}
+    assert xmltvsources.linked_lists(foreign, iptv) == set()
+    # chosen by hand, or none
+    srcs = xmltvsources.set_list([foreign, same_server], foreign["location"], "Other")
+    assert xmltvsources.linked_lists(srcs[0], iptv) == {"Other"}
+    srcs = xmltvsources.set_list(srcs, same_server["location"], xmltvsources.NO_LIST)
+    assert xmltvsources.linked_lists(srcs[1], iptv) == set()
+    by_source = {foreign["location"]: {"a": ["A"]}, same_server["location"]: {"b": ["B"]}}
+    assert xmltvsources.own_guides(by_source, srcs, iptv) == {"Other": {"a"}}
+
+
+def test_playlist_names_its_guide():
+    from lindvb import iptvsources
+    from lindvb.channels import ChannelDB, parse_m3u
+    chans = parse_m3u('#EXTM3U url-tvg="https://e/a.xml.gz, https://e/b.xml"\n'
+                      '#EXTINF:-1,ZDF\nhttp://x/zdf\n')
+    assert chans.guides == ["https://e/a.xml.gz", "https://e/b.xml"]
+    db = ChannelDB.__new__(ChannelDB)
+    db.channels, db.manual_order = [], False
+    sources, *_counts = iptvsources.apply_list(db, [], "url", "https://e/list.m3u", chans)
+    assert sources[0]["guides"] == ["https://e/a.xml.gz", "https://e/b.xml"]
+    # an update without the header keeps them
+    again, *_counts = iptvsources.apply_list(db, sources, "url", "https://e/list.m3u",
+                                            parse_m3u("#EXTINF:-1,ZDF\nhttp://x/zdf\n"),
+                                            update=True)
+    assert again[0]["guides"] == sources[0]["guides"]

@@ -5076,6 +5076,32 @@ msgid "Removing guide {name}…"
 msgstr "Programmführer {name} wird entfernt…"
 
 #: lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "IPTV-Liste"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Gehört zur IPTV-Liste:"
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "Ein Programmführer vom selben Anbieter wie eine IPTV-Liste benennt die Sender ähnlich wie die Liste. Die Sender dieser Liste werden zuerst mit seinen Kanälen abgeglichen. Automatisch: die Liste, deren Playlist den Programmführer nennt (url-tvg) oder die vom selben Server kommt."
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "automatisch: {lists}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "IPTV-Sender werden neu zugeordnet…"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "{matched} IPTV-Sender zugeordnet, {unmatched} ohne Programmführer"
+
+#: lindvb/ui/epgsettings.py
 msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
 msgstr "Programmführer aus dem Internet (XMLTV) für deine IPTV-Sender, zusätzlich zum EPG der Sender. Viele Playlists haben einen eigenen Programmführer; du kannst beliebig viele hinzufügen."
 

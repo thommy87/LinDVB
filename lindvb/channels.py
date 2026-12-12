@@ -749,11 +749,33 @@ def kodi_drm_license(props):
     return ""
 
 
+class ChannelList(list):
+    """The channels of a playlist, with the guides its header names
+    (``#EXTM3U url-tvg="…"``) in ``guides``."""
+    guides = ()
+
+
+def m3u_guides(line):
+    """The guide addresses of an ``#EXTM3U`` header (url-tvg, x-tvg-url;
+    several separated by commas)."""
+    attrs = {k.lower(): v for k, v in _M3U_ATTR.findall(line[7:])}
+    out = []
+    for key in ("url-tvg", "x-tvg-url", "tvg-url"):
+        for url in (attrs.get(key) or "").split(","):
+            url = url.strip()
+            if url and url not in out:
+                out.append(url)
+    return out
+
+
 def parse_m3u(text, root="IPTV"):
     from .catchup import kind_from_attrs
-    out, info, group, props = [], {}, "", {}
+    out, info, group, props = ChannelList(), {}, "", {}
     for line in text.splitlines():
         line = line.strip().lstrip("\ufeff")
+        if line.upper().startswith("#EXTM3U"):
+            out.guides = out.guides or m3u_guides(line)
+            continue
         if line.upper().startswith("#KODIPROP:"):
             k, _sep, v = line[10:].partition("=")
             props[k.strip().lower()] = v.strip()

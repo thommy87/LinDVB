@@ -80,3 +80,59 @@ def test_reimport_keeps_match_and_export_writes_tvg_id(tmp_path, monkeypatch):
     assert db.channels[1].xmltv_id == "DasErste.de"
     out = write_m3u(db.channels)
     assert 'tvg-id="DasErste.de"' in out and 'tvg-name="Pro Sieben FHD"' in out
+
+
+# -- stricter fuzzy matching, country codes, number words, the list's own guide ----
+
+REGIONAL = {
+    "SRFernsehen.de": ["SR Fernsehen"],
+    "BRFernsehenSued.de": ["DE: BR Fernsehen Süd"],
+    "ZDF.de": ["DE ZDF"],
+    "kabel2.de": ["Kabel 2"],
+    "ServusTV.at": ["AT: ServusTV"],
+    "ServusTV.de": ["DE: ServusTV"],
+    "AlJazeera.qa": ["Al Jazeera"],
+    "SAUDIAONE": ["SAUDIAONE"],
+}
+
+
+def test_one_different_short_word_is_another_channel():
+    m = Matcher(REGIONAL)
+    assert m.match("BR Fernsehen")[0] is None              # not SR Fernsehen
+    assert m.match("BR Fernsehen Nord")[0] is None         # not ... Süd
+    assert m.match("Kabel 1")[0] is None                   # not Kabel 2
+    assert m.match("SR Fernsehen HD")[:2] == ("SRFernsehen.de", "name")
+    # a typo in a long word is still found
+    assert m.match("SR Fernsehn")[:2] == ("SRFernsehen.de", "fuzzy")
+    assert m.match("BR Fernsehen Sud")[0] == "BRFernsehenSued.de"
+
+
+def test_country_codes_without_separator():
+    m = Matcher(REGIONAL)
+    assert m.match("ZDF")[0] == "ZDF.de"
+    assert m.match("ZDF DE")[0] == "ZDF.de"
+    assert m.match("Al Jazeera HD")[0] == "AlJazeera.qa"      # "AL" is not Albania here
+    # the same name in two countries: the one the playlist names
+    assert m.match("DE: ServusTV")[0] == "ServusTV.de"
+    assert m.match("AT ServusTV")[0] == "ServusTV.at"
+    assert normalize("DE ZDF") == "dezdf"                       # names stay as they were
+
+
+def test_number_words():
+    m = Matcher({"kabeleins.de": ["Kabel Eins"], "one.de": ["ONE"]})
+    assert m.match("Kabel 1 HD")[0] == "kabeleins.de"
+    assert m.match("1")[0] is None                              # "ONE" alone stays a name
+
+
+def test_own_guide_first_and_looser():
+    own = {"Saudi IPTV": {"SAUDIAONE"}}
+    m = Matcher(REGIONAL, own)
+    assert m.match("Saudia 1", root="Saudi IPTV")[:2] == ("SAUDIAONE", "own guide")
+    assert m.match("Saudia 1")[0] is None                      # not for other lists
+    # the own guide wins over the same name elsewhere
+    m = Matcher({"a.de": ["Sport"], "b": ["SPORT"]}, {"L": {"b"}})
+    assert m.match("Sport", root="L")[0] == "b"
+    assert m.match("Sport")[0] == "a.de"
+    # letters compared as a whole within the own guide only
+    m = Matcher({"x": ["Rotana Cinemaa"]}, {"L": {"x"}})
+    assert m.match("Rotana Cinema KSA", root="L")[0] == "x"
