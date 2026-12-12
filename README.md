@@ -480,7 +480,8 @@ with these keys; use `ir-keytable` to remap buttons.
 ## Releasing
 
 Raise the version in `pyproject.toml`, `lindvb/__init__.py` and the metainfo file, and
-write the release notes to `packaging/changelog/v<version>.md`. Then run the **Release**
+write the release notes to `packaging/changelog/v<version>.md`; `packaging/metainfo-releases.py`
+copies them into the metainfo file for software centres. Then run the **Release**
 workflow from the Actions tab and enter the tag, such as `v0.19.0`. It builds the
 AppImage, Flatpak, Ubuntu `.deb` and Python source package (sdist), installs and starts
 each package and runs `lindvb --self-check` in it, and publishes them in one GitHub
@@ -509,6 +510,9 @@ time, which lets you test timeshift, recording, EPG and teletext without hardwar
 The kernel's virtual DVB tuner **vidtv** (`sudo modprobe vidtv`) tests channel
 search, tuning and the EPG like a real tuner; LinDVB ships scan files for it.
 See [docs/TESTING.md](docs/TESTING.md).
+
+LinDVB is developed with the help of an AI coding assistant; [docs/AI.md](docs/AI.md)
+says which parts that concerns.
 
 ## Logo
 

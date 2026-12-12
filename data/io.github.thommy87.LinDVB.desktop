@@ -2,7 +2,7 @@
 Type=Application
 Name=LinDVB
 GenericName=TV Viewer
-Comment=Digital TV and radio: watch and record
+Comment=Watch and record TV and radio
 Exec=lindvb %U
 Icon=lindvb
 Terminal=false
