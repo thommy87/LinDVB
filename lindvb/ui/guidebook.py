@@ -550,8 +550,15 @@ def _layout_event(page, tx, x, y, w, c, ev, now, selected, prime=False):
     d_lay = tx.layout(detail, 12.5 if wide else 11.5, width=text_w, markup=True) \
         if detail else None
     d_h = tx.size(d_lay)[1] if d_lay else 0
-    sym, sym_bottom = _flow(_symbols(tx, ev, 11), x + time_w, y + th_ + 2 * s,
-                            time_w, 2 * s)
+    # under the time: the genre, below it the rating, below that the symbols
+    sym, sym_bottom = [], y + th_ + 2 * s
+    blocks = _symbols(tx, ev, 11)
+    for group in ([b for b in blocks if b[0] == "plaque"],
+                  [b for b in blocks if b[0] == "textmark"],
+                  [b for b in blocks if b[0] in ("icon", "boxmark")]):
+        if group:
+            placed, sym_bottom = _flow(group, x + time_w, sym_bottom, time_w, 2 * s)
+            sym += placed
     text_bottom = y + title_h + (1 * s + d_h if d_lay else 0)
     cy = None
     if code_lay:
