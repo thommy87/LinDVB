@@ -78,10 +78,16 @@ Where a style has no mark for a feature, LinDVB's symbol stays.
 **Which style applies** (`styles.app_style`), the same for all channels:
 
 1. the preference "Programme symbols";
-2. the region of the desktop's locale (en_GB and en_US differ);
-3. the delivery system of most channels (`Delivery.symbols`: ATSC → USA,
+2. the region of the desktop's locale (en_GB and en_US differ; the
+   language does not count: an Arabic desktop in Japan is `ar_JP`);
+3. the receiving country set in LinDVB (the HbbTV country once it was
+   chosen, else the DVB-I list's country): someone in Japan whose desktop
+   says `ar_SA` gets Japan's marks;
+4. the delivery system of most channels (`Delivery.symbols`: ATSC → USA,
    ISDB-T → Brazil, ISDB-S → Japan);
-4. LinDVB's symbols.
+5. LinDVB's symbols.
+
+A region or country without a style of its own goes on to the next step.
 
 The programme magazine picks its layout from the same style (USA → US
 grid, Japan → Japanese page, everything else → the European magazine).
@@ -100,7 +106,7 @@ new one is an entry, not code spread over the program:
 
 * **A new country's marks:** one `register(Style(...))` in
   `lindvb/descriptors/styles.py`: its code, its name (N_), its locale
-  regions, its marks in print order and, if it has one, its programme
+  regions and receiving countries, its marks in print order and, if it has one, its programme
   magazine layout. The preference, the automatic choice by locale, the
   OSD, the programme guide, the magazine and the legend pick it up from
   there. A plugin can call `styles.register()` too.

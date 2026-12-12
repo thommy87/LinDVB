@@ -19,7 +19,7 @@ def _badge(style, feature):
     m = ss.mark(style, feature)
     return m.text if m is not None else None
 
-def test_style_follows_settings_then_locale_then_reception():
+def test_style_follows_settings_locale_country_then_reception():
     gb = {"LANG": "en_GB.UTF-8"}
     # the preferences win
     assert ss.resolve("jpn", gb) == "jpn"
@@ -32,8 +32,23 @@ def test_style_follows_settings_then_locale_then_reception():
     assert ss.resolve("auto", {"LANG": "pt_PT.UTF-8"}) == "lindvb"
     assert ss.resolve("auto", {"LC_ALL": "ja_JP.UTF-8", "LANG": "de_DE.UTF-8"}) == "jpn"
     assert ss.resolve("auto", {"LANG": "de_DE.UTF-8"}) == "lindvb"
-    # a region wins over the reception
-    assert ss.resolve("auto", {"LANG": "de_DE.UTF-8"}, {"atsc"}) == "lindvb"
+    # a region with a style wins over the reception; one without goes on
+    assert ss.resolve("auto", {"LANG": "en_GB.UTF-8"}, {"atsc"}) == "gbr"
+    assert ss.resolve("auto", {"LANG": "de_DE.UTF-8"}, {"atsc"}) == "usa"
+    # the receiving country set in LinDVB comes before the reception: an
+    # Arabic desktop in Japan gets Japan's marks, ISDB-T in Brazil Brazil's
+    sa = {"LANG": "ar_SA.UTF-8"}
+    assert ss.resolve("auto", sa, ["isdb-t"], "JPN") == "jpn"
+    assert ss.resolve("auto", sa, ["isdb-t"], "BRA") == "bra"
+    assert ss.resolve("auto", sa, ["isdb-t"]) == "bra"
+    assert ss.resolve("auto", sa, [], "DEU") == "lindvb"
+    assert ss.resolve("auto", {"LANG": "ja_JP.UTF-8"}, [], "BRA") == "jpn"     # region first
+    # the HbbTV country counts once it was chosen (else it repeats the
+    # desktop's); else the DVB-I list's country
+    assert ss.receiving_country({"hbbtv_country": "JPN", "hbbtv_country_set": True}) == "JPN"
+    assert ss.receiving_country({"hbbtv_country": "JPN"}) == ""
+    assert ss.receiving_country({"dvbi_country": "ita"}) == "ITA"
+    assert ss.receiving_country({"dvbi_country": "ZZZ"}) == ""
     # no region: the reception tells
     assert ss.resolve("auto", {"LANG": "C.UTF-8"}, {"atsc"}) == "usa"
     assert ss.resolve("auto", {}, {"isdb-t", "dvb-t2"}) == "bra"

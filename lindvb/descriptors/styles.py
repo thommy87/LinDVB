@@ -64,6 +64,8 @@ class Style:
 
     *code*: the key in the preferences; *name*: its name there (N_);
     *regions*: the locale regions (ISO 3166 alpha-2) whose desktops get it;
+    *countries*: the receiving countries (ISO 3166 alpha-3, the country
+    set in LinDVB) that get it;
     *marks*: its :class:`Mark` in the order the country prints them;
     *title_marks*: the ARIB marks of a title that name no feature are
     printed as they are, sorted by *order* (texts), with *legends*;
@@ -73,6 +75,7 @@ class Style:
     name: str
     regions: tuple = ()
     marks: tuple = ()
+    countries: tuple = ()
     title_marks: bool = False
     order: tuple = ()
     legends: dict = field(default_factory=dict)
@@ -101,17 +104,20 @@ def name(code):
 
 register(Style(LINDVB, N_("LinDVB symbols")))
 register(Style("gbr", N_("United Kingdom and Ireland"), ("GB", "UK", "IE"),
-               (_m(ft.SUBTITLES, "S"), _m(ft.SIGN, "SL"), _m(ft.DESCRIPTION, "AD"))))
+               (_m(ft.SUBTITLES, "S"), _m(ft.SIGN, "SL"), _m(ft.DESCRIPTION, "AD")),
+               countries=("GBR", "IRL")))
 register(Style("esp", N_("Spain"), ("ES",),
-               (_m(ft.ORIGINAL, "Dual"), _m(ft.SIGN, "LSE"), _m(ft.DESCRIPTION, "AD"))))
+               (_m(ft.ORIGINAL, "Dual"), _m(ft.SIGN, "LSE"), _m(ft.DESCRIPTION, "AD")),
+               countries=("ESP",)))
 register(Style("fra", N_("France"), ("FR",),
                (_m(ft.ORIGINAL, "VM"), _m(ft.SUBTITLES, "ST"), _m(ft.SIGN, "LSF"),
-                _m(ft.DESCRIPTION, "AD"))))
+                _m(ft.DESCRIPTION, "AD")), countries=("FRA",)))
 register(Style("ita", N_("Italy"), ("IT",),
-               (_m(ft.SUBTITLES, "777"), _m(ft.SIGN, "LIS"), _m(ft.DESCRIPTION, "AD"))))
+               (_m(ft.SUBTITLES, "777"), _m(ft.SIGN, "LIS"), _m(ft.DESCRIPTION, "AD")),
+               countries=("ITA",)))
 register(Style("bra", N_("Brazil"), ("BR",),
                (_m(ft.SUBTITLES, "CC"), _m(ft.SIGN, "LSB"), _m(ft.DESCRIPTION, "AD"),
-                _m(ft.ORIGINAL, "ORG"))))
+                _m(ft.ORIGINAL, "ORG")), countries=("BRA",)))
 # US TV listings: NEW, CC, a stereo S, 5.1, DVS, SAP, HD, the rating in a
 # box and (B&W), (Live), (R) in italics
 register(Style("usa", N_("USA"), ("US",), (
@@ -121,7 +127,7 @@ register(Style("usa", N_("USA"), ("US",), (
     _m(ft.DESCRIPTION, "DVS", ROUND), _m(ft.ORIGINAL, "SAP", ROUND), _m(ft.HD, "HD", ROUND),
     _m(RATING, "TV-PG", FRAME, N_("Parental rating")),
     _m(ft.BW, "(B&W)", TEXT), _m(ft.LIVE, "(Live)", TEXT), _m(ft.REPEAT, "(R)", TEXT)),
-    layout="us"))
+    countries=("USA",), layout="us"))
 # ARIB STD-B24: 字 captions, 二 bilingual (dual mono), 解 commentary (audio
 # description), 手 sign language, S stereo, SS surround, HV high
 # definition, 再 repeat, 新 new, 終 final, 生 live. Shown as the plain
@@ -138,7 +144,7 @@ register(Style("jpn", N_("Japan (ARIB)"), ("JP",), (
     _m(ft.LIVE, "生")),
     title_marks=True, order=tuple("字二双解手S SS HV デ多再新初終生".split()),
     legends={"デ": N_("Data broadcast"), "双": N_("Bilingual"), "初": N_("New programme")},
-    layout="japan"))
+    countries=("JPN",), layout="japan"))
 
 
 def _style(code):
@@ -162,16 +168,24 @@ def locale_region(environ=None):
     return ""
 
 
-def resolve(setting, environ=None, delsys=()):
-    """The style to show: *setting* unless it is automatic, else the one of
-    the locale's region, else the fallback of the reception (*delsys*: the
-    delivery systems of the channel list, one per channel; the style most
-    of them have when that is at least half), else LinDVB's."""
+def resolve(setting, environ=None, delsys=(), country=""):
+    """The style to show, the first of: *setting* unless it is automatic;
+    the style of the locale's region; the style of the receiving country
+    set in LinDVB (*country*, ISO 3166 alpha-3: someone in Japan with an
+    Arabic desktop); the fallback of the reception (*delsys*: the delivery
+    systems of the channel list, one per channel; the style most of them
+    have when that is at least half); LinDVB's. A region or country
+    without a style of its own goes on to the next step."""
     if setting in REGISTRY:
         return setting
     region = locale_region(environ)
-    if region:
-        return next((st.code for st in REGISTRY.values() if region in st.regions), LINDVB)
+    country = (country or "").upper()
+    for st in REGISTRY.values():
+        if region and region in st.regions:
+            return st.code
+    for st in REGISTRY.values():
+        if country and country in st.countries:
+            return st.code
     systems = list(delsys)
     votes = Counter(delivery.info(d).symbols for d in systems)
     votes.pop("", None)
@@ -182,10 +196,21 @@ def resolve(setting, environ=None, delsys=()):
     return LINDVB
 
 
+def receiving_country(settings):
+    """The country the viewer set in LinDVB (ISO 3166 alpha-3): the HbbTV
+    country when it was chosen (by default it only repeats the desktop's),
+    else the country of the DVB-I list; "" when neither was set."""
+    if settings.get("hbbtv_country_set") and settings.get("hbbtv_country"):
+        return settings["hbbtv_country"].upper()
+    code = (settings.get("dvbi_country") or "").upper()
+    return "" if code == "ZZZ" else code
+
+
 def app_style(settings, channels=()):
     """The style for LinDVB's settings and channel list."""
     return resolve(settings.get("symbol_style", AUTO),
-                   delsys=[getattr(c, "delsys", "") for c in channels])
+                   delsys=[getattr(c, "delsys", "") for c in channels],
+                   country=receiving_country(settings))
 
 
 def mark(style, key):
