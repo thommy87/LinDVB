@@ -358,6 +358,12 @@ def _layout_channel(page, tx, x, y, w, head_h, c, evs, day_start, wide, head_c, 
     s = tx.s
     it.append(Item("rect", x, y, w, head_h, colour=head_c))
     it.append(Item("column", x, y + head_h, w, 0, colour=body_c))
+    # the strip of times and symbols: between the column and its header
+    strip_c = tuple((a + b) / 2 for a, b in zip(head_c, body_c))
+
+    def strip(sx, sy, list_w):
+        it.append(Item("column", sx, sy, 3 * s + _time_w(list_w - 9 * s, s) + 2.5 * s, 0,
+                       colour=strip_c))
     it.append(Item("rect", x, y + head_h - 2, w, 2, colour=(0, 0, 0, 0.08)))
     # header: the logo in a white plate (or the channel number), the name
     name = tx.layout(c.name, 30 if wide else 22, Pango.Weight.BOLD, lines=1)
@@ -388,6 +394,7 @@ def _layout_channel(page, tx, x, y, w, head_h, c, evs, day_start, wide, head_c, 
     top = y + head_h + 7 * s
     prime = prime_event(evs, day_start)
     if not wide:
+        strip(x, y + head_h, w + s)
         yy = top
         for e in evs:
             yy = _layout_event(page, tx, x + 3 * s, yy, w - 8 * s, c, e, now, selected, prime=e is prime)
@@ -402,6 +409,7 @@ def _layout_channel(page, tx, x, y, w, head_h, c, evs, day_start, wide, head_c, 
     else:                               # no main programme: the day in two columns
         half = (len(evs) + 1) // 2
         before, after = evs[:half], evs[half:]
+    strip(x, y + head_h, list_w)
     yy = top
     for e in before:
         yy = _layout_event(page, tx, x + 3 * s, yy, list_w - 9 * s, c, e, now, selected)
@@ -413,6 +421,8 @@ def _layout_channel(page, tx, x, y, w, head_h, c, evs, day_start, wide, head_c, 
         if after:
             it.append(Item("rect", side_x + 7 * s, sy, side_w - 13 * s, 1.5, colour=(0, 0, 0, 0.55)))
             sy += 6 * s
+    if after:
+        strip(side_x + 1, sy - 4 * s if prime is not None else y + head_h, side_w)
     for e in after:
         sy = _layout_event(page, tx, side_x + 3 * s, sy, side_w - 9 * s, c, e, now, selected)
     bottom = max(left_bottom, sy) + 6 * s
@@ -502,6 +512,11 @@ def _detail_markup(ev, wide, long=False):
     return text
 
 
+def _time_w(w, s):
+    """Width of the times and symbols in a list *w* wide."""
+    return 48 * s if w > 170 * s else 40 * s
+
+
 def _fitting_title(tx, text, size, weight, width):
     """The title in *size*, a little smaller where its longest word would
     stick out of the column (titles are not broken inside words)."""
@@ -519,7 +534,7 @@ def _layout_event(page, tx, x, y, w, c, ev, now, selected, prime=False):
     s = tx.s
     wide = w > 170 * s
     size = 15.5 if wide else 14
-    time_w = 48 * s if wide else 40 * s
+    time_w = _time_w(w, s)
     text_x = x + time_w + (8 if prime else 5) * s
     text_w = w - (text_x - x)
     on_now = ev.start <= now < ev.end
