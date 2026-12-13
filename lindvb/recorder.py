@@ -648,15 +648,18 @@ class TimerManager(GObject.Object):
             self.emit("message", f"Recording failed: {e}")
             return None
         self.active[key] = (rec, cap)
-        self._write_info(rec, channel, title, start, fmt)
+        self._write_info(rec, channel, title, start, fmt, timer=timer)
         rec.channel, rec.title = channel, title
         self._plugin_event("recording-started", rec)
         self.emit("message", f"Recording: {path.name}")
         self.emit("changed")
         return rec
 
-    def _write_info(self, rec, channel, title, start, fmt):
-        """Programme details beside the recording for the Recordings tab."""
+    def _write_info(self, rec, channel, title, start, fmt, timer=None):
+        """Programme details beside the recording for the Recordings tab:
+        the programme the recording is named after, else the one that runs
+        (a timer, which starts with lead time before its programme: the one
+        that runs a quarter of an hour later)."""
         from .library import write_info
         event = None
         epg = getattr(self.app, "epg", None)
@@ -665,13 +668,15 @@ class TimerManager(GObject.Object):
                 now, nxt = epg.now_next(channel.epg_key)
             except Exception:       # noqa: BLE001 - details are optional
                 now = nxt = None
-            # a timer with lead time starts before its programme: take the next one
-            for ev in (now, nxt):
-                if ev is not None and ev.start <= start + 15 * 60 < ev.start + ev.duration:
+            event = next((ev for ev in (now, nxt) if ev is not None and ev.title and
+                          ev.title.lower() in (title or "").lower()), None)
+            # a manual recording of the programme that runs ("Blackbox
+            # Konklave" at 18:20 got the details of the one at 18:30)
+            at = start + 15 * 60 if timer is not None else start
+            for ev in (now, nxt) if event is None else ():
+                if ev is not None and ev.start <= at < ev.start + ev.duration:
                     event = ev
                     break
-            if event is None and now is not None and now.title.lower() in title.lower():
-                event = now
         write_info(rec.path, channel.name, title, event, start, fmt=fmt)
 
     def _stop(self, key):

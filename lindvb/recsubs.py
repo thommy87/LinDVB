@@ -128,14 +128,24 @@ class FileTimes:
         return self.start[epoch] + _ticks_between(base, ticks) / PTS_HZ
 
 
+JOIN = 0.1                       # s: a cue that comes again this close goes on
+HOLD = 4.0                       # s: a cue is written once the cues come this much later
+
+
 class SrtFile:
-    """One .srt file. Each cue is written as it comes, so a recording that
-    is cut off keeps its subtitles. The file is made with its first cue."""
+    """One .srt file. The cues are written as they come (a recording that
+    is cut off keeps its subtitles), each once no part of it can come any
+    more: a channel that splits its cues at its segments (3sat, every 2 s)
+    sends a cue again in the next segment from where it stopped, and the
+    two are one cue here; a cue that comes twice is written once. The file
+    is made with its first cue."""
 
     def __init__(self, path):
         self.path = Path(path)
         self.count = 0
+        self.joined = self.repeated = 0
         self._f = None
+        self._open = []                  # [[start, end, text]] not written yet
 
     def write(self, start, end, text):
         """A cue from *start* to *end* (file time, s); False when it is
@@ -143,15 +153,38 @@ class SrtFile:
         text = "\n".join(ln for ln in (text or "").splitlines() if ln.strip())
         if end <= 0 or end <= start or not text:
             return False
-        if self._f is None:
-            self._f = open(self.path, "w", encoding="utf-8")
-        self.count += 1
-        self._f.write(f"{self.count}\n{srt_time(max(0.0, start))} --> {srt_time(end)}\n"
-                      f"{text}\n\n")
-        self._f.flush()
+        for cue in self._open:
+            if cue[2] != text or start > cue[1] + JOIN or end < cue[0] - JOIN:
+                continue
+            if start >= cue[0] - JOIN and end <= cue[1] + JOIN:
+                self.repeated += 1
+            else:
+                self.joined += 1
+            cue[0], cue[1] = min(cue[0], start), max(cue[1], end)
+            return True
+        self._open.append([start, end, text])
+        self._open.sort()
+        self._out(start - HOLD)
         return True
 
+    def _out(self, before=None):
+        """Writes the cues that ended before *before* (all: None)."""
+        keep = []
+        for start, end, text in self._open:
+            if before is not None and end >= before:
+                keep.append([start, end, text])
+                continue
+            if self._f is None:
+                self._f = open(self.path, "w", encoding="utf-8")
+            self.count += 1
+            self._f.write(f"{self.count}\n{srt_time(max(0.0, start))} --> {srt_time(end)}\n"
+                          f"{text}\n\n")
+        self._open = keep
+        if self._f is not None:
+            self._f.flush()
+
     def close(self):
+        self._out()
         if self._f is not None:
             self._f.close()
             self._f = None
@@ -220,5 +253,8 @@ class TsSubtitles:
         return [f.path for f in self.files.values() if f.count]
 
     def report(self):
+        joined = sum(f.joined for f in self.files.values())
+        repeated = sum(f.repeated for f in self.files.values())
         return f"{self.written} cues into {sum(1 for f in self.files.values() if f.count)} " \
-               f".srt files, {self.dropped} not (over before the file starts or no rendition)"
+               f".srt files ({joined} joined to the part before, {repeated} that came again), " \
+               f"{self.dropped} not (over before the file starts or no rendition)"
