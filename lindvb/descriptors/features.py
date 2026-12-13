@@ -110,6 +110,23 @@ def on_air(ev, tracks):
     return found
 
 
+# -- not a programme ----------------------------------------------------------------
+# Guides fill the hours a channel is off air with an entry of its own: KiKA's
+# "Sendepause" from 21.00 to 6.00, "Sendeschluss", a test card, "Off Air".
+_OFF_AIR = re.compile(
+    r"^\W*(?:sendepause|sendeschluss|programmpause|programmende|ende des programms|"
+    r"pause|testbild|off[ -]?air|closedown|close ?down|end of transmission|"
+    r"fin des programmes|fin de (?:l[a'’] )?(?:diffusion|emission|émission)s?|"
+    r"interruzione|fine (?:delle )?trasmissioni|monoscopio|"
+    r"cierre de emisi[oó]n|fin de emisi[oó]n|carta de ajuste|"
+    r"放送休止|休止|停波|クロージング)\W*$", re.IGNORECASE)
+
+
+def off_air(ev):
+    """The guide entry only says the channel is off air (no programme)."""
+    return bool(_OFF_AIR.match((getattr(ev, "title", "") or "").strip()))
+
+
 # -- marks in the title ------------------------------------------------------------
 # Japanese guides write the programme's marks into the title (ARIB STD-B24,
 # lindvb.descriptors.arib); European guides sometimes end a title with "(Wdh.)".

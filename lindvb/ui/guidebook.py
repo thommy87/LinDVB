@@ -230,6 +230,7 @@ def prime_event(events, day_start):
     """The evening's main programme (the 20.15 box), or None."""
     lt = time.localtime(day_start)
     t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, PRIME_TIME[0], PRIME_TIME[1], 0, 0, 0, -1))
+    events = [e for e in events if not features.off_air(e)]
     near = [e for e in events if abs(e.start - t) <= PRIME_WINDOW and e.duration >= MIN_PRIME_DURATION]
     if near:
         return min(near, key=lambda e: abs(e.start - t))
