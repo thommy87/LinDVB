@@ -34,6 +34,10 @@ class WidevineHost : public cdm::Host_10 {
   bool open_session(const Bytes &init_data, LicenseFunc func, std::string &error);
   // Waits up to |timeout_ms| for the key |kid| to become usable.
   bool wait_for_key(const Bytes &kid, int timeout_ms);
+  // Lets the next open_session() for |init_data| fetch a new licence.
+  void forget_session(const Bytes &init_data);
+  // What the CDM said about the key |kid|, for error messages.
+  std::string key_report(const Bytes &kid);
   cdm::Status decrypt(const cdm::InputBuffer_2 &in, Bytes &out);
   std::vector<Bytes> usable_keys();
 
@@ -86,7 +90,8 @@ class WidevineHost : public cdm::Host_10 {
   };
   uint32_t new_promise();
   bool wait_promise(uint32_t id, Promise &result, int timeout_ms);
-  bool exchange(const std::string &session_id, LicenseFunc &func, std::string &error);
+  bool exchange(const std::string &session_id, LicenseFunc &func, std::string &error,
+                int first_wait_ms = 0);
 
   std::recursive_mutex cdm_mutex_;      // every call into the CDM
   cdm::ContentDecryptionModule_10 *cdm_ = nullptr;
@@ -101,6 +106,8 @@ class WidevineHost : public cdm::Host_10 {
   std::map<uint32_t, Promise> promises_;
   std::vector<Message> messages_;
   std::set<Bytes> usable_keys_;
+  std::map<Bytes, int> key_status_;     // key id -> its last cdm::KeyStatus
+  int licences_ = 0;                    // licence answers the CDM took
   std::map<Bytes, int> sessions_;       // init data -> 0 pending, 1 ok, -1 failed
   std::map<std::string, LicenseFunc> renewals_;  // session id -> its licence route
 };

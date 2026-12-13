@@ -74,7 +74,7 @@
         </ul>
         <p>Playback and reception</p>
         <ul>
-          <li>Widevine-protected MPEG-DASH channels play, timeshift and record, using the Widevine module of an installed browser or one downloaded after asking</li>
+          <li>Widevine-protected MPEG-DASH channels play, timeshift and record, using the Widevine module of an installed browser or one downloaded after asking; a licence that comes without the needed key is fetched again</li>
           <li>IPTV import accepts MPEG-DASH manifests (.mpd) from a file or a web address</li>
           <li>Signal diagnostics: spectrum display, dish alignment aid and reception log</li>
           <li>Remote controls: a Preferences category of their own, kernel rc-core receivers read directly, lircd and key learning</li>
