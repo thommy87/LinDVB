@@ -13,7 +13,7 @@ import time
 from gi.repository import Gdk, Gio, GLib, Gtk
 
 from .. import receptionlog as rl
-from ..i18n import _
+from ..i18n import _, strftime as ui_strftime
 from .analysis import KV, Table, _install_css, card, duration, label, num
 from .charts import BAD, FAIR, GOOD, Chart
 
@@ -194,7 +194,7 @@ class ReceptionLogWindow(Gtk.Window):
         self.err_chart.set_data([("err", [(a["time"] + half, a["errored"]) for a in agg], BAD)], now)
         rows_inc = []
         for i, inc in enumerate(rl.incidents(rows)[:200]):
-            rows_inc.append((i, [time.strftime("%a %d.%m. %H:%M", time.localtime(inc["start"])),
+            rows_inc.append((i, [ui_strftime("%a %d.%m. %H:%M", time.localtime(inc["start"])),
                                  duration(inc["end"] - inc["start"] + 60),
                                  ", ".join(inc["channels"]), str(inc["lock_lost"]), str(inc["unc"]),
                                  num(inc["cnr_min"], 1, "dB") if inc["cnr_min"] is not None else "–",

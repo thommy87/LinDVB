@@ -13,7 +13,7 @@ from pathlib import Path
 from gi.repository import Gio, GLib, GObject
 
 from .config import CONFIG_DIR
-from .i18n import N_, _
+from .i18n import N_, WEEKDAYS_SHORT, _
 from .recformat import (AFTER_ACTIONS, AUDIO_MODES, EXTENSIONS, EXTRA_DEFAULTS,  # noqa: F401
                         EXTRAS, SINGLE_AUDIO, TIMER_ACTIONS, PatCleaner, PidFilter,
                         SettledStart,
@@ -25,7 +25,7 @@ from .tuner import SegmentReader
 # systemd-logind methods; D-Bus works natively and inside the Flatpak sandbox.
 AFTER_COMMANDS = {"Standby": "Suspend", "Hibernate": "Hibernate", "Power off": "PowerOff"}
 # stored in timers as indices; the names are translated where they are shown
-WEEKDAYS = [N_("Mo"), N_("Tu"), N_("We"), N_("Th"), N_("Fr"), N_("Sa"), N_("Su")]
+WEEKDAYS = list(WEEKDAYS_SHORT)
 HOLD_LIMIT = 4 << 20     # MKV: data held at most until the subtitles are known
 CUE_WAIT = 5.0           # s an MKV recording waits for the buffer to name its subtitles
 

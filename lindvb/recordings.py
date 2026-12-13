@@ -11,6 +11,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .i18n import strftime as ui_strftime
 from .library import read_info
 
 VIDEO_EXTENSIONS = {".ts", ".m2ts", ".mts", ".mpg", ".mpeg", ".mp4", ".m4v", ".mkv",
@@ -66,7 +67,7 @@ class RecordingFile:
 
     def details(self):
         """``ZDF · Mon 02.11.2026 20:15 · 90 min · 1.2 GB`` for the list row."""
-        when = time.strftime("%a %d.%m.%Y %H:%M", time.localtime(self.start))
+        when = ui_strftime("%a %d.%m.%Y %H:%M", time.localtime(self.start))
         parts = [self.channel, when]
         if self.duration:
             parts.append(f"{self.duration // 60} min")

@@ -20,7 +20,7 @@ from gi.repository import Pango
 
 from ..descriptors import features, styles
 from ..epg import GENRES
-from ..i18n import N_, _
+from ..i18n import N_, _, strftime as ui_strftime
 from .guidebook import (
     FAMILY, INK, RED, Hit, Item, Page, _esc, _flow, _put_symbols, _Text, display_title,
     mark_block, plaque, star_rating)
@@ -189,8 +189,8 @@ def layout_page(pctx, width, channels, day_start, per_page=8, now=None, selected
     slots = max(1, round((w1 - w0) / 1800))
     # masthead: SATURDAY DECEMBER 12
     noon = time.localtime(day_start + 12 * 3600)
-    day = time.strftime("%A", noon).upper()
-    date = time.strftime("%B %d", noon).upper()
+    day = ui_strftime("%A", noon).upper()
+    date = ui_strftime("%B %d", noon).upper()
     mast = tx.layout(f"{_esc(day)} <span foreground='#c8202a'>{_esc(date)}</span>",
                      44, Pango.Weight.HEAVY, markup=True)
     mw, mh = tx.size(mast)

@@ -6400,3 +6400,60 @@ msgstr "Për transmetime të mbrojtura me Widevine: serveri i licencave, sipas d
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "shkarkuar nga Google"
+
+msgid "Monday"
+msgstr "e hënë"
+
+msgid "Tuesday"
+msgstr "e martë"
+
+msgid "Wednesday"
+msgstr "e mërkurë"
+
+msgid "Thursday"
+msgstr "e enjte"
+
+msgid "Friday"
+msgstr "e premte"
+
+msgid "Saturday"
+msgstr "e shtunë"
+
+msgid "Sunday"
+msgstr "e diel"
+
+msgid "January"
+msgstr "janar"
+
+msgid "February"
+msgstr "shkurt"
+
+msgid "March"
+msgstr "mars"
+
+msgid "April"
+msgstr "prill"
+
+msgid "May"
+msgstr "maj"
+
+msgid "June"
+msgstr "qershor"
+
+msgid "July"
+msgstr "korrik"
+
+msgid "August"
+msgstr "gusht"
+
+msgid "September"
+msgstr "shtator"
+
+msgid "October"
+msgstr "tetor"
+
+msgid "November"
+msgstr "nëntor"
+
+msgid "December"
+msgstr "dhjetor"

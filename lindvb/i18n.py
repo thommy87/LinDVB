@@ -164,3 +164,47 @@ def is_rtl():
 def N_(message):
     """Mark a string for translation without translating it (translate at use)."""
     return message
+
+
+# -- dates ---------------------------------------------------------------------------
+# time.strftime names days and months in the desktop's LC_TIME, which need not be
+# the language chosen for LinDVB (an Italian window said "Sa 12."): the names come
+# from the catalogues instead.
+WEEKDAYS_SHORT = (N_("Mo"), N_("Tu"), N_("We"), N_("Th"), N_("Fr"), N_("Sa"), N_("Su"))
+WEEKDAYS = (N_("Monday"), N_("Tuesday"), N_("Wednesday"), N_("Thursday"), N_("Friday"),
+            N_("Saturday"), N_("Sunday"))
+MONTHS = (N_("January"), N_("February"), N_("March"), N_("April"), N_("May"), N_("June"),
+          N_("July"), N_("August"), N_("September"), N_("October"), N_("November"),
+          N_("December"))
+
+
+def strftime(fmt, when=None):
+    """time.strftime with %a, %A and %B (weekday short and long, month) in the
+    language of the user interface. *when* is a timestamp, a struct_time, a
+    datetime or date (default: now)."""
+    import time
+    if when is None:
+        when = time.time()
+    if isinstance(when, (int, float)):
+        when = time.localtime(when)
+    if isinstance(when, time.struct_time):
+        wday, mon = when.tm_wday, when.tm_mon
+        fmt_out = _names(fmt, wday, mon)
+        return time.strftime(fmt_out, when)
+    fmt_out = _names(fmt, when.weekday(), when.month)
+    return when.strftime(fmt_out)
+
+
+def _names(fmt, wday, mon):
+    out, i = [], 0
+    while i < len(fmt):
+        c = fmt[i]
+        if c == "%" and i + 1 < len(fmt):
+            d = fmt[i + 1]
+            name = {"a": WEEKDAYS_SHORT[wday], "A": WEEKDAYS[wday], "B": MONTHS[mon - 1]}.get(d)
+            out.append(_(name).replace("%", "%%") if name else fmt[i:i + 2])
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)

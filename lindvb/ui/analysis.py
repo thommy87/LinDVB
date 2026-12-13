@@ -19,7 +19,7 @@ from .. import sitree
 from ..alignment import MODES, AlignTracker, beep_interval, tone_frequency
 from ..analysis import AnalysisSession, no_playlist, ca_lines, caption_lines, report_json
 from ..esparse import AFD_NAMES
-from ..i18n import _
+from ..i18n import _, strftime as ui_strftime
 from ..media_info import is_audio_description
 from ..tsanalysis import NULL_PID, ca_system_name, pid_owners
 from . import charts
@@ -1652,7 +1652,7 @@ class TablesPage(Page):
         self.ekv.set("next", f"{time.strftime('%H:%M', time.localtime(nx.start))} {nx.title}" if nx else "")
         evs = epg.for_key(key)
         self.ekv.set("events", str(len(evs)))
-        self.ekv.set("until", time.strftime("%a %d.%m. %H:%M", time.localtime(evs[-1].end)) if evs else "")
+        self.ekv.set("until", ui_strftime("%a %d.%m. %H:%M", time.localtime(evs[-1].end)) if evs else "")
         tabs = {(t["tid"], t["ext"]): t for t in snap.get("tables", [])}
         pf = tabs.get((0x4E, s.channel.sid))
         self.ekv.set("pf", _("seen {s} s ago").format(s=round(pf["age"])) if pf else _("not seen"))

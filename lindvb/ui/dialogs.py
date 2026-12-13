@@ -18,7 +18,7 @@ from ..recformat import (AUDIO_MODE_LABELS, AUDIO_MODES, EXTRA_LABELS, FORMAT_LA
 from ..tuner import SegmentReader
 from .common import Row, dropdown, fill, scrolled, selected
 from .theme import ACCENT, ACCENT_MODES, OSD_SCHEMES, SCHEMES, apply_accent, apply_theme, system_accent, to_hex
-from ..i18n import LANGUAGES as LANGUAGES_UI, C_, _
+from ..i18n import LANGUAGES as LANGUAGES_UI, C_, _, strftime as ui_strftime
 
 DELSYS = ["dvb-s", "dvb-s2", "dvb-c-a", "dvb-c-b", "dvb-t", "dvb-t2", "atsc", "isdb-t", "dtmb", "iptv"]
 MODS = ["auto", "qpsk", "8psk", "16apsk", "32apsk", "qam-16", "qam-32", "qam-64", "qam-128",
@@ -2690,7 +2690,7 @@ class StatsWindow(Gtk.Window):
             lines.append("  (none)")
         nxt = self.app.timers.next_wakeup()
         if nxt:
-            lines.append(_("\nNext timer: {v0}").format(v0=time.strftime('%a %d.%m. %H:%M', time.localtime(nxt))))
+            lines.append(_("\nNext timer: {v0}").format(v0=ui_strftime('%a %d.%m. %H:%M', time.localtime(nxt))))
         self.label.set_text("\n".join(lines))
         return True
 

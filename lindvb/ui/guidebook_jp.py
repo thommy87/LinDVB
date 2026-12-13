@@ -19,7 +19,7 @@ import time
 from gi.repository import Pango
 
 from ..descriptors import features, styles
-from ..i18n import _
+from ..i18n import _, strftime as ui_strftime
 from .guidebook import INK, RED, Hit, Item, Page, _esc, _flow, _put_symbols, _Text, mark_block
 
 FAMILY = ("Noto Sans CJK JP, Noto Sans JP, Source Han Sans JP, IPAGothic, TakaoGothic, "
@@ -62,7 +62,7 @@ def layout_page(pctx, width, channels, day_start, per_page=5, now=None, selected
                      Pango.Weight.HEAVY)
     dw, dh = tx.size(date)
     it.append(Item("text", m, m, data=date))
-    dow = tx.layout(time.strftime("%a", lt)[:2], 20, Pango.Weight.HEAVY)
+    dow = tx.layout(ui_strftime("%a", lt)[:2], 20, Pango.Weight.HEAVY)
     d = dh * 0.95
     colour = SATURDAY if lt.tm_wday == 5 else SUNDAY if lt.tm_wday == 6 else INK
     it.append(Item("circlemark", m + dw + 10 * s, m + (dh - d) / 2, d, d, data=dow, colour=colour))

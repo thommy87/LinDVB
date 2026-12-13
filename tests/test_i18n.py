@@ -95,3 +95,21 @@ def test_context_keeps_words_apart():
         assert i18n.C_("preferences page", "Recording") == "Recording"
     finally:
         i18n.setup("en")
+
+
+def test_dates_follow_the_chosen_language():
+    """Day and month names come from the catalogue, not from LC_TIME."""
+    import datetime
+    import time as _time
+    t = _time.mktime((2026, 12, 12, 12, 0, 0, 0, 0, -1))           # a Saturday
+    try:
+        i18n.setup("it")
+        assert i18n.strftime("%a %d.", t) == "Sa 12."
+        assert i18n.strftime("%A, %d. %B %Y", t) == "sabato, 12. dicembre 2026"
+        assert i18n.strftime("%a", datetime.date(2026, 12, 14)) == "Lu"
+        i18n.setup("ja")
+        assert i18n.strftime("%a", t) == "土"
+        i18n.setup("en")
+        assert i18n.strftime("%A %B %d %%", _time.localtime(t)) == "Saturday December 12 %"
+    finally:
+        i18n.setup("en")
