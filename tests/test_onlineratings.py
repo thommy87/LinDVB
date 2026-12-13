@@ -393,3 +393,22 @@ def test_magazine_shows_the_rating_once_it_arrived(tmp_path):
         win.destroy()
     assert app.ratings.listeners == []
     app.ratings.stop()
+
+
+def test_tonights_pick_takes_the_online_ratings(guidebook):
+    """The US magazine's "Tonight's Pick" weighs the ratings from the
+    internet like the guide's own: the best-rated evening film wins."""
+    from lindvb.ui import guidebook_us as us
+    import time
+    ds = guidebook.day_bounds(time.time())[0]
+    at = us.at_hour(ds, 21)
+    a = Event(at, 6000, "Heat", genre="Movie", year=1995, image="https://img/a.jpg")
+    b = Event(at, 6600, "Alien", genre="Movie", year=1979)
+    c = Event(at, 5400, "Stars", genre="Movie", star_rating="3/5")         # the guide's 6/10
+    ratings = FakeRatings({"movie|heat|1995": "8.3/10", "movie|alien|1979": "8.5/10"})
+    page = [(ch, [guidebook.with_online_rating(e, ratings) for e in evs])
+            for ch, evs in (("A", [a]), ("B", [b]), ("C", [c]))]
+    pick = us.tonights_pick(page, ds)
+    assert pick[0] == "B" and pick[1].title == "Alien"
+    # without the online ratings the guide's rated film is the pick
+    assert us.tonights_pick([("A", [a]), ("B", [b]), ("C", [c])], ds)[0] == "C"
