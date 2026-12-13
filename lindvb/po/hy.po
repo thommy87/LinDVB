@@ -6452,3 +6452,39 @@ msgstr "նոյեմբերի"
 
 msgid "December"
 msgstr "դեկտեմբերի"
+
+msgid "Ratings from the internet"
+msgstr "Գնահատականներ ինտերնետից"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Ուղեցույցում առանց գնահատականի ֆիլմերն ու սերիալները գնահատական են ստանում այս տվյալների բազաներից, որը ցուցադրվում է հաղորդումների ամսագրում։ Յուրաքանչյուրին պետք է ձեր սեփական անվճար API բանալին․ առանց բանալու ոչինչ չի ուղարկվում։ Դրանց հարցում է արվում այս հերթականությամբ։ Այս արտադրանքն օգտագործում է TMDB API-ն, սակայն TMDB-ի կողմից հավանության արժանացած կամ հավաստագրված չէ։"
+
+msgid "Look up ratings"
+msgstr "Փնտրել գնահատականներ"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Ուղարկվում են միայն ֆիլմերի և սերիալների վերնագրերը, տարիները և դրվագների համարները։"
+
+msgid "TMDB API key"
+msgstr "TMDB API բանալի"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "API բանալի կամ կարդալու հասանելիության թոքեն themoviedb.org-ից (Կարգավորումներ ▸ API)։"
+
+msgid "TheTVDB API key"
+msgstr "TheTVDB API բանալի"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Գտնում է հաղորդումները վերնագրով բազմաթիվ լեզուներով․ գնահատականն այնուհետև գալիս է TMDB-ից կամ OMDb-ից, ուստի դրանցից մեկին նույնպես բանալի է պետք։"
+
+msgid "TheTVDB subscriber PIN"
+msgstr "TheTVDB բաժանորդի PIN"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Միայն օգտատերերի կողմից աջակցվող TheTVDB բանալու համար։"
+
+msgid "OMDb API key"
+msgstr "OMDb API բանալի"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "IMDb գնահատականներ omdbapi.com-ից (անվճար բանալին թույլ է տալիս օրական 1000 հարցում)։"

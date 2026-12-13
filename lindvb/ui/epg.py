@@ -117,6 +117,7 @@ class EPGWindow(Gtk.Window):
 
     def _on_close(self, *_):
         self.app.epg.listeners.remove(self.refresh)
+        self.magazine.close()
         self._unwatch_timers()
         self._save_widths()
         pos = self.paned.get_position()

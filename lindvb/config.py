@@ -214,6 +214,14 @@ DEFAULTS = {
     # load the web guides again by themselves in the background, one at a
     # time, every 12 hours (lindvb.guidejobs); off: only with "Update"
     "xmltv_auto": True,
+    # Critics' ratings from the internet for films and series without one
+    # in the guide (lindvb.onlineratings), shown in the programme magazine.
+    # Each source needs the user's own API key; none: nothing is asked.
+    "ratings_online": True,
+    "rating_tmdb_key": "",
+    "rating_tvdb_key": "",
+    "rating_tvdb_pin": "",          # TheTVDB subscriber PIN (user-supported keys)
+    "rating_omdb_key": "",
     "epg_search_urls": [
         ["Wikipedia (en)", "https://en.wikipedia.org/wiki/Special:Search/{q}"],
         ["IMDb", "https://www.imdb.com/find?q={q}"],

@@ -6096,3 +6096,39 @@ msgstr "Samhain"
 
 msgid "December"
 msgstr "Nollaig"
+
+msgid "Ratings from the internet"
+msgstr "Rátálacha ón idirlíon"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Faigheann scannáin agus sraitheanna gan rátáil sa treoir ceann ó na bunachair sonraí seo, a thaispeántar san iris chláir. Teastaíonn d'eochair API saor in aisce féin ó gach ceann; gan eochair ní sheoltar aon rud. Fiafraítear díobh san ord seo. Úsáideann an táirge seo API TMDB ach níl sé formhuinithe ná deimhnithe ag TMDB."
+
+msgid "Look up ratings"
+msgstr "Cuardaigh rátálacha"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Ní sheoltar ach teidil, blianta agus uimhreacha eipeasóidí scannán agus sraitheanna."
+
+msgid "TMDB API key"
+msgstr "Eochair API TMDB"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "Eochair API nó comhartha rochtana léimh ó themoviedb.org (Socruithe ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "Eochair API TheTVDB"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Aimsíonn sé cláir de réir a dteidil i go leor teangacha; tagann an rátáil ansin ó TMDB nó OMDb, mar sin teastaíonn eochair ó cheann acu freisin."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "PIN síntiúsóra TheTVDB"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Do eochair TheTVDB a thacaíonn úsáideoirí léi amháin."
+
+msgid "OMDb API key"
+msgstr "Eochair API OMDb"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "Rátálacha IMDb ó omdbapi.com (ceadaíonn an eochair saor in aisce 1000 iarratas in aghaidh an lae)."

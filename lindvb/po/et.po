@@ -6096,3 +6096,39 @@ msgstr "november"
 
 msgid "December"
 msgstr "detsember"
+
+msgid "Ratings from the internet"
+msgstr "Hinnangud internetist"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Filmid ja sarjad, millel kavas hinnangut pole, saavad selle nendest andmebaasidest, näidatuna saatekavas. Igaüks vajab teie enda tasuta API-võtit; ilma võtmeta ei saadeta midagi. Neilt küsitakse selles järjekorras. See toode kasutab TMDB API-t, kuid TMDB ei ole seda heaks kiitnud ega sertifitseerinud."
+
+msgid "Look up ratings"
+msgstr "Otsi hinnanguid"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Saadetakse ainult filmide ja sarjade pealkirjad, aastad ja osade numbrid."
+
+msgid "TMDB API key"
+msgstr "TMDB API-võti"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "API-võti või lugemisõiguse luba saidilt themoviedb.org (Seaded ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "TheTVDB API-võti"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Leiab saated pealkirja järgi paljudes keeltes; hinnang tuleb seejärel TMDB-st või OMDb-st, nii et üks neist vajab samuti võtit."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "TheTVDB tellija PIN"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Ainult kasutajate toetatud TheTVDB võtme jaoks."
+
+msgid "OMDb API key"
+msgstr "OMDb API-võti"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "IMDb hinnangud saidilt omdbapi.com (tasuta võti lubab 1000 päringut päevas)."

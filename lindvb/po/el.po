@@ -6096,3 +6096,39 @@ msgstr "Νοεμβρίου"
 
 msgid "December"
 msgstr "Δεκεμβρίου"
+
+msgid "Ratings from the internet"
+msgstr "Βαθμολογίες από το διαδίκτυο"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Ταινίες και σειρές χωρίς βαθμολογία στον οδηγό παίρνουν μία από αυτές τις βάσεις δεδομένων, που εμφανίζεται στο περιοδικό προγράμματος. Η καθεμία χρειάζεται το δικό σας δωρεάν κλειδί API· χωρίς κλειδί δεν αποστέλλεται τίποτα. Ερωτώνται με αυτή τη σειρά. Αυτό το προϊόν χρησιμοποιεί το API του TMDB αλλά δεν έχει εγκριθεί ή πιστοποιηθεί από το TMDB."
+
+msgid "Look up ratings"
+msgstr "Αναζήτηση βαθμολογιών"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Αποστέλλονται μόνο οι τίτλοι, τα έτη και οι αριθμοί επεισοδίων ταινιών και σειρών."
+
+msgid "TMDB API key"
+msgstr "Κλειδί API του TMDB"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "Κλειδί API ή διακριτικό πρόσβασης ανάγνωσης από το themoviedb.org (Ρυθμίσεις ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "Κλειδί API του TheTVDB"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Βρίσκει εκπομπές από τον τίτλο τους σε πολλές γλώσσες· η βαθμολογία έρχεται μετά από το TMDB ή το OMDb, οπότε ένα από αυτά χρειάζεται επίσης κλειδί."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "PIN συνδρομητή TheTVDB"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Μόνο για κλειδί TheTVDB που υποστηρίζεται από χρήστες."
+
+msgid "OMDb API key"
+msgstr "Κλειδί API του OMDb"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "Βαθμολογίες IMDb από το omdbapi.com (το δωρεάν κλειδί επιτρέπει 1000 αιτήματα την ημέρα)."

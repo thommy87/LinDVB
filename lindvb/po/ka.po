@@ -6484,3 +6484,39 @@ msgstr "ნოემბერი"
 
 msgid "December"
 msgstr "დეკემბერი"
+
+msgid "Ratings from the internet"
+msgstr "შეფასებები ინტერნეტიდან"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "ფილმები და სერიალები, რომლებსაც გზამკვლევში შეფასება არ აქვთ, მიიღებენ მას ამ მონაცემთა ბაზებიდან, რაც გადაცემების ჟურნალში გამოჩნდება. თითოეულს თქვენი საკუთარი უფასო API გასაღები სჭირდება; გასაღების გარეშე არაფერი იგზავნება. მათ ამ თანმიმდევრობით ეკითხება. ეს პროდუქტი იყენებს TMDB API-ს, მაგრამ არ არის მოწონებული ან სერტიფიცირებული TMDB-ის მიერ."
+
+msgid "Look up ratings"
+msgstr "შეფასებების მოძებნა"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "იგზავნება მხოლოდ ფილმებისა და სერიალების სათაურები, წლები და ეპიზოდების ნომრები."
+
+msgid "TMDB API key"
+msgstr "TMDB API გასაღები"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "API გასაღები ან წაკითხვის წვდომის ტოკენი themoviedb.org-დან (პარამეტრები ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "TheTVDB API გასაღები"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "პოულობს გადაცემებს სათაურით ბევრ ენაზე; შეფასება შემდეგ მოდის TMDB-დან ან OMDb-დან, ამიტომ ერთ-ერთს მათგანს ასევე სჭირდება გასაღები."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "TheTVDB გამომწერის PIN"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "მხოლოდ მომხმარებლების მიერ მხარდაჭერილი TheTVDB გასაღებისთვის."
+
+msgid "OMDb API key"
+msgstr "OMDb API გასაღები"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "IMDb შეფასებები omdbapi.com-დან (უფასო გასაღები დღეში 1000 მოთხოვნას იძლევა)."

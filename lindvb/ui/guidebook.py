@@ -23,7 +23,7 @@ import os
 import re
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import cairo
@@ -107,6 +107,21 @@ def star_rating(ev):
         return None
     num = f"{value:g}" if value != int(value) else str(int(value))
     return "★", f"{_decimal(num)}/{best}"
+
+
+def with_online_rating(ev, ratings):
+    """The programme as the magazine shows it: a film or series without a
+    rating in the guide gets the one from the internet (TMDB, TheTVDB,
+    OMDb; lindvb.onlineratings) once it is known. The guide's event stays
+    as it is, so the other views of the guide show what the guide says."""
+    if ratings is None or getattr(ev, "star_rating", "") or features.off_air(ev):
+        return ev
+    kind = {"MOVIE": "movie", "SERIES": "series"}.get(plaque(ev))
+    if not kind:
+        return ev
+    from ..onlineratings import query_for
+    found = ratings.rating(query_for(ev, kind))
+    return replace(ev, star_rating=found) if found else ev
 
 
 def _decimal(num):
@@ -1250,6 +1265,9 @@ class MagazineView:
         box.append(self.sw)
         self.widget = box
         self._want_anchor = True
+        ratings = getattr(app, "ratings", None)
+        if ratings is not None:
+            ratings.listeners.append(self._ratings_arrived)
 
     def _apply_anchor(self, adj):
         """Scroll to where a new page opens (the evening, now) once the
@@ -1382,10 +1400,22 @@ class MagazineView:
         ds = self.day_start()
         de = ds + 86400 + 3600
         out = []
+        ratings = getattr(self.app, "ratings", None)
+        if ratings is not None and not ratings.enabled:
+            ratings = None
         for c in chans[start:start + self.per_page]:
             evs = day_events(self.app.epg.for_key(c.epg_key, ds), ds, de)
-            out.append((c, evs))
+            out.append((c, [with_online_rating(e, ratings) for e in evs]))
         return out
+
+    def _ratings_arrived(self):
+        """New ratings from the internet: lay out the page again."""
+        self.refresh()
+
+    def close(self):
+        ratings = getattr(self.app, "ratings", None)
+        if ratings is not None and self._ratings_arrived in ratings.listeners:
+            ratings.listeners.remove(self._ratings_arrived)
 
     def _build(self, start):
         window = self.window_dd.get_selected()
