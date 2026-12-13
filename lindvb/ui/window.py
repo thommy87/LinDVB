@@ -268,7 +268,7 @@ class MainWindow(Gtk.ApplicationWindow):
             "teletext": self.on_teletext, "record": self.on_record,
             "hbbtv": lambda: self.hbbtv.red_button(),
             "record-options": self.on_record_options,
-            "fullscreen": self.toggle_fullscreen, "toggle-list": self.toggle_list,
+            "fullscreen": self.request_fullscreen_toggle, "toggle-list": self.toggle_list,
             "pause": self.player_pause, "live": lambda: self.player.go_live(),
             "back10": lambda: self.player.jump(-10), "fwd10": lambda: self.player.jump(10),
             "back60": lambda: self.player.jump(-60), "fwd60": lambda: self.player.jump(60),
@@ -795,7 +795,8 @@ class MainWindow(Gtk.ApplicationWindow):
         self.hbbtv.on_state = self._on_hbbtv_state
         overlay.connect("get-child-position", self._place_overlay_child)
         dbl = Gtk.GestureClick()
-        dbl.connect("pressed", lambda g, n, *_: self.toggle_fullscreen() if n == 2 else self.show_osd())
+        dbl.connect("pressed", lambda g, n, *_: self.request_fullscreen_toggle()
+                    if n == 2 else self.show_osd())
         self.picture.add_controller(dbl)
         scroll = Gtk.EventControllerScroll(flags=Gtk.EventControllerScrollFlags.VERTICAL)
         scroll.connect("scroll", lambda _c, _dx, dy: (self.change_volume(-0.05 * dy), True)[1])
@@ -3213,6 +3214,16 @@ class MainWindow(Gtk.ApplicationWindow):
         self.unfullscreen()
         self.set_default_size(int(size[0] * pct / 100) + side, int(size[1] * pct / 100) + 120)
 
+    def request_fullscreen_toggle(self):
+        """Full screen on or off once the current click or key press is
+        handled: it moves the controls (with the button pressed) to another
+        parent, which crashed inside the event (segmentation fault in
+        _dock_controls, hang.log of 13.12.)."""
+        def run():
+            self.toggle_fullscreen()
+            return False
+        GLib.idle_add(run)
+
     def toggle_fullscreen(self):
         if self._fs_layout:
             self.unfullscreen()
@@ -3823,7 +3834,7 @@ class MainWindow(Gtk.ApplicationWindow):
                 "j": "audio-earlier", "k": "audio-later",
                 "v": "vis-next"}
         if name == "Escape" and self._fs_layout:
-            self.toggle_fullscreen()
+            self.request_fullscreen_toggle()
             return True
         if name in ("Up", "Down", "Left", "Right") and self.listview.get_focus_child():
             return False

@@ -137,3 +137,51 @@ def test_pid_alive():
     assert not _pid_alive(str(os.getpid()))     # ours: left over from before
     assert not _pid_alive("999999999")
     assert not _pid_alive("x")
+
+
+# -- segmentation faults of hang.log ------------------------------------------------
+
+def _flush_idle():
+    ctx = GLib.MainContext.default()
+    while ctx.pending():
+        ctx.iteration(False)
+
+
+def test_the_iptv_list_choice_is_stored_after_the_drop_down_signal(monkeypatch):
+    from lindvb.ui import epgsettings
+    from lindvb.ui.epgsettings import XMLTVSources
+    src = {"location": "https://epg.example/guide.xml", "iptv_list": ""}
+    stored = []
+    page = types.SimpleNamespace(
+        sel=None, _link_busy=False, _link_values=["", "-", "https://list.example/"],
+        link=types.SimpleNamespace(get_selected=lambda: 2),
+        _store_link=lambda loc, value: stored.append((loc, value)) or False)
+    monkeypatch.setattr(epgsettings, "selected", lambda _sel: src)
+    XMLTVSources._link_changed(page)
+    assert stored == []                 # not inside notify::selected of the drop-down
+    _flush_idle()
+    assert stored == [("https://epg.example/guide.xml", "https://list.example/")]
+
+
+def test_the_drop_down_keeps_its_model_when_the_lists_did_not_change(monkeypatch):
+    from lindvb.ui import epgsettings
+    from lindvb.ui.epgsettings import XMLTVSources
+    models = []
+    page = types.SimpleNamespace(
+        sel=None, _link_values=[], _link_labels=None, _link_busy=False,
+        _iptv_lists=lambda: [{"root": "https://list.example/"}],
+        link=types.SimpleNamespace(set_model=models.append, set_selected=lambda _i: None,
+                                   set_sensitive=lambda _on: None))
+    monkeypatch.setattr(epgsettings, "selected", lambda _sel: {"iptv_list": ""})
+    XMLTVSources._show_link(page)
+    XMLTVSources._show_link(page)
+    assert len(models) == 1
+
+
+def test_full_screen_waits_for_the_end_of_the_click():
+    calls = []
+    win = types.SimpleNamespace(toggle_fullscreen=lambda: calls.append("toggle"))
+    MainWindow.request_fullscreen_toggle(win)
+    assert calls == []
+    _flush_idle()
+    assert calls == ["toggle"]

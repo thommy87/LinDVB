@@ -412,6 +412,7 @@ class XMLTVSources(Gtk.Box):
                                      "that list first. Automatic: the list whose playlist names "
                                      "the guide (url-tvg) or that comes from the same server."))
         self._link_values = []
+        self._link_labels = None
         self._link_busy = False
         self.link.connect("notify::selected", lambda *_: self._link_changed())
         link.append(self.link)
@@ -446,7 +447,9 @@ class XMLTVSources(Gtk.Box):
             self._link_values.append(choice)
             labels.append(choice)
         self._link_busy = True
-        self.link.set_model(Gtk.StringList.new(labels))
+        if labels != self._link_labels:     # a new model only when the lists changed
+            self._link_labels = labels
+            self.link.set_model(Gtk.StringList.new(labels))
         self.link.set_selected(self._link_values.index(choice))
         self.link.set_sensitive(src is not None)
         self._link_busy = False
@@ -459,7 +462,13 @@ class XMLTVSources(Gtk.Box):
         value = self._link_values[i]
         if value == src.get("iptv_list", ""):
             return
-        loc = src.get("location")
+        # not inside the drop-down's own signal: storing the choice refills
+        # the guide list, whose selection then gives the drop-down a new
+        # model while it is still handling the click in its popup. That
+        # crashed LinDVB (segmentation fault, hang.log of 13.12., six times).
+        GLib.idle_add(self._store_link, src.get("location"), value)
+
+    def _store_link(self, loc, value):
         self._set_sources(xmltvsources.set_list(self._sources(), loc, value))
         self._refresh(loc)
         self.status.set_text(_("Matching the IPTV channels again…"))
@@ -468,6 +477,8 @@ class XMLTVSources(Gtk.Box):
             self.status.set_text(_("{matched} IPTV channels matched, {unmatched} without "
                                    "guide").format(matched=matched, unmatched=unmatched))
         self.app.rematch_xmltv(done)
+        return False
+
     @staticmethod
     def _when(s):
         if s.get("error"):
