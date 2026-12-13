@@ -29,6 +29,17 @@ from .guidejobs import GUIDE_INTERVAL  # noqa: E402  (DVB-I content guide refres
 PLUGIN_EPG_DELAY = 25             # s after the start: the plugins' guide sources
 
 
+def option_path(value):
+    """A file name of a FILENAME_ARRAY command line option as a str: GLib
+    hands it over as a list of byte values ending in NUL ("lindvb --import
+    list.m3u" stopped with a TypeError)."""
+    if isinstance(value, (list, tuple)):
+        value = bytes(value)
+    if isinstance(value, bytes):
+        value = os.fsdecode(value.rstrip(b"\0"))
+    return value
+
+
 class LinDVBApp(Gtk.Application):
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN |
@@ -68,7 +79,7 @@ class LinDVBApp(Gtk.Application):
         if dvbi_countries.label_old_channels(self.settings, self.db.channels):
             self.db.save()
         for path in opts.get("import", []):
-            path = path.decode() if isinstance(path, bytes) else path
+            path = option_path(path)
             if not os.path.isabs(path) and os.environ.get("LINDVB_ORIG_CWD"):
                 path = os.path.join(os.environ["LINDVB_ORIG_CWD"], path)   # AppImage
             loader = self.plugins.importer_for(path)

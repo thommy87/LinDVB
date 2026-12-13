@@ -1731,7 +1731,7 @@ class PrefsWindow(Gtk.Window):
         channels_mod.IPTV_TIMESHIFT = bool(s.get("iptv_timeshift", True))
         apply_accent(s)
         apply_theme(s)
-        self._epg.apply(s)
+        self._epg.apply(s, settings_before)
         self._remote.apply(s)
         win = getattr(self.app, "window", None)
         if win is not None:

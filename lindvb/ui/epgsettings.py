@@ -290,17 +290,34 @@ class EPGPrefs:
             self._radio_win = None
         self.priority.save(s)
 
-    def apply(self, s):
+    def apply(self, s, before=None):
+        """Apply the page after Preferences were saved. *before*: the settings
+        as they were; only what changed is done again, because with a big
+        guide (hundreds of thousands of programmes) relinking, redrawing and
+        storing it, and loading the RadioDNS guide again, held the window
+        for seconds at every OK (debug log of 13.12.: "not responding")."""
+        def changed(*keys):
+            return before is None or any(before.get(k) != s.get(k) for k in keys)
         apply_timezone(s)
-        self.app.apply_epg_priority()
         ratings = getattr(self.app, "ratings", None)
         if ratings is not None:
             ratings.configure(s)
         self.app.epg.persist = s["epg_save"]
-        self.app.epg.save_async()
-        self.app.epg.notify()
-        if s["radiodns"]:
+        if changed("epg_priority_mode", "epg_priority_order", "epg_priority_channels"):
+            self.app.apply_epg_priority()
+        if changed("epg_save"):
+            self.app.epg.save_async()
+        if changed(*GUIDE_VIEW_KEYS, "ratings_online", *self.rating_keys):
+            self.app.epg.notify()
+        if s["radiodns"] and changed(*RADIODNS_KEYS):
             self.app.update_radiodns()
+
+
+# settings that change what the guide shows (times, order of the sources)
+GUIDE_VIEW_KEYS = ("epg_tz_auto", "epg_tz_offset", "epg_language", "epg_priority_mode",
+                   "epg_priority_order", "epg_priority_channels")
+# settings after which the RadioDNS guide is loaded again
+RADIODNS_KEYS = ("radiodns", "radiodns_hosts", "radiodns_community", "radio_apis_off")
 
 
 XMLTV_KINDS = {"url": _("Web address"), "file": _("File")}

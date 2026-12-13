@@ -130,6 +130,8 @@ class EPGStore:
 
     def load(self):
         for old in self.path.parent.glob(self.path.name + ".*.tmp"):
+            if _pid_alive(old.name[len(self.path.name) + 1:-len(".tmp")]):
+                continue                # another LinDVB is writing it right now
             try:                        # a write cut off when LinDVB ended
                 old.unlink()
             except OSError:
@@ -382,6 +384,23 @@ def merge_events(old, new):
 
 
 _gc_holds = 0
+
+
+def _pid_alive(text):
+    """Whether the process numbered *text* (from a file name) still runs."""
+    try:
+        pid = int(text)
+    except ValueError:
+        return False
+    if pid == os.getpid() or pid <= 0:
+        return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except OSError:                     # someone else's: it runs
+        return True
+    return True
 
 
 def hold_gc():

@@ -362,7 +362,7 @@ def test_prefs_choose_the_hbbtv_country(tmp_path, monkeypatch):
                                 plugins=PluginManager(settings), _dvbi_busy=False, window=None)
     win = PrefsWindow(app, None)
     # the guide settings reach into the running app (EPG store); not part of this
-    win._epg = types.SimpleNamespace(save=lambda s: None, apply=lambda s: None)
+    win._epg = types.SimpleNamespace(save=lambda s: None, apply=lambda s, before=None: None)
     try:
         codes = [c for c, _n in win._hbbtv_countries]
         assert "ZZZ" not in codes and codes[win._hbbtv_country_drop.get_selected()] == "DEU"

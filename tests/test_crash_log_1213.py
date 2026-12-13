@@ -1,0 +1,139 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Fixes from the debug log of 13.12.: a refused internet stream is not
+played from its empty buffer, the Preferences only do again what changed,
+a second LinDVB keeps the guide file another one is writing, and
+``--import`` takes its file names."""
+
+import os
+import types
+
+from gi.repository import GLib
+
+from lindvb import sourcestate
+from lindvb.app import option_path
+from lindvb.epg import EPGStore, _pid_alive
+from lindvb.ui.epgsettings import EPGPrefs
+from lindvb.ui.window import MainWindow
+
+
+# -- --import -------------------------------------------------------------------
+
+def test_import_option_paths_are_decoded():
+    # what Gio hands over for "--import /tmp/list.m3u" (aay)
+    opts = GLib.Variant("a{sv}", {"import": GLib.Variant("aay", [b"/tmp/list.m3u\0"])}).unpack()
+    assert [option_path(p) for p in opts["import"]] == ["/tmp/list.m3u"]
+    assert option_path(b"/tmp/a.m3u\0") == "/tmp/a.m3u"
+    assert option_path("/tmp/b.m3u") == "/tmp/b.m3u"
+
+
+# -- a refused stream ------------------------------------------------------------
+
+class FakeCapture:
+    def __init__(self, state, received=0):
+        self._state = state
+        self.received = received
+
+    def source_state(self):
+        return self._state
+
+
+def _window(cap, buffered=True):
+    played, errors = [], []
+    win = types.SimpleNamespace(
+        _tuned=types.SimpleNamespace(buffered=buffered, tvh_server="", sid=1, name="ABC"),
+        capture=cap, _direct_fallback=False, stopped=None, _failed_capture=None,
+        current=None,
+        player=types.SimpleNamespace(play_capture=lambda *a, **k: played.append(a)),
+        _on_play_error=errors.append, set_status=lambda *_a: None)
+    return win, played, errors
+
+
+def test_a_refused_stream_is_not_played_from_its_empty_buffer():
+    cap = FakeCapture((sourcestate.REFUSED, "403 https://x/master.m3u8", True))
+    win, played, errors = _window(cap)
+    MainWindow._on_capture_error(win, cap, "refused the stream (HTTP 403)")
+    assert errors == ["refused the stream (HTTP 403)"]
+    assert MainWindow._start_live(win, cap) is False
+    assert played == []                 # before: "play adapter 3000 sid 0 from byte 0"
+
+
+def test_a_stream_that_delivered_still_plays_after_an_error():
+    cap = FakeCapture((sourcestate.REFUSED, "", True), received=188 * 1000)
+    win, played, _errors = _window(cap)
+    MainWindow._on_capture_error(win, cap, "the connection broke")
+    MainWindow._start_live(win, cap)
+    assert len(played) == 1
+
+
+def test_a_tuner_error_keeps_the_live_start():
+    cap = FakeCapture(None)             # a DVB tuner: no reader, no state
+    win, played, _errors = _window(cap, buffered=False)
+    MainWindow._on_capture_error(win, cap, "Could not set the PID filter")
+    MainWindow._start_live(win, cap)
+    assert len(played) == 1
+
+
+# -- Preferences ▸ EPG -------------------------------------------------------------
+
+def _prefs():
+    calls = []
+    app = types.SimpleNamespace(
+        apply_epg_priority=lambda: calls.append("priority"),
+        update_radiodns=lambda: calls.append("radiodns"),
+        ratings=None,
+        epg=types.SimpleNamespace(persist=True, save_async=lambda: calls.append("save"),
+                                  notify=lambda: calls.append("notify")))
+    return types.SimpleNamespace(app=app, rating_keys={"tmdb_key": None}), calls
+
+
+def _settings(**kw):
+    s = {"epg_save": True, "radiodns": True, "radiodns_hosts": [], "epg_tz_auto": True,
+         "epg_tz_offset": 60, "epg_priority_mode": "auto", "epg_priority_order": [],
+         "epg_priority_channels": {}, "ratings_online": True, "tmdb_key": ""}
+    s.update(kw)
+    return s
+
+
+def test_ok_in_the_preferences_does_not_reload_the_whole_guide():
+    page, calls = _prefs()
+    EPGPrefs.apply(page, _settings(), _settings())
+    assert calls == []                  # before: priority, save, notify and RadioDNS
+
+
+def test_what_changed_is_applied():
+    page, calls = _prefs()
+    EPGPrefs.apply(page, _settings(radiodns_hosts=["radio.example"]), _settings())
+    assert calls == ["radiodns"]
+    page, calls = _prefs()
+    EPGPrefs.apply(page, _settings(epg_priority_mode="custom"), _settings())
+    assert calls == ["priority", "notify"]
+    page, calls = _prefs()
+    EPGPrefs.apply(page, _settings(epg_save=False), _settings())
+    assert calls == ["save"]
+
+
+def test_without_the_settings_before_everything_is_applied():
+    page, calls = _prefs()
+    EPGPrefs.apply(page, _settings())
+    assert calls == ["priority", "save", "notify", "radiodns"]
+
+
+# -- two LinDVB at once ------------------------------------------------------------
+
+def test_the_guide_file_another_lindvb_writes_is_kept(tmp_path, monkeypatch):
+    path = tmp_path / "epg.json"
+    monkeypatch.setattr(EPGStore, "path", path)
+    other = tmp_path / f"epg.json.{os.getppid()}.tmp"      # a running process
+    gone = tmp_path / "epg.json.999999999.tmp"              # no such process
+    for f in (other, gone):
+        f.write_text("{")
+    EPGStore(persist=True)
+    assert other.exists()
+    assert not gone.exists()
+
+
+def test_pid_alive():
+    assert _pid_alive(str(os.getppid()))
+    assert not _pid_alive(str(os.getpid()))     # ours: left over from before
+    assert not _pid_alive("999999999")
+    assert not _pid_alive("x")

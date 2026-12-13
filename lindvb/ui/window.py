@@ -148,6 +148,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self._tuned = None           # the channel or DVB-I instance actually playing
         self._tried = set()          # DVB-I instances tried since the last channel change
         self._direct_fallback = False  # the internet channel plays without timeshift
+        self._failed_capture = None    # the capture that failed before it delivered
         self._broadcast_subs = (None, None)  # (channel, instance): subtitles via broadcast
         self._subs_wanted = None     # switch subtitles on once the tracks come (channel key)
         self._video_check = None     # looks at the picture size once the channel plays
@@ -2168,6 +2169,12 @@ class MainWindow(Gtk.ApplicationWindow):
             self.set_status(_("{name}: playing the stream directly, without timeshift ({reason})")
                             .format(name=c.name, reason=_short(msg)))
             return
+        if cap is self.capture and state is not None and not cap.received:
+            # an internet stream that failed before anything came (refused,
+            # 403): its buffer stays empty, so the live view must not start on
+            # it, nor its note cover the reason (debug log of 13.12.: "play
+            # adapter 3000 ... from byte 0" after every refused stream)
+            self._failed_capture = cap
         self._on_play_error(msg)
 
     def _shadow_source_state(self, cap, c, direct):
@@ -2306,7 +2313,7 @@ class MainWindow(Gtk.ApplicationWindow):
         threading.Thread(target=work, daemon=True).start()
 
     def _start_live(self, cap):
-        if cap is self.capture:
+        if cap is self.capture and cap is not self._failed_capture:
             # Tvheadend sends one service: let the demuxer take it, whatever its id
             sid = 0 if self._tuned.tvh_server or self._tuned.buffered else self._tuned.sid
             self.player.play_capture(cap, sid, offset=0)
