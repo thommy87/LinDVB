@@ -138,7 +138,7 @@ def test_store_reads_old_cache_and_writes_sources(tmp_path, monkeypatch):
     assert store.events["xmltv:a"].keys() == {"xmltv"}
     store.save()
     data = json.loads(path.read_text())
-    assert data["version"] == 2 and data["events"]["xmltv:a"]["xmltv"][0]["title"] == "B"
+    assert data["version"] == 3 and data["events"]["xmltv:a"]["xmltv"][0]["title"] == "B"
     again = EPGStore()
     assert again.events.keys() == store.events.keys()
 

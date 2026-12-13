@@ -139,7 +139,7 @@ def test_save_writes_a_whole_file_and_reads_back(tmp_path, monkeypatch):
     store.add_many("1:2", [Event(future, 600, "News", features=["hd"])], "eit")
     store.save()
     data = json.loads((tmp_path / "epg.json").read_text())
-    assert data["version"] == 2 and data["events"]["1:2"]["eit"][0]["title"] == "News"
+    assert data["version"] == 3 and data["events"]["1:2"]["eit"][0]["title"] == "News"
     again = EPGStore()
     assert again.for_key("1:2")[0].features == ["hd"]
     assert not list(tmp_path.glob("*.tmp"))
