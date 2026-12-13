@@ -619,6 +619,10 @@ class Capture(GObject.Object):
                 if "teletext" not in self._extras and not ttx and not self._teletext_wanted \
                         and ch.teletext_pid:
                     drop.add(ch.teletext_pid)
+            if "subtitles" not in self._extras:
+                # the subtitle cues of an internet channel (stage H): only
+                # the rendition that is shown (lean profile)
+                drop |= set(self._cue_pids_or_none().values()) - subs
             drop -= keep | {0}
         drop = frozenset(p for p in drop if 0 < p < 8191)
         if drop != self._drop:
@@ -1186,6 +1190,13 @@ class Capture(GObject.Object):
     def cue_pids(self):
         """{subtitle rendition: PID} of the cues in the buffer (stage H)."""
         return getattr(self._net, "cue_pids", {}) if self.writes_cues else {}
+
+    def _cue_pids_or_none(self):
+        """cue_pids, or {} on a capture without a reader (yet)."""
+        try:
+            return self.cue_pids
+        except AttributeError:
+            return {}
 
     @property
     def cue_languages(self):

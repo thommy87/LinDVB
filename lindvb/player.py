@@ -2725,6 +2725,11 @@ class Player(GObject.Object):
                 tpad = pb.emit("get-text-pad", key)
                 if tpad is not None:
                     subs.add(_pid_of(tpad.get_stream_id()))
+        if kind == "cue" and self._bcues is not None:
+            # subtitle cues of an internet channel in the buffer (stage H)
+            pid = (getattr(self.capture, "cue_pids", None) or {}).get(key)
+            if pid:
+                subs.add(pid)
         audio.discard(-1)
         subs.discard(-1)
         if not audio:

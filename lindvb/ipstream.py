@@ -737,9 +737,18 @@ class GstReader:
         self.cue_languages = {}          # rendition -> its language (recordings, stage H)
         self._cue_loaders = []
         self._out_lock = threading.Lock()   # the reader's data and the cues between it
+        # DASH: the TTML subtitles (EBU-TT-D) of the demuxer, by stream id
+        self.dash_cues = False
+        self._ttml_names = {}            # stream id -> rendition name
+        self._joiners = {}               # stream id -> ttmlcues.Joiner
+        self.ttml_samples = self.ttml_far = 0
         if subtitles and stream_kind(url) == "adaptive" and ".m3u8" in url.lower():
             from .cuebuffer import CueWriter
             self.cues = CueWriter()
+        elif subtitles and stream_kind(url) == "adaptive" and is_dash(url):
+            from .cuebuffer import CueWriter
+            self.cues = CueWriter(running=True)
+            self.dash_cues = True
 
     @property
     def host(self):
@@ -752,7 +761,7 @@ class GstReader:
         return dict(self.cues.pids) if self.cues is not None else {}
 
     def start(self):
-        if self.cues is not None:
+        if self.cues is not None and not self.dash_cues:
             threading.Thread(target=self._load_subtitles, name="lindvb-cues",
                              daemon=True).start()
         if stream_kind(self.url) == "adaptive" and \
@@ -938,6 +947,9 @@ class GstReader:
         if pl is None:
             return
         name = self._caps_name(pad)
+        if name == "application/ttml+xml" and self.dash_cues:
+            self._ttml_out(pad, pl)
+            return
         if self.meta:
             pad.add_probe(Gst.PadProbeType.EVENT_DOWNSTREAM, self._on_tag_event)
         with self._lock:
@@ -1045,6 +1057,10 @@ class GstReader:
             mpad = self._audio_rendition_pad(pad, name, tmpl, first)
             if mpad is None:
                 mpad = self._mux.request_pad_simple("sink_%d")
+        if self.dash_cues and name.startswith("video/") and mpad is not None:
+            # the clock of the TTML cues: the running time of the picture
+            # against its PTS out of the muxer (cuebuffer.RunningClock)
+            out.add_probe(Gst.PadProbeType.BUFFER, self._video_in)
         if mpad is None or out.link(mpad) != Gst.PadLinkReturn.OK:
             # a stream mpegtsmux does not take (e.g. TTML subtitles): drop it
             if mpad is not None:
@@ -1055,6 +1071,103 @@ class GstReader:
             pl.add(fake)
             fake.sync_state_with_parent()
             out.link(fake.get_static_pad("sink"))
+
+    def _video_in(self, pad, info):
+        Gst = self.Gst
+        try:
+            buf = info.get_buffer()
+            ev = pad.get_sticky_event(Gst.EventType.SEGMENT, 0)
+            if buf is not None and ev is not None and buf.pts != Gst.CLOCK_TIME_NONE:
+                rt = ev.parse_segment().to_running_time(Gst.Format.TIME, buf.pts)
+                if rt != Gst.CLOCK_TIME_NONE and self.cues is not None:
+                    self.cues.video_in(rt / Gst.SECOND)
+        except Exception:  # noqa: BLE001 - the subtitles must never cost the stream
+            pass
+        return Gst.PadProbeReturn.OK
+
+    def _ttml_out(self, pad, pl):
+        """A TTML subtitle stream of the DASH demuxer: its cues go to the
+        cue writer, not to the muxer (a transport stream cannot carry TTML)."""
+        from .ttmlcues import Joiner
+        Gst = self.Gst
+        st = pad.get_stream()
+        sid = st.get_stream_id() if st is not None else ""
+        name = self._ttml_names.get(sid)
+        writer = self.cues
+        fake = Gst.ElementFactory.make("fakesink")
+        fake.set_property("sync", False)
+        fake.set_property("async", False)
+        pl.add(fake)
+        fake.sync_state_with_parent()
+        if name is not None and writer is not None:
+            joiner = Joiner(lambda b, e, text: self._cue_came(writer, name, text, b, e, True))
+            self._joiners[sid] = joiner
+            pad.add_probe(Gst.PadProbeType.BUFFER, self._ttml_sample, joiner)
+        pad.link(fake.get_static_pad("sink"))
+
+    def _ttml_sample(self, pad, info, joiner):
+        """Streaming thread: one TTML document, the cues of one sample."""
+        from .ttmlcues import parse_ttml, sample_cues
+        Gst = self.Gst
+        try:
+            buf = info.get_buffer()
+            ev = pad.get_sticky_event(Gst.EventType.SEGMENT, 0)
+            if buf is None or ev is None or buf.pts == Gst.CLOCK_TIME_NONE:
+                return Gst.PadProbeReturn.OK
+            rt = ev.parse_segment().to_running_time(Gst.Format.TIME, buf.pts)
+            if rt == Gst.CLOCK_TIME_NONE:
+                return Gst.PadProbeReturn.OK
+            dur = buf.duration / Gst.SECOND if buf.duration != Gst.CLOCK_TIME_NONE else 0.0
+            self.ttml_samples += 1
+            cues = sample_cues(parse_ttml(buf.extract_dup(0, buf.get_size())),
+                               buf.pts / Gst.SECOND, dur)
+            if cues is None:
+                self.ttml_far += 1
+                return Gst.PadProbeReturn.OK
+            t0 = rt / Gst.SECOND
+            joiner.sample([(t0 + b, t0 + e, text) for b, e, text in cues],
+                          t0 + dur if dur else None)
+        except Exception:  # noqa: BLE001 - the subtitles must never cost the stream
+            pass
+        return Gst.PadProbeReturn.OK
+
+    def _ttml_streams(self, streams):
+        """DASH: the TTML subtitle streams of the collection, named for the
+        menu by their language; the cue writer gets their PIDs. Their ids."""
+        from . import cuebuffer
+        from .media_info import language_name
+        Gst = self.Gst
+        found = []
+        for st in streams:
+            caps = st.get_caps()
+            if not st.get_stream_type() & Gst.StreamType.TEXT or caps is None or \
+                    caps.is_empty() or caps.get_structure(0).get_name() != "application/ttml+xml":
+                continue
+            found.append(st)
+        if not found:
+            return []
+        if not self._ttml_names:
+            names, langs = [], {}
+            for st in found:
+                tags = st.get_tags()
+                ok, lang = tags.get_string(Gst.TAG_LANGUAGE_CODE) if tags else (False, "")
+                lang = lang if ok else ""
+                base = language_name(lang) or _("Subtitles")
+                label, n = base, 1
+                while label in names:
+                    n += 1
+                    label = f"{base} ({n})"
+                names.append(label)
+                langs[label] = lang
+                self._ttml_names[st.get_stream_id()] = label
+            pids = cuebuffer.cue_pids(names)
+            self.cue_languages = {n: langs[n] for n in pids}
+            if self.cues is not None:
+                self.cues.set_pids(pids)
+            from . import debuglog
+            debuglog.write("Stream", f"{self.host}: TTML subtitles into the buffer: " + ", ".join(
+                f"{n} (0x{p:04X})" for n, p in pids.items()))
+        return [st.get_stream_id() for st in found if st.get_stream_id() in self._ttml_names]
 
     def _audio_rendition_pad(self, pad, name, tmpl, first):
         """An HLS audio rendition (hlsdemux2 names its stream ".../audio-NAME"):
@@ -1221,9 +1334,12 @@ class GstReader:
         keep = [st.get_stream_id() for st in without_variant_sound(streams)
                 if not st.get_stream_type() & Gst.StreamType.TEXT]
         sounds = sum(1 for st in streams if st.get_stream_type() & Gst.StreamType.AUDIO)
-        chosen = keep and (len(keep) < len(streams) or sounds > 1)
+        # DASH with the subtitles in the buffer: the TTML streams go to the
+        # cue writer (they do not wait for the muxer)
+        text = self._ttml_streams(streams) if self.dash_cues and keep else []
+        chosen = keep and (len(keep) < len(streams) or sounds > 1 or text)
         if chosen:
-            msg.src.send_event(Gst.Event.new_select_streams(keep))
+            msg.src.send_event(Gst.Event.new_select_streams(keep + text))
         # the muxer writes its program table with its first output: a stream
         # that comes after it changes the table, and the player's tsdemux then
         # starts all its streams anew, ending a picture that had no key frame
@@ -1411,7 +1527,13 @@ class GstReader:
         if self.cues is not None:
             from . import debuglog
             if debuglog.enabled():
-                debuglog.write("Stream", f"{self.host}: {self.cues.report()}")
+                ttml = ""
+                if self.dash_cues:
+                    joined = sum(j.joined for j in self._joiners.values())
+                    ttml = (f"; TTML: {self.ttml_samples} samples, {joined} cues joined "
+                            f"across samples, {self.ttml_far} samples whose times lie "
+                            f"far from the sample")
+                debuglog.write("Stream", f"{self.host}: {self.cues.report()}{ttml}")
 
 
 # -- the source of a capture -------------------------------------------------------

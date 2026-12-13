@@ -260,6 +260,70 @@ KICK_STEP = 0.5                  # s of new segment time that wakes the loaders
 KICK_GAP = 0.5                   # s at least between two wake-ups
 
 
+class RunningClock:
+    """The video clock of a stream whose cues come with running times (DASH:
+    the TTML samples of the demuxer, lindvb.ttmlcues): the running time of
+    the video that goes into mpegtsmux against the PTS of the video PES it
+    hands on. The muxer keeps their order, so the first of each gives the
+    offset; the others check it."""
+
+    def __init__(self):
+        from collections import deque
+        self._in = deque(maxlen=KEEP_IN)     # running times (s) of the video into the muxer
+        self.offset = None                   # output PTS minus running time, s
+        self._last_in = None                 # (no segments to wake loaders for)
+        self.frames = self.matched = 0
+
+    def video_in(self, t):
+        """Streaming thread: video with running time *t* (s) goes into the muxer."""
+        self._in.append(t)
+
+    def frame(self, pts):
+        """A video PES with PTS *pts* (s) came out of the muxer."""
+        from .tsclock import PTS_HZ, PTS_WRAP
+        wrap = PTS_WRAP / PTS_HZ
+        if self.offset is None:
+            if not self._in:
+                return
+            self.offset = pts - self._in.popleft()
+            return
+        self.frames += 1
+        want = pts - self.offset
+        while self._in:
+            t = self._in.popleft()
+            d = (want - t) % wrap
+            d = d - wrap if d > wrap / 2 else d
+            if abs(d) < 0.002:
+                self.matched += 1
+                return
+            if d < 0:
+                self._in.appendleft(t)
+                return
+
+    def feed_ts(self, _data):
+        pass
+
+    def stream_time(self, t, near=None):
+        """The output PTS (s) of running time *t*, near *near* (wrap)."""
+        if self.offset is None:
+            return None
+        out = t + self.offset
+        if near is not None:
+            from .tsclock import PTS_HZ, PTS_WRAP
+            wrap = PTS_WRAP / PTS_HZ
+            out += round((near - out) / wrap) * wrap
+        return out
+
+    def summary(self):
+        if self.offset is None:
+            return "no video out of the muxer yet"
+        return (f"running time to stream time {self.offset:+.3f} s; "
+                f"{self.matched} of {self.frames} frames matched it")
+
+
+KEEP_IN = 4000                   # running times of the video into the muxer kept
+
+
 class CueWriter:
     """The buffer reader's side (lindvb.ipstream.GstReader): the cues of the
     subtitle renditions (lindvb.vttload, MPEG-TS time) are held until the
@@ -281,10 +345,11 @@ class CueWriter:
     segment time at the demuxer wakes them (*on_new*, at most every
     KICK_GAP s)."""
 
-    def __init__(self, pids=None, lead=CUE_LEAD):
+    def __init__(self, pids=None, lead=CUE_LEAD, running=False):
         import threading
         from .tsclock import TsClock
-        self._TsClock = TsClock
+        # running: cues and video with running times (DASH), not MPEG-TS times
+        self._TsClock = RunningClock if running else TsClock
         self._lock = threading.Lock()
         self.pids = dict(pids or {})      # rendition name -> PID
         self.lead = lead
@@ -316,16 +381,26 @@ class CueWriter:
             self._kick_at = None
             self._came.clear()
 
+    def video_in(self, t):
+        """Streaming thread: video with running time *t* (s) into the muxer
+        (a writer with running times)."""
+        clock = self.clock
+        if isinstance(clock, RunningClock):
+            clock.video_in(t)
+
     def watch_input(self, tsdemux):
         """The tsdemux inside the HLS demuxer: its sink sees the segments."""
         from gi.repository import Gst
         clock = self.clock
+        if isinstance(clock, RunningClock):
+            return
         tsdemux.get_static_pad("sink").add_probe(
             Gst.PadProbeType.BUFFER | Gst.PadProbeType.EVENT_DOWNSTREAM, clock._probe_ts)
 
     def cue(self, name, text, start, end, _mapped=True):
         """A cue of rendition *name* (loader thread): MPEG-TS times in s (a
-        segment without X-TIMESTAMP-MAP has its times on MPEG-TS time 0)."""
+        segment without X-TIMESTAMP-MAP has its times on MPEG-TS time 0);
+        running times for a writer with them (DASH)."""
         import bisect
         with self._lock:
             if name not in self.pids:
