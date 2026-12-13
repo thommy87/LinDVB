@@ -6427,3 +6427,9 @@ msgstr "用於受 Widevine 保護的串流：授權伺服器，可依 Kodi 格�
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "從 Google 下載"
+
+msgid "No subtitles"
+msgstr "無字幕"
+
+msgid "Subtitles (SRT)"
+msgstr "字幕 (SRT)"

@@ -6400,3 +6400,9 @@ msgstr "Për transmetime të mbrojtura me Widevine: serveri i licencave, sipas d
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "shkarkuar nga Google"
+
+msgid "No subtitles"
+msgstr "Pa titra"
+
+msgid "Subtitles (SRT)"
+msgstr "Titra (SRT)"

@@ -67,6 +67,17 @@ def add_subtitle_files(path, files):
         pass
 
 
+def subtitle_files(path):
+    """The subtitle files written beside a recording that are still there."""
+    path = Path(path)
+    out = []
+    for name in read_info(path).get("subtitle_files") or ():
+        if isinstance(name, str) and name and Path(name).name == name and \
+                (path.parent / name).is_file():
+            out.append(path.parent / name)
+    return out
+
+
 def delete_info(path):
     """Remove the details of a recording and the subtitle files written with it."""
     path = Path(path)

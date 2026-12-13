@@ -6039,3 +6039,9 @@ msgstr "Għal streams protetti b'Widevine: is-server tal-liċenzji, jekk trid bl
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "imniżżel minn Google"
+
+msgid "No subtitles"
+msgstr "L-ebda sottotitli"
+
+msgid "Subtitles (SRT)"
+msgstr "Sottotitli (SRT)"

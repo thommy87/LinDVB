@@ -6039,3 +6039,9 @@ msgstr "Til streams beskyttet med Widevine: licensserveren, eventuelt med header
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "downloadet fra Google"
+
+msgid "No subtitles"
+msgstr "Ingen undertekster"
+
+msgid "Subtitles (SRT)"
+msgstr "Undertekster (SRT)"

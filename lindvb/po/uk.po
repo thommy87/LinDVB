@@ -6039,3 +6039,9 @@ msgstr "Для потоків, захищених Widevine: сервер ліц�
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "завантажено з Google"
+
+msgid "No subtitles"
+msgstr "Немає субтитрів"
+
+msgid "Subtitles (SRT)"
+msgstr "Субтитри (SRT)"

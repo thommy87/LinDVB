@@ -6039,3 +6039,9 @@ msgstr "للبث المحمي بـ Widevine: خادم التراخيص، اخت�
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "منزّل من Google"
+
+msgid "No subtitles"
+msgstr "لا توجد ترجمة"
+
+msgid "Subtitles (SRT)"
+msgstr "ترجمة (SRT)"

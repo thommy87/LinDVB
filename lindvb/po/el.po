@@ -6039,3 +6039,9 @@ msgstr "Για ροές που προστατεύονται με Widevine: ο δ
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "λήφθηκε από την Google"
+
+msgid "No subtitles"
+msgstr "Χωρίς υπότιτλους"
+
+msgid "Subtitles (SRT)"
+msgstr "Υπότιτλοι (SRT)"

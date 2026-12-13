@@ -6039,3 +6039,9 @@ msgstr "За потоци, защитени с Widevine: лицензният с
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "изтеглен от Google"
+
+msgid "No subtitles"
+msgstr "Няма субтитри"
+
+msgid "Subtitles (SRT)"
+msgstr "Субтитри (SRT)"

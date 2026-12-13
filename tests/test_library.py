@@ -68,3 +68,44 @@ def test_preview_picture(tmp_path):
     pipe.set_state(Gst.State.NULL)
     out = tmp_path / "thumb.png"
     assert grab_frame(src, out) and out.stat().st_size > 100
+
+
+def test_preview_picture_of_a_recording_cut_in_a_gop(tmp_path):
+    """A recording that starts in the middle of a GOP (as every recording of
+    a running channel does): the preview is a whole picture, not the grey or
+    green one the decoder makes of the pictures before the first key frame."""
+    gi = pytest.importorskip("gi")
+    gi.require_version("Gst", "1.0")
+    gi.require_version("GdkPixbuf", "2.0")
+    from gi.repository import GdkPixbuf, Gst
+    Gst.init(None)
+    if not all(Gst.ElementFactory.find(e) for e in ("x264enc", "mpegtsmux", "h264parse",
+                                                       "avdec_h264")):
+        pytest.skip("GStreamer H.264 elements missing")
+    from lindvb.thumbnails import grab_frame
+    full = tmp_path / "full.ts"
+    pipe = Gst.parse_launch(
+        "videotestsrc num-buffers=600 pattern=smpte ! video/x-raw,width=320,height=180,"
+        "framerate=25/1 ! x264enc key-int-max=100 bframes=2 speed-preset=ultrafast ! "
+        f"h264parse ! mpegtsmux ! filesink location={full}")
+    pipe.set_state(Gst.State.PLAYING)
+    pipe.get_bus().timed_pop_filtered(30 * Gst.SECOND, Gst.MessageType.EOS | Gst.MessageType.ERROR)
+    pipe.set_state(Gst.State.NULL)
+    data = full.read_bytes()
+    n = len(data) // 188
+    src = tmp_path / "cut.ts"
+    src.write_bytes(data[int(n * 0.13) * 188:])           # in the middle of a GOP
+    out = tmp_path / "thumb.png"
+    assert grab_frame(src, out)
+    pix = GdkPixbuf.Pixbuf.new_from_file(str(out))
+    px = pix.get_pixels()
+    stride, w, h = pix.get_rowstride(), pix.get_width(), pix.get_height()
+
+    def rgb(x, y):
+        i = int(y) * stride + int(x) * pix.get_n_channels()
+        return px[i], px[i + 1], px[i + 2]
+    # the second bar of the test card is yellow, the sixth red
+    r, g, b = rgb(w * 1.5 / 7, h * 0.3)
+    assert r > 150 and g > 150 and b < 90, (r, g, b)
+    r, g, b = rgb(w * 5.5 / 7, h * 0.3)
+    assert r > 150 and g < 90 and b < 90, (r, g, b)

@@ -6039,3 +6039,9 @@ msgstr "Dla strumieni chronionych przez Widevine: serwer licencji, opcjonalnie z
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "pobrany od Google"
+
+msgid "No subtitles"
+msgstr "Brak napisów"
+
+msgid "Subtitles (SRT)"
+msgstr "Napisy (SRT)"

@@ -6039,3 +6039,9 @@ msgstr "Ar Widevine aizsargātām straumēm: licenču serveris, pēc izvēles ar
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "lejupielādēts no Google"
+
+msgid "No subtitles"
+msgstr "Nav subtitru"
+
+msgid "Subtitles (SRT)"
+msgstr "Subtitri (SRT)"

@@ -6039,3 +6039,9 @@ msgstr "Widevine'iga kaitstud voogude jaoks: litsentsiserver, soovi korral päis
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "Google'ist alla laaditud"
+
+msgid "No subtitles"
+msgstr "Subtiitreid pole"
+
+msgid "Subtitles (SRT)"
+msgstr "Subtiitrid (SRT)"

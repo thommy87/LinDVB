@@ -6225,3 +6225,9 @@ msgstr "Programa novo"
 
 msgid "Final episode"
 msgstr "Último episódio"
+
+msgid "No subtitles"
+msgstr "Sem legendas"
+
+msgid "Subtitles (SRT)"
+msgstr "Legendas (SRT)"

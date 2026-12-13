@@ -6039,3 +6039,9 @@ msgstr "Pentru fluxuri protejate cu Widevine: serverul de licențe, opțional cu
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "descărcat de la Google"
+
+msgid "No subtitles"
+msgstr "Fără subtitrări"
+
+msgid "Subtitles (SRT)"
+msgstr "Subtitrări (SRT)"

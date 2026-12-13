@@ -6187,3 +6187,9 @@ msgstr "Widevine से सुरक्षित स्ट्रीम के �
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "Google से डाउनलोड किया गया"
+
+msgid "No subtitles"
+msgstr "कोई उपशीर्षक नहीं"
+
+msgid "Subtitles (SRT)"
+msgstr "उपशीर्षक (SRT)"

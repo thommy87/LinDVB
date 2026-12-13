@@ -7710,3 +7710,9 @@ msgstr ""
 
 msgid "Final episode"
 msgstr ""
+
+msgid "No subtitles"
+msgstr ""
+
+msgid "Subtitles (SRT)"
+msgstr ""

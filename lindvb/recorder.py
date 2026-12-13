@@ -219,8 +219,10 @@ class Recording:
 
     def _remux_done(self, remux):
         self.path = Path(remux.path)
+        from . import debuglog
+        if remux.gate is not None:
+            debuglog.write("Recording", remux.gate.report())
         if self._cue_finder is not None:
-            from . import debuglog
             debuglog.write("Recording", f"subtitles from the buffer: {remux.cue_report()}")
 
     def _buffer_subtitles(self, capture, fmt):

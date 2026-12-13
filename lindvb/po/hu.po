@@ -6039,3 +6039,9 @@ msgstr "Widevine-nal védett adásfolyamokhoz: a licenckiszolgáló, igény szer
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "a Google-tól letöltve"
+
+msgid "No subtitles"
+msgstr "Nincs felirat"
+
+msgid "Subtitles (SRT)"
+msgstr "Felirat (SRT)"

@@ -6039,3 +6039,9 @@ msgstr "Za streamove zaštićene sustavom Widevine: poslužitelj licenci, po že
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "preuzeto od Googlea"
+
+msgid "No subtitles"
+msgstr "Nema titlova"
+
+msgid "Subtitles (SRT)"
+msgstr "Titlovi (SRT)"
