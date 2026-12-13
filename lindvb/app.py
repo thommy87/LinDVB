@@ -113,12 +113,13 @@ class LinDVBApp(Gtk.Application):
     def do_startup(self):
         Gtk.Application.do_startup(self)
         apply_timezone(self.settings)
-        self.epg = EPGStore(persist=self.settings.get("epg_save", True))
-        import gc
-        gc.freeze()                 # the stored guide stays: not looked at by every collection
+        # the stored guide is read in the background: with 500,000 programmes
+        # reading it held the start for 9 s (hang.log of 13.12.)
+        self.epg = EPGStore(persist=self.settings.get("epg_save", True), defer_load=True)
         self.epg.linker = self._epg_links
         self.epg.main_call = GLib.idle_add
         self.apply_epg_priority()
+        self.epg.load_async(GLib.idle_add, self._epg_loaded)
         # critics' ratings from TMDB, TheTVDB and OMDb for the programme
         # magazine, looked up in the background (lindvb.onlineratings)
         from .onlineratings import OnlineRatings
@@ -363,6 +364,12 @@ class LinDVBApp(Gtk.Application):
                 c.ait_pid = pid
                 self.db.save()
                 break
+
+    def _epg_loaded(self):
+        """The stored guide is in the store (and frozen for the garbage
+        collector, epg.release_gc): show it."""
+        self.epg.relink()
+        self.epg.notify()
 
     def _flush_epg(self):
         if self._epg_dirty:
