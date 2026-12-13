@@ -185,3 +185,55 @@ def test_full_screen_waits_for_the_end_of_the_click():
     assert calls == []
     _flush_idle()
     assert calls == ["toggle"]
+
+
+# -- Match IPTV Channels: the guide channels ---------------------------------------
+
+def test_the_guide_channels_are_a_filtered_list_not_a_drop_down(monkeypatch):
+    """30,000 guide channels: typing filters a list in the window (the
+    drop-down's popup closed while typing or scrolling, 13.12.)."""
+    from lindvb import xmltvmatch as matchmod
+    from lindvb import xmltvsources
+    from lindvb.channels import Channel
+    from lindvb.ui.xmltvmatch import XMLTVMatchWindow
+    guide = {f"ch{i}.us": [f"Station {i}"] for i in range(30000)}
+    guide["saudia1.sa"] = ["SA - Saudia 1"]
+    monkeypatch.setattr(matchmod, "load_channels", lambda: guide)
+    monkeypatch.setattr(xmltvsources, "load_channels", lambda: {})
+    chan = Channel(name="Saudia", delsys="iptv", url="https://x.example/s.m3u8")
+    saved = []
+    app = types.SimpleNamespace(
+        settings={}, db=types.SimpleNamespace(channels=[chan], save=lambda: saved.append(1)),
+        epg=types.SimpleNamespace(notify=lambda: None))
+    win = XMLTVMatchWindow(app, None)
+    win.sel.set_selected(0)
+    win.choice_search.set_text("saudia")
+    win._filter_choices()
+    _flush_idle()
+    model = win._choice_model
+    shown = [model.get_item(i).get_string() for i in range(model.get_n_items())]
+    assert "saudia1.sa" in shown and len(shown) <= 2
+    i = shown.index("saudia1.sa")
+    win.choice.set_selected(i)
+    win.on_assign()
+    assert win.pending[chan.key][0] == "saudia1.sa"
+    win.on_save()
+    assert chan.xmltv_id == "saudia1.sa" and saved
+    # the chosen one stays visible with another filter, for the next channel
+    win.choice_search.set_text("station 12")
+    win._select_choice("saudia1.sa")
+    assert win.choice.get_selected_item().get_string() == "saudia1.sa"
+    win.destroy()
+
+
+def test_a_changed_row_gets_a_new_wrapper_so_gtk_binds_it_again():
+    from lindvb.ui.common import fill, make_column_view, rebind
+    _view, store, sel = make_column_view([("Name", lambda d: d["name"], True)])
+    a, b = {"name": "a"}, {"name": "b"}
+    fill(store, [a, b])
+    sel.set_selected(1)
+    old = store.get_item(1)
+    b["name"] = "b2"
+    rebind(store, 1, sel)
+    assert store.get_item(1) is not old and store.get_item(1).data is b
+    assert sel.get_selected() == 1

@@ -7165,3 +7165,6 @@ msgstr "OMDb-API-Schlüssel"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "IMDb-Bewertungen von omdbapi.com (der kostenlose Schlüssel erlaubt 1000 Abfragen am Tag)."
+
+msgid "Search guide channels"
+msgstr "Programmführer-Sender suchen"

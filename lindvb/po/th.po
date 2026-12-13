@@ -6499,3 +6499,6 @@ msgstr "คีย์ API ของ OMDb"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "คะแนน IMDb จาก omdbapi.com (คีย์ฟรีอนุญาต 1000 คำขอต่อวัน)"
+
+msgid "Search guide channels"
+msgstr "ค้นหาช่องในผังรายการ"

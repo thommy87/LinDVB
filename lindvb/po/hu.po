@@ -6138,3 +6138,6 @@ msgstr "OMDb API-kulcs"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "IMDb-értékelések az omdbapi.com oldalról (az ingyenes kulcs napi 1000 kérést enged)."
+
+msgid "Search guide channels"
+msgstr "Műsorújság-csatornák keresése"

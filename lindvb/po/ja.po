@@ -6644,3 +6644,6 @@ msgstr "OMDb API キー"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "omdbapi.com からの IMDb 評価（無料キーは 1 日 1000 リクエストまで）。"
+
+msgid "Search guide channels"
+msgstr "番組表のチャンネルを検索"

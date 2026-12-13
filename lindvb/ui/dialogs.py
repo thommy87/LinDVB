@@ -16,7 +16,7 @@ from ..epgsources import LANGUAGES
 from ..recformat import (AUDIO_MODE_LABELS, AUDIO_MODES, EXTRA_LABELS, FORMAT_LABELS,
                          RADIO_FORMATS, TV_FORMATS, audio_note, effective_format)
 from ..tuner import SegmentReader
-from .common import Row, dropdown, fill, scrolled, selected
+from .common import Row, dropdown, fill, rebind, scrolled, selected
 from .theme import ACCENT, ACCENT_MODES, OSD_SCHEMES, SCHEMES, apply_accent, apply_theme, system_accent, to_hex
 from ..i18n import LANGUAGES as LANGUAGES_UI, C_, _, strftime as ui_strftime
 
@@ -2091,7 +2091,7 @@ class EditorWindow(Gtk.Window):
         for i in range(self.store.get_n_items()):
             if self.store.get_item(i).data is c:
                 self._filling = True
-                self.store.items_changed(i, 1, 1)
+                rebind(self.store, i, self.sel)
                 self._filling = False
                 return
 
