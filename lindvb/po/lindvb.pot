@@ -7808,3 +7808,6 @@ msgstr ""
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr ""
+
+msgid "Search guide channels"
+msgstr ""

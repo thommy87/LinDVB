@@ -6286,3 +6286,6 @@ msgstr "OMDb API कुंजी"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "omdbapi.com से IMDb रेटिंग (मुफ़्त कुंजी दिन में 1000 अनुरोध की अनुमति देती है)।"
+
+msgid "Search guide channels"
+msgstr "गाइड चैनल खोजें"

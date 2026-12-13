@@ -6138,3 +6138,6 @@ msgstr "OMDb API raktas"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "IMDb įvertinimai iš omdbapi.com (nemokamas raktas leidžia 1000 užklausų per dieną)."
+
+msgid "Search guide channels"
+msgstr "Ieškoti gido kanalų"

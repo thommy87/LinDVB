@@ -6138,3 +6138,6 @@ msgstr "Eochair API OMDb"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "Rátálacha IMDb ó omdbapi.com (ceadaíonn an eochair saor in aisce 1000 iarratas in aghaidh an lae)."
+
+msgid "Search guide channels"
+msgstr "Cuardaigh cainéil an eolaire"

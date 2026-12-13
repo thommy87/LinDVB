@@ -290,17 +290,34 @@ class EPGPrefs:
             self._radio_win = None
         self.priority.save(s)
 
-    def apply(self, s):
+    def apply(self, s, before=None):
+        """Apply the page after Preferences were saved. *before*: the settings
+        as they were; only what changed is done again, because with a big
+        guide (hundreds of thousands of programmes) relinking, redrawing and
+        storing it, and loading the RadioDNS guide again, held the window
+        for seconds at every OK (debug log of 13.12.: "not responding")."""
+        def changed(*keys):
+            return before is None or any(before.get(k) != s.get(k) for k in keys)
         apply_timezone(s)
-        self.app.apply_epg_priority()
         ratings = getattr(self.app, "ratings", None)
         if ratings is not None:
             ratings.configure(s)
         self.app.epg.persist = s["epg_save"]
-        self.app.epg.save_async()
-        self.app.epg.notify()
-        if s["radiodns"]:
+        if changed("epg_priority_mode", "epg_priority_order", "epg_priority_channels"):
+            self.app.apply_epg_priority()
+        if changed("epg_save"):
+            self.app.epg.save_async()
+        if changed(*GUIDE_VIEW_KEYS, "ratings_online", *self.rating_keys):
+            self.app.epg.notify()
+        if s["radiodns"] and changed(*RADIODNS_KEYS):
             self.app.update_radiodns()
+
+
+# settings that change what the guide shows (times, order of the sources)
+GUIDE_VIEW_KEYS = ("epg_tz_auto", "epg_tz_offset", "epg_language", "epg_priority_mode",
+                   "epg_priority_order", "epg_priority_channels")
+# settings after which the RadioDNS guide is loaded again
+RADIODNS_KEYS = ("radiodns", "radiodns_hosts", "radiodns_community", "radio_apis_off")
 
 
 XMLTV_KINDS = {"url": _("Web address"), "file": _("File")}
@@ -395,6 +412,7 @@ class XMLTVSources(Gtk.Box):
                                      "that list first. Automatic: the list whose playlist names "
                                      "the guide (url-tvg) or that comes from the same server."))
         self._link_values = []
+        self._link_labels = None
         self._link_busy = False
         self.link.connect("notify::selected", lambda *_: self._link_changed())
         link.append(self.link)
@@ -429,7 +447,9 @@ class XMLTVSources(Gtk.Box):
             self._link_values.append(choice)
             labels.append(choice)
         self._link_busy = True
-        self.link.set_model(Gtk.StringList.new(labels))
+        if labels != self._link_labels:     # a new model only when the lists changed
+            self._link_labels = labels
+            self.link.set_model(Gtk.StringList.new(labels))
         self.link.set_selected(self._link_values.index(choice))
         self.link.set_sensitive(src is not None)
         self._link_busy = False
@@ -442,7 +462,13 @@ class XMLTVSources(Gtk.Box):
         value = self._link_values[i]
         if value == src.get("iptv_list", ""):
             return
-        loc = src.get("location")
+        # not inside the drop-down's own signal: storing the choice refills
+        # the guide list, whose selection then gives the drop-down a new
+        # model while it is still handling the click in its popup. That
+        # crashed LinDVB (segmentation fault, hang.log of 13.12., six times).
+        GLib.idle_add(self._store_link, src.get("location"), value)
+
+    def _store_link(self, loc, value):
         self._set_sources(xmltvsources.set_list(self._sources(), loc, value))
         self._refresh(loc)
         self.status.set_text(_("Matching the IPTV channels again…"))
@@ -451,6 +477,8 @@ class XMLTVSources(Gtk.Box):
             self.status.set_text(_("{matched} IPTV channels matched, {unmatched} without "
                                    "guide").format(matched=matched, unmatched=unmatched))
         self.app.rematch_xmltv(done)
+        return False
+
     @staticmethod
     def _when(s):
         if s.get("error"):

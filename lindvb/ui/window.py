@@ -148,6 +148,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self._tuned = None           # the channel or DVB-I instance actually playing
         self._tried = set()          # DVB-I instances tried since the last channel change
         self._direct_fallback = False  # the internet channel plays without timeshift
+        self._failed_capture = None    # the capture that failed before it delivered
         self._broadcast_subs = (None, None)  # (channel, instance): subtitles via broadcast
         self._subs_wanted = None     # switch subtitles on once the tracks come (channel key)
         self._video_check = None     # looks at the picture size once the channel plays
@@ -267,7 +268,7 @@ class MainWindow(Gtk.ApplicationWindow):
             "teletext": self.on_teletext, "record": self.on_record,
             "hbbtv": lambda: self.hbbtv.red_button(),
             "record-options": self.on_record_options,
-            "fullscreen": self.toggle_fullscreen, "toggle-list": self.toggle_list,
+            "fullscreen": self.request_fullscreen_toggle, "toggle-list": self.toggle_list,
             "pause": self.player_pause, "live": lambda: self.player.go_live(),
             "back10": lambda: self.player.jump(-10), "fwd10": lambda: self.player.jump(10),
             "back60": lambda: self.player.jump(-60), "fwd60": lambda: self.player.jump(60),
@@ -794,7 +795,8 @@ class MainWindow(Gtk.ApplicationWindow):
         self.hbbtv.on_state = self._on_hbbtv_state
         overlay.connect("get-child-position", self._place_overlay_child)
         dbl = Gtk.GestureClick()
-        dbl.connect("pressed", lambda g, n, *_: self.toggle_fullscreen() if n == 2 else self.show_osd())
+        dbl.connect("pressed", lambda g, n, *_: self.request_fullscreen_toggle()
+                    if n == 2 else self.show_osd())
         self.picture.add_controller(dbl)
         scroll = Gtk.EventControllerScroll(flags=Gtk.EventControllerScrollFlags.VERTICAL)
         scroll.connect("scroll", lambda _c, _dx, dy: (self.change_volume(-0.05 * dy), True)[1])
@@ -2168,6 +2170,12 @@ class MainWindow(Gtk.ApplicationWindow):
             self.set_status(_("{name}: playing the stream directly, without timeshift ({reason})")
                             .format(name=c.name, reason=_short(msg)))
             return
+        if cap is self.capture and state is not None and not cap.received:
+            # an internet stream that failed before anything came (refused,
+            # 403): its buffer stays empty, so the live view must not start on
+            # it, nor its note cover the reason (debug log of 13.12.: "play
+            # adapter 3000 ... from byte 0" after every refused stream)
+            self._failed_capture = cap
         self._on_play_error(msg)
 
     def _shadow_source_state(self, cap, c, direct):
@@ -2306,7 +2314,7 @@ class MainWindow(Gtk.ApplicationWindow):
         threading.Thread(target=work, daemon=True).start()
 
     def _start_live(self, cap):
-        if cap is self.capture:
+        if cap is self.capture and cap is not self._failed_capture:
             # Tvheadend sends one service: let the demuxer take it, whatever its id
             sid = 0 if self._tuned.tvh_server or self._tuned.buffered else self._tuned.sid
             self.player.play_capture(cap, sid, offset=0)
@@ -3206,6 +3214,16 @@ class MainWindow(Gtk.ApplicationWindow):
         self.unfullscreen()
         self.set_default_size(int(size[0] * pct / 100) + side, int(size[1] * pct / 100) + 120)
 
+    def request_fullscreen_toggle(self):
+        """Full screen on or off once the current click or key press is
+        handled: it moves the controls (with the button pressed) to another
+        parent, which crashed inside the event (segmentation fault in
+        _dock_controls, hang.log of 13.12.)."""
+        def run():
+            self.toggle_fullscreen()
+            return False
+        GLib.idle_add(run)
+
     def toggle_fullscreen(self):
         if self._fs_layout:
             self.unfullscreen()
@@ -3816,7 +3834,7 @@ class MainWindow(Gtk.ApplicationWindow):
                 "j": "audio-earlier", "k": "audio-later",
                 "v": "vis-next"}
         if name == "Escape" and self._fs_layout:
-            self.toggle_fullscreen()
+            self.request_fullscreen_toggle()
             return True
         if name in ("Up", "Down", "Left", "Right") and self.listview.get_focus_child():
             return False

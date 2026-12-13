@@ -6526,3 +6526,6 @@ msgstr "OMDb API 密钥"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "来自 omdbapi.com 的 IMDb 评分（免费密钥每天允许 1000 次请求）。"
+
+msgid "Search guide channels"
+msgstr "搜索节目指南频道"

@@ -6138,3 +6138,6 @@ msgstr "Klucz API OMDb"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "Oceny IMDb z omdbapi.com (darmowy klucz pozwala na 1000 zapytań dziennie)."
+
+msgid "Search guide channels"
+msgstr "Szukaj kanałów przewodnika"

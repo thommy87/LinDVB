@@ -4,7 +4,7 @@
 from gi.repository import Gtk
 
 from .. import xmltvmatch
-from .common import fill, make_column_view, scrolled, selected
+from .common import fill, make_column_view, rebind, scrolled, selected
 from ..i18n import _
 
 NONE_LABEL = "— no guide —"
@@ -57,20 +57,41 @@ class XMLTVMatchWindow(Gtk.Window):
         self.sel.connect("notify::selected-item", lambda *_: self._load(selected(self.sel)))
         box.append(scrolled(self.view))
 
+        # the guide channels: a list of its own with a filter field, not a
+        # drop-down. With tens of thousands of guide channels the drop-down's
+        # popup closed while typing or scrolling and showed nothing.
         edit = Gtk.Box(spacing=8)
-        edit.append(Gtk.Label(label=_("Guide channel:")))
+        edit.append(Gtk.Label(label=_("Guide channel:"), valign=Gtk.Align.START, margin_top=6))
         self._ids = [""] + sorted(self.guide, key=lambda i: self.matcher.label(i).lower())
-        self.choice = Gtk.DropDown.new_from_strings(
-            [NONE_LABEL] + [self.matcher.label(i) for i in self._ids[1:]])
-        self.choice.set_enable_search(True)
-        if hasattr(self.choice, "set_search_match_mode"):    # GTK 4.12: "Saudia" finds "SA - Saudia 1"
-            self.choice.set_search_match_mode(Gtk.StringFilterMatchMode.SUBSTRING)
-        self.choice.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
-        self.choice.set_hexpand(True)
-        edit.append(self.choice)
-        apply = Gtk.Button(label=_("Assign"))
+        self._labels = {i: self.matcher.label(i) for i in self._ids[1:]}
+        self._labels[""] = NONE_LABEL
+        self._lower = {i: t.lower() for i, t in self._labels.items()}
+        self._wanted = ""
+        pick = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, hexpand=True)
+        self.choice_search = Gtk.SearchEntry(placeholder_text=_("Search guide channels"),
+                                             hexpand=True)
+        self.choice_search.connect("search-changed", lambda *_: self._filter_choices())
+        pick.append(self.choice_search)
+        self._choice_filter = Gtk.CustomFilter.new(self._choice_visible)
+        self._choice_model = Gtk.FilterListModel.new(Gtk.StringList.new(self._ids),
+                                                     self._choice_filter)
+        self.choice = Gtk.SingleSelection.new(self._choice_model)
+        self.choice.set_autoselect(False)
+        self.choice.set_can_unselect(True)
+        factory = Gtk.SignalListItemFactory()
+        factory.connect("setup", lambda _f, item: item.set_child(
+            Gtk.Label(xalign=0, ellipsize=3)))
+        factory.connect("bind", lambda _f, item: item.get_child().set_text(
+            self._labels.get(item.get_item().get_string(), "")))
+        self.choice_view = Gtk.ListView(model=self.choice, factory=factory)
+        self.choice_view.connect("activate", lambda *_: self.on_assign())
+        sw = Gtk.ScrolledWindow(child=self.choice_view, min_content_height=150,
+                                hscrollbar_policy=Gtk.PolicyType.NEVER)
+        pick.append(sw)
+        edit.append(pick)
+        apply = Gtk.Button(label=_("Assign"), valign=Gtk.Align.START)
         apply.connect("clicked", lambda *_: self.on_assign())
-        suggest = Gtk.Button(label=_("Suggest"))
+        suggest = Gtk.Button(label=_("Suggest"), valign=Gtk.Align.START)
         suggest.connect("clicked", lambda *_: self.on_suggest())
         edit.append(suggest)
         edit.append(apply)
@@ -118,7 +139,7 @@ class XMLTVMatchWindow(Gtk.Window):
     def _changed(self, c):
         for i in range(self.store.get_n_items()):
             if self.store.get_item(i).data is c:
-                self.store.items_changed(i, 1, 1)
+                rebind(self.store, i)
                 self.sel.set_selected(i)
                 break
         self._update_summary()
@@ -126,15 +147,41 @@ class XMLTVMatchWindow(Gtk.Window):
     def _load(self, c):
         if c is None:
             return
-        cid = self.pending[c.key][0]
-        self.choice.set_selected(self._ids.index(cid) if cid in self._ids else 0)
+        self._select_choice(self.pending[c.key][0])
+
+    # -- the guide channel list --------------------------------------------------
+    def _choice_visible(self, item):
+        text = self._filter_text
+        cid = item.get_string()
+        return not text or cid == self._wanted or text in self._lower.get(cid, "")
+
+    _filter_text = ""
+
+    def _filter_choices(self):
+        self._filter_text = self.choice_search.get_text().strip().lower()
+        self._choice_filter.changed(Gtk.FilterChange.DIFFERENT)
+
+    def _select_choice(self, cid):
+        """Show and select guide channel *cid* ("" none), whatever the filter."""
+        self._wanted = cid if cid in self._labels else ""
+        self._filter_choices()          # the wanted one is always in the list
+        for i in range(self._choice_model.get_n_items()):
+            if self._choice_model.get_item(i).get_string() == self._wanted:
+                self.choice.set_selected(i)
+                if hasattr(self.choice_view, "scroll_to"):     # GTK 4.12
+                    self.choice_view.scroll_to(i, Gtk.ListScrollFlags.NONE, None)
+                return
+        self.choice.set_selected(Gtk.INVALID_LIST_POSITION)
 
     # -- actions -------------------------------------------------------------------
     def on_assign(self):
         c = selected(self.sel)
         if c is None:
             return
-        cid = self._ids[self.choice.get_selected()]
+        item = self.choice.get_selected_item()
+        if item is None:
+            return
+        cid = item.get_string()
         self.pending[c.key] = [cid, True, "manual"]
         self._changed(c)
 
@@ -143,7 +190,7 @@ class XMLTVMatchWindow(Gtk.Window):
         if c is None:
             return
         cid, how, score = self.matcher.match(c.name, c.tvg_id, c.tvg_name, c.root)
-        self.choice.set_selected(self._ids.index(cid) if cid in self._ids else 0)
+        self._select_choice(cid or "")
         if not cid:
             self.summary.set_text(_("No suggestion for {name}").format(name=c.name))
 

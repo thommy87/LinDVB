@@ -6494,3 +6494,6 @@ msgstr "OMDb API բանալի"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "IMDb գնահատականներ omdbapi.com-ից (անվճար բանալին թույլ է տալիս օրական 1000 հարցում)։"
+
+msgid "Search guide channels"
+msgstr "Որոնել ուղեցույցի ալիքները"

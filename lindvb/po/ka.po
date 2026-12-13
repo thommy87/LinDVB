@@ -6526,3 +6526,6 @@ msgstr "OMDb API გასაღები"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "IMDb შეფასებები omdbapi.com-დან (უფასო გასაღები დღეში 1000 მოთხოვნას იძლევა)."
+
+msgid "Search guide channels"
+msgstr "გზამკვლევის არხების ძიება"

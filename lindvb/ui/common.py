@@ -117,6 +117,18 @@ def selected(sel):
     return item.data if item else None
 
 
+def rebind(store, i, sel=None):
+    """Show row *i* of *store* again after its object changed. A new wrapper
+    for the same object: GTK 4.12 and later do not bind a row again on
+    items_changed() when the item stays the same, so the cells kept the old
+    text until the row was scrolled or clicked. *sel*: a SingleSelection
+    whose selected row *i* stays selected."""
+    was = sel is not None and sel.get_selected() == i
+    store.splice(i, 1, [Row(store.get_item(i).data)])
+    if was:
+        sel.set_selected(i)
+
+
 def fill(store, items):
     store.remove_all()
     store.splice(0, 0, [Row(x) for x in items])

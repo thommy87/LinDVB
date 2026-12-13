@@ -6138,3 +6138,6 @@ msgstr "Klíč API OMDb"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "Hodnocení IMDb z omdbapi.com (bezplatný klíč umožňuje 1000 dotazů denně)."
+
+msgid "Search guide channels"
+msgstr "Hledat kanály průvodce"

@@ -6499,3 +6499,6 @@ msgstr "Çelës API i OMDb"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "Vlerësime IMDb nga omdbapi.com (çelësi falas lejon 1000 kërkesa në ditë)."
+
+msgid "Search guide channels"
+msgstr "Kërko kanalet e udhëzuesit"

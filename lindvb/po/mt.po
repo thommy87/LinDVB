@@ -6138,3 +6138,6 @@ msgstr "Ċavetta API ta' OMDb"
 
 msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
 msgstr "Klassifikazzjonijiet IMDb minn omdbapi.com (iċ-ċavetta b'xejn tippermetti 1000 talba kuljum)."
+
+msgid "Search guide channels"
+msgstr "Fittex il-kanali tal-gwida"
