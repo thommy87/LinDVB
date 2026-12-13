@@ -48,7 +48,7 @@ jobs:
 
       - name: Widevine decryptor in the snap
         run: |
-          so=$(find /snap/lindvb/current -name 'libgstlindvbwidevine.so' | head -1)
+          so=$(find /snap/lindvb/current/ -name 'libgstlindvbwidevine.so' | head -1)
           echo "${so:-libgstlindvbwidevine.so is not in the snap}"
           if [ -n "$so" ]; then
             snap run --shell lindvb -c "ldd '$so' | grep -E 'not found|gst|stdc'" || true
