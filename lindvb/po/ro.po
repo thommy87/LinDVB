@@ -6039,3 +6039,60 @@ msgstr "Pentru fluxuri protejate cu Widevine: serverul de licențe, opțional cu
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "descărcat de la Google"
+
+msgid "Monday"
+msgstr "luni"
+
+msgid "Tuesday"
+msgstr "marți"
+
+msgid "Wednesday"
+msgstr "miercuri"
+
+msgid "Thursday"
+msgstr "joi"
+
+msgid "Friday"
+msgstr "vineri"
+
+msgid "Saturday"
+msgstr "sâmbătă"
+
+msgid "Sunday"
+msgstr "duminică"
+
+msgid "January"
+msgstr "ianuarie"
+
+msgid "February"
+msgstr "februarie"
+
+msgid "March"
+msgstr "martie"
+
+msgid "April"
+msgstr "aprilie"
+
+msgid "May"
+msgstr "mai"
+
+msgid "June"
+msgstr "iunie"
+
+msgid "July"
+msgstr "iulie"
+
+msgid "August"
+msgstr "august"
+
+msgid "September"
+msgstr "septembrie"
+
+msgid "October"
+msgstr "octombrie"
+
+msgid "November"
+msgstr "noiembrie"
+
+msgid "December"
+msgstr "decembrie"

@@ -6395,3 +6395,60 @@ msgstr "Widevine-ով պաշտպանված հոսքերի համար՝ լիցե�
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "ներբեռնված Google-ից"
+
+msgid "Monday"
+msgstr "երկուշաբթի"
+
+msgid "Tuesday"
+msgstr "երեքշաբթի"
+
+msgid "Wednesday"
+msgstr "չորեքշաբթի"
+
+msgid "Thursday"
+msgstr "հինգշաբթի"
+
+msgid "Friday"
+msgstr "ուրբաթ"
+
+msgid "Saturday"
+msgstr "շաբաթ"
+
+msgid "Sunday"
+msgstr "կիրակի"
+
+msgid "January"
+msgstr "հունվարի"
+
+msgid "February"
+msgstr "փետրվարի"
+
+msgid "March"
+msgstr "մարտի"
+
+msgid "April"
+msgstr "ապրիլի"
+
+msgid "May"
+msgstr "մայիսի"
+
+msgid "June"
+msgstr "հունիսի"
+
+msgid "July"
+msgstr "հուլիսի"
+
+msgid "August"
+msgstr "օգոստոսի"
+
+msgid "September"
+msgstr "սեպտեմբերի"
+
+msgid "October"
+msgstr "հոկտեմբերի"
+
+msgid "November"
+msgstr "նոյեմբերի"
+
+msgid "December"
+msgstr "դեկտեմբերի"

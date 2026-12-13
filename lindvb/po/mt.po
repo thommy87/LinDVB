@@ -6039,3 +6039,60 @@ msgstr "Għal streams protetti b'Widevine: is-server tal-liċenzji, jekk trid bl
 #: lindvb/widevine.py
 msgid "downloaded from Google"
 msgstr "imniżżel minn Google"
+
+msgid "Monday"
+msgstr "It-Tnejn"
+
+msgid "Tuesday"
+msgstr "It-Tlieta"
+
+msgid "Wednesday"
+msgstr "L-Erbgħa"
+
+msgid "Thursday"
+msgstr "Il-Ħamis"
+
+msgid "Friday"
+msgstr "Il-Ġimgħa"
+
+msgid "Saturday"
+msgstr "Is-Sibt"
+
+msgid "Sunday"
+msgstr "Il-Ħadd"
+
+msgid "January"
+msgstr "Jannar"
+
+msgid "February"
+msgstr "Frar"
+
+msgid "March"
+msgstr "Marzu"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Mejju"
+
+msgid "June"
+msgstr "Ġunju"
+
+msgid "July"
+msgstr "Lulju"
+
+msgid "August"
+msgstr "Awwissu"
+
+msgid "September"
+msgstr "Settembru"
+
+msgid "October"
+msgstr "Ottubru"
+
+msgid "November"
+msgstr "Novembru"
+
+msgid "December"
+msgstr "Diċembru"

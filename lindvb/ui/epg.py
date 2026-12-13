@@ -16,7 +16,7 @@ from ..contentguide import AUDIO_DESCRIPTION, SIGN_LANGUAGE, SUBTITLES, access_i
 from .common import (day, dropdown, feature_sign, fill, hm, make_column_view, rating_label,
                      scrolled, selected)
 from . import guidebook
-from ..i18n import _
+from ..i18n import _, strftime as ui_strftime
 
 ROW_H = 34
 IMAGE_DIR = CACHE_DIR / "dvbi" / "images"
@@ -785,7 +785,7 @@ class EPGWindow(Gtk.Window):
         else:
             rem.add(c, e)
             self.app.window.set_status(_("Reminder set: {title}, {time}").format(
-                title=e.title, time=time.strftime("%a %H:%M", time.localtime(e.start))))
+                title=e.title, time=ui_strftime("%a %H:%M", time.localtime(e.start))))
         self._update_remind_button()
 
     def _update_remind_button(self):
