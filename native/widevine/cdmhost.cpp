@@ -260,14 +260,29 @@ bool WidevineHost::wait_promise(uint32_t id, Promise &result, int timeout_ms) {
   return done && result.ok;
 }
 
+// Sends the session's licence messages to the licence server and their
+// answers to the CDM. With |first_wait_ms| it waits that long for the first
+// message: the CDM may resolve the new session's promise before it has
+// generated the licence request (from another thread), and a session
+// without a licence leaves every sample without its key.
 bool WidevineHost::exchange(const std::string &session_id, LicenseFunc &func,
-                            std::string &error) {
+                            std::string &error, int first_wait_ms) {
   for (int round = 0; round < MAX_EXCHANGES; round++) {
     Message msg;
     {
-      std::lock_guard<std::mutex> l(state_mutex_);
-      auto it = messages_.begin();
-      while (it != messages_.end() && it->session_id != session_id) ++it;
+      std::unique_lock<std::mutex> l(state_mutex_);
+      auto pending = [this, &session_id] {
+        auto it = messages_.begin();
+        while (it != messages_.end() && it->session_id != session_id) ++it;
+        return it;
+      };
+      if (round == 0 && first_wait_ms > 0 &&
+          !state_cv_.wait_for(l, std::chrono::milliseconds(first_wait_ms),
+                              [&] { return pending() != messages_.end(); })) {
+        error = "the Widevine CDM made no licence request";
+        return false;
+      }
+      auto it = pending();
       if (it == messages_.end()) return true;
       msg = *it;
       messages_.erase(it);
@@ -287,6 +302,10 @@ bool WidevineHost::exchange(const std::string &session_id, LicenseFunc &func,
     if (!wait_promise(pid, p, PROMISE_TIMEOUT_MS)) {
       error = "the Widevine CDM rejected the licence: " + p.error;
       return false;
+    }
+    {
+      std::lock_guard<std::mutex> l(state_mutex_);
+      licences_++;
     }
   }
   error = "too many licence messages";
@@ -313,7 +332,7 @@ bool WidevineHost::open_session(const Bytes &init_data, LicenseFunc func, std::s
   Promise p;
   bool ok = wait_promise(pid, p, PROMISE_TIMEOUT_MS);
   if (!ok) error = "the Widevine CDM refused the stream's PSSH data: " + p.error;
-  if (ok) ok = exchange(p.session_id, func, error);
+  if (ok) ok = exchange(p.session_id, func, error, PROMISE_TIMEOUT_MS);
   {
     std::lock_guard<std::mutex> l(state_mutex_);
     sessions_[init_data] = ok ? 1 : -1;
@@ -321,6 +340,31 @@ bool WidevineHost::open_session(const Bytes &init_data, LicenseFunc func, std::s
   }
   state_cv_.notify_all();
   return ok;
+}
+
+void WidevineHost::forget_session(const Bytes &init_data) {
+  std::lock_guard<std::mutex> l(state_mutex_);
+  auto it = sessions_.find(init_data);
+  if (it != sessions_.end() && it->second != 0) sessions_.erase(it);
+}
+
+std::string WidevineHost::key_report(const Bytes &kid) {
+  static const char *names[] = {"usable", "internal error", "expired", "output restricted",
+                                "output downscaled", "pending", "released"};
+  std::string hex;
+  for (auto b : kid) {
+    char two[3];
+    snprintf(two, sizeof two, "%02x", b);
+    hex += two;
+  }
+  std::lock_guard<std::mutex> l(state_mutex_);
+  std::string where = std::to_string(licences_) + " licence(s), " +
+                      std::to_string(key_status_.size()) + " key(s)";
+  auto it = key_status_.find(kid);
+  if (it == key_status_.end()) return "key " + hex + " is not in the licence; " + where;
+  int st = it->second;
+  std::string name = st >= 0 && st < 7 ? names[st] : std::to_string(st);
+  return "key " + hex + " is " + name + "; " + where;
 }
 
 bool WidevineHost::wait_for_key(const Bytes &kid, int timeout_ms) {
@@ -448,6 +492,7 @@ void WidevineHost::OnSessionKeysChange(const char *, uint32_t, bool,
     std::lock_guard<std::mutex> l(state_mutex_);
     for (uint32_t i = 0; i < keys_info_count; i++) {
       Bytes kid(keys_info[i].key_id, keys_info[i].key_id + keys_info[i].key_id_size);
+      key_status_[kid] = keys_info[i].status;
       if (keys_info[i].status == cdm::kUsable || keys_info[i].status == cdm::kOutputDownscaled)
         usable_keys_.insert(kid);
       else

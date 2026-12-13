@@ -41,6 +41,7 @@ struct _LinDVBWidevineDec {
   GMutex lock;
   std::vector<lindvb::Bytes> *init_data;   // PSSH data seen, in order
   std::vector<lindvb::Bytes> *opened;      // ... of which a licence was got
+  gboolean relicensed;                     // the licence was fetched again once
 };
 
 enum { SIGNAL_LICENSE_REQUEST, N_SIGNALS };
@@ -359,6 +360,26 @@ static GstFlowReturn transform_ip(GstBaseTransform *trans, GstBuffer *buf) {
     g_usleep(KEY_RETRY_MS * 1000);
     status = host->decrypt(in, out);
   }
+  // Still no key: fetch the licence once more (a licence server sometimes
+  // answers without all keys), then wait again.
+  if (status == cdm::kNoKey && !self->relicensed) {
+    self->relicensed = TRUE;
+    g_mutex_lock(&self->lock);
+    std::vector<lindvb::Bytes> old_sessions = *self->opened;
+    self->opened->clear();
+    g_mutex_unlock(&self->lock);
+    for (auto &d : old_sessions) host->forget_session(d);
+    std::string again;
+    GST_WARNING_OBJECT(self, "no key after the licence (%s), asking again",
+                       host->key_report(kid).c_str());
+    if (ensure_license(self, host, kid, again)) {
+      status = host->decrypt(in, out);
+      for (int waited = 0; status == cdm::kNoKey && waited < KEY_WAIT_MS; waited += KEY_RETRY_MS) {
+        g_usleep(KEY_RETRY_MS * 1000);
+        status = host->decrypt(in, out);
+      }
+    }
+  }
   bool ok = status == cdm::kSuccess && out.size() == map.size;
   if (ok && subsamples.empty()) {
     memcpy(map.data, out.data(), out.size());
@@ -375,15 +396,10 @@ static GstFlowReturn transform_ip(GstBaseTransform *trans, GstBuffer *buf) {
   if (!ok) {
     GST_WARNING_OBJECT(self, "decrypt status %d for %" GST_PTR_FORMAT, status, info);
     if (status == cdm::kNoKey) {
-      std::string hex;
-      for (auto b : kid) {
-        char two[3];
-        g_snprintf(two, sizeof two, "%02x", b);
-        hex += two;
-      }
-      post_failure(self, "Widevine: the licence has no key for this stream");
+      std::string report = host->key_report(kid);
+      post_failure(self, "Widevine: the licence has no key for this stream (" + report + ")");
       GST_ELEMENT_ERROR(self, STREAM, DECRYPT_NOKEY,
-                        ("Widevine: the licence has no key for this stream"), ("key %s", hex.c_str()));
+                        ("Widevine: the licence has no key for this stream"), ("%s", report.c_str()));
     } else {
       post_failure(self, "Widevine: decryption failed (" + std::to_string(status) + ")");
       GST_ELEMENT_ERROR(self, STREAM, DECRYPT, ("Widevine: decryption failed (%d)", status),
