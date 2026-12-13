@@ -492,8 +492,10 @@ def check_widevine(report, online=True):
     import tempfile
     from . import compat, widevine
     if not widevine.element_available():
+        why = "; ".join(widevine.plugin_problems)
         if compat.bundled():
-            report.fail(f"Widevine decryptor element {widevine.ELEMENT} is missing")
+            report.fail(f"Widevine decryptor element {widevine.ELEMENT} is missing"
+                        + (f" ({why})" if why else ""))
         else:
             report.warn(f"Widevine decryptor element {widevine.ELEMENT} is missing: "
                         "protected internet channels cannot play (native/widevine)")

@@ -285,6 +285,7 @@ def download(progress=None, timeout=DOWNLOAD_TIMEOUT, root=None):
 
 _plugin_lock = threading.Lock()
 _plugin_tried = False
+plugin_problems = []    # why the decryptor could not be loaded, for the self-check
 
 
 def _plugin_paths():
@@ -313,10 +314,12 @@ def element_available():
             _plugin_tried = True
             for path in _plugin_paths():
                 if not os.path.isfile(path):
+                    plugin_problems.append(f"{path}: not there")
                     continue
                 try:
                     plugin = Gst.Plugin.load_file(path)
-                except Exception:       # noqa: BLE001 - GLib.Error, a broken file
+                except Exception as e:  # noqa: BLE001 - GLib.Error, a broken file
+                    plugin_problems.append(f"{path}: {getattr(e, 'message', e)}")
                     continue
                 Gst.Registry.get().add_plugin(plugin)
                 break

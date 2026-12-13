@@ -46,5 +46,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends xvfb xauth
 
+      - name: Widevine decryptor in the snap
+        run: |
+          so=$(find /snap/lindvb/current/ -name 'libgstlindvbwidevine.so' | head -1)
+          echo "${so:-libgstlindvbwidevine.so is not in the snap}"
+          if [ -n "$so" ]; then
+            snap run --shell lindvb -c "ldd '$so' | grep -E 'not found|gst|stdc'" || true
+          fi
+
       - name: Self-check (GTK, GStreamer elements, H.264 playback, audible sound, proxy, HTTPS HLS, IPTV path, HbbTV)
         run: xvfb-run -a lindvb --self-check
