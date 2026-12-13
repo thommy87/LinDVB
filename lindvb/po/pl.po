@@ -6040,6 +6040,12 @@ msgstr "Dla strumieni chronionych przez Widevine: serwer licencji, opcjonalnie z
 msgid "downloaded from Google"
 msgstr "pobrany od Google"
 
+msgid "No subtitles"
+msgstr "Brak napisów"
+
+msgid "Subtitles (SRT)"
+msgstr "Napisy (SRT)"
+
 msgid "Monday"
 msgstr "poniedziałek"
 

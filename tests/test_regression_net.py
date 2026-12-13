@@ -119,7 +119,7 @@ def _menu_extras(media, titles, buffered=True, pb3=False, held=()):
         renditions={url: media}, uri="" if buffered else url, _pb3=pb3,
         audio_track_info=lambda: ([AudioTrack(title=t) for t in titles], 0),
         buffer_subtitles=lambda: list(held))
-    fake = types.SimpleNamespace(_tuned=tuned, capture=object() if buffered else None, player=stub)
+    fake = types.SimpleNamespace(_tuned=tuned, current=tuned, capture=object() if buffered else None, player=stub)
     return MainWindow._missing_renditions(fake)
 
 
@@ -1730,3 +1730,17 @@ def test_catalog_agrees_with_the_menus(redundant, player, monkeypatch):  # noqa:
     tracks = [text for cat, text in lines if cat == "Tracks"]
     assert sum(text.startswith("catalog:") for text in tracks) == 2, tracks
     assert not [t for t in tracks if "differs" in t], tracks
+
+
+def test_menu_extras_none_while_a_recording_plays():
+    """A recording plays (no channel on air): the channel's HLS renditions
+    are not offered, picking one jumped back to live TV (13.12.)."""
+    from lindvb.ui.window import MainWindow
+    url = "https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/veryhigh/master.m3u8"
+    tuned = types.SimpleNamespace(url=url, buffered=True)
+    stub = types.SimpleNamespace(
+        renditions={url: [{"type": "SUBTITLES", "name": "Untertitel deutsch", "uri": "s.m3u8"}]},
+        uri="file:///rec.mp4", _pb3=False, buffer_subtitles=lambda: [],
+        audio_track_info=lambda: ([], 0))
+    fake = types.SimpleNamespace(_tuned=tuned, current=None, capture=None, player=stub)
+    assert MainWindow._missing_renditions(fake) == ([], [])

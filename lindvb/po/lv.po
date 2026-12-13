@@ -6040,6 +6040,12 @@ msgstr "Ar Widevine aizsargātām straumēm: licenču serveris, pēc izvēles ar
 msgid "downloaded from Google"
 msgstr "lejupielādēts no Google"
 
+msgid "No subtitles"
+msgstr "Nav subtitru"
+
+msgid "Subtitles (SRT)"
+msgstr "Subtitri (SRT)"
+
 msgid "Monday"
 msgstr "Pirmdiena"
 

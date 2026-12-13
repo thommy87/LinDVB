@@ -6546,6 +6546,12 @@ msgstr "新番組"
 msgid "Final episode"
 msgstr "最終回"
 
+msgid "No subtitles"
+msgstr "字幕なし"
+
+msgid "Subtitles (SRT)"
+msgstr "字幕 (SRT)"
+
 msgid "Monday"
 msgstr "月曜日"
 

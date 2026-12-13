@@ -14,6 +14,7 @@ held until every source pad has announced its streams.
 """
 
 import os
+import re
 import threading
 
 import gi
@@ -38,6 +39,17 @@ SETTLE_LIMIT_S = 10
 # A second parser after parsebin converts the stream format when the muxer
 # needs it (H.264/HEVC byte-stream -> avc/hvc1 for MKV and MP4, ADTS/LATM -> raw AAC).
 REPARSE = {"video/x-h264": "h264parse", "video/x-h265": "h265parse", "audio/mpeg": "aacparse"}
+# The common start of picture and sound (StartGate): how long the picture
+# waits for the first sound, and the sound for a picture, before the
+# recording starts without the other.
+START_WAIT = 4 * Gst.SECOND
+# sound this far before the picture's start is still kept (half a frame)
+START_SLACK = 10 * Gst.MSECOND
+GATED = {"MP4", "MKV", "MPG"}
+# pictures dropped before the gate gives up and lets everything through
+GIVE_UP_PICTURES = 400
+# sound kept back while the start is not known yet
+HOLD_SOUND = 8 * Gst.SECOND
 
 
 def available(fmt):
@@ -82,6 +94,7 @@ class Remuxer:
         self._held = []                # (parsed pad, probe id) waiting for the others
         self._released = False
         self._stopping = False
+        self.gate = StartGate() if fmt in GATED else None
 
         self.pipeline = Gst.Pipeline.new("recording")
         self.pipeline.connect("deep-element-added", self._element_added)
@@ -401,7 +414,13 @@ class Remuxer:
         """Can the muxer hold this kind of stream (codec, ignoring stream format)?"""
         st = caps.get_structure(0)
         ok, ver = st.get_int("mpegversion")
-        caps = Gst.Caps.from_string(st.get_name() + (f",mpegversion=(int){ver}" if ok and ver else ""))
+        if ok and ver:
+            caps = Gst.Caps.from_string(f"{st.get_name()},mpegversion=(int){ver}")
+        else:
+            # not fixed yet (MPEG-2 video from tsdemux, at pad-added: "{ 1, 2 }")
+            m = re.search(r"mpegversion=\(int\)(\{[^}]*\}|\[[^\]]*\])", st.to_string())
+            caps = Gst.Caps.from_string(st.get_name() + (f",mpegversion=(int){m.group(1)}"
+                                                         if m else ""))
         for tmpl in self.mux.get_pad_template_list():
             if tmpl.direction == Gst.PadDirection.SINK and tmpl.get_caps().can_intersect(caps):
                 return True
@@ -462,6 +481,8 @@ class Remuxer:
                 self._switch_to_mkv(name)
             q = self._to_mux(pad, name)
             self.have_video = q is not None
+            if q is not None and self.gate is not None:
+                self.gate.add(pad, video=True)
             if q is not None and self.subtitle_page:
                 q.get_static_pad("sink").add_probe(Gst.PadProbeType.BUFFER, self._video_probe)
             if q is not None and self._cue_tracks:
@@ -475,6 +496,8 @@ class Remuxer:
                 self._audio_file(pad, s, name)
             elif self._to_mux(pad, name) is not None:
                 self.audio_count += 1
+                if self.gate is not None:
+                    self.gate.add(pad, video=False)
         elif name == "application/x-teletext" and self.fmt == "MKV" and self.subtitle_page \
                 and self._sub_queue is None and Gst.ElementFactory.find("teletextdec"):
             self._teletext_subtitles(pad)
@@ -685,6 +708,136 @@ class Remuxer:
         clock = self.cue_clock.summary() if self.cue_clock is not None else "no clock"
         return (f"{self.cues_written} cues into {len(self._cue_tracks)} text tracks, "
                 f"{self.cues_late} shortened (late), {self.cues_dropped} not; {clock}")
+
+
+def _running_time(pad, buf, dts=False):
+    """The running time (ns) of *buf* on *pad* (its PTS, or its DTS), or None."""
+    first, second = (buf.dts, buf.pts) if dts else (buf.pts, buf.dts)
+    ts = first if first != Gst.CLOCK_TIME_NONE else second
+    if ts == Gst.CLOCK_TIME_NONE:
+        return None
+    ev = pad.get_sticky_event(Gst.EventType.SEGMENT, 0)
+    if ev is None:
+        return ts
+    rt = ev.parse_segment().to_running_time(Gst.Format.TIME, ts)
+    return None if rt == Gst.CLOCK_TIME_NONE else rt
+
+
+class StartGate:
+    """Picture and sound start together in the file.
+
+    A recording starts anywhere in a transport stream: the sound starts at
+    once, the picture only with its next key frame, and in a stream packed
+    from HLS / DASH segments (the buffer of an internet channel) sound and
+    picture of the same moment can lie seconds apart. MP4 written as it
+    goes has no edit list, so every track starts at 0 there: the head start
+    of the sound became a delay of up to a few seconds over the whole
+    recording, and MKV got sound from before the picture at times that ran
+    over (95441 s). So nothing goes to the muxer before a common start: the
+    first key frame at or after the first sound. The pictures before it
+    (and the B-frames of an open GOP that point back before it) cannot be
+    decoded anyway, the sound before it is left out. Without sound (or
+    picture) within START_WAIT the recording starts with what is there.
+
+    Runs in the streaming threads of the parsed streams (pad probes)."""
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self.start = None              # the common start (running time, ns)
+        self.sound_start = None        # where the sound starts: the key frame's DTS
+        self._video = []
+        self._audio = {}               # pad -> first running time or None
+        self._video_first = None
+        self._audio_first = None       # the earliest sound seen
+        self._held = {}                # pad -> [(running time, buffer)] before the start
+        self.dropped_video = self.dropped_audio = 0
+
+    def add(self, pad, video):
+        with self._lock:
+            if video:
+                self._video.append(pad)
+            else:
+                self._audio[pad] = None
+        pad.add_probe(Gst.PadProbeType.BUFFER,
+                      self._video_probe if video else self._audio_probe)
+
+    def _video_probe(self, pad, info):
+        buf = info.get_buffer()
+        rt = _running_time(pad, buf) if buf is not None else None
+        with self._lock:
+            if self.start is None and self.dropped_video >= GIVE_UP_PICTURES:
+                # no common time for picture and sound (a demuxer that put
+                # the picture before its segment): as before, all of it
+                self.start = self.sound_start = 0
+            if rt is None:
+                keep = self.start is not None
+            elif self.start is not None:
+                # leading pictures of an open GOP: before the start
+                keep = rt >= self.start
+            else:
+                dts = _running_time(pad, buf, dts=True)
+                keep = self._video_start(rt, min(rt, dts if dts is not None else rt),
+                                         not buf.has_flags(Gst.BufferFlags.DELTA_UNIT))
+            if not keep:
+                self.dropped_video += 1
+        return Gst.PadProbeReturn.OK if keep else Gst.PadProbeReturn.DROP
+
+    def _video_start(self, rt, dts, key):
+        """*rt*: the picture's PTS, *dts* its DTS (running time). MP4 shows
+        the first picture at its PTS on a track that starts at its DTS, so
+        the sound starts at the DTS."""
+        if self._video_first is None:
+            self._video_first = rt
+        if not key:
+            return False
+        sounds = [t for t in self._audio.values() if t is not None]
+        waited = rt - self._video_first >= START_WAIT
+        if (sounds and (max(sounds) <= dts + START_SLACK or waited)) or \
+                (not sounds and waited):     # no sound came: a picture alone
+            self.start, self.sound_start = rt, dts
+        return self.start is not None
+
+    def _audio_probe(self, pad, info):
+        buf = info.get_buffer()
+        rt = _running_time(pad, buf) if buf is not None else None
+        with self._lock:
+            if rt is None:
+                keep = self.sound_start is not None
+            else:
+                if self._audio.get(pad) is None:
+                    self._audio[pad] = rt
+                if self._audio_first is None:
+                    self._audio_first = rt
+                if self.start is None and not self._video and \
+                        rt - self._audio_first >= START_WAIT:
+                    self.start = self.sound_start = rt   # no picture came: sound alone
+                if self.sound_start is None:
+                    # The sound can come seconds before its picture: it is
+                    # kept until the start is known.
+                    held = self._held.setdefault(pad, [])
+                    held.append((rt, buf.copy()))
+                    while held and rt - held[0][0] > HOLD_SOUND:
+                        held.pop(0)
+                        self.dropped_audio += 1
+                    return Gst.PadProbeReturn.DROP
+                keep = rt + START_SLACK >= self.sound_start
+            held = self._held.pop(pad, [])
+            start = self.sound_start
+        if held:
+            peer = pad.get_peer()
+            for t, b in held:
+                if t + START_SLACK >= start and peer is not None:
+                    peer.chain(b)
+                else:
+                    self.dropped_audio += 1
+        if not keep:
+            self.dropped_audio += 1
+        return Gst.PadProbeReturn.OK if keep else Gst.PadProbeReturn.DROP
+
+    def report(self):
+        start = "not reached" if self.start is None else f"{self.start / Gst.SECOND:.3f} s"
+        return (f"common start of picture and sound {start}: "
+                f"{self.dropped_video} pictures and {self.dropped_audio} sound frames before it left out")
 
 
 class CueTrack:

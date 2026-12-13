@@ -6226,6 +6226,12 @@ msgstr "Programa nuevo"
 msgid "Final episode"
 msgstr "Último episodio"
 
+msgid "No subtitles"
+msgstr "Sin subtítulos"
+
+msgid "Subtitles (SRT)"
+msgstr "Subtítulos (SRT)"
+
 msgid "Monday"
 msgstr "lunes"
 

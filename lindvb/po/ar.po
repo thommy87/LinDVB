@@ -6040,6 +6040,12 @@ msgstr "للبث المحمي بـ Widevine: خادم التراخيص، اخت�
 msgid "downloaded from Google"
 msgstr "منزّل من Google"
 
+msgid "No subtitles"
+msgstr "لا توجد ترجمة"
+
+msgid "Subtitles (SRT)"
+msgstr "ترجمة (SRT)"
+
 msgid "Monday"
 msgstr "الاثنين"
 

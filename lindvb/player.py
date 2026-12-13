@@ -141,6 +141,32 @@ def _fetch_text(url, limit=256 * 1024, timeout=4):
     return (text, *handover_master(text, final, compressed))
 
 
+def _recording_subtitles(uri):
+    """The URI of the subtitle file LinDVB wrote beside the recording *uri*
+    (the first one), or None."""
+    if not uri.startswith("file://"):
+        return None
+    try:
+        from .library import subtitle_files
+        files = subtitle_files(Gst.uri_get_location(uri))
+    except (OSError, ValueError, TypeError):
+        return None
+    return Gst.filename_to_uri(str(files[0])) if files else None
+
+
+def _recording_subtitles_label(uri, sub):
+    """The menu entry of the .srt beside a recording: the rendition's name
+    in it (``Film.Untertitel deutsch.srt``), else "Subtitles (SRT)"."""
+    try:
+        rec = Gst.uri_get_location(uri)
+        name = Gst.uri_get_location(sub).rsplit("/", 1)[-1][:-len(".srt")]
+        stem = rec.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    except (TypeError, ValueError):
+        return _("Subtitles (SRT)")
+    extra = name[len(stem) + 1:] if name.startswith(stem + ".") else ""
+    return extra or _("Subtitles (SRT)")
+
+
 def enable_ttml():
     """EBU-TT-D subtitles in DASH (DTVP IT-3, IT-16). GStreamer's TTML parser
     and renderer have rank "none", so playbin leaves TTML subtitle streams
@@ -2299,6 +2325,18 @@ class Player(GObject.Object):
             else (uri, None)
         pb = self._build(pb3)
         pb.set_property("uri", real)
+        sub = _recording_subtitles(real) if not pb3 else None
+        self._sub_file_hide = False
+        self._sub_file_label = _recording_subtitles_label(real, sub) if sub else ""
+        if sub:
+            # a TS recording's subtitles are .srt files beside it (lindvb.recsubs).
+            # playbin only opens the file with text switched on: switched off
+            # again once it plays (unless subtitles are wanted)
+            debuglog.write("Player", f"subtitles of the recording: {sub}")
+            pb.set_property("suburi", sub)
+            if not self._text_wanted():
+                pb.set_property("flags", pb.get_property("flags") | PLAY_FLAGS_TEXT)
+                self._sub_file_hide = True
         self.paused = False
         pb.set_state(Gst.State.PLAYING)
 
@@ -2687,6 +2725,11 @@ class Player(GObject.Object):
                 tpad = pb.emit("get-text-pad", key)
                 if tpad is not None:
                     subs.add(_pid_of(tpad.get_stream_id()))
+        if kind == "cue" and self._bcues is not None:
+            # subtitle cues of an internet channel in the buffer (stage H)
+            pid = (getattr(self.capture, "cue_pids", None) or {}).get(key)
+            if pid:
+                subs.add(pid)
         audio.discard(-1)
         subs.discard(-1)
         if not audio:
@@ -2823,8 +2866,11 @@ class Player(GObject.Object):
             items = [(st.get_stream_id(), st.get_tags(),
                       self._stream_name(st.get_stream_id(), "text")) for st in streams]
         else:
-            items = [(i, self.playbin.emit("get-text-tags", i), "")
-                     for i in range(self.playbin.get_property("n-text"))]
+            n = self.playbin.get_property("n-text")
+            ext = getattr(self, "_sub_file_label", "")
+            # the .srt beside a recording comes as the last text stream
+            items = [(i, self.playbin.emit("get-text-tags", i),
+                      ext if ext and i == n - 1 else "") for i in range(n)]
         out = []
         for i, (key, tags, name) in enumerate(items):
             label = name or f"Subtitles {i + 1}"
@@ -3498,6 +3544,10 @@ class Player(GObject.Object):
             self.emit("eos")
         elif t == Gst.MessageType.STATE_CHANGED and msg.src == self.playbin:
             _old, new, _p = msg.parse_state_changed()
+            if new in (Gst.State.PAUSED, Gst.State.PLAYING) and \
+                    getattr(self, "_sub_file_hide", False):
+                self._sub_file_hide = False
+                self._text_off()
             if new == Gst.State.PLAYING:
                 debuglog.write("Player", "playing")
                 self._played = True

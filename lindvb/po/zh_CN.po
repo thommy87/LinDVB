@@ -6428,6 +6428,12 @@ msgstr "用于受 Widevine 保护的流：许可证服务器，可按 Kodi 格�
 msgid "downloaded from Google"
 msgstr "从 Google 下载"
 
+msgid "No subtitles"
+msgstr "无字幕"
+
+msgid "Subtitles (SRT)"
+msgstr "字幕 (SRT)"
+
 msgid "Monday"
 msgstr "星期一"
 

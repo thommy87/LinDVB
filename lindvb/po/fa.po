@@ -6083,6 +6083,12 @@ msgstr "برای جریان‌های محافظت‌شده با Widevine: سرو
 msgid "downloaded from Google"
 msgstr "بارگیری‌شده از Google"
 
+msgid "No subtitles"
+msgstr "زیرنویسی وجود ندارد"
+
+msgid "Subtitles (SRT)"
+msgstr "زیرنویس (SRT)"
+
 msgid "Monday"
 msgstr "دوشنبه"
 

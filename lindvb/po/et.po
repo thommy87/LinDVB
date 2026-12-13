@@ -6040,6 +6040,12 @@ msgstr "Widevine'iga kaitstud voogude jaoks: litsentsiserver, soovi korral päis
 msgid "downloaded from Google"
 msgstr "Google'ist alla laaditud"
 
+msgid "No subtitles"
+msgstr "Subtiitreid pole"
+
+msgid "Subtitles (SRT)"
+msgstr "Subtiitrid (SRT)"
+
 msgid "Monday"
 msgstr "esmaspäev"
 

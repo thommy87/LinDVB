@@ -6040,6 +6040,12 @@ msgstr "Widevinella suojatuille virroille: lisenssipalvelin, valinnaisesti otsak
 msgid "downloaded from Google"
 msgstr "ladattu Googlelta"
 
+msgid "No subtitles"
+msgstr "Ei tekstityksiä"
+
+msgid "Subtitles (SRT)"
+msgstr "Tekstitys (SRT)"
+
 msgid "Monday"
 msgstr "maanantai"
 

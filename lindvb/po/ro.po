@@ -6040,6 +6040,12 @@ msgstr "Pentru fluxuri protejate cu Widevine: serverul de licențe, opțional cu
 msgid "downloaded from Google"
 msgstr "descărcat de la Google"
 
+msgid "No subtitles"
+msgstr "Fără subtitrări"
+
+msgid "Subtitles (SRT)"
+msgstr "Subtitrări (SRT)"
+
 msgid "Monday"
 msgstr "luni"
 

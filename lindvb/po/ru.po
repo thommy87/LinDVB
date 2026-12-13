@@ -6040,6 +6040,12 @@ msgstr "Для потоков, защищённых Widevine: сервер ли�
 msgid "downloaded from Google"
 msgstr "загружен у Google"
 
+msgid "No subtitles"
+msgstr "Нет субтитров"
+
+msgid "Subtitles (SRT)"
+msgstr "Субтитры (SRT)"
+
 msgid "Monday"
 msgstr "понедельник"
 

@@ -6040,6 +6040,12 @@ msgstr "Voor streams die met Widevine zijn beveiligd: de licentieserver, eventue
 msgid "downloaded from Google"
 msgstr "gedownload van Google"
 
+msgid "No subtitles"
+msgstr "Geen ondertitels"
+
+msgid "Subtitles (SRT)"
+msgstr "Ondertitels (SRT)"
+
 msgid "Monday"
 msgstr "maandag"
 

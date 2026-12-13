@@ -6040,6 +6040,12 @@ msgstr "Για ροές που προστατεύονται με Widevine: ο δ
 msgid "downloaded from Google"
 msgstr "λήφθηκε από την Google"
 
+msgid "No subtitles"
+msgstr "Χωρίς υπότιτλους"
+
+msgid "Subtitles (SRT)"
+msgstr "Υπότιτλοι (SRT)"
+
 msgid "Monday"
 msgstr "Δευτέρα"
 

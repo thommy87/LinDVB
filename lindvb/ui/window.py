@@ -938,7 +938,9 @@ class MainWindow(Gtk.ApplicationWindow):
 
         # tracks, settings, full screen
         bar.append(menubtn("audio-x-generic-symbolic", self.audio_menu, _("Audio track")))
-        bar.append(menubtn("media-view-subtitles-symbolic", self.sub_menu, _("Subtitles")))
+        self.sub_btn = menubtn("media-view-subtitles-symbolic", self.sub_menu, _("Subtitles"))
+        self.sub_btn.set_sensitive(False)        # until something with subtitles plays
+        bar.append(self.sub_btn)
         bar.append(menubtn("emblem-system-symbolic", self.settings_menu, _("Playback and picture settings")))
         # radio visualisation picker: only usable while radio / audio is playing
         self.vis_btn = menubtn("lindvb-sine-wave-symbolic", self.vis_menu, "")
@@ -2403,6 +2405,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.oos.set_visible(False)
         self._hide_osd()
         self.sublabel.set_visible(False)
+        self._update_subtitle_button(False)
         self.signal_label.set_text("")
         self.quality.reset(None)
         self._update_quality_bar()
@@ -2890,16 +2893,26 @@ class MainWindow(Gtk.ApplicationWindow):
                                                  GLib.Variant.new_string(f"{kind}\t{name}"))
                 sec.append_item(item)
             menu.append_section(None, sec)
-        self._add_broadcast_subtitles()
+        broadcast = self._add_broadcast_subtitles()
+        self._update_subtitle_button(bool(subs or extra_subs or broadcast))
         self._update_osd_tags()
 
+    def _update_subtitle_button(self, offered):
+        """The subtitle button is greyed out while what plays has none."""
+        b = getattr(self, "sub_btn", None)
+        if b is not None:
+            b.set_sensitive(offered)
+            b.set_tooltip_text(_("Subtitles") if offered else _("No subtitles"))
+
     def _add_broadcast_subtitles(self):
-        """The subtitle menu entry for the broadcast instance, when there is one."""
+        """The subtitle menu entry for the broadcast instance, when there is
+        one. True when it was added."""
         alt = self._broadcast_subtitle_instance()
         if alt is not None:
             sec = Gio.Menu()
             sec.append(_broadcast_subtitles_label(alt), "win.broadcast-subtitles")
             self.sub_menu.append_section(None, sec)
+        return alt is not None
 
     def _broadcast_subtitle_instance(self):
         """While the internet instance of a DVB-I channel plays: its
@@ -2975,6 +2988,10 @@ class MainWindow(Gtk.ApplicationWindow):
         WebVTT, unless the capture writes their cues into it), or playbin
         (no renditions at all)."""
         c = self._tuned
+        # a file or recording plays: the channel's renditions are not its own
+        # (picking one jumped to live TV)
+        if self.current is None:
+            return [], []
         if c is None or not c.url or not (
                 (self.capture is not None and c.buffered) or
                 (self.capture is None and self.player.uri and not self.player._pb3)):

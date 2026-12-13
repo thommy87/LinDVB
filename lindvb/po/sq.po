@@ -6401,6 +6401,12 @@ msgstr "Për transmetime të mbrojtura me Widevine: serveri i licencave, sipas d
 msgid "downloaded from Google"
 msgstr "shkarkuar nga Google"
 
+msgid "No subtitles"
+msgstr "Pa titra"
+
+msgid "Subtitles (SRT)"
+msgstr "Titra (SRT)"
+
 msgid "Monday"
 msgstr "e hënë"
 

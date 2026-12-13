@@ -6396,6 +6396,12 @@ msgstr "Widevine-ով պաշտպանված հոսքերի համար՝ լիցե�
 msgid "downloaded from Google"
 msgstr "ներբեռնված Google-ից"
 
+msgid "No subtitles"
+msgstr "Ենթագրեր չկան"
+
+msgid "Subtitles (SRT)"
+msgstr "Ենթագրեր (SRT)"
+
 msgid "Monday"
 msgstr "երկուշաբթի"
 

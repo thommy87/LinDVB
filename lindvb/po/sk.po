@@ -6040,6 +6040,12 @@ msgstr "Pre streamy chránené systémom Widevine: licenčný server, voliteľne
 msgid "downloaded from Google"
 msgstr "stiahnuté od Googlu"
 
+msgid "No subtitles"
+msgstr "Žiadne titulky"
+
+msgid "Subtitles (SRT)"
+msgstr "Titulky (SRT)"
+
 msgid "Monday"
 msgstr "pondelok"
 

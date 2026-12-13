@@ -6401,6 +6401,12 @@ msgstr "สำหรับสตรีมที่ป้องกันด้ว
 msgid "downloaded from Google"
 msgstr "ดาวน์โหลดจาก Google"
 
+msgid "No subtitles"
+msgstr "ไม่มีคำบรรยาย"
+
+msgid "Subtitles (SRT)"
+msgstr "คำบรรยาย (SRT)"
+
 msgid "Monday"
 msgstr "วันจันทร์"
 

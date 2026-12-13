@@ -6428,6 +6428,12 @@ msgstr "Widevine-ით დაცული ნაკადებისთვი�
 msgid "downloaded from Google"
 msgstr "ჩამოტვირთულია Google-იდან"
 
+msgid "No subtitles"
+msgstr "სუბტიტრები არ არის"
+
+msgid "Subtitles (SRT)"
+msgstr "სუბტიტრები (SRT)"
+
 msgid "Monday"
 msgstr "ორშაბათი"
 

@@ -6040,6 +6040,12 @@ msgstr "Do shruthanna atá cosanta le Widevine: an freastalaí ceadúnas, le cea
 msgid "downloaded from Google"
 msgstr "íoslódáilte ó Google"
 
+msgid "No subtitles"
+msgstr "Gan fotheidil"
+
+msgid "Subtitles (SRT)"
+msgstr "Fotheidil (SRT)"
+
 msgid "Monday"
 msgstr "Dé Luain"
 

@@ -6040,6 +6040,12 @@ msgstr "Widevine apsaugotiems srautams: licencijų serveris, pasirinktinai su an
 msgid "downloaded from Google"
 msgstr "atsisiųsta iš Google"
 
+msgid "No subtitles"
+msgstr "Subtitrų nėra"
+
+msgid "Subtitles (SRT)"
+msgstr "Subtitrai (SRT)"
+
 msgid "Monday"
 msgstr "pirmadienis"
 
