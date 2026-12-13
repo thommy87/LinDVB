@@ -6102,3 +6102,39 @@ msgstr "listopadu"
 
 msgid "December"
 msgstr "prosince"
+
+msgid "Ratings from the internet"
+msgstr "Hodnocení z internetu"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Filmy a seriály bez hodnocení v průvodci dostanou hodnocení z těchto databází, zobrazené v programovém časopise. Každá potřebuje váš vlastní bezplatný klíč API; bez klíče se nic neodesílá. Dotazují se v tomto pořadí. Tento produkt používá API TMDB, ale není schválen ani certifikován TMDB."
+
+msgid "Look up ratings"
+msgstr "Vyhledávat hodnocení"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Odesílají se jen názvy, roky a čísla dílů filmů a seriálů."
+
+msgid "TMDB API key"
+msgstr "Klíč API TMDB"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "Klíč API nebo přístupový token pro čtení z themoviedb.org (Nastavení ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "Klíč API TheTVDB"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Najde pořady podle názvu v mnoha jazycích; hodnocení pak přijde z TMDB nebo OMDb, takže jedna z nich také potřebuje klíč."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "PIN předplatitele TheTVDB"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Jen pro klíč TheTVDB podporovaný uživateli."
+
+msgid "OMDb API key"
+msgstr "Klíč API OMDb"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "Hodnocení IMDb z omdbapi.com (bezplatný klíč umožňuje 1000 dotazů denně)."

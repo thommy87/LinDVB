@@ -6463,3 +6463,39 @@ msgstr "nëntor"
 
 msgid "December"
 msgstr "dhjetor"
+
+msgid "Ratings from the internet"
+msgstr "Vlerësime nga interneti"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Filmat dhe serialet pa vlerësim në udhërrëfyes marrin një nga këto baza të dhënash, të shfaqur në revistën e programeve. Secila kërkon çelësin tuaj falas API; pa çelës nuk dërgohet asgjë. Pyeten sipas kësaj radhe. Ky produkt përdor API-në e TMDB, por nuk është miratuar ose certifikuar nga TMDB."
+
+msgid "Look up ratings"
+msgstr "Kërko vlerësime"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Dërgohen vetëm titujt, vitet dhe numrat e episodeve të filmave dhe serialeve."
+
+msgid "TMDB API key"
+msgstr "Çelës API i TMDB"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "Çelës API ose token aksesi për lexim nga themoviedb.org (Cilësimet ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "Çelës API i TheTVDB"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Gjen emisionet sipas titullit në shumë gjuhë; vlerësimi vjen pastaj nga TMDB ose OMDb, ndaj njëra prej tyre ka gjithashtu nevojë për çelës."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "PIN abonenti i TheTVDB"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Vetëm për një çelës TheTVDB të mbështetur nga përdoruesit."
+
+msgid "OMDb API key"
+msgstr "Çelës API i OMDb"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "Vlerësime IMDb nga omdbapi.com (çelësi falas lejon 1000 kërkesa në ditë)."

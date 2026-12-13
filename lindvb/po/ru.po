@@ -6102,3 +6102,39 @@ msgstr "ноября"
 
 msgid "December"
 msgstr "декабря"
+
+msgid "Ratings from the internet"
+msgstr "Оценки из интернета"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Фильмы и сериалы без оценки в телегиде получают её из этих баз данных, она показывается в программном журнале. Для каждой нужен ваш собственный бесплатный ключ API; без ключа ничего не отправляется. Они опрашиваются в этом порядке. Этот продукт использует API TMDB, но не одобрен и не сертифицирован TMDB."
+
+msgid "Look up ratings"
+msgstr "Искать оценки"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Отправляются только названия, годы и номера серий фильмов и сериалов."
+
+msgid "TMDB API key"
+msgstr "Ключ API TMDB"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "Ключ API или токен доступа на чтение с themoviedb.org (Настройки ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "Ключ API TheTVDB"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Находит передачи по названию на многих языках; оценка затем берётся из TMDB или OMDb, поэтому одному из них тоже нужен ключ."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "PIN подписчика TheTVDB"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Только для ключа TheTVDB, поддерживаемого пользователями."
+
+msgid "OMDb API key"
+msgstr "Ключ API OMDb"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "Оценки IMDb с omdbapi.com (бесплатный ключ позволяет 1000 запросов в день)."

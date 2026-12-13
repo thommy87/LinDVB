@@ -6608,3 +6608,39 @@ msgstr "11月"
 
 msgid "December"
 msgstr "12月"
+
+msgid "Ratings from the internet"
+msgstr "インターネットからの評価"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "番組表に評価のない映画やシリーズは、これらのデータベースから評価を取得し、テレビ番組誌に表示します。それぞれご自身の無料 API キーが必要です。キーがなければ何も送信されません。この順番で問い合わせます。この製品は TMDB API を使用していますが、TMDB による承認または認定は受けていません。"
+
+msgid "Look up ratings"
+msgstr "評価を調べる"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "送信されるのは映画やシリーズのタイトル、年、エピソード番号だけです。"
+
+msgid "TMDB API key"
+msgstr "TMDB API キー"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "themoviedb.org の API キーまたは読み取りアクセストークン（設定 ▸ API）。"
+
+msgid "TheTVDB API key"
+msgstr "TheTVDB API キー"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "多くの言語のタイトルから番組を見つけます。評価はその後 TMDB または OMDb から取得するため、どちらかにもキーが必要です。"
+
+msgid "TheTVDB subscriber PIN"
+msgstr "TheTVDB 購読者 PIN"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "ユーザー支援型の TheTVDB キーの場合のみ。"
+
+msgid "OMDb API key"
+msgstr "OMDb API キー"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "omdbapi.com からの IMDb 評価（無料キーは 1 日 1000 リクエストまで）。"

@@ -6102,3 +6102,39 @@ msgstr "noiembrie"
 
 msgid "December"
 msgstr "decembrie"
+
+msgid "Ratings from the internet"
+msgstr "Evaluări de pe internet"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Filmele și serialele fără evaluare în ghid primesc una din aceste baze de date, afișată în revista de programe. Fiecare are nevoie de propria cheie API gratuită; fără cheie nu se trimite nimic. Sunt interogate în această ordine. Acest produs folosește API-ul TMDB, dar nu este aprobat sau certificat de TMDB."
+
+msgid "Look up ratings"
+msgstr "Caută evaluări"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Se trimit doar titlurile, anii și numerele episoadelor filmelor și serialelor."
+
+msgid "TMDB API key"
+msgstr "Cheie API TMDB"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "Cheie API sau token de acces la citire de la themoviedb.org (Setări ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "Cheie API TheTVDB"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Găsește emisiunile după titlu în multe limbi; evaluarea vine apoi de la TMDB sau OMDb, deci una dintre ele are nevoie și ea de cheie."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "PIN de abonat TheTVDB"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Doar pentru o cheie TheTVDB susținută de utilizatori."
+
+msgid "OMDb API key"
+msgstr "Cheie API OMDb"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "Evaluări IMDb de la omdbapi.com (cheia gratuită permite 1000 de cereri pe zi)."

@@ -91,6 +91,33 @@ class EPGPrefs:
             _("The community list and your own RadioDNS servers, sharing new servers, and "
               "the programme data some broadcasters publish themselves."))
 
+        page.append(Gtk.Label(label=_("Ratings from the internet"), xalign=0,
+                              css_classes=["lv-section-title"], margin_top=4))
+        page.append(Gtk.Label(
+            label=_("Films and series without a rating in the guide get one from these "
+                    "databases, shown in the programme magazine. Each needs your own free "
+                    "API key; without a key nothing is sent. They are asked in this order. "
+                    "This product uses the TMDB API but is not endorsed or certified by TMDB."),
+            xalign=0, wrap=True, css_classes=["lv-hint"]))
+        g = group(page)
+        self.ratings_sw = row(g, _("Look up ratings"),
+                              Gtk.Switch(active=bool(s.get("ratings_online", True))),
+                              _("Only the titles, years and episode numbers of films and series are sent."))
+        self.rating_keys = {}
+        for setting, label, hint in (
+                ("rating_tmdb_key", _("TMDB API key"),
+                 _("API key or read access token from themoviedb.org (Settings ▸ API).")),
+                ("rating_tvdb_key", _("TheTVDB API key"),
+                 _("Finds programmes by their title in many languages; the rating then "
+                   "comes from TMDB or OMDb, so one of them needs a key too.")),
+                ("rating_tvdb_pin", _("TheTVDB subscriber PIN"),
+                 _("Only for a user-supported TheTVDB key.")),
+                ("rating_omdb_key", _("OMDb API key"),
+                 _("IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."))):
+            entry = Gtk.PasswordEntry(show_peek_icon=True, valign=Gtk.Align.CENTER)
+            entry.set_text(str(s.get(setting, "") or ""))
+            self.rating_keys[setting] = row(g, label, entry, hint)
+
         page.append(Gtk.Label(label=_("MediaHighway / Freesat frequencies"), xalign=0,
                               css_classes=["lv-section-title"], margin_top=4))
         page.append(Gtk.Label(
@@ -247,6 +274,9 @@ class EPGPrefs:
         s["epg_tz_offset"] = int(self.tz_spin.get_value())
         s["epg_provider_freqs"] = self.entries
         s["radiodns"] = self.radiodns_sw.get_active()
+        s["ratings_online"] = self.ratings_sw.get_active()
+        for setting, entry in self.rating_keys.items():
+            s[setting] = entry.get_text().strip()
         if self._radio_win is not None:  # "More settings" was opened
             buf = self.radiodns_hosts.get_buffer()
             text = buf.get_text(buf.get_start_iter(), buf.get_end_iter(), False)
@@ -263,6 +293,9 @@ class EPGPrefs:
     def apply(self, s):
         apply_timezone(s)
         self.app.apply_epg_priority()
+        ratings = getattr(self.app, "ratings", None)
+        if ratings is not None:
+            ratings.configure(s)
         self.app.epg.persist = s["epg_save"]
         self.app.epg.save_async()
         self.app.epg.notify()

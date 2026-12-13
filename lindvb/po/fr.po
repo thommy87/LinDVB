@@ -6288,3 +6288,39 @@ msgstr "novembre"
 
 msgid "December"
 msgstr "décembre"
+
+msgid "Ratings from the internet"
+msgstr "Notes depuis Internet"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Les films et séries sans note dans le guide en reçoivent une de ces bases de données, affichée dans le magazine TV. Chacune demande votre propre clé API gratuite ; sans clé, rien n'est envoyé. Elles sont interrogées dans cet ordre. Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB."
+
+msgid "Look up ratings"
+msgstr "Rechercher les notes"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Seuls les titres, années et numéros d'épisode des films et séries sont envoyés."
+
+msgid "TMDB API key"
+msgstr "Clé API TMDB"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "Clé API ou jeton d'accès en lecture de themoviedb.org (Paramètres ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "Clé API TheTVDB"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Trouve les programmes par leur titre dans de nombreuses langues ; la note vient ensuite de TMDB ou d'OMDb, l'un des deux a donc aussi besoin d'une clé."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "PIN d'abonné TheTVDB"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Uniquement pour une clé TheTVDB financée par les utilisateurs."
+
+msgid "OMDb API key"
+msgstr "Clé API OMDb"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "Notes IMDb depuis omdbapi.com (la clé gratuite permet 1000 requêtes par jour)."

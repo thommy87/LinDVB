@@ -6102,3 +6102,39 @@ msgstr "lapkričio"
 
 msgid "December"
 msgstr "gruodžio"
+
+msgid "Ratings from the internet"
+msgstr "Įvertinimai iš interneto"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Filmai ir serialai be įvertinimo gide gauna jį iš šių duomenų bazių, rodomą programų žurnale. Kiekvienai reikia jūsų nemokamo API rakto; be rakto niekas nesiunčiama. Jų klausiama šia tvarka. Šis produktas naudoja TMDB API, bet nėra TMDB patvirtintas ar sertifikuotas."
+
+msgid "Look up ratings"
+msgstr "Ieškoti įvertinimų"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Siunčiami tik filmų ir serialų pavadinimai, metai ir serijų numeriai."
+
+msgid "TMDB API key"
+msgstr "TMDB API raktas"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "API raktas arba skaitymo prieigos raktas iš themoviedb.org (Nustatymai ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "TheTVDB API raktas"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Randa laidas pagal pavadinimą daugeliu kalbų; įvertinimas tada gaunamas iš TMDB arba OMDb, todėl vienai iš jų taip pat reikia rakto."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "TheTVDB prenumeratoriaus PIN"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Tik naudotojų remiamam TheTVDB raktui."
+
+msgid "OMDb API key"
+msgstr "OMDb API raktas"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "IMDb įvertinimai iš omdbapi.com (nemokamas raktas leidžia 1000 užklausų per dieną)."

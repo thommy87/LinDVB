@@ -108,6 +108,10 @@ class LinDVBApp(Gtk.Application):
         self.epg.linker = self._epg_links
         self.epg.main_call = GLib.idle_add
         self.apply_epg_priority()
+        # critics' ratings from TMDB, TheTVDB and OMDb for the programme
+        # magazine, looked up in the background (lindvb.onlineratings)
+        from .onlineratings import OnlineRatings
+        self.ratings = OnlineRatings(self.settings, main_call=GLib.idle_add)
         self.tuners = TunerManager(self.settings, ca_factory=self.plugins.make_ca_provider,
                                    plugins=self.plugins)
         self.timers = TimerManager(self)
@@ -228,6 +232,7 @@ class LinDVBApp(Gtk.Application):
             session.stop()
         self.reception.shutdown()
         self.tuners.shutdown()
+        self.ratings.stop()
         self.epg.save()
         Gtk.Application.do_shutdown(self)
 

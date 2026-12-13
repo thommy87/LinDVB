@@ -6102,3 +6102,39 @@ msgstr "novembris"
 
 msgid "December"
 msgstr "decembris"
+
+msgid "Ratings from the internet"
+msgstr "Vērtējumi no interneta"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Filmas un seriāli bez vērtējuma ceļvedī saņem to no šīm datubāzēm, rādītu programmu žurnālā. Katrai vajag jūsu pašu bezmaksas API atslēgu; bez atslēgas nekas netiek sūtīts. Tām jautā šādā secībā. Šis produkts izmanto TMDB API, bet TMDB to nav apstiprinājis vai sertificējis."
+
+msgid "Look up ratings"
+msgstr "Meklēt vērtējumus"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Tiek sūtīti tikai filmu un seriālu nosaukumi, gadi un sēriju numuri."
+
+msgid "TMDB API key"
+msgstr "TMDB API atslēga"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "API atslēga vai lasīšanas piekļuves pilnvara no themoviedb.org (Iestatījumi ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "TheTVDB API atslēga"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Atrod raidījumus pēc nosaukuma daudzās valodās; vērtējums pēc tam nāk no TMDB vai OMDb, tāpēc vienai no tām arī vajag atslēgu."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "TheTVDB abonenta PIN"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Tikai lietotāju atbalstītai TheTVDB atslēgai."
+
+msgid "OMDb API key"
+msgstr "OMDb API atslēga"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "IMDb vērtējumi no omdbapi.com (bezmaksas atslēga ļauj 1000 pieprasījumus dienā)."

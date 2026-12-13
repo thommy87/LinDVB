@@ -6102,3 +6102,39 @@ msgstr "november"
 
 msgid "December"
 msgstr "december"
+
+msgid "Ratings from the internet"
+msgstr "Beoordelingen van internet"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "Films en series zonder beoordeling in de gids krijgen er een uit deze databases, getoond in het programmablad. Elke database heeft uw eigen gratis API-sleutel nodig; zonder sleutel wordt niets verstuurd. Ze worden in deze volgorde gevraagd. Dit product gebruikt de TMDB-API maar wordt niet door TMDB onderschreven of gecertificeerd."
+
+msgid "Look up ratings"
+msgstr "Beoordelingen opzoeken"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "Alleen titels, jaren en afleveringsnummers van films en series worden verstuurd."
+
+msgid "TMDB API key"
+msgstr "TMDB-API-sleutel"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "API-sleutel of leestoegangstoken van themoviedb.org (Instellingen ▸ API)."
+
+msgid "TheTVDB API key"
+msgstr "TheTVDB-API-sleutel"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "Vindt programma's op hun titel in veel talen; de beoordeling komt dan van TMDB of OMDb, dus een daarvan heeft ook een sleutel nodig."
+
+msgid "TheTVDB subscriber PIN"
+msgstr "TheTVDB-abonnee-pincode"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "Alleen voor een door gebruikers gesteunde TheTVDB-sleutel."
+
+msgid "OMDb API key"
+msgstr "OMDb-API-sleutel"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "IMDb-beoordelingen van omdbapi.com (de gratis sleutel staat 1000 verzoeken per dag toe)."

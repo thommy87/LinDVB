@@ -6490,3 +6490,39 @@ msgstr "11月"
 
 msgid "December"
 msgstr "12月"
+
+msgid "Ratings from the internet"
+msgstr "來自網際網路的評分"
+
+msgid "Films and series without a rating in the guide get one from these databases, shown in the programme magazine. Each needs your own free API key; without a key nothing is sent. They are asked in this order. This product uses the TMDB API but is not endorsed or certified by TMDB."
+msgstr "節目表中沒有評分的電影和影集會從這些資料庫取得評分，並顯示在節目雜誌中。每個資料庫都需要您自己的免費 API 金鑰；沒有金鑰則不會傳送任何內容。依此順序查詢。本產品使用 TMDB API，但未經 TMDB 認可或認證。"
+
+msgid "Look up ratings"
+msgstr "查詢評分"
+
+msgid "Only the titles, years and episode numbers of films and series are sent."
+msgstr "僅傳送電影和影集的標題、年份和集數。"
+
+msgid "TMDB API key"
+msgstr "TMDB API 金鑰"
+
+msgid "API key or read access token from themoviedb.org (Settings ▸ API)."
+msgstr "來自 themoviedb.org 的 API 金鑰或讀取存取權杖（設定 ▸ API）。"
+
+msgid "TheTVDB API key"
+msgstr "TheTVDB API 金鑰"
+
+msgid "Finds programmes by their title in many languages; the rating then comes from TMDB or OMDb, so one of them needs a key too."
+msgstr "依多種語言的標題尋找節目；評分隨後來自 TMDB 或 OMDb，因此其中之一也需要金鑰。"
+
+msgid "TheTVDB subscriber PIN"
+msgstr "TheTVDB 訂閱者 PIN"
+
+msgid "Only for a user-supported TheTVDB key."
+msgstr "僅適用於使用者支持的 TheTVDB 金鑰。"
+
+msgid "OMDb API key"
+msgstr "OMDb API 金鑰"
+
+msgid "IMDb ratings from omdbapi.com (the free key allows 1000 requests a day)."
+msgstr "來自 omdbapi.com 的 IMDb 評分（免費金鑰每天允許 1000 次請求）。"
