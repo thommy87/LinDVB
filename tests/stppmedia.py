@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Test helper: EBU-TT-D subtitles in fragmented MP4 ("stpp"), as DASH
 channels send them (ONE HD), and a DASH presentation with them beside the
 picture and sound that ffmpeg makes."""

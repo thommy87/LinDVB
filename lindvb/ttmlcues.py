@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Subtitle cues of TTML documents (EBU-TT-D, "stpp" in the fragmented MP4
 of DASH channels such as ONE HD) for the buffer (stage H, lindvb.cuebuffer).
 

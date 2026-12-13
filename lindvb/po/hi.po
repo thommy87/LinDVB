@@ -2392,11 +2392,11 @@ msgstr "हमेशा सर्वश्रेष्ठ"
 msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
 msgstr "कनेक्शन धीमा होने पर स्वचालित कम गुणवत्ता पर चला जाता है; बफ़र वही रखता है जो आ चुका है। हमेशा सर्वश्रेष्ठ हर समय एक जैसा दिखता है, लेकिन धीमे कनेक्शन पर रुककर प्रतीक्षा करता है।"
 
-msgid "Subtitles of HLS channels in the buffer"
-msgstr "बफ़र में HLS चैनलों के उपशीर्षक"
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "बफ़र में HLS/DASH चैनलों के उपशीर्षक"
 
-msgid "The WebVTT subtitles of an HLS channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
-msgstr "HLS चैनल के WebVTT उपशीर्षक भी टाइमशिफ़्ट बफ़र में जाते हैं, ताकि उपशीर्षक चालू होने पर भी चैनल का टाइमशिफ़्ट बना रहे। बंद: उपशीर्षक चालू रहने तक चैनल बिना टाइमशिफ़्ट के चलता है।"
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "HLS/DASH चैनल के WebVTT/TTML उपशीर्षक भी टाइमशिफ़्ट बफ़र में जाते हैं, ताकि उपशीर्षक चालू होने पर भी चैनल का टाइमशिफ़्ट बना रहे। बंद: उपशीर्षक चालू रहने तक चैनल बिना टाइमशिफ़्ट के चलता है।"
 
 msgid "Reconnect internet streams"
 msgstr "इंटरनेट स्ट्रीम फिर से कनेक्ट करें"
