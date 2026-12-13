@@ -1442,10 +1442,13 @@ class GstReader:
             return
         self.cue_languages = {m["name"]: m.get("language", "") for m in media if m["name"] in pids}
         writer.set_pids(pids)
-        loaders = []
+        loaders, loading = [], set()
         for m in media:
-            if m["name"] not in pids:
+            # one loader a rendition: 3sat names it in two groups (copies
+            # of the variant), and every cue came twice
+            if m["name"] not in pids or m["name"] in loading:
                 continue
+            loading.add(m["name"])
             loaders.append(vttload.WebVttLoader(
                 final, m["uri"], lambda text, start, end, mapped, name=m["name"]:
                 self._cue_came(writer, name, text, start, end, mapped)))

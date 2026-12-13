@@ -250,3 +250,28 @@ def test_a_kick_looks_again_soon_until_the_segment_is_listed():
     loader.kick()
     assert done.wait(5)
     loader.stop()
+
+
+def test_a_rendition_named_in_two_groups_is_loaded_once(monkeypatch):
+    """3sat names its subtitles in two groups (copies of the variant): one
+    loader, else every cue came twice (into the .srt of a recording too)."""
+    import streamkit as sk
+
+    from lindvb import ipstream
+    started = []
+
+    class Loader:
+        def __init__(self, master, uri, on_cue):
+            started.append(uri)
+
+        def start(self):
+            pass
+
+        def kick(self):
+            pass
+    monkeypatch.setattr(vttload, "WebVttLoader", Loader)
+    monkeypatch.setattr(ipstream, "fetch_manifest",
+                        lambda url: (sk.REDUNDANT_MASTER, url, False))
+    reader = ipstream.GstReader("http://x/master.m3u8", lambda d: None, subtitles=True)
+    reader._load_subtitles()
+    assert started == ["subs/index.m3u8"] and list(reader.cue_pids) == ["Untertitel deutsch"]

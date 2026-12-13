@@ -135,3 +135,30 @@ def test_deleting_a_recording_takes_its_srt_files(tmp_path, monkeypatch):
     library.delete_info(rec)
     assert sorted(p.name for p in tmp_path.iterdir()) == ["other.srt", "rec.ts"]
     assert (tmp_path.parent / "outside.srt").exists()
+
+
+def test_a_cue_split_at_the_segments_and_sent_twice_is_one(tmp_path):
+    """3sat: each WebVTT segment (2 s) has the part of a cue that falls in
+    it, and the master named the rendition twice, so every part came twice."""
+    f = SrtFile(tmp_path / "a.srt")
+    parts = [(4.783, 6.203, "Es fängt an"), (6.203, 8.203, "Es fängt an"),
+             (8.203, 8.403, "Es fängt an"), (8.463, 10.203, "der Papst"),
+             (10.203, 11.283, "der Papst"), (11.343, 12.203, "Was passiert dann?")]
+    for k in range(0, len(parts), 2):
+        for _twice in range(2):
+            for cue in parts[k:k + 2]:
+                assert f.write(*cue)
+    f.close()
+    assert f.path.read_text(encoding="utf-8") == (
+        "1\n00:00:04,783 --> 00:00:08,403\nEs fängt an\n\n"
+        "2\n00:00:08,463 --> 00:00:11,283\nder Papst\n\n"
+        "3\n00:00:11,343 --> 00:00:12,203\nWas passiert dann?\n\n")
+    assert f.joined == 3 and f.repeated == 6
+
+
+def test_the_same_text_later_is_a_cue_of_its_own(tmp_path):
+    f = SrtFile(tmp_path / "a.srt")
+    f.write(1.0, 2.0, "Ja.")
+    f.write(30.0, 31.0, "Ja.")
+    f.close()
+    assert f.count == 2

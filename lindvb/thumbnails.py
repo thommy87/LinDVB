@@ -28,6 +28,9 @@ THUMB_DIR = CACHE_DIR / "thumbnails"
 WIDTH = 160
 # pictures looked at after the seek for one that is whole
 TRIES = 100
+# part of a picture's name: a new one makes them anew (the grey and green
+# pictures made before the key-frame start stayed in the cache)
+VERSION = 2
 
 
 class _KeyStart:
@@ -72,7 +75,7 @@ def _watch_decoder(key, _bin, _sub, element):
 
 
 def thumb_path(path, mtime):
-    h = hashlib.sha1(f"{Path(path).resolve()}:{int(mtime)}".encode(), usedforsecurity=False).hexdigest()
+    h = hashlib.sha1(f"{Path(path).resolve()}:{int(mtime)}:{VERSION}".encode(), usedforsecurity=False).hexdigest()
     return THUMB_DIR / f"{h}.png"
 
 
