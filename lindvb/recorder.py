@@ -265,11 +265,12 @@ class Recording:
         return bool(self.want_sub_page and not self.remux.subtitle_page) or \
             self._cue_until is not None
 
-    def _hold(self, held):
+    def _hold(self, held, end=False):
         """MKV: True while the data waits (up to HOLD_LIMIT) for the PMT to
         name the teletext subtitle page, or for the buffer's reader to name
-        its subtitle renditions: the muxer takes no track after the data."""
-        full = sum(map(len, held)) >= HOLD_LIMIT
+        its subtitle renditions: the muxer takes no track after the data.
+        At the *end* of the recording nothing waits any more."""
+        full = end or sum(map(len, held)) >= HOLD_LIMIT
         if self.want_sub_page and not self.remux.subtitle_page:
             if self.filter.pmt is None and not full:
                 return True
@@ -339,6 +340,11 @@ class Recording:
             if self.subs is not None:
                 self._srt_done()
             if self.remux is not None:
+                if held and self._holding():
+                    # a short recording read at once (from the buffer) ends
+                    # before its start settled: its tracks still go in
+                    self._hold(held, end=True)
+                    self._cues_to_remux()
                 if held:
                     self.remux.push(b"".join(held))
                 GLib.idle_add(self.remux.stop)

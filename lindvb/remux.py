@@ -14,6 +14,7 @@ held until every source pad has announced its streams.
 """
 
 import os
+import re
 import threading
 
 import gi
@@ -413,7 +414,13 @@ class Remuxer:
         """Can the muxer hold this kind of stream (codec, ignoring stream format)?"""
         st = caps.get_structure(0)
         ok, ver = st.get_int("mpegversion")
-        caps = Gst.Caps.from_string(st.get_name() + (f",mpegversion=(int){ver}" if ok and ver else ""))
+        if ok and ver:
+            caps = Gst.Caps.from_string(f"{st.get_name()},mpegversion=(int){ver}")
+        else:
+            # not fixed yet (MPEG-2 video from tsdemux, at pad-added: "{ 1, 2 }")
+            m = re.search(r"mpegversion=\(int\)(\{[^}]*\}|\[[^\]]*\])", st.to_string())
+            caps = Gst.Caps.from_string(st.get_name() + (f",mpegversion=(int){m.group(1)}"
+                                                         if m else ""))
         for tmpl in self.mux.get_pad_template_list():
             if tmpl.direction == Gst.PadDirection.SINK and tmpl.get_caps().can_intersect(caps):
                 return True
