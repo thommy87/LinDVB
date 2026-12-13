@@ -20,7 +20,7 @@ from gi.repository import Pango
 
 from ..descriptors import features, styles
 from ..epg import GENRES
-from ..i18n import N_, _
+from ..i18n import N_, _, strftime as ui_strftime
 from .guidebook import (
     FAMILY, INK, RED, Hit, Item, Page, _esc, _flow, _put_symbols, _Text, display_title,
     mark_block, plaque, star_rating)
@@ -38,6 +38,7 @@ WINDOWS = ((6, N_("Morning")), (12, N_("Afternoon")), (18, N_("Prime Time")),
            (24, N_("Late Night")))
 DEFAULT_WINDOW = 2
 PICK_FROM, PICK_TO = 20, 23
+PICK_MAX = 5 * 3600                    # longer is no programme (a night of "Sendepause")
 MOVIES_LISTED = 8
 
 
@@ -105,9 +106,12 @@ def _scrollbar(page, tx, x, y, w, w0, w1, span):
 def tonights_pick(channels, day_start):
     """(channel, event) of tonight's pick, or None: an evening programme
     (starting 8 to 11 PM) with the best rating, else a new one with a
-    picture, else the longest one with a picture."""
+    picture, else the longest one with a picture. Never an entry that only
+    says the channel is off air, nor one longer than a programme can be
+    (KiKA's nine hours of "Sendepause" had a picture)."""
     t0, t1 = at_hour(day_start, PICK_FROM), at_hour(day_start, PICK_TO)
-    cands = [(c, e) for c, evs in channels for e in evs if t0 <= e.start <= t1]
+    cands = [(c, e) for c, evs in channels for e in evs if t0 <= e.start <= t1
+             and e.duration <= PICK_MAX and not features.off_air(e)]
     rated = [ce for ce in cands if rating_value(ce[1]) > 0]
     if rated:
         return max(rated, key=lambda ce: (rating_value(ce[1]), ce[1].duration))
@@ -185,8 +189,8 @@ def layout_page(pctx, width, channels, day_start, per_page=8, now=None, selected
     slots = max(1, round((w1 - w0) / 1800))
     # masthead: SATURDAY DECEMBER 12
     noon = time.localtime(day_start + 12 * 3600)
-    day = time.strftime("%A", noon).upper()
-    date = time.strftime("%B %d", noon).upper()
+    day = ui_strftime("%A", noon).upper()
+    date = ui_strftime("%B %d", noon).upper()
     mast = tx.layout(f"{_esc(day)} <span foreground='#c8202a'>{_esc(date)}</span>",
                      44, Pango.Weight.HEAVY, markup=True)
     mw, mh = tx.size(mast)

@@ -6045,3 +6045,60 @@ msgstr "Χωρίς υπότιτλους"
 
 msgid "Subtitles (SRT)"
 msgstr "Υπότιτλοι (SRT)"
+
+msgid "Monday"
+msgstr "Δευτέρα"
+
+msgid "Tuesday"
+msgstr "Τρίτη"
+
+msgid "Wednesday"
+msgstr "Τετάρτη"
+
+msgid "Thursday"
+msgstr "Πέμπτη"
+
+msgid "Friday"
+msgstr "Παρασκευή"
+
+msgid "Saturday"
+msgstr "Σάββατο"
+
+msgid "Sunday"
+msgstr "Κυριακή"
+
+msgid "January"
+msgstr "Ιανουαρίου"
+
+msgid "February"
+msgstr "Φεβρουαρίου"
+
+msgid "March"
+msgstr "Μαρτίου"
+
+msgid "April"
+msgstr "Απριλίου"
+
+msgid "May"
+msgstr "Μαΐου"
+
+msgid "June"
+msgstr "Ιουνίου"
+
+msgid "July"
+msgstr "Ιουλίου"
+
+msgid "August"
+msgstr "Αυγούστου"
+
+msgid "September"
+msgstr "Σεπτεμβρίου"
+
+msgid "October"
+msgstr "Οκτωβρίου"
+
+msgid "November"
+msgstr "Νοεμβρίου"
+
+msgid "December"
+msgstr "Δεκεμβρίου"

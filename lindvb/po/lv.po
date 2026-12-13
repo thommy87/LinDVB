@@ -6045,3 +6045,60 @@ msgstr "Nav subtitru"
 
 msgid "Subtitles (SRT)"
 msgstr "Subtitri (SRT)"
+
+msgid "Monday"
+msgstr "Pirmdiena"
+
+msgid "Tuesday"
+msgstr "Otrdiena"
+
+msgid "Wednesday"
+msgstr "Trešdiena"
+
+msgid "Thursday"
+msgstr "Ceturtdiena"
+
+msgid "Friday"
+msgstr "Piektdiena"
+
+msgid "Saturday"
+msgstr "Sestdiena"
+
+msgid "Sunday"
+msgstr "Svētdiena"
+
+msgid "January"
+msgstr "janvāris"
+
+msgid "February"
+msgstr "februāris"
+
+msgid "March"
+msgstr "marts"
+
+msgid "April"
+msgstr "aprīlis"
+
+msgid "May"
+msgstr "maijs"
+
+msgid "June"
+msgstr "jūnijs"
+
+msgid "July"
+msgstr "jūlijs"
+
+msgid "August"
+msgstr "augusts"
+
+msgid "September"
+msgstr "septembris"
+
+msgid "October"
+msgstr "oktobris"
+
+msgid "November"
+msgstr "novembris"
+
+msgid "December"
+msgstr "decembris"

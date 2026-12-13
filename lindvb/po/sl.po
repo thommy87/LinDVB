@@ -6045,3 +6045,60 @@ msgstr "Ni podnapisov"
 
 msgid "Subtitles (SRT)"
 msgstr "Podnapisi (SRT)"
+
+msgid "Monday"
+msgstr "ponedeljek"
+
+msgid "Tuesday"
+msgstr "torek"
+
+msgid "Wednesday"
+msgstr "sreda"
+
+msgid "Thursday"
+msgstr "četrtek"
+
+msgid "Friday"
+msgstr "petek"
+
+msgid "Saturday"
+msgstr "sobota"
+
+msgid "Sunday"
+msgstr "nedelja"
+
+msgid "January"
+msgstr "januar"
+
+msgid "February"
+msgstr "februar"
+
+msgid "March"
+msgstr "marec"
+
+msgid "April"
+msgstr "april"
+
+msgid "May"
+msgstr "maj"
+
+msgid "June"
+msgstr "junij"
+
+msgid "July"
+msgstr "julij"
+
+msgid "August"
+msgstr "avgust"
+
+msgid "September"
+msgstr "september"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "November"
+msgstr "november"
+
+msgid "December"
+msgstr "december"

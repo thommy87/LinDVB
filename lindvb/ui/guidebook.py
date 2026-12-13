@@ -38,7 +38,7 @@ from gi.repository import Gdk, GdkPixbuf, GLib, Pango, PangoCairo  # noqa: E402
 from .. import fonts  # noqa: E402
 from ..descriptors import features, styles  # noqa: E402
 from ..epg import GENRES, DAY_START_HOUR, day_start, programme_details  # noqa: E402
-from ..i18n import N_, _  # noqa: E402
+from ..i18n import N_, _, strftime as ui_strftime  # noqa: E402
 
 FAMILY = "Roboto Condensed, Archivo Narrow, DejaVu Sans Condensed, Liberation Sans Narrow, Sans"
 
@@ -230,6 +230,7 @@ def prime_event(events, day_start):
     """The evening's main programme (the 20.15 box), or None."""
     lt = time.localtime(day_start)
     t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, PRIME_TIME[0], PRIME_TIME[1], 0, 0, 0, -1))
+    events = [e for e in events if not features.off_air(e)]
     near = [e for e in events if abs(e.start - t) <= PRIME_WINDOW and e.duration >= MIN_PRIME_DURATION]
     if near:
         return min(near, key=lambda e: abs(e.start - t))
@@ -416,7 +417,7 @@ def layout_page(pctx, width, channels, day_start, per_page=4, now=None, selected
     it.append(Item("text", width - margin - tw, y0, data=tx.layout(title, 11, Pango.Weight.BOLD)))
     y0 += th + 5
     head_h = 50 * s
-    day_l = tx.layout(time.strftime("%a", time.localtime(day_start))[:2].upper(), 34, Pango.Weight.HEAVY)
+    day_l = tx.layout(ui_strftime("%a", time.localtime(day_start))[:2].upper(), 34, Pango.Weight.HEAVY)
     dw, dh = tx.size(day_l)
     tab_h = max(head_h, dh + 6)
     for x in (margin, width - margin - tab_w):
@@ -1160,7 +1161,7 @@ class MagazineView:
         group = None
         for i in range(DAYS):
             t = self.day0 + i * 86400 + 6 * 3600
-            b = Gtk.ToggleButton(label=time.strftime("%a %d.", time.localtime(t)), group=group,
+            b = Gtk.ToggleButton(label=ui_strftime("%a %d.", time.localtime(t)), group=group,
                                  active=i == 0)
             group = group or b
             b.connect("toggled", self._on_day, i)
@@ -1394,7 +1395,8 @@ class MagazineView:
         page = self._pages.get(key)
         if page is None:
             ds = self.day_start()
-            title = time.strftime("%A, %d. %B %Y", time.localtime(ds + 12 * 3600))
+            title = ui_strftime("%A, %d. %B %Y", time.localtime(ds + 12 * 3600))
+            title = title[:1].upper() + title[1:]           # "sabato" starts the line
             args = (self.pctx, self._width, self._page_channels(start), ds, self.per_page)
             kw = dict(selected=self.selected, logo=self._logo_size, image=self.pictures.size,
                       title=title)

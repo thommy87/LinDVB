@@ -31,7 +31,7 @@ from .theme import (APPEARANCE, OSD_WIDTH, PORTAL, apply_accent, apply_display, 
                     resolve_accent)
 from .nowplaying import HandsLayer, NowPlayingOverlay, overlay_enabled
 from .visualizer import VisualizerArea
-from ..i18n import _
+from ..i18n import _, strftime as ui_strftime
 
 NO_LOCK_SECONDS = 8          # DVB-I failover after this long without a signal lock
 OPEN_FILES_INTERVAL = 30     # debug mode: seconds between two looks at the open files
@@ -2459,7 +2459,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.set_title(f"{event.title} – {channel.name} – {APP_NAME}")
         self.set_status(_("Catch-up: {title} ({name}, {time})").format(
             title=event.title, name=channel.name,
-            time=time.strftime("%a %H:%M", time.localtime(event.start))))
+            time=ui_strftime("%a %H:%M", time.localtime(event.start))))
 
     def play_files(self, paths):
         self.stop_playback()

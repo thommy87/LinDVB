@@ -19,7 +19,7 @@ from ..recformat import (AFTER_ACTIONS, AUDIO_MODE_LABELS, AUDIO_MODES, EXTENSIO
                          usable_extras)
 from ..recorder import WEEKDAYS, Timer
 from .common import day, dropdown, fill, hm, make_column_view, message, scrolled, selected
-from ..i18n import C_, _, N_
+from ..i18n import C_, _, N_, strftime as ui_strftime
 
 
 ALL_STREAMS_TIP = _("Records every stream the channel announces, also HbbTV data and new "
@@ -442,13 +442,13 @@ class TimersWindow(Gtk.Window):
     def _on_day_selected(self, cal):
         dt = cal.get_date()
         self.date = date(dt.get_year(), dt.get_month(), dt.get_day_of_month())
-        self.date_btn.set_label(self.date.strftime("%a %d.%m.%Y"))
+        self.date_btn.set_label(ui_strftime("%a %d.%m.%Y", self.date))
         self._update_preview()
 
     def _set_date(self, d):
         self.date = d
         self.cal.select_day(GLib.DateTime.new_local(d.year, d.month, d.day, 0, 0, 0))
-        self.date_btn.set_label(d.strftime("%a %d.%m.%Y"))
+        self.date_btn.set_label(ui_strftime("%a %d.%m.%Y", d))
 
     def _extras(self):
         return [e for e, b in self.extra_btns.items() if b.get_active()]

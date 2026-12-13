@@ -6045,3 +6045,60 @@ msgstr "Ei tekstityksiä"
 
 msgid "Subtitles (SRT)"
 msgstr "Tekstitys (SRT)"
+
+msgid "Monday"
+msgstr "maanantai"
+
+msgid "Tuesday"
+msgstr "tiistai"
+
+msgid "Wednesday"
+msgstr "keskiviikko"
+
+msgid "Thursday"
+msgstr "torstai"
+
+msgid "Friday"
+msgstr "perjantai"
+
+msgid "Saturday"
+msgstr "lauantai"
+
+msgid "Sunday"
+msgstr "sunnuntai"
+
+msgid "January"
+msgstr "tammikuuta"
+
+msgid "February"
+msgstr "helmikuuta"
+
+msgid "March"
+msgstr "maaliskuuta"
+
+msgid "April"
+msgstr "huhtikuuta"
+
+msgid "May"
+msgstr "toukokuuta"
+
+msgid "June"
+msgstr "kesäkuuta"
+
+msgid "July"
+msgstr "heinäkuuta"
+
+msgid "August"
+msgstr "elokuuta"
+
+msgid "September"
+msgstr "syyskuuta"
+
+msgid "October"
+msgstr "lokakuuta"
+
+msgid "November"
+msgstr "marraskuuta"
+
+msgid "December"
+msgstr "joulukuuta"

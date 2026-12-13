@@ -6045,3 +6045,60 @@ msgstr "Nema titlova"
 
 msgid "Subtitles (SRT)"
 msgstr "Titlovi (SRT)"
+
+msgid "Monday"
+msgstr "ponedjeljak"
+
+msgid "Tuesday"
+msgstr "utorak"
+
+msgid "Wednesday"
+msgstr "srijeda"
+
+msgid "Thursday"
+msgstr "četvrtak"
+
+msgid "Friday"
+msgstr "petak"
+
+msgid "Saturday"
+msgstr "subota"
+
+msgid "Sunday"
+msgstr "nedjelja"
+
+msgid "January"
+msgstr "siječnja"
+
+msgid "February"
+msgstr "veljače"
+
+msgid "March"
+msgstr "ožujka"
+
+msgid "April"
+msgstr "travnja"
+
+msgid "May"
+msgstr "svibnja"
+
+msgid "June"
+msgstr "lipnja"
+
+msgid "July"
+msgstr "srpnja"
+
+msgid "August"
+msgstr "kolovoza"
+
+msgid "September"
+msgstr "rujna"
+
+msgid "October"
+msgstr "listopada"
+
+msgid "November"
+msgstr "studenoga"
+
+msgid "December"
+msgstr "prosinca"

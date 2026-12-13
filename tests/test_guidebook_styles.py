@@ -130,6 +130,22 @@ def test_japanese_page_blocks_and_marks():
     assert other.anchor > page.anchor                            # another day: the evening
 
 
+def test_off_air_is_never_the_pick():
+    day0 = gb.day_bounds(at(12))[0]
+    pause = Event(at(21), 9 * 3600, "Sendepause", image="img:kika")
+    show = Event(at(20), 3600, "Quiz Kings", image="img:quiz")
+    chans = [(_ch(0), [pause]), (_ch(1), [show])]
+    assert us.tonights_pick(chans, day0)[1] is show
+    assert us.tonights_pick([(_ch(0), [pause])], day0) is None
+    long_ = Event(at(20), 7 * 3600, "Nachtprogramm", image="img:x")
+    assert us.tonights_pick([(_ch(0), [long_])], day0) is None
+    for title in ("Sendepause", "Sendeschluss", "Off Air", "Testbild", "放送休止",
+                  "Fine delle trasmissioni"):
+        assert pf.off_air(Event(at(1), 60, title)), title
+    assert not pf.off_air(Event(at(1), 60, "Die Pause des Jahres"))
+    assert gb.prime_event([Event(at(20, 15), 9 * 3600, "Sendepause")], day0) is None
+
+
 def test_japanese_rows_grow_for_short_programmes_and_heads_stay_on_top():
     day0 = gb.day_bounds(at(12))[0]
     evs = [Event(at(2, 30) + 86400, 25 * 60, "観察記録"),

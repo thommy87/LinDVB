@@ -6045,3 +6045,60 @@ msgstr "Žiadne titulky"
 
 msgid "Subtitles (SRT)"
 msgstr "Titulky (SRT)"
+
+msgid "Monday"
+msgstr "pondelok"
+
+msgid "Tuesday"
+msgstr "utorok"
+
+msgid "Wednesday"
+msgstr "streda"
+
+msgid "Thursday"
+msgstr "štvrtok"
+
+msgid "Friday"
+msgstr "piatok"
+
+msgid "Saturday"
+msgstr "sobota"
+
+msgid "Sunday"
+msgstr "nedeľa"
+
+msgid "January"
+msgstr "januára"
+
+msgid "February"
+msgstr "februára"
+
+msgid "March"
+msgstr "marca"
+
+msgid "April"
+msgstr "apríla"
+
+msgid "May"
+msgstr "mája"
+
+msgid "June"
+msgstr "júna"
+
+msgid "July"
+msgstr "júla"
+
+msgid "August"
+msgstr "augusta"
+
+msgid "September"
+msgstr "septembra"
+
+msgid "October"
+msgstr "októbra"
+
+msgid "November"
+msgstr "novembra"
+
+msgid "December"
+msgstr "decembra"

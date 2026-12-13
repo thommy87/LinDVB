@@ -5,6 +5,8 @@ import time
 
 from gi.repository import Gdk, Gio, GObject, Gtk
 
+from ..i18n import strftime as ui_strftime
+
 _rating_colours = set()
 _rating_provider = None
 
@@ -125,7 +127,7 @@ def hm(t):
 
 
 def day(t):
-    return time.strftime("%a %d.%m.", time.localtime(t))
+    return ui_strftime("%a %d.%m.", time.localtime(t))
 
 
 def scrolled(child, h=True):
