@@ -412,3 +412,44 @@ def test_tonights_pick_takes_the_online_ratings(guidebook):
     assert pick[0] == "B" and pick[1].title == "Alien"
     # without the online ratings the guide's rated film is the pick
     assert us.tonights_pick([("A", [a]), ("B", [b]), ("C", [c])], ds)[0] == "C"
+
+
+def test_programmes_without_genre_count_as_films_by_year_and_length(guidebook):
+    film = Event(1000, 100 * 60, "Heat", year=1995)
+    short = Event(1000, 30 * 60, "Heat", year=1995)
+    no_year = Event(1000, 100 * 60, "Markus Lanz")
+    talk = Event(1000, 100 * 60, "Markus Lanz", genre="Talkshow", year=2026)
+    assert guidebook.rating_kind(film) == "movie"
+    assert guidebook.rating_kind(short) == guidebook.rating_kind(no_year) == ""
+    assert guidebook.rating_kind(talk) == ""
+    assert guidebook.rating_kind(Event(1000, 2700, "Tatort", genre="Krimiserie")) == "series"
+
+
+def test_the_debug_log_says_what_was_looked_up(guidebook, monkeypatch):
+    lines = []
+    monkeypatch.setattr(orx.debuglog, "write", lambda cat, *p: lines.append(
+        f"{cat}: {' '.join(map(str, p))}"))
+
+    def omdb(params, _data):
+        if params.get("t") == "Heat":
+            return {"Response": "True", "Title": "Heat", "Year": "1995", "imdbRating": "8.3"}
+        if params.get("t") == "Der Pate":
+            return {"Response": "False", "Error": "Movie not found!"}
+        return {"Response": "False", "Error": "Invalid API key!"}
+    r, _http, _s = make({"omdb": "o"}, {(OMDB_HOST, "/"): omdb})
+    assert any("OMDb with key" in x and "TMDB no key" in x for x in lines)
+    r.lookup(orx.Query("movie", "Heat", 1995))
+    r.lookup(orx.Query("movie", "Der Pate", 1972))
+    r.lookup(orx.Query("movie", "Alien", 1979))
+    assert 'Ratings: OMDb "Heat" (movie, 1995): 8.3/10' in lines
+    assert 'Ratings: OMDb "Der Pate" (movie, 1972): no rating found' in lines
+    assert any("OMDb: the API key was refused" in x for x in lines)
+    # the magazine tells what it asked for
+    tally = {}
+    ratings = FakeRatings({"movie|heat|1995": "8.3/10"})
+    for ev in (Event(1000, 6000, "Heat", year=1995), Event(1000, 900, "Tagesschau"),
+               Event(1000, 2700, "Tatort", genre="Krimiserie"),
+               Event(1000, 900, "Wetter", genre="Nachrichten")):
+        guidebook.with_online_rating(ev, ratings, tally)
+    assert tally == {"films rated online": 1, "without genre": 1,
+                     "series looked up or unknown": 1, "no film or series": 1}

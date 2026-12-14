@@ -35,7 +35,7 @@ gi.require_version("Pango", "1.0")
 gi.require_version("PangoCairo", "1.0")
 from gi.repository import Gdk, GdkPixbuf, GLib, Pango, PangoCairo  # noqa: E402
 
-from .. import fonts  # noqa: E402
+from .. import debuglog, fonts  # noqa: E402
 from ..descriptors import features, styles  # noqa: E402
 from ..epg import GENRES, DAY_START_HOUR, day_start, programme_details  # noqa: E402
 from ..i18n import N_, _, strftime as ui_strftime  # noqa: E402
@@ -109,18 +109,48 @@ def star_rating(ev):
     return "★", f"{_decimal(num)}/{best}"
 
 
-def with_online_rating(ev, ratings):
+# a programme without any genre in the guide is taken for a film when the
+# guide gives its production year and it lasts this long
+FILM_MIN_DURATION = 75 * 60
+
+
+def rating_kind(ev):
+    """"movie" or "series" for a programme worth a rating from the internet,
+    else "". The genre plaque decides; a programme without any genre (many
+    internet guides give none) is a film when the guide gives its year and
+    it lasts a film's length."""
+    kind = {"MOVIE": "movie", "SERIES": "series"}.get(plaque(ev))
+    if kind:
+        return kind
+    if not (ev.genre or getattr(ev, "categories", None)) and getattr(ev, "year", 0) and \
+            ev.duration >= FILM_MIN_DURATION:
+        return "movie"
+    return ""
+
+
+def with_online_rating(ev, ratings, tally=None):
     """The programme as the magazine shows it: a film or series without a
     rating in the guide gets the one from the internet (TMDB, TheTVDB,
     OMDb; lindvb.onlineratings) once it is known. The guide's event stays
-    as it is, so the other views of the guide show what the guide says."""
-    if ratings is None or getattr(ev, "star_rating", "") or features.off_air(ev):
+    as it is, so the other views of the guide show what the guide says.
+    *tally* (a dict) counts what happened, for the debug log."""
+    def count(what):
+        if tally is not None:
+            tally[what] = tally.get(what, 0) + 1
+    if ratings is None or features.off_air(ev):
         return ev
-    kind = {"MOVIE": "movie", "SERIES": "series"}.get(plaque(ev))
+    if getattr(ev, "star_rating", ""):
+        count("rated by the guide")
+        return ev
+    kind = rating_kind(ev)
     if not kind:
+        count("no film or series" if (ev.genre or getattr(ev, "categories", None))
+              else "without genre")
         return ev
     from ..onlineratings import query_for
     found = ratings.rating(query_for(ev, kind))
+    count(f"{'films' if kind == 'movie' else 'series'} rated online" if found
+          else f"{'films' if kind == 'movie' else 'series'} looked up or unknown")
     return replace(ev, star_rating=found) if found else ev
 
 
@@ -1265,6 +1295,7 @@ class MagazineView:
         box.append(self.sw)
         self.widget = box
         self._want_anchor = True
+        self._logged_tally = {}         # page start -> what the debug log was told
         ratings = getattr(app, "ratings", None)
         if ratings is not None:
             ratings.listeners.append(self._ratings_arrived)
@@ -1403,9 +1434,15 @@ class MagazineView:
         ratings = getattr(self.app, "ratings", None)
         if ratings is not None and not ratings.enabled:
             ratings = None
+        tally = {}
         for c in chans[start:start + self.per_page]:
             evs = day_events(self.app.epg.for_key(c.epg_key, ds), ds, de)
-            out.append((c, [with_online_rating(e, ratings) for e in evs]))
+            out.append((c, [with_online_rating(e, ratings, tally) for e in evs]))
+        if ratings is not None and tally != self._logged_tally.get(start):
+            self._logged_tally[start] = tally
+            debuglog.write("Ratings", f"magazine page from channel {start + 1}: " + (
+                ", ".join(f"{n} {what}" for what, n in sorted(tally.items())) or
+                "no programmes"))
         return out
 
     def _ratings_arrived(self):
