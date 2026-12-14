@@ -28,7 +28,7 @@
   {"host": "epg.cambridge.radio:80", "added": "2026-12-02"},
   {"host": "rdns.digris.net:80", "added": "2026-12-02"},
   {"host": "hospitalradioplymouth.org.uk:443", "added": "2026-12-02"},
-  {"host": "mail.hellasradio.uk:443", "added": "2026-12-02", "failed_since": "2026-12-07"},
+  {"host": "mail.hellasradio.uk:443", "added": "2026-12-02"},
   {"host": "rdns.pointblankradio.com:80", "added": "2026-12-02"},
   {"host": "pumpradio.net:443", "added": "2026-12-02"},
   {"host": "radioplayer.marlowfm.co.uk:80", "added": "2026-12-02"},
