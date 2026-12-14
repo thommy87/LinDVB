@@ -33,7 +33,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from . import __version__
+from . import __version__, debuglog
 from .config import CACHE_DIR
 
 USER_AGENT = f"LinDVB/{__version__}"
@@ -53,6 +53,7 @@ INTERVAL = {"tmdb": 0.3, "tvdb": 0.5, "omdb": 1.0}
 OMDB_DAILY = 900
 
 SOURCES = ("tmdb", "tvdb", "omdb")
+LABELS = {"tmdb": "TMDB", "tvdb": "TheTVDB", "omdb": "OMDb"}
 KEYS = {"tmdb": "rating_tmdb_key", "tvdb": "rating_tvdb_key", "omdb": "rating_omdb_key"}
 
 TMDB = "https://api.themoviedb.org/3"
@@ -124,6 +125,12 @@ class Query:
 
     def __repr__(self):
         return f"Query({self.key!r})"
+
+    def describe(self):
+        """'"Der Pate" (movie, 1972)' for the debug log."""
+        parts = [self.kind] + ([str(self.year)] if self.year else []) + \
+            ([f"S{self.season} E{self.episode}"] if self.season and self.episode else [])
+        return f'"{self.title}" ({", ".join(parts)})'
 
 
 def query_for(event, kind):
@@ -546,6 +553,16 @@ class OnlineRatings:
         self.keys = keys
         self.enabled = bool(settings.get("ratings_online", True)) and any(keys.values())
         self._clients = {}
+        state = (self.enabled, tuple(bool(keys[n]) for n in SOURCES), self.language)
+        if state != getattr(self, "_logged_state", None):
+            self._logged_state = state
+            if not bool(settings.get("ratings_online", True)):
+                debuglog.write("Ratings", "online ratings switched off")
+            else:
+                debuglog.write("Ratings", "sources: " + ", ".join(
+                    f"{LABELS[n]} {'with key' if keys[n] else 'no key'}" for n in SOURCES) +
+                    f"; TMDB language {self.language or '-'}" +
+                    ("" if self.enabled else " (nothing is looked up without a key)"))
 
     def client(self, name):
         if name not in self._clients:
@@ -634,21 +651,33 @@ class OnlineRatings:
         could not be asked (key refused, limit, network)."""
         if name == "omdb":
             if not self.cache.omdb_allowed():
+                if not getattr(self, "_omdb_full_logged", False):
+                    self._omdb_full_logged = True
+                    debuglog.write("Ratings", f"OMDb: {OMDB_DAILY} requests today, "
+                                   "no more until tomorrow")
                 return FAILED
+            self._omdb_full_logged = False
             self.cache.omdb_used()
         wait = self._next.get(name, 0) - self.clock()
         if wait > 0:
             self.sleep(wait)
+        label = LABELS[name]
         try:
             return fn(*args)
         except RateLimited as e:
             self._off[name] = self.clock() + e.wait
-        except BadKey:
+            debuglog.write("Ratings", f"{label}: request limit reached, pausing {e.wait} s")
+        except BadKey as e:
             self._bad.add(name)
-        except Unavailable:
+            debuglog.write("Ratings", f"{label}: the API key was refused ({e}); "
+                           "not asked again until the key changes")
+        except Unavailable as e:
             self._off[name] = self.clock() + FAILED_WAIT
-        except (KeyError, TypeError, ValueError, AttributeError):
-            pass                        # an answer of an unexpected shape
+            debuglog.write("Ratings", f"{label}: not reachable ({e}), "
+                           f"pausing {FAILED_WAIT // 60} min")
+        except (KeyError, TypeError, ValueError, AttributeError) as e:
+            # an answer of an unexpected shape
+            debuglog.write("Ratings", f"{label}: unexpected answer ({type(e).__name__}: {e})")
         finally:
             self._next[name] = self.clock() + INTERVAL[name]
         return FAILED
@@ -698,6 +727,8 @@ class OnlineRatings:
             if r is FAILED:
                 unsure = unsure or name not in self._bad
                 continue
+            debuglog.write("Ratings", f"{LABELS[name]} {query.describe()}: "
+                           f"{r[0] or 'no rating found'}")
             rating, more = r
             _merge(details, more)
             if enough(rating, details):
