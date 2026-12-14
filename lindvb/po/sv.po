@@ -6141,3 +6141,6 @@ msgstr "IMDb-betyg från omdbapi.com (den kostnadsfria nyckeln tillåter 1000 f�
 
 msgid "Search guide channels"
 msgstr "Sök guidekanaler"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Det här är en direktsänd MPEG-DASH-ström som sparats i en fil. En direktsänd ström kan inte spelas upp från en sparad kopia: lägg i stället till dess webbadress (adressen till .mpd-filen)."

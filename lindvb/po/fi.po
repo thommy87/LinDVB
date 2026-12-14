@@ -6141,3 +6141,6 @@ msgstr "IMDb-arviot osoitteesta omdbapi.com (ilmainen avain sallii 1000 pyyntö�
 
 msgid "Search guide channels"
 msgstr "Hae opaskanavia"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Tämä on tiedostoon tallennettu MPEG-DASH-suoratoisto. Suoratoistoa ei voi toistaa tallennetusta kopiosta: lisää sen sijaan sen verkko-osoite (.mpd-tiedoston osoite)."

@@ -6502,3 +6502,6 @@ msgstr "คะแนน IMDb จาก omdbapi.com (คีย์ฟรีอน�
 
 msgid "Search guide channels"
 msgstr "ค้นหาช่องในผังรายการ"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "นี่คือสตรีมสด MPEG-DASH ที่บันทึกไว้ในไฟล์ สตรีมสดไม่สามารถเล่นจากสำเนาที่บันทึกไว้ได้ ให้เพิ่มที่อยู่เว็บของสตรีมนั้น (ที่อยู่ของไฟล์ .mpd) แทน"

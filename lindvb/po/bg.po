@@ -6141,3 +6141,6 @@ msgstr "Оценки от IMDb от omdbapi.com (безплатният ключ
 
 msgid "Search guide channels"
 msgstr "Търсене на канали от програмата"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Това е MPEG-DASH поток на живо, записан във файл. Поток на живо не може да се възпроизвежда от записано копие: добавете вместо това уеб адреса му (адреса на файла .mpd)."

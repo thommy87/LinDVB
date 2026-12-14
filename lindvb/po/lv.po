@@ -6141,3 +6141,6 @@ msgstr "IMDb vērtējumi no omdbapi.com (bezmaksas atslēga ļauj 1000 pieprasī
 
 msgid "Search guide channels"
 msgstr "Meklēt ceļveža kanālus"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Šī ir failā saglabāta tiešraides MPEG-DASH straume. Tiešraides straumi nevar atskaņot no saglabātas kopijas: tā vietā pievienojiet tās tīmekļa adresi (.mpd faila adresi)."

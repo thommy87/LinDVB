@@ -6141,3 +6141,6 @@ msgstr "IMDb hinnangud saidilt omdbapi.com (tasuta võti lubab 1000 päringut p�
 
 msgid "Search guide channels"
 msgstr "Otsi kavakanaleid"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "See on faili salvestatud MPEG-DASH otsevoog. Otsevoogu ei saa salvestatud koopiast esitada: lisage selle asemel selle veebiaadress (.mpd-faili aadress)."

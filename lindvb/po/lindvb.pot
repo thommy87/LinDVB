@@ -7811,3 +7811,6 @@ msgstr ""
 
 msgid "Search guide channels"
 msgstr ""
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr ""

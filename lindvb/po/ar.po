@@ -6141,3 +6141,6 @@ msgstr "تقييمات IMDb من omdbapi.com (يسمح المفتاح المجا
 
 msgid "Search guide channels"
 msgstr "البحث في قنوات الدليل"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "هذا بث MPEG-DASH مباشر محفوظ في ملف. لا يمكن تشغيل البث المباشر من نسخة محفوظة: أضف عنوانه على الويب (عنوان ملف ‎.mpd) بدلاً من ذلك."

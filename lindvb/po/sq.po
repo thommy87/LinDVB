@@ -6502,3 +6502,6 @@ msgstr "Vlerësime IMDb nga omdbapi.com (çelësi falas lejon 1000 kërkesa në 
 
 msgid "Search guide channels"
 msgstr "Kërko kanalet e udhëzuesit"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Ky është një transmetim i drejtpërdrejtë MPEG-DASH i ruajtur në një skedar. Një transmetim i drejtpërdrejtë nuk mund të luhet nga një kopje e ruajtur: shtoni në vend të saj adresën e tij në ueb (adresën e skedarit .mpd)."

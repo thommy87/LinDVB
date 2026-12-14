@@ -6141,3 +6141,6 @@ msgstr "IMDb-értékelések az omdbapi.com oldalról (az ingyenes kulcs napi 100
 
 msgid "Search guide channels"
 msgstr "Műsorújság-csatornák keresése"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Ez egy fájlba mentett élő MPEG-DASH adás. Élő adás nem játszható le mentett másolatból: adja hozzá helyette a webcímét (a .mpd fájl címét)."

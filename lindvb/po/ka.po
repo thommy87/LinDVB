@@ -6529,3 +6529,6 @@ msgstr "IMDb შეფასებები omdbapi.com-დან (უფას�
 
 msgid "Search guide channels"
 msgstr "გზამკვლევის არხების ძიება"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "ეს არის ფაილში შენახული პირდაპირი MPEG-DASH ნაკადი. პირდაპირი ნაკადი შენახული ასლიდან ვერ დაიკვრება: სანაცვლოდ დაამატეთ მისი ვებმისამართი (.mpd ფაილის მისამართი)."

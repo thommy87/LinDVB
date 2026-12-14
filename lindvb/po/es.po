@@ -6327,3 +6327,6 @@ msgstr "Valoraciones de IMDb desde omdbapi.com (la clave gratuita permite 1000 c
 
 msgid "Search guide channels"
 msgstr "Buscar canales de la guía"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Esto es una emisión MPEG-DASH en directo guardada en un archivo. Una emisión en directo no se puede reproducir desde una copia guardada: añada en su lugar su dirección web (la dirección del archivo .mpd)."

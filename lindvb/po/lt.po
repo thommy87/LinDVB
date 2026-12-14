@@ -6141,3 +6141,6 @@ msgstr "IMDb įvertinimai iš omdbapi.com (nemokamas raktas leidžia 1000 užkla
 
 msgid "Search guide channels"
 msgstr "Ieškoti gido kanalų"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Tai į failą įrašytas tiesioginis MPEG-DASH srautas. Tiesioginio srauto negalima leisti iš įrašytos kopijos: vietoj to pridėkite jo žiniatinklio adresą (.mpd failo adresą)."

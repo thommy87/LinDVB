@@ -6184,3 +6184,6 @@ msgstr "امتیازهای IMDb از omdbapi.com (کلید رایگان روزا
 
 msgid "Search guide channels"
 msgstr "جستجوی کانال‌های راهنما"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "این یک پخش زندهٔ MPEG-DASH است که در یک پرونده ذخیره شده است. پخش زنده از نسخهٔ ذخیره‌شده قابل پخش نیست: به‌جای آن نشانی وب آن (نشانی پروندهٔ ‎.mpd) را اضافه کنید."

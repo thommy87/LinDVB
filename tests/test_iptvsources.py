@@ -2,7 +2,8 @@
 import pytest
 
 from lindvb import iptvsources
-from lindvb.channels import Channel, ChannelDB, download_name, import_data, is_dash_manifest
+from lindvb.channels import (Channel, ChannelDB, SavedLiveManifestError, download_name,
+                             import_data, is_dash_manifest)
 
 M3U = b"""#EXTM3U
 #EXTINF:-1 tvg-id="a" tvg-logo="http://x/a.png" group-title="News",A
@@ -143,8 +144,9 @@ def test_dash_manifest_is_one_channel(tmp_path):
     (named,) = import_data(MPD_BARE, "daserste.mpd", source="http://h/daserste.mpd")
     assert named.name == "daserste"
     f = tmp_path / "kika.mpd"
-    f.write_bytes(MPD_BARE)
-    (local,) = import_data(MPD_BARE, str(f), source=str(f))
+    static = MPD_BARE.replace(b'type="dynamic"', b'type="static"')
+    f.write_bytes(static)
+    (local,) = import_data(static, str(f), source=str(f))
     assert local.url == "file://" + str(f) and local.name == "kika"
     # detected by its content too (an address without .mpd)
     (q,) = import_data(MPD, "get", source="https://h/get?format=dash")
@@ -152,3 +154,20 @@ def test_dash_manifest_is_one_channel(tmp_path):
     with pytest.raises(ValueError):
         import_data(MPD, "manifest.mpd")
     assert not is_dash_manifest("#EXTM3U\n") and not is_dash_manifest("<html><body>MPD</body>")
+
+
+def test_saved_live_dash_manifest(tmp_path):
+    """A live (dynamic) DASH manifest saved to a file runs out of segments:
+    it is imported with the address it names (<Location>), or refused."""
+    f = tmp_path / "dash-master.mpd"
+    f.write_bytes(MPD_BARE)
+    with pytest.raises(SavedLiveManifestError):
+        import_data(MPD_BARE, str(f), source=str(f))
+    url = "https://lsvs-srf1-d.akamaized.net/out/v1/srf1/cmaf-dash-widevine-l3/dash-master.mpd"
+    located = MPD.replace(b"<Period", b"<Location>" + url.encode() + b"</Location>\n  <Period")
+    f.write_bytes(located)
+    (one,) = import_data(located, str(f), source=str(f))
+    assert one.url == url and one.name == "3sat & more"
+    # from a web address the manifest is live anyway
+    (web,) = import_data(MPD_BARE, "dash-master.mpd", source=url)
+    assert web.url == url

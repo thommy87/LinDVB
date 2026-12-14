@@ -6141,3 +6141,6 @@ msgstr "Ocene IMDb z omdbapi.com (brezplačni ključ dovoli 1000 zahtev na dan).
 
 msgid "Search guide channels"
 msgstr "Išči kanale vodiča"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "To je pretok MPEG-DASH v živo, shranjen v datoteko. Pretoka v živo ni mogoče predvajati iz shranjene kopije: namesto tega dodajte njegov spletni naslov (naslov datoteke .mpd)."

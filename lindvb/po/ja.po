@@ -6647,3 +6647,6 @@ msgstr "omdbapi.com からの IMDb 評価（無料キーは 1 日 1000 リクエ
 
 msgid "Search guide channels"
 msgstr "番組表のチャンネルを検索"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "これはファイルに保存されたライブ MPEG-DASH ストリームです。ライブストリームは保存したコピーからは再生できません。代わりにその Web アドレス（.mpd ファイルのアドレス）を追加してください。"
