@@ -4444,6 +4444,10 @@ msgstr "Erġa’ ssettja l-filtru u t-tfittxija"
 msgid "Feedback"
 msgstr "Rispons"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Noti tar-rilaxx"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Passthrough tal-awdjo"

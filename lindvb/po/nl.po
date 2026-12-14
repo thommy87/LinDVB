@@ -4444,6 +4444,10 @@ msgstr "Filter en zoekopdracht herstellen"
 msgid "Feedback"
 msgstr "Feedback"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Release-opmerkingen"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Audio-passthrough"

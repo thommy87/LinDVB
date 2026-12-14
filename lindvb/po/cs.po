@@ -4444,6 +4444,10 @@ msgstr "Obnovit filtr a hledání"
 msgid "Feedback"
 msgstr "Zpětná vazba"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Poznámky k vydání"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Průchod zvuku (passthrough)"

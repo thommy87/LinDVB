@@ -844,7 +844,24 @@
         </ul>
       </description>
     </release>
-    <release version="0.1.1" date="2026-10-31"/>
-    <release version="0.1.0" date="2026-10-31"/>
+    <release version="0.1.1" date="2026-10-31">
+      <description>
+        <p>Packages</p>
+        <ul>
+          <li>Flatpak package and build workflow</li>
+          <li>Snap package and a combined release workflow</li>
+          <li>The release workflow picks the right Flatpak artifact folder</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-10-31">
+      <description>
+        <p>First release</p>
+        <ul>
+          <li>LinDVB: a GTK 4 DVB and IPTV viewer and recorder</li>
+          <li>GPL-2.0 licence, screenshots and an AppImage build</li>
+        </ul>
+      </description>
+    </release>
   </releases>
 </component>

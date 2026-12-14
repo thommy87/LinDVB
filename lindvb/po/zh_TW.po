@@ -4840,6 +4840,10 @@ msgstr "重設篩選和搜尋"
 msgid "Feedback"
 msgstr "意見回饋"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "版本資訊"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "音訊直通"

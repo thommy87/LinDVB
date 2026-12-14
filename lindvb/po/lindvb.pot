@@ -6042,6 +6042,10 @@ msgstr ""
 msgid "Feedback"
 msgstr ""
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr ""
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr ""

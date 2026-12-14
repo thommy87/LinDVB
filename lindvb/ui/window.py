@@ -3947,6 +3947,7 @@ class MainWindow(Gtk.ApplicationWindow):
             dlg.add_credit_section(_("Updates"), updates)
         for title, people in CREDITS:
             dlg.add_credit_section(_(title), list(people))
+        _add_release_notes(dlg)
         dlg.present()
 
     def _update_lines(self, info):
@@ -3977,6 +3978,38 @@ class MainWindow(Gtk.ApplicationWindow):
         self.settings.save()
         self._release_capture()
         return False
+
+
+def _add_release_notes(dlg):
+    """A "Release notes" page in the About dialog, next to About and Credits:
+    the English notes of every release, newest first."""
+    from ..releasenotes import releases, to_markup
+    notes = releases()
+    stack = next((w for w in _descendants(dlg) if isinstance(w, Gtk.Stack)), None)
+    if not notes or stack is None:
+        return
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6,
+                  margin_top=12, margin_bottom=12, margin_start=18, margin_end=18)
+    for version, md in notes:
+        title = Gtk.Label(label=f"LinDVB {version}", xalign=0, margin_top=12 if version != notes[0][0] else 0)
+        title.add_css_class("title-3")
+        body = Gtk.Label(xalign=0, wrap=True, wrap_mode=Pango.WrapMode.WORD_CHAR, selectable=True,
+                         use_markup=True)
+        body.set_markup(to_markup(md))
+        box.append(title)
+        box.append(body)
+    # framed like the Credits page, and tall enough to read a release at a glance
+    scroller = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, vexpand=True, hexpand=True,
+                                  min_content_height=320, min_content_width=520, child=box)
+    scroller.add_css_class("frame")
+    scroller.add_css_class("view")
+    stack.add_titled(scroller, "release-notes", _("Release notes"))
+
+
+def _descendants(w):
+    for c in _children(w):
+        yield c
+        yield from _descendants(c)
 
 
 def _thumb_pixbuf(png, width=80, height=45):

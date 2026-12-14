@@ -4444,6 +4444,10 @@ msgstr "Lähtesta filter ja otsing"
 msgid "Feedback"
 msgstr "Tagasiside"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Väljalaske märkmed"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Heli läbilaskmine"

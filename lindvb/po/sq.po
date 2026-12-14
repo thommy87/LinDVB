@@ -4813,6 +4813,10 @@ msgstr "Ende nuk ka regjistër."
 msgid "Feedback"
 msgstr "Komente"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Shënimet e versionit"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Kalim i drejtpërdrejtë i audios"

@@ -4813,6 +4813,10 @@ msgstr "ยังไม่มีล็อก"
 msgid "Feedback"
 msgstr "ข้อเสนอแนะ"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "บันทึกประจำรุ่น"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "ส่งผ่านเสียง (Passthrough)"

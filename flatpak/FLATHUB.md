@@ -30,7 +30,7 @@ Met in this repository:
 - MetaInfo `data/io.github.thommy87.LinDVB.metainfo.xml`: passes
   `appstreamcli validate`; licence GPL-2.0-or-later as in `LICENSE`; screenshots,
   brand colours, OARS rating and release notes per version
-  (`packaging/metainfo-releases.py` fills them from `packaging/changelog/`).
+  (`packaging/metainfo-releases.py` fills them from `lindvb/changelog/`).
 - Desktop file and SVG icon (`data/lindvb.svg`, installed under the app ID by
   `rename-icon`).
 - Built entirely from source; Google's Widevine module is never shipped, LinDVB

@@ -4516,6 +4516,10 @@ msgstr "Ripristina filtro e ricerca"
 msgid "Feedback"
 msgstr "Segnalazioni"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Note di rilascio"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Audio passthrough"

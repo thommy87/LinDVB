@@ -4939,6 +4939,10 @@ msgstr "Filter und Suche zurücksetzen"
 msgid "Feedback"
 msgstr "Rückmeldungen"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Versionshinweise"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Audio-Passthrough"

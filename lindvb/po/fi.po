@@ -4444,6 +4444,10 @@ msgstr "Nollaa suodatin ja haku"
 msgid "Feedback"
 msgstr "Palaute"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Julkaisutiedot"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Äänen läpivienti"

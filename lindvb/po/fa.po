@@ -4487,6 +4487,10 @@ msgstr "بازنشانی پالایه و جستجو"
 msgid "Feedback"
 msgstr "بازخورد"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "یادداشت‌های انتشار"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "عبور صدا (Passthrough)"

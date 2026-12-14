@@ -4444,6 +4444,10 @@ msgstr "Athshocraigh an scagaire agus an cuardach"
 msgid "Feedback"
 msgstr "Aiseolas"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Nótaí eisiúna"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Fuaim a sheoladh tríd"

@@ -4444,6 +4444,10 @@ msgstr "Szűrő és keresés visszaállítása"
 msgid "Feedback"
 msgstr "Visszajelzés"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Kiadási megjegyzések"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Hang továbbítása (passthrough)"

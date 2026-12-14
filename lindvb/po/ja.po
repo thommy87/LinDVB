@@ -4768,6 +4768,10 @@ msgstr "フィルターと検索をリセット"
 msgid "Feedback"
 msgstr "フィードバック"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "リリースノート"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "オーディオパススルー"
