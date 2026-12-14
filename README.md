@@ -482,8 +482,9 @@ with these keys; use `ir-keytable` to remap buttons.
 ## Releasing
 
 Raise the version in `pyproject.toml`, `lindvb/__init__.py` and the metainfo file, and
-write the release notes to `packaging/changelog/v<version>.md`; `packaging/metainfo-releases.py`
-copies them into the metainfo file for software centres. Then run the **Release**
+write the release notes to `lindvb/changelog/v<version>.md`; `packaging/metainfo-releases.py`
+copies them into the metainfo file for software centres, and the About dialog shows
+them under Release notes. Then run the **Release**
 workflow from the Actions tab and enter the tag, such as `v0.19.0`. It builds the
 AppImage, Flatpak, Ubuntu `.deb` and Python source package (sdist), installs and starts
 each package and runs `lindvb --self-check` in it, and publishes them in one GitHub

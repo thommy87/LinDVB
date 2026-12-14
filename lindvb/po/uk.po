@@ -4444,6 +4444,10 @@ msgstr "Скинути фільтр і пошук"
 msgid "Feedback"
 msgstr "Зворотний зв’язок"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Примітки до випуску"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Наскрізне виведення звуку (passthrough)"

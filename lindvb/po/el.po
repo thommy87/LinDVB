@@ -4444,6 +4444,10 @@ msgstr "Επαναφορά φίλτρου και αναζήτησης"
 msgid "Feedback"
 msgstr "Σχόλια"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Σημειώσεις έκδοσης"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Διέλευση ήχου (passthrough)"

@@ -5349,6 +5349,10 @@ msgstr "Linux DVB API और GStreamer के साथ DVB-S/S2, DVB-C, DVB-T/T
 msgid "Feedback"
 msgstr "प्रतिक्रिया"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "रिलीज़ नोट्स"
+
 msgid "Updated by the package manager"
 msgstr "पैकेज मैनेजर द्वारा अपडेट किया जाता है"
 

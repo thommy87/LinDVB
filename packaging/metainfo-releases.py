@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fill the <description> of each <release> in the MetaInfo file from
-packaging/changelog/vX.Y.Z.md, so software centres (Flathub, GNOME Software,
+lindvb/changelog/vX.Y.Z.md, so software centres (Flathub, GNOME Software,
 KDE Discover) show what changed in each version.
 
 Headings (###) become paragraphs, list items become <ul>; issue references
@@ -14,7 +14,7 @@ from xml.sax.saxutils import escape
 
 SRC = pathlib.Path(__file__).resolve().parent.parent
 METAINFO = SRC / "data" / "io.github.thommy87.LinDVB.metainfo.xml"
-CHANGELOG = SRC / "packaging" / "changelog"
+CHANGELOG = SRC / "lindvb" / "changelog"
 
 
 def plain(text):

@@ -4444,6 +4444,10 @@ msgstr "Atiestatīt filtru un meklēšanu"
 msgid "Feedback"
 msgstr "Atsauksmes"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Laidiena piezīmes"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Audio caurlaide"

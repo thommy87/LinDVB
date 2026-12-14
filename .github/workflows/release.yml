@@ -36,12 +36,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.version }}
         run: |
-          # Release notes: the changelog for this tag (if there is one), then the
-          # install notes; GitHub appends the list of merged pull requests.
-          : > notes.md
-          if [ -f "packaging/changelog/${TAG}.md" ]; then
-            cat "packaging/changelog/${TAG}.md" >> notes.md
+          # Release notes: the changelog for this tag, then the install notes;
+          # GitHub appends the list of merged pull requests. The changelog ships
+          # in every package (About > Release notes), so a release needs one.
+          if [ ! -f "lindvb/changelog/${TAG}.md" ]; then
+            echo "::error::lindvb/changelog/${TAG}.md is missing: write the release notes first"
+            exit 1
           fi
+          cp "lindvb/changelog/${TAG}.md" notes.md
           cat packaging/release-notes.md >> notes.md
           id=$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" \
             -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" -f name="LinDVB ${TAG}" \

@@ -4840,6 +4840,10 @@ msgstr "ფილტრისა და ძიების გადაყენ
 msgid "Feedback"
 msgstr "უკუკავშირი"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "გამოშვების შენიშვნები"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "ხმის გატარება (passthrough)"

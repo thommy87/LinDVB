@@ -4444,6 +4444,10 @@ msgstr "Poništi filtar i pretragu"
 msgid "Feedback"
 msgstr "Povratne informacije"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Bilješke o izdanju"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Propuštanje zvuka"

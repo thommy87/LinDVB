@@ -4444,6 +4444,10 @@ msgstr "Resetează filtrul și căutarea"
 msgid "Feedback"
 msgstr "Păreri"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Note de lansare"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Passthrough audio"

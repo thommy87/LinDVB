@@ -4808,6 +4808,10 @@ msgstr "Վերակայել զտիչը և որոնումը"
 msgid "Feedback"
 msgstr "Հետադարձ կապ"
 
+#: lindvb/ui/window.py
+msgid "Release notes"
+msgstr "Թողարկման նշումներ"
+
 #: lindvb/ui/dialogs.py
 msgid "Audio passthrough"
 msgstr "Ձայնի անցում (passthrough)"
