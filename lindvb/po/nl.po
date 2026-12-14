@@ -6141,3 +6141,6 @@ msgstr "IMDb-beoordelingen van omdbapi.com (de gratis sleutel staat 1000 verzoek
 
 msgid "Search guide channels"
 msgstr "Gidskanalen zoeken"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Dit is een live MPEG-DASH-stream die in een bestand is opgeslagen. Een livestream kan niet vanuit een opgeslagen kopie worden afgespeeld: voeg in plaats daarvan het webadres toe (het adres van het .mpd-bestand)."

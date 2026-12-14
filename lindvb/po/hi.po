@@ -6289,3 +6289,6 @@ msgstr "omdbapi.com से IMDb रेटिंग (मुफ़्त कुं
 
 msgid "Search guide channels"
 msgstr "गाइड चैनल खोजें"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "यह किसी फ़ाइल में सहेजी गई लाइव MPEG-DASH स्ट्रीम है। लाइव स्ट्रीम सहेजी गई प्रति से नहीं चल सकती: इसके बजाय उसका वेब पता (.mpd फ़ाइल का पता) जोड़ें।"

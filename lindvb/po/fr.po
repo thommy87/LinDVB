@@ -6327,3 +6327,6 @@ msgstr "Notes IMDb depuis omdbapi.com (la clé gratuite permet 1000 requêtes pa
 
 msgid "Search guide channels"
 msgstr "Rechercher des chaînes du guide"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Ceci est un flux MPEG-DASH en direct enregistré dans un fichier. Un flux en direct ne peut pas être lu depuis une copie enregistrée : ajoutez plutôt son adresse web (l'adresse du fichier .mpd)."

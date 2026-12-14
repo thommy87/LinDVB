@@ -6141,3 +6141,6 @@ msgstr "Rátálacha IMDb ó omdbapi.com (ceadaíonn an eochair saor in aisce 100
 
 msgid "Search guide channels"
 msgstr "Cuardaigh cainéil an eolaire"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Is sruth beo MPEG-DASH é seo a sábháladh i gcomhad. Ní féidir sruth beo a sheinm ó chóip shábháilte: cuir a sheoladh gréasáin (seoladh an chomhaid .mpd) leis ina ionad."

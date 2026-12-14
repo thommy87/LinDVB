@@ -273,3 +273,13 @@ def test_is_dash():
     from lindvb.ipstream import is_dash
     assert is_dash(URL) and is_dash(URL + "?token=1")
     assert not is_dash("https://cdn.example/live.m3u8?x=.mpd")
+
+
+def test_saved_live():
+    """A saved manifest: live or not, and the address it can be fetched from."""
+    assert dashlive.saved_live('<MPD type="static"><Period/></MPD>') == (False, "")
+    assert dashlive.saved_live("<MPD type='dynamic'><Period/></MPD>") == (True, "")
+    text = ('<mpd:MPD xmlns:mpd="urn:mpeg:dash:schema:mpd:2011" type="dynamic">'
+            '<mpd:Location> https://h/live.mpd?a=1&amp;b=2 </mpd:Location></mpd:MPD>')
+    assert dashlive.saved_live(text) == (True, "https://h/live.mpd?a=1&b=2")
+    assert "web address" in dashlive.saved_live_message()

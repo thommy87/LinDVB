@@ -6141,3 +6141,6 @@ msgstr "Klassifikazzjonijiet IMDb minn omdbapi.com (iċ-ċavetta b'xejn tipperme
 
 msgid "Search guide channels"
 msgstr "Fittex il-kanali tal-gwida"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Dan huwa stream MPEG-DASH dirett issejvjat f'fajl. Stream dirett ma jistax jindaqq minn kopja ssejvjata: minflok żid l-indirizz tal-web tiegħu (l-indirizz tal-fajl .mpd)."

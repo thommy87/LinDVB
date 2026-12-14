@@ -2225,6 +2225,10 @@ class Player(GObject.Object):
         self.capture, self.sid = None, 0
         if "://" not in uri:
             uri = Gst.filename_to_uri(uri)
+        if _is_dash_url(uri) and uri.startswith("file://"):
+            uri = self._saved_dash(uri)
+            if uri is None:
+                return
         if uri != self.uri:
             self._reset_metadata()
         if rendition:
@@ -2250,6 +2254,29 @@ class Player(GObject.Object):
                              daemon=True).start()
         else:
             self._start_uri(self._engine_pb3(uri))
+
+    def _saved_dash(self, uri):
+        """A DASH manifest in a file: a live one is played from the address
+        it names (<Location>); without one it cannot play (GStreamer reads
+        the file again for new segments and finds none), so say so and
+        return None."""
+        try:
+            path = Gst.uri_get_location(uri) or ""
+            with open(path, encoding="utf-8", errors="replace") as f:
+                text = f.read(dashlive.MANIFEST_LIMIT)
+        except (OSError, ValueError, TypeError):
+            return uri
+        live, address = dashlive.saved_live(text)
+        if not live:
+            return uri
+        if address:
+            debuglog.write("Player", f"DASH: {uri} is a saved live manifest; playing {address}")
+            return address
+        debuglog.write("Player", f"DASH: {uri} is a saved live manifest without an address")
+        self._teardown()
+        self.uri = uri
+        self.emit("error", dashlive.saved_live_message())
+        return None
 
     def _probe_dash(self, uri, token):
         """Thread: the audio adaptation sets of a DASH stream with their

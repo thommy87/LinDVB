@@ -40,6 +40,7 @@ irregular segments) are not rewritten (``check`` says so).
 """
 
 import hashlib
+import html
 import http.server
 import re
 import threading
@@ -408,3 +409,28 @@ def check(url, text=None):
     if not why:
         return None, ""
     return local_address(url), why
+
+
+_DYNAMIC = re.compile(r"<(?:[\w.-]+:)?MPD\b[^>]*\btype\s*=\s*[\"']dynamic[\"']", re.S)
+_LOCATION = re.compile(r"<(?:[\w.-]+:)?Location\b[^>]*>\s*(https?://[^<\s]+)\s*<", re.S)
+
+
+def saved_live(text):
+    """For a DASH manifest saved to a file: ``(live, address)``. *live* is
+    True for a live (dynamic) manifest, which GStreamer reads again and
+    again for new segments, so a copy on disk soon runs out of them;
+    *address* is where the manifest says it can be fetched anew (its
+    <Location>), or ''."""
+    head = text[:65536]
+    if not _DYNAMIC.search(head):
+        return False, ""
+    m = _LOCATION.search(head)
+    return True, html.unescape(m.group(1)) if m else ""
+
+
+def saved_live_message():
+    """What to tell the user about a saved live manifest without an address."""
+    from .i18n import _
+    return _("This is a live MPEG-DASH stream saved to a file. A live stream cannot "
+             "play from a saved copy: add its web address (the address of the .mpd file) "
+             "instead.")

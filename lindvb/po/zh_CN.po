@@ -6529,3 +6529,6 @@ msgstr "来自 omdbapi.com 的 IMDb 评分（免费密钥每天允许 1000 次�
 
 msgid "Search guide channels"
 msgstr "搜索节目指南频道"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "这是保存到文件中的 MPEG-DASH 直播流。直播流无法从保存的副本播放：请改为添加其网址（.mpd 文件的地址）。"

@@ -6141,3 +6141,6 @@ msgstr "Βαθμολογίες IMDb από το omdbapi.com (το δωρεάν �
 
 msgid "Search guide channels"
 msgstr "Αναζήτηση καναλιών οδηγού"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Αυτή είναι μια ζωντανή ροή MPEG-DASH αποθηκευμένη σε αρχείο. Μια ζωντανή ροή δεν μπορεί να αναπαραχθεί από αποθηκευμένο αντίγραφο: προσθέστε αντί γι' αυτό τη διεύθυνση ιστού της (τη διεύθυνση του αρχείου .mpd)."

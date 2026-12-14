@@ -686,6 +686,10 @@ class WebPageError(ValueError):
     """The list is a web page (HTML), not a channel list."""
 
 
+class SavedLiveManifestError(ValueError):
+    """A live MPEG-DASH manifest saved to a file, which cannot play from there."""
+
+
 def is_web_page(text):
     """True when *text* is HTML: a web page that shows a list (GitHub's page
     of a file, say) and not the list itself."""
@@ -1102,6 +1106,14 @@ def import_data(raw, name, source=""):
     if is_dash_manifest(text):
         # MPEG-DASH: one channel, played by GStreamer's DASH demuxer
         url = _single_stream_url(source)
+        if url.startswith("file://"):
+            # a live manifest on disk runs out of segments: its own address
+            from .dashlive import saved_live
+            live, address = saved_live(text)
+            if live and not address:
+                raise SavedLiveManifestError(
+                    "This is a live MPEG-DASH stream saved to a file; add its web address instead.")
+            url = address or url
         title = dash_title(text)
         if not title and stem.lower() not in _MPD_GENERIC:
             title = stem

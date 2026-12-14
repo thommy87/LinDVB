@@ -11,7 +11,7 @@ import urllib.request
 from gi.repository import Gio, GLib, Gtk
 
 from .. import iptvsources, listfilter, tvheadend
-from ..channels import WebPageError, download_name, import_data, import_file, raw_url
+from ..channels import SavedLiveManifestError, WebPageError, download_name, import_data, import_file, raw_url
 from ..config import CACHE_DIR
 from .common import dropdown, fill, make_column_view, message, selected
 from .favourites import ask_name
@@ -48,6 +48,9 @@ def _why(error):
     if isinstance(error, WebPageError):
         return _("This is a web page, not a channel list. Use the address of the file "
                  "itself (on GitHub the one behind the “Raw” button).")
+    if isinstance(error, SavedLiveManifestError):
+        from ..dashlive import saved_live_message
+        return saved_live_message()
     return str(error)
 
 

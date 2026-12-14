@@ -6497,3 +6497,6 @@ msgstr "IMDb գնահատականներ omdbapi.com-ից (անվճար բանա�
 
 msgid "Search guide channels"
 msgstr "Որոնել ուղեցույցի ալիքները"
+
+msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
+msgstr "Սա ֆայլում պահված ուղիղ MPEG-DASH հոսք է։ Ուղիղ հոսքը չի կարող նվագարկվել պահված պատճենից. փոխարենը ավելացրեք դրա վեբ հասցեն (.mpd ֆայլի հասցեն)։"
