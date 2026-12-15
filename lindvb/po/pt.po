@@ -6099,7 +6099,7 @@ msgid "SHOW"
 msgstr "SHOW"
 
 msgid "NEWS"
-msgstr "NOTÍCIAS"
+msgstr "JORNAL"
 
 msgid "(from {age})"
 msgstr "({age} anos)"
