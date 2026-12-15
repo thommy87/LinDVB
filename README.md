@@ -34,14 +34,14 @@ them.
 | --- | --- | 
 | **File playback** | **Programme guide** | 
 | ![File playback](docs/screenshots/11_recording.png) | ![EPG now/next](docs/screenshots/10_EPG.png) | 
-| **TV guide timeline** | **Timer recordings** | 
-| ![TV guide](docs/screenshots/dark_EPG_all_stations.png) | ![Timers](docs/screenshots/08_Recording_Timer.png) | 
+| **TV guide timeline** | **Magazine Style Programm Guide** | 
+| ![TV guide](docs/screenshots/dark_EPG_all_stations.png) | ![Magazine Programme Guide](/docs/screenshots/13_programme guide.png) | 
 | **Channel search** | **HbbTV** | 
 | ![Channel search](docs/screenshots/04_ChannelScan.png) | ![HbbTV](docs/screenshots/12_Station_hbbtv.png) | 
 | **Teletext** | **Radio** | 
 | ![Teletext](docs/screenshots/07_videotext.png) | ![Radio with Album Cover](docs/screenshots/03_Radio_Album_logo.png) | 
-| **Preferences** |  | 
-| ![Preferences](docs/screenshots/06_preferences.png) |  |
+| **Preferences** | **Timer recordings** | 
+| ![Preferences](docs/screenshots/06_preferences.png) | ![Timer Recordings](docs/screenshots/08_Recording_Timer.png) |
 
 
 ## Features
