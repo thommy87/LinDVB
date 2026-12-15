@@ -464,6 +464,62 @@ VIDEO_OUTPUT_ENV = "LINDVB_VIDEO_OUTPUT"
 _gl_output_failed = False       # the GPU video output failed in this session
 
 
+# How long the UI waits for a pipeline to stop before leaving it behind.
+STOP_TIMEOUT = 2.0
+_stuck_pipelines = []           # pipelines that did not stop in time (kept alive)
+
+
+def stop_pipeline(pipeline, timeout=None, what="pipeline"):
+    """Set *pipeline* to NULL without hanging the caller (the UI).
+
+    The state change runs on a thread of its own; when it has not finished
+    after *timeout* seconds the pipeline is left behind (kept referenced, so
+    it is never finalized while stuck) and False is returned. GStreamer 1.24's
+    old hlsdemux (classic playbin) can deadlock inside itself when a segment
+    download fails (souphttpsrc posting the 403 while the URI downloader stops
+    it): setting such a pipeline to NULL never returns, and switching the
+    channel froze LinDVB for good (hang.log of 15.12.2026).
+
+    On success the caller holds the last reference again, so the pipeline is
+    finalized on the main thread as before."""
+    if timeout is None:
+        timeout = STOP_TIMEOUT
+    box = [pipeline]                # the worker reaches it only through here
+    lock = threading.Lock()
+    state = {"done": False, "abandoned": False}
+    finished = threading.Event()
+
+    def work():
+        box[0].set_state(Gst.State.NULL)
+        with lock:
+            state["done"] = True
+            if state["abandoned"]:  # given up on: let go of it on the main thread
+                GLib.idle_add(_forget_stuck, box[0])
+        finished.set()
+
+    threading.Thread(target=work, name="lindvb-stop", daemon=True).start()
+    finished.wait(timeout)
+    with lock:
+        if state["done"]:
+            box.clear()
+            return True
+        state["abandoned"] = True
+    _stuck_pipelines.append(pipeline)
+    print(f"LinDVB: the {what} did not stop within {timeout:.0f} s "
+          f"(GStreamer hangs); leaving it behind")
+    debuglog.write("Player", f"the {what} did not stop within {timeout:.0f} s "
+                             f"(GStreamer hangs); left behind, "
+                             f"{len(_stuck_pipelines)} stuck so far")
+    return False
+
+
+def _forget_stuck(pipeline):
+    if pipeline in _stuck_pipelines:
+        _stuck_pipelines.remove(pipeline)
+        debuglog.write("Player", "a pipeline left behind has stopped after all")
+    return False
+
+
 def gtk4_sink_wanted(settings):
     """Whether VideoBin may use gtk4paintablesink: never without it, never after
     it failed in this session, only when switched on in TRIAL_PACKAGES, else
@@ -1176,9 +1232,11 @@ class Player(GObject.Object):
             self.feeder = None
         self._stop_meta()
         if self.playbin:
-            self.playbin.set_state(Gst.State.NULL)
-            self.playbin.get_bus().remove_signal_watch()
-            self.playbin = None
+            pb, self.playbin = self.playbin, None
+            pb.get_bus().remove_signal_watch()
+            if not stop_pipeline(pb):
+                # the stuck pipeline keeps the video sink: a new one for the next
+                self.video = VideoBin(self.video.picture, gtk4_sink_wanted(self.settings))
 
     def _apply_settings(self):
         pb = self.playbin
