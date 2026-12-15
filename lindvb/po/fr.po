@@ -6087,7 +6087,7 @@ msgid "SPORT"
 msgstr "SPORT"
 
 msgid "KIDS"
-msgstr "JEUNESSE"
+msgstr "ENFANTS"
 
 msgid "DOCU"
 msgstr "DOCU"
@@ -6096,7 +6096,7 @@ msgid "MUSIC"
 msgstr "MUSIQUE"
 
 msgid "SHOW"
-msgstr "DIVERTISSEMENT"
+msgstr "DIVERT."
 
 msgid "NEWS"
 msgstr "INFO"

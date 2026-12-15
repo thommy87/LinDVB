@@ -241,3 +241,26 @@ def test_magazine_tab_opens_its_details_on_a_click():
         assert win.lower.get_visible() and not win.close_details.get_visible()
     finally:
         win.destroy()
+
+
+def test_genre_plaques_fit_the_time_column_in_every_language():
+    """A plaque under a programme's time stays inside the time column (40
+    pixels in a narrow column): translations are short, a word a little too
+    long is set smaller, never cut."""
+    from gi.repository import Pango
+    from lindvb import i18n
+    gb.register_fonts()
+    tx = gb._Text(gb.text_context(), 1)
+    width = gb._time_w(150, 1)
+    try:
+        for po in sorted(i18n.PO_DIR.glob("*.po")):
+            i18n.setup(po.stem)
+            for name, _rx in gb.PLAQUES:
+                kind, w, _h, lay = gb._plaque_block(tx, i18n._(name), 11, max_w=width)
+                assert w <= width, (po.stem, name, w)
+                assert not lay.is_ellipsized(), (po.stem, name, i18n._(name))
+        # a word far too long is cut rather than sticking out
+        kind, w, _h, lay = gb._plaque_block(tx, "DIVERTISSEMENT", 11, max_w=width)
+        assert w <= width and lay.get_ellipsize() == Pango.EllipsizeMode.END
+    finally:
+        i18n.setup("en")

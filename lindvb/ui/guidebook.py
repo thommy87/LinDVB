@@ -78,6 +78,8 @@ PLAQUES = [
     (N_("NEWS"), r"(news|nachrichten|current affairs|aktuell)"),
 ]
 _PLAQUE_RES = [(p, re.compile(rx, re.I)) for p, rx in PLAQUES]
+# a plaque too wide for the time column is set smaller, down to this share
+PLAQUE_MIN_SCALE = 0.8
 
 ICON_DIR = Path(__file__).resolve().parent.parent / "icons" / "hicolor" / "scalable" / "actions"
 
@@ -571,15 +573,37 @@ def _layout_channel(page, tx, x, y, w, head_h, c, evs, day_start, wide, head_c, 
     return bottom
 
 
-def _symbols(tx, ev, size):
-    """Plaque, rating and symbols of a programme as small blocks: [(kind, w, h, data)]."""
+def _plaque_block(tx, text, size, max_w=None):
+    """The genre plaque as a block; a word too long for *max_w* (a long
+    translation) is set a little smaller, at worst cut with an ellipsis."""
+    s = tx.s
+    pad = 7 * s
+    psize = size * 0.78
+    lay = tx.layout(text, psize, Pango.Weight.HEAVY)
+    w, h = tx.size(lay)
+    if max_w is not None and w + pad > max_w:
+        h0 = h
+        floor = psize * PLAQUE_MIN_SCALE
+        while w + pad > max_w and psize > floor:
+            psize = max(floor, psize - 0.25)
+            lay = tx.layout(text, psize, Pango.Weight.HEAVY)
+            w, h = tx.size(lay)
+        if w + pad > max_w:
+            lay.set_width(int(max(1, max_w - pad) * Pango.SCALE))
+            lay.set_ellipsize(Pango.EllipsizeMode.END)
+            w, h = tx.size(lay)
+        h = h0                          # the plaque keeps its height in the row
+    return ("plaque", w + pad, h + 1 * s, lay)
+
+
+def _symbols(tx, ev, size, max_w=None):
+    """Plaque, rating and symbols of a programme as small blocks: [(kind, w, h, data)];
+    the plaque is kept within *max_w*."""
     s = tx.s
     out = []
     p = plaque(ev)
     if p:
-        lay = tx.layout(_(p), size * 0.78, Pango.Weight.HEAVY)
-        w, h = tx.size(lay)
-        out.append(("plaque", w + 7 * s, h + 1 * s, lay))
+        out.append(_plaque_block(tx, _(p), size, max_w))
     rating = star_rating(ev)
     if rating:
         lay = tx.layout(f"<span size='115%'>{rating[0]}</span>{_esc(rating[1])}", size * 0.74,
@@ -701,7 +725,7 @@ def _layout_event(page, tx, x, y, w, c, ev, now, selected, prime=False):
     # (below a framed time the gap is the one under a plain time's digits:
     # the frame ends below the text's descent)
     sym, sym_bottom = [], y + th_ + (5 if prime else 2) * s
-    blocks = _symbols(tx, ev, 11)
+    blocks = _symbols(tx, ev, 11, max_w=time_w)
     for group in ([b for b in blocks if b[0] == "plaque"],
                   [b for b in blocks if b[0] == "textmark"],
                   [b for b in blocks if b[0] in ("icon", "boxmark")]):

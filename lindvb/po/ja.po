@@ -6410,13 +6410,13 @@ msgid "KIDS"
 msgstr "キッズ"
 
 msgid "DOCU"
-msgstr "ドキュメンタリー"
+msgstr "ドキュ"
 
 msgid "MUSIC"
 msgstr "音楽"
 
 msgid "SHOW"
-msgstr "バラエティ"
+msgstr "娯楽"
 
 msgid "NEWS"
 msgstr "ニュース"

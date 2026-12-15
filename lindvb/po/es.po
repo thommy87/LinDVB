@@ -6090,7 +6090,7 @@ msgid "KIDS"
 msgstr "INFANTIL"
 
 msgid "DOCU"
-msgstr "DOCUMENTAL"
+msgstr "DOCU"
 
 msgid "MUSIC"
 msgstr "MÚSICA"
@@ -6099,7 +6099,7 @@ msgid "SHOW"
 msgstr "SHOW"
 
 msgid "NEWS"
-msgstr "NOTICIAS"
+msgstr "INFO"
 
 msgid "(from {age})"
 msgstr "(+{age})"
