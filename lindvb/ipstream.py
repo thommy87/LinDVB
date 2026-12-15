@@ -1347,10 +1347,14 @@ class GstReader:
         from . import debuglog
         self._mux_restarts += 1
         debuglog.write("Stream", f"{self.host}: {err.message} before the first data; starting again")
+        self._restart_now()
+        return True
+
+    def _restart_now(self):
+        """Build the pipeline again at once (nothing came yet, nothing is lost)."""
         self._gen += 1                   # ignore what the old pipeline still says
         self._teardown()
         self._timer = self.GLib.timeout_add(MUX_RESTART_DELAY_MS, self._again)
-        return True
 
     def _try_legacy_hls(self, msg, err):
         """hlsdemux2 could not make out the segments (see LEGACY_HLS_DEMUXER):
@@ -1367,9 +1371,7 @@ class GstReader:
         self.legacy_hls = True
         debuglog.write("Stream", f"{self.host}: hlsdemux2: {err.message}; "
                                  f"trying the old {LEGACY_HLS_DEMUXER}")
-        self._gen += 1                   # ignore what the old pipeline still says
-        self._teardown()
-        self._timer = self.GLib.timeout_add(MUX_RESTART_DELAY_MS, self._again)
+        self._restart_now()
         return True
 
     def _on_collection(self, _bus, msg):

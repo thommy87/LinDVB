@@ -458,6 +458,22 @@ def _read_all(reader_cls, url, seconds=15, **kw):
     return r, b"".join(got), errors
 
 
+def _read_master(folder):
+    """_read_all of the GstReader on *folder*/master.m3u8, served over HTTP."""
+    old = os.getcwd()
+    os.chdir(folder)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Files)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{srv.server_address[1]}/master.m3u8"
+        return _read_all(ipstream.GstReader, url,
+                         retry=ipstream.Retry(delays=(5,), give_up=30))
+    finally:
+        srv.shutdown()
+        os.chdir(old)
+
+
 def _make_hls_audio(folder, name, seconds=4, wave="sine"):
     """An audio-only HLS rendition (AAC in TS segments), as Deluxe Music has one."""
     d = folder / name
@@ -503,18 +519,7 @@ def test_hls_with_separate_audio_keeps_the_sound(tmp_path, wave, audible):
         'URI="audio/index.m3u8"\n'
         '#EXT-X-STREAM-INF:BANDWIDTH=500000,RESOLUTION=320x180,'
         'CODECS="avc1.4d401f,mp4a.40.2",AUDIO="a"\nvideo/index.m3u8\n')
-    old = os.getcwd()
-    os.chdir(tmp_path)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Files)
-    srv.daemon_threads = True
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    try:
-        url = f"http://127.0.0.1:{srv.server_address[1]}/master.m3u8"
-        r, data, errors = _read_all(ipstream.GstReader, url,
-                                    retry=ipstream.Retry(delays=(5,), give_up=30))
-    finally:
-        srv.shutdown()
-        os.chdir(old)
+    r, data, errors = _read_master(tmp_path)
     assert not errors and ipstream.looks_like_ts(data) and r.passthrough is False
     out = tmp_path / "out.ts"
     out.write_bytes(data)
@@ -576,18 +581,7 @@ def test_hls_hlsdemux2_cannot_read_falls_back_to_old_hlsdemux(tmp_path):
     (tmp_path / "master.m3u8").write_text(
         "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=8000000,RESOLUTION=320x180\ngood/index.m3u8\n"
         "#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=320x180\nbad/index.m3u8\n")
-    old = os.getcwd()
-    os.chdir(tmp_path)
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Files)
-    srv.daemon_threads = True
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    try:
-        url = f"http://127.0.0.1:{srv.server_address[1]}/master.m3u8"
-        r, data, errors = _read_all(ipstream.GstReader, url,
-                                    retry=ipstream.Retry(delays=(5,), give_up=30))
-    finally:
-        srv.shutdown()
-        os.chdir(old)
+    r, data, errors = _read_master(tmp_path)
     assert not errors and r.legacy_hls and ipstream.looks_like_ts(data)
     out = tmp_path / "out.ts"
     out.write_bytes(data)
