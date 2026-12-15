@@ -14,7 +14,8 @@ gi.require_version("Gst", "1.0")
 from gi.repository import GLib, Gst, Gtk, Pango  # noqa: E402
 
 from ..i18n import _  # noqa: E402
-from ..player import VideoBin, gl_output_failed, gtk4_sink_wanted, trial_output_error  # noqa: E402
+from ..player import (VideoBin, gl_output_failed, gtk4_sink_wanted, stop_pipeline,  # noqa: E402
+                      trial_output_error)
 
 MOSAIC_TILES = 9
 
@@ -71,9 +72,9 @@ class MiniPlayer:
 
     def stop(self):
         if self.playbin is not None:
-            self.playbin.set_state(Gst.State.NULL)
-            self.playbin.get_bus().remove_signal_watch()
-            self.playbin = None
+            pb, self.playbin = self.playbin, None
+            pb.get_bus().remove_signal_watch()
+            stop_pipeline(pb, what="picture-in-picture pipeline")
 
 
 class PipOverlay(Gtk.Box):
