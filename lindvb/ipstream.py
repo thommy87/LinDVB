@@ -111,6 +111,12 @@ ADAPTIVE_DEMUX_SETTINGS = {"start-bitrate": 5_000_000,              # bit/s
                            "low-watermark-time": 3_000_000_000}     # ns
 ADAPTIVE_DEMUXERS = ("hlsdemux", "dashdemux", "hlsdemux2", "dashdemux2", "mssdemux",
                      "mssdemux2")
+# hlsdemux2 refuses some HLS streams the old hlsdemux reads: "Could not
+# determine type of stream" on the first segment (Antena 3 Internacional,
+# HEVC from an Astra server), where the direct playback through playbin's
+# old hlsdemux plays it. Before the first data such a stream is opened once
+# more with the old demuxer, so it still goes through the timeshift buffer.
+LEGACY_HLS_DEMUXER = "hlsdemux"
 
 
 # -- identifying ourselves to a broadcaster -----------------------------------
@@ -723,6 +729,7 @@ class GstReader:
         self.source_uri = None           # what GStreamer opens instead of url
         self._manifest_checked = False   # looked for a compressed playlist
         self._mux_restarts = 0           # muxer failures before the first data
+        self.legacy_hls = False          # read with the old hlsdemux (LEGACY_HLS_DEMUXER)
         self._expected = 0
         self._parsed = 0
         self._held = []
@@ -785,6 +792,9 @@ class GstReader:
         gen = self._gen
         self.passthrough = None
         pl = Gst.Pipeline.new(f"ipstream{gen}")
+        if self.legacy_hls:
+            self._build_legacy_hls(pl, gen)
+            return
         src = Gst.ElementFactory.make("urisourcebin")
         if src is None:
             self.event = sourcestate.UNSUPPORTED
@@ -794,13 +804,25 @@ class GstReader:
             else (self.source_uri or self.url, None, False)
         src.set_property("uri", uri)
         src.connect("source-setup", self._on_source_setup, ssm, rtp)
+        pl.add(src)
+        self._add_sink(pl, gen)
+        pl.connect("deep-element-added", self._on_element)
+        # the handlers find the pipeline as their element's parent: passed
+        # along, it would be held by its own element, and the pipeline (with
+        # its sockets) never freed
+        src.connect("pad-added", self._on_source_pad)
+        self._start(pl, gen)
+
+    def _add_sink(self, pl, gen):
+        """The appsink the transport stream comes out of, and a clean start
+        for the muxer and the streams it waits for."""
+        Gst = self.Gst
         sink = Gst.ElementFactory.make("appsink")
         sink.set_property("emit-signals", True)
         sink.set_property("sync", False)
         sink.set_property("async", False)
         sink.set_property("max-buffers", 0)
         sink.connect("new-sample", self._on_sample, gen)
-        pl.add(src)
         pl.add(sink)
         self._sink = sink
         self._mux = None
@@ -814,11 +836,37 @@ class GstReader:
                 self._gate_timer = 0
         if self.cues is not None:
             self.cues.restart()             # the new muxer starts its PTS again
+
+    def _build_legacy_hls(self, pl, gen):
+        """The HLS pipeline with the old hlsdemux instead of urisourcebin
+        (which always takes hlsdemux2): HTTP source, typefind, hlsdemux; its
+        streams go on to parsebin as urisourcebin's would."""
+        Gst = self.Gst
+        uri = self.source_uri or self.url
+        try:
+            src = Gst.Element.make_from_uri(Gst.URIType.SRC, uri, None)
+        except Exception:                # GLib.Error: no source for the address
+            src = None
+        find = Gst.ElementFactory.make("typefind")
+        demux = Gst.ElementFactory.make(LEGACY_HLS_DEMUXER)
+        if src is None or find is None or demux is None:
+            self.event = sourcestate.UNSUPPORTED
+            self._fail(f"{self.host}: GStreamer element '{LEGACY_HLS_DEMUXER}' is missing")
+            return
+        self._on_source_setup(None, src, None, False)
+        for e in (src, find, demux):
+            pl.add(e)
+        src.link(find)
+        find.link(demux)
+        self._add_sink(pl, gen)
         pl.connect("deep-element-added", self._on_element)
-        # the handlers find the pipeline as their element's parent: passed
-        # along, it would be held by its own element, and the pipeline (with
-        # its sockets) never freed
-        src.connect("pad-added", self._on_source_pad)
+        self._on_element(pl, pl, demux)  # added before the handler: its settings
+        demux.connect("pad-added", self._on_source_pad)
+        self._start(pl, gen)
+
+    def _start(self, pl, gen):
+        """Watch the new pipeline *pl* and set it playing."""
+        Gst = self.Gst
         bus = pl.get_bus()
         bus.add_signal_watch()
         bus.connect("message", self._on_message, gen)
@@ -1276,7 +1324,7 @@ class GstReader:
             return
         if msg.type == Gst.MessageType.ERROR:
             err, dbg = msg.parse_error()
-            if self._muxer_start_failed(msg, err):
+            if self._muxer_start_failed(msg, err) or self._try_legacy_hls(msg, err):
                 return
             event = sourcestate.from_gst_error(err, dbg)
             reason = sourcestate.refused_text(f"{err.message} {dbg or ''}") \
@@ -1299,6 +1347,26 @@ class GstReader:
         from . import debuglog
         self._mux_restarts += 1
         debuglog.write("Stream", f"{self.host}: {err.message} before the first data; starting again")
+        self._gen += 1                   # ignore what the old pipeline still says
+        self._teardown()
+        self._timer = self.GLib.timeout_add(MUX_RESTART_DELAY_MS, self._again)
+        return True
+
+    def _try_legacy_hls(self, msg, err):
+        """hlsdemux2 could not make out the segments (see LEGACY_HLS_DEMUXER):
+        before the first data, open the stream again with the old hlsdemux,
+        once. Returns whether it does."""
+        Gst = self.Gst
+        f = msg.src.get_factory() if isinstance(msg.src, Gst.Element) else None
+        if self.received or self.legacy_hls or f is None or f.get_name() != "hlsdemux2" \
+                or Gst.ElementFactory.find(LEGACY_HLS_DEMUXER) is None \
+                or not any(err.matches(Gst.StreamError.quark(), code) for code in
+                           (Gst.StreamError.TYPE_NOT_FOUND, Gst.StreamError.WRONG_TYPE)):
+            return False
+        from . import debuglog
+        self.legacy_hls = True
+        debuglog.write("Stream", f"{self.host}: hlsdemux2: {err.message}; "
+                                 f"trying the old {LEGACY_HLS_DEMUXER}")
         self._gen += 1                   # ignore what the old pipeline still says
         self._teardown()
         self._timer = self.GLib.timeout_add(MUX_RESTART_DELAY_MS, self._again)

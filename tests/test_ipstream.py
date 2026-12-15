@@ -345,8 +345,8 @@ def _gst(*elements):
     return GLib, Gst
 
 
-def _make_hls(folder, name, width, height, seconds=4):
-    """A small HLS variant (H.264 + AAC in TS segments of about 1 s)."""
+def _make_hls(folder, name, width, height, seconds=4, codec="h264"):
+    """A small HLS variant (H.264 or HEVC + AAC in TS segments of about 1 s)."""
     d = folder / name
     d.mkdir()
     gst_launch = shutil.which("gst-launch-1.0")
@@ -356,7 +356,9 @@ def _make_hls(folder, name, width, height, seconds=4):
     subprocess.run(
         [gst_launch, "-q", "videotestsrc", f"num-buffers={frames}", "pattern=ball", "!",
          f"video/x-raw,width={width},height={height},framerate=25/1,format=I420", "!",
-         "x264enc", "key-int-max=25", "speed-preset=ultrafast", "!", "h264parse", "!",
+         *(["x264enc", "key-int-max=25", "speed-preset=ultrafast", "!", "h264parse", "!"]
+           if codec == "h264" else
+           ["x265enc", "key-int-max=25", "speed-preset=ultrafast", "!", "h265parse", "!"]),
          "queue", "!", "mux.", "audiotestsrc", f"num-buffers={seconds * 44}", "!",
          "avenc_aac", "!", "aacparse", "!", "queue", "!", "mux.", "mpegtsmux", "name=mux",
          "!", "hlssink", f"location={d}/seg%05d.ts", f"playlist-location={d}/index.m3u8",
@@ -554,6 +556,43 @@ def test_quality_change_inside_the_buffer(hls, tmp_path):
     out.write_bytes(data)
     sizes, err = _decode(out)
     assert sizes == [(640, 360), (320, 180)] and not err
+
+
+def test_hls_hlsdemux2_cannot_read_falls_back_to_old_hlsdemux(tmp_path):
+    """hlsdemux2 gives up on the segments ("Could not determine type of
+    stream", Antena 3 Internacional, HEVC): the reader opens the stream again
+    with the old hlsdemux, and the HEVC picture reaches the buffer instead of
+    the channel playing without timeshift. Here hlsdemux2 (start bit rate
+    5 Mbit/s) takes the variant whose segments it cannot make out, the old
+    hlsdemux the first one, which plays."""
+    _gst("videotestsrc", "x265enc", "h265parse", "avenc_aac", "mpegtsmux", "hlssink",
+         "urisourcebin", "parsebin", "appsink", "hlsdemux", "hlsdemux2", "typefind")
+    good = _make_hls(tmp_path, "good", 320, 180, codec="h265")
+    bad = tmp_path / "bad"
+    bad.mkdir()
+    for seg in good.glob("seg*.ts"):
+        (bad / seg.name).write_bytes(bytes(seg.stat().st_size))
+    (bad / "index.m3u8").write_text((good / "index.m3u8").read_text())
+    (tmp_path / "master.m3u8").write_text(
+        "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=8000000,RESOLUTION=320x180\ngood/index.m3u8\n"
+        "#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=320x180\nbad/index.m3u8\n")
+    old = os.getcwd()
+    os.chdir(tmp_path)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Files)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{srv.server_address[1]}/master.m3u8"
+        r, data, errors = _read_all(ipstream.GstReader, url,
+                                    retry=ipstream.Retry(delays=(5,), give_up=30))
+    finally:
+        srv.shutdown()
+        os.chdir(old)
+    assert not errors and r.legacy_hls and ipstream.looks_like_ts(data)
+    out = tmp_path / "out.ts"
+    out.write_bytes(data)
+    sizes, err = _decode(out)
+    assert sizes == [(320, 180)] and not err
 
 
 class GzipPlaylists(http.server.SimpleHTTPRequestHandler):
