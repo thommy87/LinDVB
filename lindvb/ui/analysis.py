@@ -17,7 +17,8 @@ from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 
 from .. import sitree
 from ..alignment import MODES, AlignTracker, beep_interval, tone_frequency
-from ..analysis import AnalysisSession, no_playlist, ca_lines, caption_lines, report_json
+from ..analysis import (EPG_SHORT, AnalysisSession, ca_lines, caption_lines, epg_origin,
+                        no_playlist, playlist_rows, report_json)
 from ..esparse import AFD_NAMES
 from ..i18n import _, strftime as ui_strftime
 from ..media_info import is_audio_description
@@ -601,7 +602,8 @@ class OverviewPage(Page):
         va.append(abox)
         mid.append(va)
         # right column
-        ic = card(_("Now & next"), chip(_("EIT"), "a"))
+        self.epg_chip = chip("", "a")
+        ic = card(_("Now & next"), self.epg_chip)
         self.now_t = label("", ["lv-tnum"], wrap=True)
         self.now_t.set_markup("")
         self.now_s = label("", ["lv-dim"], wrap=True)
@@ -610,6 +612,13 @@ class OverviewPage(Page):
         self.next_s = label("", ["lv-dim"])
         for w in (self.now_t, self.now_s, self.now_bar, self.next_t, self.next_s):
             ic.append(w)
+        # where the channel and its guide come from
+        ic.append(subtitle(_("Origin")))
+        self.okv = KV(stable=True)
+        for key, name in (("list", _("Channel list")), ("where", _("List address")),
+                          ("guide", _("Guide from"))):
+            self.okv.row(key, name)
+        ic.append(self.okv)
         ic.append(subtitle(_("Encryption")))
         encr = Gtk.Box(spacing=8)
         self.enc_chip = chip("")
@@ -773,6 +782,7 @@ class OverviewPage(Page):
             self.now_bar.set_value(0)
         self.next_t.set_text(ev_next.title if ev_next else "")
         self.next_s.set_text(time.strftime("%H:%M", time.localtime(ev_next.start)) if ev_next else "")
+        self._update_origin()
         # encryption
         cas = ca_lines(snap)
         scr = sum(snap.get("pids", {}).get(pid, {}).get("scrambled", 0) for pid in streams)
@@ -815,6 +825,21 @@ class OverviewPage(Page):
                          duration((end - start) / max(1, cap.byte_rate())))
         else:
             self.hkv.set("buffer", "", False)
+
+
+    def _update_origin(self):
+        s = self.session
+        settings = getattr(s.app, "settings", None)
+        rows = playlist_rows(s.channel, settings)
+        for key, (name, value) in zip(("list", "where"), rows + [("", "")]):
+            self.okv._rows[key][0].set_text(name or _("List address"))
+            self.okv.set(key, value)
+        origin = epg_origin(s.channel, s.app.epg, settings)
+        src = origin["now"]
+        self.epg_chip.set_text(EPG_SHORT.get(src, src) if src else "")
+        self.epg_chip.set_visible(bool(src))
+        guide = [f"{EPG_SHORT.get(k, k)} ({n})" for k, n in origin["sources"] if n]
+        self.okv.set("guide", " · ".join(guide) or _("no guide data"))
 
 
 class SignalPage(Page):
