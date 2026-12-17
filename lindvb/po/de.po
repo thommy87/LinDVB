@@ -7175,3 +7175,78 @@ msgstr "Programmführer-Sender suchen"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "Dies ist ein in einer Datei gespeicherter MPEG-DASH-Livestream. Ein Livestream lässt sich nicht aus einer gespeicherten Kopie abspielen: Fügen Sie stattdessen seine Web-Adresse hinzu (die Adresse der .mpd-Datei)."
+
+msgid "Also in"
+msgstr "Auch in"
+
+msgid "DVB-I service list"
+msgstr "DVB-I-Senderliste"
+
+msgid "From"
+msgstr "Herkunft"
+
+msgid "Guide from"
+msgstr "EPG aus"
+
+msgid "Guide key"
+msgstr "EPG-Schlüssel"
+
+msgid "List address"
+msgstr "Adresse der Liste"
+
+msgid "M3U file"
+msgstr "M3U-Datei"
+
+msgid "M3U playlist"
+msgstr "M3U-Playlist"
+
+msgid "No guide source has programmes for this channel."
+msgstr "Keine EPG-Quelle hat Sendungen für diesen Sender."
+
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Diesem Sender ist kein XMLTV-Programmführer-Sender zugeordnet (Einstellungen ▸ EPG ▸ IPTV-Sender zuordnen)."
+
+msgid "Origin"
+msgstr "Herkunft"
+
+msgid "Programme guide sources"
+msgstr "EPG-Quellen"
+
+msgid "Programme now from"
+msgstr "Laufende Sendung aus"
+
+msgid "Tvheadend guide"
+msgstr "Tvheadend-Programmführer"
+
+msgid "Until"
+msgstr "Bis"
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "chosen by hand"
+msgstr "von Hand gewählt"
+
+msgid "custom order"
+msgstr "eigene Reihenfolge"
+
+msgid "from the Tvheadend stream"
+msgstr "aus dem Tvheadend-Stream"
+
+msgid "from the stream"
+msgstr "aus dem Stream"
+
+msgid "guide channel {id}"
+msgstr "Programmführer-Sender {id}"
+
+msgid "matched automatically"
+msgstr "automatisch zugeordnet"
+
+msgid "no guide data"
+msgstr "keine EPG-Daten"
+
+msgid "not an imported list"
+msgstr "keine importierte Liste"
+
+msgid "DVB-I list"
+msgstr "DVB-I-Liste"
