@@ -161,6 +161,9 @@ DEFAULTS = {
     # per channel (Channel.key -> choice) what the quality menu chose
     "stream_quality": "auto",
     "stream_qualities": {},
+    # sound quality of internet radio with several streams (RadioDNS bearers,
+    # HLS): "auto" (the station's own address), "low", "mid" or "high"
+    "radio_quality": "auto",
     # the WebVTT subtitles of HLS channels into that buffer too (stage H)
     "subtitles_in_buffer": True,
     "subtitles_in_buffer_set": False,     # chosen since it became the default (0.23)

@@ -6138,10 +6138,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Това е MPEG-DASH поток на живо, записан във файл. Поток на живо не може да се възпроизвежда от записано копие: добавете вместо това уеб адреса му (адреса на файла .mpd)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Качество на картината"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Не се предлага от този канал"
 
@@ -6168,12 +6164,12 @@ msgid "Medium (up to 540p)"
 msgstr "Средно (до 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (до 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Високо (до 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (най-доброто налично)"
+msgid "Very high (the best there is)"
+msgstr "Много високо (най-доброто налично)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6182,3 +6178,36 @@ msgstr "Качество на картината на интернет пото�
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS и DASH каналите възпроизвеждат най-добрата картина до този размер (ако нито една не пасва – най-малката). Качество, избрано за канал в контролната лента, има предимство."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Качество на потока"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Автоматично (собственият поток на станцията)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Ниско (до 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Средно (до 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Високо (най-доброто налично)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Качество на звука: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Качество на звука на интернет радио"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "Станции с няколко потока (чрез RadioDNS или HLS) възпроизвеждат най-добрия звук до тази побитова скорост. Качество, избрано за станция в контролната лента, има предимство."

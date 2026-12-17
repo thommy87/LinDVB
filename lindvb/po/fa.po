@@ -6181,10 +6181,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "این یک پخش زندهٔ MPEG-DASH است که در یک پرونده ذخیره شده است. پخش زنده از نسخهٔ ذخیره‌شده قابل پخش نیست: به‌جای آن نشانی وب آن (نشانی پروندهٔ ‎.mpd) را اضافه کنید."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "کیفیت تصویر"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "این کانال ارائه نمی‌دهد"
 
@@ -6211,12 +6207,12 @@ msgid "Medium (up to 540p)"
 msgstr "متوسط (تا 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (تا 1080p)"
+msgid "High (up to 1080p)"
+msgstr "بالا (تا 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (بهترین موجود)"
+msgid "Very high (the best there is)"
+msgstr "خیلی بالا (بهترین موجود)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6225,3 +6221,36 @@ msgstr "کیفیت تصویر جریان‌های اینترنتی"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "کانال‌های HLS و DASH بهترین تصویر تا این اندازه را پخش می‌کنند (اگر هیچ‌کدام جا نشود، کوچک‌ترین). کیفیتی که در نوار کنترل برای یک کانال انتخاب شود اولویت دارد."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "کیفیت جریان"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "خودکار (جریان خود ایستگاه)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "پایین (تا 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "متوسط (تا 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "بالا (بهترین موجود)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "کیفیت صدا: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "کیفیت صدای رادیوی اینترنتی"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "ایستگاه‌هایی که چند جریان دارند (از راه RadioDNS یا HLS) بهترین صدا را تا این نرخ بیت پخش می‌کنند. کیفیتی که در نوار کنترل برای یک ایستگاه انتخاب شود اولویت دارد."

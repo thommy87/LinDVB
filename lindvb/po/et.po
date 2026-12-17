@@ -6138,10 +6138,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "See on faili salvestatud MPEG-DASH otsevoog. Otsevoogu ei saa salvestatud koopiast esitada: lisage selle asemel selle veebiaadress (.mpd-faili aadress)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Pildikvaliteet"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "See kanal ei paku"
 
@@ -6168,12 +6164,12 @@ msgid "Medium (up to 540p)"
 msgstr "Keskmine (kuni 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (kuni 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Kõrge (kuni 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (parim saadaolev)"
+msgid "Very high (the best there is)"
+msgstr "Väga kõrge (parim saadaolev)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6182,3 +6178,36 @@ msgstr "Internetivoogude pildikvaliteet"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS- ja DASH-kanalid esitavad parima pildi kuni selle suuruseni (kui ükski ei sobi, siis väikseima). Juhtribal kanalile valitud kvaliteet on ülimuslik."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Voo kvaliteet"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Automaatne (jaama oma voog)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Madal (kuni 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Keskmine (kuni 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Kõrge (parim saadaolev)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Helikvaliteet: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Internetiraadio helikvaliteet"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "Mitut voogu pakkuvad jaamad (RadioDNS-i või HLS-i kaudu) esitavad parima heli kuni selle bitikiiruseni. Juhtribal jaamale valitud kvaliteet on ülimuslik."

@@ -6138,10 +6138,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Dan huwa stream MPEG-DASH dirett issejvjat f'fajl. Stream dirett ma jistax jindaqq minn kopja ssejvjata: minflok żid l-indirizz tal-web tiegħu (l-indirizz tal-fajl .mpd)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Kwalità tal-istampa"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Mhux offrut minn dan l-istazzjon"
 
@@ -6168,12 +6164,12 @@ msgid "Medium (up to 540p)"
 msgstr "Medja (sa 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (sa 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Għolja (sa 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (l-aħjar li hemm)"
+msgid "Very high (the best there is)"
+msgstr "Għolja ħafna (l-aħjar li hemm)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6182,3 +6178,36 @@ msgstr "Kwalità tal-istampa tal-istreams tal-internet"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "L-istazzjonijiet HLS u DASH jilagħbu l-aħjar stampa sa dan id-daqs (jekk l-ebda waħda ma toqgħod, l-iżgħar). Kwalità magħżula għal stazzjon fil-bar tal-kontroll għandha prijorità."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Kwalità tal-istream"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Awtomatika (l-istream tal-istazzjon innifsu)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Baxxa (sa 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Medja (sa 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Għolja (l-aħjar li hemm)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Kwalità tal-ħoss: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Kwalità tal-ħoss tar-radju tal-internet"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "L-istazzjonijiet b'diversi streams (permezz ta' RadioDNS jew HLS) idoqqu l-aħjar ħoss sa din ir-rata ta' bits. Kwalità magħżula għal stazzjon fil-bar tal-kontroll għandha prijorità."

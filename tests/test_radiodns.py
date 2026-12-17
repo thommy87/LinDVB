@@ -361,3 +361,54 @@ def test_tool_add_and_check(tmp_path, monkeypatch):
 def urllib_host(url):
     import urllib.parse
     return urllib.parse.urlsplit(url).hostname
+
+
+BEARERS = b"""<?xml version="1.0" encoding="UTF-8"?>
+<serviceInformation xmlns="http://www.worlddab.org/schemas/spi/31">
+  <services>
+    <service>
+      <longName>Bayern 3</longName>
+      <bearer id="https://dispatcher.rndfnk.com/br/br3/live/mp3/low" mimeValue="audio/mpeg" bitrate="56" cost="30"/>
+      <bearer id="https://dispatcher.rndfnk.com/br/br3/live/mp3/mid" mimeValue="audio/mpeg" bitrate="128" cost="20"/>
+      <bearer id="https://dispatcher.rndfnk.com/br/br3/live/aac/mid" mimeValue="audio/aac" bitrate="128" cost="10"/>
+      <bearer id="https://dispatcher.rndfnk.com/br/br3/live/aac/high" mimeValue="audio/aac" bitrate="256" cost="40"/>
+      <bearer id="https://br.example/br3/master.m3u8" mimeValue="application/vnd.apple.mpegurl" bitrate="320"/>
+      <bearer id="dab:de0.10a5.d313.0" bitrate="96"/>
+      <radiodns fqdn="debr.radiodns.ard.de" serviceIdentifier="ebu357debr"/>
+    </service>
+  </services>
+</serviceInformation>
+"""
+
+
+def test_bearer_bitrates_become_the_sound_quality_choice():
+    """The internet streams of a station's bearers (bitrate, codec, cost):
+    one per bitrate, of two the one with the lower cost; HLS and DAB left
+    out. The profile is a ceiling, the choice of the station wins."""
+    from lindvb import streamquality as sq
+    (svc,) = radiodns.parse_si(BEARERS, "spi.example:443")
+    assert len(svc.streams) == 5            # http(s) bearers only
+    cache = {"si": {"spi.example:443": {"services": [vars(svc)]}}}
+    streams = sq.radio_streams(radiodns.station_streams(svc.ident, cache))
+    assert [(v["bandwidth"], v["url"].rsplit("/", 2)[-2:]) for v in streams] == [
+        (56000, ["mp3", "low"]), (128000, ["aac", "mid"]), (256000, ["aac", "high"])]
+    assert [sq.label(v) for v in streams] == ["56 kbit/s MP3", "128 kbit/s AAC", "256 kbit/s AAC"]
+    own = "https://dispatcher.rndfnk.com/br/br3/live/mp3/mid"
+    chan = type("C", (), {"radio": True, "spi_id": svc.ident, "url": own, "key": "url:" + own})()
+    pick = {}
+    for profile in ("auto", "low", "mid", "high"):
+        settings = {"radio_quality": profile}
+        pick[profile] = sq.radio_url(own, streams, sq.choice_for(settings, chan.key, radio=True))
+    assert pick == {"auto": own, "low": streams[0]["url"], "mid": streams[1]["url"],
+                    "high": streams[2]["url"]}
+    settings = {"radio_quality": "high", "stream_qualities": {chan.key: "b56000"}}
+    assert sq.radio_url(own, streams, sq.choice_for(settings, chan.key, radio=True)) == \
+        streams[0]["url"]
+    # no bitrate known, a single stream, or an HLS station: its own address
+    assert sq.radio_url(own, streams[:1], "b56000") == own
+    assert radiodns.station_streams("other/x/y", cache) == []
+
+
+def test_old_cache_without_streams_still_loads():
+    s = radiodns.Service("h:80", "f", "s", ["N"], ["https://x/y"], "")
+    assert s.streams == [] and radiodns.Service(**vars(s)).streams == []

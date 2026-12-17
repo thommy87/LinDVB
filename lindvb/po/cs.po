@@ -6138,10 +6138,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Toto je živý stream MPEG-DASH uložený do souboru. Živý stream nelze přehrát z uložené kopie: přidejte místo toho jeho webovou adresu (adresu souboru .mpd)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Kvalita obrazu"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Tento kanál nenabízí"
 
@@ -6168,12 +6164,12 @@ msgid "Medium (up to 540p)"
 msgstr "Střední (do 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (do 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Vysoká (do 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (nejlepší dostupná)"
+msgid "Very high (the best there is)"
+msgstr "Velmi vysoká (nejlepší dostupná)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6182,3 +6178,36 @@ msgstr "Kvalita obrazu internetových streamů"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "Kanály HLS a DASH přehrávají nejlepší obraz až do této velikosti (když žádný nevyhovuje, nejmenší). Kvalita zvolená pro kanál v ovládací liště má přednost."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Kvalita streamu"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Automatická (vlastní stream stanice)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Nízká (do 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Střední (do 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Vysoká (nejlepší dostupná)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Kvalita zvuku: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Kvalita zvuku internetového rádia"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "Stanice nabízející více streamů (přes RadioDNS nebo HLS) přehrávají nejlepší zvuk až do tohoto datového toku. Kvalita zvolená pro stanici v ovládací liště má přednost."

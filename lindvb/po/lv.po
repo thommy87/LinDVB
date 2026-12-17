@@ -6138,10 +6138,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Šī ir failā saglabāta tiešraides MPEG-DASH straume. Tiešraides straumi nevar atskaņot no saglabātas kopijas: tā vietā pievienojiet tās tīmekļa adresi (.mpd faila adresi)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Attēla kvalitāte"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Šis kanāls nepiedāvā"
 
@@ -6168,12 +6164,12 @@ msgid "Medium (up to 540p)"
 msgstr "Vidēja (līdz 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (līdz 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Augsta (līdz 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (labākā pieejamā)"
+msgid "Very high (the best there is)"
+msgstr "Ļoti augsta (labākā pieejamā)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6182,3 +6178,36 @@ msgstr "Interneta straumju attēla kvalitāte"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS un DASH kanāli rāda labāko attēlu līdz šim izmēram (ja neviens neder – mazāko). Vadības joslā kanālam izvēlētā kvalitāte ir noteicošā."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Straumes kvalitāte"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Automātiska (stacijas pašas straume)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Zema (līdz 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Vidēja (līdz 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Augsta (labākā pieejamā)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Skaņas kvalitāte: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Interneta radio skaņas kvalitāte"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "Stacijas ar vairākām straumēm (caur RadioDNS vai HLS) atskaņo labāko skaņu līdz šim bitu ātrumam. Vadības joslā stacijai izvēlētā kvalitāte ir noteicošā."

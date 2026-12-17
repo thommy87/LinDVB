@@ -69,6 +69,9 @@ class Service:
     names: list = field(default_factory=list)
     bearers: list = field(default_factory=list)
     logo: str = ""
+    # the internet streams among the bearers: {"id", "bitrate" (kbit/s),
+    # "mime", "cost"} (the sound quality menu, lindvb.streamquality)
+    streams: list = field(default_factory=list)
 
     @property
     def ident(self):
@@ -274,13 +277,51 @@ def parse_si(data, host):
         names = [(c.text or "").strip() for c in svc
                  if _local(c.tag) in ("longName", "mediumName", "shortName") and (c.text or "").strip()]
         bearers = [b.get("id", "") for b in svc if _local(b.tag) == "bearer" and b.get("id")]
+        streams = [{"id": b.get("id"), "bitrate": _int(b.get("bitrate")),
+                    "mime": b.get("mimeValue", ""), "cost": _int(b.get("cost"))}
+                   for b in svc if _local(b.tag) == "bearer"
+                   and b.get("id", "").lower().startswith(("http://", "https://"))]
         # a <multimedia> without type is a logo too (ANTENNE BAYERN gives none)
         logos = [m for m in svc.iter() if _local(m.tag) == "multimedia" and m.get("url")
                  and (m.get("type") or "logo").startswith("logo")
                  and (m.get("mimeValue") or "image/").startswith("image/")]
         out.append(Service(host, rdns.get("fqdn"), rdns.get("serviceIdentifier"),
-                           list(dict.fromkeys(names)), bearers, pick_logo(logos)))
+                           list(dict.fromkeys(names)), bearers, pick_logo(logos), streams))
     return out
+
+
+def _int(v):
+    try:
+        return int(float(v or 0))
+    except ValueError:
+        return 0
+
+
+_memo = {"mtime": None, "data": {}}
+
+
+def _cached():
+    """The cache file, read again only when it changed."""
+    try:
+        mtime = CACHE.stat().st_mtime
+    except OSError:
+        return {}
+    if _memo["mtime"] != mtime:
+        _memo["mtime"], _memo["data"] = mtime, load_cache()
+    return _memo["data"]
+
+
+def station_streams(ident, cache=None):
+    """The internet streams (Service.streams) of the station *ident*
+    (channel.spi_id) in the cache of the service lists; [] when unknown."""
+    if not ident:
+        return []
+    cache = _cached() if cache is None else cache
+    host = ident.split("/", 1)[0]
+    for svc in cache.get("si", {}).get(host, {}).get("services", []):
+        if f"{svc.get('host')}/{svc.get('fqdn')}/{svc.get('sid')}" == ident:
+            return list(svc.get("streams") or [])
+    return []
 
 
 def _size(m):

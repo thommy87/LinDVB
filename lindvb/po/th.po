@@ -6502,10 +6502,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "นี่คือสตรีมสด MPEG-DASH ที่บันทึกไว้ในไฟล์ สตรีมสดไม่สามารถเล่นจากสำเนาที่บันทึกไว้ได้ ให้เพิ่มที่อยู่เว็บของสตรีมนั้น (ที่อยู่ของไฟล์ .mpd) แทน"
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "คุณภาพภาพ"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "ช่องนี้ไม่มีให้เลือก"
 
@@ -6532,12 +6528,12 @@ msgid "Medium (up to 540p)"
 msgstr "กลาง (สูงสุด 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (สูงสุด 1080p)"
+msgid "High (up to 1080p)"
+msgstr "สูง (สูงสุด 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (ดีที่สุดที่มี)"
+msgid "Very high (the best there is)"
+msgstr "สูงมาก (ดีที่สุดที่มี)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6546,3 +6542,36 @@ msgstr "คุณภาพภาพของสตรีมอินเทอร
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "ช่อง HLS และ DASH จะเล่นภาพที่ดีที่สุดไม่เกินขนาดนี้ (หากไม่มีภาพใดพอดี จะใช้ภาพเล็กที่สุด) คุณภาพที่เลือกให้ช่องในแถบควบคุมจะมีความสำคัญกว่า"
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "คุณภาพสตรีม"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "อัตโนมัติ (สตรีมของสถานีเอง)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "ต่ำ (สูงสุด 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "กลาง (สูงสุด 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "สูง (ดีที่สุดที่มี)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "คุณภาพเสียง: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "คุณภาพเสียงของวิทยุอินเทอร์เน็ต"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "สถานีที่มีหลายสตรีม (ผ่าน RadioDNS หรือ HLS) จะเล่นเสียงที่ดีที่สุดไม่เกินบิตเรตนี้ คุณภาพที่เลือกให้สถานีในแถบควบคุมจะมีความสำคัญกว่า"

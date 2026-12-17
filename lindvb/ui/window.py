@@ -474,9 +474,10 @@ class MainWindow(Gtk.ApplicationWindow):
         self.sub_menu = Gio.Menu()
         play.append_submenu(_("Audio Track"), self.audio_menu)
         play.append_submenu(_("Subtitles"), self.sub_menu)
-        # HLS/DASH channels: the picture variant (lindvb.streamquality)
+        # HLS/DASH channels: the picture variant; radio stations with several
+        # streams: the bitrate (lindvb.streamquality)
         self.stream_quality_menu = Gio.Menu()
-        play.append_submenu(_("Picture Quality"), self.stream_quality_menu)
+        play.append_submenu(_("Stream Quality"), self.stream_quality_menu)
         rate = Gio.Menu()
         for r in (0.5, 0.75, 1.0, 1.25, 1.5, 2.0):
             rate.append(f"{r:g}×", f"win.rate({r})")
@@ -1846,7 +1847,8 @@ class MainWindow(Gtk.ApplicationWindow):
         self.set_title(f"{c.name} – {APP_NAME}")
         self._show_picture(True)
         self.player.audio_delay_ms = self.settings.get("audio_delays", {}).get(c.key, 0)
-        self.player.stream_quality = streamquality.choice_for(self.settings, c.key)
+        self.player.stream_quality = streamquality.choice_for(self.settings, c.key,
+                                                              radio=bool(c.radio))
         self.player.radio = bool(c.radio)
         self._tuned = c
         self._tried = {_tuning_sig(c)}
@@ -1891,7 +1893,8 @@ class MainWindow(Gtk.ApplicationWindow):
         self.set_title(f"{c.name} – {APP_NAME}")
         self._show_picture(True)
         self.player.audio_delay_ms = self.settings.get("audio_delays", {}).get(c.key, 0)
-        self.player.stream_quality = streamquality.choice_for(self.settings, c.key)
+        self.player.stream_quality = streamquality.choice_for(self.settings, c.key,
+                                                              radio=bool(c.radio))
         self.player.radio = bool(c.radio)
         self._tuned = c
         self._tried = {_tuning_sig(c)}
@@ -2115,7 +2118,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self._update_quality_bar()
         if c.via_url or (c.is_iptv and not c.url):
             if c.url:
-                self.player.play_uri(c.url, live=True)
+                self.player.play_uri(streamquality.play_url(c, self.settings), live=True)
             else:
                 self.player.stop()          # DVB-I: an HbbTV application is the service
             self.hbbtv.channel_changed(c, None)
@@ -2175,7 +2178,7 @@ class MainWindow(Gtk.ApplicationWindow):
             self._release_capture()
             self.quality.reset("iptv")
             self._update_quality_bar()
-            self.player.play_uri(c.url, live=True)
+            self.player.play_uri(streamquality.play_url(c, self.settings), live=True)
             self.hbbtv.channel_changed(c, None)
             self.set_status(_("{name}: playing the stream directly, without timeshift ({reason})")
                             .format(name=c.name, reason=_short(msg)))
@@ -2921,14 +2924,25 @@ class MainWindow(Gtk.ApplicationWindow):
         self._update_osd_tags()
 
     def _stream_variants(self):
-        """The picture variants of the HLS/DASH channel that plays (or of
-        the stream played directly), [] when it offers none to choose."""
+        """The variants the channel that plays offers (HLS/DASH pictures, or
+        the sound of a radio station's streams), [] when it has none to
+        choose from."""
         c = self.current
+        if self._radio_streams_used(c):
+            from .. import radiodns
+            return streamquality.radio_streams(radiodns.station_streams(c.spi_id))
         url = c.url if c is not None and c.url else self.player.uri
         return self.player.variants.get(url) or [] if url else []
 
+    @staticmethod
+    def _radio_streams_used(c):
+        """A radio station whose streams RadioDNS lists (not HLS/DASH, which
+        offer their bitrates inside the stream)."""
+        return bool(c is not None and c.radio and c.spi_id and c.url and not any(
+            x in c.url.lower().split("?")[0] for x in (".m3u8", ".mpd")))
+
     def _rebuild_quality_menu(self):
-        """Picture Quality: the profile of the preferences, automatic, and the
+        """Stream Quality: the profile of the preferences, automatic, and the
         variants the channel offers (best first)."""
         menu = self.stream_quality_menu
         menu.remove_all()
@@ -2940,10 +2954,13 @@ class MainWindow(Gtk.ApplicationWindow):
             self.lookup_action("stream-quality").set_state(GLib.Variant.new_string("-"))
             return
         top = Gio.Menu()
-        top.append(_("Preferences: {profile}").format(
-            profile=streamquality.profile_label(streamquality.profile(self.settings))),
-            "win.stream-quality('')")
-        top.append(_("Automatic (follows the connection)"), "win.stream-quality('auto')")
+        if c.radio:
+            prof = streamquality.radio_profile_label(streamquality.radio_profile(self.settings))
+        else:
+            prof = streamquality.profile_label(streamquality.profile(self.settings))
+        top.append(_("Preferences: {profile}").format(profile=prof), "win.stream-quality('')")
+        top.append(_("Automatic (the station's own stream)") if self._radio_streams_used(c)
+                   else _("Automatic (follows the connection)"), "win.stream-quality('auto')")
         menu.append_section(None, top)
         sec = Gio.Menu()
         for choice, v in streamquality.menu_entries(found):
@@ -2969,10 +2986,11 @@ class MainWindow(Gtk.ApplicationWindow):
             own.pop(c.key, None)
         self.settings.save()
         found = self._stream_variants()
-        v = streamquality.pick(found, streamquality.choice_for(self.settings, c.key))
-        self.flash(_("Picture quality: {q}").format(
-            q=streamquality.label(v) if v is not None else _("automatic")))
-        debuglog.write("Channel", f"{c.name}: picture quality {choice or 'from the preferences'}")
+        now = streamquality.choice_for(self.settings, c.key, radio=bool(c.radio))
+        v = streamquality.pick(found, now) if now != "auto" else None
+        what = _("Sound quality: {q}") if c.radio else _("Picture quality: {q}")
+        self.flash(what.format(q=streamquality.label(v) if v is not None else _("automatic")))
+        debuglog.write("Channel", f"{c.name}: stream quality {choice or 'from the preferences'}")
         self.zap(c)
 
     def _update_subtitle_button(self, offered):

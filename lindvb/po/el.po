@@ -6138,10 +6138,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Αυτή είναι μια ζωντανή ροή MPEG-DASH αποθηκευμένη σε αρχείο. Μια ζωντανή ροή δεν μπορεί να αναπαραχθεί από αποθηκευμένο αντίγραφο: προσθέστε αντί γι' αυτό τη διεύθυνση ιστού της (τη διεύθυνση του αρχείου .mpd)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Ποιότητα εικόνας"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Δεν προσφέρεται από αυτό το κανάλι"
 
@@ -6168,12 +6164,12 @@ msgid "Medium (up to 540p)"
 msgstr "Μεσαία (έως 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (έως 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Υψηλή (έως 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (η καλύτερη διαθέσιμη)"
+msgid "Very high (the best there is)"
+msgstr "Πολύ υψηλή (η καλύτερη διαθέσιμη)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6182,3 +6178,36 @@ msgstr "Ποιότητα εικόνας ροών διαδικτύου"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "Τα κανάλια HLS και DASH παίζουν την καλύτερη εικόνα έως αυτό το μέγεθος (αν καμία δεν ταιριάζει, τη μικρότερη). Μια ποιότητα που επιλέχθηκε για ένα κανάλι στη γραμμή ελέγχου έχει προτεραιότητα."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Ποιότητα ροής"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Αυτόματη (η ροή του ίδιου του σταθμού)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Χαμηλή (έως 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Μεσαία (έως 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Υψηλή (η καλύτερη διαθέσιμη)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Ποιότητα ήχου: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Ποιότητα ήχου διαδικτυακού ραδιοφώνου"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "Οι σταθμοί με πολλές ροές (μέσω RadioDNS ή HLS) παίζουν τον καλύτερο ήχο έως αυτόν τον ρυθμό bit. Μια ποιότητα που επιλέχθηκε για έναν σταθμό στη γραμμή ελέγχου έχει προτεραιότητα."

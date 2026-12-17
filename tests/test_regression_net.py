@@ -554,7 +554,7 @@ def test_refused_capture_is_not_played_directly():
         errors.clear()
         cap = types.SimpleNamespace(received=0, source_state=lambda e=event: (e, True, True))
         chan = types.SimpleNamespace(name="Das Erste", buffered=True, url="https://x/a.mpd")
-        win = types.SimpleNamespace(
+        win = types.SimpleNamespace(settings={},
             capture=cap, _tuned=chan, _direct_fallback=False, stopped=None,
             _release_capture=lambda: None, quality=types.SimpleNamespace(reset=lambda k: None),
             _update_quality_bar=lambda: None,
