@@ -701,7 +701,7 @@ def test_silent_stream_gives_a_message(monkeypatch):
     import socket
     _gst("urisourcebin", "parsebin", "appsink")
     monkeypatch.setattr(ipstream, "FIRST_DATA_TIMEOUT", 1)
-    monkeypatch.setattr(ipstream, "hls_handover", lambda url: (None, ""))
+    monkeypatch.setattr(ipstream, "hls_handover", lambda url, **_kw: (None, ""))
     sock = socket.socket()
     sock.bind(("127.0.0.1", 0))
     sock.listen(4)
