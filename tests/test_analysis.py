@@ -488,3 +488,88 @@ def test_caption_lines():
         "   XDS programme data: 24 B"]
     assert caption_lines({"seen": True, "buffers": 30, "608": {}, "708": {}})[1:] == [
         "   only padding, no captions"]
+
+
+# ---------------------------------------------------------------- where the channel and its guide come from
+
+def test_playlist_rows_name_the_imported_list_without_its_password():
+    from lindvb.analysis import playlist_rows
+    loc = "http://iptv.example:8080/get.php?username=me&password=secret&type=m3u_plus"
+    settings = {"iptv_sources": [
+        {"kind": "url", "location": "https://lists.example/de.m3u?token=abc", "root": "Free TV"},
+        {"kind": "xtream", "location": loc, "root": "My provider"}]}
+    ch = Channel(name="arte", delsys="iptv", url="http://x/1.ts", root="My provider",
+                 category="Documentary", also_in=["Free TV"])
+    rows = dict(playlist_rows(ch, settings))
+    assert rows["IPTV list"] == "My provider (Xtream Codes)"
+    assert rows["List address"] == "iptv.example:8080 (me)"
+    assert rows["Also in"] == "Free TV" and rows["Group"] == "Documentary"
+    ch.root = "Free TV"
+    rows = dict(playlist_rows(ch, settings))
+    assert rows["IPTV list"] == "Free TV (M3U playlist)"
+    assert rows["List address"] == "https://lists.example/de.m3u?token=***"
+    ch.root = "Opened by hand"
+    assert dict(playlist_rows(ch, settings))["IPTV list"] == "Opened by hand · not an imported list"
+    dvb = Channel(name="Das Erste HD", root="Astra 19.2°E", category="ARD")
+    assert playlist_rows(dvb, {}) == [("Channel list", "Astra 19.2°E"), ("Provider", "ARD")]
+    dvbi = Channel(name="ZDF", delsys="iptv", url="http://x/zdf.mpd", dvbi_id="tag:zdf")
+    rows = dict(playlist_rows(dvbi, {"dvbi_list_name": "Germany",
+                                     "dvbi_list_url": "https://dvbi.example/de.xml"}))
+    assert rows == {"DVB-I list": "Germany",
+                    "List address": "https://dvbi.example/de.xml"}
+
+
+def test_safe_url_hides_passwords():
+    from lindvb.analysis import safe_url
+    assert safe_url("http://u:pw@h.example/get.php?username=a&password=b&type=ts") == \
+        "http://u:***@h.example/get.php?username=a&password=***&type=ts"
+    assert safe_url("https://h.example/epg.xml.gz") == "https://h.example/epg.xml.gz"
+    assert safe_url("") == ""
+
+
+def test_epg_origin_names_the_source_of_the_programme_on_air():
+    import time
+
+    from lindvb.analysis import epg_origin
+    from lindvb.epg import EPGStore, Event
+    now = int(time.time())
+    ch = Channel(name="arte", delsys="iptv", url="http://x/arte.ts", xmltv_id="arte.de")
+    store = EPGStore(persist=False)
+    store.linker = lambda: {ch.epg_key: ch.epg_links}
+    store.add_many("xmltv:arte.de", [Event(now - 600, 3600, "Doku"),
+                                     Event(now + 3000, 3600, "Film")], source="xmltv")
+    settings = {"xmltv_sources": [{"kind": "url", "location": "https://epg.example/de.xml.gz",
+                                   "name": "de (epg.example)"},
+                                  {"kind": "url", "location": "https://other.example/x.xml"}]}
+    by_source = {"https://epg.example/de.xml.gz": {"arte.de": ["arte"]},
+                 "https://other.example/x.xml": {"zdf.de": ["ZDF"]}}
+    o = epg_origin(ch, store, settings, by_source)
+    assert o["now"] == "xmltv" and o["sources"] == [("xmltv", 2)]
+    rows = dict(o["rows"])
+    assert rows["Programme now from"] == "XMLTV (internet)" and rows["Priority"] == "automatic"
+    [row] = o["table"]["rows"]
+    assert row[0] == "XMLTV (internet)" and row[1] == "2"
+    assert "guide channel arte.de" in row[3] and "matched automatically" in row[3]
+    assert "de (epg.example) (https://epg.example/de.xml.gz)" in row[3]
+    assert "other.example" not in row[3]
+    # an internet channel without a matched guide says so
+    o = epg_origin(Channel(name="x", delsys="iptv", url="http://x/y.ts"), store, {}, {})
+    assert o["now"] is None and o["table"] is None
+    assert any("No XMLTV guide channel" in line for line in o["lines"])
+    # a DVB channel expects the broadcast EIT
+    dvb = Channel(name="Das Erste HD", sid=28106, tsid=1019, onid=1)
+    o = epg_origin(dvb, store, {}, {})
+    assert o["table"]["rows"] == [["Broadcast (EIT)", "0", "–", "ONID 1 · TSID 1019 · SID 28106"]]
+
+
+def test_report_names_the_playlist_and_the_guide_sources():
+    ch = Channel(name="arte", delsys="iptv", url="https://example.org/live/playlist.m3u8",
+                 root="Free TV")
+    state = {"kind": "iptv", "status": "background", "on_screen": False, "iptv": {},
+             "signal": {"quality": 1.0}}
+    s = _report_session("iptv", state, ch)
+    s.app.settings = {"iptv_sources": [{"kind": "file", "location": "/home/me/free.m3u",
+                                        "root": "Free TV"}]}
+    text = s.report_text()
+    assert "IPTV list: Free TV (M3U file)" in text and "List address: /home/me/free.m3u" in text
+    assert "\nProgramme guide sources\n" in text and "No XMLTV guide channel" in text

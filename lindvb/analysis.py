@@ -25,6 +25,7 @@ small or the picture breaks up.
 import json
 import math
 import os
+import re
 import threading
 import time
 from collections import deque
@@ -1394,6 +1395,183 @@ def _interactive_section(session, st):
     return _section(_("Interactive"), rows, table)
 
 
+# -- where the channel and its guide come from ------------------------------------
+
+SECRET_PARAMS = {"password", "pass", "pwd", "token", "key", "apikey", "api_key", "auth"}
+EPG_SHORT = {"eit": "EIT", "provider": "MHW / Freesat", "dvbi": "DVB-I", "xmltv": "XMLTV",
+             "spi": "RadioDNS", "api": "API", "plugin": "Plugin"}
+_XMLTV_CHANNELS = {"stamp": None, "data": {}}
+
+
+def safe_url(url):
+    """*url* without a password: neither in the user part nor in the query
+    (an Xtream list "get.php?username=…&password=…"). The report is shared."""
+    if not url or "://" not in url:
+        return url or ""
+    url = re.sub(r"^([a-zA-Z][\w+.-]*://[^/@:]*):[^/@]*@", r"\1:***@", url)
+    return re.sub(r"(?i)([?&](?:" + "|".join(SECRET_PARAMS) + r")=)[^&#]*", r"\1***", url)
+
+
+def _xmltv_channels():
+    """The guide channels of each XMLTV source (lindvb.xmltvsources), read
+    again only when the cache file changed."""
+    from . import xmltvsources
+    try:
+        st = xmltvsources.CHANNELS_CACHE.stat()
+    except OSError:
+        return {}
+    stamp = (st.st_mtime_ns, st.st_size)
+    if _XMLTV_CHANNELS["stamp"] != stamp:
+        _XMLTV_CHANNELS.update(stamp=stamp, data=xmltvsources.load_channels())
+    return _XMLTV_CHANNELS["data"]
+
+
+def playlist_rows(channel, settings=None):
+    """Where the channel comes from, as (label, value) rows: the imported
+    IPTV list (M3U, Xtream, Tvheadend) or DVB-I list with its address, else
+    the channel list group (satellite, cable network) of a scanned channel."""
+    from . import iptvsources
+    settings = settings or {}
+    c = channel
+    rows = []
+    if c.dvbi_id:
+        from . import dvbi
+        block = dvbi.own_list(settings, c.dvbi_block) if c.dvbi_block else None
+        if block is not None:
+            name, url = block.get("label") or block.get("name"), block.get("url")
+        else:
+            name = settings.get("dvbi_list_label") or settings.get("dvbi_list_name") or \
+                settings.get("dvbi_list_auto_label") or c.root
+            url = settings.get("dvbi_list_url")
+        rows.append((_("DVB-I list"), name or _("DVB-I service list")))
+        rows.append((_("List address"), safe_url(url or "") or "–"))
+    elif c.is_iptv:
+        src = next((s for s in settings.get("iptv_sources") or []
+                    if s.get("root") and s.get("root") == c.root), None)
+        if src is not None:
+            kind = {"xtream": "Xtream Codes", "tvheadend": "Tvheadend", "file": _("M3U file"),
+                    "url": _("M3U playlist")}.get(src.get("kind"), src.get("kind") or "")
+            rows.append((_("IPTV list"), f"{c.root} ({kind})" if kind else c.root))
+            loc = iptvsources.display_location(src) if src.get("kind") in ("xtream", "tvheadend") \
+                else safe_url(src.get("location", ""))
+            rows.append((_("List address"), loc or "–"))
+        else:
+            rows.append((_("IPTV list"), (c.root + " · " if c.root else "") +
+                         _("not an imported list")))
+        if c.also_in:
+            rows.append((_("Also in"), ", ".join(c.also_in)))
+        if c.category:
+            rows.append((_("Group"), c.category))
+    else:
+        rows.append((_("Channel list"), c.root or "–"))
+        if c.category:
+            rows.append((_("Provider"), c.category))
+    return rows
+
+
+def _now_source(buckets, ev, order):
+    """The guide source the programme *ev* (merged) was taken from."""
+    if ev is None or not buckets:
+        return None
+    from .epgmerge import auto_order, now_next_from
+    first, _evs = now_next_from(buckets, time.time())
+    seq = [first] if first and not order else []
+    seq += [s for s in (order or auto_order(buckets, time.time())) if s in buckets]
+    seq += [s for s in buckets if s not in seq]
+    for exact in (True, False):
+        for src in seq:
+            for e in buckets.get(src) or ():
+                if exact and e.start == ev.start and e.title == ev.title:
+                    return src
+                if not exact and e.title == ev.title and e.start < ev.end and e.end > ev.start:
+                    return src
+    return None
+
+
+def _source_detail(src, c, settings, xmltv_by_source):
+    """Where the programmes of *src* come from for the channel *c*."""
+    if src == "eit":
+        if c.tvh_server:
+            return _("from the Tvheadend stream") + f" · {safe_url(c.tvh_server)}"
+        if c.is_iptv:
+            return _("from the stream")
+        return f"ONID {c.onid} · TSID {c.tsid} · SID {c.sid}"
+    if src == "dvbi":
+        return safe_url((c.dvbi_guide or {}).get("schedule", "")) or "–"
+    if src == "xmltv":
+        if not c.xmltv_id:
+            return "–"
+        how = _("chosen by hand") if c.xmltv_manual else _("matched automatically")
+        if c.tvh_server:
+            return _("Tvheadend guide") + f" · {safe_url(c.tvh_server)}"
+        names = [f"{s.get('name') or s.get('location', '')} ({safe_url(s.get('location', ''))})"
+                 for s in settings.get("xmltv_sources") or []
+                 if c.xmltv_id in xmltv_by_source.get(s.get("location", ""), {})]
+        return _("guide channel {id}").format(id=c.xmltv_id) + f" · {how}" + \
+            (" · " + ", ".join(names) if names else "")
+    if src in ("spi", "api"):
+        return c.spi_id or "–"
+    return ""
+
+
+def epg_origin(channel, epg, settings=None, xmltv_by_source=None):
+    """Where the guide of *channel* comes from: {"now": source of the
+    programme on air or None, "sources": [(source, programmes ahead)],
+    "rows": [(label, value)], "table": the sources with their programmes,
+    "lines": [str]}."""
+    from .epgmerge import SOURCE_LABELS
+    settings = settings or {}
+    c = channel
+    xmltv_by_source = xmltv_by_source if xmltv_by_source is not None else _xmltv_channels()
+    key = c.epg_key
+    try:
+        buckets = {s: evs for s, evs in epg.buckets(key).items() if evs} if epg is not None else {}
+        order = epg.order_for(key) if epg is not None else None
+        ev_now, _next = epg.now_next(key) if epg is not None else (None, None)
+    except Exception:                   # noqa: BLE001 - a guide that is still loading
+        buckets, order, ev_now = {}, None, None
+    now_src = _now_source(buckets, ev_now, order)
+    rows = [(_("Programme now from"), _(SOURCE_LABELS[now_src]) if now_src in SOURCE_LABELS
+             else "–"),
+            (_("Priority"), _("custom order") + ": " + ", ".join(EPG_SHORT.get(s, s) for s in order)
+             if order else _("automatic")),
+            (_("Guide key"), key)]
+    expected = list(buckets)
+    if c.xmltv_id and "xmltv" not in expected:
+        expected.append("xmltv")
+    if c.dvbi_id and (c.dvbi_guide or {}).get("schedule") and "dvbi" not in expected:
+        expected.append("dvbi")
+    if c.spi_id and "spi" not in expected:
+        expected.append("spi")
+    if not c.is_iptv and "eit" not in expected:
+        expected.append("eit")
+    now = time.time()
+    table_rows, counts = [], []
+    for src in expected:
+        evs = [e for e in buckets.get(src) or () if e.end > now]
+        counts.append((src, len(evs)))
+        until = time.strftime("%d.%m. %H:%M", time.localtime(max(e.end for e in evs))) \
+            if evs else "–"
+        table_rows.append([_(SOURCE_LABELS[src]) if src in SOURCE_LABELS else src,
+                           str(len(evs)), until, _source_detail(src, c, settings, xmltv_by_source)])
+    lines = []
+    if c.is_iptv and not c.xmltv_id and not c.dvbi_id and not c.spi_id and not c.tvh_server:
+        lines.append(_("No XMLTV guide channel is matched to this channel "
+                       "(Preferences ▸ EPG ▸ Match IPTV Channels)."))
+    if not table_rows:
+        lines.append(_("No guide source has programmes for this channel."))
+    table = {"columns": [_("Source"), _("Programmes"), _("Until"), _("From")],
+             "rows": table_rows} if table_rows else None
+    return {"now": now_src, "sources": counts, "rows": rows, "table": table, "lines": lines}
+
+
+def _origin_section(session):
+    return _section(_("Programme guide sources"), **{
+        k: v for k, v in epg_origin(session.channel, getattr(session.app, "epg", None),
+                                    getattr(session.app, "settings", None)).items()
+        if k in ("rows", "table", "lines")})
+
+
 def _epg_section(session):
     epg = getattr(session.app, "epg", None)
     rows = []
@@ -1446,6 +1624,8 @@ def report_sections(session):
                                    (_("Delivery"), _("Internet") if session.kind == "iptv"
                                     else session.channel.delsys.upper()),
                                    (_("Source"), status),
+                                   *playlist_rows(session.channel,
+                                                  getattr(session.app, "settings", None)),
                                    (_("Window"), _num(session.window_seconds / 60, 0, "min"))])]
     out += _iptv_sections(session, st) if session.kind == "iptv" else _dvb_sections(session, st)
     out.append(_rate_section(session, st))
@@ -1455,6 +1635,7 @@ def report_sections(session):
     out.append(_encryption_section(session, st))
     out.append(_interactive_section(session, st))
     out.append(_epg_section(session))
+    out.append(_origin_section(session))
     out.append(_tables_section(st))
     tp = _transponder_section(st)
     if tp:

@@ -7209,3 +7209,78 @@ msgstr "Bildqualität von Internet-Streams"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS- und DASH-Sender spielen das beste Bild bis zu dieser Größe (passt keines, das kleinste). Eine in der Steuerleiste für einen Sender gewählte Qualität hat Vorrang."
+
+msgid "Also in"
+msgstr "Auch in"
+
+msgid "DVB-I service list"
+msgstr "DVB-I-Senderliste"
+
+msgid "From"
+msgstr "Herkunft"
+
+msgid "Guide from"
+msgstr "EPG aus"
+
+msgid "Guide key"
+msgstr "EPG-Schlüssel"
+
+msgid "List address"
+msgstr "Adresse der Liste"
+
+msgid "M3U file"
+msgstr "M3U-Datei"
+
+msgid "M3U playlist"
+msgstr "M3U-Playlist"
+
+msgid "No guide source has programmes for this channel."
+msgstr "Keine EPG-Quelle hat Sendungen für diesen Sender."
+
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Diesem Sender ist kein XMLTV-Programmführer-Sender zugeordnet (Einstellungen ▸ EPG ▸ IPTV-Sender zuordnen)."
+
+msgid "Origin"
+msgstr "Herkunft"
+
+msgid "Programme guide sources"
+msgstr "EPG-Quellen"
+
+msgid "Programme now from"
+msgstr "Laufende Sendung aus"
+
+msgid "Tvheadend guide"
+msgstr "Tvheadend-Programmführer"
+
+msgid "Until"
+msgstr "Bis"
+
+msgid "automatic"
+msgstr "automatisch"
+
+msgid "chosen by hand"
+msgstr "von Hand gewählt"
+
+msgid "custom order"
+msgstr "eigene Reihenfolge"
+
+msgid "from the Tvheadend stream"
+msgstr "aus dem Tvheadend-Stream"
+
+msgid "from the stream"
+msgstr "aus dem Stream"
+
+msgid "guide channel {id}"
+msgstr "Programmführer-Sender {id}"
+
+msgid "matched automatically"
+msgstr "automatisch zugeordnet"
+
+msgid "no guide data"
+msgstr "keine EPG-Daten"
+
+msgid "not an imported list"
+msgstr "keine importierte Liste"
+
+msgid "DVB-I list"
+msgstr "DVB-I-Liste"
