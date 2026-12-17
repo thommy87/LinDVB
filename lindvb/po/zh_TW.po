@@ -4563,17 +4563,8 @@ msgstr "網路頻道的時光平移"
 msgid "Internet TV and radio channels go through the timeshift buffer like a tuner's: pause, jump back and keep the buffer as a recording. Radio stations keep their song titles."
 msgstr "網路電視和廣播頻道像調諧器頻道一樣經過時光平移緩衝區：可暫停、倒轉並將緩衝區保留為錄影。廣播電台保留歌曲標題。"
 
-msgid "Quality of HLS / DASH streams"
-msgstr "HLS / DASH 串流品質"
-
 msgid "Automatic (follows the connection)"
 msgstr "自動（依連線狀況）"
-
-msgid "Always the best"
-msgstr "永遠最佳"
-
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "連線變慢時，自動模式會切換到較低畫質；緩衝區會保留已收到的內容。「永遠最佳」畫質始終一致，但在連線緩慢時會停下來等待。"
 
 msgid "Reconnect internet streams"
 msgstr "重新連線網路串流"
@@ -6536,3 +6527,49 @@ msgstr "搜尋節目表頻道"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "這是儲存到檔案中的 MPEG-DASH 直播串流。直播串流無法從儲存的副本播放：請改為新增其網址（.mpd 檔案的位址）。"
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "畫質"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "此頻道不提供"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "偏好設定：{profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "畫質：{q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "自動"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "低（最高 360p）"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "中（最高 540p）"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD（最高 1080p）"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD（可用的最佳畫質）"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "網路串流的畫質"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "HLS 與 DASH 頻道播放不超過此尺寸的最佳畫面（若都不符合，則播放最小的）。在控制列中為頻道選擇的畫質優先。"

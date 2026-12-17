@@ -4563,17 +4563,8 @@ msgstr "网络频道的时移"
 msgid "Internet TV and radio channels go through the timeshift buffer like a tuner's: pause, jump back and keep the buffer as a recording. Radio stations keep their song titles."
 msgstr "网络电视和广播频道像调谐器频道一样经过时移缓冲区：可暂停、回退并将缓冲区保存为录像。广播电台保留歌曲标题。"
 
-msgid "Quality of HLS / DASH streams"
-msgstr "HLS / DASH 流的质量"
-
 msgid "Automatic (follows the connection)"
 msgstr "自动（随连接调整）"
-
-msgid "Always the best"
-msgstr "始终最佳"
-
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "连接变慢时，自动模式会切换到较低画质；缓冲区会保留已收到的内容。“始终最佳”画质始终一致，但在连接较慢时会停下来等待。"
 
 msgid "Reconnect internet streams"
 msgstr "重新连接网络流"
@@ -6536,3 +6527,49 @@ msgstr "搜索节目指南频道"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "这是保存到文件中的 MPEG-DASH 直播流。直播流无法从保存的副本播放：请改为添加其网址（.mpd 文件的地址）。"
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "画质"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "此频道不提供"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "首选项：{profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "画质：{q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "自动"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "低（最高 360p）"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "中（最高 540p）"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD（最高 1080p）"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD（可用的最佳画质）"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "网络流的画质"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "HLS 和 DASH 频道播放不超过此尺寸的最佳画面（若都不符合，则播放最小的）。在控制栏中为频道选择的画质优先。"

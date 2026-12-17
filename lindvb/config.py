@@ -154,10 +154,13 @@ DEFAULTS = {
     "timeshift_extra_audio": True,
     "timeshift_extra_subtitles": True,
     "timeshift_extra_teletext": True,
-    # internet TV channels through the timeshift buffer (lindvb.ipstream);
-    # HLS/DASH quality there: "auto" (follows the connection) or "best"
+    # internet TV channels through the timeshift buffer (lindvb.ipstream)
     "iptv_timeshift": True,
-    "iptv_timeshift_quality": "auto",
+    # picture quality of HLS/DASH streams (lindvb.streamquality): the profile
+    # "auto" (follows the connection), "low", "mid", "hd" or "uhd" (the best);
+    # per channel (Channel.key -> choice) what the quality menu chose
+    "stream_quality": "auto",
+    "stream_qualities": {},
     # the WebVTT subtitles of HLS channels into that buffer too (stage H)
     "subtitles_in_buffer": True,
     "subtitles_in_buffer_set": False,     # chosen since it became the default (0.23)
@@ -489,6 +492,11 @@ class Settings(dict):
         if not saved.get("subtitles_in_buffer_set"):
             saved.pop("subtitles_in_buffer", None)
             saved["subtitles_in_buffer_set"] = True
+        # the timeshift buffer's HLS/DASH quality ("auto" or "best") became
+        # the quality profile of all internet streams
+        old_quality = saved.pop("iptv_timeshift_quality", None)
+        if old_quality == "best" and "stream_quality" not in saved:
+            saved["stream_quality"] = "uhd"
         if saved.get("timeshift_mode") in ("ram", "disk"):
             saved["timeshift_store"] = saved["timeshift_mode"]
         # buffer sizes chosen before the profiles (stage G) stay as they were:

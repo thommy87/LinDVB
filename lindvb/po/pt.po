@@ -4228,20 +4228,8 @@ msgid "Internet TV and radio channels go through the timeshift buffer like a tun
 msgstr "Os canais de TV e rádio pela Internet passam pelo buffer de timeshift como um sintonizador: pausar, recuar e guardar o buffer como gravação. As estações de rádio mantêm os títulos das músicas."
 
 #: lindvb/ui/dialogs.py
-msgid "Quality of HLS / DASH streams"
-msgstr "Qualidade dos streams HLS / DASH"
-
-#: lindvb/ui/dialogs.py
 msgid "Automatic (follows the connection)"
 msgstr "Automática (segue a ligação)"
-
-#: lindvb/ui/dialogs.py
-msgid "Always the best"
-msgstr "Sempre a melhor"
-
-#: lindvb/ui/dialogs.py
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "Automática muda para uma qualidade inferior quando a ligação fica lenta; o buffer guarda o que chegou. Sempre a melhor tem sempre o mesmo aspeto, mas para para esperar numa ligação lenta."
 
 #: lindvb/ui/dialogs.py
 msgid "Reconnect internet streams"
@@ -6334,3 +6322,49 @@ msgstr "Procurar canais do guia"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "Esta é uma transmissão MPEG-DASH em direto guardada num ficheiro. Uma transmissão em direto não pode ser reproduzida a partir de uma cópia guardada: adicione antes o seu endereço web (o endereço do ficheiro .mpd)."
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "Qualidade de imagem"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "Não disponível neste canal"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "Preferências: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "Qualidade de imagem: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "automática"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "Baixa (até 360p)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "Média (até 540p)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (até 1080p)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (a melhor disponível)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "Qualidade de imagem das transmissões pela Internet"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "Os canais HLS e DASH reproduzem a melhor imagem até este tamanho (se nenhuma couber, a menor). Uma qualidade escolhida para um canal na barra de controlo tem prioridade."

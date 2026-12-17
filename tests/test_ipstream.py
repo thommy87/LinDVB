@@ -528,7 +528,10 @@ def test_hls_with_separate_audio_keeps_the_sound(tmp_path, wave, audible):
     assert selfcheck.silent(counts) is not audible
 
 
-@pytest.mark.parametrize("quality,size", [("best", (640, 360))])
+@pytest.mark.parametrize("quality,size", [
+    ("best", (640, 360)), ("uhd", (640, 360)), ("hd", (640, 360)),
+    # a variant chosen for the channel, and a ceiling that nothing fits under
+    ("h180", (320, 180)), ("h100", (320, 180))])
 def test_hls_into_transport_stream(hls, tmp_path, quality, size):
     base, folder = hls
     r, data, errors = _read_all(ipstream.GstReader, base + "/master.m3u8", quality=quality,
@@ -537,7 +540,8 @@ def test_hls_into_transport_stream(hls, tmp_path, quality, size):
     out = tmp_path / "out.ts"
     out.write_bytes(data)
     sizes, err = _decode(out)
-    assert sizes and sizes[-1] == size and not err
+    # held on the variant: no other picture size in between
+    assert sizes == [size] and not err
 
 
 def test_quality_change_inside_the_buffer(hls, tmp_path):
@@ -697,7 +701,7 @@ def test_silent_stream_gives_a_message(monkeypatch):
     import socket
     _gst("urisourcebin", "parsebin", "appsink")
     monkeypatch.setattr(ipstream, "FIRST_DATA_TIMEOUT", 1)
-    monkeypatch.setattr(ipstream, "hls_handover", lambda url: (None, ""))
+    monkeypatch.setattr(ipstream, "hls_handover", lambda url, **_kw: (None, ""))
     sock = socket.socket()
     sock.bind(("127.0.0.1", 0))
     sock.listen(4)
@@ -952,3 +956,35 @@ def test_player_shows_the_title_of_the_place_it_plays(tmp_path):
     assert not p._apply_meta(4)                                     # a stale timer stops
     p._stop_meta()
     assert not p._meta_timer
+
+
+@pytest.mark.parametrize("quality,rep", [("auto", "9"), ("low", "0"), ("h90", "0"), ("hd", "9")])
+def test_dash_quality_holds_the_representation(tmp_path, quality, rep):
+    """DASH: the quality profile (or a variant chosen for the channel) holds
+    dashdemux2 on the video representation it picks: here the 90p one under
+    Low, the "720p" one (a copy of the same segments) under HD and with
+    automatic, which starts high."""
+    import sys
+    sys.path.insert(0, os.path.dirname(__file__))
+    import streamkit
+    _gst("dashdemux2", "urisourcebin", "parsebin", "qtdemux", "h264parse")
+    src = streamkit.DATA / "dash"
+    for f in src.iterdir():
+        (tmp_path / f.name).symlink_to(f)
+        if "stream0" in f.name:
+            (tmp_path / f.name.replace("stream0", "stream9")).symlink_to(f)
+    text = (src / "manifest.mpd").read_text()
+    head, sep, tail = text.partition("</AdaptationSet>")
+    rep0 = head[head.index("<Representation"):]
+    hi = rep0.replace('id="0"', 'id="9"').replace('bandwidth="35400"', 'bandwidth="3000000"') \
+        .replace('width="160" height="90"', 'width="1280" height="720"')
+    (tmp_path / "ladder.mpd").write_text(head + hi + sep + tail)
+    srv = streamkit.Server(tmp_path)
+    try:
+        r, data, errors = _read_all(ipstream.GstReader, srv.url("ladder.mpd"), seconds=8,
+                                    quality=quality, retry=ipstream.Retry(delays=(5,), give_up=30))
+    finally:
+        srv.close()
+    video = {p.split("chunk-stream", 1)[1].split("-")[0] for p in srv.requests
+             if "chunk-stream0" in p or "chunk-stream9" in p}
+    assert data and video == {rep}, (srv.requests, errors)

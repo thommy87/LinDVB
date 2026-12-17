@@ -298,6 +298,14 @@ class PrefsWindow(Gtk.Window):
             alang_labels, self._alang_codes.index(cur) if cur in self._alang_codes else 0),
             _("A channel or file starts with the sound in this language when it has one "
               "(not the original sound of a film or series in another language)."))
+        from .. import streamquality
+        self._sq_profiles = list(streamquality.PROFILE_ORDER)
+        cur = streamquality.profile(s)
+        self._sq_drop = _row(g, _("Picture quality of internet streams"), dropdown(
+            [streamquality.profile_label(p) for p in self._sq_profiles],
+            self._sq_profiles.index(cur)),
+            _("HLS and DASH channels play the best picture up to this size (when none "
+              "fits, the smallest). A quality chosen for a channel in the control bar wins."))
         switch(g, "audio_description_prefer", _("Start with audio description"),
                _("Off: the audio description for blind and visually impaired viewers only "
                  "plays when it is chosen in the audio menu."))
@@ -318,16 +326,6 @@ class PrefsWindow(Gtk.Window):
                  "stations keep their song titles."))
         self._iptv_ts_rows = [self.w["iptv_timeshift"][0].get_parent()]
         self.w["iptv_timeshift"][0].connect("notify::active", lambda *_a: self._on_iptv_timeshift())
-        from ..ipstream import QUALITIES
-        self._ts_qualities = list(QUALITIES)
-        cur = s.get("iptv_timeshift_quality", "auto")
-        self._ts_quality_drop = _row(g, _("Quality of HLS / DASH streams"), dropdown(
-            [_("Automatic (follows the connection)"), _("Always the best")],
-            self._ts_qualities.index(cur) if cur in self._ts_qualities else 0),
-            _("Automatic switches to a lower quality when the connection gets slow; the "
-              "buffer keeps what arrived. Always the best looks the same all the time, "
-              "but stops to wait on a slow connection."))
-        self._iptv_ts_rows.append(self._ts_quality_drop.get_parent())
         switch(g, "subtitles_in_buffer", _("Subtitles of HLS/DASH channels in the buffer"),
                _("The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, "
                  "so the channel keeps its timeshift with subtitles switched on. Off: the "
@@ -1700,7 +1698,7 @@ class PrefsWindow(Gtk.Window):
         s["audio_prefer"] = self._aprefs[self._apref_drop.get_selected()]
         s["audio_language"] = self._alang_codes[self._alang_drop.get_selected()]
         s.update(self._passthrough_values())
-        s["iptv_timeshift_quality"] = self._ts_qualities[self._ts_quality_drop.get_selected()]
+        s["stream_quality"] = self._sq_profiles[self._sq_drop.get_selected()]
         s.update(self._startup_values())
         vis_before = s.get("visualizer", "")
         if self._vis_drop is not None:

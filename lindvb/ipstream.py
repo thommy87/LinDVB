@@ -88,8 +88,6 @@ MUX_RESTART_DELAY_MS = 100
 GATE_TIMEOUT_MS = 3000
 GATE_QUEUE_NS = 10 * 1000 ** 3       # what a waiting stream's queue holds
 
-QUALITIES = ("auto", "best")
-
 # HLS audio renditions (EXT-X-MEDIA TYPE=AUDIO, e.g. ARD's "Klare Sprache")
 # go into the buffer on PIDs from here, worked out from their NAME, so the
 # player can tell them apart by name: a transport stream has no place for it
@@ -280,7 +278,7 @@ def fetch_manifest(url, limit=512 * 1024, timeout=REDIRECT_TIMEOUT):
     return text, final, is_compressed(data, enc)
 
 
-def hls_handover(url, timeout=REDIRECT_TIMEOUT):
+def hls_handover(url, timeout=REDIRECT_TIMEOUT, quality="auto"):
     """``(data: address, why)`` to start the HLS playlist *url* from instead
     of *url*, or ``(None, "")``: when the server sends it compressed (which
     GStreamer's HTTP source cannot read) or hlsdemux2 would leave out some of
@@ -292,7 +290,7 @@ def hls_handover(url, timeout=REDIRECT_TIMEOUT):
         text, final, compressed = fetch_manifest(url, timeout=timeout)
     except (OSError, ValueError):
         return None, ""
-    return handover_master(text, final, compressed)
+    return handover_master(text, final, compressed, quality)
 
 
 def dash_handover(url):
@@ -709,7 +707,10 @@ class GstReader:
         self.on_data = on_data
         self.on_error = on_error
         self.on_status = on_status
-        self.quality = quality if quality in QUALITIES else "auto"
+        from . import streamquality
+        quality = "uhd" if quality == "best" else quality
+        self.quality = quality if streamquality.valid(quality) else "auto"
+        self.variant = None              # the variant held (lindvb.streamquality.pick)
         self.reconnect = reconnect
         self.retry = retry or Retry()
         self.closed = False
@@ -926,10 +927,16 @@ class GstReader:
             return
         if f is None or f.get_name() not in ADAPTIVE_DEMUXERS:
             return
+        from . import streamquality
         settings = dict(ADAPTIVE_DEMUX_SETTINGS)
-        if self.quality == "best":
-            # a fixed (very high) connection speed makes the demuxer take
-            # the best variant and stay there
+        if self.variant is not None:
+            # a quality profile or a variant chosen for the channel: the
+            # demuxer is held on that variant
+            settings.update(streamquality.demuxer_settings(f.get_name(), self.variant,
+                                                           element.find_property))
+        elif self.quality == "uhd":
+            # the variants are unknown: a fixed (very high) connection speed
+            # makes the demuxer take the best variant and stay there
             for prop in ("connection-bitrate", "connection-speed", "start-bitrate"):
                 spec = element.find_property(prop)
                 if spec is not None:
@@ -1552,8 +1559,27 @@ class GstReader:
             return data
 
     def _check_manifest(self, reason):
-        uri, why = dash_handover(self.url) if is_dash(self.url) else hls_handover(self.url)
+        if reason is None and self.quality != "auto" and is_dash(self.url):
+            self._pick_variant()
+        uri, why = dash_handover(self.url) if is_dash(self.url) else \
+            hls_handover(self.url, quality=self.quality)
         self.GLib.idle_add(self._manifest_checked_done, uri, reason, why)
+
+    def _pick_variant(self):
+        """Thread: the variant the quality choice holds (lindvb.streamquality);
+        DASH only: an HLS playlist is handed over with that variant alone."""
+        from . import debuglog, streamquality
+        try:
+            text, _final, _z = fetch_manifest(self.url)
+        except (OSError, ValueError) as e:
+            debuglog.write("Stream", f"{self.host}: quality {self.quality}: no variants ({e})")
+            return
+        found = streamquality.variants(text)
+        self.variant = streamquality.pick(found, self.quality)
+        if self.variant is not None:
+            debuglog.write("Stream", f"{self.host}: quality {self.quality}: holding "
+                                     f"{streamquality.label(self.variant, found)} "
+                                     f"({self.variant['bandwidth']} bit/s) of {len(found)} variants")
 
     def _manifest_checked_done(self, uri, reason, why=""):
         """*reason*: why the pipeline broke (None: checked before the start)."""

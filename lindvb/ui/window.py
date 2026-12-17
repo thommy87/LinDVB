@@ -12,7 +12,7 @@ from pathlib import Path
 from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 
 from .. import (channelcontext, chansort, debuglog, dvbi, iptvsources, listfilter, logothumbs,
-               satip, sourcestate)
+               satip, sourcestate, streamquality)
 from ..descriptors import features, ratings, styles
 from .. import updatecheck
 from ..channels import import_file, is_lindvb_json, parse_lindvb_json, short_text
@@ -326,6 +326,11 @@ class MainWindow(Gtk.ApplicationWindow):
         a = Gio.SimpleAction.new("broadcast-subtitles", None)
         a.connect("activate", lambda _a, _p: self._play_broadcast_subtitles())
         self.add_action(a)
+        # the picture quality of the HLS/DASH channel that plays, per channel
+        a = Gio.SimpleAction.new_stateful("stream-quality", GLib.VariantType.new("s"),
+                                          GLib.Variant.new_string("-"))
+        a.connect("activate", lambda _a, p: self.set_stream_quality(p.get_string()))
+        self.add_action(a)
         a = Gio.SimpleAction.new("rendition", GLib.VariantType.new("s"))
         a.connect("activate", lambda _a, p: self._play_rendition(*p.get_string().split("\t", 1)))
         self.add_action(a)
@@ -469,6 +474,9 @@ class MainWindow(Gtk.ApplicationWindow):
         self.sub_menu = Gio.Menu()
         play.append_submenu(_("Audio Track"), self.audio_menu)
         play.append_submenu(_("Subtitles"), self.sub_menu)
+        # HLS/DASH channels: the picture variant (lindvb.streamquality)
+        self.stream_quality_menu = Gio.Menu()
+        play.append_submenu(_("Picture Quality"), self.stream_quality_menu)
         rate = Gio.Menu()
         for r in (0.5, 0.75, 1.0, 1.25, 1.5, 2.0):
             rate.append(f"{r:g}×", f"win.rate({r})")
@@ -1838,6 +1846,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.set_title(f"{c.name} – {APP_NAME}")
         self._show_picture(True)
         self.player.audio_delay_ms = self.settings.get("audio_delays", {}).get(c.key, 0)
+        self.player.stream_quality = streamquality.choice_for(self.settings, c.key)
         self.player.radio = bool(c.radio)
         self._tuned = c
         self._tried = {_tuning_sig(c)}
@@ -1882,6 +1891,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.set_title(f"{c.name} – {APP_NAME}")
         self._show_picture(True)
         self.player.audio_delay_ms = self.settings.get("audio_delays", {}).get(c.key, 0)
+        self.player.stream_quality = streamquality.choice_for(self.settings, c.key)
         self.player.radio = bool(c.radio)
         self._tuned = c
         self._tried = {_tuning_sig(c)}
@@ -2463,6 +2473,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.player.audio_delay_ms = self.settings.get("audio_delays", {}).get(channel.key, 0)
         self.player.radio = bool(channel.radio)
         self.playlist, self.playlist_pos = [url], 0
+        self.player.stream_quality = streamquality.choice_for(self.settings, channel.key)
         self.player.play_uri(url)
         self.set_title(f"{event.title} – {channel.name} – {APP_NAME}")
         self.set_status(_("Catch-up: {title} ({name}, {time})").format(
@@ -2491,6 +2502,7 @@ class MainWindow(Gtk.ApplicationWindow):
                 return
             self.playlist_pos %= len(self.playlist)
         item = self.playlist[self.playlist_pos]
+        self.player.stream_quality = streamquality.profile(self.settings)
         self.player.play_uri(item)
         self.set_title(f"{Path(item).name} – {APP_NAME}")
         self._update_visualizer()
@@ -2534,6 +2546,7 @@ class MainWindow(Gtk.ApplicationWindow):
                 self.player.audio_delay_ms = 0
                 self.playlist = [url]
                 self.playlist_pos = 0
+                self.player.stream_quality = streamquality.profile(self.settings)
                 self.player.play_uri(url)
                 self.set_title(f"{url} – {APP_NAME}")
             win.close()
@@ -2549,6 +2562,7 @@ class MainWindow(Gtk.ApplicationWindow):
         if "://" in arg:
             self._show_picture(True)
             self.player.radio = False
+            self.player.stream_quality = streamquality.profile(self.settings)
             self.player.play_uri(arg)
         else:
             self.play_files([arg])
@@ -2901,9 +2915,65 @@ class MainWindow(Gtk.ApplicationWindow):
                                                  GLib.Variant.new_string(f"{kind}\t{name}"))
                 sec.append_item(item)
             menu.append_section(None, sec)
+        self._rebuild_quality_menu()
         broadcast = self._add_broadcast_subtitles()
         self._update_subtitle_button(bool(subs or extra_subs or broadcast))
         self._update_osd_tags()
+
+    def _stream_variants(self):
+        """The picture variants of the HLS/DASH channel that plays (or of
+        the stream played directly), [] when it offers none to choose."""
+        c = self.current
+        url = c.url if c is not None and c.url else self.player.uri
+        return self.player.variants.get(url) or [] if url else []
+
+    def _rebuild_quality_menu(self):
+        """Picture Quality: the profile of the preferences, automatic, and the
+        variants the channel offers (best first)."""
+        menu = self.stream_quality_menu
+        menu.remove_all()
+        found = self._stream_variants()
+        c = self.current
+        if c is None or len(streamquality.menu_entries(found)) < 2:
+            # nothing to choose: an entry without an action is greyed out
+            menu.append(_("Not offered by this channel"), "win.stream-quality-none")
+            self.lookup_action("stream-quality").set_state(GLib.Variant.new_string("-"))
+            return
+        top = Gio.Menu()
+        top.append(_("Preferences: {profile}").format(
+            profile=streamquality.profile_label(streamquality.profile(self.settings))),
+            "win.stream-quality('')")
+        top.append(_("Automatic (follows the connection)"), "win.stream-quality('auto')")
+        menu.append_section(None, top)
+        sec = Gio.Menu()
+        for choice, v in streamquality.menu_entries(found):
+            sec.append(streamquality.label(v), f"win.stream-quality('{choice}')")
+        menu.append_section(None, sec)
+        own = (self.settings.get(streamquality.CHANNEL_SETTING) or {}).get(c.key, "")
+        if own not in ("", "auto") and own not in {ch for ch, _v in streamquality.menu_entries(found)}:
+            own = ""            # a variant the channel no longer offers
+        self.lookup_action("stream-quality").set_state(GLib.Variant.new_string(own))
+
+    def set_stream_quality(self, choice):
+        """Remember *choice* for the channel that plays ("" = the profile of
+        the preferences) and open it again with that quality."""
+        c = self.current
+        if c is None or not (choice == "" or streamquality.valid(choice)):
+            return
+        own = self.settings.setdefault(streamquality.CHANNEL_SETTING, {})
+        if own.get(c.key, "") == choice:
+            return
+        if choice:
+            own[c.key] = choice
+        else:
+            own.pop(c.key, None)
+        self.settings.save()
+        found = self._stream_variants()
+        v = streamquality.pick(found, streamquality.choice_for(self.settings, c.key))
+        self.flash(_("Picture quality: {q}").format(
+            q=streamquality.label(v) if v is not None else _("automatic")))
+        debuglog.write("Channel", f"{c.name}: picture quality {choice or 'from the preferences'}")
+        self.zap(c)
 
     def _update_subtitle_button(self, offered):
         """The subtitle button is greyed out while what plays has none."""
@@ -3022,7 +3092,8 @@ class MainWindow(Gtk.ApplicationWindow):
         with their labels and roles (audio description, clear speech)."""
         from ..ipstream import stream_kind
         url = c.url
-        if not url or stream_kind(url) != "adaptive" or url in self.player.renditions:
+        if not url or stream_kind(url) != "adaptive" or (
+                url in self.player.renditions and url in self.player.variants):
             return
 
         def work():
@@ -3034,15 +3105,17 @@ class MainWindow(Gtk.ApplicationWindow):
                     media = parse_hls(text).get("media", [])
                 else:
                     media = parse_dash_audio(text)
+                found = streamquality.variants(text)
             except (OSError, ValueError):
                 return
-            GLib.idle_add(done, media)
+            GLib.idle_add(done, media, found)
 
-        def done(media):
+        def done(media, found):
             from ..streaminfo import dash_audio_log_lines
             for line in dash_audio_log_lines(media):
                 debuglog.write("Stream", f"{c.name}: {line}")
             self.player.renditions[url] = media
+            self.player.variants[url] = found
             self._rebuild_track_menus()
             return False
         threading.Thread(target=work, daemon=True).start()

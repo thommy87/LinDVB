@@ -163,3 +163,14 @@ def test_lean_switches_the_buffer_extras_off_and_keeps_the_own_choice(prefs):
     s["timeshift_extra_audio"] = sw.get_active()            # as on_save's loop does
     prefs._save_ts_profile(s, before)
     assert s["timeshift_extra_audio"] is True and s["timeshift_extra_teletext"] is False
+
+
+def test_picture_quality_profile_on_the_playback_page(prefs):
+    """Preferences ▸ Playback: the picture quality profile of internet
+    streams, Automatic … UHD, showing the saved one."""
+    from lindvb import streamquality
+    drop = prefs._sq_drop
+    assert prefs._sq_profiles == ["auto", "low", "mid", "hd", "uhd"]
+    model = drop.get_model()
+    assert model.get_n_items() == 5
+    assert prefs._sq_profiles[drop.get_selected()] == streamquality.profile(prefs.app.settings)

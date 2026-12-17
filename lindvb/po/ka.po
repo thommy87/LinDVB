@@ -4563,17 +4563,8 @@ msgstr "დროის გადაწევა ინტერნეტ-არ
 msgid "Internet TV and radio channels go through the timeshift buffer like a tuner's: pause, jump back and keep the buffer as a recording. Radio stations keep their song titles."
 msgstr "ინტერნეტ TV და რადიო არხები დროის გადაწევის ბუფერში გადის ისევე, როგორც ტიუნერისა: პაუზა, უკან გადასვლა და ბუფერის ჩანაწერად შენახვა. რადიოსადგურები სიმღერების სათაურებს ინარჩუნებენ."
 
-msgid "Quality of HLS / DASH streams"
-msgstr "HLS / DASH ნაკადების ხარისხი"
-
 msgid "Automatic (follows the connection)"
 msgstr "ავტომატური (კავშირს მიჰყვება)"
-
-msgid "Always the best"
-msgstr "ყოველთვის საუკეთესო"
-
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "ავტომატური გადადის დაბალ ხარისხზე, როცა კავშირი ნელდება; ბუფერი ინარჩუნებს მიღებულს. „ყოველთვის საუკეთესო“ ყოველთვის ერთნაირად გამოიყურება, მაგრამ ნელ კავშირზე ჩერდება და ელოდება."
 
 msgid "Reconnect internet streams"
 msgstr "ინტერნეტ-ნაკადებთან ხელახალი დაკავშირება"
@@ -6536,3 +6527,49 @@ msgstr "გზამკვლევის არხების ძიება"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "ეს არის ფაილში შენახული პირდაპირი MPEG-DASH ნაკადი. პირდაპირი ნაკადი შენახული ასლიდან ვერ დაიკვრება: სანაცვლოდ დაამატეთ მისი ვებმისამართი (.mpd ფაილის მისამართი)."
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "გამოსახულების ხარისხი"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "ეს არხი არ გთავაზობთ"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "პარამეტრები: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "გამოსახულების ხარისხი: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "ავტომატური"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "დაბალი (360p-მდე)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "საშუალო (540p-მდე)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (1080p-მდე)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (საუკეთესო არსებული)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "ინტერნეტ ნაკადების გამოსახულების ხარისხი"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "HLS და DASH არხები უკრავს საუკეთესო გამოსახულებას ამ ზომამდე (თუ არცერთი არ ეტევა, უმცირესს). მართვის ზოლში არხისთვის არჩეულ ხარისხს უპირატესობა აქვს."

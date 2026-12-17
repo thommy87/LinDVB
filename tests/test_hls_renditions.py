@@ -370,3 +370,32 @@ def test_dash_sounds_are_explained_in_the_debug_log():
     assert lines[1].startswith("DASH sound 2: Original language (by language mul;")
     assert lines[2].startswith("DASH sound 3: Clear speech (by segment name;")
     assert "segments=manifest-B-ks-" in lines[2]
+
+
+@pytest.mark.parametrize("engine", ["playbin", "playbin3"])
+@pytest.mark.parametrize("quality,variant", [("h180", "low"), ("uhd", "high")])
+def test_played_directly_with_a_quality(tmp_path, player, engine, quality, variant):
+    """Played directly (without the buffer): the quality chosen for the
+    channel holds the variant; the other one is never fetched, and the
+    variants are known for the quality menu."""
+    import streamkit as sk
+    from test_ipstream import _make_hls
+    _gst("videotestsrc", "x264enc", "avenc_aac", "mpegtsmux", "hlssink", "h264parse")
+    _make_hls(tmp_path, "low", 320, 180)
+    _make_hls(tmp_path, "high", 640, 360)
+    (tmp_path / "master.m3u8").write_text(
+        "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=300000,RESOLUTION=320x180\nlow/index.m3u8\n"
+        "#EXT-X-STREAM-INF:BANDWIDTH=1500000,RESOLUTION=640x360\nhigh/index.m3u8\n")
+    srv = sk.Server(tmp_path)
+    try:
+        player.settings["stream_engine"] = engine
+        player.stream_quality = quality
+        url = srv.url("master.m3u8")
+        player.play_uri(url, live=True)
+        _run(15, lambda: sum("seg" in p for p in srv.requests) >= 3)
+        fetched = {p.split("/")[1] for p in srv.requests if "/seg" in p}
+        assert fetched == {variant}, srv.requests
+        assert [v["height"] for v in player.variants[url]] == [180, 360]
+    finally:
+        player.stop()
+        srv.close()
