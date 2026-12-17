@@ -6,8 +6,8 @@ An HLS or DASH channel offers its picture in several variants (360p,
 connection allows ("auto"). The user can instead
 
 * choose a quality profile for all channels (Preferences ▸ Playback):
-  Low (up to 360p), Medium (up to 540p), HD (up to 1080p) or UHD (the best
-  there is), or
+  Low (up to 360p), Medium (up to 540p), High (up to 1080p) or Very high
+  (the best there is; "hd" and "uhd" in the settings), or
 * choose a variant of the channel that plays (the quality menu of the
   control bar), which LinDVB remembers for that channel and which wins over
   the profile.
@@ -34,6 +34,26 @@ CHANNEL_SETTING = "stream_qualities"    # settings: channel key -> choice
 PROFILE_SETTING = "stream_quality"      # settings: the profile
 
 
+# internet radio: a ceiling on the bitrate (bit/s); None: the best there is
+RADIO_PROFILES = {"low": 64000, "mid": 128000, "high": None}
+RADIO_PROFILE_ORDER = (AUTO, "low", "mid", "high")
+RADIO_PROFILE_SETTING = "radio_quality"
+
+
+def radio_profile(settings):
+    """The sound quality profile of internet radio (RADIO_PROFILE_ORDER)."""
+    p = settings.get(RADIO_PROFILE_SETTING)
+    return p if p in RADIO_PROFILE_ORDER else AUTO
+
+
+def _radio_choice(p):
+    """The choice a radio profile stands for: a bitrate ceiling, the best, or auto."""
+    if p == AUTO:
+        return AUTO
+    rate = RADIO_PROFILES[p]
+    return f"b{rate}" if rate else "uhd"
+
+
 def profile(settings):
     """The quality profile of *settings* (one of PROFILE_ORDER). Settings
     from before the profiles had "auto" or "best" for the timeshift buffer
@@ -44,11 +64,13 @@ def profile(settings):
     return "uhd" if settings.get("iptv_timeshift_quality") == "best" else AUTO
 
 
-def choice_for(settings, key):
+def choice_for(settings, key, radio=False):
     """What plays on the channel with the key *key*: its own choice, else the
-    profile."""
+    profile (for a *radio* station the sound quality profile)."""
     own = (settings.get(CHANNEL_SETTING) or {}).get(key, DEFAULT) if key else DEFAULT
-    return own if valid(own) else profile(settings)
+    if valid(own):
+        return own
+    return _radio_choice(radio_profile(settings)) if radio else profile(settings)
 
 
 def valid(choice):
@@ -207,12 +229,19 @@ def demuxer_settings(factory, variant, spec=None):
     return out
 
 
+def _rate(bps):
+    if bps < 1_000_000:
+        return f"{round(bps / 1000)} kbit/s"
+    return f"{bps / 1_000_000:.1f} Mbit/s"
+
+
 def label(variant, found=()):
     """'720p' for a variant; '720p · 3.2 Mbit/s' where *found* has more than
-    one variant of that height; the bitrate alone without a picture size."""
-    rate = f"{variant['bandwidth'] / 1_000_000:.1f} Mbit/s"
+    one variant of that height; the bitrate alone without a picture size
+    ('128 kbit/s', with the codec of a radio stream: '128 kbit/s AAC')."""
+    rate = _rate(variant["bandwidth"])
     if not variant.get("height"):
-        return rate
+        return f"{rate} {variant['codec']}" if variant.get("codec") else rate
     name = f"{variant['height']}p"
     twins = sum(1 for v in found if v.get("height") == variant["height"])
     return f"{name} · {rate}" if twins > 1 else name
@@ -233,11 +262,70 @@ def menu_entries(found):
     return [(f"b{v['bandwidth']}", v) for v in sorted(found, key=lambda v: -v["bandwidth"])]
 
 
+# -- internet radio with several streams (RadioDNS bearers) --------------------------
+
+_CODECS = {"audio/mpeg": "MP3", "audio/mp3": "MP3", "audio/aac": "AAC", "audio/aacp": "AAC",
+           "audio/mp4": "AAC", "audio/x-aac": "AAC", "audio/ogg": "Ogg", "audio/opus": "Opus",
+           "audio/flac": "FLAC"}
+
+
+def radio_streams(bearers):
+    """The internet streams of a station's RadioDNS bearers (lindvb.radiodns:
+    {"id", "bitrate" in kbit/s, "mime", "cost"}) as variants with their
+    address: [{"height": 0, "bandwidth", "url", "codec"}], lowest bitrate
+    first; of two with the same bitrate the one the station prefers (the
+    lower cost). HLS and DASH bearers are left out: their bitrates are
+    chosen inside the stream."""
+    best = {}
+    for b in bearers or []:
+        url, kbps = b.get("id", ""), b.get("bitrate") or 0
+        if not url.lower().startswith(("http://", "https://")) or not kbps:
+            continue
+        if any(x in url.lower().split("?")[0] for x in (".m3u8", ".mpd")):
+            continue
+        rate = int(kbps) * 1000
+        cost = int(b.get("cost") or 0)
+        if rate not in best or cost < best[rate][0]:
+            best[rate] = (cost, {"height": 0, "width": 0, "bandwidth": rate, "url": url,
+                                 "codec": _CODECS.get((b.get("mime") or "").lower(), "")})
+    return [best[r][1] for r in sorted(best)]
+
+
+def radio_url(url, streams, choice):
+    """The address to play a station at: *url* (the channel's own) with
+    *choice* "auto" or nothing to choose, else the stream *choice* picks."""
+    if choice == AUTO or len(streams) < 2:
+        return url
+    v = pick(streams, choice)
+    return v["url"] if v is not None else url
+
+
+def play_url(channel, settings):
+    """The address to play *channel* at: a radio station with several
+    streams (RadioDNS) at the one its sound quality picks, else its own."""
+    url = getattr(channel, "url", "") or ""
+    ident = getattr(channel, "spi_id", "")
+    if not (getattr(channel, "radio", False) and ident and url) or \
+            any(x in url.lower().split("?")[0] for x in (".m3u8", ".mpd")):
+        return url
+    from . import radiodns
+    streams = radio_streams(radiodns.station_streams(ident))
+    return radio_url(url, streams, choice_for(settings, channel.key, radio=True))
+
+
+def radio_profile_label(p):
+    from .i18n import _
+    return {AUTO: _("Automatic (the station's own stream)"),
+            "low": _("Low (up to 64 kbit/s)"),
+            "mid": _("Medium (up to 128 kbit/s)"),
+            "high": _("High (the best there is)")}.get(p, p)
+
+
 def profile_label(p):
     """The name of the profile *p* as the menus show it."""
     from .i18n import _
     return {AUTO: _("Automatic (follows the connection)"),
             "low": _("Low (up to 360p)"),
             "mid": _("Medium (up to 540p)"),
-            "hd": _("HD (up to 1080p)"),
-            "uhd": _("UHD (the best there is)")}.get(p, p)
+            "hd": _("High (up to 1080p)"),
+            "uhd": _("Very high (the best there is)")}.get(p, p)

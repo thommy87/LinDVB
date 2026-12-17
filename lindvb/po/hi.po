@@ -6289,10 +6289,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "यह किसी फ़ाइल में सहेजी गई लाइव MPEG-DASH स्ट्रीम है। लाइव स्ट्रीम सहेजी गई प्रति से नहीं चल सकती: इसके बजाय उसका वेब पता (.mpd फ़ाइल का पता) जोड़ें।"
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "चित्र गुणवत्ता"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "यह चैनल उपलब्ध नहीं कराता"
 
@@ -6319,12 +6315,12 @@ msgid "Medium (up to 540p)"
 msgstr "मध्यम (540p तक)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (1080p तक)"
+msgid "High (up to 1080p)"
+msgstr "उच्च (1080p तक)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (उपलब्ध सर्वोत्तम)"
+msgid "Very high (the best there is)"
+msgstr "बहुत उच्च (उपलब्ध सर्वोत्तम)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6333,3 +6329,36 @@ msgstr "इंटरनेट स्ट्रीम की चित्र ग�
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS और DASH चैनल इस आकार तक की सर्वोत्तम तस्वीर चलाते हैं (कोई फिट न हो तो सबसे छोटी)। नियंत्रण पट्टी में किसी चैनल के लिए चुनी गई गुणवत्ता को प्राथमिकता मिलती है।"
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "स्ट्रीम गुणवत्ता"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "स्वचालित (स्टेशन की अपनी स्ट्रीम)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "कम (64 kbit/s तक)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "मध्यम (128 kbit/s तक)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "उच्च (उपलब्ध सर्वोत्तम)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "ध्वनि गुणवत्ता: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "इंटरनेट रेडियो की ध्वनि गुणवत्ता"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "कई स्ट्रीम वाले स्टेशन (RadioDNS या HLS के ज़रिए) इस बिटरेट तक की सर्वोत्तम ध्वनि चलाते हैं। नियंत्रण पट्टी में किसी स्टेशन के लिए चुनी गई गुणवत्ता को प्राथमिकता मिलती है।"

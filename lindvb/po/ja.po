@@ -6644,10 +6644,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "これはファイルに保存されたライブ MPEG-DASH ストリームです。ライブストリームは保存したコピーからは再生できません。代わりにその Web アドレス（.mpd ファイルのアドレス）を追加してください。"
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "画質"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "このチャンネルでは選択できません"
 
@@ -6674,12 +6670,12 @@ msgid "Medium (up to 540p)"
 msgstr "中 (540p まで)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (1080p まで)"
+msgid "High (up to 1080p)"
+msgstr "高 (1080p まで)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (利用可能な最高画質)"
+msgid "Very high (the best there is)"
+msgstr "非常に高 (利用可能な最高画質)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6688,3 +6684,36 @@ msgstr "インターネット ストリームの画質"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS と DASH のチャンネルは、このサイズまでで最高の映像を再生します (合うものがない場合は最小のもの)。コントロール バーでチャンネルごとに選んだ画質が優先されます。"
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "ストリーム品質"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "自動 (局独自のストリーム)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "低 (64 kbit/s まで)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "中 (128 kbit/s まで)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "高 (利用可能な最高品質)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "音質: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "インターネット ラジオの音質"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "複数のストリームを持つ局 (RadioDNS または HLS) は、このビットレートまでで最高の音声を再生します。コントロール バーで局ごとに選んだ品質が優先されます。"

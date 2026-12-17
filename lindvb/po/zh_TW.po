@@ -6529,10 +6529,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "這是儲存到檔案中的 MPEG-DASH 直播串流。直播串流無法從儲存的副本播放：請改為新增其網址（.mpd 檔案的位址）。"
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "畫質"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "此頻道不提供"
 
@@ -6559,12 +6555,12 @@ msgid "Medium (up to 540p)"
 msgstr "中（最高 540p）"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD（最高 1080p）"
+msgid "High (up to 1080p)"
+msgstr "高（最高 1080p）"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD（可用的最佳畫質）"
+msgid "Very high (the best there is)"
+msgstr "很高（可用的最佳畫質）"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6573,3 +6569,36 @@ msgstr "網路串流的畫質"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS 與 DASH 頻道播放不超過此尺寸的最佳畫面（若都不符合，則播放最小的）。在控制列中為頻道選擇的畫質優先。"
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "串流品質"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "自動（電台自己的串流）"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "低（最高 64 kbit/s）"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "中（最高 128 kbit/s）"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "高（可用的最佳品質）"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "音質：{q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "網路電台的音質"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "提供多個串流的電台（透過 RadioDNS 或 HLS）播放不超過此位元率的最佳音質。在控制列中為電台選擇的品質優先。"

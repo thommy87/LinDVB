@@ -306,6 +306,12 @@ class PrefsWindow(Gtk.Window):
             self._sq_profiles.index(cur)),
             _("HLS and DASH channels play the best picture up to this size (when none "
               "fits, the smallest). A quality chosen for a channel in the control bar wins."))
+        self._rq_profiles = list(streamquality.RADIO_PROFILE_ORDER)
+        self._rq_drop = _row(g, _("Sound quality of internet radio"), dropdown(
+            [streamquality.radio_profile_label(p) for p in self._rq_profiles],
+            self._rq_profiles.index(streamquality.radio_profile(s))),
+            _("Stations that offer several streams (by RadioDNS, or HLS) play the best "
+              "sound up to this bitrate. A quality chosen for a station in the control bar wins."))
         switch(g, "audio_description_prefer", _("Start with audio description"),
                _("Off: the audio description for blind and visually impaired viewers only "
                  "plays when it is chosen in the audio menu."))
@@ -1699,6 +1705,7 @@ class PrefsWindow(Gtk.Window):
         s["audio_language"] = self._alang_codes[self._alang_drop.get_selected()]
         s.update(self._passthrough_values())
         s["stream_quality"] = self._sq_profiles[self._sq_drop.get_selected()]
+        s["radio_quality"] = self._rq_profiles[self._rq_drop.get_selected()]
         s.update(self._startup_values())
         vis_before = s.get("visualizer", "")
         if self._vis_drop is not None:

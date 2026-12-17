@@ -7165,10 +7165,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Dies ist ein in einer Datei gespeicherter MPEG-DASH-Livestream. Ein Livestream lässt sich nicht aus einer gespeicherten Kopie abspielen: Fügen Sie stattdessen seine Web-Adresse hinzu (die Adresse der .mpd-Datei)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Bildqualität"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Bei diesem Sender nicht verfügbar"
 
@@ -7195,12 +7191,12 @@ msgid "Medium (up to 540p)"
 msgstr "Mittel (bis 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (bis 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Hoch (bis 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (das Beste, was es gibt)"
+msgid "Very high (the best there is)"
+msgstr "Sehr hoch (das Beste, was es gibt)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -7284,3 +7280,36 @@ msgstr "keine importierte Liste"
 
 msgid "DVB-I list"
 msgstr "DVB-I-Liste"
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Stream-Qualität"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Automatisch (der eigene Stream des Senders)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Niedrig (bis 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Mittel (bis 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Hoch (das Beste, was es gibt)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Tonqualität: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Tonqualität von Internetradio"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "Sender mit mehreren Streams (über RadioDNS oder HLS) spielen den besten Ton bis zu dieser Bitrate. Eine in der Steuerleiste für einen Sender gewählte Qualität hat Vorrang."

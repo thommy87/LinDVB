@@ -28,8 +28,9 @@ class _Settings(dict):
         self.saved += 1
 
 
-def _win(found, **settings):
-    chan = types.SimpleNamespace(key="iptv:one", url="http://tv.example/one.m3u8", name="One")
+def _win(found, radio=False, **settings):
+    chan = types.SimpleNamespace(key="iptv:one", url="http://tv.example/one.m3u8", name="One",
+                                 radio=radio, spi_id="")
     action = Gio.SimpleAction.new_stateful("stream-quality", GLib.VariantType.new("s"),
                                            GLib.Variant.new_string("-"))
     w = types.SimpleNamespace(
@@ -40,6 +41,7 @@ def _win(found, **settings):
     w.zap = w.zapped.append
     for name in ("_stream_variants", "_rebuild_quality_menu", "set_stream_quality"):
         setattr(w, name, getattr(MainWindow, name).__get__(w))
+    w._radio_streams_used = MainWindow._radio_streams_used
     return w, action
 
 
@@ -60,7 +62,7 @@ def test_menu_lists_the_offered_sizes_best_first():
     w._rebuild_quality_menu()
     labels = _labels(w.stream_quality_menu)
     assert labels[2:] == ["1080p", "720p", "360p"]
-    assert "HD" in labels[0] and action.get_state().get_string() == ""
+    assert "High (up to 1080p)" in labels[0] and action.get_state().get_string() == ""
 
 
 def test_a_choice_is_remembered_for_the_channel_and_plays_again():
@@ -82,3 +84,21 @@ def test_nothing_to_choose():
     w._rebuild_quality_menu()
     assert _labels(w.stream_quality_menu) == ["Not offered by this channel"]
     assert action.get_state().get_string() == "-"
+
+
+def test_radio_station_with_radiodns_streams(monkeypatch):
+    """A radio station whose RadioDNS bearers name several streams: they are
+    the choice, by bitrate; its own address is "automatic"."""
+    from lindvb import radiodns
+    streams = [{"id": "https://r.example/low", "bitrate": 64, "mime": "audio/mpeg"},
+               {"id": "https://r.example/high", "bitrate": 192, "mime": "audio/aac"}]
+    monkeypatch.setattr(radiodns, "station_streams", lambda ident, cache=None: streams)
+    w, action = _win([], radio=True, radio_quality="mid")
+    w.current.url, w.current.spi_id = "https://r.example/mid", "h:80/f/s"
+    w._rebuild_quality_menu()
+    labels = _labels(w.stream_quality_menu)
+    assert labels[1] == "Automatic (the station's own stream)" and "128 kbit/s" in labels[0]
+    assert labels[2:] == ["192 kbit/s AAC", "64 kbit/s MP3"]
+    w.set_stream_quality("b64000")
+    assert w.flashed == ["Sound quality: 64 kbit/s MP3"]
+    assert streamquality.play_url(w.current, w.settings) == "https://r.example/low"

@@ -174,3 +174,11 @@ def test_picture_quality_profile_on_the_playback_page(prefs):
     model = drop.get_model()
     assert model.get_n_items() == 5
     assert prefs._sq_profiles[drop.get_selected()] == streamquality.profile(prefs.app.settings)
+
+
+def test_sound_quality_profile_of_radio(prefs):
+    from lindvb import streamquality
+    assert prefs._rq_profiles == ["auto", "low", "mid", "high"]
+    assert prefs._rq_drop.get_model().get_n_items() == 4
+    assert prefs._rq_profiles[prefs._rq_drop.get_selected()] == \
+        streamquality.radio_profile(prefs.app.settings)

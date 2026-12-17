@@ -6138,10 +6138,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Tai į failą įrašytas tiesioginis MPEG-DASH srautas. Tiesioginio srauto negalima leisti iš įrašytos kopijos: vietoj to pridėkite jo žiniatinklio adresą (.mpd failo adresą)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Vaizdo kokybė"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Šis kanalas nesiūlo"
 
@@ -6168,12 +6164,12 @@ msgid "Medium (up to 540p)"
 msgstr "Vidutinė (iki 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (iki 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Aukšta (iki 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (geriausia esama)"
+msgid "Very high (the best there is)"
+msgstr "Labai aukšta (geriausia esama)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6182,3 +6178,36 @@ msgstr "Interneto srautų vaizdo kokybė"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS ir DASH kanalai rodo geriausią vaizdą iki šio dydžio (jei netinka nė vienas – mažiausią). Valdymo juostoje kanalui pasirinkta kokybė turi pirmenybę."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Srauto kokybė"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Automatinė (stoties nuosavas srautas)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Žema (iki 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Vidutinė (iki 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Aukšta (geriausia esama)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Garso kokybė: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Interneto radijo garso kokybė"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "Kelis srautus siūlančios stotys (per RadioDNS ar HLS) groja geriausią garsą iki šios spartos. Valdymo juostoje stočiai pasirinkta kokybė turi pirmenybę."

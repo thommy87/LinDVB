@@ -6529,10 +6529,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "ეს არის ფაილში შენახული პირდაპირი MPEG-DASH ნაკადი. პირდაპირი ნაკადი შენახული ასლიდან ვერ დაიკვრება: სანაცვლოდ დაამატეთ მისი ვებმისამართი (.mpd ფაილის მისამართი)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "გამოსახულების ხარისხი"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "ეს არხი არ გთავაზობთ"
 
@@ -6559,12 +6555,12 @@ msgid "Medium (up to 540p)"
 msgstr "საშუალო (540p-მდე)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (1080p-მდე)"
+msgid "High (up to 1080p)"
+msgstr "მაღალი (1080p-მდე)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (საუკეთესო არსებული)"
+msgid "Very high (the best there is)"
+msgstr "ძალიან მაღალი (საუკეთესო არსებული)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6573,3 +6569,36 @@ msgstr "ინტერნეტ ნაკადების გამოსა�
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS და DASH არხები უკრავს საუკეთესო გამოსახულებას ამ ზომამდე (თუ არცერთი არ ეტევა, უმცირესს). მართვის ზოლში არხისთვის არჩეულ ხარისხს უპირატესობა აქვს."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "ნაკადის ხარისხი"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "ავტომატური (სადგურის საკუთარი ნაკადი)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "დაბალი (64 kbit/s-მდე)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "საშუალო (128 kbit/s-მდე)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "მაღალი (საუკეთესო არსებული)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "ხმის ხარისხი: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "ინტერნეტ რადიოს ხმის ხარისხი"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "რამდენიმე ნაკადის მქონე სადგურები (RadioDNS-ით ან HLS-ით) უკრავს საუკეთესო ხმას ამ ბიტრეიტამდე. მართვის ზოლში სადგურისთვის არჩეულ ხარისხს უპირატესობა აქვს."

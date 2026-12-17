@@ -988,3 +988,28 @@ def test_dash_quality_holds_the_representation(tmp_path, quality, rep):
     video = {p.split("chunk-stream", 1)[1].split("-")[0] for p in srv.requests
              if "chunk-stream0" in p or "chunk-stream9" in p}
     assert data and video == {rep}, (srv.requests, errors)
+
+
+@pytest.mark.parametrize("quality,variant", [("b64000", "low"), ("uhd", "high"),
+                                             ("b32000", "low")])
+def test_hls_radio_bitrate_is_held(tmp_path, quality, variant):
+    """HLS radio (variants with sound only, no picture sizes): the sound
+    quality holds the variant by bitrate; under a ceiling nothing fits,
+    the lowest plays."""
+    _gst("audiotestsrc", "avenc_aac", "mpegtsmux", "hlssink", "urisourcebin", "parsebin")
+    _make_hls_audio(tmp_path, "low", seconds=4, wave="sine")
+    _make_hls_audio(tmp_path, "high", seconds=4, wave="square")
+    (tmp_path / "master.m3u8").write_text(
+        '#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=64000,CODECS="mp4a.40.2"\nlow/index.m3u8\n'
+        '#EXT-X-STREAM-INF:BANDWIDTH=192000,CODECS="mp4a.40.2"\nhigh/index.m3u8\n')
+    import sys
+    sys.path.insert(0, os.path.dirname(__file__))
+    import streamkit
+    srv = streamkit.Server(tmp_path)
+    try:
+        _r, data, errors = _read_all(ipstream.GstReader, srv.url("master.m3u8"), seconds=8,
+                                     quality=quality, retry=ipstream.Retry(delays=(5,), give_up=30))
+    finally:
+        srv.close()
+    fetched = {p.split("/")[1] for p in srv.requests if "/seg" in p}
+    assert data and not errors and fetched == {variant}, srv.requests

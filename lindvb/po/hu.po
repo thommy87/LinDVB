@@ -6138,10 +6138,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Ez egy fájlba mentett élő MPEG-DASH adás. Élő adás nem játszható le mentett másolatból: adja hozzá helyette a webcímét (a .mpd fájl címét)."
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Képminőség"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Ez a csatorna nem kínálja"
 
@@ -6168,12 +6164,12 @@ msgid "Medium (up to 540p)"
 msgstr "Közepes (legfeljebb 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (legfeljebb 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Magas (legfeljebb 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (a legjobb elérhető)"
+msgid "Very high (the best there is)"
+msgstr "Nagyon magas (a legjobb elérhető)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6182,3 +6178,36 @@ msgstr "Internetes adások képminősége"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "A HLS- és DASH-csatornák a legjobb képet játsszák le eddig a méretig (ha egyik sem fér bele, a legkisebbet). A vezérlősávon egy csatornához választott minőség élvez elsőbbséget."
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Adásminőség"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Automatikus (az állomás saját adása)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Alacsony (legfeljebb 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Közepes (legfeljebb 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Magas (a legjobb elérhető)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Hangminőség: {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Internetes rádió hangminősége"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "A több adást kínáló állomások (RadioDNS vagy HLS útján) a legjobb hangot játsszák le eddig a bitrátáig. A vezérlősávon egy állomáshoz választott minőség élvez elsőbbséget."

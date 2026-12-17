@@ -374,9 +374,11 @@ class Capture(GObject.Object):
             elif ipstream.is_stream(self.tuner):
                 src = self._appsrc()
                 self._net = ipstream.StreamSource(
-                    channel.url, on_data=self._push_direct, on_error=self._on_net_error,
-                    on_status=self._on_net_status, reconnect=reconnect,
-                    quality=streamquality.choice_for(settings, channel.key),
+                    streamquality.play_url(channel, settings), on_data=self._push_direct,
+                    on_error=self._on_net_error, on_status=self._on_net_status,
+                    reconnect=reconnect,
+                    quality=streamquality.choice_for(settings, channel.key,
+                                                     radio=bool(channel.radio)),
                     meta=self.meta_titles, subtitles=self.subtitles)
             elif satip.is_satip(self.tuner):
                 src = self._appsrc()

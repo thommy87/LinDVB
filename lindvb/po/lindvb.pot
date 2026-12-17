@@ -7808,10 +7808,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr ""
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr ""
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr ""
 
@@ -7838,11 +7834,11 @@ msgid "Medium (up to 540p)"
 msgstr ""
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
+msgid "High (up to 1080p)"
 msgstr ""
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
+msgid "Very high (the best there is)"
 msgstr ""
 
 #: lindvb/ui/dialogs.py
@@ -7851,4 +7847,37 @@ msgstr ""
 
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr ""
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr ""
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr ""
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr ""
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr ""
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr ""
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr ""

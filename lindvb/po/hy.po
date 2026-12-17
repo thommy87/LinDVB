@@ -6497,10 +6497,6 @@ msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot pla
 msgstr "Սա ֆայլում պահված ուղիղ MPEG-DASH հոսք է։ Ուղիղ հոսքը չի կարող նվագարկվել պահված պատճենից. փոխարենը ավելացրեք դրա վեբ հասցեն (.mpd ֆայլի հասցեն)։"
 
 #: lindvb/ui/window.py
-msgid "Picture Quality"
-msgstr "Պատկերի որակ"
-
-#: lindvb/ui/window.py
 msgid "Not offered by this channel"
 msgstr "Այս ալիքը չի առաջարկում"
 
@@ -6527,12 +6523,12 @@ msgid "Medium (up to 540p)"
 msgstr "Միջին (մինչև 540p)"
 
 #: lindvb/streamquality.py
-msgid "HD (up to 1080p)"
-msgstr "HD (մինչև 1080p)"
+msgid "High (up to 1080p)"
+msgstr "Բարձր (մինչև 1080p)"
 
 #: lindvb/streamquality.py
-msgid "UHD (the best there is)"
-msgstr "UHD (լավագույնը, որ կա)"
+msgid "Very high (the best there is)"
+msgstr "Շատ բարձր (լավագույնը, որ կա)"
 
 #: lindvb/ui/dialogs.py
 msgid "Picture quality of internet streams"
@@ -6541,3 +6537,36 @@ msgstr "Ինտերնետ հոսքերի պատկերի որակ"
 #: lindvb/ui/dialogs.py
 msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
 msgstr "HLS և DASH ալիքները ցուցադրում են լավագույն պատկերը մինչև այս չափը (եթե ոչ մեկը չի համապատասխանում՝ ամենափոքրը)։ Կառավարման վահանակում ալիքի համար ընտրված որակը գերակայում է։"
+
+#: lindvb/ui/window.py
+msgid "Stream Quality"
+msgstr "Հոսքի որակ"
+
+#: lindvb/streamquality.py
+msgid "Automatic (the station's own stream)"
+msgstr "Ավտոմատ (կայանի սեփական հոսքը)"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 64 kbit/s)"
+msgstr "Ցածր (մինչև 64 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 128 kbit/s)"
+msgstr "Միջին (մինչև 128 kbit/s)"
+
+#: lindvb/streamquality.py
+msgid "High (the best there is)"
+msgstr "Բարձր (լավագույնը, որ կա)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Sound quality: {q}"
+msgstr "Ձայնի որակ՝ {q}"
+
+#: lindvb/ui/dialogs.py
+msgid "Sound quality of internet radio"
+msgstr "Ինտերնետ ռադիոյի ձայնի որակ"
+
+#: lindvb/ui/dialogs.py
+msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
+msgstr "Մի քանի հոսք ունեցող կայանները (RadioDNS-ի կամ HLS-ի միջոցով) նվագարկում են լավագույն ձայնը մինչև այս բիթային արագությունը։ Կառավարման վահանակում կայանի համար ընտրված որակը գերակայում է։"
