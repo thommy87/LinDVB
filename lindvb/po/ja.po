@@ -4552,20 +4552,8 @@ msgid "Internet TV and radio channels go through the timeshift buffer like a tun
 msgstr "インターネットのテレビとラジオのチャンネルもチューナーと同じようにタイムシフトバッファーを通ります。一時停止、巻き戻し、バッファーの録画保存ができます。ラジオ局の曲名も保持されます。"
 
 #: lindvb/ui/dialogs.py
-msgid "Quality of HLS / DASH streams"
-msgstr "HLS / DASH ストリームの画質"
-
-#: lindvb/ui/dialogs.py
 msgid "Automatic (follows the connection)"
 msgstr "自動 (接続に合わせる)"
-
-#: lindvb/ui/dialogs.py
-msgid "Always the best"
-msgstr "常に最高画質"
-
-#: lindvb/ui/dialogs.py
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "自動は接続が遅くなると低い画質に切り替え、バッファーは届いた内容を保持します。常に最高画質は見た目が変わりませんが、接続が遅いと止まって待ちます。"
 
 #: lindvb/ui/dialogs.py
 msgid "Reconnect internet streams"
@@ -6654,3 +6642,49 @@ msgstr "番組表のチャンネルを検索"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "これはファイルに保存されたライブ MPEG-DASH ストリームです。ライブストリームは保存したコピーからは再生できません。代わりにその Web アドレス（.mpd ファイルのアドレス）を追加してください。"
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "画質"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "このチャンネルでは選択できません"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "設定: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "画質: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "自動"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "低 (360p まで)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "中 (540p まで)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (1080p まで)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (利用可能な最高画質)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "インターネット ストリームの画質"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "HLS と DASH のチャンネルは、このサイズまでで最高の映像を再生します (合うものがない場合は最小のもの)。コントロール バーでチャンネルごとに選んだ画質が優先されます。"

@@ -4228,20 +4228,8 @@ msgid "Internet TV and radio channels go through the timeshift buffer like a tun
 msgstr "Téann cainéil teilifíse agus raidió Idirlín tríd an maolán athraithe ama ar nós tiúnóra: sos, léim siar agus coinnigh an maolán mar thaifeadadh. Coinníonn stáisiúin raidió teidil na n-amhrán."
 
 #: lindvb/ui/dialogs.py
-msgid "Quality of HLS / DASH streams"
-msgstr "Cáilíocht sruthanna HLS / DASH"
-
-#: lindvb/ui/dialogs.py
 msgid "Automatic (follows the connection)"
 msgstr "Uathoibríoch (de réir an cheangail)"
-
-#: lindvb/ui/dialogs.py
-msgid "Always the best"
-msgstr "An ceann is fearr i gcónaí"
-
-#: lindvb/ui/dialogs.py
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "Aistríonn uathoibríoch go cáilíocht níos ísle nuair a éiríonn an ceangal mall; coinníonn an maolán an méid a tháinig. Breathnaíonn an ceann is fearr mar an gcéanna an t-am ar fad, ach stopann sé chun fanacht ar cheangal mall."
 
 #: lindvb/ui/dialogs.py
 msgid "Reconnect internet streams"
@@ -6148,3 +6136,49 @@ msgstr "Cuardaigh cainéil an eolaire"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "Is sruth beo MPEG-DASH é seo a sábháladh i gcomhad. Ní féidir sruth beo a sheinm ó chóip shábháilte: cuir a sheoladh gréasáin (seoladh an chomhaid .mpd) leis ina ionad."
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "Cáilíocht pictiúir"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "Ní thairgeann an cainéal seo é"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "Sainroghanna: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "Cáilíocht pictiúir: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "uathoibríoch"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "Íseal (suas le 360p)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "Meánach (suas le 540p)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (suas le 1080p)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (an ceann is fearr atá ann)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "Cáilíocht pictiúir sruthanna idirlín"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "Seinneann cainéil HLS agus DASH an pictiúr is fearr suas go dtí an méid seo (mura n-oireann ceann ar bith, an ceann is lú). Bíonn tosaíocht ag cáilíocht a roghnaíodh do chainéal sa bharra rialaithe."

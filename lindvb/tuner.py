@@ -24,7 +24,7 @@ from gi.repository import GLib, GObject, Gst  # noqa: E402
 from .epg import section_bytes  # noqa: E402
 from .tsanalysis import sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
-from . import debuglog, delivery, diseqc, directtune, hdhomerun, ipstream, satip, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
+from . import debuglog, delivery, diseqc, directtune, hdhomerun, ipstream, satip, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
 try:
     gi.require_version("GstMpegts", "1.0")
@@ -376,7 +376,7 @@ class Capture(GObject.Object):
                 self._net = ipstream.StreamSource(
                     channel.url, on_data=self._push_direct, on_error=self._on_net_error,
                     on_status=self._on_net_status, reconnect=reconnect,
-                    quality=settings.get("iptv_timeshift_quality", "auto"),
+                    quality=streamquality.choice_for(settings, channel.key),
                     meta=self.meta_titles, subtitles=self.subtitles)
             elif satip.is_satip(self.tuner):
                 src = self._appsrc()

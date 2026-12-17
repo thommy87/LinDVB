@@ -4228,20 +4228,8 @@ msgid "Internet TV and radio channels go through the timeshift buffer like a tun
 msgstr "Az internetes TV- és rádiócsatornák a tunerhez hasonlóan az időcsúsztatási pufferen át futnak: szünet, visszaugrás és a puffer megtartása felvételként. A rádióadók megtartják a dalcímeket."
 
 #: lindvb/ui/dialogs.py
-msgid "Quality of HLS / DASH streams"
-msgstr "HLS / DASH streamek minősége"
-
-#: lindvb/ui/dialogs.py
 msgid "Automatic (follows the connection)"
 msgstr "Automatikus (követi a kapcsolatot)"
-
-#: lindvb/ui/dialogs.py
-msgid "Always the best"
-msgstr "Mindig a legjobb"
-
-#: lindvb/ui/dialogs.py
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "Az automatikus lassú kapcsolatnál alacsonyabb minőségre vált; a puffer megtartja, ami megérkezett. A mindig a legjobb végig ugyanúgy néz ki, de lassú kapcsolatnál megáll és vár."
 
 #: lindvb/ui/dialogs.py
 msgid "Reconnect internet streams"
@@ -6148,3 +6136,49 @@ msgstr "Műsorújság-csatornák keresése"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "Ez egy fájlba mentett élő MPEG-DASH adás. Élő adás nem játszható le mentett másolatból: adja hozzá helyette a webcímét (a .mpd fájl címét)."
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "Képminőség"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "Ez a csatorna nem kínálja"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "Beállítások: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "Képminőség: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "automatikus"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "Alacsony (legfeljebb 360p)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "Közepes (legfeljebb 540p)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (legfeljebb 1080p)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (a legjobb elérhető)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "Internetes adások képminősége"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "A HLS- és DASH-csatornák a legjobb képet játsszák le eddig a méretig (ha egyik sem fér bele, a legkisebbet). A vezérlősávon egy csatornához választott minőség élvez elsőbbséget."

@@ -4228,20 +4228,8 @@ msgid "Internet TV and radio channels go through the timeshift buffer like a tun
 msgstr "Il-kanali tat-TV u tar-radju tal-Internet jgħaddu mill-buffer tat-timeshift bħal tuner: pawża, aqbeż lura u żomm il-buffer bħala reġistrazzjoni. L-istazzjonijiet tar-radju jżommu t-titli tal-kanzunetti."
 
 #: lindvb/ui/dialogs.py
-msgid "Quality of HLS / DASH streams"
-msgstr "Kwalità tal-flussi HLS / DASH"
-
-#: lindvb/ui/dialogs.py
 msgid "Automatic (follows the connection)"
 msgstr "Awtomatika (issegwi l-konnessjoni)"
-
-#: lindvb/ui/dialogs.py
-msgid "Always the best"
-msgstr "Dejjem l-aħjar"
-
-#: lindvb/ui/dialogs.py
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "Awtomatika taqleb għal kwalità aktar baxxa meta l-konnessjoni tkun bil-mod; il-buffer iżomm dak li wasal. Dejjem l-aħjar tidher l-istess il-ħin kollu, imma tieqaf tistenna fuq konnessjoni bil-mod."
 
 #: lindvb/ui/dialogs.py
 msgid "Reconnect internet streams"
@@ -6148,3 +6136,49 @@ msgstr "Fittex il-kanali tal-gwida"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "Dan huwa stream MPEG-DASH dirett issejvjat f'fajl. Stream dirett ma jistax jindaqq minn kopja ssejvjata: minflok żid l-indirizz tal-web tiegħu (l-indirizz tal-fajl .mpd)."
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "Kwalità tal-istampa"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "Mhux offrut minn dan l-istazzjon"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "Preferenzi: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "Kwalità tal-istampa: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "awtomatika"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "Baxxa (sa 360p)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "Medja (sa 540p)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (sa 1080p)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (l-aħjar li hemm)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "Kwalità tal-istampa tal-istreams tal-internet"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "L-istazzjonijiet HLS u DASH jilagħbu l-aħjar stampa sa dan id-daqs (jekk l-ebda waħda ma toqgħod, l-iżgħar). Kwalità magħżula għal stazzjon fil-bar tal-kontroll għandha prijorità."

@@ -4563,17 +4563,8 @@ msgstr "Timeshift për kanalet e internetit"
 msgid "Internet TV and radio channels go through the timeshift buffer like a tuner's: pause, jump back and keep the buffer as a recording. Radio stations keep their song titles."
 msgstr "Kanalet TV dhe radio të internetit kalojnë përmes buferit të timeshift si ato të një sintonizuesi: pauzë, kërce mbrapa dhe mbaje buferin si regjistrim. Stacionet e radios mbajnë titujt e këngëve."
 
-msgid "Quality of HLS / DASH streams"
-msgstr "Cilësia e rrjedhave HLS / DASH"
-
 msgid "Automatic (follows the connection)"
 msgstr "Automatike (ndjek lidhjen)"
-
-msgid "Always the best"
-msgstr "Gjithmonë më e mira"
-
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "Automatikja kalon në cilësi më të ulët kur lidhja ngadalësohet; buferi mban atë që ka mbërritur. Gjithmonë më e mira duket njësoj gjatë gjithë kohës, por ndalon për të pritur në një lidhje të ngadaltë."
 
 msgid "Reconnect internet streams"
 msgstr "Rilidh rrjedhat e internetit"
@@ -6509,3 +6500,49 @@ msgstr "Kërko kanalet e udhëzuesit"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "Ky është një transmetim i drejtpërdrejtë MPEG-DASH i ruajtur në një skedar. Një transmetim i drejtpërdrejtë nuk mund të luhet nga një kopje e ruajtur: shtoni në vend të saj adresën e tij në ueb (adresën e skedarit .mpd)."
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "Cilësia e figurës"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "Nuk ofrohet nga ky kanal"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "Parapëlqimet: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "Cilësia e figurës: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "automatike"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "E ulët (deri në 360p)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "Mesatare (deri në 540p)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (deri në 1080p)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (më e mira që ka)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "Cilësia e figurës së transmetimeve në internet"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "Kanalet HLS dhe DASH luajnë figurën më të mirë deri në këtë madhësi (nëse asnjë nuk përshtatet, më të voglën). Një cilësi e zgjedhur për një kanal në shiritin e kontrollit ka përparësi."

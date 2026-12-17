@@ -4228,20 +4228,8 @@ msgid "Internet TV and radio channels go through the timeshift buffer like a tun
 msgstr "Τα τηλεοπτικά και ραδιοφωνικά κανάλια Διαδικτύου περνούν από την προσωρινή μνήμη timeshift όπως ένας δέκτης: παύση, άλμα πίσω και διατήρηση της μνήμης ως εγγραφή. Οι ραδιοφωνικοί σταθμοί διατηρούν τους τίτλους των τραγουδιών."
 
 #: lindvb/ui/dialogs.py
-msgid "Quality of HLS / DASH streams"
-msgstr "Ποιότητα ροών HLS / DASH"
-
-#: lindvb/ui/dialogs.py
 msgid "Automatic (follows the connection)"
 msgstr "Αυτόματη (ακολουθεί τη σύνδεση)"
-
-#: lindvb/ui/dialogs.py
-msgid "Always the best"
-msgstr "Πάντα η καλύτερη"
-
-#: lindvb/ui/dialogs.py
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "Η αυτόματη αλλάζει σε χαμηλότερη ποιότητα όταν η σύνδεση γίνεται αργή· η μνήμη κρατά ό,τι έφτασε. Η πάντα καλύτερη φαίνεται ίδια συνέχεια, αλλά σταματά να περιμένει σε αργή σύνδεση."
 
 #: lindvb/ui/dialogs.py
 msgid "Reconnect internet streams"
@@ -6148,3 +6136,49 @@ msgstr "Αναζήτηση καναλιών οδηγού"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "Αυτή είναι μια ζωντανή ροή MPEG-DASH αποθηκευμένη σε αρχείο. Μια ζωντανή ροή δεν μπορεί να αναπαραχθεί από αποθηκευμένο αντίγραφο: προσθέστε αντί γι' αυτό τη διεύθυνση ιστού της (τη διεύθυνση του αρχείου .mpd)."
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "Ποιότητα εικόνας"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "Δεν προσφέρεται από αυτό το κανάλι"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "Προτιμήσεις: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "Ποιότητα εικόνας: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "αυτόματη"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "Χαμηλή (έως 360p)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "Μεσαία (έως 540p)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (έως 1080p)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (η καλύτερη διαθέσιμη)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "Ποιότητα εικόνας ροών διαδικτύου"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "Τα κανάλια HLS και DASH παίζουν την καλύτερη εικόνα έως αυτό το μέγεθος (αν καμία δεν ταιριάζει, τη μικρότερη). Μια ποιότητα που επιλέχθηκε για ένα κανάλι στη γραμμή ελέγχου έχει προτεραιότητα."

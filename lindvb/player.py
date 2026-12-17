@@ -69,7 +69,7 @@ from .ipstream import (ADAPTIVE_DEMUX_SETTINGS, META_REPEAT, REFUSED_CODES, Retr
                        resolve_redirects, setup_http_source)
 from .streaminfo import (handover_master, hls_stream_name, parse_dash_audio, parse_hls,  # noqa: E402
                          without_variant_sound)
-from . import i18n  # noqa: E402
+from . import i18n, streamquality  # noqa: E402
 from .i18n import _  # noqa: E402
 
 EQ_BANDS = ["29 Hz", "59 Hz", "119 Hz", "237 Hz", "474 Hz",
@@ -133,12 +133,12 @@ def _is_hls_url(uri):
     return uri.startswith(("http://", "https://")) and "m3u8" in uri.lower()
 
 
-def _fetch_text(url, limit=256 * 1024, timeout=4):
+def _fetch_text(url, limit=256 * 1024, timeout=4, quality="auto"):
     """(text, data: address to play instead or None, why) of an HLS
     playlist; the data: address when GStreamer cannot start from the address
     itself (lindvb.streaminfo.handover_master)."""
     text, final, compressed = fetch_manifest(url, limit, timeout)
-    return (text, *handover_master(text, final, compressed))
+    return (text, *handover_master(text, final, compressed, quality))
 
 
 def _recording_subtitles(uri):
@@ -721,6 +721,10 @@ class Player(GObject.Object):
         self._sub_choice = None
         self._want_rendition = None     # (TYPE, NAME) to pick once playbin3 offers it
         self.renditions = {}            # HLS address -> its EXT-X-MEDIA renditions
+        # HLS/DASH address -> its picture variants (lindvb.streamquality.variants)
+        self.variants = {}
+        # the quality choice for the stream played next (lindvb.streamquality)
+        self.stream_quality = "auto"
         self._cc_pmt = {}               # caption services the PMT names {service: language}
         self._ad_pids = set()           # audio description PIDs the PMT names
         self._pmt_raw = b""             # the PMT section of what plays (track catalog)
@@ -737,6 +741,7 @@ class Player(GObject.Object):
         self.connect("tracks", lambda *_a: self._tell_capture_tracks())
         self._token = 0                 # bumps on every play/stop, cancels stale probes
         self._hls_alt_audio = {}        # url -> master playlist has audio renditions
+        self._hls_quality = {}          # url -> the picture quality it was looked at for
         self._hls_unpacked = {}         # url -> data: address of its compressed playlist
         self._dash_local = {}           # url -> its manifest rewritten (lindvb.dashlive), or None
         self._fallback_done = False
@@ -1297,6 +1302,9 @@ class Player(GObject.Object):
             for k, v in ADAPTIVE_DEMUX_SETTINGS.items():
                 if element.find_property(k) is not None:
                     element.set_property(k, v)
+        if f and f.get_name() in ("dashdemux", "dashdemux2") and self.uri:
+            # (HLS gets a playlist with the chosen variant alone, see _probe_hls)
+            self._hold_variant(element, f.get_name())
         if f and f.get_name() == "tsdemux":
             element.get_static_pad("sink").add_probe(Gst.PadProbeType.BUFFER, self._ts_probe)
             if self.sid:
@@ -2295,12 +2303,14 @@ class Player(GObject.Object):
         self._pending_seek = None
         self._token += 1
         self._fallback_done = False
-        if _is_hls_url(uri) and uri not in self._hls_alt_audio:
+        if _is_hls_url(uri) and (uri not in self._hls_alt_audio or
+                                 self._hls_quality.get(uri) != self.stream_quality):
             # look at the master playlist first (in the background): its
             # audio renditions pick the pipeline, and a playlist the server
             # sends compressed is handed to GStreamer unpacked
             self._teardown()
-            threading.Thread(target=self._probe_hls, args=(uri, self._token),
+            self._hls_quality[uri] = self.stream_quality
+            threading.Thread(target=self._probe_hls, args=(uri, self._token, self.stream_quality),
                              daemon=True).start()
         elif _is_dash_url(uri) and uri.startswith(("http://", "https://")) and \
                 uri not in self._dash_local:
@@ -2346,6 +2356,7 @@ class Player(GObject.Object):
             fetched = True
             local, why = dashlive.check(uri, text)
             media = parse_dash_audio(text)
+            self.variants[uri] = streamquality.variants(text)
         except (OSError, ValueError):
             pass
         GLib.idle_add(self._dash_probed, uri, token, fetched, media, local, why)
@@ -2380,12 +2391,13 @@ class Player(GObject.Object):
         # only playbin3 (hlsdemux2) plays HLS subtitle renditions
         return bool(_is_hls_url(uri) and (self._hls_alt_audio.get(uri) or self._want_rendition))
 
-    def _probe_hls(self, uri, token):
+    def _probe_hls(self, uri, token, quality="auto"):
         media = []
         try:
-            text, unpacked, why = _fetch_text(uri)
+            text, unpacked, why = _fetch_text(uri, quality=quality)
             alt = hls_has_alternate_audio(text)
             media = parse_hls(text).get("media", [])
+            self.variants[uri] = streamquality.variants(text)
         except (OSError, ValueError):
             alt, unpacked, why = False, None, ""
         GLib.idle_add(self._probe_done, uri, token, alt, unpacked, media, why)
@@ -2402,6 +2414,27 @@ class Player(GObject.Object):
         if token == self._token and self.uri == uri and not self.capture:
             self._start_uri(self._engine_pb3(uri))
         return False
+
+    def _hold_variant(self, element, factory):
+        """A quality profile or a variant chosen for the channel: hold the
+        adaptive demuxer on that variant (lindvb.streamquality)."""
+        found = self.variants.get(self.uri) or []
+        variant = streamquality.pick(found, self.stream_quality)
+        settings = streamquality.demuxer_settings(factory, variant, element.find_property)
+        if variant is None and self.stream_quality == "uhd":
+            # the variants are unknown: the best one by a fixed, very high speed
+            for prop in ("connection-bitrate", "connection-speed"):
+                spec = element.find_property(prop)
+                if spec is not None:
+                    settings[prop] = getattr(spec, "maximum", 0) or 0
+        for k, v in settings.items():
+            try:
+                element.set_property(k, v)
+            except (TypeError, OverflowError, ValueError):
+                pass
+        if variant is not None:
+            debuglog.write("Player", f"quality {self.stream_quality}: holding "
+                                     f"{streamquality.label(variant, found)} of {len(found)} variants")
 
     def _start_uri(self, pb3):
         uri = self._hls_unpacked.get(self.uri) or self._dash_local.get(self.uri) or self.uri

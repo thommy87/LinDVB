@@ -4563,17 +4563,8 @@ msgstr "ไทม์ชิฟต์สำหรับช่องอินเท
 msgid "Internet TV and radio channels go through the timeshift buffer like a tuner's: pause, jump back and keep the buffer as a recording. Radio stations keep their song titles."
 msgstr "ช่องทีวีและวิทยุอินเทอร์เน็ตผ่านบัฟเฟอร์ไทม์ชิฟต์เหมือนช่องจากจูนเนอร์: หยุดชั่วคราว ย้อนกลับ และเก็บบัฟเฟอร์เป็นรายการบันทึก สถานีวิทยุยังคงแสดงชื่อเพลง"
 
-msgid "Quality of HLS / DASH streams"
-msgstr "คุณภาพของสตรีม HLS / DASH"
-
 msgid "Automatic (follows the connection)"
 msgstr "อัตโนมัติ (ตามการเชื่อมต่อ)"
-
-msgid "Always the best"
-msgstr "ดีที่สุดเสมอ"
-
-msgid "Automatic switches to a lower quality when the connection gets slow; the buffer keeps what arrived. Always the best looks the same all the time, but stops to wait on a slow connection."
-msgstr "อัตโนมัติจะสลับไปใช้คุณภาพต่ำลงเมื่อการเชื่อมต่อช้า บัฟเฟอร์จะเก็บสิ่งที่ได้รับแล้ว ดีที่สุดเสมอจะดูเหมือนเดิมตลอดเวลา แต่จะหยุดรอเมื่อการเชื่อมต่อช้า"
 
 msgid "Reconnect internet streams"
 msgstr "เชื่อมต่อสตรีมอินเทอร์เน็ตใหม่"
@@ -6509,3 +6500,49 @@ msgstr "ค้นหาช่องในผังรายการ"
 
 msgid "This is a live MPEG-DASH stream saved to a file. A live stream cannot play from a saved copy: add its web address (the address of the .mpd file) instead."
 msgstr "นี่คือสตรีมสด MPEG-DASH ที่บันทึกไว้ในไฟล์ สตรีมสดไม่สามารถเล่นจากสำเนาที่บันทึกไว้ได้ ให้เพิ่มที่อยู่เว็บของสตรีมนั้น (ที่อยู่ของไฟล์ .mpd) แทน"
+
+#: lindvb/ui/window.py
+msgid "Picture Quality"
+msgstr "คุณภาพภาพ"
+
+#: lindvb/ui/window.py
+msgid "Not offered by this channel"
+msgstr "ช่องนี้ไม่มีให้เลือก"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Preferences: {profile}"
+msgstr "การตั้งค่า: {profile}"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Picture quality: {q}"
+msgstr "คุณภาพภาพ: {q}"
+
+#: lindvb/ui/window.py
+msgid "automatic"
+msgstr "อัตโนมัติ"
+
+#: lindvb/streamquality.py
+msgid "Low (up to 360p)"
+msgstr "ต่ำ (สูงสุด 360p)"
+
+#: lindvb/streamquality.py
+msgid "Medium (up to 540p)"
+msgstr "กลาง (สูงสุด 540p)"
+
+#: lindvb/streamquality.py
+msgid "HD (up to 1080p)"
+msgstr "HD (สูงสุด 1080p)"
+
+#: lindvb/streamquality.py
+msgid "UHD (the best there is)"
+msgstr "UHD (ดีที่สุดที่มี)"
+
+#: lindvb/ui/dialogs.py
+msgid "Picture quality of internet streams"
+msgstr "คุณภาพภาพของสตรีมอินเทอร์เน็ต"
+
+#: lindvb/ui/dialogs.py
+msgid "HLS and DASH channels play the best picture up to this size (when none fits, the smallest). A quality chosen for a channel in the control bar wins."
+msgstr "ช่อง HLS และ DASH จะเล่นภาพที่ดีที่สุดไม่เกินขนาดนี้ (หากไม่มีภาพใดพอดี จะใช้ภาพเล็กที่สุด) คุณภาพที่เลือกให้ช่องในแถบควบคุมจะมีความสำคัญกว่า"

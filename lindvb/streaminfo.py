@@ -164,17 +164,23 @@ def _respellings(text):
     return spelling
 
 
-def handover_master(text, base, compressed):
+def handover_master(text, base, compressed, quality="auto"):
     """``(data: address, why)`` of the HLS playlist *text* (fetched from
     *base*) to hand GStreamer instead of its address, or ``(None, "")`` when
     GStreamer reads the address as it is: a compressed playlist (see
     data_master), audio renditions hlsdemux2 would leave out (see
-    distinct_languages)."""
+    distinct_languages), a picture quality other than "auto" (see
+    lindvb.streamquality.only_variant)."""
+    from . import streamquality
+    held = ""
+    if quality != "auto" and parse_hls(text).get("kind") == "master":
+        text, held = streamquality.only_variant(text, quality)
     fixed, renamed = distinct_languages(text) if parse_hls(text).get("kind") == "master" \
         else (text, [])
     whys = (["the server sends the playlist compressed"] if compressed else []) + \
         ([f"audio renditions sharing a language ({', '.join(renamed)}) get a spelling "
-          "of their own"] if renamed else [])
+          "of their own"] if renamed else []) + \
+        ([f"picture quality {quality}: only the variant {held}"] if held else [])
     if not whys:
         return None, ""
     return data_master(fixed, base), "; ".join(whys)
