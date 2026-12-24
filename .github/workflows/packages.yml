@@ -73,7 +73,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # the Widevine decryptor (native/widevine) is compiled into the .deb
+      # the Widevine decryptor and the ARIB caption decoder (native/) are
+      # compiled into the .deb
       - name: Install build tools
         uses: ./.github/actions/apt-install
         with:

@@ -27,6 +27,9 @@ find "$PKG/usr/lib/python3/dist-packages" -name __pycache__ -prune -exec rm -rf 
 rm -f "$PKG/usr/lib/python3/dist-packages/lindvb/native/"*.so
 "$SRC/packaging/build-widevine.sh" "$PKG/usr/lib/python3/dist-packages/lindvb/native" \
     "$OUT/widevine-deb" >/dev/null
+# the ARIB caption decoder (native/aribcaption)
+"$SRC/packaging/build-aribcaption.sh" "$PKG/usr/lib/python3/dist-packages/lindvb/native" \
+    "$OUT/aribcaption-deb" >/dev/null
 find "$PKG/usr/lib/python3/dist-packages" -type f -exec chmod 644 {} +
 cat > "$PKG/usr/bin/lindvb" <<'SH'
 #!/usr/bin/python3
@@ -103,5 +106,5 @@ SH
 chmod 755 "$PKG/DEBIAN/postinst" "$PKG/DEBIAN/prerm"
 
 dpkg-deb --root-owner-group --build "$PKG" "$OUT/lindvb_${VERSION}_${ARCH}.deb"
-rm -rf "$OUT/deb" "$OUT/widevine-deb"
+rm -rf "$OUT/deb" "$OUT/widevine-deb" "$OUT/aribcaption-deb"
 echo "Built $OUT/lindvb_${VERSION}_${ARCH}.deb"

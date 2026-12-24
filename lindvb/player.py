@@ -25,8 +25,8 @@ from .media_info import (AudioTrack, audio_track_labels, hls_has_alternate_audio
                          language_track, playback_language, is_audio_description)
 from .audioviz import AudioAnalysis, parse_spectrum  # noqa: E402
 from .loudness import LoudnessMeter, k_weighting  # noqa: E402
-from . import (captions, compat, dashlive, debuglog, flowwatch, hwaccel,  # noqa: E402
-               passthrough, subrender, trackcatalog, tsclock, vttdraw, vttload, widevine)
+from . import (aribcap, captions, compat, dashlive, debuglog, delivery,  # noqa: E402
+               flowwatch, hwaccel, passthrough, subrender, trackcatalog, tsclock, vttdraw, vttload, widevine)
 from .teletext import (DEFAULT_SUBTITLE_PAGES, TeletextPage, subtitle_pages_from_pmt,  # noqa: E402
                        teletext_in_pmt)
 from .ca import parse_pmt  # noqa: E402
@@ -787,6 +787,9 @@ class Player(GObject.Object):
         self._meta_lock = threading.Lock()
         self._meta_timer = 0
         self._bcues = None              # the subtitle cues in the buffer (vttdraw.BufferCues)
+        self._arib_tracks = []          # ARIB captions: [(PID, language number, code)]
+        self._arib_draw = None          # and what draws them: (key, CaptionDrawer)
+        self._arib_early = []           # captions that wait for the video clock
 
     # -- pipeline -----------------------------------------------------------
 
@@ -809,6 +812,7 @@ class Player(GObject.Object):
             self._dvbsub_shadow_hook(pb)
             self._flow_hook(pb)
         self._ts_clock_hook(pb)
+        self._arib_hook(pb)
         widevine.prepare()              # the decryptor, should the stream need it
         pb.connect("deep-element-added", self._on_drm_element)
         pb.set_property("video-sink", self.video.sink)
@@ -1225,6 +1229,7 @@ class Player(GObject.Object):
         self._end_vtt_shadow()
         self._end_vtt_draw()
         self._end_buffer_cues()
+        self._end_arib()
         self._ts_clocks = []
         self._ttx_dec = None
         self._ttx_present = False
@@ -1986,6 +1991,138 @@ class Player(GObject.Object):
         now = flowwatch.clock_text(clock.get_time() - self.playbin.get_base_time()) \
             if clock is not None else "-"
         debuglog.write("Player", f"the picture {what} (running time {now}): {flow.summary()}")
+
+    # -- the ARIB captions of ISDB (lindvb.aribcap) ------------------------------------
+
+    def _arib_wanted(self):
+        """What plays is an ISDB service, or a TS that names ARIB captions."""
+        if not aribcap.available():
+            return False
+        try:
+            if self.capture is not None:
+                channel = getattr(self.capture, "channel", None)
+                if delivery.info(getattr(channel, "delsys", "")).descriptors == "arib":
+                    return True
+                reader = SegmentReader(self.capture.store, self._start_offset)
+                try:
+                    data = reader.read(aribcap.SNIFF - aribcap.SNIFF % TS_PACKET)
+                finally:
+                    reader.close()
+                return bool(data) and aribcap.in_stream(data, self.sid)
+            path = Gst.uri_get_location(self.uri) if (self.uri or "").startswith("file://") else ""
+            if not path or not path.lower().endswith((".ts", ".m2ts", ".mts", ".trp")):
+                return False
+            with open(path, "rb") as f:
+                return aribcap.in_stream(f.read(aribcap.SNIFF))
+        except Exception as e:  # noqa: BLE001 - looking must never cost the playback
+            debuglog.write("Player", f"ARIB captions: {e}")
+            return False
+
+    def _arib_hook(self, pb):
+        """ISDB: the captions are read in front of tsdemux, which hands them
+        on to nobody, and a video clock ties their PTS to the picture."""
+        self._arib_tracks, self._arib_early = [], []
+        if not self._arib_wanted():
+            return
+        pb.connect("deep-element-added", self._on_arib_element, self._token)
+        if self._sub_choice and self._sub_choice[0] == "arib":
+            self._arib_follow(*self._sub_choice)
+
+    def _on_arib_element(self, _bin, _sub, element, token):
+        try:
+            f = element.get_factory()
+            if f is None or f.get_name() != "tsdemux":
+                return
+            if not self._ts_clocks:          # debug mode or the buffer's cues have one
+                self._on_ts_element(None, None, element, self._ts_clocks,
+                                    _inside_demuxer(element))
+            feed = aribcap.AribFeed(
+                self.sid,
+                lambda tracks: GLib.idle_add(self._on_arib_tracks, token, tracks),
+                lambda *caption: GLib.idle_add(self._on_arib_caption, token, *caption))
+            element.get_static_pad("sink").add_probe(
+                Gst.PadProbeType.BUFFER | Gst.PadProbeType.EVENT_DOWNSTREAM,
+                self._arib_probe, feed, token)
+        except Exception as e:  # noqa: BLE001 - captions must never cost the playback
+            debuglog.write("Player", f"ARIB captions: {e}")
+
+    def _arib_probe(self, _pad, info, feed, token):
+        try:
+            if info.type & Gst.PadProbeType.BUFFER:
+                buf = info.get_buffer()
+                ok, m = buf.map(Gst.MapFlags.READ)
+                if ok:
+                    data = bytes(m.data)
+                    buf.unmap(m)
+                    feed.feed(data)
+            elif info.get_event().type == Gst.EventType.FLUSH_STOP:
+                feed.flush()
+                GLib.idle_add(self._arib_seeked, token)
+        except Exception as e:  # noqa: BLE001
+            debuglog.write("Player", f"ARIB captions: {e}")
+        return Gst.PadProbeReturn.OK
+
+    def _arib_seeked(self, token):
+        """Main loop: the captions from before a seek go."""
+        if token == self._token and self._arib_draw is not None:
+            self._arib_early = []
+            self._arib_draw[1].stop()
+            self._arib_draw[1].start()
+        return False
+
+    def _on_arib_tracks(self, token, tracks):
+        if token == self._token:
+            self._arib_tracks = tracks
+            add = getattr(self.capture, "add_pid", None)
+            for pid in {t[0] for t in tracks} if add is not None else ():
+                add(pid)                     # a channel list without the captions' PID
+            self.emit("tracks")
+        return False
+
+    def _on_arib_caption(self, token, pid, number, text, pts, seconds):
+        """Main loop: a caption, a little before its picture shows."""
+        if token == self._token and self._arib_draw is not None and \
+                self._arib_draw[0] == (pid, number):
+            self._arib_early.append((text, pts, seconds))
+            del self._arib_early[:-50]
+            self._arib_flush()
+        return False
+
+    def _arib_flush(self):
+        clock = self._video_clock()
+        if clock is None or clock.offset is None or self._arib_draw is None:
+            return
+        drawer = self._arib_draw[1]
+        early, self._arib_early = self._arib_early, []
+        for text, pts, seconds in early:
+            t = None if pts is None else \
+                aribcap.stream_time(pts, clock.offset, self._cue_position())
+            drawer.add(text, t)
+            if text and seconds and t is not None:
+                drawer.add("", t + round(seconds * Gst.SECOND))
+
+    def _arib_follow(self, kind, key):
+        """The subtitle choice changed: draw the ARIB captions *key* (PID,
+        language number) when *kind* is "arib", else none."""
+        draw, self._arib_draw = self._arib_draw, None
+        self._arib_early = []
+        if draw is not None:
+            draw[1].stop()
+            if debuglog.enabled():
+                debuglog.write("Player", f"ARIB captions: {draw[1].summary()}")
+        if kind == "arib":
+            drawer = subrender.CaptionDrawer(self._cue_position,
+                                             lambda text: self.emit("caption-text", text))
+            self._arib_draw = (key, drawer)
+            drawer.start()
+
+    def _end_arib(self):
+        self._arib_follow(None, None)
+        self._arib_tracks = []
+
+    def _arib_label(self, code):
+        name = language_name(code)
+        return f"{name} (ARIB)" if name else _("Closed captions ({tag})").format(tag="ARIB")
 
     # -- the DVB-SUB renderer in the shadow (stage F) ---------------------------------
 
@@ -2849,6 +2986,8 @@ class Player(GObject.Object):
             pid = (getattr(self.capture, "cue_pids", None) or {}).get(key)
             if pid:
                 subs.add(pid)
+        if kind == "arib":
+            subs.add(key[0])
         audio.discard(-1)
         subs.discard(-1)
         if not audio:
@@ -3051,6 +3190,8 @@ class Player(GObject.Object):
         if self._bcues is not None:
             out += [("cue", name, name) for name in self._bcues.pids]
         out += [("ttx", p.page, p.label) for p in self.teletext_pages()]
+        out += [("arib", (pid, number), self._arib_label(code))
+                for pid, number, code in self._arib_tracks]
         if self.cc is not None and self.cc.present:
             out += [("cc", svc, self.caption_label(svc)) for svc in self.cc.services]
             out += [("cc", -ch, self.caption_label(-ch)) for ch in self.cc.channels]
@@ -3070,6 +3211,9 @@ class Player(GObject.Object):
         if self._bcues is not None and self._bcues.name:
             cur = next((i for i, e in enumerate(entries) if e[:2] == ("cue", self._bcues.name)),
                        -1)
+        elif self._arib_draw is not None:
+            cur = next((i for i, e in enumerate(entries)
+                        if e[:2] == ("arib", self._arib_draw[0])), -1)
         elif self.ttx_page:
             cur = next((i for i, e in enumerate(entries) if e[:2] == ("ttx", self.ttx_page)), -1)
         elif self.cc is not None and self.cc.service:
@@ -3159,6 +3303,7 @@ class Player(GObject.Object):
         self._cue_shadow_follow(kind)
         self._cc_draw_follow(kind, key)
         self._buffer_draw_follow(kind, key)
+        self._arib_follow(kind, key)
         self._cc_shadow_follow(kind, key)
         self._dvbsub_shadow_follow()
         self.emit("tracks")

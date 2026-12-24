@@ -44,7 +44,7 @@ def test_every_package_runs_it():
 def test_offline_skips_network_checks(monkeypatch):
     calls = []
     for name in ("check_gtk", "check_preferences", "check_elements", "check_playback",
-                 "check_hbbtv", "check_tls", "check_proxy", "check_stream", "check_iptv"):
+                 "check_hbbtv", "check_arib", "check_tls", "check_proxy", "check_stream", "check_iptv"):
         monkeypatch.setattr(selfcheck, name, lambda r, n=name: calls.append(n))
     out = io.StringIO()
     assert selfcheck.run(["--offline"], out) == 0
@@ -87,7 +87,7 @@ def test_preferences_that_do_not_open_fail_the_check(monkeypatch, tmp_path):
     def broken(self, *a):
         raise NameError("name 'folder' is not defined")
     monkeypatch.setattr(dialogs.PrefsWindow, "__init__", broken)
-    for name in ("check_gtk", "check_elements", "check_playback", "check_hbbtv"):
+    for name in ("check_gtk", "check_elements", "check_playback", "check_hbbtv", "check_arib"):
         monkeypatch.setattr(selfcheck, name, lambda r: None)
     out = io.StringIO()
     assert selfcheck.run(["--offline"], out) == 1

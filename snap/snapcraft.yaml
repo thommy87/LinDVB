@@ -97,6 +97,9 @@ parts:
       rm -f $CRAFT_PART_INSTALL/lib/lindvb/lindvb/native/*.so
       packaging/build-widevine.sh $CRAFT_PART_INSTALL/lib/lindvb/lindvb/native \
           $CRAFT_PART_BUILD/widevine-build
+      # the ARIB caption decoder (native/aribcaption)
+      packaging/build-aribcaption.sh $CRAFT_PART_INSTALL/lib/lindvb/lindvb/native \
+          $CRAFT_PART_BUILD/aribcaption-build
       install -m755 snap/local/lindvb.sh $CRAFT_PART_INSTALL/bin/lindvb
       sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.svg|' data/io.github.thommy87.LinDVB.desktop \
           > $CRAFT_PART_INSTALL/usr/share/applications/io.github.thommy87.LinDVB.desktop

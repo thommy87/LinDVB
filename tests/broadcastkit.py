@@ -42,13 +42,39 @@ TELETEXT_PAGE = 0x150
 
 
 def _arib_pes(n):
-    """An ARIB STD-B24 caption data group (enough for a demuxer to pass it on)."""
-    text = f"Caption {n}".encode()
-    unit = bytes([0x1F, 0x20]) + len(text).to_bytes(3, "big") + text
-    group = bytes([0x80, 0xFF, 0xF0, 0x00, 0x00]) + bytes([0, 0, 0]) + \
-        len(unit).to_bytes(3, "big") + unit
-    head = bytes([0x00, 0, 0, len(group) >> 8, len(group) & 0xFF])
-    return bytes([0x80, 0xFF, 0xF0]) + head + group + b"\0\0"
+    """The caption PES payload of second *n*, as Brazilian stations send
+    them: the management data (Portuguese) in even, a statement in odd ones."""
+    return arib_management("por") if n % 2 == 0 else arib_statement(f"Legenda {n}".encode())
+
+
+def _arib_group(group_id, body):
+    """The PES payload with one data group (ARIB STD-B24 vol. 1 part 3, 9.2)."""
+    group = bytes([group_id << 2, 0, 0]) + len(body).to_bytes(2, "big") + body
+    return bytes([0x80, 0xFF, 0xF0]) + group + _crc16(group).to_bytes(2, "big")
+
+
+def _crc16(data):
+    crc = 0
+    for b in data:
+        crc ^= b << 8
+        for _ in range(8):
+            crc = (crc << 1 ^ 0x1021 if crc & 0x8000 else crc << 1) & 0xFFFF
+    return crc
+
+
+def arib_management(*languages):
+    """The caption management data that names the *languages* (ISO 639-2)."""
+    body = bytes([0x3F, len(languages)])
+    for tag, code in enumerate(languages):
+        body += bytes([tag << 5 | 0x10]) + code.encode() + bytes([8 << 4])    # 960x540
+    return _arib_group(0, body + bytes(3))
+
+
+def arib_statement(text, language=1):
+    """A caption statement: the screen cleared, then *text* (coded bytes)."""
+    data = b"\x0c" + text
+    unit = bytes([0x1F, 0x20]) + len(data).to_bytes(3, "big") + data
+    return _arib_group(language, bytes([0x3F]) + len(unit).to_bytes(3, "big") + unit)
 
 
 def make(path, system, seconds=24):

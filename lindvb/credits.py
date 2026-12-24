@@ -16,6 +16,7 @@ CREDITS = (
         "https://gstreamer.freedesktop.org",
         "dash.js 4.7.4 (DASH Industry Forum), BSD-3-Clause "
         "https://github.com/Dash-Industry-Forum/dash.js",
+        "libaribcaption 1.1.2 (magicxqq), MIT https://github.com/xqq/libaribcaption",
     )),
     (N_("Built with"), (
         "GTK https://www.gtk.org",
