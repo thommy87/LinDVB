@@ -124,7 +124,7 @@ def test_stream_time_goes_over_the_wrap_of_the_pts():
 
 
 @pytest.mark.parametrize("source", ["file", "capture"])
-def test_player_draws_the_captions_in_time(library, tmp_path, source):
+def test_player_draws_the_captions_in_time(library, tmp_path, monkeypatch, source):
     """The ISDB stream with "Legenda n" at second n (odd ones)."""
     GLib, Gst = sk.gst("playbin", "tsdemux", "h264parse", "avdec_h264", "avdec_aac")
     gi = pytest.importorskip("gi")
@@ -136,11 +136,15 @@ def test_player_draws_the_captions_in_time(library, tmp_path, source):
     if not Gtk.init_check():
         pytest.skip("no display")
     openal = Gst.ElementFactory.find("openalsink")
+    openal_rank = openal.get_rank() if openal is not None else None
     if openal is not None:
         openal.set_rank(Gst.Rank.NONE)       # libopenal crashes where there is no sound device
+    from lindvb import contentguide
     from lindvb.config import DEFAULTS
     from lindvb.player import Player
     from lindvb.tuner import SegmentStore
+    # the player switches this on for the whole process: put it back afterwards
+    monkeypatch.setattr(contentguide, "INTERNET_SUBTITLES", contentguide.INTERNET_SUBTITLES)
     folder = tmp_path / "store"
     folder.mkdir()
     path = folder / "seg00000.ts"
@@ -186,3 +190,5 @@ def test_player_draws_the_captions_in_time(library, tmp_path, source):
         assert shown[-1][0] == "" and player.subtitle_tracks()[1] == -1
     finally:
         player.stop()
+        if openal is not None:
+            openal.set_rank(openal_rank)
