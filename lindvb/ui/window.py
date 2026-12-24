@@ -14,10 +14,10 @@ from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 from .. import (channelcontext, chansort, debuglog, dvbi, iptvsources, listfilter, logothumbs,
                satip, sourcestate, streamquality)
 from ..descriptors import features, ratings, styles
-from .. import updatecheck
+from .. import updatecheck, xds
 from ..channels import import_file, is_lindvb_json, parse_lindvb_json, short_text
 from ..config import APP_NAME, CACHE_DIR, old_snap_folder
-from ..epg import details_line, programme_details
+from ..epg import Event, details_line, programme_details
 from ..media_info import (aspect_label, audio_badges, audio_summary, is_audio_description, is_hdr,
                            source_label, system_label, video_class)
 from ..player import EQ_BANDS, Player
@@ -3614,10 +3614,11 @@ class MainWindow(Gtk.ApplicationWindow):
         if not c:
             return
         self._osd_secs = seconds
-        now, nxt = self.app.epg.now_next(c.epg_key)
+        now, nxt = self._now_next_xds(*self.app.epg.now_next(c.epg_key))
         self.osd_num.set_text(c.vchannel or str(c.number))
         self.osd_title.set_text(c.name)
-        self.osd_clock.set_text(hm(now.start) + "–" + hm(now.end) if now else hm(time.time()))
+        self.osd_clock.set_text(hm(now.start) + "–" + hm(now.end) if now and now.duration
+                                else hm(time.time()))
         self._update_heading()
         meta = details_line(now) if now else ""
         self.osd_meta.set_text(meta)
@@ -3632,7 +3633,7 @@ class MainWindow(Gtk.ApplicationWindow):
             self.osd_prog.set_fraction(min(1, max(0, (time.time() - now.start) / max(1, now.duration))))
             left = max(0, int(round((now.end - time.time()) / 60)))
             self.osd_left.set_text(_("{n} min left").format(n=left))
-            self.osd_prog_row.set_visible(True)
+            self.osd_prog_row.set_visible(bool(now.duration))   # XDS may tell no length
         else:
             self.osd_now.set_text(_("No programme information"))
             self.osd_prog_row.set_visible(False)
@@ -3642,6 +3643,18 @@ class MainWindow(Gtk.ApplicationWindow):
             GLib.source_remove(self._osd_timeout)
         self._osd_timeout = GLib.timeout_add_seconds(seconds or self.settings["osd_seconds"],
                                                      self._hide_osd)
+
+    def _now_next_xds(self, now, nxt):
+        """Without a guide, the programme as XDS in the captions tells it
+        (US channels, lindvb.xds)."""
+        dec = self.player.xds
+        if now is not None or dec is None:
+            return now, nxt
+        info = dec.snapshot()
+        now = xds.event(info)
+        if now is not None and nxt is None and info.next_title and now.duration:
+            nxt = Event(start=now.end, duration=0, title=info.next_title)
+        return now, nxt
 
     def _hide_osd(self):
         self.osd.set_visible(False)

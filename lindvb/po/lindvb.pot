@@ -7892,4 +7892,43 @@ msgstr ""
 
 #: lindvb/ui/dialogs.py lindvb/ui/timers.py
 msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr ""
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr ""
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr ""
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr ""
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr ""
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr ""
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr ""
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr ""
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr ""
+
+#: lindvb/analysis.py
+msgid "Call letters"
 msgstr ""

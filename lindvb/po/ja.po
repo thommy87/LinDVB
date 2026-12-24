@@ -6729,3 +6729,43 @@ msgstr "放送局の信号で終了 (VPS/PDC)"
 #: lindvb/ui/dialogs.py lindvb/ui/timers.py
 msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
 msgstr "番組が延長している間は録画を続け、チャンネルが番組の終了を通知すると停止します。この信号がない場合、タイマーは設定どおりに終了します。"
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "前のページ"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "次のページ"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "すべてのページを検索"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "「{q}」はこれまでに受信したどのページにもありません。"
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "ページ {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "サブページ {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "{n} ページ受信済み"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "レーティング"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "説明"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "コールサイン"

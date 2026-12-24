@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Preferences, channel editor, recording statistics and teletext windows."""
+"""Preferences, channel editor and recording statistics windows."""
 
 import copy
 import dataclasses
@@ -15,7 +15,6 @@ from ..config import DATA_DIR
 from ..epgsources import LANGUAGES
 from ..recformat import (AUDIO_MODE_LABELS, AUDIO_MODES, EXTRA_LABELS, FORMAT_LABELS,
                          RADIO_FORMATS, TV_FORMATS, audio_note, effective_format)
-from ..tuner import SegmentReader
 from .common import Row, dropdown, fill, rebind, scrolled, selected
 from .theme import ACCENT, ACCENT_MODES, OSD_SCHEMES, SCHEMES, apply_accent, apply_theme, system_accent, to_hex
 from ..i18n import LANGUAGES as LANGUAGES_UI, C_, _, strftime as ui_strftime
@@ -2702,132 +2701,6 @@ class StatsWindow(Gtk.Window):
         self.label.set_text("\n".join(lines))
         return True
 
-
-class TeletextWindow(Gtk.Window):
-    """Teletext pages decoded with GStreamer's teletextdec (libzvbi)."""
-
-    def __init__(self, app, parent, capture, channel):
-        super().__init__(title=_("Teletext – {name}").format(name=channel.name), transient_for=parent,
-                         default_width=560, default_height=620)
-        self.capture = capture
-        # teletext goes into the buffer while the window is open, also when
-        # the lean profile leaves it out (stage G)
-        if hasattr(capture, "want_teletext"):
-            capture.want_teletext(True)
-        self.channel = channel
-        self.page = 100
-        self.history = []
-
-        top = Gtk.Box(spacing=4, margin_start=6, margin_end=6, margin_top=6)
-        self.page_e = Gtk.SpinButton.new_with_range(100, 899, 1)
-        self.page_e.set_value(100)
-        self.page_e.connect("activate", lambda *_: self.goto(int(self.page_e.get_value())))
-        prev = Gtk.Button(icon_name="go-previous-symbolic")
-        prev.connect("clicked", lambda *_: self.goto(self.page - 1))
-        nxt = Gtk.Button(icon_name="go-next-symbolic")
-        nxt.connect("clicked", lambda *_: self.goto(self.page + 1))
-        back = Gtk.Button(icon_name="edit-undo-symbolic", tooltip_text=_("Back"))
-        back.connect("clicked", lambda *_: self.history and self.goto(self.history.pop(), False))
-        self.find_e = Gtk.SearchEntry(placeholder_text=_("Find on page"), hexpand=True)
-        self.find_e.connect("activate", lambda *_: self.find())
-        copy = Gtk.Button(icon_name="edit-copy-symbolic", tooltip_text=_("Copy page"))
-        copy.connect("clicked", lambda *_: self.get_clipboard().set(self.text.get_buffer().props.text))
-        save = Gtk.Button(icon_name="document-save-symbolic", tooltip_text=_("Save page"))
-        save.connect("clicked", lambda *_: self.save())
-        for w in (prev, self.page_e, nxt, back, self.find_e, copy, save):
-            top.append(w)
-        self.text = Gtk.TextView(editable=False, monospace=True, cursor_visible=False)
-        self.text.get_buffer().set_text(_("Waiting for teletext…"))
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        box.append(top)
-        box.append(scrolled(self.text))
-        self.set_child(box)
-        self.pipeline = None
-        if Gst.ElementFactory.find("teletextdec") is None:
-            self.text.get_buffer().set_text(_("teletextdec is missing (gst-plugins-bad with libzvbi)."))
-        else:
-            self._build()
-        self.connect("close-request", lambda *_: (self._teardown(), False)[1])
-
-    def _build(self):
-        self._teardown()
-        p = Gst.Pipeline.new("teletext")
-        src = Gst.ElementFactory.make("appsrc")
-        src.set_property("caps", Gst.Caps.from_string("video/mpegts,systemstream=(boolean)true,packetsize=(int)188"))
-        src.set_property("format", Gst.Format.BYTES)
-        src.set_property("block", True)
-        demux = Gst.ElementFactory.make("tsdemux")
-        demux.set_property("program-number", self.channel.sid)
-        self.dec = Gst.ElementFactory.make("teletextdec")
-        self.dec.set_property("page", self.page)
-        sink = Gst.ElementFactory.make("appsink")
-        sink.set_property("caps", Gst.Caps.from_string("text/x-raw,format=utf-8"))
-        sink.set_property("emit-signals", True)
-        sink.set_property("sync", False)
-        sink.connect("new-sample", self._on_sample)
-        for e in (src, demux, self.dec, sink):
-            p.add(e)
-        src.link(demux)
-        self.dec.link(sink)
-        demux.connect("pad-added", self._pad_added)
-        self.pipeline = p
-        _, end = self.capture.store.bounds()
-        start = max(0, end - int(self.capture.byte_rate() * 20))
-        from ..player import Feeder
-        self.feeder = Feeder(SegmentReader(self.capture.store, start), src)
-        p.set_state(Gst.State.PLAYING)
-        self.feeder.start()
-
-    def _pad_added(self, _d, pad):
-        caps = pad.get_current_caps() or pad.query_caps(None)
-        if caps and caps.get_structure(0).get_name() == "application/x-teletext":
-            pad.link(self.dec.get_static_pad("sink"))
-
-    def _on_sample(self, sink):
-        s = sink.emit("pull-sample")
-        buf = s.get_buffer()
-        ok, m = buf.map(Gst.MapFlags.READ)
-        if ok:
-            text = bytes(m.data).decode("utf-8", "replace")
-            buf.unmap(m)
-            GLib.idle_add(self.text.get_buffer().set_text, text)
-        return Gst.FlowReturn.OK
-
-    def goto(self, page, remember=True):
-        page = min(899, max(100, page))
-        if remember:
-            self.history.append(self.page)
-        self.page = page
-        self.page_e.set_value(page)
-        self.text.get_buffer().set_text(_("Searching page {page}…").format(page=page))
-        if self.pipeline:
-            self.dec.set_property("page", page)
-
-    def find(self):
-        buf = self.text.get_buffer()
-        q = self.find_e.get_text()
-        start = buf.get_insert()
-        it = buf.get_iter_at_mark(start)
-        res = it.forward_search(q, Gtk.TextSearchFlags.CASE_INSENSITIVE, None) or \
-            buf.get_start_iter().forward_search(q, Gtk.TextSearchFlags.CASE_INSENSITIVE, None)
-        if res:
-            buf.select_range(res[1], res[0])
-            self.text.scroll_to_iter(res[0], 0, False, 0, 0)
-
-    def save(self):
-        d = Path.home() / "Documents"
-        d.mkdir(exist_ok=True)
-        p = d / f"teletext_{self.channel.name}_{self.page}_{time.strftime('%Y%m%d_%H%M')}.txt"
-        p.write_text(self.text.get_buffer().props.text)
-
-    def _teardown(self):
-        if hasattr(self.capture, "want_teletext") and not getattr(self, "_ttx_released", False):
-            self._ttx_released = True
-            self.capture.want_teletext(False)
-        if self.pipeline:
-            self.feeder.stop()
-            self.pipeline.set_state(Gst.State.NULL)
-            self.pipeline = None
 
 class PluginsWindow(Gtk.Window):
     """Lists the loaded plugins and the conditional-access status."""

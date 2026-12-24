@@ -194,11 +194,14 @@ class CaptionCount:
         self.xds = 0                    # bytes of XDS programme data (608 field 2)
         self._xds = set()               # the fields inside an XDS packet
         self._packet = bytearray()
+        from .xds import XdsDecoder
+        self.xds_data = XdsDecoder()    # what the XDS packets say
 
     def feed(self, data, fmt="cc_data"):
         """One buffer of the caption pad, in its format: cc_data triplets,
         s334-1a triplets (field flag, two bytes) or raw 608 pairs (field 1)."""
         self.buffers += 1
+        self.xds_data.feed(data, fmt)
         if fmt == "raw":
             for i in range(0, len(data) - 1, 2):
                 self._pair(1, data[i], data[i + 1])
@@ -251,8 +254,10 @@ class CaptionCount:
             self._packet = bytearray()
 
     def summary(self):
-        """{"buffers", "xds", "608": {field: (bytes, characters)}, "708": {service: …}}."""
+        """{"buffers", "xds", "xds_data", "608": {field: (bytes, characters)},
+        "708": {service: …}}; xds_data: lindvb.xds.XdsInfo.summary."""
         return {"buffers": self.buffers, "xds": self.xds,
+                "xds_data": self.xds_data.snapshot().summary(),
                 "608": {k: tuple(v) for k, v in sorted(self.fields.items())},
                 "708": {k: tuple(v) for k, v in sorted(self.services.items())}}
 

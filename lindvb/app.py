@@ -1198,7 +1198,7 @@ class LinDVBApp(Gtk.Application):
         PluginsWindow(self, self.window).present()
 
     def show_teletext(self, capture, channel):
-        from .ui.dialogs import TeletextWindow
+        from .ui.teletext import TeletextWindow
         TeletextWindow(self, self.window, capture, channel).present()
 
 

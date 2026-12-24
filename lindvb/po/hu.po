@@ -6223,3 +6223,43 @@ msgstr "Befejezés a műsorszóró jelére (VPS/PDC)"
 #: lindvb/ui/dialogs.py lindvb/ui/timers.py
 msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
 msgstr "A felvétel folytatódik, amíg a műsor elhúzódik, és leáll, amikor a csatorna jelzi a végét. E jel nélkül az időzítő a beállítás szerint ér véget."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Előző oldal"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Következő oldal"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Keresés az összes oldalon"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "„{q}” egyik eddig fogadott oldalon sem szerepel."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "{page}. oldal"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "{n}/{total}. aloldal"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "{n} oldal érkezett"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Korhatár"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Leírás"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Hívójel"

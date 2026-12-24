@@ -6481,3 +6481,43 @@ msgstr "Termina con il segnale dell'emittente (VPS/PDC)"
 #: lindvb/ui/dialogs.py lindvb/ui/timers.py
 msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
 msgstr "La registrazione continua finché il programma si prolunga e si ferma quando il canale ne segnala la fine. Senza questo segnale il timer termina come impostato."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Pagina precedente"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Pagina successiva"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Cerca in tutte le pagine"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "«{q}» non è in nessuna delle pagine ricevute finora."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "Pagina {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "Sottopagina {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "{n} pagine ricevute"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Classificazione"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Descrizione"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Nominativo"

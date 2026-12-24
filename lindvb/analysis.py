@@ -1281,6 +1281,14 @@ def caption_lines(info):
         lines.append(_caption_part(_("CEA-708 service {n}").format(n=svc), data))
     if info.get("xds"):
         lines.append("   " + _("XDS programme data: {size}").format(size=_kb(info["xds"])))
+        labels = {"title": _("Title"), "genres": _("Genre"), "rating": _("Rating"),
+                  "length": _("Duration"), "description": _("Description"),
+                  "next_title": _("Next"), "network": _("Network"),
+                  "call_letters": _("Call letters"), "channel": _("Channel")}
+        for key, value in (info.get("xds_data") or {}).items():
+            if key == "length":
+                value = _("{m} min").format(m=value // 60)
+            lines.append(f"      {labels.get(key, key)}: {value}")
     if len(lines) == 1:
         lines.append("   " + _("only padding, no captions"))
     return lines

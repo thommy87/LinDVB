@@ -6223,3 +6223,43 @@ msgstr "Завершать по сигналу вещателя (VPS/PDC)"
 #: lindvb/ui/dialogs.py lindvb/ui/timers.py
 msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
 msgstr "Запись продолжается, пока передача затягивается, и останавливается, когда канал сигнализирует о её окончании. Без этого сигнала таймер завершается в заданное время."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Предыдущая страница"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Следующая страница"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Искать на всех страницах"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "«{q}» нет ни на одной из полученных до сих пор страниц."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "Страница {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "Подстраница {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "Получено страниц: {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Возрастной рейтинг"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Описание"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Позывной"
