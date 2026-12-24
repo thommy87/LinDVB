@@ -6215,3 +6215,31 @@ msgstr "Posturile care oferă mai multe fluxuri (prin RadioDNS sau HLS) redau ce
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Tunerul nu a recepționat semnal pe nicio frecvență. Verificați antena și cablul. Dacă sunt în regulă, probabil lipsește firmware-ul tunerului: jurnalul nucleului afișează atunci „firmware file … not found” (vedeți „sudo dmesg | grep -i firmware”). Instalați acel fișier în /lib/firmware și reconectați tunerul."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Pagina anterioară"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Pagina următoare"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Caută în toate paginile"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "„{q}” nu se află pe niciuna dintre paginile primite până acum."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "Pagina {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "Subpagina {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "Pagini primite: {n}"

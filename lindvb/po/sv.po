@@ -6215,3 +6215,31 @@ msgstr "Stationer med flera strömmar (via RadioDNS eller HLS) spelar det bästa
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Mottagaren fick ingen signal på någon frekvens. Kontrollera antennen och kabeln. Om de är i ordning saknas troligen mottagarens firmware: kärnloggen visar då ”firmware file … not found” (se ”sudo dmesg | grep -i firmware”). Lägg filen i /lib/firmware och anslut mottagaren igen."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Föregående sida"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Nästa sida"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Sök på alla sidor"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "”{q}” finns inte på någon av de sidor som tagits emot hittills."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "Sida {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "Undersida {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "{n} sidor mottagna"

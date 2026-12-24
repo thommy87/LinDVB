@@ -6215,3 +6215,31 @@ msgstr "A több adást kínáló állomások (RadioDNS vagy HLS útján) a legjo
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "A tuner egyik frekvencián sem kapott jelet. Ellenőrizze az antennát és a kábelét. Ha ezek rendben vannak, valószínűleg hiányzik a tuner firmware-je: a kernelnapló ekkor ezt írja: „firmware file … not found” (lásd: „sudo dmesg | grep -i firmware”). Másolja a fájlt a /lib/firmware mappába, és csatlakoztassa újra a tunert."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Előző oldal"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Következő oldal"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Keresés az összes oldalon"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "„{q}” egyik eddig fogadott oldalon sem szerepel."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "{page}. oldal"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "{n}/{total}. aloldal"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "{n} oldal érkezett"
