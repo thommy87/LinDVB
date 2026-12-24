@@ -240,6 +240,7 @@ class ScanEngine:
         if job["tpl"] is not None:
             self.log_line(f"\n== {job['root']} ==\n")
         self.log_line("$ " + " ".join(cmd) + "\n")
+        self._debug_start(job, a, f, cmd)
         self.proc = Gio.Subprocess.new(cmd, Gio.SubprocessFlags.STDOUT_PIPE |
                                        Gio.SubprocessFlags.STDERR_MERGE)
         self.stream = Gio.DataInputStream.new(self.proc.get_stdout_pipe())
@@ -393,6 +394,7 @@ class ScanEngine:
             stats = self._meter_source()
         except OSError:
             stats = {}
+        self._meter_last = stats
         self._meter_show(stats)
         return True
 
@@ -441,6 +443,7 @@ class ScanEngine:
             self.proc.wait_async(None, self._finished)
             return
         self.log_line(line + "\n")
+        self._debug_line(line)
         if line.lstrip().startswith(("Scanning frequency", "Scanning")):
             self.done += 1
             if self.total:
@@ -456,9 +459,61 @@ class ScanEngine:
                 text = job["out"].read_text(errors="replace")
             except OSError:
                 text = ""
-            if text:
-                self.found += parse_dvbv5(text, root=job["root"])
+            found = parse_dvbv5(text, root=job["root"]) if text else []
+            self.found += found
+            self._debug_end(proc, len(found))
         self._run_next()
+
+    # -- debug log --------------------------------------------------------------------
+
+    def _debug_start(self, job, a, f, cmd):
+        """The tuner, the first frequency and the call, so that a search that finds
+        nothing can be followed in the debug log."""
+        from .. import debuglog
+        if not debuglog.enabled():
+            return
+        from ..tunernames import describe_device, frontend_info
+        chip = (frontend_info(a, f) or {}).get("chip", "?")
+        try:
+            text = job["file"].read_text()
+        except OSError:
+            text = ""
+        first = text.split("[CHANNEL]")[1].split() if text.count("[CHANNEL]") else []
+        debuglog.write("Scan", f"adapter{a}/frontend{f}: {chip}; {describe_device(a, f)}")
+        debuglog.write("Scan", f"{text.count('[CHANNEL]')} frequencies, the first: "
+                       + " ".join(first))
+        debuglog.write("Scan", "$ " + " ".join(cmd))
+        self._debug_prev, self._debug_count = None, 0
+
+    def _debug_line(self, line):
+        """One line of dvbv5-scan; the same status line many times is written once
+        with a count."""
+        from .. import debuglog
+        if not debuglog.enabled():
+            return
+        if line == getattr(self, "_debug_prev", None):
+            self._debug_count += 1
+            return
+        self._debug_flush()
+        debuglog.write("Scan", line)
+        self._debug_prev = line
+
+    def _debug_flush(self):
+        from .. import debuglog
+        if getattr(self, "_debug_count", 0):
+            debuglog.write("Scan", f"(the line above {self._debug_count} more times)")
+        self._debug_count = 0
+
+    def _debug_end(self, proc, found):
+        from .. import debuglog
+        if not debuglog.enabled():
+            return
+        self._debug_flush()
+        self._debug_prev = None
+        code = proc.get_exit_status() if proc.get_if_exited() else "signal"
+        stats = getattr(self, "_meter_last", None) or {}
+        debuglog.write("Scan", f"dvbv5-scan ended ({code}), {found} channels; signal meter "
+                       f"last read: {stats or 'nothing'}")
 
     def _all_done(self):
         self._meter_stop()
