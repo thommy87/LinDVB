@@ -6211,3 +6211,7 @@ msgstr "Ποιότητα ήχου διαδικτυακού ραδιοφώνου"
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "Οι σταθμοί με πολλές ροές (μέσω RadioDNS ή HLS) παίζουν τον καλύτερο ήχο έως αυτόν τον ρυθμό bit. Μια ποιότητα που επιλέχθηκε για έναν σταθμό στη γραμμή ελέγχου έχει προτεραιότητα."
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "Ο δέκτης δεν έλαβε σήμα σε καμία συχνότητα. Ελέγξτε την κεραία και το καλώδιό της. Αν είναι εντάξει, πιθανότατα λείπει το υλικολογισμικό του δέκτη: το αρχείο καταγραφής του πυρήνα αναφέρει τότε «firmware file … not found» (δείτε «sudo dmesg | grep -i firmware»). Εγκαταστήστε αυτό το αρχείο στο /lib/firmware και συνδέστε ξανά τον δέκτη."
