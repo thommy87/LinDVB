@@ -177,6 +177,34 @@ def sysfs_name(adapter, frontend=0, root="/sys", pci_ids=PCI_IDS, usb_ids=USB_ID
     return ""
 
 
+def describe_device(adapter, frontend=0, root="/sys"):
+    """For the debug log: the bus ids and the kernel driver of a tuner, such as
+    "usb 2040:8265 (Hauppauge WinTV-dualHD), driver em28xx", or "unknown"."""
+    dev = Path(root) / "class" / "dvb" / f"dvb{adapter}.frontend{frontend}" / "device"
+    try:
+        dev = dev.resolve(strict=True)
+    except OSError:
+        return "unknown (no sysfs entry)"
+    parts = []
+    driver = (dev / "driver").resolve().name if (dev / "driver").exists() else ""
+    for d in (dev, *dev.parents):
+        if (d / "idVendor").exists():
+            ids = f"usb {_read(d / 'idVendor')}:{_read(d / 'idProduct')}"
+            product = " ".join(p for p in (_read(d / "manufacturer"), _read(d / "product")) if p)
+            parts.append(f"{ids} ({product})" if product else ids)
+            break
+        if (d / "subsystem_vendor").exists() and (d / "vendor").exists():
+            parts.append(f"pci {_hex(_read(d / 'vendor'))}:{_hex(_read(d / 'device'))} "
+                         f"sub {_hex(_read(d / 'subsystem_vendor'))}:"
+                         f"{_hex(_read(d / 'subsystem_device'))}")
+            break
+        if d == d.parent:
+            break
+    if driver:
+        parts.append(f"driver {driver}")
+    return ", ".join(parts) or "unknown"
+
+
 # -- the frontend's own name (FE_GET_INFO) -------------------------------------------
 
 class FrontendInfo(ctypes.Structure):

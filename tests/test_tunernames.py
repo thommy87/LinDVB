@@ -88,3 +88,15 @@ def test_reception_type_of_combined_tuners():
     assert tp.display_name(sat) == "Sat"
     sat["label"] = "Wohnzimmer"
     assert tp.display_name(sat) == "Wohnzimmer"
+
+
+def test_describe_device(tmp_path):
+    _sysfs(tmp_path, 0, {"idVendor": "2040", "idProduct": "8265", "manufacturer": "HCW",
+                         "product": "dualHD"}, usb=True)
+    drv = tmp_path / "bus" / "usb" / "drivers" / "em28xx"
+    drv.mkdir(parents=True)
+    leaf = (tmp_path / "class" / "dvb" / "dvb0.frontend0" / "device").resolve()
+    os.symlink(drv, leaf / "driver")
+    assert tn.describe_device(0, root=str(tmp_path)) == \
+        "usb 2040:8265 (HCW dualHD), driver em28xx"
+    assert tn.describe_device(5, root=str(tmp_path)) == "unknown (no sysfs entry)"
