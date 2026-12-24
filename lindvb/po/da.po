@@ -6243,3 +6243,15 @@ msgstr "Underside {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} sider modtaget"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Aldersgrænse"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Beskrivelse"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Kaldesignal"

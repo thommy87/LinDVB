@@ -6602,3 +6602,15 @@ msgstr "Ենթաէջ {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "Ստացված էջեր՝ {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Տարիքային սահմանափակում"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Նկարագրություն"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Կանչանշան"

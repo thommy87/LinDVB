@@ -6634,3 +6634,15 @@ msgstr "子頁面 {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "已收到 {n} 頁"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "分級"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "描述"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "呼號"

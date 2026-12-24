@@ -7913,3 +7913,15 @@ msgstr ""
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr ""
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr ""
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr ""
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr ""

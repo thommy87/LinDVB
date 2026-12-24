@@ -6394,3 +6394,15 @@ msgstr "उप-पृष्ठ {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} पृष्ठ प्राप्त हुए"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "रेटिंग"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "विवरण"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "कॉल साइन"

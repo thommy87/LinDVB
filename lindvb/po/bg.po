@@ -6243,3 +6243,15 @@ msgstr "Подстраница {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "Получени страници: {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Възрастова категория"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Описание"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Позивна"

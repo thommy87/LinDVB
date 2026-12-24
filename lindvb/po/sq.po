@@ -6607,3 +6607,15 @@ msgstr "Nënfaqja {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "U morën {n} faqe"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Kufiri i moshës"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Përshkrimi"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Shenja e thirrjes"

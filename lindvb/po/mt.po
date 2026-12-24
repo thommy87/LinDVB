@@ -6243,3 +6243,15 @@ msgstr "Sottopaġna {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} paġni riċevuti"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Klassifikazzjoni"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Deskrizzjoni"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Sinjal tas-sejħa"

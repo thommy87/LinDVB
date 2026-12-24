@@ -6243,3 +6243,15 @@ msgstr "Fo-leathanach {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} leathanach faighte"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Rátáil"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Cur síos"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Litreacha glaonna"

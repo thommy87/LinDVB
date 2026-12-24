@@ -6243,3 +6243,15 @@ msgstr "Podstránka {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "Prijaté stránky: {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Vhodnosť podľa veku"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Popis"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Volací znak"

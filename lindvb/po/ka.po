@@ -6634,3 +6634,15 @@ msgstr "ქვეგვერდი {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "მიღებულია {n} გვერდი"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "ასაკობრივი შეზღუდვა"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "აღწერა"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "სახმობი ნიშანი"

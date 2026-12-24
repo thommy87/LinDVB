@@ -6749,3 +6749,15 @@ msgstr "サブページ {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} ページ受信済み"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "レーティング"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "説明"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "コールサイン"

@@ -6501,3 +6501,15 @@ msgstr "Sottopagina {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} pagine ricevute"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Classificazione"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Descrizione"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Nominativo"

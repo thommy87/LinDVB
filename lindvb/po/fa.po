@@ -6286,3 +6286,15 @@ msgstr "زیرصفحهٔ {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} صفحه دریافت شد"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "رده‌بندی سنی"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "توضیحات"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "شناسهٔ ایستگاه"

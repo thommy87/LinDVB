@@ -7345,3 +7345,15 @@ msgstr "Unterseite {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} Seiten empfangen"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Altersfreigabe"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Beschreibung"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Rufzeichen"

@@ -6243,3 +6243,15 @@ msgstr "Alamlehekülg {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "Vastu võetud lehekülgi: {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Vanusepiirang"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Kirjeldus"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Kutsung"

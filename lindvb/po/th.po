@@ -6607,3 +6607,15 @@ msgstr "หน้าย่อย {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "ได้รับแล้ว {n} หน้า"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "เรตติ้ง"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "คำอธิบาย"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "สัญญาณเรียกขาน"

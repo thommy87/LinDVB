@@ -6243,3 +6243,15 @@ msgstr "{n}/{total}. aloldal"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "{n} oldal érkezett"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Korhatár"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Leírás"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Hívójel"

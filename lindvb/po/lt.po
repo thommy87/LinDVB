@@ -6243,3 +6243,15 @@ msgstr "Papuslapis {n}/{total}"
 #: lindvb/ui/teletext.py
 msgid "{n} pages received"
 msgstr "Gauta puslapių: {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Amžiaus cenzas"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Aprašas"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Šaukinys"
