@@ -6215,3 +6215,43 @@ msgstr "تشغّل المحطات التي تقدم عدة بثوث (عبر Radi
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "لم يستقبل الموالف أي إشارة على أي تردد. افحص الهوائي وكابله. إذا كانا سليمين، فالأرجح أن البرنامج الثابت للموالف مفقود: يذكر سجل النواة حينها «firmware file … not found» (انظر «sudo dmesg | grep -i firmware»). ثبّت ذلك الملف في ‎/lib/firmware ثم أعد توصيل الموالف."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "الصفحة السابقة"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "الصفحة التالية"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "البحث في كل الصفحات"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "«{q}» غير موجود في أي من الصفحات المستلمة حتى الآن."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "الصفحة {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "الصفحة الفرعية {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "تم استلام {n} صفحة"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "التصنيف العمري"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "الوصف"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "رمز النداء"

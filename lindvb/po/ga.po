@@ -6215,3 +6215,43 @@ msgstr "Seinneann stáisiúin a bhfuil roinnt sruthanna acu (trí RadioDNS nó H
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Níor ghlac an tiúnóir le comhartha ar aon mhinicíocht. Seiceáil an aeróg agus a cábla. Má tá siad i gceart, is dócha go bhfuil dochtearraí an tiúnóra ar iarraidh: deir loga an eithne ansin “firmware file … not found” (féach “sudo dmesg | grep -i firmware”). Suiteáil an comhad sin i /lib/firmware agus ceangail an tiúnóir arís."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Leathanach roimhe seo"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "An chéad leathanach eile"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Cuardaigh gach leathanach"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "Níl “{q}” ar aon cheann de na leathanaigh a fuarthas go dtí seo."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "Leathanach {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "Fo-leathanach {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "{n} leathanach faighte"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Rátáil"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Cur síos"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Litreacha glaonna"

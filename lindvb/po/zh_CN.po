@@ -6606,3 +6606,43 @@ msgstr "提供多个流的电台（通过 RadioDNS 或 HLS）播放不超过此�
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "调谐器在所有频率上都没有收到信号。请检查天线及其线缆。如果它们正常，很可能缺少调谐器的固件：此时内核日志会显示“firmware file … not found”（参见“sudo dmesg | grep -i firmware”）。请将该文件安装到 /lib/firmware，然后重新插入调谐器。"
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "上一页"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "下一页"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "搜索所有页面"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "到目前为止收到的页面中都没有“{q}”。"
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "第 {page} 页"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "子页面 {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "已收到 {n} 页"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "分级"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "描述"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "呼号"

@@ -6215,3 +6215,43 @@ msgstr "Stanice ponúkajúce viac streamov (cez RadioDNS alebo HLS) prehrávajú
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Tuner nezachytil signál na žiadnej frekvencii. Skontrolujte anténu a jej kábel. Ak sú v poriadku, pravdepodobne chýba firmvér tunera: protokol jadra potom hlási „firmware file … not found“ (pozri „sudo dmesg | grep -i firmware“). Nainštalujte tento súbor do /lib/firmware a tuner znova pripojte."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Predchádzajúca stránka"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Ďalšia stránka"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Hľadať na všetkých stránkach"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "„{q}“ nie je na žiadnej doteraz prijatej stránke."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "Stránka {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "Podstránka {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "Prijaté stránky: {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Vhodnosť podľa veku"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Popis"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Volací znak"

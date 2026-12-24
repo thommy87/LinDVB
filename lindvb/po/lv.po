@@ -6215,3 +6215,43 @@ msgstr "Stacijas ar vairākām straumēm (caur RadioDNS vai HLS) atskaņo labāk
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Uztvērējs nevienā frekvencē neuztvēra signālu. Pārbaudiet antenu un tās kabeli. Ja tie ir kārtībā, visticamāk, trūkst uztvērēja aparātprogrammatūras: kodola žurnālā tad ir “firmware file … not found” (skatiet “sudo dmesg | grep -i firmware”). Ievietojiet šo failu mapē /lib/firmware un pievienojiet uztvērēju no jauna."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Iepriekšējā lapa"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Nākamā lapa"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Meklēt visās lapās"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "“{q}” nav nevienā līdz šim saņemtajā lapā."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "Lapa {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "Apakšlapa {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "Saņemtas lapas: {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Vecuma ierobežojums"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Apraksts"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Izsaukuma signāls"

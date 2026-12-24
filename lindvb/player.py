@@ -26,7 +26,7 @@ from .media_info import (AudioTrack, audio_track_labels, hls_has_alternate_audio
 from .audioviz import AudioAnalysis, parse_spectrum  # noqa: E402
 from .loudness import LoudnessMeter, k_weighting  # noqa: E402
 from . import (captions, compat, dashlive, debuglog, flowwatch, hwaccel,  # noqa: E402
-               passthrough, subrender, trackcatalog, tsclock, vttdraw, vttload, widevine)
+               passthrough, subrender, trackcatalog, tsclock, vttdraw, vttload, widevine, xds)
 from .teletext import (DEFAULT_SUBTITLE_PAGES, TeletextPage, subtitle_pages_from_pmt,  # noqa: E402
                        teletext_in_pmt)
 from .ca import parse_pmt  # noqa: E402
@@ -638,6 +638,7 @@ class VideoBin:
 
 class Player(GObject.Object):
     cc = None                    # captions.CaptionOverlay of the current pipeline
+    xds = None                   # xds.XdsDecoder: programme data in field 2 of the captions
     __gsignals__ = {
         "state": (GObject.SignalFlags.RUN_LAST, None, (str,)),
         "error": (GObject.SignalFlags.RUN_LAST, None, (str,)),
@@ -849,7 +850,12 @@ class Player(GObject.Object):
                 self._cc_draw_follow("cc", self._sub_choice[1])
                 self._cc_shadow_follow("cc", self._sub_choice[1])
             self.cc.measure(self._measure_captions)
+            # XDS: title, rating ... of US programmes, for the OSD of a
+            # channel without a guide (lindvb.xds)
+            self.xds = xds.XdsDecoder()
+            self.cc.listen(lambda data, fmt, _t, dec=self.xds: dec.feed(data, fmt), "xds")
         else:
+            self.xds = None
             chain = head + middle
         for e in chain:
             vf.add(e)

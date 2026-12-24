@@ -6215,3 +6215,43 @@ msgstr "Stacje oferujące kilka strumieni (przez RadioDNS lub HLS) odtwarzają n
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Tuner nie odebrał sygnału na żadnej częstotliwości. Sprawdź antenę i jej kabel. Jeśli są w porządku, prawdopodobnie brakuje oprogramowania układowego tunera: dziennik jądra zgłasza wtedy „firmware file … not found” (zob. „sudo dmesg | grep -i firmware”). Umieść ten plik w /lib/firmware i podłącz tuner ponownie."
+
+#: lindvb/ui/teletext.py
+msgid "Previous page"
+msgstr "Poprzednia strona"
+
+#: lindvb/ui/teletext.py
+msgid "Next page"
+msgstr "Następna strona"
+
+#: lindvb/ui/teletext.py
+msgid "Search all pages"
+msgstr "Szukaj na wszystkich stronach"
+
+#: lindvb/ui/teletext.py
+msgid "“{q}” is on none of the pages received so far."
+msgstr "„{q}” nie ma na żadnej z dotąd odebranych stron."
+
+#: lindvb/ui/teletext.py
+msgid "Page {page}"
+msgstr "Strona {page}"
+
+#: lindvb/ui/teletext.py
+msgid "Subpage {n}/{total}"
+msgstr "Podstrona {n}/{total}"
+
+#: lindvb/ui/teletext.py
+msgid "{n} pages received"
+msgstr "Odebrane strony: {n}"
+
+#: lindvb/analysis.py
+msgid "Rating"
+msgstr "Kategoria wiekowa"
+
+#: lindvb/analysis.py
+msgid "Description"
+msgstr "Opis"
+
+#: lindvb/analysis.py
+msgid "Call letters"
+msgstr "Znak wywoławczy"
