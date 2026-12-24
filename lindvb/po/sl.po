@@ -6216,6 +6216,14 @@ msgstr "Postaje z več tokovi (prek RadioDNS ali HLS) predvajajo najboljši zvok
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Sprejemnik ni zaznal signala na nobeni frekvenci. Preverite anteno in njen kabel. Če sta v redu, verjetno manjka strojna programska oprema sprejemnika: dnevnik jedra takrat javi »firmware file … not found« (glejte »sudo dmesg | grep -i firmware«). Namestite to datoteko v /lib/firmware in sprejemnik znova priključite."
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Končaj s signalom oddajnika (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Snemanje se nadaljuje, dokler se oddaja podaljšuje, in se ustavi, ko program sporoči njen konec. Brez tega signala se časovnik konča, kot je nastavljeno."
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "Prejšnja stran"

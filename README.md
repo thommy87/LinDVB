@@ -93,8 +93,9 @@ them.
   runs on the graphics card too
 * Subtitles: DVB subtitles and teletext subtitles (pages from the channel's PMT,
   e.g. 150 or 777) drawn over the video in sync; closed captions (CEA-708) of
-  ATSC, US cable and IPTV channels, listed by service ("English (CC1)"); WebVTT
-  subtitles of HLS streams. Subtitles start switched off on every channel
+  ATSC, US cable and IPTV channels, listed by service ("English (CC1)"); ARIB
+  captions of ISDB (Japan, South America, Philippines); WebVTT subtitles of HLS
+  streams. Subtitles start switched off on every channel
 * Teletext window with page navigation, find, copy and save, opened from the "TXT"
   button in the header bar (greyed out when the channel carries no teletext)
 * Picture in picture and a channel mosaic (nine channels at once) for internet channels
@@ -121,14 +122,15 @@ them.
   is only active while radio or audio plays
 * Now playing over the radio visualisation, each part switchable in
   Preferences › Visualisation: station logo tile, album cover, artist / album and
-  year / track and title, and a clock. Song details come from the RDS RadioText of
-  DVB radio, the ICY stream title of internet radio and the tags of audio files;
+  year / track and title, and a clock. Song details come from the RDS RadioText and
+  RadioText+ of DVB radio, the ICY stream title of internet radio and the tags of audio files;
   covers from the file or the iTunes Search API, logos from a logo folder
 
 ### Recording
 
 * Recording: instant, timer (lead/follow-up time, weekday repeat, record or tune,
-  after-recording standby/hibernate/power off/quit), from the EPG, and series rules by title
+  after-recording standby/hibernate/power off/quit), from the EPG, and series rules by title;
+  optionally ending with the broadcaster's signal (VPS/PDC) when a programme runs late
 * Recording formats: TS, MPG, MP4 or MKV for TV and native MP2/MP3/AAC/AC3 for radio,
   with teletext, subtitles and EPG data; audio tracks: all, preferred language only or
   the first (MP4 keeps one). Defaults in Preferences > Recording, changeable per timer

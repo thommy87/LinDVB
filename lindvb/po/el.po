@@ -6216,6 +6216,14 @@ msgstr "Οι σταθμοί με πολλές ροές (μέσω RadioDNS ή HLS
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Ο δέκτης δεν έλαβε σήμα σε καμία συχνότητα. Ελέγξτε την κεραία και το καλώδιό της. Αν είναι εντάξει, πιθανότατα λείπει το υλικολογισμικό του δέκτη: το αρχείο καταγραφής του πυρήνα αναφέρει τότε «firmware file … not found» (δείτε «sudo dmesg | grep -i firmware»). Εγκαταστήστε αυτό το αρχείο στο /lib/firmware και συνδέστε ξανά τον δέκτη."
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Τέλος με το σήμα του σταθμού (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Η εγγραφή συνεχίζεται όσο το πρόγραμμα καθυστερεί και σταματά όταν το κανάλι σηματοδοτήσει το τέλος του. Χωρίς αυτό το σήμα ο χρονοδιακόπτης τελειώνει όπως ορίστηκε."
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "Προηγούμενη σελίδα"

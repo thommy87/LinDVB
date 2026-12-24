@@ -482,6 +482,9 @@ class PrefsWindow(Gtk.Window):
         g = group(pg, _("Timer padding"))
         spin(g, "lead_minutes", _("Start earlier by (min)"), 0, 60)
         spin(g, "follow_minutes", _("Stop later by (min)"), 0, 180)
+        switch(g, "timer_vps", _("End with the broadcaster's signal (VPS/PDC)"),
+               _("The recording goes on while the programme runs late, and stops when the channel "
+                 "signals its end. Without that signal the timer ends as set."))
         g = group(pg, _("Timers"))
         switch(g, "timer_edit_after_create", _("Open the timer window after creating a timer"),
                _("After Record in the programme guide, edit the new timer straight away."))

@@ -245,6 +245,11 @@ class TimersWindow(Gtk.Window):
         field(g, 0, 1, _("_Lead (min)"), self.lead)
         field(g, 2, 1, _("_Follow (min)"), self.follow)
         field(g, 0, 2, _("Repeat on"), days, width=5)
+        self.vps = Gtk.CheckButton(label=_("End with the broadcaster's signal (VPS/PDC)"))
+        self.vps.set_tooltip_text(
+            _("The recording goes on while the programme runs late, and stops when the channel "
+              "signals its end. Without that signal the timer ends as set."))
+        g.attach(self.vps, 1, 3, 5, 1)
 
         # what the timer does, then formats and tracks
         g = section(C_("preferences page", "Recording"))
@@ -571,6 +576,7 @@ class TimersWindow(Gtk.Window):
         self.end_e.set_text(hm(t.end))
         self.lead.set_value(t.lead)
         self.follow.set_value(t.follow)
+        self.vps.set_active(t.vps)
         for i, b in enumerate(self.day_btns):
             b.set_active(i in t.days)
         self.action.set_selected(TIMER_ACTIONS.index(t.action) if t.action in TIMER_ACTIONS else 0)
@@ -599,6 +605,7 @@ class TimersWindow(Gtk.Window):
         self.end_e.set_text(hm(now + 3900))
         self.lead.set_value(s["lead_minutes"])
         self.follow.set_value(s["follow_minutes"])
+        self.vps.set_active(bool(s.get("timer_vps", False)))
         for b in self.day_btns:
             b.set_active(False)
         self.action.set_selected(0)
@@ -649,6 +656,7 @@ class TimersWindow(Gtk.Window):
                      days=[i for i, b in enumerate(self.day_btns) if b.get_active()],
                      after=AFTER_ACTIONS[self.after.get_selected()],
                      lead=int(self.lead.get_value()), follow=int(self.follow.get_value()),
+                     vps=self.vps.get_active(),
                      action=TIMER_ACTIONS[self.action.get_selected()],
                      name_scheme="" if scheme == self._default_scheme else scheme,
                      folder=self.folder,
@@ -670,6 +678,8 @@ class TimersWindow(Gtk.Window):
         if not t:
             return
         t.id, t.enabled, t.series = old.id, old.enabled, old.series
+        if (t.channel_key, t.start) == (old.channel_key, old.start):
+            t.event_id = old.event_id
         t.status = old.status if old.id in self.app.timers.active else N_("Scheduled")
         self.app.timers.timers = [t if x.id == old.id else x for x in self.app.timers.timers]
         if t.series and self.scope.get_selected() == 0:

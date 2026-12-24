@@ -6367,6 +6367,14 @@ msgstr "कई स्ट्रीम वाले स्टेशन (RadioDNS �
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "ट्यूनर को किसी भी फ़्रीक्वेंसी पर सिग्नल नहीं मिला। एंटीना और उसकी केबल जाँचें। अगर वे ठीक हैं, तो शायद ट्यूनर का फ़र्मवेयर मौजूद नहीं है: तब कर्नेल लॉग में “firmware file … not found” लिखा होता है (देखें “sudo dmesg | grep -i firmware”)। उस फ़ाइल को /lib/firmware में रखें और ट्यूनर को फिर से लगाएँ।"
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "प्रसारक के संकेत पर समाप्त करें (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "कार्यक्रम देर तक चलने पर रिकॉर्डिंग जारी रहती है और चैनल के समाप्ति संकेत पर रुक जाती है। इस संकेत के बिना टाइमर निर्धारित समय पर समाप्त होता है।"
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "पिछला पृष्ठ"

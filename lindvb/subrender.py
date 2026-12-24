@@ -36,6 +36,7 @@ WEBVTT = "WebVTT"
 TTML = "TTML"
 CEA608 = "CEA-608"
 CEA708 = "CEA-708"
+ARIB = "ARIB"                    # lindvb.aribcap
 
 # buffers a renderer's queue holds before it throws the oldest away:
 # teletext comes in a few PES packets a frame, so about two seconds

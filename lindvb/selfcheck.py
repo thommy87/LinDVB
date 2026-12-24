@@ -369,6 +369,28 @@ def check_playback(report, sample=SAMPLE):
         report.ok(f"played the H.264/MPEG audio test stream: {detail}")
 
 
+# an ARIB STD-B24 caption as a Japanese station sends it, and its text
+ARIB_CAPTION = bytes.fromhex(
+    "80fff0040000004e3f00004a1f200000010c1f2000003f9b3720539b3137303b333020"
+    "5f9b3632303b34383020561d619b33363b333620579b3420589b323420598a87902044"
+    "90519b3137303b35303920617d7a21414ff1")
+ARIB_TEXT = "\u266c\u301c"
+
+
+def check_arib(report):
+    """The ARIB caption decoder (native/aribcaption) is there and decodes."""
+    from . import aribcap
+    try:
+        text = (aribcap.Decoder().decode(ARIB_CAPTION) or ("",))[0]
+    except RuntimeError as e:
+        report.fail(f"ARIB captions (ISDB): {e}")
+        return
+    if text == ARIB_TEXT:
+        report.ok("ARIB captions (ISDB) decode")
+    else:
+        report.fail(f"ARIB captions (ISDB): decoded {text!r}")
+
+
 def check_tls(report):
     """GIO needs a TLS backend (glib-networking) for souphttpsrc and HTTPS."""
     from gi.repository import Gio
@@ -633,7 +655,7 @@ def run(argv=None, out=None):
     where = compat.bundled() or "system packages"
     out.write(f"LinDVB {__version__} self-check ({where}, {Gst.version_string()})\n")
     checks = [check_gtk, check_preferences, check_elements, check_video_output,
-              check_playback, check_hbbtv]
+              check_playback, check_hbbtv, check_arib]
     if "--offline" not in argv:
         checks += [check_tls, check_proxy, check_stream, check_iptv, check_widevine]
     else:

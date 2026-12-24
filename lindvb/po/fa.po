@@ -6259,6 +6259,14 @@ msgstr "ایستگاه‌هایی که چند جریان دارند (از راه
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "گیرنده روی هیچ فرکانسی سیگنال دریافت نکرد. آنتن و کابل آن را بررسی کنید. اگر سالم‌اند، احتمالاً میان‌افزار گیرنده وجود ندارد: در این صورت گزارش هسته می‌گوید «firmware file … not found» (ببینید «sudo dmesg | grep -i firmware»). آن پرونده را در ‎/lib/firmware قرار دهید و گیرنده را دوباره وصل کنید."
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "پایان با سیگنال فرستنده (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "ضبط تا زمانی که برنامه طول بکشد ادامه می‌یابد و وقتی کانال پایان آن را اعلام کند متوقف می‌شود. بدون این سیگنال، زمان‌سنج طبق تنظیم پایان می‌یابد."
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "صفحهٔ قبلی"

@@ -6607,6 +6607,14 @@ msgstr "提供多個串流的電台（透過 RadioDNS 或 HLS）播放不超過�
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "調諧器在所有頻率上都沒有收到訊號。請檢查天線及其纜線。如果它們正常，很可能缺少調諧器的韌體：此時核心日誌會顯示「firmware file … not found」（參見「sudo dmesg | grep -i firmware」）。請將該檔案安裝到 /lib/firmware，然後重新插入調諧器。"
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "依電視台訊號結束 (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "節目延長期間錄製會繼續，並在頻道發出節目結束訊號時停止。沒有該訊號時，計時器會依設定時間結束。"
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "上一頁"

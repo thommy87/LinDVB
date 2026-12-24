@@ -81,6 +81,10 @@ class Timer:
     # True: formats, audio tracks and extra streams come from the preferences
     # when the recording starts (new timers); False: the values above
     general: bool = False
+    # VPS/PDC: the end follows the broadcaster's running status (lindvb.vps);
+    # event_id is the EPG event the timer was made from (0: none)
+    vps: bool = False
+    event_id: int = 0
 
     @property
     def rec_start(self):
@@ -112,6 +116,7 @@ class Timer:
                 self.start += 86400
             self.end = self.start + dur
             self.status = N_("Scheduled")
+            self.event_id = 0
 
 
 def _same_station(a, b):
@@ -390,6 +395,7 @@ class TimerManager(GObject.Object):
         self.timers: list[Timer] = []
         self.rules: list[SeriesRule] = []
         self.active = {}           # timer id or "manual:<key>" -> (Recording, capture)
+        self._vps = {}             # timer id -> lindvb.vps.VpsTracker of its recording
         self.load()
         GLib.timeout_add_seconds(5, self._tick)
 
@@ -425,6 +431,7 @@ class TimerManager(GObject.Object):
 
     def new_timer(self, channel, title, start, end, **kw):
         """A Timer with the default recording options from the preferences."""
+        kw.setdefault("vps", bool(self.app.settings.get("timer_vps", False)))
         return Timer(channel.key, channel.name, title, int(start), int(end),
                      **{**self.defaults(), "general": True, **kw})
 
@@ -471,7 +478,8 @@ class TimerManager(GObject.Object):
             self.save()
             self.emit("message", f"Timer set: {ev.title}")
             return skipped
-        t = self.add(self.new_timer(channel, ev.title, ev.start, ev.end, series=series))
+        t = self.add(self.new_timer(channel, ev.title, ev.start, ev.end, series=series,
+                                    event_id=getattr(ev, "event_id", 0) or 0))
         self.emit("message", f"Timer set: {ev.title}")
         if edit and not series and self.app.settings.get("timer_edit_after_create") \
                 and hasattr(self.app, "show_timers"):
@@ -542,7 +550,7 @@ class TimerManager(GObject.Object):
                             (ch.key, ev.title, ev.start - lead) not in known:
                         opts = dict(rule.options, general=False) if rule.options else {}
                         self.add(self.new_timer(ch, ev.title, ev.start, ev.end, series=True,
-                                                **opts))
+                                                event_id=ev.event_id or 0, **opts))
                         known.add((ch.key, ev.title, ev.start))
 
     # -- manual recording -----------------------------------------------------
@@ -680,6 +688,7 @@ class TimerManager(GObject.Object):
         write_info(rec.path, channel.name, title, event, start, fmt=fmt)
 
     def _stop(self, key):
+        self._vps.pop(key, None)
         rec, cap = self.active.pop(key, (None, None))
         if rec:
             rec.stop()
@@ -708,12 +717,9 @@ class TimerManager(GObject.Object):
             if not t.enabled:
                 continue
             if t.id in self.active or t.status == "Tuned":
-                if now >= t.rec_end:
-                    self._stop(t.id)
-                    t.status = N_("Done")
+                if self._ends(t, now):
+                    self._finish(t, now)
                     changed = True
-                    if t.days:
-                        t.next_occurrence(now)
                     self._after(t)
             elif t.rec_start <= now < t.rec_end and t.status == "Scheduled":
                 ch = self.app.db.by_key(t.channel_key)
@@ -724,7 +730,8 @@ class TimerManager(GObject.Object):
                         self.app.window.zap(ch)
                     if not t.records:
                         t.status = N_("Tuned")
-                    elif self._start(t.id, ch, t.title, timer=t):
+                    elif self._start(t.id, ch, t.title, timer=t) or \
+                            self._start_over_overtime(t, ch, now):
                         t.status = N_("Recording")
                     else:
                         t.status = N_("Failed")
@@ -736,6 +743,56 @@ class TimerManager(GObject.Object):
         if changed:
             self.save()
         return True
+
+    def _start_over_overtime(self, t, ch, now):
+        """No tuner was free for timer *t*: end the recordings that run past
+        their own end (VPS/PDC), one by one, until it can start."""
+        if ch.via_url:
+            return None
+        for late in list(self.timers):
+            if late.vps and late.id in self.active and now >= late.rec_end:
+                self._finish(late, now)
+                rec = self._start(t.id, ch, t.title, timer=t)
+                if rec:
+                    return rec
+        return None
+
+    def _finish(self, t, now):
+        """End the recording of *t*; a repeating timer moves to its next day."""
+        self._stop(t.id)
+        t.status = N_("Done")
+        if t.days:
+            # VPS/PDC can end it before its own end
+            t.next_occurrence(max(now, t.rec_end + 1))
+
+    def _ends(self, t, now):
+        """True when the recording of timer *t* is to stop now: at its end,
+        or by the broadcaster's signal (VPS/PDC) for a timer with ``vps``."""
+        go_on = self._vps_says(t, now) if t.vps and t.id in self.active else None
+        if go_on is None:
+            return now >= t.rec_end
+        return not go_on
+
+    def _vps_says(self, t, now):
+        """lindvb.vps.VpsTracker.update for the recording of *t*: True go
+        on, False stop, None no signal (the timer's end applies)."""
+        from .vps import VpsTracker
+        _rec, cap = self.active[t.id]
+        ch = self.app.db.by_key(t.channel_key) if getattr(self.app, "db", None) else None
+        pf_src = getattr(cap, "pf", None)
+        sid = getattr(ch, "sid", 0) or getattr(getattr(cap, "channel", None), "sid", 0)
+        if pf_src is None or not sid:
+            return None
+        tracker = self._vps.get(t.id)
+        if tracker is None:
+            tracker = self._vps[t.id] = VpsTracker(t.start, t.end, t.title, t.event_id,
+                                                    t.rec_end)
+        before = tracker.state
+        go_on = tracker.update(pf_src.get(sid), now)
+        if tracker.state != before:
+            from . import debuglog
+            debuglog.write("Recording", f"VPS/PDC {t.title}: {tracker.state}")
+        return go_on
 
     def _after(self, t):
         """The action after recording, once no other recording is running."""

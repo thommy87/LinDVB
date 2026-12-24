@@ -130,3 +130,72 @@ def test_content_box_cuts_plain_border():
     assert x <= 80 < x + bw and y <= 45 < y + bh and bw < 20
     # nothing to cut
     assert content_box(bytes([9, 9, 9] * 4), 2, 2, 6, 3) == (0, 0, 2, 2)
+
+
+def _uecp_rtplus(tag1, tag2, running=True, toggle=False):
+    """A UECP ODA frame (0x46) of RT+ with two (content type, start,
+    length - 1) tags."""
+    (t1, s1, l1), (t2, s2, l2) = tag1, tag2
+    b = (0x10 if toggle else 0) | (0x08 if running else 0) | (t1 >> 3)
+    c = ((t1 & 0x07) << 13) | (s1 << 7) | (l1 << 1) | (t2 >> 5)
+    d = ((t2 & 0x1F) << 11) | (s2 << 5) | l2
+    body = [0x00, 0x00, 0x00, 10, 0x46, 0x08, 0x4B, 0xD7, 0x00, b,
+            c >> 8, c & 0xFF, d >> 8, d & 0xFF, 0x12, 0x34]
+    stuffed = []
+    for v in body:
+        stuffed += [0xFD, v - 0xFD] if v in (0xFD, 0xFE, 0xFF) else [v]
+    return [0xFE] + stuffed + [0xFF]
+
+
+def _feed_all(dec, frame):
+    out = {}
+    for p in _pes_payloads(frame):
+        out.update(dec.feed(p) or {})
+    return out
+
+
+def test_rtplus_marks_artist_and_title():
+    dec = RadioTextDecoder()
+    text = b"Jetzt: Queen mit Bohemian Rhapsody"
+    assert _feed_all(dec, _uecp_rt(text)) == {"radiotext": text.decode()}
+    # artist (4) at 7, 5 characters; title (1) at 17, 17 characters
+    frame = _uecp_rtplus((4, 7, 4), (1, 17, 16))
+    got = _feed_all(dec, frame)
+    assert got == {"artist": "Queen", "title": "Bohemian Rhapsody", "album": ""}
+    assert _feed_all(dec, frame) == {}                        # repeats change nothing
+    # the station says no song runs now (news): the song goes away
+    got = _feed_all(dec, _uecp_rtplus((4, 7, 4), (1, 17, 16), running=False))
+    assert got == {"artist": "", "title": "", "album": ""}
+
+
+def test_rtplus_waits_for_the_tags_of_a_new_text():
+    dec = RadioTextDecoder()
+    _feed_all(dec, _uecp_rt(b"Queen - Bohemian Rhapsody"))
+    _feed_all(dec, _uecp_rtplus((4, 0, 4), (1, 8, 16)))
+    # a new text: the old tags would cut it wrong, so nothing until its own
+    assert _feed_all(dec, _uecp_rt(b"ABBA - Waterloo")) == {"radiotext": "ABBA - Waterloo"}
+    got = _feed_all(dec, _uecp_rtplus((4, 0, 3), (1, 7, 7)))
+    assert got == {"artist": "ABBA", "title": "Waterloo", "album": ""}
+    assert song_from({"radiotext": "ABBA - Waterloo", **got})["title"] == "Waterloo"
+
+
+def test_rtplus_song_lasts_over_texts_without_tags():
+    dec = RadioTextDecoder()
+    _feed_all(dec, _uecp_rt(b"Queen - Bohemian Rhapsody"))
+    song, none = _uecp_rtplus((4, 0, 4), (1, 8, 16)), _uecp_rtplus((0, 0, 0), (0, 0, 0))
+    _feed_all(dec, song)
+    # the hotline in between: the item still runs, its toggle bit stays
+    assert _feed_all(dec, _uecp_rt(b"Call us")) == {"radiotext": "Call us"}
+    assert _feed_all(dec, none) == {}
+    # the toggle bit flips: another item, which has no title yet
+    got = _feed_all(dec, _uecp_rtplus((0, 0, 0), (0, 0, 0), toggle=True))
+    assert got == {"artist": "", "title": "", "album": ""}
+
+
+def test_rtplus_song_goes_when_the_station_stops_sending_tags():
+    dec = RadioTextDecoder()
+    _feed_all(dec, _uecp_rt(b"Queen - Bohemian Rhapsody"))
+    _feed_all(dec, _uecp_rtplus((4, 0, 4), (1, 8, 16)))
+    assert "title" not in _feed_all(dec, _uecp_rt(b"Text one"))
+    assert "title" not in _feed_all(dec, _uecp_rt(b"Text two"))
+    assert _feed_all(dec, _uecp_rt(b"Text three"))["title"] == ""

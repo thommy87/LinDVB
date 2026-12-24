@@ -6216,6 +6216,14 @@ msgstr "Mitut voogu pakkuvad jaamad (RadioDNS-i või HLS-i kaudu) esitavad parim
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Tuuner ei saanud üheltki sageduselt signaali. Kontrolli antenni ja kaablit. Kui need on korras, puudub tõenäoliselt tuuneri püsivara: kerneli logi teatab siis „firmware file … not found“ (vt „sudo dmesg | grep -i firmware“). Paigalda see fail kausta /lib/firmware ja ühenda tuuner uuesti."
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Lõpeta ringhäälingu signaali järgi (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Salvestamine jätkub, kuni saade venib, ja peatub, kui kanal annab märku selle lõpust. Ilma selle signaalita lõpeb taimer nii, nagu määratud."
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "Eelmine lehekülg"

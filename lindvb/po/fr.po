@@ -6402,6 +6402,14 @@ msgstr "Les stations qui proposent plusieurs flux (par RadioDNS ou HLS) diffusen
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Le tuner n’a capté de signal sur aucune fréquence. Vérifiez l’antenne et son câble. S’ils sont en ordre, le micrologiciel du tuner manque probablement : le journal du noyau indique alors « firmware file … not found » (voir « sudo dmesg | grep -i firmware »). Installez ce fichier dans /lib/firmware et rebranchez le tuner."
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Terminer au signal du diffuseur (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "L'enregistrement continue tant que l'émission se prolonge et s'arrête quand la chaîne signale sa fin. Sans ce signal, la programmation se termine comme prévu."
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "Page précédente"

@@ -6216,6 +6216,14 @@ msgstr "Asemat, joilla on useita striimejä (RadioDNS:n tai HLS:n kautta), soitt
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Viritin ei saanut signaalia millään taajuudella. Tarkista antenni ja sen kaapeli. Jos ne ovat kunnossa, virittimen laiteohjelmisto todennäköisesti puuttuu: ytimen loki ilmoittaa silloin ”firmware file … not found” (ks. ”sudo dmesg | grep -i firmware”). Asenna tiedosto hakemistoon /lib/firmware ja kytke viritin uudelleen."
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Lopeta lähettäjän signaalista (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Tallennus jatkuu niin kauan kuin ohjelma venyy ja päättyy, kun kanava ilmoittaa sen loppuneen. Ilman tätä signaalia ajastus päättyy asetusten mukaan."
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "Edellinen sivu"

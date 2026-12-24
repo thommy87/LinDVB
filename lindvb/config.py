@@ -189,6 +189,9 @@ DEFAULTS = {
     "timer_edit_after_create": False,
     "lead_minutes": 2,
     "follow_minutes": 5,
+    # New timers end with the broadcaster's signal (VPS/PDC: running status
+    # of the EIT present/following, lindvb.vps) where the channel sends it.
+    "timer_vps": False,
     "screenshot_dir": str(user_dir("XDG_PICTURES_DIR", "Pictures") / APP_NAME),
     "volume": 0.8,
     # Last tuned channel (TV or radio, tuned again at start) and the last

@@ -6580,6 +6580,14 @@ msgstr "สถานีที่มีหลายสตรีม (ผ่าน 
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "จูนเนอร์ไม่ได้รับสัญญาณในความถี่ใดเลย ตรวจสอบเสาอากาศและสายสัญญาณ หากปกติดี อาจเป็นเพราะไม่มีเฟิร์มแวร์ของจูนเนอร์ ซึ่งบันทึกของเคอร์เนลจะแจ้งว่า “firmware file … not found” (ดู “sudo dmesg | grep -i firmware”) ให้ติดตั้งไฟล์นั้นลงใน /lib/firmware แล้วเสียบจูนเนอร์ใหม่"
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "สิ้นสุดตามสัญญาณของสถานี (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "การบันทึกจะดำเนินต่อไปขณะที่รายการล่าช้า และหยุดเมื่อช่องส่งสัญญาณว่ารายการจบแล้ว หากไม่มีสัญญาณนี้ ตัวตั้งเวลาจะสิ้นสุดตามที่ตั้งไว้"
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "หน้าก่อนหน้า"

@@ -35,6 +35,8 @@ cp -r "$SRC/lindvb" "$SITE/"
 # loads it from; Google's Widevine module itself is never part of the package
 rm -f "$SITE/lindvb/native/"*.so
 "$SRC/packaging/build-widevine.sh" "$SITE/lindvb/native" "$SRC/build/widevine-appimage" >/dev/null
+# the ARIB caption decoder (native/aribcaption)
+"$SRC/packaging/build-aribcaption.sh" "$SITE/lindvb/native" "$SRC/build/aribcaption-appimage" >/dev/null
 # Which package this is, for the update check (lindvb/updatecheck.py): a
 # release when it is built for the tag of the version (RELEASE_TAG, set by
 # the Release workflow, whose draft has no tag yet) or the commit carries

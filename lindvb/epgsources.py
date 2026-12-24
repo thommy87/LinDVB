@@ -718,9 +718,12 @@ class EITCollector:
     service_id)`` is called from the streaming thread.
     """
 
-    def __init__(self, on_events, language="", descriptors="dvb"):
+    def __init__(self, on_events, language="", descriptors="dvb", on_pf=None):
         from .ca import SectionAssembler
         self.on_events = on_events
+        # every present/following section of the actual stream, also the
+        # repeats: lindvb.vps.PresentFollowing (running status for VPS/PDC)
+        self.on_pf = on_pf
         self.language = language
         self.descriptors = descriptors    # the reader (lindvb.delivery, Delivery.descriptors)
         self._asm = SectionAssembler()
@@ -729,6 +732,8 @@ class EITCollector:
     def feed_section(self, section):
         if len(section) < 18 or not (0x4E <= section[0] <= 0x6F) or not section[1] & 0x80:
             return
+        if section[0] == 0x4E and self.on_pf is not None:
+            self.on_pf(section)
         sig = zlib.crc32(section)
         if sig in self._seen:
             return

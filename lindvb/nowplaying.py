@@ -5,6 +5,8 @@
   ancillary data at the end of each MPEG audio PES packet, stored back to front
   and closed by ``<length> 0xFD``. The bytes form UECP frames (``0xFE`` …
   ``0xFF``); message code ``0x0A`` is the RadioText, e.g. "Artist - Title".
+  RadioText+ (message ``0x46``, ODA ``0x4BD7``) marks which part of it is
+  the artist and which the title.
 * Internet radio sends the song as ICY ``StreamTitle``, which GStreamer turns
   into a title tag ("Artist - Title").
 * Album covers come from the file's tags, or are looked up online (iTunes
@@ -51,31 +53,137 @@ def rds_to_str(data):
     return " ".join("".join(out).split())
 
 
+# RadioText+ (RT+, IEC 62106 / the RDS Forum's RT+ specification): an RDS
+# open data application that marks parts of the RadioText as artist, title
+# and so on. UECP carries it as ODA data (message 0x46) with the
+# application id 0x4BD7.
+MEC_ODA_DATA = 0x46
+RTPLUS_AID = 0x4BD7
+# content types of RT+ that make up the song
+RTP_TITLE, RTP_ALBUM, RTP_ARTIST, RTP_BAND = 1, 2, 4, 9
+
+
+def rtplus_tags(frame):
+    """(item running, item toggle, [(content type, start, length - 1)] * 2)
+    of a UECP ODA frame of RT+, or None. *frame* is the unstuffed frame: 0
+    start, 1-2 ADD, 3 SQC, 4 MFL, 5 MEC, 6 MEL (8), 7-8 AID, 9 configuration,
+    10 the last five bits of group block B, 11-12 block C, 13-14 block D (the
+    layout Kodi's RDS decoder reads, VideoPlayerRadioRDS.cpp)."""
+    if len(frame) < 15 or frame[6] != 8 or frame[5] != MEC_ODA_DATA or \
+            (frame[7] << 8 | frame[8]) != RTPLUS_AID:
+        return None
+    b, c1, c2, d1, d2 = frame[10:15]
+    tag1 = (((b & 0x07) << 3) | (c1 >> 5), ((c1 & 0x1F) << 1) | (c2 >> 7), (c2 >> 1) & 0x3F)
+    tag2 = (((c2 & 0x01) << 5) | (d1 >> 3), ((d1 & 0x07) << 3) | (d2 >> 5), d2 & 0x1F)
+    return bool(b & 0x08), bool(b & 0x10), [tag1, tag2]
+
+
+def rtplus_song(raw, tags):
+    """{"artist", "title", "album"} that the RT+ *tags* mark in the
+    RadioText (*raw*: its bytes, which the positions count in)."""
+    song = {}
+    names = {RTP_TITLE: "title", RTP_ALBUM: "album", RTP_ARTIST: "artist", RTP_BAND: "artist"}
+    for kind, start, extra in tags:         # the length without the first character
+        name = names.get(kind)
+        if not name or start >= len(raw) or name in song:
+            continue
+        part = rds_to_str(raw[start:start + extra + 1])
+        if part:
+            song[name] = part
+    return song
+
+
 class RadioTextDecoder:
     """Collects UECP frames from the RDS bytes at the end of MPEG audio PES
-    packets and returns each new RadioText."""
+    packets: the RadioText, and the RT+ tags that mark artist and title in
+    it."""
 
     def __init__(self):
         self.text = ""
+        self.song = {}                  # artist, title, album from RT+
+        self._raw = b""                 # the RadioText's bytes (RT+ counts in them)
+        self._tags = None               # rtplus_tags of the last frame for this text
+        self._item = {}                 # the parts of the song known so far
+        self._toggle = None             # its item toggle bit: flips with the next song
+        self._untagged = 0              # RadioTexts since the last RT+ frame
         self._buf = None
         self._stuffed = False
 
     def feed_tail(self, tail):
         """``tail``: the last bytes of a PES payload (or all of it).
         Returns the RadioText when a new one is complete, else None."""
+        new = self.feed(tail)
+        return new.get("radiotext") if new else None
+
+    def feed(self, tail):
+        """Like feed_tail, but returns what changed as player metadata:
+        "radiotext", and with RT+ "artist", "title" and "album" ("" when
+        the station marks no song now). None when nothing changed."""
         if len(tail) < 3 or tail[-1] != UECP_STUFF:
             return None
         n = tail[-2]
         if n == 0 or n > len(tail) - 2:
             return None
-        new = None
+        out = {}
         for val in reversed(tail[-2 - n:-2]):
-            got = self._byte(val)
-            if got is not None:
-                new = got
-        return new
+            frame = self._byte(val)
+            if frame is not None:
+                out.update(self._frame(frame))
+        return out or None
+
+    def _frame(self, buf):
+        out = {}
+        if buf[5] == MEC_RADIOTEXT:
+            if len(buf) <= 10:
+                return out
+            # 0 start, 1-2 ADD, 3 SQC, 4 MFL, 5 MEC, 6 DSN, 7 PSN, 8 MEL, 9 flags, 10.. text
+            length = buf[8] - 1
+            raw = bytes(buf[10:min(10 + length, len(buf) - 3)])
+            text = rds_to_str(raw)
+            if text and text != self.text:
+                self.text, self._raw = text, raw
+                out["radiotext"] = text
+                # RT+ positions count in the text they came with: wait for
+                # the tags of the new one (the station sends them right after)
+                self._tags = None
+                self._untagged += 1
+                if self.song and self._untagged > 2:
+                    out.update(self._set_song({}))      # RT+ is no longer sent
+            return out
+        tags = rtplus_tags(buf)
+        if tags is None:
+            return out
+        self._untagged = 0
+        if tags != self._tags and self._raw:
+            self._tags = tags
+            out.update(self._set_song(self._item_of(*tags)))
+        return out
+
+    def _item_of(self, running, toggle, tags):
+        """The song as RT+ describes it: an item lasts while it is running
+        and its toggle bit stays, also over texts that do not name it."""
+        if not running:
+            return {}
+        new = rtplus_song(self._raw, tags)
+        old = self._item if toggle == self._toggle else {}
+        self._toggle = toggle
+        if new.get("title", old.get("title")) != old.get("title"):
+            old = {}
+        return {**old, **new}
+
+    def _set_song(self, item):
+        """Take over *item*; returns the metadata that changed with it."""
+        self._item = item
+        song = {k: item.get(k, "") for k in ("artist", "title", "album")} \
+            if item.get("title") else {}
+        if song == self.song:
+            return {}
+        self.song = song
+        # no song (news, talk): the RadioText alone again
+        return song or {"artist": "", "title": "", "album": ""}
 
     def _byte(self, val):
+        """The next byte; returns the unstuffed frame once it is complete."""
         if val == UECP_START:
             self._buf, self._stuffed = [], False
         buf = self._buf
@@ -92,8 +200,8 @@ class RadioTextDecoder:
             buf.append(val)
             if val == UECP_STUFF and len(buf) > 1:
                 self._stuffed = True
-        # byte 5 is the message element code: only RadioText is wanted
-        if len(buf) == 6 and buf[5] != MEC_RADIOTEXT:
+        # byte 5 is the message element code: RadioText and RT+ are wanted
+        if len(buf) == 6 and buf[5] not in (MEC_RADIOTEXT, MEC_ODA_DATA):
             self._buf = None
             return None
         if len(buf) > _MAX_FRAME:
@@ -101,12 +209,7 @@ class RadioTextDecoder:
             return None
         if val == UECP_STOP and not self._stuffed and len(buf) > 10:
             self._buf = None
-            # 0 start, 1-2 ADD, 3 SQC, 4 MFL, 5 MEC, 6 DSN, 7 PSN, 8 MEL, 9 flags, 10.. text
-            length = buf[8] - 1
-            text = rds_to_str(buf[10:min(10 + length, len(buf) - 3)])
-            if text and text != self.text:
-                self.text = text
-                return text
+            return buf
         return None
 
 

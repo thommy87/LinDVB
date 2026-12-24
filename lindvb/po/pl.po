@@ -6216,6 +6216,14 @@ msgstr "Stacje oferujące kilka strumieni (przez RadioDNS lub HLS) odtwarzają n
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Tuner nie odebrał sygnału na żadnej częstotliwości. Sprawdź antenę i jej kabel. Jeśli są w porządku, prawdopodobnie brakuje oprogramowania układowego tunera: dziennik jądra zgłasza wtedy „firmware file … not found” (zob. „sudo dmesg | grep -i firmware”). Umieść ten plik w /lib/firmware i podłącz tuner ponownie."
 
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Kończ na sygnał nadawcy (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Nagrywanie trwa, dopóki program się przedłuża, i kończy się, gdy kanał zasygnalizuje jego koniec. Bez tego sygnału timer kończy się zgodnie z ustawieniem."
+
 #: lindvb/ui/teletext.py
 msgid "Previous page"
 msgstr "Poprzednia strona"
