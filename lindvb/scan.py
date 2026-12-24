@@ -149,6 +149,11 @@ def scan_command(adapter, frontend, scan_file, out_file, lnb="UNIVERSAL",
     if not tool:
         raise FileNotFoundError("dvbv5-scan not found. Install v4l-utils / dvb-tools.")
     cmd = [tool, "-a", str(adapter), "-f", str(frontend), "-O", "DVBV5", "-o", out_file]
+    # dvbv5-scan writes "Scanning frequency #n" to stdout, which a pipe buffers until
+    # the end: line buffering lets the search show its progress as it goes.
+    stdbuf = shutil.which("stdbuf")
+    if stdbuf:
+        cmd = [stdbuf, "-oL", *cmd]
     if lnb:
         cmd += ["-l", lnb]
     if diseqc >= 0:

@@ -151,3 +151,13 @@ def test_target_group():
     assert st.target_group(chans, st.Tuning("dvb-s", 12000000, "v", 27500, diseqc=2),
                            "28.2°E") == "28.2°E"
     assert st.target_group(chans, st.Tuning("dvb-c-a", 114000, symbol_rate=6900), "Cable") == "Cable"
+
+
+def test_scan_command_line_buffered(monkeypatch):
+    """dvbv5-scan's progress lines go to a buffered stdout: stdbuf makes them come
+    one by one; without stdbuf the tool runs as it is."""
+    tools = {"dvbv5-scan": "/usr/bin/dvbv5-scan", "stdbuf": "/usr/bin/stdbuf"}
+    monkeypatch.setattr("shutil.which", lambda name: tools.get(name))
+    assert scan_command(0, 0, "in", "out")[:3] == ["/usr/bin/stdbuf", "-oL", "/usr/bin/dvbv5-scan"]
+    del tools["stdbuf"]
+    assert scan_command(0, 0, "in", "out")[0] == "/usr/bin/dvbv5-scan"

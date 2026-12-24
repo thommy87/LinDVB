@@ -219,6 +219,7 @@ class ScanEngine:
     def _stop(self):
         self._cancel = True                  # single-cable search (thread)
         self.jobs = []
+        self._debug_flush()
         if self.proc:
             self.proc.force_exit()
 
