@@ -1214,4 +1214,37 @@ def main():
     fonts.register()                # Jost and Josefin Sans for the visualisations
     fdlimit.raise_limit()           # safety net for buffers held below LinDVB, see fdlimit
     watchdog.start(CACHE_DIR / "hang.log")
-    return LinDVBApp().run(sys.argv)
+    app = LinDVBApp()
+    quit_on_signals(app)
+    return app.run(sys.argv)
+
+
+def quit_on_signals(app, grace=10.0):
+    """End LinDVB the normal way on SIGTERM (logout, shutdown, kill) and
+    SIGHUP (its terminal closed): do_shutdown stops the captures and removes
+    their timeshift buffers, which take up to several gigabytes each and
+    stayed on the disk when LinDVB was simply killed. Should the shutdown
+    hang (a pipeline that does not stop), a thread removes the buffers after
+    *grace* seconds and ends LinDVB. SIGINT (Ctrl+C) is PyGObject's: it quits
+    the same way."""
+    import signal
+
+    def last_resort(signum):
+        time.sleep(grace)
+        tuners = getattr(app, "tuners", None)
+        for cap in list(getattr(tuners, "captures", {}).values()):
+            cap.store.cleanup()
+        os._exit(128 + signum)
+
+    def on_signal(signum):
+        from . import debuglog
+        debuglog.log(f"signal {signum}: quitting")
+        if not getattr(app, "_quitting", False):
+            app._quitting = True
+            threading.Thread(target=last_resort, args=(signum,), daemon=True,
+                             name="quit-on-signal").start()
+            app.quit()
+        return GLib.SOURCE_CONTINUE
+
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        GLib.unix_signal_add(GLib.PRIORITY_HIGH, sig, on_signal, sig)

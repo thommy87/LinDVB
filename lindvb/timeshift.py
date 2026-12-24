@@ -64,7 +64,10 @@ LEAN_FREE_MB = 16384
 MMC_MAJOR = 179                   # block device major number of mmcblk
 
 STALE_SECONDS = 600               # a buffer nothing wrote to for so long is left over
-_BUFFER_DIR = re.compile(r"a\d+-\w+$")     # tempfile.mkdtemp(prefix="a<adapter>-")
+DEAD_OWNER_SECONDS = 60           # ... or so long, when the LinDVB that wrote it is gone
+# tempfile.mkdtemp(prefix=buffer_prefix(adapter)): "a<adapter>-p<pid>-<random>";
+# buffers of older versions have no "p<pid>-"
+_BUFFER_DIR = re.compile(r"a\d+-(?:p(\d+)-)?\w+$")
 _SEGMENT = re.compile(r"seg\d+\.ts$")
 
 
@@ -334,13 +337,78 @@ def bases(settings):
     return out
 
 
-def cleanup_stale(settings, now=None):
-    """Remove buffers a crashed or killed LinDVB left behind (in memory they
-    would hold RAM until the next reboot). A buffer is left over when nothing
-    was written to it for STALE_SECONDS; running captures write all the time."""
+def buffer_prefix(adapter):
+    """The name of a new buffer folder starts with this: the adapter and the
+    process that writes it, so a later start can tell a left over buffer by
+    its owner being gone (cleanup_stale)."""
+    return f"a{adapter}-p{os.getpid()}-"
+
+
+def _in_flatpak():
+    return bool(os.environ.get("FLATPAK_ID")) or os.path.exists("/.flatpak-info")
+
+
+def _owner_gone(pid):
+    """True when no process *pid* runs any more. Inside a Flatpak every start
+    has a process namespace of its own, so the number says nothing there."""
+    if _in_flatpak():
+        return False
+    if pid == os.getpid():
+        # a number of an earlier boot can come round again; cleanup_stale
+        # runs before this LinDVB starts a capture, so this is not ours
+        return True
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    except OSError:              # EPERM: it runs, as another user or confined
+        return False
+    return False
+
+
+def other_bases():
+    """The timeshift folders and RAM folders of the other LinDVB packages of
+    this user (deb or AppImage, snap, Flatpak), as far as this one can see
+    them: a buffer the snap left behind is not found by the AppImage's own
+    cleanup, and the other way round, and takes up the disk until that
+    package runs again."""
+    from .config import _snap_real_home
+    home = _snap_real_home() or Path(os.path.expanduser("~"))
+    uid = os.getuid()
+    shm = Path("/dev") / "shm"
+    out = [home / ".cache" / "lindvb" / "timeshift",
+           home / "snap" / "lindvb" / "common" / ".cache" / "lindvb" / "timeshift",
+           home / ".var" / "app" / "io.github.thommy87.LinDVB" / "cache" / "lindvb" / "timeshift",
+           shm / f"lindvb-{uid}", shm / f"snap.lindvb.lindvb-{uid}"]
+    return out
+
+
+def _size(files):
+    total = 0
+    for f in files:
+        try:
+            total += f.stat().st_size
+        except OSError:
+            pass
+    return total
+
+
+def cleanup_stale(settings, now=None, _others=None):
+    """Remove buffers a crashed or killed LinDVB left behind: on the disk they
+    take up gigabytes, in memory they would hold RAM until the next reboot.
+    A buffer is left over when the LinDVB that wrote it no longer runs, or
+    when nothing was written to it for STALE_SECONDS (running captures write
+    all the time). Runs once at the start, before the first capture.
+    Returns [(folder, bytes)]."""
     now = now or time.time()
     removed = []
-    for base in bases(settings):
+    own = []
+    for b in bases(settings):
+        if b not in own:
+            own.append(b)
+    others = [b for b in (other_bases() if _others is None else _others) if b not in own]
+    for base in own + others:
+        foreign = base in others
         try:
             dirs = [d for d in base.iterdir() if d.is_dir() and _BUFFER_DIR.match(d.name)]
         except OSError:
@@ -354,9 +422,17 @@ def cleanup_stale(settings, now=None):
                 newest = max([f.stat().st_mtime for f in files] or [d.stat().st_mtime])
             except OSError:
                 continue
-            if now - newest > STALE_SECONDS:
+            idle = now - newest
+            pid = _BUFFER_DIR.match(d.name).group(1)
+            # another package's buffer: its process numbers may belong to
+            # another namespace, so only the time counts there
+            gone = (not foreign and pid is not None and idle > DEAD_OWNER_SECONDS
+                    and _owner_gone(int(pid)))
+            if gone or idle > STALE_SECONDS:
+                size = _size(files)
                 shutil.rmtree(d, ignore_errors=True)
-                removed.append(d)
+                if not d.exists():
+                    removed.append((d, size))
     return removed
 
 

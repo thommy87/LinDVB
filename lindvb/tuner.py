@@ -337,12 +337,12 @@ class Capture(GObject.Object):
         base = self.plan.dir
         try:
             base.mkdir(parents=True, exist_ok=True)
-            tmp = tempfile.mkdtemp(prefix=f"a{adapter}-", dir=base)
+            tmp = tempfile.mkdtemp(prefix=timeshift.buffer_prefix(adapter), dir=base)
         except OSError:
             # e.g. no /dev/shm in this sandbox: fall back to the timeshift folder
             base = timeshift.disk_dir(settings)
             base.mkdir(parents=True, exist_ok=True)
-            tmp = tempfile.mkdtemp(prefix=f"a{adapter}-", dir=base)
+            tmp = tempfile.mkdtemp(prefix=timeshift.buffer_prefix(adapter), dir=base)
         self.store = SegmentStore(tmp)
         self.users = set()
         self.started_at = time.time()
@@ -1391,8 +1391,11 @@ class TunerManager(GObject.Object):
         self.captures = {}           # adapter -> Capture
         self._probe = probe or tunerprofiles.probe_delivery_systems
         self._systems = {}           # (adapter, frontend) -> delivery systems
-        # buffers a crashed LinDVB left (in RAM they would stay until a reboot)
-        timeshift.cleanup_stale(settings)
+        # buffers a crashed or killed LinDVB left (on the disk gigabytes, in
+        # RAM they would stay until a reboot)
+        for folder, size in timeshift.cleanup_stale(settings):
+            debuglog.write("Tuner", f"removed a left over timeshift buffer: {folder} "
+                                    f"({size // timeshift.MB} MB)")
 
     def _plugin_args(self):
         """The plugins argument of a new Capture (left out without plugins)."""
@@ -1527,7 +1530,12 @@ class TunerManager(GObject.Object):
 
     def shutdown(self):
         for cap in list(self.captures.values()):
-            cap.destroy()
+            try:
+                cap.destroy()
+            except Exception as e:
+                # the buffer goes in any case: it can take gigabytes of the disk
+                debuglog.write("Tuner", f"adapter {cap.adapter} did not stop cleanly: {e}")
+                cap.store.cleanup()
         self.captures.clear()
 
 
