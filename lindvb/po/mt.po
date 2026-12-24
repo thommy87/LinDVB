@@ -6211,3 +6211,7 @@ msgstr "Kwalità tal-ħoss tar-radju tal-internet"
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "L-istazzjonijiet b'diversi streams (permezz ta' RadioDNS jew HLS) idoqqu l-aħjar ħoss sa din ir-rata ta' bits. Kwalità magħżula għal stazzjon fil-bar tal-kontroll għandha prijorità."
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "It-tuner ma rċieva l-ebda sinjal fuq l-ebda frekwenza. Iċċekkja l-antenna u l-kejbil tagħha. Jekk huma f’ordni, x’aktarx li l-firmware tat-tuner huwa nieqes: il-log tal-kernel imbagħad jgħid “firmware file … not found” (ara “sudo dmesg | grep -i firmware”). Installa dak il-fajl f’/lib/firmware u erġa’ qabbad it-tuner."

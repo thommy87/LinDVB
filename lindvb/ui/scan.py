@@ -16,10 +16,17 @@ from .. import satedit
 from .. import scanlists as sl
 from ..channels import parse_dvbv5
 from ..scan import (find_adapters, is_virtual_adapter, scan_command, signal_meter,
-                    write_scan_file)
+                    status_bits, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from .common import dropdown, labeled, scrolled
 from ..i18n import _
+
+def NO_SIGNAL_HINT():       # noqa: N802 - a translated text, looked up when shown
+    return _("The tuner did not see a signal on any frequency. Check the antenna and its "
+             "cable. If they are fine, the firmware of the tuner is probably missing: the "
+             "kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i "
+             "firmware”). Install that file into /lib/firmware and plug the tuner in again.")
+
 
 LNB_TYPES = [(_("Universal (9750/10600, 11700)"), "UNIVERSAL"), (_("Single 10750"), "L10750"),
              (_("Single 10700"), "L10700"), (_("Single 11300"), "L11300"), ("C-Band", "C-BAND"),
@@ -114,6 +121,7 @@ class ScanEngine:
         win = self.app.window
         if win.capture and win.capture.adapter == a:
             win.stop_playback()
+        self._status_seen = self._status_any = 0     # dvbv5-scan's frontend status lines
         if self.satip is not None:
             self._start_satip(jobs)
             return
@@ -444,6 +452,10 @@ class ScanEngine:
             return
         self.log_line(line + "\n")
         self._debug_line(line)
+        bits = status_bits(line)
+        if bits is not None:
+            self._status_seen += 1
+            self._status_any |= bits
         if line.lstrip().startswith(("Scanning frequency", "Scanning")):
             self.done += 1
             if self.total:
@@ -967,6 +979,8 @@ class ScanWindow(ScanEngine, Gtk.Window):
     def _search_done(self, chans):
         if not chans:
             self.log_line(_("\nNo channels found.\n"))
+            if getattr(self, "_status_seen", 0) and not self._status_any:
+                self.log_line(NO_SIGNAL_HINT() + "\n")
             return
         self._merge(chans)
 

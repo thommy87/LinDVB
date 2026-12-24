@@ -6602,3 +6602,7 @@ msgstr "網路電台的音質"
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "提供多個串流的電台（透過 RadioDNS 或 HLS）播放不超過此位元率的最佳音質。在控制列中為電台選擇的品質優先。"
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "調諧器在所有頻率上都沒有收到訊號。請檢查天線及其纜線。如果它們正常，很可能缺少調諧器的韌體：此時核心日誌會顯示「firmware file … not found」（參見「sudo dmesg | grep -i firmware」）。請將該檔案安裝到 /lib/firmware，然後重新插入調諧器。"

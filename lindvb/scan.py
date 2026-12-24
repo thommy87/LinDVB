@@ -161,6 +161,16 @@ def scan_command(adapter, frontend, scan_file, out_file, lnb="UNIVERSAL",
     return cmd
 
 
+_STATUS = re.compile(r"\((0x[0-9a-fA-F]+)\)")
+
+
+def status_bits(line):
+    """The frontend status dvbv5-scan prints on a line ("Lock   (0x1f) Signal= ..."),
+    or None when the line has none. 0x00 means the tuner saw no signal at all."""
+    m = _STATUS.search(line)
+    return int(m.group(1), 16) if m else None
+
+
 def find_adapters():
     """List DVB adapters as (adapter, frontend, name) using sysfs/devfs."""
     res = []

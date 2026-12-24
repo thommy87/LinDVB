@@ -6602,3 +6602,7 @@ msgstr "ინტერნეტ რადიოს ხმის ხარის
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "რამდენიმე ნაკადის მქონე სადგურები (RadioDNS-ით ან HLS-ით) უკრავს საუკეთესო ხმას ამ ბიტრეიტამდე. მართვის ზოლში სადგურისთვის არჩეულ ხარისხს უპირატესობა აქვს."
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "ტიუნერმა სიგნალი ვერცერთ სიხშირეზე ვერ მიიღო. შეამოწმეთ ანტენა და მისი კაბელი. თუ ისინი წესრიგშია, სავარაუდოდ ტიუნერის ჩაშენებული პროგრამა აკლია: ბირთვის ჟურნალში მაშინ წერია „firmware file … not found“ (იხ. „sudo dmesg | grep -i firmware“). დააყენეთ ეს ფაილი /lib/firmware-ში და ტიუნერი ხელახლა შეაერთეთ."

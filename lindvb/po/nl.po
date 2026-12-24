@@ -6211,3 +6211,7 @@ msgstr "Geluidskwaliteit van internetradio"
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "Zenders met meerdere streams (via RadioDNS of HLS) spelen het beste geluid tot deze bitrate. Een kwaliteit die in de bedieningsbalk voor een zender is gekozen, gaat voor."
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "De tuner heeft op geen enkele frequentie een signaal ontvangen. Controleer de antenne en de kabel. Zijn die in orde, dan ontbreekt waarschijnlijk de firmware van de tuner: het kernellogboek meldt dan ‘firmware file … not found’ (zie ‘sudo dmesg | grep -i firmware’). Plaats dat bestand in /lib/firmware en sluit de tuner opnieuw aan."

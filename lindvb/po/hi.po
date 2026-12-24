@@ -6362,3 +6362,7 @@ msgstr "इंटरनेट रेडियो की ध्वनि गु�
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "कई स्ट्रीम वाले स्टेशन (RadioDNS या HLS के ज़रिए) इस बिटरेट तक की सर्वोत्तम ध्वनि चलाते हैं। नियंत्रण पट्टी में किसी स्टेशन के लिए चुनी गई गुणवत्ता को प्राथमिकता मिलती है।"
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "ट्यूनर को किसी भी फ़्रीक्वेंसी पर सिग्नल नहीं मिला। एंटीना और उसकी केबल जाँचें। अगर वे ठीक हैं, तो शायद ट्यूनर का फ़र्मवेयर मौजूद नहीं है: तब कर्नेल लॉग में “firmware file … not found” लिखा होता है (देखें “sudo dmesg | grep -i firmware”)। उस फ़ाइल को /lib/firmware में रखें और ट्यूनर को फिर से लगाएँ।"

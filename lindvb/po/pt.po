@@ -6397,3 +6397,7 @@ msgstr "Qualidade de som da rádio pela Internet"
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "As estações que oferecem várias transmissões (por RadioDNS ou HLS) reproduzem o melhor som até esta taxa de bits. Uma qualidade escolhida para uma estação na barra de controlo tem prioridade."
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "O sintonizador não detetou sinal em nenhuma frequência. Verifique a antena e o cabo. Se estiverem bem, provavelmente falta o firmware do sintonizador: o registo do kernel indica então «firmware file … not found» (veja «sudo dmesg | grep -i firmware»). Instale esse ficheiro em /lib/firmware e volte a ligar o sintonizador."

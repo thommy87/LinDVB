@@ -6211,3 +6211,7 @@ msgstr "Cáilíocht fuaime raidió idirlín"
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "Seinneann stáisiúin a bhfuil roinnt sruthanna acu (trí RadioDNS nó HLS) an fhuaim is fearr suas go dtí an ráta giotán seo. Bíonn tosaíocht ag cáilíocht a roghnaíodh do stáisiún sa bharra rialaithe."
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "Níor ghlac an tiúnóir le comhartha ar aon mhinicíocht. Seiceáil an aeróg agus a cábla. Má tá siad i gceart, is dócha go bhfuil dochtearraí an tiúnóra ar iarraidh: deir loga an eithne ansin “firmware file … not found” (féach “sudo dmesg | grep -i firmware”). Suiteáil an comhad sin i /lib/firmware agus ceangail an tiúnóir arís."

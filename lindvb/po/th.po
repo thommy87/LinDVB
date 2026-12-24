@@ -6575,3 +6575,7 @@ msgstr "คุณภาพเสียงของวิทยุอินเท
 #: lindvb/ui/dialogs.py
 msgid "Stations that offer several streams (by RadioDNS, or HLS) play the best sound up to this bitrate. A quality chosen for a station in the control bar wins."
 msgstr "สถานีที่มีหลายสตรีม (ผ่าน RadioDNS หรือ HLS) จะเล่นเสียงที่ดีที่สุดไม่เกินบิตเรตนี้ คุณภาพที่เลือกให้สถานีในแถบควบคุมจะมีความสำคัญกว่า"
+
+#: lindvb/ui/scan.py
+msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
+msgstr "จูนเนอร์ไม่ได้รับสัญญาณในความถี่ใดเลย ตรวจสอบเสาอากาศและสายสัญญาณ หากปกติดี อาจเป็นเพราะไม่มีเฟิร์มแวร์ของจูนเนอร์ ซึ่งบันทึกของเคอร์เนลจะแจ้งว่า “firmware file … not found” (ดู “sudo dmesg | grep -i firmware”) ให้ติดตั้งไฟล์นั้นลงใน /lib/firmware แล้วเสียบจูนเนอร์ใหม่"
