@@ -116,6 +116,41 @@ def test_feed_finds_and_decodes_the_captions(library):
     assert aribcap.in_stream(data) and not aribcap.in_stream(data[:188])
 
 
+def _pcr_packet(pid, pcr):
+    field = (pcr << 15 | 0x7E00).to_bytes(6, "big")
+    return bytes([0x47, pid >> 8, pid & 0xFF, 0x20, 183, 0x10]) + field + b"\xff" * 176
+
+
+@pytest.mark.parametrize("trailer", [0, 4, 16])
+def test_captions_with_a_senseless_pts_are_due_when_they_come(library, trailer):
+    """TV Globo: every caption has the PTS 1.6 s; its packets have 204 bytes."""
+    captions = []
+    feed = aribcap.AribFeed(1, lambda _t: None, lambda *c: captions.append(c))
+    pcr = 63364 * 90000
+    data = _tables([(0x1B, 0x101, b""), (0x06, 0x120, ARIB)])
+    data += _packets(0x120, _pes(bk.arib_management("por"), 144000))
+    for n in range(3):
+        data += _pcr_packet(0x101, pcr + n * 90000)
+        data += _packets(0x120, _pes(bk.arib_statement(b"Oi %d" % n), 144000), n + 1)
+    data += _packets(0x120, _pes(bk.arib_statement(b"certo"), pcr + 225000), 4)
+    # a trailer may look like the start of a packet
+    data = b"".join(data[i:i + 188] + b"\x11\x47" * (trailer // 2)
+                    for i in range(0, len(data), 188))
+    for i in range(0, len(data), 1000):
+        feed.feed(data[i:i + 1000])
+    feed.feed(b"\x47" + b"\xff" * 400)
+    assert [(c[2], c[3] - pcr) for c in captions] == [
+        ("Oi 0", 0), ("Oi 1", 90000), ("Oi 2", 180000), ("certo", 225000)]
+
+
+def test_caption_time_over_the_wrap_and_without_a_clock():
+    wrap = aribcap.PTS_WRAP
+    assert aribcap.caption_time(500, wrap - 500) == 500
+    assert aribcap.caption_time(wrap - 500, 500) == wrap - 500
+    assert aribcap.caption_time(None, 700) == 700
+    assert aribcap.caption_time(144000, None) == 144000
+
+
 def test_stream_time_goes_over_the_wrap_of_the_pts():
     wrap = aribcap.PTS_WRAP
     offset = 10 - (wrap - 90000) / 90000             # the picture at 10 s: 1 s before the wrap

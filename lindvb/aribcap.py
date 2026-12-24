@@ -34,6 +34,7 @@ DATA_COMPONENT = 0xFD            # data component descriptor (ARIB STD-B10)
 STREAM_IDENTIFIER = 0x52
 PROFILE_A, PROFILE_C = 0x0008, 0x0012        # data component ids: full service, 1seg
 MAX_PES = 1 << 16
+PTS_EARLY, PTS_LATE = 2 * PTS_HZ, 10 * PTS_HZ    # how far a PTS may be from the PCR
 _UNKNOWN = "\u3013"              # the "geta" mark: a character that cannot be shown
 _INDEFINITE = 0x7FFFFFFFFFFFFFFF
 _NO_PTS = -0x8000000000000000
@@ -209,6 +210,24 @@ def pes_payload(pes):
     return pts, bytes(pes[start:])
 
 
+def packet_pcr(packet):
+    """The PCR of a TS packet in PTS ticks, None without."""
+    if not packet[3] & 0x20 or packet[4] < 7 or not packet[5] & 0x10:
+        return None
+    return int.from_bytes(packet[6:11], "big") >> 7
+
+
+def caption_time(pts, pcr):
+    """The PTS of a caption that came at *pcr* (ticks, None: not known).
+    TV Globo gives all its captions one and the same PTS (1.6 s) that has
+    nothing to do with the programme: those are due when they come."""
+    if pcr is None:
+        return pts
+    if pts is not None and (pts - pcr + PTS_EARLY) % PTS_WRAP <= PTS_EARLY + PTS_LATE:
+        return pts
+    return pcr
+
+
 class AribFeed:
     """Finds the caption streams of service *sid* (0: the first) in the
     transport stream as it goes to tsdemux and decodes them, on the streaming
@@ -227,10 +246,13 @@ class AribFeed:
         self._pmt_seen = None
         self._pes = {}                   # PID -> bytearray in progress
         self._rest = b""
+        self._gap = 0                    # bytes between the packets: 204 or 192 byte ones
+        self._pcr_pid, self._pcr = None, None
 
     def flush(self):
         """A seek: what was in progress is gone."""
         self._rest = b""
+        self._pcr = None
         self._pes.clear()
         self._pat, self._pmt = SectionAssembler(), SectionAssembler()
 
@@ -238,16 +260,20 @@ class AribFeed:
         """Transport stream bytes, not always whole packets."""
         data = self._rest + data
         i, n = data.find(b"\x47"), len(data)
-        while 0 <= i and i + TS_PACKET <= n:
+        while 0 <= i and i + TS_PACKET + self._gap <= n:
             if data[i] != 0x47:
-                i = data.find(b"\x47", i + 1)
+                self._gap = next((g for g in (16, 4) if data[i + g] == 0x47), 0)
+                i = i + self._gap if self._gap else data.find(b"\x47", i + 1)
                 continue
             pid = (data[i + 1] & 0x1F) << 8 | data[i + 2]
+            if pid == self._pcr_pid:
+                pcr = packet_pcr(data[i:i + 12])
+                self._pcr = self._pcr if pcr is None else pcr
             if pid in self._streams:
                 self._caption_packet(pid, data[i:i + TS_PACKET])
             elif pid == 0 or pid == self._pmt_pid:
                 self._table_packet(pid, data[i:i + TS_PACKET])
-            i += TS_PACKET
+            i += TS_PACKET + self._gap
         self._rest = data[i:] if i >= 0 else b""
 
     def _table_packet(self, pid, packet):
@@ -274,6 +300,8 @@ class AribFeed:
         if self.sid and pmt.program_number != self.sid:
             return
         self._pmt_seen = section
+        if pmt.pcr_pid != self._pcr_pid:
+            self._pcr_pid, self._pcr = pmt.pcr_pid, None
         streams = dict(caption_streams(pmt))
         if streams != {pid: profile for pid, (profile, _d) in self._streams.items()}:
             self._pes.clear()
@@ -316,7 +344,7 @@ class AribFeed:
         got = pes_payload(pes) if pes else None
         if got is None or got[1][:1] != b"\x80":     # data_identifier: captions
             return
-        pts, payload = got
+        pts, payload = caption_time(got[0], self._pcr), got[1]
         for number, decoder in enumerate(self._streams[pid][1], 1):
             caption = decoder.decode(payload)
             if caption is not None:
