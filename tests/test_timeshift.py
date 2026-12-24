@@ -79,9 +79,88 @@ def test_cleanup_removes_only_stale_segment_folders(tmp_path, monkeypatch):
     for d in (stale, foreign):
         for f in d.iterdir():
             os.utime(f, (old, old))
-    removed = timeshift.cleanup_stale(s)
-    assert removed == [stale]
+    removed = timeshift.cleanup_stale(s, _others=[])
+    assert removed == [(stale, 1)]
     assert fresh.exists() and foreign.exists()
+
+
+def _dead_pid():
+    import subprocess
+    p = subprocess.Popen(["true"])
+    p.wait()
+    return p.pid
+
+
+def test_cleanup_removes_a_buffer_whose_owner_is_gone(tmp_path, monkeypatch):
+    """A LinDVB killed at logout or shutdown leaves gigabytes behind; the next
+    start removes them at once, not only after STALE_SECONDS."""
+    monkeypatch.setattr(timeshift, "ram_dir", lambda: None)
+    monkeypatch.delenv("FLATPAK_ID", raising=False)
+    monkeypatch.setattr(timeshift, "_in_flatpak", lambda: False)
+    s = settings(tmp_path)
+    base = tmp_path / "ts"
+    dead = base / f"a0-p{_dead_pid()}-abc123"
+    alive = base / f"a1-p{os.getppid()}-def456"      # another running LinDVB
+    just_now = base / f"a2-p{_dead_pid()}-ghi789"    # its owner only just gone
+    for d in (dead, alive, just_now):
+        d.mkdir(parents=True)
+        (d / "seg00000.ts").write_bytes(b"x" * 188)
+    old = time.time() - 2 * timeshift.DEAD_OWNER_SECONDS
+    for d in (dead, alive):
+        for f in d.iterdir():
+            os.utime(f, (old, old))
+    removed = timeshift.cleanup_stale(s, _others=[])
+    assert removed == [(dead, 188)]
+    assert alive.exists() and just_now.exists()
+
+
+def test_cleanup_in_flatpak_goes_by_time_only(tmp_path, monkeypatch):
+    monkeypatch.setattr(timeshift, "ram_dir", lambda: None)
+    monkeypatch.setattr(timeshift, "_in_flatpak", lambda: True)
+    s = settings(tmp_path)
+    d = tmp_path / "ts" / f"a0-p{_dead_pid()}-abc123"
+    d.mkdir(parents=True)
+    (d / "seg00000.ts").write_bytes(b"x")
+    old = time.time() - 2 * timeshift.DEAD_OWNER_SECONDS
+    os.utime(d / "seg00000.ts", (old, old))
+    assert timeshift.cleanup_stale(s, _others=[]) == []
+
+
+def test_cleanup_finds_buffers_of_the_other_packages(tmp_path, monkeypatch):
+    """The snap's buffers are not in the AppImage's folder: they are removed
+    too, but only by time, as their process numbers may be another
+    namespace's."""
+    monkeypatch.setattr(timeshift, "ram_dir", lambda: None)
+    monkeypatch.setattr(timeshift, "_in_flatpak", lambda: False)
+    s = settings(tmp_path)
+    snap = tmp_path / "snap-ts"
+    stale = snap / "a0-p1-abc123"
+    recent = snap / f"a1-p{_dead_pid()}-def456"
+    for d in (stale, recent):
+        d.mkdir(parents=True)
+        (d / "seg00000.ts").write_bytes(b"x")
+    old = time.time() - 2 * timeshift.STALE_SECONDS
+    os.utime(stale / "seg00000.ts", (old, old))
+    older = time.time() - 2 * timeshift.DEAD_OWNER_SECONDS
+    os.utime(recent / "seg00000.ts", (older, older))
+    removed = timeshift.cleanup_stale(s, _others=[snap, tmp_path / "missing"])
+    assert removed == [(stale, 1)]
+    assert recent.exists()
+
+
+def test_buffer_prefix_names_the_owner():
+    d = timeshift.buffer_prefix(3) + "x1y_2z"
+    m = timeshift._BUFFER_DIR.match(d)
+    assert m and m.group(1) == str(os.getpid())
+
+
+def test_other_bases_cover_every_package(monkeypatch, tmp_path):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("SNAP", raising=False)
+    names = [str(b) for b in timeshift.other_bases()]
+    assert str(tmp_path / ".cache/lindvb/timeshift") in names
+    assert str(tmp_path / "snap/lindvb/common/.cache/lindvb/timeshift") in names
+    assert any("/.var/app/io.github.thommy87.LinDVB/" in n for n in names)
 
 
 def test_duration_hint():
