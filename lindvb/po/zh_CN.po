@@ -6606,3 +6606,11 @@ msgstr "提供多个流的电台（通过 RadioDNS 或 HLS）播放不超过此�
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "调谐器在所有频率上都没有收到信号。请检查天线及其线缆。如果它们正常，很可能缺少调谐器的固件：此时内核日志会显示“firmware file … not found”（参见“sudo dmesg | grep -i firmware”）。请将该文件安装到 /lib/firmware，然后重新插入调谐器。"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "按电视台信号结束 (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "节目延时期间录制会继续，并在频道发出节目结束信号时停止。没有该信号时，定时器按设定时间结束。"

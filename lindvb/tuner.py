@@ -467,9 +467,14 @@ class Capture(GObject.Object):
         self._eit_queue = collections.deque()
         self._eit_lock = threading.Lock()
         self._eit_pending = False
+        # the running status of the programmes now and next (timers with VPS/PDC)
+        self.pf = None
         if self._atsc is None:
+            from .vps import PresentFollowing
+            self.pf = PresentFollowing(self.epg_language)
             self.eit = EITCollector(self._on_eit_events, self.epg_language,
-                                    delivery.info(channel.delsys).descriptors or "dvb")
+                                    delivery.info(channel.delsys).descriptors or "dvb",
+                                    on_pf=self.pf.feed_section)
             self._probe(parse.get_static_pad("src"), self._eit_probe)
 
         # HbbTV: watch the PMT for the AIT and the AIT for applications

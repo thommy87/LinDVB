@@ -6215,3 +6215,11 @@ msgstr "Станции с несколькими потоками (через Ra
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Тюнер не принял сигнал ни на одной частоте. Проверьте антенну и кабель. Если с ними всё в порядке, скорее всего, отсутствует прошивка тюнера: в журнале ядра тогда есть «firmware file … not found» (см. «sudo dmesg | grep -i firmware»). Поместите этот файл в /lib/firmware и переподключите тюнер."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Завершать по сигналу вещателя (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Запись продолжается, пока передача затягивается, и останавливается, когда канал сигнализирует о её окончании. Без этого сигнала таймер завершается в заданное время."

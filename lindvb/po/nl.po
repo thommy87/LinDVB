@@ -6215,3 +6215,11 @@ msgstr "Zenders met meerdere streams (via RadioDNS of HLS) spelen het beste gelu
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "De tuner heeft op geen enkele frequentie een signaal ontvangen. Controleer de antenne en de kabel. Zijn die in orde, dan ontbreekt waarschijnlijk de firmware van de tuner: het kernellogboek meldt dan ‘firmware file … not found’ (zie ‘sudo dmesg | grep -i firmware’). Plaats dat bestand in /lib/firmware en sluit de tuner opnieuw aan."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Stoppen op signaal van de zender (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "De opname loopt door zolang het programma uitloopt en stopt wanneer de zender het einde ervan signaleert. Zonder dat signaal eindigt de timer zoals ingesteld."

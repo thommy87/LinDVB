@@ -6215,3 +6215,11 @@ msgstr "Postaje s više streamova (putem RadioDNS-a ili HLS-a) reproduciraju naj
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Prijamnik nije primio signal ni na jednoj frekvenciji. Provjerite antenu i njezin kabel. Ako su u redu, vjerojatno nedostaje firmver prijamnika: zapisnik jezgre tada javlja „firmware file … not found” (vidi „sudo dmesg | grep -i firmware”). Instalirajte tu datoteku u /lib/firmware i ponovno priključite prijamnik."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Završi na signal postaje (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Snimanje se nastavlja dok se emisija produljuje i zaustavlja se kada program signalizira njezin kraj. Bez tog signala tajmer završava kako je postavljeno."

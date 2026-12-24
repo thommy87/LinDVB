@@ -6579,3 +6579,11 @@ msgstr "Stacionet me disa transmetime (përmes RadioDNS ose HLS) luajnë zërin 
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Sintonizuesi nuk mori sinjal në asnjë frekuencë. Kontrolloni antenën dhe kabllon e saj. Nëse janë në rregull, ka gjasë që mungon firmware-i i sintonizuesit: regjistri i bërthamës atëherë thotë “firmware file … not found” (shihni “sudo dmesg | grep -i firmware”). Instaloni atë skedar në /lib/firmware dhe lidheni sërish sintonizuesin."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Përfundo me sinjalin e transmetuesit (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Regjistrimi vazhdon sa kohë programi zgjatet dhe ndalet kur kanali sinjalizon fundin e tij. Pa këtë sinjal kohëmatësi përfundon siç është caktuar."

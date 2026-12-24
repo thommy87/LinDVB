@@ -6215,3 +6215,11 @@ msgstr "Stanice nabízející více streamů (přes RadioDNS nebo HLS) přehráv
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Tuner nezachytil signál na žádné frekvenci. Zkontrolujte anténu a její kabel. Pokud jsou v pořádku, pravděpodobně chybí firmware tuneru: protokol jádra pak hlásí „firmware file … not found“ (viz „sudo dmesg | grep -i firmware“). Nainstalujte tento soubor do /lib/firmware a tuner znovu připojte."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Ukončit podle signálu vysílatele (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Nahrávání pokračuje, dokud se pořad protahuje, a skončí, když stanice ohlásí jeho konec. Bez tohoto signálu časovač skončí podle nastavení."

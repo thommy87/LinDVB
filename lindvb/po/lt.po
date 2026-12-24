@@ -6215,3 +6215,11 @@ msgstr "Kelis srautus siūlančios stotys (per RadioDNS ar HLS) groja geriausią
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Imtuvas nepagavo signalo jokiu dažniu. Patikrinkite anteną ir jos kabelį. Jei jie tvarkingi, greičiausiai trūksta imtuvo programinės aparatinės įrangos: branduolio žurnale tada rašoma „firmware file … not found“ (žr. „sudo dmesg | grep -i firmware“). Įdiekite tą failą į /lib/firmware ir iš naujo prijunkite imtuvą."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Baigti pagal transliuotojo signalą (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Įrašymas tęsiamas, kol laida užtrunka, ir sustoja, kai kanalas praneša apie jos pabaigą. Be šio signalo laikmatis baigiasi, kaip nustatyta."

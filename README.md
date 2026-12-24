@@ -121,14 +121,15 @@ them.
   is only active while radio or audio plays
 * Now playing over the radio visualisation, each part switchable in
   Preferences › Visualisation: station logo tile, album cover, artist / album and
-  year / track and title, and a clock. Song details come from the RDS RadioText of
-  DVB radio, the ICY stream title of internet radio and the tags of audio files;
+  year / track and title, and a clock. Song details come from the RDS RadioText and
+  RadioText+ of DVB radio, the ICY stream title of internet radio and the tags of audio files;
   covers from the file or the iTunes Search API, logos from a logo folder
 
 ### Recording
 
 * Recording: instant, timer (lead/follow-up time, weekday repeat, record or tune,
-  after-recording standby/hibernate/power off/quit), from the EPG, and series rules by title
+  after-recording standby/hibernate/power off/quit), from the EPG, and series rules by title;
+  optionally ending with the broadcaster's signal (VPS/PDC) when a programme runs late
 * Recording formats: TS, MPG, MP4 or MKV for TV and native MP2/MP3/AAC/AC3 for radio,
   with teletext, subtitles and EPG data; audio tracks: all, preferred language only or
   the first (MP4 keeps one). Defaults in Preferences > Recording, changeable per timer

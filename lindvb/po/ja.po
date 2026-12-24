@@ -6721,3 +6721,11 @@ msgstr "複数のストリームを持つ局 (RadioDNS または HLS) は、こ�
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "どの周波数でもチューナーが信号を受信できませんでした。アンテナとケーブルを確認してください。問題がなければ、チューナーのファームウェアが不足している可能性があります。その場合、カーネルログに「firmware file … not found」と表示されます（「sudo dmesg | grep -i firmware」を参照）。そのファイルを /lib/firmware に置き、チューナーを接続し直してください。"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "放送局の信号で終了 (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "番組が延長している間は録画を続け、チャンネルが番組の終了を通知すると停止します。この信号がない場合、タイマーは設定どおりに終了します。"

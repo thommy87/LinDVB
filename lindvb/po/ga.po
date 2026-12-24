@@ -6215,3 +6215,11 @@ msgstr "Seinneann stáisiúin a bhfuil roinnt sruthanna acu (trí RadioDNS nó H
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Níor ghlac an tiúnóir le comhartha ar aon mhinicíocht. Seiceáil an aeróg agus a cábla. Má tá siad i gceart, is dócha go bhfuil dochtearraí an tiúnóra ar iarraidh: deir loga an eithne ansin “firmware file … not found” (féach “sudo dmesg | grep -i firmware”). Suiteáil an comhad sin i /lib/firmware agus ceangail an tiúnóir arís."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Críochnaigh le comhartha an chraoltóra (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Leanann an taifeadadh ar aghaidh fad is a théann an clár thar am, agus stopann sé nuair a thugann an cainéal comhartha go bhfuil deireadh leis. Gan an comhartha sin críochnaíonn an t-amadóir mar atá socraithe."

@@ -6215,3 +6215,11 @@ msgstr "Stacijas ar vairākām straumēm (caur RadioDNS vai HLS) atskaņo labāk
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Uztvērējs nevienā frekvencē neuztvēra signālu. Pārbaudiet antenu un tās kabeli. Ja tie ir kārtībā, visticamāk, trūkst uztvērēja aparātprogrammatūras: kodola žurnālā tad ir “firmware file … not found” (skatiet “sudo dmesg | grep -i firmware”). Ievietojiet šo failu mapē /lib/firmware un pievienojiet uztvērēju no jauna."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Beigt pēc raidorganizācijas signāla (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Ierakstīšana turpinās, kamēr raidījums ieilgst, un apstājas, kad kanāls signalizē tā beigas. Bez šī signāla taimeris beidzas, kā iestatīts."

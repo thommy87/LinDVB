@@ -6215,3 +6215,11 @@ msgstr "L-istazzjonijiet b'diversi streams (permezz ta' RadioDNS jew HLS) idoqqu
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "It-tuner ma rċieva l-ebda sinjal fuq l-ebda frekwenza. Iċċekkja l-antenna u l-kejbil tagħha. Jekk huma f’ordni, x’aktarx li l-firmware tat-tuner huwa nieqes: il-log tal-kernel imbagħad jgħid “firmware file … not found” (ara “sudo dmesg | grep -i firmware”). Installa dak il-fajl f’/lib/firmware u erġa’ qabbad it-tuner."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Itemm bis-sinjal tax-xandar (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Ir-reġistrazzjoni tkompli sakemm il-programm jittawwal, u tieqaf meta l-istazzjon jagħti s-sinjal li ntemm. Mingħajr dan is-sinjal it-timer jintemm kif issettjat."

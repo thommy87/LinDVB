@@ -1393,7 +1393,8 @@ class Player(GObject.Object):
             self.emit("metadata", dict(md))
 
     def _on_demux_audio_pad(self, _demux, pad):
-        """Read the RDS RadioText that DVB radio sends with MPEG audio."""
+        """Read the RDS RadioText (and the RT+ artist and title in it) that
+        DVB radio sends with MPEG audio."""
         caps = pad.get_current_caps() or pad.query_caps(None)
         if not caps or caps.is_empty():
             return
@@ -1406,9 +1407,9 @@ class Player(GObject.Object):
             buf = info.get_buffer()
             if buf is not None:
                 tail = ancillary_tail(buf.get_size(), buf.extract_dup)
-                text = dec.feed_tail(tail) if tail else None
-                if text:
-                    GLib.idle_add(self._update_metadata, {"radiotext": text}, token)
+                new = dec.feed(tail) if tail else None
+                if new:
+                    GLib.idle_add(self._update_metadata, new, token)
             return Gst.PadProbeReturn.OK
         pad.add_probe(Gst.PadProbeType.BUFFER, probe)
 

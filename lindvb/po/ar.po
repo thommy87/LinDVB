@@ -6215,3 +6215,11 @@ msgstr "تشغّل المحطات التي تقدم عدة بثوث (عبر Radi
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "لم يستقبل الموالف أي إشارة على أي تردد. افحص الهوائي وكابله. إذا كانا سليمين، فالأرجح أن البرنامج الثابت للموالف مفقود: يذكر سجل النواة حينها «firmware file … not found» (انظر «sudo dmesg | grep -i firmware»). ثبّت ذلك الملف في ‎/lib/firmware ثم أعد توصيل الموالف."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "الإنهاء بإشارة المحطة (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "يستمر التسجيل ما دام البرنامج متأخرًا عن موعده، ويتوقف عندما تشير القناة إلى نهايته. بدون هذه الإشارة ينتهي المؤقت كما هو محدد."

@@ -6606,3 +6606,11 @@ msgstr "რამდენიმე ნაკადის მქონე სა
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "ტიუნერმა სიგნალი ვერცერთ სიხშირეზე ვერ მიიღო. შეამოწმეთ ანტენა და მისი კაბელი. თუ ისინი წესრიგშია, სავარაუდოდ ტიუნერის ჩაშენებული პროგრამა აკლია: ბირთვის ჟურნალში მაშინ წერია „firmware file … not found“ (იხ. „sudo dmesg | grep -i firmware“). დააყენეთ ეს ფაილი /lib/firmware-ში და ტიუნერი ხელახლა შეაერთეთ."
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "დასრულება მაუწყებლის სიგნალით (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "ჩაწერა გრძელდება, სანამ გადაცემა ჭიანურდება, და ჩერდება, როცა არხი მის დასრულებას ამცნობს. ამ სიგნალის გარეშე ტაიმერი მითითებულ დროს სრულდება."

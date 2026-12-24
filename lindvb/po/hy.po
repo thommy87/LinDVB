@@ -6574,3 +6574,11 @@ msgstr "Մի քանի հոսք ունեցող կայանները (RadioDNS-ի կ
 #: lindvb/ui/scan.py
 msgid "The tuner did not see a signal on any frequency. Check the antenna and its cable. If they are fine, the firmware of the tuner is probably missing: the kernel log then says “firmware file … not found” (see “sudo dmesg | grep -i firmware”). Install that file into /lib/firmware and plug the tuner in again."
 msgstr "Թյուները ոչ մի հաճախականության վրա ազդանշան չստացավ։ Ստուգեք ալեհավաքը և դրա մալուխը։ Եթե դրանք կարգին են, հավանաբար բացակայում է թյուների որոնվածը. միջուկի մատյանում այդ դեպքում գրված է «firmware file … not found» (տե՛ս «sudo dmesg | grep -i firmware»)։ Տեղադրեք այդ ֆայլը /lib/firmware պանակում և նորից միացրեք թյուները։"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "End with the broadcaster's signal (VPS/PDC)"
+msgstr "Ավարտել հեռարձակողի ազդանշանով (VPS/PDC)"
+
+#: lindvb/ui/dialogs.py lindvb/ui/timers.py
+msgid "The recording goes on while the programme runs late, and stops when the channel signals its end. Without that signal the timer ends as set."
+msgstr "Ձայնագրումը շարունակվում է, քանի դեռ հաղորդումը ձգձգվում է, և դադարում է, երբ ալիքն ազդարարում է դրա ավարտը։ Առանց այդ ազդանշանի ժամաչափն ավարտվում է ըստ կարգավորման։"
