@@ -24,7 +24,7 @@ from gi.repository import GLib, GObject, Gst  # noqa: E402
 from .epg import section_bytes  # noqa: E402
 from .tsanalysis import sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
-from . import debuglog, delivery, diseqc, directtune, hdhomerun, ipstream, satip, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
+from . import debuglog, delivery, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
 try:
     gi.require_version("GstMpegts", "1.0")
@@ -756,6 +756,7 @@ class Capture(GObject.Object):
                     self.emit("error", f"Could not set the PID filter: {e.strerror}")
         else:
             self._src.set_property("pids", pids)
+            dvbfds.protect()                 # the new demux filters (lindvb.dvbfds)
 
     def add_channel(self, channel):
         """Carry *channel* too: it is on this transponder (main loop)."""
@@ -834,8 +835,23 @@ class Capture(GObject.Object):
         elif self._direct is not None and not self._start_direct():
             return
         if self.pipeline.set_state(Gst.State.PLAYING) == Gst.StateChangeReturn.FAILURE:
+            self._log_busy()
             self.emit("error", f"Could not open DVB adapter {self.adapter}.")
+        # dvbsrc has opened the frontend, demux and DVR now: keep them out of
+        # the HbbTV browser's processes (lindvb.dvbfds)
+        dvbfds.protect()
         self._start_time_limit()
+
+    def _log_busy(self):
+        """Debug log: who keeps the frontend open when dvbsrc cannot open it."""
+        if not debuglog.enabled() or self._net is not None or self._satip is not None \
+                or self._hdhr is not None:
+            return
+        path = f"/dev/dvb/adapter{self.adapter}/frontend{self.frontend}"
+        held = dvbfds.holders(path)
+        debuglog.write("Tuner", f"{path} is open in: " + (", ".join(
+            f"{comm} (pid {pid}{', LinDVB' if pid == os.getpid() else ''})"
+            for pid, comm in held) or "no process of this user"))
 
     TRIM_SECONDS = 5
 
