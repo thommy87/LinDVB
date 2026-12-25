@@ -6263,3 +6263,11 @@ msgstr "Beskrivning"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Anropssignal"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Starta internetkanaler"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanaler som bara sänder en stillbild, som freenet TV connect, spelar direkt upp sitt program från internet."

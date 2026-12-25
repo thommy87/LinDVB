@@ -6449,3 +6449,11 @@ msgstr "Descrição"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Indicativo"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Iniciar canais da internet"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Os canais que transmitem apenas uma imagem fixa, como o freenet TV connect, reproduzem logo o seu programa a partir da internet."

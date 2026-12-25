@@ -6263,3 +6263,11 @@ msgstr "Apraksts"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Izsaukuma signāls"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Palaist interneta kanālus"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanāli, kas pārraida tikai nekustīgu attēlu, piemēram, freenet TV connect, uzreiz atskaņo savu programmu no interneta."

@@ -113,6 +113,10 @@ DEFAULTS = {
     "hbbtv_enabled": True,
     # start a channel's AUTOSTART application by itself (else only with the red button)
     "hbbtv_autostart": False,
+    # IP channels (freenet TV connect ...): a channel that broadcasts only a
+    # still picture starts its application, which plays the programme from
+    # the internet, also with autostart off
+    "hbbtv_ip_channels": True,
     "hbbtv_third_party_cookies": False,
     # configuration.countryId (ISO 3166 alpha-3) for satellite, cable,
     # antenna and IPTV channels, the desktop's country by default; DVB-I
