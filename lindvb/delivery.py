@@ -20,6 +20,9 @@ checks spread over the code. A new standard is one entry more.
 * ``descriptors``: which reader the programme descriptors of its guide
   get (lindvb.descriptors): "dvb" (EN 300 468, also DTMB), "arib" (ISDB,
   ARIB STD-B10), "psip" (ATSC A/65); "" for none in the stream
+* ``numbers``: where the programme numbers of its channels come from:
+  "nit" (DVB logical channel numbers, lindvb.netinfo) or "" (ATSC and
+  ISDB number their channels themselves, "7.1")
 * ``symbols``: the symbol style (lindvb.descriptors.styles) when the
   desktop's locale names no region: the country the standard is used in
   ("" for LinDVB's own symbols)
@@ -38,6 +41,7 @@ class Delivery:
     full_ts: bool = False
     subtitles: tuple = ("teletext", "dvb")
     descriptors: str = "dvb"
+    numbers: str = "nit"
     symbols: str = ""
 
 
@@ -45,14 +49,14 @@ _DVB_SAT = dict(family="sat")
 _DVB_CAB = dict(family="cab")
 _DVB_TER = dict(family="ter")
 _ATSC = dict(guide="psip", hbbtv=False, captions=True, full_ts=True, subtitles=("cea608", "cea708"),
-             descriptors="psip", symbols="usa")
-_ISDB = dict(hbbtv=False, subtitles=("arib",), descriptors="arib")
+             descriptors="psip", numbers="", symbols="usa")
+_ISDB = dict(hbbtv=False, subtitles=("arib",), descriptors="arib", numbers="")
 
 SYSTEMS = {
     "dvb-s": Delivery("DVB-S", **_DVB_SAT),
     "dvb-s2": Delivery("DVB-S2", **_DVB_SAT),
     "turbo": Delivery("DVB-S2", **_DVB_SAT),
-    "dss": Delivery("DSS", family="sat", hbbtv=False, subtitles=()),
+    "dss": Delivery("DSS", family="sat", hbbtv=False, subtitles=(), numbers=""),
     # ISDB-S is used in Japan only
     "isdb-s": Delivery("ISDB-S", family="sat", symbols="jpn", **_ISDB),
     "dvb-c": Delivery("DVB-C", **_DVB_CAB),
@@ -70,7 +74,7 @@ SYSTEMS = {
     "isdb-t": Delivery("ISDB-T", family="ter", symbols="bra", **_ISDB),
     "dtmb": Delivery("DTMB", family="ter", hbbtv=False, subtitles=("dvb",)),
     "iptv": Delivery("IPTV", family="ip", guide="", subtitles=("webvtt", "ttml", "dvb", "teletext"),
-                     descriptors=""),
+                     descriptors="", numbers=""),
 }
 
 # an unknown system is treated like DVB: what LinDVB did before this table

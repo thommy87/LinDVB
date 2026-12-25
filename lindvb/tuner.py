@@ -258,6 +258,9 @@ class Capture(GObject.Object):
         "tsid": (GObject.SignalFlags.RUN_LAST, None, (int,)),
         # the service type of the channel from the SDT, when it is new to the channel
         "service-type": (GObject.SignalFlags.RUN_LAST, None, (int,)),
+        # a network information table section (raw bytes) with what the network
+        # says about its channel list (lindvb.netinfo); repeats are dropped there
+        "nit": (GObject.SignalFlags.RUN_LAST, None, (object,)),
         # HbbTV: a new version of the service's AIT (lindvb.ait.Ait)
         "ait": (GObject.SignalFlags.RUN_LAST, None, (object,)),
         # HbbTV: the AIT PID from the PMT, when it is not yet in the channel list
@@ -1333,6 +1336,8 @@ class Capture(GObject.Object):
                     elif section.section_type == GstMpegts.SectionType.SDT and \
                             section.table_id == 0x42:
                         self._learn_service_type(section)
+                    elif section.table_id in (0x40, 0x41) and self._tvh is None:
+                        self.emit("nit", section_bytes(section))
                     if self._atsc is not None:
                         for key, events in self._atsc.feed(section, GstMpegts):
                             self.emit("eit", key, events)

@@ -72,6 +72,10 @@ class LinDVBApp(Gtk.Application):
         self.plugins.load_all()
         self.db = ChannelDB()
         self.db.manual_order = bool(self.settings.get("channel_order_manual"))
+        # what the broadcast networks say about their channel lists (NIT)
+        from . import netinfo
+        self.networks = netinfo.Store()
+        self._networks_due = 0
         # the licence of a Widevine-protected channel, looked up by its address
         from . import widevine
         widevine.set_lookup(self._drm_license)
@@ -354,6 +358,36 @@ class LinDVBApp(Gtk.Application):
         if changed:
             self.db.save()
             self._epg_dirty = True
+
+    def on_nit(self, cap, data):
+        """A NIT section of the stream playing: a new network or version
+        renumbers the channels a little later (sections come in bursts)."""
+        if not self.networks.feed(data):
+            return
+        if not self._networks_due:
+            self._networks_due = GLib.timeout_add_seconds(3, self._networks_learnt)
+
+    def _networks_learnt(self):
+        self._networks_due = 0
+        self.networks.save()
+        if self.apply_networks() is not None:
+            window = getattr(self, "window", None)
+            if window is not None:
+                window.reload_channels()
+        return False
+
+    def apply_networks(self, quality=None):
+        """Give the broadcast channels the numbers their networks send
+        (lindvb.netinfo). Returns the conflicts when a number changed, else
+        None; the list is saved and renumbered then (not reloaded)."""
+        from . import netinfo
+        before = [(c.lcn, c.visible, c.selectable) for c in self.db.channels]
+        conflicts = netinfo.apply(self.db.channels, self.networks.info, self.settings, quality)
+        if before == [(c.lcn, c.visible, c.selectable) for c in self.db.channels]:
+            return None
+        self.db.renumber()
+        self.db.save()
+        return conflicts
 
     def on_ait_pid(self, cap, pid):
         """HbbTV: remember the AIT PID from the PMT, so the next tuning to the

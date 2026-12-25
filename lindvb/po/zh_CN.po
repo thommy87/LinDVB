@@ -6655,6 +6655,62 @@ msgstr "描述"
 msgid "Call letters"
 msgstr "呼号"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\n正在读取网络的频道号…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "该网络播出地区频道。您收看哪个地区？"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "频道号被其他频道占用的频道可以在频道编辑器中获得该号码。\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "该网络提供多个频道列表。用哪个为频道编号？"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "号码 {n}：{winner}；已移动：{losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "天线"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "全国或地区复用的号码，与电视机显示的一致。"
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "许多有线网络发送自己的号码。"
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "卫星号码通常属于某一运营商的套餐。"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "频道号"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "频道号"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "网络为频道分配的号码（0：无）。若两个频道要同一个号码，请在应获得该号码的频道这里输入；另一个将移到从 850 起的空闲号码。"
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "来自网络的号码：{source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "无法播放"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "启动互联网频道"

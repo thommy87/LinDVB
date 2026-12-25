@@ -6415,6 +6415,62 @@ msgstr "विवरण"
 msgid "Call letters"
 msgstr "कॉल साइन"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nनेटवर्क से चैनल नंबर पढ़े जा रहे हैं…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "नेटवर्क क्षेत्रीय चैनल प्रसारित करता है। आप कौन-सा क्षेत्र देखते हैं?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "जिन चैनलों ने अपना नंबर किसी दूसरे को खो दिया है, वे उसे चैनल संपादक में पा सकते हैं।\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "नेटवर्क कई चैनल सूचियाँ देता है। कौन-सी सूची चैनलों को नंबर दे?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "नंबर {n}: {winner}; हटाए गए: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "एंटीना"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "राष्ट्रीय या क्षेत्रीय मल्टीप्लेक्स के नंबर, जैसे टीवी उन्हें दिखाता है।"
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "कई केबल नेटवर्क अपने नंबर भेजते हैं।"
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "सैटेलाइट नंबर आमतौर पर एक प्रदाता के पैकेज के होते हैं।"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "चैनल नंबर"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "चैनल नंबर"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "वह नंबर जो नेटवर्क चैनल को देता है (0: कोई नहीं)। यदि दो चैनल एक ही नंबर चाहते हैं, तो इसे यहाँ उस चैनल के लिए दर्ज करें जिसे यह मिलना चाहिए; दूसरा 850 से आगे किसी खाली नंबर पर चला जाता है।"
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "नेटवर्क से नंबर: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "चलाया नहीं जा सकता"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "इंटरनेट चैनल शुरू करें"

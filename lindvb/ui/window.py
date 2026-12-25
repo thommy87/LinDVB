@@ -2144,6 +2144,7 @@ class MainWindow(Gtk.ApplicationWindow):
             self.capture.connect("provider-epg", self.app.on_provider_epg)
             self.capture.connect("tsid", self.app.on_tsid)
             self.capture.connect("service-type", self._on_service_type)
+            self.capture.connect("nit", self.app.on_nit)
             self.capture.connect("ait-pid", self.app.on_ait_pid)
             # HbbTV follows the AIT of the channel the tuner was tuned for; a
             # channel that only shares its transponder starts without signalling.
@@ -2389,10 +2390,13 @@ class MainWindow(Gtk.ApplicationWindow):
             if 0 < num <= len(chans) and chans[num - 1].selectable:
                 self.zap(chans[num - 1])
             return
-        for c in self.app.db.channels:
-            if c.number == num and c.selectable:
-                self.zap(c)
-                return
+        # numbers count per source (antenna, cable, satellite): the same
+        # number on the source of the channel on now comes first
+        from ..channels import number_group
+        here = number_group(self.current) if self.current else None
+        hits = [c for c in self.app.db.channels if c.number == num and c.selectable]
+        if hits:
+            self.zap(next((c for c in hits if number_group(c) == here), hits[0]))
 
     def _osd_width(self):
         try:
@@ -3251,6 +3255,10 @@ class MainWindow(Gtk.ApplicationWindow):
             rating, colour = ratings.event_rating(now, country_for(self.settings, c))
             if rating:
                 self.osd_tags.append(rating_label(rating, colour, ["lv-osd-tag"]))
+            # a warning about the content (UK guidance), "G" as on Freeview
+            if getattr(now, "advisory", ""):
+                self.osd_tags.append(Gtk.Label(label="G", css_classes=["lv-osd-tag"],
+                                               tooltip_text=now.advisory))
         self.osd_tech.set_visible(bool(list(_children(self.osd_video)) or list(_children(self.osd_tags))))
         # the picture size is known once the first frame is decoded: look again
         if self.osd.get_visible() and not getattr(self, "_osd_tech_retry", None) and \

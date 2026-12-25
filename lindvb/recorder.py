@@ -85,6 +85,10 @@ class Timer:
     # event_id is the EPG event the timer was made from (0: none)
     vps: bool = False
     event_id: int = 0
+    # the broadcast's CRIDs of the programme and its series (lindvb.epg.Event),
+    # when the timer was made from such a programme
+    episode_id: str = ""
+    series_id: str = ""
 
     @property
     def rec_start(self):
@@ -140,10 +144,22 @@ class SeriesRule:
     id: str = field(default_factory=lambda: uuid.uuid4().hex[:8])
     # recording options of the whole series (tv_format, …); empty: the preferences
     options: dict = field(default_factory=dict)
+    # the series CRID the broadcast gave (lindvb.epg.Event.series_id): the
+    # rule then follows the series, whatever its episodes are called
+    series_id: str = ""
 
     def matches(self, timer):
-        return timer.series and timer.title.lower() == self.title.lower() and \
-            (not self.channel_key or self.channel_key == timer.channel_key)
+        if not timer.series or (self.channel_key and self.channel_key != timer.channel_key):
+            return False
+        if self.series_id and timer.series_id:
+            return timer.series_id == self.series_id
+        return timer.title.lower() == self.title.lower()
+
+    def wants(self, event):
+        """The rule records the programme *event* (lindvb.epg.Event)."""
+        if self.series_id and getattr(event, "series_id", ""):
+            return event.series_id == self.series_id
+        return event.title.lower() == self.title.lower()
 
 
 class Recording:
@@ -479,7 +495,9 @@ class TimerManager(GObject.Object):
             self.emit("message", f"Timer set: {ev.title}")
             return skipped
         t = self.add(self.new_timer(channel, ev.title, ev.start, ev.end, series=series,
-                                    event_id=getattr(ev, "event_id", 0) or 0))
+                                    event_id=getattr(ev, "event_id", 0) or 0,
+                                    episode_id=getattr(ev, "episode_id", ""),
+                                    series_id=getattr(ev, "series_id", "")))
         self.emit("message", f"Timer set: {ev.title}")
         if edit and not series and self.app.settings.get("timer_edit_after_create") \
                 and hasattr(self.app, "show_timers"):
@@ -518,8 +536,8 @@ class TimerManager(GObject.Object):
         self.timers = [t for t in self.timers if t.id != timer.id]
         self.save()
 
-    def add_series(self, title, channel_key=""):
-        self.rules.append(SeriesRule(title, channel_key))
+    def add_series(self, title, channel_key="", series_id=""):
+        self.rules.append(SeriesRule(title, channel_key, series_id=series_id))
         self.apply_series()
         self.save()
 
@@ -537,6 +555,8 @@ class TimerManager(GObject.Object):
     def apply_series(self):
         """Create timers for EPG events matching a series rule."""
         known = {(t.channel_key, t.title, t.start) for t in self.timers}
+        # a programme with a CRID is recorded once, not again when repeated
+        episodes = {(t.channel_key, t.episode_id) for t in self.timers if t.episode_id}
         lead = self.app.settings["lead_minutes"] * 60
         for rule in self.rules:
             for ch in self.app.db.channels:
@@ -545,13 +565,18 @@ class TimerManager(GObject.Object):
                 key = ch.epg_key
                 for ev in self.app.epg.for_key(key):
                     # Older timers have the lead time inside their start.
-                    if ev.title.lower() == rule.title.lower() and \
+                    if rule.wants(ev) and \
                             (ch.key, ev.title, ev.start) not in known and \
-                            (ch.key, ev.title, ev.start - lead) not in known:
+                            (ch.key, ev.title, ev.start - lead) not in known and \
+                            not (ev.episode_id and (ch.key, ev.episode_id) in episodes):
                         opts = dict(rule.options, general=False) if rule.options else {}
                         self.add(self.new_timer(ch, ev.title, ev.start, ev.end, series=True,
-                                                event_id=ev.event_id or 0, **opts))
+                                                event_id=ev.event_id or 0,
+                                                episode_id=ev.episode_id,
+                                                series_id=ev.series_id, **opts))
                         known.add((ch.key, ev.title, ev.start))
+                        if ev.episode_id:
+                            episodes.add((ch.key, ev.episode_id))
 
     # -- manual recording -----------------------------------------------------
     def record_now(self, channel, capture=None, title="", start_offset=None, options=None):

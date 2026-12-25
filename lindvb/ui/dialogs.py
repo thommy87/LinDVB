@@ -17,7 +17,7 @@ from ..recformat import (AUDIO_MODE_LABELS, AUDIO_MODES, EXTRA_LABELS, FORMAT_LA
                          RADIO_FORMATS, TV_FORMATS, audio_note, effective_format)
 from .common import Row, dropdown, fill, rebind, scrolled, selected
 from .theme import ACCENT, ACCENT_MODES, OSD_SCHEMES, SCHEMES, apply_accent, apply_theme, system_accent, to_hex
-from ..i18n import LANGUAGES as LANGUAGES_UI, C_, _, strftime as ui_strftime
+from ..i18n import LANGUAGES as LANGUAGES_UI, C_, N_, _, strftime as ui_strftime
 
 DELSYS = ["dvb-s", "dvb-s2", "dvb-c-a", "dvb-c-b", "dvb-t", "dvb-t2", "atsc", "isdb-t", "dtmb", "iptv"]
 MODS = ["auto", "qpsk", "8psk", "16apsk", "32apsk", "qam-16", "qam-32", "qam-64", "qam-128",
@@ -383,6 +383,7 @@ class PrefsWindow(Gtk.Window):
         favs.connect("clicked", lambda *_: app.show_favourites())
         _row(g, _("Favourites lists"), favs,
              _("Create, rename, delete and reorder your favourites lists."))
+        self._build_numbers(group(pg, _("Channel numbers")), s)
         self._build_startup(group(pg, _("At start")), s)
 
         # -- HbbTV
@@ -1657,6 +1658,29 @@ class PrefsWindow(Gtk.Window):
             for row in getattr(self, "_ts_extra_rows", []):
                 row.set_sensitive(on and not lean)
 
+    # sources whose networks can send channel numbers (lindvb.netinfo)
+    _NUMBER_SOURCES = (("ter", N_("Antenna"), N_("The numbers of the national or regional "
+                                                   "multiplexes, as a TV set shows them.")),
+                       ("cab", N_("Cable"), N_("Many cable networks send numbers of their own.")),
+                       ("sat", N_("Satellite"), N_("Satellite numbers usually belong to one "
+                                                   "provider's package.")))
+
+    def _build_numbers(self, g, s):
+        """Which sources' networks give the channel numbers."""
+        on = set(s.get("lcn_sources") or [])
+        self._lcn_switches = {}
+        for code, label, hint in self._NUMBER_SOURCES:
+            self._lcn_switches[code] = _row(
+                g, _("Numbers from the network: {source}").format(source=_(label)),
+                Gtk.Switch(active=code in on), _(hint))
+
+    def _save_numbers(self, s):
+        """True when the choice of sources changed."""
+        before = list(s.get("lcn_sources") or [])
+        s["lcn_sources"] = [c for c, _l, _h in self._NUMBER_SOURCES
+                            if self._lcn_switches[c].get_active()]
+        return sorted(before) != sorted(s["lcn_sources"])
+
     def _on_timeshift_switch(self):
         """Timeshift switched on again: the subtitles in the buffer come
         with it (they can be switched off on their own)."""
@@ -1712,6 +1736,7 @@ class PrefsWindow(Gtk.Window):
         s["stream_quality"] = self._sq_profiles[self._sq_drop.get_selected()]
         s["radio_quality"] = self._rq_profiles[self._rq_drop.get_selected()]
         s.update(self._startup_values())
+        numbers_changed = self._save_numbers(s)
         vis_before = s.get("visualizer", "")
         if self._vis_drop is not None:
             chosen = self._vis_ids[self._vis_drop.get_selected()]
@@ -1741,6 +1766,9 @@ class PrefsWindow(Gtk.Window):
         channels_mod.IPTV_TIMESHIFT = bool(s.get("iptv_timeshift", True))
         apply_accent(s)
         apply_theme(s)
+        if numbers_changed and self.app.apply_networks() is not None and \
+                getattr(self.app, "window", None) is not None:
+            self.app.window.reload_channels()
         self._epg.apply(s, settings_before)
         self._remote.apply(s)
         win = getattr(self.app, "window", None)
@@ -1940,6 +1968,10 @@ class EditorWindow(Gtk.Window):
         self.radio.set_tooltip_text(_("For channels whose type was guessed wrong, e.g. "
                                       "internet streams or imported lists"))
         self.enc = field(g, 6, _("Encrypted"), Gtk.Switch())
+        self.f["lcn"] = field(g, 7, _("Channel number"), Gtk.Entry(tooltip_text=_(
+            "The number the network gives the channel (0: none). When two channels "
+            "want the same number, enter it here for the one that should have it; "
+            "the other moves to a free number from 850.")))
 
         g = section("tuning", _("Tuning"))
         self.delsys = field(g, 0, _("System"), dropdown(DELSYS))
@@ -2546,6 +2578,19 @@ class EditorWindow(Gtk.Window):
         # favourites first: their keys are those before the tuning edits below
         for i, keys in enumerate(self.fav_keys):
             favs.lists[i]["keys"] = list(keys)
+        from .. import netinfo
+        overrides = dict(app.settings.get("lcn_overrides") or {})
+        for c, d in self.drafts.values():
+            if self._in_db(c) and d.lcn != c.lcn and netinfo.numbered_family(d):
+                # a number picked by hand for a channel its network numbers:
+                # it keeps it when the network sends its numbers again
+                if d.lcn > 0:
+                    overrides[d.key] = d.lcn
+                else:
+                    overrides.pop(d.key, None)
+        if overrides != (app.settings.get("lcn_overrides") or {}):
+            app.settings["lcn_overrides"] = overrides
+            app.settings.save()
         for c, d in self.drafts.values():
             if self._in_db(c):
                 old = c.key
@@ -2561,6 +2606,8 @@ class EditorWindow(Gtk.Window):
         app.settings.save()
         self.drafts.clear()
         app.favourites_changed()
+        if hasattr(app, "apply_networks"):
+            app.apply_networks()
         db.renumber()
         self.order = list(db.channels)
         self.fav_keys = [list(f["keys"]) for f in favs.lists]

@@ -6264,6 +6264,62 @@ msgstr "Beskrivelse"
 msgid "Call letters"
 msgstr "Kaldesignal"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nNetværkenes kanalnumre læses…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Netværket sender regionale kanaler. Hvilken region ser du?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanaler, der har mistet deres nummer til en anden, kan få det i kanaleditoren.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Netværket tilbyder flere kanallister. Hvilken skal nummerere kanalerne?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Nummer {n}: {winner}; flyttet: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenne"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Numrene på de landsdækkende eller regionale multiplexer, som et tv viser dem."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Mange kabelnet sender deres egne numre."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satellitnumre hører som regel til én udbyders pakke."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Kanalnummer"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Kanalnumre"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Det nummer, netværket giver kanalen (0: intet). Vil to kanaler have samme nummer, skriv det her ved den, der skal have det; den anden flyttes til et ledigt nummer fra 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numre fra netværket: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "kan ikke afspilles"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Start internetkanaler"

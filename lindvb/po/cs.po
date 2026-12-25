@@ -6264,6 +6264,62 @@ msgstr "Popis"
 msgid "Call letters"
 msgstr "Volací znak"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nNačítají se čísla kanálů ze sítí…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Síť vysílá regionální kanály. Který region sledujete?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanály, které ztratily své číslo ve prospěch jiného, ho mohou dostat v editoru kanálů.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Síť nabízí několik seznamů kanálů. Který má kanály číslovat?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Číslo {n}: {winner}; přesunuto: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Anténa"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Čísla celostátních nebo regionálních multiplexů, jak je ukazuje televizor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Mnoho kabelových sítí posílá vlastní čísla."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelitní čísla obvykle patří k balíčku jednoho poskytovatele."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Číslo kanálu"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Čísla kanálů"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Číslo, které síť kanálu přiděluje (0: žádné). Chtějí-li dva kanály stejné číslo, zadejte ho zde u toho, který ho má mít; druhý se přesune na volné číslo od 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Čísla ze sítě: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nelze přehrát"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Spouštět internetové kanály"

@@ -6307,6 +6307,62 @@ msgstr "توضیحات"
 msgid "Call letters"
 msgstr "شناسهٔ ایستگاه"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nدر حال خواندن شماره‌های کانال از شبکه‌ها…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "شبکه کانال‌های منطقه‌ای پخش می‌کند. کدام منطقه را تماشا می‌کنید؟"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "کانال‌هایی که شماره‌شان را به کانال دیگری واگذار کرده‌اند می‌توانند آن را در ویرایشگر کانال بگیرند.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "شبکه چند فهرست کانال ارائه می‌دهد. کدام یک باید کانال‌ها را شماره‌گذاری کند؟"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "شماره {n}: {winner}؛ جابه‌جا شده: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "آنتن"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "شماره‌های مالتی‌پلکس‌های سراسری یا منطقه‌ای، همان‌طور که تلویزیون نشان می‌دهد."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "بسیاری از شبکه‌های کابلی شماره‌های خودشان را می‌فرستند."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "شماره‌های ماهواره‌ای معمولاً به بستهٔ یک ارائه‌دهنده تعلق دارند."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "شماره کانال"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "شماره‌های کانال"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "شماره‌ای که شبکه به کانال می‌دهد (0: هیچ). اگر دو کانال یک شماره بخواهند، آن را اینجا برای کانالی وارد کنید که باید آن را داشته باشد؛ دیگری به شماره‌ای آزاد از 850 به بعد می‌رود."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "شماره‌ها از شبکه: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "قابل پخش نیست"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "راه‌اندازی کانال‌های اینترنتی"

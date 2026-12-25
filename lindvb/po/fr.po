@@ -6450,6 +6450,62 @@ msgstr "Description"
 msgid "Call letters"
 msgstr "Indicatif"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nLecture des numéros de chaîne des réseaux…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Le réseau diffuse des chaînes régionales. Quelle région regardez-vous ?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Les chaînes qui ont perdu leur numéro au profit d’une autre peuvent le récupérer dans l’éditeur de chaînes.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Le réseau propose plusieurs listes de chaînes. Laquelle doit numéroter les chaînes ?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numéro {n} : {winner} ; déplacées : {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenne"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Les numéros des multiplex nationaux ou régionaux, tels qu’un téléviseur les affiche."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "De nombreux réseaux câblés envoient leurs propres numéros."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Les numéros satellite appartiennent généralement au bouquet d’un opérateur."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Numéro de chaîne"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Numéros de chaîne"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Le numéro que le réseau donne à la chaîne (0 : aucun). Si deux chaînes veulent le même numéro, saisissez-le ici pour celle qui doit l’avoir ; l’autre passe à un numéro libre à partir de 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numéros du réseau : {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "non lisible"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Démarrer les chaînes internet"

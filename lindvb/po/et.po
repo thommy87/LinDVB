@@ -6264,6 +6264,62 @@ msgstr "Kirjeldus"
 msgid "Call letters"
 msgstr "Kutsung"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nVõrkude kanalinumbreid loetakse…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Võrk edastab piirkondlikke kanaleid. Millist piirkonda te vaatate?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanalid, mis kaotasid oma numbri teisele, saavad selle kanaliredaktoris tagasi.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Võrk pakub mitut kanalinimekirja. Milline peaks kanalid nummerdama?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Number {n}: {winner}; teisaldatud: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenn"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Üleriigiliste või piirkondlike multipleksite numbrid, nagu teler neid näitab."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Paljud kaablivõrgud saadavad oma numbreid."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelliidinumbrid kuuluvad tavaliselt ühe teenusepakkuja paketti."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Kanali number"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Kanalinumbrid"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Number, mille võrk kanalile annab (0: puudub). Kui kaks kanalit tahavad sama numbrit, sisestage see siia kanalile, kellel see peab olema; teine liigub vabale numbrile alates 850-st."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numbrid võrgust: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ei saa esitada"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Käivita internetikanalid"

@@ -6623,6 +6623,62 @@ msgstr "Նկարագրություն"
 msgid "Call letters"
 msgstr "Կանչանշան"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nՑանցերի ալիքների համարները կարդացվում են…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Ցանցը հեռարձակում է տարածաշրջանային ալիքներ։ Ո՞ր տարածաշրջանն եք դիտում։"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Այն ալիքները, որոնք կորցրել են իրենց համարը մեկ այլի օգտին, կարող են այն ստանալ ալիքների խմբագրիչում։\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Ցանցն առաջարկում է ալիքների մի քանի ցուցակ։ Ո՞րը պետք է համարակալի ալիքները։"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Համար {n}՝ {winner}. տեղափոխված՝ {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Ալեհավաք"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Ազգային կամ տարածաշրջանային մուլտիպլեքսների համարները, ինչպես դրանք ցույց է տալիս հեռուստացույցը։"
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Շատ մալուխային ցանցեր ուղարկում են իրենց համարները։"
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Արբանյակային համարները սովորաբար պատկանում են մեկ մատակարարի փաթեթին։"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Ալիքի համար"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Ալիքների համարներ"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Համարը, որը ցանցը տալիս է ալիքին (0՝ չկա)։ Եթե երկու ալիք ուզում են նույն համարը, մուտքագրեք այն այստեղ այն ալիքի համար, որը պետք է ունենա այն. մյուսը կտեղափոխվի 850-ից սկսվող ազատ համարի։"
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Համարներ ցանցից՝ {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "հնարավոր չէ նվագարկել"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Գործարկել ինտերնետային ալիքները"

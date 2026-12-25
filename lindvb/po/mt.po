@@ -6264,6 +6264,62 @@ msgstr "Deskrizzjoni"
 msgid "Call letters"
 msgstr "Sinjal tas-sejħa"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nQed jinqraw in-numri tal-kanali min-netwerks…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "In-netwerk jxandar kanali reġjonali. Liema reġjun tara?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanali li tilfu n-numru tagħhom favur ieħor jistgħu jieħduh fl-editur tal-kanali.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "In-netwerk joffri diversi listi ta’ kanali. Liema waħda għandha tinnumera l-kanali?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numru {n}: {winner}; imċaqalqa: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenna"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "In-numri tal-multiplexes nazzjonali jew reġjonali, kif juruhom it-televixins."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Ħafna netwerks tal-kejbil jibagħtu n-numri tagħhom."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "In-numri tas-satellita normalment jappartjenu għall-pakkett ta’ fornitur wieħed."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Numru tal-kanal"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Numri tal-kanali"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "In-numru li n-netwerk jagħti lill-kanal (0: xejn). Jekk żewġ kanali jridu l-istess numru, daħħlu hawn għal dak li għandu jkollu; l-ieħor jiċċaqlaq għal numru ħieles minn 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numri min-netwerk: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ma jistax jindaqq"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Ibda l-kanali tal-internet"

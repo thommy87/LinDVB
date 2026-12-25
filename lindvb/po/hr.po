@@ -6264,6 +6264,62 @@ msgstr "Opis"
 msgid "Call letters"
 msgstr "Pozivni znak"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nČitanje brojeva programa iz mreža…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Mreža emitira regionalne programe. Koju regiju gledate?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Programi koji su izgubili svoj broj u korist drugoga mogu ga dobiti u uređivaču programa.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Mreža nudi nekoliko popisa programa. Koji treba numerirati programe?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Broj {n}: {winner}; premješteni: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antena"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Brojevi nacionalnih ili regionalnih multipleksa, kako ih prikazuje televizor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Mnoge kabelske mreže šalju vlastite brojeve."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelitski brojevi obično pripadaju paketu jednog pružatelja."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Broj programa"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Brojevi programa"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Broj koji mreža daje programu (0: nijedan). Ako dva programa žele isti broj, unesite ga ovdje kod onoga koji ga treba imati; drugi prelazi na slobodan broj od 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Brojevi iz mreže: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nije moguće reproducirati"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Pokreni internetske kanale"

@@ -6264,6 +6264,62 @@ msgstr "Beschrijving"
 msgid "Call letters"
 msgstr "Roepletters"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nZendernummers van de netwerken worden gelezen…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Het netwerk zendt regionale zenders uit. Welke regio kijkt u?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Zenders die hun nummer aan een andere zijn kwijtgeraakt, kunnen het in de zendereditor terugkrijgen.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Het netwerk biedt meerdere zenderlijsten. Welke moet de zenders nummeren?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Nummer {n}: {winner}; verplaatst: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenne"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "De nummers van de landelijke of regionale multiplexen, zoals een tv ze toont."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Veel kabelnetten sturen eigen nummers."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satellietnummers horen meestal bij het pakket van één aanbieder."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Zendernummer"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Zendernummers"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Het nummer dat het netwerk de zender geeft (0: geen). Willen twee zenders hetzelfde nummer, vul het dan hier in bij de zender die het moet krijgen; de andere schuift naar een vrij nummer vanaf 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Nummers van het netwerk: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "niet afspeelbaar"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Internetzenders starten"

@@ -6450,6 +6450,62 @@ msgstr "Descrição"
 msgid "Call letters"
 msgstr "Indicativo"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nA ler os números de canal das redes…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "A rede transmite canais regionais. Que região vê?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Os canais que perderam o número para outro podem recebê-lo no editor de canais.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "A rede oferece várias listas de canais. Qual deve numerar os canais?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Número {n}: {winner}; movidos: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antena"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Os números dos multiplexes nacionais ou regionais, tal como um televisor os mostra."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Muitas redes de cabo enviam números próprios."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Os números de satélite pertencem normalmente ao pacote de um operador."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Número do canal"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Números dos canais"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "O número que a rede dá ao canal (0: nenhum). Se dois canais quiserem o mesmo número, introduza-o aqui no que o deve ter; o outro passa para um número livre a partir de 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Números da rede: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "não reproduzível"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Iniciar canais da internet"

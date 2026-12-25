@@ -6264,6 +6264,62 @@ msgstr "Leírás"
 msgid "Call letters"
 msgstr "Hívójel"
 
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nA hálózatok csatornaszámainak beolvasása…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "A hálózat regionális csatornákat sugároz. Melyik régiót nézi?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Azok a csatornák, amelyek elvesztették a számukat egy másik javára, a csatornaszerkesztőben megkaphatják.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "A hálózat több csatornalistát kínál. Melyik számozza a csatornákat?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "{n}. szám: {winner}; áthelyezve: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenna"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Az országos vagy regionális multiplexek számai, ahogy egy tévé mutatja őket."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Sok kábelhálózat saját számokat küld."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "A műholdas számok általában egy szolgáltató csomagjához tartoznak."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Csatornaszám"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Csatornaszámok"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "A szám, amelyet a hálózat a csatornának ad (0: nincs). Ha két csatorna ugyanazt a számot akarja, itt adja meg annál, amelyiknek meg kell kapnia; a másik egy 850-től kezdődő szabad számra kerül."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Számok a hálózatból: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nem lejátszható"
+
 #: lindvb/ui/dialogs.py
 msgid "Start internet channels"
 msgstr "Internetes csatornák indítása"
