@@ -11,7 +11,7 @@ import streamkit as sk
 
 from lindvb import admix
 from lindvb.media_info import AudioTrack
-from test_recformat import _lang, _pmt
+from test_recformat import _lang
 
 # supplementary audio descriptor: audio description, mix_type 0 (the narration alone)
 NARRATION = bytes([0x7F, 2, 0x06, 0b0_00001_1_0])
