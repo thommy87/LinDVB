@@ -6722,3 +6722,11 @@ msgstr "只播出静态画面的频道（如 freenet TV connect）会立即从�
 #: lindvb/ui/window.py
 msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
 msgstr "GStreamer 卡住了（{n} 个流无法停止）。请重新启动 LinDVB。"
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "混入音频描述"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "部分频道（英国、爱尔兰、北欧国家、澳大利亚、新西兰）只发送解说员的声音。LinDVB 会将其与主声音一起播放，并在解说员说话时降低主声音。适用于卫星、有线和天线频道，从下次换台起生效；音频直通时不可用。"

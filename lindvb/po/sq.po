@@ -6695,3 +6695,11 @@ msgstr "Kanalet që transmetojnë vetëm një pamje të palëvizshme, si freenet
 #: lindvb/ui/window.py
 msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
 msgstr "GStreamer është bllokuar ({n} transmetime nuk u ndalën dot). Ju lutemi rinisni LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Përziej përshkrimin zanor"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Disa kanale (Mbretëria e Bashkuar, Irlanda, vendet nordike, Australia, Zelanda e Re) dërgojnë vetëm zërin e rrëfyesit. LinDVB e luan atë së bashku me zërin kryesor dhe e ul këtë të fundit ndërsa rrëfyesi flet. Vlen për kanalet satelitore, kabllore dhe me antenë nga ndërrimi i ardhshëm i kanalit; jo me passthrough audio."

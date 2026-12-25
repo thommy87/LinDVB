@@ -333,6 +333,11 @@ DEFAULTS = {
     # Start with the audio description track (for blind and visually
     # impaired viewers) when there is one; off, it plays only when chosen.
     "audio_description_prefer": False,
+    # Audio description sent as the narration alone (UK, Ireland, Nordic
+    # countries, Australia, New Zealand): LinDVB mixes it into the main sound
+    # and turns that down while the narrator speaks (lindvb.admix). Off: such
+    # a track plays alone, as before.
+    "ad_receiver_mix": False,
     # Audio passthrough (lindvb.passthrough): formats sent undecoded to an AV
     # receiver ("ac3", "eac3", "dts"; empty = off) and the output: "" is the
     # sound server (PulseAudio / PipeWire), else an ALSA device such as

@@ -314,6 +314,12 @@ class PrefsWindow(Gtk.Window):
         switch(g, "audio_description_prefer", _("Start with audio description"),
                _("Off: the audio description for blind and visually impaired viewers only "
                  "plays when it is chosen in the audio menu."))
+        switch(g, "ad_receiver_mix", _("Mix in the audio description"),
+               _("Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) "
+                 "send only the narrator's voice. LinDVB plays it together with the main "
+                 "sound and turns that down while the narrator speaks. Applies to satellite, "
+                 "cable and antenna channels from the next channel change; not with audio "
+                 "passthrough."))
         switch(g, "inhibit_screensaver", _("No screen saver during playback"),
                _("Keeps the screen on while TV, radio or a file plays."))
         folder(g, "screenshot_dir", _("Screenshot folder"))

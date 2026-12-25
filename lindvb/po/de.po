@@ -7433,3 +7433,11 @@ msgstr "Sender, die nur ein Standbild ausstrahlen, etwa freenet TV connect, spie
 #: lindvb/ui/window.py
 msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
 msgstr "GStreamer hängt ({n} Streams ließen sich nicht stoppen). Bitte starten Sie LinDVB neu."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Audiodeskription einmischen"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Manche Sender (Großbritannien, Irland, Nordeuropa, Australien, Neuseeland) senden nur die Stimme des Sprechers. LinDVB spielt sie zusammen mit dem Hauptton ab und senkt diesen ab, während der Sprecher spricht. Gilt für Satelliten-, Kabel- und Antennensender ab dem nächsten Senderwechsel; nicht mit Audio-Passthrough."
