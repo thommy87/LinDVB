@@ -63,6 +63,22 @@ def test_active_profiles_order_and_legacy():
     assert filled[0]["systems"] == ["dvb-c-a"]
 
 
+def test_systems_of_another_stick_at_the_same_adapter():
+    # a DVB-C/T stick was saved as adapter 0, now a DVB-S2 stick sits there
+    old = prof(0, ("dvb-c-a", "dvb-t", "dvb-t2"), use="cab")
+    s = dict(SETTINGS, tuners=[old])
+    now = tp.active_profiles(s, systems_for=lambda a, f: ["dvb-s", "dvb-s2"])
+    assert now[0]["systems"] == ["dvb-s", "dvb-s2"]
+    assert tp.supports(now[0], "dvb-s2")
+    # not connected: the stored systems stay
+    kept = tp.active_profiles(s, systems_for=lambda a, f: [])
+    assert kept[0]["systems"] == ["dvb-c-a", "dvb-t", "dvb-t2"]
+    assert tp.current_systems(old, lambda a, f: ["dvb-s2"]) == ["dvb-s2"]
+    assert tp.current_systems(None, lambda a, f: ["dvb-s2"]) == []
+    net = dict(old, type="satip")
+    assert tp.current_systems(net, lambda a, f: ["dvb-s2"]) == ["dvb-c-a", "dvb-t", "dvb-t2"]
+
+
 def test_untouched_setting_uses_every_tuner_found():
     found = [prof(0), prof(1, ("dvb-c-a",))]
     assert len(tp.active_profiles(SETTINGS, detect=lambda: found)) == 2
