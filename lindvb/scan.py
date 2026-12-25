@@ -110,9 +110,16 @@ def write_scan_file(tplist, diseqc=-1):
             out.append(f"\tSYMBOL_RATE = {t.symbol_rate * 1000}")
         if t.bandwidth_hz:
             out.append(f"\tBANDWIDTH_HZ = {t.bandwidth_hz}")
-        if t.modulation in DVBV5_MOD_REV:
+        if t.delsys == "dvb-s2" and t.modulation in ("", "auto"):
+            out.append(f"\tMODULATION = {DVBV5_MOD_REV['8psk']}")   # not QAM_AUTO
+        elif t.modulation in DVBV5_MOD_REV:
             out.append(f"\tMODULATION = {DVBV5_MOD_REV[t.modulation]}")
         out.append(f"\tINNER_FEC = {t.fec.upper() if t.fec != 'auto' else 'AUTO'}")
+        if t.delsys == "dvb-s2":
+            # without these libdvbv5 sends roll-off AUTO and an undefined pilot,
+            # which the NXP TDA10071 (PCTV 460e) refuses: no DVB-S2 transponder locks
+            out.append("\tPILOT = AUTO")
+            out.append("\tROLLOFF = 35")
         if diseqc >= 0:
             out.append(f"\tSAT_NUMBER = {diseqc}")
         out.append("")
@@ -131,10 +138,10 @@ def repair_sat_channels(channels, transponders):
     drivers read back nonsense there (the NXP TDA10071 of the PCTV 460e gives
     a symbol rate of 1 825 244 kBd for a 22 000 kBd transponder), and such a
     channel can never be tuned again. A channel with a symbol rate outside
-    :data:`SAT_SYMBOL_RATES` takes the symbol rate, delivery system,
-    modulation and FEC of the transponder of the searched list that it was
-    found on (same polarisation, the nearest frequency within half the symbol
-    rate, at least 5 MHz). Returns the number of channels corrected.
+    :data:`SAT_SYMBOL_RATES` takes the symbol rate and delivery system of
+    the transponder of the searched list that it was found on (same
+    polarisation, the nearest frequency within half the symbol rate, at least
+    5 MHz), and its modulation and FEC where the list has them. Returns the number of channels corrected.
     """
     low, high = SAT_SYMBOL_RATES
     fixed = 0
@@ -149,8 +156,12 @@ def repair_sat_channels(channels, transponders):
         t = min(near, key=lambda t: abs(t.frequency - c.frequency))
         c.symbol_rate = t.symbol_rate
         c.delsys = t.delsys
-        c.modulation = t.modulation
-        c.fec = t.fec
+        # the constellation and code rate the frontend read back stay when the
+        # list does not know them
+        if t.modulation not in ("", "auto"):
+            c.modulation = t.modulation
+        if t.fec not in ("", "auto"):
+            c.fec = t.fec
         fixed += 1
     return fixed
 

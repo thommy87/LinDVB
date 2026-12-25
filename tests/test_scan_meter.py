@@ -64,3 +64,34 @@ def test_repair_sat_channels_takes_the_symbol_rate_of_the_list():
     assert bad.frequency == 10936003
     assert good.symbol_rate == 22000 and good.fec == "5/6"
     assert lost.symbol_rate == 1825244          # no transponder of the list there
+
+
+def test_dvb_s2_gets_an_explicit_rolloff_pilot_and_modulation():
+    # the NXP TDA10071 (PCTV 460e) refuses roll-off AUTO, an undefined pilot
+    # and QAM_AUTO, and then never locks a DVB-S2 transponder
+    from lindvb.scan import Transponder, TransponderList, write_scan_file
+    text = write_scan_file(TransponderList("19.2E", "sat", [
+        Transponder("dvb-s2", 10714000, "h", 22000, "8psk", "3/4"),
+        Transponder("dvb-s2", 10729000, "v", 22000),
+        Transponder("dvb-s", 10743750, "h", 22000, fec="5/6")]))
+    s2, s2_auto, s1 = text.split("[CHANNEL]")[1:]
+    assert "ROLLOFF = 35" in s2 and "PILOT = AUTO" in s2 and "MODULATION = PSK/8" in s2
+    assert "MODULATION = PSK/8" in s2_auto and "ROLLOFF = 35" in s2_auto
+    assert "ROLLOFF" not in s1 and "PILOT" not in s1
+
+
+def test_dvbsrc_and_direct_tuning_of_dvb_s2_never_send_rolloff_auto():
+    from lindvb import directtune, festats
+    from lindvb.channels import Channel
+    from lindvb.tuner import dvbsrc_properties
+    settings = {"lnb_lof1": 9750000, "lnb_lof2": 10600000, "lnb_slof": 11700000,
+                "full_transponder": True}
+    s2 = Channel("A", delsys="dvb-s2", frequency=10936000, polarity="v", symbol_rate=22000,
+                 sid=1)
+    p = dvbsrc_properties(s2, settings, 0, 0)
+    assert p["rolloff"] == "35" and p["modulation"] == "8psk"
+    s1 = Channel("B", delsys="dvb-s", frequency=10744000, polarity="h", symbol_rate=22000, sid=2)
+    assert "rolloff" not in dvbsrc_properties(s1, settings, 0, 0)
+    props = dict(directtune.tuning_properties(s2, 1186000))
+    assert props[festats.DTV_ROLLOFF] == directtune.ROLLOFF_35
+    assert props[festats.DTV_MODULATION] == festats.MODULATIONS.index("8psk")
