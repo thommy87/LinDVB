@@ -208,6 +208,12 @@ class MainWindow(Gtk.ApplicationWindow):
         self._build_actions()
         self._build_ui()
         self.player = Player(self.picture, self.settings)
+        # streams GStreamer could not stop (lindvb.pipestop): from the third
+        # one, ask for a restart instead of letting them pile up unnoticed
+        from .. import pipestop
+        pipestop.on_too_many.append(lambda n: GLib.idle_add(lambda: self.set_status(
+            _("GStreamer hangs ({n} streams could not be stopped). Please start "
+              "LinDVB again.").format(n=n)) and False))
         self.player.effects = self.app.plugins          # plugin audio and video effects
         self.player.connect("error", lambda _p, m: self._on_play_error(_("Playback error: {m}").format(m=m)))
         self.player.connect("vis-error", self._on_vis_error)
@@ -2951,8 +2957,9 @@ class MainWindow(Gtk.ApplicationWindow):
     def _radio_streams_used(c):
         """A radio station whose streams RadioDNS lists (not HLS/DASH, which
         offer their bitrates inside the stream)."""
-        return bool(c is not None and c.radio and c.spi_id and c.url and not any(
-            x in c.url.lower().split("?")[0] for x in (".m3u8", ".mpd")))
+        from ..ipstream import stream_kind
+        return bool(c is not None and c.radio and c.spi_id and c.url and
+                    stream_kind(c.url) != "adaptive")
 
     def _rebuild_quality_menu(self):
         """Stream Quality: the profile of the preferences, automatic, and the

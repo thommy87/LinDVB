@@ -6327,3 +6327,7 @@ msgstr "Palaist interneta kanālus"
 #: lindvb/ui/dialogs.py
 msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
 msgstr "Kanāli, kas pārraida tikai nekustīgu attēlu, piemēram, freenet TV connect, uzreiz atskaņo savu programmu no interneta."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer ir iestrēdzis ({n} straumes neizdevās apturēt). Lūdzu, restartējiet LinDVB."
