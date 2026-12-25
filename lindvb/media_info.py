@@ -398,3 +398,14 @@ def audio_badges(tracks, current=-1):
         if s and s not in langs:
             langs.append(s)
     return badges, langs
+
+
+def osd_languages(langs, original_symbol=False):
+    """The short language codes the OSD writes next to the sound badges,
+    from audio_badges: every language on offer, the current track's first,
+    also when there is only one, so the row names the language and not only
+    the codec. "OV" is left out where the original-language symbol says it,
+    unless it is all there is."""
+    if original_symbol and any(lang != "OV" for lang in langs):
+        return [lang for lang in langs if lang != "OV"]
+    return list(langs)
