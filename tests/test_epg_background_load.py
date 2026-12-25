@@ -133,7 +133,7 @@ def test_a_failing_reader_process_falls_back_to_reading_here(tmp_path, monkeypat
     _rich_guide(store, 3, 10)
     store.save()
     # a Python that ends without a word (e.g. broken in a package)
-    monkeypatch.setattr(epgreader, "_command", lambda path: (
+    monkeypatch.setattr(epgreader, "_command", lambda: (
         [sys.executable, "-c", "pass"], dict(os.environ, PYTHONPATH=str(tmp_path))))
     calls, done = [], []
     fresh = EPGStore(persist=True, defer_load=True)

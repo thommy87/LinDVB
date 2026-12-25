@@ -15,7 +15,8 @@ the frames (it only waits, the lock is free meanwhile) and the main loop
 turns them into events a few milliseconds at a time, so the window keeps
 answering.
 
-Run as ``python -m lindvb.epgreader <guide file>``.
+Run as ``python -m lindvb.epgreader < epg.json``: LinDVB opens the file
+and hands it over as standard input.
 """
 
 import gc
@@ -44,8 +45,7 @@ def _fields():
 
 # -- the reader process ---------------------------------------------------------
 
-def main(argv=None):
-    argv = sys.argv if argv is None else argv
+def main():
     from . import epg
     gc.disable()                      # nothing in here is cyclic
     epg.lower_priority()
@@ -60,7 +60,7 @@ def main(argv=None):
     part, n, version = [], 0, None
     try:
         try:
-            version, items = epg.read_guide(Path(argv[1]))
+            version, items = epg.parse_guide(sys.stdin.buffer.read().decode("utf-8"))
             for key, src, evs in items:
                 part.append((key, src, [astuple(e) for e in evs]))
                 n += len(evs)
@@ -80,7 +80,7 @@ def main(argv=None):
 
 # -- in LinDVB -------------------------------------------------------------------
 
-def _command(path):
+def _command():
     """The reader process: this Python with this lindvb (also from a source
     folder), or None where no Python program can be started."""
     exe = sys.executable
@@ -89,7 +89,7 @@ def _command(path):
     root = str(Path(__file__).resolve().parent.parent)
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(p for p in (root, env.get("PYTHONPATH")) if p)
-    return [exe, "-m", "lindvb.epgreader", str(path)], env
+    return [exe, "-m", "lindvb.epgreader"], env
 
 
 def _read_exact(f, n):
@@ -107,13 +107,14 @@ def load(path, main_call, finish, fallback):
     what came is dropped and *fallback()* runs in a thread instead (it reads
     the file in this process). False when no process could be started (the
     caller reads the file itself)."""
-    cmd, env = _command(path)
+    cmd, env = _command()
     if cmd is None:
         return False
     started = time.monotonic()
     try:
-        proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                                env=env, cwd=env["PYTHONPATH"].split(os.pathsep)[0])
+        with open(path, "rb") as guide:      # the reader gets the open file
+            proc = subprocess.Popen(cmd, stdin=guide, stdout=subprocess.PIPE,
+                                    env=env, cwd=env["PYTHONPATH"].split(os.pathsep)[0])
     except (OSError, ValueError):
         return False
 

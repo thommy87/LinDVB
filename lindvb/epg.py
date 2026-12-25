@@ -519,11 +519,15 @@ READ_ERRORS = (OSError, ValueError, TypeError, KeyError, AttributeError)
 
 
 def read_guide(path):
-    """(version, iterator of (key, source, [Event])) of the guide file at
-    *path*, without programmes that ended before today's broadcast day and
+    """parse_guide() of the guide file at *path*."""
+    return parse_guide(path.read_text())
+
+
+def parse_guide(text):
+    """(version, iterator of (key, source, [Event])) of the text of a guide
+    file, without programmes that ended before today's broadcast day and
     without empty buckets. Raises one of READ_ERRORS for a file that cannot
     be read, also while iterating (what came before stays valid)."""
-    text = path.read_text()
     keep = day_start()
     version, entries = _stored_entries(text)
     if version is None:                 # another layout: read it at once
