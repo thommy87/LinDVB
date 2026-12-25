@@ -35,3 +35,32 @@ def test_status_bits():
     assert status_bits("       (0x00) Signal= 0,00dBm") == 0
     assert status_bits("Lock   (0x1f) Signal= -45,00dBm C/N= 30,00dB") == 0x1f
     assert status_bits("Scanning frequency #1 474000000") is None
+
+
+def test_universal_lnb_covers_the_whole_ku_band(monkeypatch):
+    # libdvbv5's UNIVERSAL stops at 10.8 / 12.7 GHz; EXTENDED is today's universal LNB
+    from lindvb import scan
+    monkeypatch.setattr(scan.shutil, "which", lambda tool: "/usr/bin/" + tool)
+    cmd = scan.scan_command(0, 0, "in", "out", lnb="UNIVERSAL")
+    assert cmd[cmd.index("-l") + 1] == "EXTENDED"
+    cmd = scan.scan_command(0, 0, "in", "out", lnb="L10750")
+    assert cmd[cmd.index("-l") + 1] == "L10750"
+
+
+def test_repair_sat_channels_takes_the_symbol_rate_of_the_list():
+    from lindvb.channels import Channel
+    from lindvb.scan import Transponder, repair_sat_channels
+    tps = [Transponder("dvb-s2", 10936000, "v", 22000, "8psk", "2/3"),
+           Transponder("dvb-s", 10964000, "h", 22000, "qpsk", "5/6")]
+    # what the PCTV 460e (TDA10071) reads back after the lock
+    bad = Channel("LALIGA", delsys="dvb-s", frequency=10936003, polarity="v",
+                  symbol_rate=1825244, sid=30769)
+    good = Channel("Other", delsys="dvb-s", frequency=10964000, polarity="h",
+                   symbol_rate=22000, fec="5/6", sid=1)
+    lost = Channel("Elsewhere", delsys="dvb-s", frequency=11500000, polarity="v",
+                   symbol_rate=1825244, sid=2)
+    assert repair_sat_channels([bad, good, lost], tps) == 1
+    assert (bad.symbol_rate, bad.delsys, bad.modulation, bad.fec) == (22000, "dvb-s2", "8psk", "2/3")
+    assert bad.frequency == 10936003
+    assert good.symbol_rate == 22000 and good.fec == "5/6"
+    assert lost.symbol_rate == 1825244          # no transponder of the list there
