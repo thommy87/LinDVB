@@ -19,7 +19,7 @@ from ..channels import import_file, is_lindvb_json, parse_lindvb_json, short_tex
 from ..config import APP_NAME, CACHE_DIR, old_snap_folder
 from ..epg import Event, details_line, programme_details
 from ..media_info import (aspect_label, audio_badges, audio_summary, is_audio_description, is_hdr,
-                           source_label, system_label, video_class)
+                           osd_languages, source_label, system_label, video_class)
 from ..player import EQ_BANDS, Player
 from ..library import Positions, delete_info
 from ..recordings import find_recordings, sort_recordings
@@ -3213,9 +3213,8 @@ class MainWindow(Gtk.ApplicationWindow):
                     b.append(Gtk.Label(label=codec, css_classes=["lv-osd-codec"]))
                 self.osd_tags.append(b)
             sound = features.on_air(self.app.epg.now_next(c.epg_key)[0], tracks)
-            if features.ORIGINAL in sound:
-                langs = [lang for lang in langs if lang != "OV"]      # the symbol says it
-            if len(langs) > 1:
+            langs = osd_languages(langs, features.ORIGINAL in sound)
+            if langs:
                 _layouts, names = audio_summary(tracks, cur)
                 self.osd_tags.append(Gtk.Label(label=" · ".join(langs), css_classes=["lv-osd-tag"],
                                                tooltip_text=" / ".join(names) or None))
@@ -3609,11 +3608,15 @@ class MainWindow(Gtk.ApplicationWindow):
         return False
 
     # ------------------------------------------------------------------ OSD / status
-    def show_osd(self, seconds=None):
+    def show_osd(self, seconds=None, refresh=False):
+        """Show the OSD for *seconds* (the preferences' OSD time by default).
+        *refresh*: only fill the OSD that is up again, without giving it
+        more time."""
         c = self.current
         if not c:
             return
-        self._osd_secs = seconds
+        if not refresh:
+            self._osd_secs = seconds
         now, nxt = self._now_next_xds(*self.app.epg.now_next(c.epg_key))
         self.osd_num.set_text(c.vchannel or str(c.number))
         self.osd_title.set_text(c.name)
@@ -3639,6 +3642,8 @@ class MainWindow(Gtk.ApplicationWindow):
             self.osd_prog_row.set_visible(False)
         self.osd_next.set_text(_("Next: {v0}  {title}").format(v0=hm(nxt.start), title=nxt.title) if nxt else "")
         self.osd_next.set_visible(bool(nxt))
+        if refresh and self._osd_timeout:
+            return
         if self._osd_timeout:
             GLib.source_remove(self._osd_timeout)
         self._osd_timeout = GLib.timeout_add_seconds(seconds or self.settings["osd_seconds"],
@@ -3785,7 +3790,9 @@ class MainWindow(Gtk.ApplicationWindow):
         if self.nowplaying.get_visible():
             self._update_nowplaying()
         if self.osd.get_visible():
-            self.show_osd(getattr(self, "_osd_secs", None))
+            # new guide data (the DVB guide comes in every few seconds): fill
+            # the OSD again, but leave its time to disappear as it is
+            self.show_osd(getattr(self, "_osd_secs", None), refresh=True)
 
     def mpris_status(self):
         if not self.player.playbin:

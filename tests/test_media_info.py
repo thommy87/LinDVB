@@ -170,6 +170,17 @@ def test_audio_badges(monkeypatch):
     assert language_short("qaa") == "OV" and language_short("und") is None
 
 
+def test_osd_languages_also_one():
+    """The OSD names the language of the sound also when there is only one
+    (ZDF: German plus audio description and clear speech showed only "E-AC-3")."""
+    from lindvb.media_info import osd_languages
+    assert osd_languages(["DE"]) == ["DE"]
+    assert osd_languages(["DE", "OV"], original_symbol=True) == ["DE"]
+    assert osd_languages(["DE", "OV"]) == ["DE", "OV"]
+    assert osd_languages(["OV"], original_symbol=True) == ["OV"]
+    assert osd_languages([]) == []
+
+
 # -- preferred audio language and audio description ------------------------------
 
 def test_playback_language():
