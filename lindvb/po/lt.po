@@ -6263,3 +6263,59 @@ msgstr "Aprašas"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Šaukinys"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nSkaitomi tinklų kanalų numeriai…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Tinklas transliuoja regioninius kanalus. Kurį regioną žiūrite?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanalai, kurie prarado savo numerį kitam, gali jį gauti kanalų redaktoriuje.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Tinklas siūlo kelis kanalų sąrašus. Kuris turi numeruoti kanalus?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numeris {n}: {winner}; perkelti: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antena"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Nacionalinių ar regioninių multipleksų numeriai, kaip juos rodo televizorius."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Daugelis kabelinių tinklų siunčia savo numerius."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Palydovo numeriai paprastai priklauso vieno tiekėjo paketui."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Kanalo numeris"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Kanalų numeriai"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Numeris, kurį tinklas suteikia kanalui (0: jokio). Jei du kanalai nori to paties numerio, įveskite jį čia tam, kuris turi jį gauti; kitas perkeliamas į laisvą numerį nuo 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numeriai iš tinklo: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "negalima atkurti"

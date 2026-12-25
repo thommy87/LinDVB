@@ -6263,3 +6263,59 @@ msgstr "Descriere"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Indicativ"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nSe citesc numerele canalelor din rețele…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Rețeaua transmite canale regionale. Ce regiune urmăriți?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Canalele care și-au pierdut numărul în favoarea altuia îl pot primi în editorul de canale.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Rețeaua oferă mai multe liste de canale. Care să numeroteze canalele?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numărul {n}: {winner}; mutate: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenă"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Numerele multiplexurilor naționale sau regionale, așa cum le arată un televizor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Multe rețele de cablu trimit numere proprii."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Numerele de satelit aparțin de obicei pachetului unui operator."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Numărul canalului"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Numerele canalelor"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Numărul pe care rețeaua îl dă canalului (0: niciunul). Dacă două canale vor același număr, introduceți-l aici la cel care trebuie să-l aibă; celălalt trece la un număr liber de la 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numere din rețea: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nu poate fi redat"

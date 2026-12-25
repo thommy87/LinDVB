@@ -6654,3 +6654,59 @@ msgstr "აღწერა"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "სახმობი ნიშანი"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nქსელებიდან არხების ნომრების წაკითხვა…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "ქსელი რეგიონულ არხებს გადასცემს. რომელ რეგიონს უყურებთ?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "არხებს, რომლებმაც ნომერი სხვას დაუთმეს, შეუძლიათ მისი მიღება არხების რედაქტორში.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "ქსელი რამდენიმე არხების სიას გთავაზობთ. რომელმა უნდა დანომროს არხები?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "ნომერი {n}: {winner}; გადატანილი: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "ანტენა"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "ეროვნული ან რეგიონული მულტიპლექსების ნომრები, როგორც მათ ტელევიზორი აჩვენებს."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "ბევრი საკაბელო ქსელი საკუთარ ნომრებს აგზავნის."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "სატელიტური ნომრები ჩვეულებრივ ერთი პროვაიდერის პაკეტს ეკუთვნის."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "არხის ნომერი"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "არხების ნომრები"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "ნომერი, რომელსაც ქსელი არხს აძლევს (0: არცერთი). თუ ორ არხს ერთი და იგივე ნომერი სურს, შეიყვანეთ იგი აქ იმ არხისთვის, რომელსაც ის უნდა ჰქონდეს; მეორე გადავა თავისუფალ ნომერზე 850-დან."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "ნომრები ქსელიდან: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ვერ დაიკვრება"

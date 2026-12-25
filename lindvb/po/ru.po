@@ -6263,3 +6263,59 @@ msgstr "Описание"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Позывной"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nЧтение номеров каналов из сетей…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Сеть передаёт региональные каналы. Какой регион вы смотрите?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Каналы, уступившие свой номер другому, могут получить его в редакторе каналов.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Сеть предлагает несколько списков каналов. Какой из них должен нумеровать каналы?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Номер {n}: {winner}; перемещены: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Антенна"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Номера федеральных или региональных мультиплексов, как их показывает телевизор."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Многие кабельные сети передают собственные номера."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Спутниковые номера обычно относятся к пакету одного оператора."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Номер канала"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Номера каналов"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Номер, который сеть присваивает каналу (0: нет). Если два канала претендуют на один номер, введите его здесь у того, кому он должен достаться; другой переместится на свободный номер начиная с 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Номера из сети: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "невозможно воспроизвести"

@@ -6627,3 +6627,59 @@ msgstr "Përshkrimi"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Shenja e thirrjes"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nPo lexohen numrat e kanaleve nga rrjetet…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Rrjeti transmeton kanale rajonale. Cilin rajon shikoni?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanalet që humbën numrin e tyre në favor të një tjetri mund ta marrin atë te redaktori i kanaleve.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Rrjeti ofron disa lista kanalesh. Cila duhet t’i numërojë kanalet?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numri {n}: {winner}; të zhvendosur: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenë"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Numrat e multiplekseve kombëtare ose rajonale, siç i tregon një televizor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Shumë rrjete kabllore dërgojnë numrat e tyre."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Numrat satelitorë zakonisht i përkasin paketës së një ofruesi."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Numri i kanalit"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Numrat e kanaleve"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Numri që rrjeti i jep kanalit (0: asnjë). Nëse dy kanale duan të njëjtin numër, shkruajeni këtu te ai që duhet ta ketë; tjetri kalon në një numër të lirë nga 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numrat nga rrjeti: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nuk mund të luhet"

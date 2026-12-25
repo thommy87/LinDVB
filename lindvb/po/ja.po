@@ -6769,3 +6769,59 @@ msgstr "説明"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "コールサイン"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nネットワークのチャンネル番号を読み込んでいます…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "ネットワークは地域チャンネルを送信しています。どの地域を視聴しますか？"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "番号を別のチャンネルに譲ったチャンネルは、チャンネルエディターで番号を付け直せます。\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "ネットワークは複数のチャンネルリストを提供しています。どれでチャンネルに番号を付けますか？"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "番号 {n}: {winner}、移動: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "アンテナ"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "テレビが表示するとおりの、全国または地域の多重化の番号です。"
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "多くのケーブル網は独自の番号を送信します。"
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "衛星の番号は通常、1つの事業者のパッケージに属します。"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "チャンネル番号"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "チャンネル番号"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "ネットワークがチャンネルに付ける番号（0: なし）。2つのチャンネルが同じ番号を求める場合は、その番号を持つべきチャンネルにここで入力してください。もう一方は850以降の空き番号に移ります。"
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "ネットワークからの番号: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "再生不可"

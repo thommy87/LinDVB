@@ -6263,3 +6263,59 @@ msgstr "Opis"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Klicni znak"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nBranje številk programov iz omrežij…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Omrežje oddaja regionalne programe. Katero regijo gledate?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Programi, ki so svojo številko izgubili v korist drugega, jo lahko dobijo v urejevalniku programov.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Omrežje ponuja več seznamov programov. Kateri naj oštevilči programe?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Številka {n}: {winner}; premaknjeni: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antena"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Številke državnih ali regionalnih multipleksov, kot jih prikaže televizor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Mnoga kabelska omrežja pošiljajo lastne številke."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelitske številke navadno pripadajo paketu enega ponudnika."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Številka programa"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Številke programov"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Številka, ki jo omrežje dodeli programu (0: brez). Če dva programa želita isto številko, jo vnesite tukaj pri tistem, ki naj jo dobi; drugi se premakne na prosto številko od 850 naprej."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Številke iz omrežja: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ni mogoče predvajati"

@@ -223,16 +223,39 @@ class Channel:
         return cls(**{k: v for k, v in d.items() if k in names})
 
 
+# the order of the number ranges when several sources bring numbers
+_NUMBER_GROUPS = ("ter", "cab", "sat", "dvbi")
+
+
+def number_group(c):
+    """The numbering a channel's LCN belongs to: its DVB-I list, else the
+    family of its broadcast network (lindvb.netinfo). Numbers count per group."""
+    if c.dvbi_id:
+        return "dvbi"
+    from .delivery import info
+    return info(c.delsys).family
+
+
 def number_order(channels, manual=False):
     """*channels* in channel number order as (channel, number) pairs: 1, 2,
-    3 ... in list order. Unless *manual*, channels from a DVB-I service list
-    keep their logical channel number (LCN) and come first, sorted by it; the
+    3 ... in list order. Unless *manual*, channels with a logical channel
+    number (LCN: from a DVB-I service list or from the NIT of their
+    broadcast network, lindvb.netinfo) keep it and come first: the numbers
+    count per source (antenna, cable, satellite, DVB-I), so each source
+    keeps the numbers its network gives, one source after the other. The
     other channels follow after the highest LCN. Changes nothing."""
-    lcn = [] if manual else sorted((c for c in channels if c.lcn > 0), key=lambda c: c.lcn)
+    lcn = [] if manual else [c for c in channels if c.lcn > 0]
     if not lcn:
         return [(c, i) for i, c in enumerate(channels, 1)]
+
+    def rank(c):
+        g = number_group(c)
+        return _NUMBER_GROUPS.index(g) if g in _NUMBER_GROUPS else len(_NUMBER_GROUPS)
+
+    lcn.sort(key=lambda c: (rank(c), c.lcn))
     rest = [c for c in channels if c.lcn <= 0]
-    return [(c, c.lcn) for c in lcn] + [(c, i) for i, c in enumerate(rest, lcn[-1].lcn + 1)]
+    top = max(c.lcn for c in lcn)
+    return [(c, c.lcn) for c in lcn] + [(c, i) for i, c in enumerate(rest, top + 1)]
 
 
 def numbered(channels, manual=False):
@@ -402,7 +425,13 @@ class ChannelDB:
                 xid, xman, spi = old.xmltv_id, old.xmltv_manual, old.spi_id
                 seen, stype, also = old.seen_video, old.service_type, old.also_in
                 drm = old.drm_license
+                # the programme number its network sent (lindvb.netinfo)
+                # stays until the network says otherwise
+                numbering = (old.lcn, old.visible, old.selectable) \
+                    if not c.lcn and not c.dvbi_id else None
                 old.__dict__.update(asdict(c))
+                if numbering is not None:
+                    old.lcn, old.visible, old.selectable = numbering
                 old.drm_license = c.drm_license or drm     # one set by hand stays
                 old.also_in = c.also_in or also       # the other IPTV lists it is in
                 old.favourite, old.number = fav, num

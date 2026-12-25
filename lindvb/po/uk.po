@@ -6263,3 +6263,59 @@ msgstr "Опис"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Позивний"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nЧитання номерів каналів із мереж…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Мережа передає регіональні канали. Який регіон ви дивитеся?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Канали, що втратили свій номер на користь іншого, можуть отримати його в редакторі каналів.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Мережа пропонує кілька списків каналів. Який має нумерувати канали?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Номер {n}: {winner}; переміщено: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Антена"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Номери загальнонаціональних або регіональних мультиплексів, як їх показує телевізор."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Багато кабельних мереж надсилають власні номери."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Супутникові номери зазвичай належать до пакета одного оператора."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Номер каналу"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Номери каналів"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Номер, який мережа дає каналу (0: немає). Якщо два канали претендують на один номер, введіть його тут для того, хто має його отримати; інший переміститься на вільний номер від 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Номери з мережі: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "неможливо відтворити"

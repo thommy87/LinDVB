@@ -6263,3 +6263,59 @@ msgstr "Popis"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Volací znak"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nNačítavajú sa čísla kanálov zo sietí…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Sieť vysiela regionálne kanály. Ktorý región sledujete?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanály, ktoré stratili svoje číslo v prospech iného, ho môžu dostať v editore kanálov.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Sieť ponúka niekoľko zoznamov kanálov. Ktorý má kanály číslovať?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Číslo {n}: {winner}; presunuté: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Anténa"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Čísla celoštátnych alebo regionálnych multiplexov, ako ich ukazuje televízor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Mnohé káblové siete posielajú vlastné čísla."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelitné čísla zvyčajne patria k balíku jedného poskytovateľa."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Číslo kanála"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Čísla kanálov"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Číslo, ktoré sieť kanálu prideľuje (0: žiadne). Ak chcú dva kanály rovnaké číslo, zadajte ho tu pri tom, ktorý ho má mať; druhý sa presunie na voľné číslo od 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Čísla zo siete: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nedá sa prehrať"

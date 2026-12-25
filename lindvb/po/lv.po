@@ -6263,3 +6263,59 @@ msgstr "Apraksts"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Izsaukuma signāls"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nTiek nolasīti tīklu kanālu numuri…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Tīkls pārraida reģionālos kanālus. Kuru reģionu jūs skatāties?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanāli, kas zaudēja savu numuru citam, to var saņemt kanālu redaktorā.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Tīkls piedāvā vairākus kanālu sarakstus. Kuram jānumurē kanāli?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numurs {n}: {winner}; pārvietoti: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antena"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Valsts vai reģionālo multipleksu numuri, kā tos rāda televizors."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Daudzi kabeļtīkli sūta savus numurus."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelīta numuri parasti pieder viena pakalpojumu sniedzēja paketei."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Kanāla numurs"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Kanālu numuri"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Numurs, ko tīkls piešķir kanālam (0: nav). Ja diviem kanāliem vajag vienu numuru, ievadiet to šeit tam, kuram tas jāiegūst; otrs pāriet uz brīvu numuru no 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numuri no tīkla: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nav atskaņojams"

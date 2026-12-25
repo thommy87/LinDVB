@@ -6263,3 +6263,59 @@ msgstr "الوصف"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "رمز النداء"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nجارٍ قراءة أرقام القنوات من الشبكات…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "تبث الشبكة قنوات إقليمية. أي منطقة تشاهد؟"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "يمكن للقنوات التي فقدت رقمها لصالح قناة أخرى أن تحصل عليه في محرر القنوات.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "تقدم الشبكة عدة قوائم قنوات. أيها يجب أن يرقّم القنوات؟"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "الرقم {n}: {winner}؛ نُقلت: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "هوائي"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "أرقام المضاعِفات الوطنية أو الإقليمية كما يعرضها جهاز التلفاز."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "ترسل كثير من شبكات الكابل أرقامها الخاصة."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "أرقام القمر الصناعي تنتمي عادةً إلى باقة مزوّد واحد."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "رقم القناة"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "أرقام القنوات"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "الرقم الذي تعطيه الشبكة للقناة (0: لا شيء). إذا أرادت قناتان الرقم نفسه، فأدخله هنا للقناة التي يجب أن تحصل عليه؛ وتنتقل الأخرى إلى رقم شاغر بدءًا من 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "أرقام من الشبكة: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "غير قابل للتشغيل"

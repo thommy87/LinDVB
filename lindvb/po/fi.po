@@ -6263,3 +6263,59 @@ msgstr "Kuvaus"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Kutsutunnus"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nVerkkojen kanavanumeroita luetaan…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Verkko lähettää alueellisia kanavia. Mitä aluetta katsot?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanavat, jotka menettivät numeronsa toiselle, voivat saada sen kanavaeditorissa.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Verkko tarjoaa useita kanavaluetteloita. Minkä pitäisi numeroida kanavat?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numero {n}: {winner}; siirretty: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenni"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Valtakunnallisten tai alueellisten kanavanippujen numerot, kuten televisio ne näyttää."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Monet kaapeliverkot lähettävät omia numeroitaan."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelliittinumerot kuuluvat yleensä yhden palveluntarjoajan pakettiin."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Kanavanumero"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Kanavanumerot"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Numero, jonka verkko antaa kanavalle (0: ei mitään). Jos kaksi kanavaa haluaa saman numeron, syötä se tähän sille, jolla sen kuuluu olla; toinen siirtyy vapaaseen numeroon 850:stä alkaen."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numerot verkosta: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ei toistettavissa"

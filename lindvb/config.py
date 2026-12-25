@@ -213,6 +213,15 @@ DEFAULTS = {
     "fav_last": 0,                   # favourites list shown last (and favourite zapping)
     "iptv_sources": [],             # imported IPTV lists (lindvb.iptvsources)
     "channel_order_manual": False,  # the channel editor's own order, not the DVB-I LCNs
+    # programme numbers the broadcast networks send (NIT, lindvb.netinfo): the
+    # source families they apply to ("ter" antenna, "cab" cable, "sat"
+    # satellite), the chosen region (target region key), the chosen NorDig
+    # channel list per network id, and the numbers the user gave a channel
+    # that lost a conflict {channel key: number}
+    "lcn_sources": ["ter"],
+    "lcn_region": "",
+    "lcn_lists": {},
+    "lcn_overrides": {},
     # Radio visualisation: a built-in style (glow, nebula, ribbons, pulsar, supernova, sunset, aurora,
     # goomhd, bars, vu, scope, off) or "plugin:<name>" for one registered by a plugin.
     "visualizer": "glow",

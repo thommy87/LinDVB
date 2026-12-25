@@ -54,7 +54,29 @@ _HOH_CHARACTERISTICS = ("public.accessibility.transcribes-spoken-dialog",
                         "public.accessibility.describes-music-and-sound")
 
 # formats as tsanalysis.describe_stream names them -> catalog formats
-_FORMATS = {"MPEG-1 Audio": "MP2", "MPEG-2 Audio": "MP2", "HE-AAC (LATM)": "AAC"}
+_FORMATS = {"MPEG-1 Audio": "MP2", "MPEG-2 Audio": "MP2", "HE-AAC (LATM)": "AAC",
+            "MPEG-H 3D Audio": "MPEG-H"}
+# Sound formats of the newer broadcasts (UHD DVB-T2 in France, DVB-T2 tests in
+# Italy and Spain) that not every GStreamer has a decoder for: the GStreamer
+# caps their decoder takes. A track without one is listed as not playable
+# rather than chosen and left silent.
+DECODER_CAPS = {"AC-4": "audio/x-ac4", "MPEG-H": "audio/x-mpeg-h"}
+
+
+def _no_check(caps):
+    return True
+
+
+# Answers whether a decoder takes *caps*; the player puts the GStreamer
+# registry behind it (lindvb.player). Without GStreamer every format counts
+# as playable.
+has_decoder = _no_check
+
+
+def playable(fmt):
+    caps = DECODER_CAPS.get(fmt)
+    return caps is None or bool(has_decoder(caps))
+
 DVB_SUB = "DVB-SUB"
 # DVB subtitling types (EN 300 468 6.2.41) for the hard of hearing
 _HOH_SUBTITLING = range(0x20, 0x26)
@@ -71,6 +93,7 @@ class Track:
     roles: frozenset = field(default_factory=frozenset)
     origin: str = ""                # "pid:0x1F5", "rendition:TV Ton", "ttx:150", "cc:1"
     in_buffer: bool = True          # False: only when the stream plays directly
+    playable: bool = True           # False: no decoder for its format here (AC-4, MPEG-H)
 
     @property
     def id(self):
@@ -154,8 +177,9 @@ def _stream_tracks(pid, d):
     if d["kind"] == "audio":
         roles |= {r for r, on in ((DESCRIPTION, d.get("audio_description")),
                                   (HARD_OF_HEARING, d.get("hard_of_hearing"))) if on}
-        return [Track(AUDIO, _FORMATS.get(d["codec"], d["codec"]), lang,
-                      roles=_with_main(roles), origin=origin)]
+        fmt = _FORMATS.get(d["codec"], d["codec"])
+        return [Track(AUDIO, fmt, lang, roles=_with_main(roles), origin=origin,
+                      playable=playable(fmt))]
     if d["kind"] == "subtitle":
         if any(t in _HOH_SUBTITLING for _l, t in d.get("subtitles", ())):
             roles.add(HARD_OF_HEARING)
@@ -260,6 +284,8 @@ def label(track, language_name=None, gettext=None):
     parts += [r for r in roles if r.casefold() not in head.casefold()]
     if track.format:
         parts.append(track.format)
+    if not track.playable:
+        parts.append(tr("not playable"))
     if not parts:
         # nothing to name it by (a sound without language in the buffer):
         # where it comes from, rather than nothing

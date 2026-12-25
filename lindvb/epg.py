@@ -74,6 +74,15 @@ class Event:
     # DVB-I content guide: programme id (CRID), image, minimum age and the
     # accessibility features (see lindvb.contentguide)
     programme_id: str = ""
+    # the broadcast's CRIDs of the programme and of the series it belongs to
+    # (DVB content identifier descriptor); a series recording follows the
+    # series and records each programme once. Kept apart from programme_id,
+    # which names a DVB-I content guide entry (its image comes from there).
+    episode_id: str = ""
+    series_id: str = ""
+    # a warning about the content (UK D-Book guidance: "Contains strong
+    # language"), shown with the programme's details
+    advisory: str = ""
     image: str = ""
     min_age: int = 0
     access: list = field(default_factory=list)

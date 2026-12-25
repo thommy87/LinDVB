@@ -6263,3 +6263,59 @@ msgstr "Περιγραφή"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Διακριτικό κλήσης"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nΑνάγνωση των αριθμών καναλιών από τα δίκτυα…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Το δίκτυο εκπέμπει περιφερειακά κανάλια. Ποια περιοχή παρακολουθείτε;"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Τα κανάλια που έχασαν τον αριθμό τους υπέρ άλλου μπορούν να τον πάρουν στον επεξεργαστή καναλιών.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Το δίκτυο προσφέρει πολλές λίστες καναλιών. Ποια να αριθμήσει τα κανάλια;"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Αριθμός {n}: {winner}· μετακινήθηκαν: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Κεραία"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Οι αριθμοί των εθνικών ή περιφερειακών πολυπλεκτών, όπως τους δείχνει μια τηλεόραση."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Πολλά καλωδιακά δίκτυα στέλνουν δικούς τους αριθμούς."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Οι δορυφορικοί αριθμοί ανήκουν συνήθως στο πακέτο ενός παρόχου."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Αριθμός καναλιού"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Αριθμοί καναλιών"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Ο αριθμός που δίνει το δίκτυο στο κανάλι (0: κανένας). Αν δύο κανάλια θέλουν τον ίδιο αριθμό, εισαγάγετέ τον εδώ σε αυτό που πρέπει να τον έχει· το άλλο μετακινείται σε ελεύθερο αριθμό από το 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Αριθμοί από το δίκτυο: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "δεν αναπαράγεται"

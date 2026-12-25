@@ -6627,3 +6627,59 @@ msgstr "คำอธิบาย"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "สัญญาณเรียกขาน"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nกำลังอ่านหมายเลขช่องจากเครือข่าย…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "เครือข่ายออกอากาศช่องระดับภูมิภาค คุณดูภูมิภาคใด?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "ช่องที่เสียหมายเลขให้ช่องอื่นสามารถรับหมายเลขนั้นได้ในตัวแก้ไขช่อง\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "เครือข่ายมีรายการช่องหลายรายการ ควรใช้รายการใดกำหนดหมายเลขช่อง?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "หมายเลข {n}: {winner}; ย้าย: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "เสาอากาศ"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "หมายเลขของมัลติเพล็กซ์ระดับประเทศหรือภูมิภาค ตามที่โทรทัศน์แสดง"
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "เครือข่ายเคเบิลจำนวนมากส่งหมายเลขของตนเอง"
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "หมายเลขดาวเทียมมักเป็นของแพ็กเกจของผู้ให้บริการรายเดียว"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "หมายเลขช่อง"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "หมายเลขช่อง"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "หมายเลขที่เครือข่ายกำหนดให้ช่อง (0: ไม่มี) หากสองช่องต้องการหมายเลขเดียวกัน ให้ป้อนที่นี่สำหรับช่องที่ควรได้หมายเลขนั้น อีกช่องจะย้ายไปยังหมายเลขว่างตั้งแต่ 850"
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "หมายเลขจากเครือข่าย: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "เล่นไม่ได้"

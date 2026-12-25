@@ -6263,3 +6263,59 @@ msgstr "Cur síos"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Litreacha glaonna"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nUimhreacha cainéil na líonraí á léamh…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Craolann an líonra cainéil réigiúnacha. Cén réigiún a bhféachann tú air?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Is féidir le cainéil a chaill a n-uimhir ar chainéal eile í a fháil san eagarthóir cainéal.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Tairgeann an líonra roinnt liostaí cainéal. Cé acu ba cheart na cainéil a uimhriú?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Uimhir {n}: {winner}; bogtha: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Aeróg"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Uimhreacha na n-ilphléacsanna náisiúnta nó réigiúnacha, mar a thaispeánann teilifíseán iad."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Seolann go leor líonraí cábla a n-uimhreacha féin."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "De ghnáth baineann uimhreacha satailíte le pacáiste soláthraí amháin."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Uimhir chainéil"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Uimhreacha cainéal"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "An uimhir a thugann an líonra don chainéal (0: gan uimhir). Má theastaíonn an uimhir chéanna ó dhá chainéal, cuir isteach anseo í don cheann ar cheart dó í a bheith aige; bogann an ceann eile chuig uimhir shaor ó 850 ar aghaidh."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Uimhreacha ón líonra: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ní féidir é a sheinm"

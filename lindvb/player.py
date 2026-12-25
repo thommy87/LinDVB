@@ -90,6 +90,26 @@ def subtitle_font_desc(settings, base_points=18):
     return f"{family or 'Sans'} {max(6, round(base_points * scale / 100))}"
 
 
+_DECODERS = {}
+
+
+def _has_decoder(caps):
+    """A GStreamer decoder takes *caps* (cached: the registry is asked once
+    per format)."""
+    if caps not in _DECODERS:
+        try:
+            factories = Gst.ElementFactory.list_get_elements(
+                Gst.ELEMENT_FACTORY_TYPE_DECODER, Gst.Rank.MARGINAL)
+            _DECODERS[caps] = bool(Gst.ElementFactory.list_filter(
+                factories, Gst.Caps.from_string(caps), Gst.PadDirection.SINK, False))
+        except Exception:  # noqa: BLE001 - an odd registry: rather list it than hide it
+            _DECODERS[caps] = True
+    return _DECODERS[caps]
+
+
+trackcatalog.has_decoder = _has_decoder
+
+
 def _codec_from_caps(st):
     """A codec name from caps alone (a stream without codec tag): MPEG audio
     by its version and layer, so the OSD says AAC or MP2 and not "mpeg"."""

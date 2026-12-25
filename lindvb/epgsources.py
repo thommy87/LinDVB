@@ -361,11 +361,18 @@ def parse_eit_raw(section, language="", descriptors="dvb"):
         dpos, dend = pos + 12, min(pos + 12 + dlen, end)
         pos = dend
         shorts, extended, genre, bw, features, items, ratings = [], {}, "", False, set(), {}, []
+        crids, advisory, pds = {}, "", 0
         while dpos + 2 <= dend:
             tag, ln = section[dpos], section[dpos + 1]
             body = section[dpos + 2:dpos + 2 + ln]
             dpos += 2 + ln
-            if tag == 0x4D and len(body) >= 5:
+            if tag == 0x5F and len(body) >= 4:
+                pds = int.from_bytes(body[:4], "big")
+            elif tag == dvb.CONTENT_IDENTIFIER:
+                crids.update(dvb.content_identifiers(body))
+            elif tag == dvb.GUIDANCE and pds == dvb.PDS_DTG:
+                advisory = dvb.guidance(body) or advisory
+            elif tag == 0x4D and len(body) >= 5:
                 lang = body[:3].decode("latin-1")
                 n = body[3]
                 name = dvb_text(body[4:4 + n])
@@ -397,7 +404,9 @@ def parse_eit_raw(section, language="", descriptors="dvb"):
             sub, desc = "", sub
         if title:
             ev = Event(start, dur, title, sub, desc, genre, event_id, bw=bw,
-                       features=ordered(features), ratings=ratings)
+                       features=ordered(features), ratings=ratings,
+                       episode_id=crids.get("programme", ""),
+                       series_id=crids.get("series", ""), advisory=advisory)
             _apply_items(ev, pick_language(list(items.items()), language) or [])
             events.append(ev)
     return f"{tsid}:{sid}", events
