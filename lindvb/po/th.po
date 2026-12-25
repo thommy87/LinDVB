@@ -6683,3 +6683,11 @@ msgstr "หมายเลขจากเครือข่าย: {source}"
 #: lindvb/trackcatalog.py
 msgid "not playable"
 msgstr "เล่นไม่ได้"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "เริ่มช่องอินเทอร์เน็ต"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "ช่องที่ออกอากาศเพียงภาพนิ่ง เช่น freenet TV connect จะเล่นรายการจากอินเทอร์เน็ตทันที"

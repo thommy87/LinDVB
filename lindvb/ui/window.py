@@ -1097,13 +1097,9 @@ class MainWindow(Gtk.ApplicationWindow):
             if st.value and not chansort.in_group(c, st.sort, st.value):
                 return False
         if q:
-            if q.isdigit():
-                if fav:              # a favourites list is numbered 1, 2, 3 ...
-                    return str(self._fav_pos.get(id(c), "")).startswith(q)
-                return str(c.number).startswith(q)
-            if c.vchannel and q.replace("-", ".").replace(".", "").isdigit():
-                return c.vchannel.startswith(q.replace("-", "."))      # ATSC "7.1"
-            return q in c.name.lower()
+            # a favourites list is numbered 1, 2, 3 ...
+            number = self._fav_pos.get(id(c), "") if fav else c.number
+            return listfilter.search_matches(q, number, c.name, c.vchannel)
         return True
 
     def reload_channels(self):
@@ -1359,8 +1355,21 @@ class MainWindow(Gtk.ApplicationWindow):
             if self.rec_filtered.get_n_items():
                 self.play_recording(self.rec_filtered.get_item(0).data)
             return
-        if self.filtered.get_n_items():
-            self.zap(self.filtered.get_item(0).data)
+        n = self.filtered.get_n_items()
+        if not n:
+            return
+        q = self.search.get_text().strip()
+        if q.isdigit():
+            # digits also find names ("3sat"): Enter still tunes the channel
+            # with that number when it is in the list
+            fav = self._list_fav is not None
+            for i in range(n):
+                c = self.filtered.get_item(i).data
+                num = self._fav_pos.get(id(c), "") if fav else c.number
+                if str(num) == q:
+                    self.zap(c)
+                    return
+        self.zap(self.filtered.get_item(0).data)
 
     def _list_context(self, gesture, _n, x, y):
         pos = self.selection.get_selected()

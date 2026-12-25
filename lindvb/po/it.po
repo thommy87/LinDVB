@@ -6577,3 +6577,11 @@ msgstr "Numeri dalla rete: {source}"
 #: lindvb/trackcatalog.py
 msgid "not playable"
 msgstr "non riproducibile"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Avvia i canali internet"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "I canali che trasmettono solo un'immagine fissa, come freenet TV connect, riproducono subito il loro programma da internet."

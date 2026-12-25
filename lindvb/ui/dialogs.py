@@ -8,7 +8,7 @@ from pathlib import Path
 
 from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 
-from .. import chansort
+from .. import chansort, listfilter
 from ..channels import Channel, number_order
 from .. import hwaccel, updatecheck
 from ..config import DATA_DIR
@@ -396,6 +396,9 @@ class PrefsWindow(Gtk.Window):
         switch(g, "hbbtv_autostart", _("Start automatically"),
                _("Off: an application starts only with the red button. Channels' "
                  "applications send usage data to the broadcaster."))
+        switch(g, "hbbtv_ip_channels", _("Start internet channels"),
+               _("Channels that broadcast only a still picture, such as freenet TV connect, "
+                 "play their programme from the internet at once."))
         switch(g, "hbbtv_subtitles", _("Subtitles in media libraries"),
                _("Applications show subtitles in their videos from the start."))
         switch(g, "hbbtv_audio_description", _("Audio description in media libraries"),
@@ -2470,7 +2473,7 @@ class EditorWindow(Gtk.Window):
                         continue
                 elif group != s.root:
                     continue
-            if q and not (str(n).startswith(q) if q.isdigit() else q in s.name.lower()):
+            if q and not listfilter.search_matches(q, n, s.name):
                 continue
             out.append(c)
         if srt != "number":

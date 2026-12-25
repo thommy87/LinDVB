@@ -6678,3 +6678,11 @@ msgstr "Համարներ ցանցից՝ {source}"
 #: lindvb/trackcatalog.py
 msgid "not playable"
 msgstr "հնարավոր չէ նվագարկել"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Գործարկել ինտերնետային ալիքները"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Ալիքները, որոնք հեռարձակում են միայն անշարժ պատկեր, օրինակ՝ freenet TV connect, անմիջապես նվագարկում են իրենց հաղորդումը ինտերնետից։"

@@ -1456,6 +1456,7 @@ def _hbbtv_channel_changed(capture, iptv=True):
         capture=None, _cap_handler=None, _update_debug=nothing, settings={}, _channel_key=None,
         dsmcc=None, _new_dsmcc=nothing, _sync_broadcast=False, _sync_selector=False, cs=None,
         life=life, enabled=True, _unlocked=set(), _tuned_at=0, _cancel_autostart=nothing,
+        _cancel_picture_watch=nothing,
         view=None, _notify=nothing, _on_ait=nothing, _js=nothing,
         _dvbi_signalling=lambda *a: called.append("dvb-i"))
     channel = types.SimpleNamespace(key="one", name="ONE HD", sid=0, is_iptv=iptv,
