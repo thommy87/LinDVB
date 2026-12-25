@@ -82,6 +82,7 @@ def dvb_stats(fe):
         st["snr"] = int(min(1.0, max(0.0, fe["cnr_db"] / 15)) * 65535)
     if "post_ber" in fe:
         st["ber"] = int(fe["post_ber"] * 1e9)
+        st["post_ber"] = fe["post_ber"]       # a rate (errors per bit), lindvb.signalq
     if "block_errors" in fe:
         st["unc"] = fe["block_errors"]
     return st

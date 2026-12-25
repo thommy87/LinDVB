@@ -5,7 +5,10 @@ DVB channels use the frontend statistics that dvbsrc posts ("dvb-frontend-stats"
 lock, signal, snr, ber, unc). Drivers scale signal and SNR differently: most
 report 0..65535, some report the SNR in 0.1 dB steps (e.g. 132 = 13.2 dB). Blocks
 the error correction could not repair (unc, a running counter) mean the picture
-breaks up, whatever the SNR says, so new ones pull the quality down.
+breaks up, whatever the SNR says, so new ones pull the quality down. So does a
+high bit error rate after the inner error correction (post_ber, a rate from the
+DVB API v5 statistics): some drivers (Silicon Labs Si2168) report a CNR of
+34 dB and a block counter that never moves while every tenth bit is wrong.
 
 Internet channels have no tuner. For them the quality comes from the stream:
 nothing yet or an error is no signal, buffering shows how full the buffer is,
@@ -25,6 +28,11 @@ GOOD_FROM = 0.70
 SNR_DB_FULL = 20.0           # an SNR in dB at or above this counts as 100 %
 REBUFFER_PENALTY_SECONDS = 30.0
 UNC_PENALTY_SECONDS = 10.0
+# bit error rate after the inner error correction (Viterbi, LDPC): above
+# BER_BAD the outer one (Reed-Solomon, BCH) gives up and the picture breaks
+# up; above BER_POOR it has to repair a lot, and blocks get lost now and then
+BER_BAD = 1e-4
+BER_POOR = 1e-6
 
 
 def level_for(q):
@@ -78,6 +86,7 @@ class Meter:
         self.quality = 0.0
         self._unc = None
         self._unc_at = None
+        self._ber_poor_at = None
         self._rebuffer_at = None
         self._buffering = None
         self._playing = False
@@ -95,8 +104,16 @@ class Meter:
             if self._unc is not None and unc > self._unc:
                 self._unc_at = now
             self._unc = unc
+        ber = stats.get("post_ber") if stats else None
+        if ber is not None and ber > BER_BAD:
+            self._unc_at = now                  # as good as uncorrectable errors
+        elif ber is not None and ber > BER_POOR:
+            self._ber_poor_at = now
         if q and self._unc_at is not None and now - self._unc_at < UNC_PENALTY_SECONDS:
             q = min(q, POOR_FROM - 0.01)        # uncorrectable errors: the picture breaks
+        elif q and self._ber_poor_at is not None and \
+                now - self._ber_poor_at < UNC_PENALTY_SECONDS:
+            q = min(q, FAIR_FROM - 0.01)
         self.quality = q
         return q
 

@@ -839,12 +839,45 @@ class Capture(GObject.Object):
             self._hdhr_status.start()
         elif self._direct is not None and not self._start_direct():
             return
-        if self.pipeline.set_state(Gst.State.PLAYING) == Gst.StateChangeReturn.FAILURE:
-            self._log_busy()
-            self.emit("error", f"Could not open DVB adapter {self.adapter}.")
+        if self._tunes_in_start():
+            self._start_in_thread()
+            return
+        self._started(self.pipeline.set_state(Gst.State.PLAYING))
+
+    def _tunes_in_start(self):
+        """True for dvbsrc: it tunes inside the state change and waits there
+        up to its tuning timeout (10 s) for a lock."""
+        f = self._src.get_factory() if self._src is not None else None
+        return f is not None and f.get_name() == "dvbsrc"
+
+    def _start_in_thread(self):
+        """Start dvbsrc in a thread, so the window keeps answering while a
+        weak signal takes long to lock or never does (the main loop stood
+        still for up to 10 s, and dvbsrc's messages piled up on the bus)."""
+        done = threading.Event()
+
+        def protect():
+            # the frontend, demux and DVR are open from the start of the tune
+            dvbfds.protect()
+            return not done.is_set()
+
+        def work():
+            ret = self.pipeline.set_state(Gst.State.PLAYING)
+            done.set()
+            GLib.idle_add(lambda: (self._started(ret), False)[1])
+
+        GLib.timeout_add(200, protect)
+        threading.Thread(target=work, daemon=True, name=f"tune-adapter{self.adapter}").start()
+
+    def _started(self, ret):
         # dvbsrc has opened the frontend, demux and DVR now: keep them out of
         # the HbbTV browser's processes (lindvb.dvbfds)
         dvbfds.protect()
+        if self.store.finished:          # stopped while it was tuning
+            return
+        if ret == Gst.StateChangeReturn.FAILURE:
+            self._log_busy()
+            self.emit("error", f"Could not open DVB adapter {self.adapter}.")
         self._start_time_limit()
 
     def _log_busy(self):
@@ -1260,7 +1293,8 @@ class Capture(GObject.Object):
             for k in ("signal", "snr", "ber", "unc"):
                 st.pop(k, None)
             v5 = directtune.dvb_stats(fe.read())
-            st.update((k, v5[k]) for k in ("signal", "snr", "ber", "unc") if k in v5)
+            st.update((k, v5[k]) for k in ("signal", "snr", "ber", "unc", "post_ber")
+                      if k in v5)
         return st
 
     def _v5_frontend(self):
