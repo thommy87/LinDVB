@@ -37,7 +37,8 @@ ROLE_NAMES = {MAIN: "", DESCRIPTION: "Audio description", HARD_OF_HEARING: "Hard
 # ISO 639 codes that name no language, and the codes for special tracks
 _NO_LANGUAGE = {"", "und", "zxx", "nar", "unk"}
 _ORIGINAL_CODES = {"qaa", "qof", "orig", "ov", "mis"}
-_DESCRIPTION_CODES = {"qad", "nar_ad"}
+# "ads": RTVE's audio description renditions (LANGUAGE="ads")
+_DESCRIPTION_CODES = {"qad", "nar_ad", "ads"}
 
 # words in track names, without spaces and hyphens, lower case
 _DESCRIPTION_WORDS = ("audiodescription", "audiodeskription", "hörfilm", "audiodescripción",
@@ -94,6 +95,10 @@ class Track:
     origin: str = ""                # "pid:0x1F5", "rendition:TV Ton", "ttx:150", "cc:1"
     in_buffer: bool = True          # False: only when the stream plays directly
     playable: bool = True           # False: no decoder for its format here (AC-4, MPEG-H)
+    # audio description sent as the narration alone (supplementary audio
+    # descriptor, mix_type 0: UK, Ireland, Nordic countries, Australia, New
+    # Zealand): the receiver mixes it into the main sound (lindvb.admix)
+    receiver_mix: bool = False
 
     @property
     def id(self):
@@ -179,7 +184,8 @@ def _stream_tracks(pid, d):
                                   (HARD_OF_HEARING, d.get("hard_of_hearing"))) if on}
         fmt = _FORMATS.get(d["codec"], d["codec"])
         return [Track(AUDIO, fmt, lang, roles=_with_main(roles), origin=origin,
-                      playable=playable(fmt))]
+                      playable=playable(fmt),
+                      receiver_mix=bool(d.get("audio_description") and d.get("receiver_mix")))]
     if d["kind"] == "subtitle":
         if any(t in _HOH_SUBTITLING for _l, t in d.get("subtitles", ())):
             roles.add(HARD_OF_HEARING)
@@ -342,7 +348,9 @@ def compare(catalog, audio, subtitles, is_described):
         if old_ad != new_ad:
             out.append(f"audio description: {old_ad} in the menu, {new_ad} in the catalog")
         # the languages on offer ("mul", several languages, says nothing)
-        old_langs = sorted({norm_lang(t.language) for t in audio} - _NO_LANGUAGE - {"mul"})
+        # the menu's codes read as the catalog reads them (qaa…qtz and "mis"
+        # are the original sound, "qad" and "ads" a description: no language)
+        old_langs = sorted({language_and_roles(t.language)[0] for t in audio} - {"", "mul"})
         new_langs = sorted({t.language for t in cat_audio} - {"", "mul"})
         if old_langs and new_langs and old_langs != new_langs:
             out.append(f"audio languages: menu {old_langs}, catalog {new_langs}")

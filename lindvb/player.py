@@ -704,6 +704,8 @@ class Player(GObject.Object):
         self.stream_quality = "auto"
         self._cc_pmt = {}               # caption services the PMT names {service: language}
         self._ad_pids = set()           # audio description PIDs the PMT names
+        self._audio_catalog_key = None  # what the sound tracks of the catalog were built from
+        self._audio_catalog_by = {}
         self._pmt_raw = b""             # the PMT section of what plays (track catalog)
         self._catalog_logged = None     # what the debug log last said about the catalog
         self._catalog_timer = 0
@@ -3072,7 +3074,7 @@ class Player(GObject.Object):
         """([AudioTrack], index of the current one or -1)."""
         if not self.playbin:
             return [], -1
-        tracks, cur = [], -1
+        tracks, cur, pids = [], -1, []
         if self._pb3:
             for i, st in enumerate(self._streams(Gst.StreamType.AUDIO)):
                 t = self._track_from(st.get_tags(), st.get_caps(), Gst.TAG_AUDIO_CODEC)
@@ -3088,6 +3090,7 @@ class Player(GObject.Object):
                 t.description = _describes_video(m) or \
                     _pid_of(st.get_stream_id()) in self._ad_pids
                 tracks.append(t)
+                pids.append(_pid_of(st.get_stream_id()))
                 if st.get_stream_id() in self._selected:
                     cur = i
         else:
@@ -3107,10 +3110,46 @@ class Player(GObject.Object):
                 if pad is not None and _pid_of(pad.get_stream_id()) in self._ad_pids:
                     t.description = True
                 tracks.append(t)
+                pids.append(_pid_of(pad.get_stream_id()) if pad is not None else -1)
             cur = self.playbin.get_property("current-audio") if tracks else -1
         if 0 <= cur < len(tracks) and not tracks[cur].channels:
             tracks[cur].channels = self._decoded_channels()
+        self._with_catalog(tracks, pids)
         return tracks, cur
+
+    def _audio_catalog(self):
+        """The sound tracks of the track catalog of what plays, by origin
+        ("pid:0x1F5"); built again only when the PMT or the renditions change."""
+        media = self._media()
+        # _media() gives a new list each time: the renditions themselves are the key
+        key = (self._pmt_raw, tuple(id(m) for m in media))
+        if self._audio_catalog_key != key:
+            self._audio_catalog_key = key
+            try:
+                catalog = trackcatalog.catalog_for(
+                    self._pmt_raw, media, rendition_for_pid,
+                    buffered=True if self.capture else None)
+            except (ValueError, IndexError):
+                catalog = []
+            self._audio_catalog_by = {t.origin: t for t in catalog
+                                      if t.kind == trackcatalog.AUDIO}
+        return self._audio_catalog_by
+
+    def _with_catalog(self, tracks, pids):
+        """Stage D: the sound menu takes what the track catalog knows of a
+        track (its id, the audio description role, a narration to mix in)
+        rather than working it out again; tracks the catalog does not know
+        keep what the stream says."""
+        by = self._audio_catalog() if self._pmt_raw or self._media() else {}
+        if not by:
+            return
+        for t, pid in zip(tracks, pids):
+            cat = by.get(f"pid:0x{pid:X}") if pid is not None and pid >= 0 else None
+            if cat is None:
+                continue
+            t.track_id = cat.id
+            t.description = cat.described or t.description
+            t.receiver_mix = cat.receiver_mix
 
     def _text_streams(self):
         """[(key, label)] of the text and DVB subtitle streams: the key is the
@@ -3234,6 +3273,9 @@ class Player(GObject.Object):
     def select_audio(self, i):
         if not self.playbin:
             return
+        # a track chosen ends the automatic choice (Preferences › Playback):
+        # its late codec tags must not switch away from it
+        self._audio_pref_done = True
         if self._pb3:
             streams = self._streams(Gst.StreamType.AUDIO)
             if 0 <= i < len(streams):
