@@ -152,11 +152,20 @@ class EPGStore:
         """Read the stored guide now (the main loop waits for it)."""
         self._take(self._read())
 
-    def load_async(self, main_call, done=None):
-        """Read the stored guide in a background thread and put it into the
-        store on the main loop (*main_call*, e.g. GLib.idle_add), then call
+    def load_async(self, main_call, done=None, separate=True):
+        """Read the stored guide in the background and put it into the store
+        on the main loop (*main_call*, e.g. GLib.idle_add), then call
         *done()*. A big guide took 9 s at every start with the window not
-        answering (hang.log of 13.12.)."""
+        answering (hang.log of 13.12.).
+
+        *separate*: the file is read by another Python process
+        (lindvb.epgreader), which hands over the programmes in small parts
+        that the main loop takes a few milliseconds at a time. A reader
+        thread in this process held the interpreter lock for seconds at a
+        time: every call into GTK or GStreamer of the main loop then waited
+        for it, 1,400 calls 6.5 s instead of 3 ms, and the start took up to
+        12 s (hang.log of 25.12.). Where no such process can be started, the
+        file is read in a thread as before."""
         if not self.persist:
             if done:
                 done()
@@ -164,14 +173,28 @@ class EPGStore:
         self.loading = True
         hold_gc()                       # released (and the guide frozen) once it is in
 
+        def finish(found, version=None):
+            if version is not None:
+                self._file_version = version
+            self._take(found, merge=True)
+            release_gc()
+            if done:
+                done()
+            return False
+
         def work():
             lower_priority()
             try:
                 found = self._read()
             except Exception:            # a broken file must not stop the start
                 found = {}
-            main_call(lambda: (self._take(found, merge=True), release_gc(),
-                               done and done(), False)[3])
+            main_call(lambda: finish(found))
+
+        if separate and self.path.exists():
+            from . import epgreader
+            self._remove_cut_off_writes()
+            if epgreader.load(self.path, main_call, finish, work):
+                return
         threading.Thread(target=work, daemon=True, name="epg-load").start()
 
     def _take(self, found, merge=False):
@@ -194,6 +217,17 @@ class EPGStore:
         """{key: {source: {start: Event}}} of the stored guide; also removes
         files of cut-off writes. Safe in a background thread."""
         out = {}
+        self._remove_cut_off_writes()
+        try:
+            version, items = read_guide(self.path)
+            self._file_version = version
+            for key, src, evs in items:
+                out.setdefault(key, {})[src] = {e.start: e for e in evs}
+        except READ_ERRORS:
+            pass
+        return out
+
+    def _remove_cut_off_writes(self):
         for old in self.path.parent.glob(self.path.name + ".*.tmp"):
             if _pid_alive(old.name[len(self.path.name) + 1:-len(".tmp")]):
                 continue                # another LinDVB is writing it right now
@@ -201,28 +235,6 @@ class EPGStore:
                 old.unlink()
             except OSError:
                 pass
-        try:
-            text = self.path.read_text()
-            keep = day_start()
-            version, entries = _stored_entries(text)
-            if version is None:         # another layout: read it at once
-                data = json.loads(text)
-                version = data.get("version") if isinstance(data, dict) else None
-                entries = (data["events"].items() if version in (2, FILE_VERSION)
-                           else ((k, {source_for_key(k): evs}) for k, evs in data.items()))
-            self._file_version = version
-            items = ((k, src, evs) for k, by_src in entries for src, evs in by_src.items())
-            for key, src, evs in items:
-                # guides stored before clean_text() existed may hold markup;
-                # from FILE_VERSION on the texts are stored clean
-                clean = src == "xmltv" and version != FILE_VERSION
-                bucket = {e["start"]: clean_event(Event(**e)) if clean else Event(**e)
-                          for e in evs if e["start"] + e["duration"] > keep}
-                if bucket:
-                    out.setdefault(key, {})[src] = bucket
-        except (OSError, ValueError, TypeError, KeyError, AttributeError):
-            pass
-        return out
 
     def save(self):
         """Write the guide now (the main loop waits for it): at the end.
@@ -500,6 +512,41 @@ def _stored_entries(text):
             else:
                 raise ValueError("guide file: ', ' or '}}' expected")
     return int(m.group(1)), entries()
+
+
+# what a broken or unreadable guide file raises while it is read
+READ_ERRORS = (OSError, ValueError, TypeError, KeyError, AttributeError)
+
+
+def read_guide(path):
+    """parse_guide() of the guide file at *path*."""
+    return parse_guide(path.read_text())
+
+
+def parse_guide(text):
+    """(version, iterator of (key, source, [Event])) of the text of a guide
+    file, without programmes that ended before today's broadcast day and
+    without empty buckets. Raises one of READ_ERRORS for a file that cannot
+    be read, also while iterating (what came before stays valid)."""
+    keep = day_start()
+    version, entries = _stored_entries(text)
+    if version is None:                 # another layout: read it at once
+        data = json.loads(text)
+        version = data.get("version") if isinstance(data, dict) else None
+        entries = (data["events"].items() if version in (2, FILE_VERSION)
+                   else ((k, {source_for_key(k): evs}) for k, evs in data.items()))
+
+    def items():
+        for key, by_src in entries:
+            for src, evs in by_src.items():
+                # guides stored before clean_text() existed may hold markup;
+                # from FILE_VERSION on the texts are stored clean
+                clean = src == "xmltv" and version != FILE_VERSION
+                bucket = [clean_event(Event(**e)) if clean else Event(**e)
+                          for e in evs if e["start"] + e["duration"] > keep]
+                if bucket:
+                    yield key, src, bucket
+    return version, items()
 
 
 def _pid_alive(text):
