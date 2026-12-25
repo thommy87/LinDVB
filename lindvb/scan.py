@@ -119,6 +119,42 @@ def write_scan_file(tplist, diseqc=-1):
     return "\n".join(out) + "\n"
 
 
+# the symbol rates (kBd) a satellite transponder can have; DVB-S2 frontends
+# take 1000 to 45000
+SAT_SYMBOL_RATES = (1000, 45000)
+
+
+def repair_sat_channels(channels, transponders):
+    """Correct the tuning data of satellite channels found by dvbv5-scan.
+
+    dvbv5-scan stores what the frontend reads back after the lock. Some
+    drivers read back nonsense there (the NXP TDA10071 of the PCTV 460e gives
+    a symbol rate of 1 825 244 kBd for a 22 000 kBd transponder), and such a
+    channel can never be tuned again. A channel with a symbol rate outside
+    :data:`SAT_SYMBOL_RATES` takes the symbol rate, delivery system,
+    modulation and FEC of the transponder of the searched list that it was
+    found on (same polarisation, the nearest frequency within half the symbol
+    rate, at least 5 MHz). Returns the number of channels corrected.
+    """
+    low, high = SAT_SYMBOL_RATES
+    fixed = 0
+    for c in channels:
+        if not c.is_sat or low <= c.symbol_rate <= high:
+            continue
+        near = [t for t in transponders
+                if t.symbol_rate and t.polarity[:1] == c.polarity[:1]
+                and abs(t.frequency - c.frequency) <= max(5000, t.symbol_rate // 2)]
+        if not near:
+            continue
+        t = min(near, key=lambda t: abs(t.frequency - c.frequency))
+        c.symbol_rate = t.symbol_rate
+        c.delsys = t.delsys
+        c.modulation = t.modulation
+        c.fec = t.fec
+        fixed += 1
+    return fixed
+
+
 def find_transponder_lists(extra_dirs=()):
     """Return (name, path) of transponder lists found on this system."""
     found = []
@@ -155,7 +191,12 @@ def scan_command(adapter, frontend, scan_file, out_file, lnb="UNIVERSAL",
     if stdbuf:
         cmd = [stdbuf, "-oL", *cmd]
     if lnb:
-        cmd += ["-l", lnb]
+        # libdvbv5's "UNIVERSAL" is the old European LNB that covers only 10.8 to
+        # 11.8 and 11.6 to 12.7 GHz, so dvbv5-scan refuses the transponders below
+        # 10.8 and above 12.7 GHz. "EXTENDED" is today's universal LNB with the
+        # same oscillators (9750/10600 MHz, switch at 11700 MHz) and the whole
+        # band of 10.7 to 12.75 GHz.
+        cmd += ["-l", "EXTENDED" if lnb == "UNIVERSAL" else lnb]
     if diseqc >= 0:
         cmd += ["-S", str(diseqc)]
     if nit:

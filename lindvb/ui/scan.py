@@ -17,8 +17,8 @@ from gi.repository import Gio, GLib, Gtk
 from .. import satedit
 from .. import scanlists as sl
 from ..channels import parse_dvbv5
-from ..scan import (find_adapters, is_virtual_adapter, scan_command, signal_meter,
-                    status_bits, write_scan_file)
+from ..scan import (find_adapters, is_virtual_adapter, repair_sat_channels, scan_command,
+                    signal_meter, status_bits, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from .common import dropdown, labeled, scrolled
 from ..i18n import _
@@ -481,6 +481,13 @@ class ScanEngine:
             except OSError:
                 text = ""
             found = parse_dvbv5(text, root=job["root"]) if text else []
+            tpl = job.get("tpl")
+            if found and tpl is not None and tpl.kind == "sat":
+                fixed = repair_sat_channels(found, tpl.transponders)
+                if fixed:
+                    from .. import debuglog
+                    debuglog.write("Scan", f"{fixed} channels had a symbol rate the tuner "
+                                           "cannot tune; took the one of the list instead")
             self.found += found
             self._debug_end(proc, len(found))
         self._run_next()
