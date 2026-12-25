@@ -6327,3 +6327,7 @@ msgstr "تشغيل قنوات الإنترنت"
 #: lindvb/ui/dialogs.py
 msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
 msgstr "القنوات التي تبث صورة ثابتة فقط، مثل freenet TV connect، تعرض برنامجها من الإنترنت فورًا."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "توقف GStreamer عن الاستجابة (تعذر إيقاف {n} من البث). يرجى إعادة تشغيل LinDVB."

@@ -265,6 +265,32 @@ def stream_kind(url):
     return "http"
 
 
+def segment_sample(url, timeout=REDIRECT_TIMEOUT):
+    """"content type, first bytes" of the first segment of the HLS playlist
+    *url* (the first variant of a master playlist), for the debug log; the
+    reason as text when it cannot be read."""
+    try:
+        for _step in range(2):
+            text, final, _c = fetch_manifest(url, timeout=timeout)
+            uris = [ln.strip() for ln in text.splitlines()
+                    if ln.strip() and not ln.startswith("#")]
+            if not uris:
+                return "playlist without segments"
+            url = urllib.parse.urljoin(final, uris[0])
+            if "#EXT-X-STREAM-INF" not in text:
+                break
+        req = urllib.request.Request(url, headers={**http_headers(), "Range": "bytes=0-15"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            head = resp.read(16)
+            ctype = resp.headers.get("Content-Type", "")
+        return f"{ctype or 'no content type'}, {head.hex(' ')} ({url})"
+    except urllib.error.HTTPError as e:
+        e.close()
+        return f"HTTP {e.code} ({url})"
+    except (urllib.error.URLError, OSError, ValueError) as e:
+        return f"{getattr(e, 'reason', e)} ({url})"
+
+
 def fetch_manifest(url, limit=512 * 1024, timeout=REDIRECT_TIMEOUT):
     """(text, final address, compressed) of a playlist or manifest over HTTP,
     unpacked when the server compressed it (lindvb.streaminfo.decode_body)."""
@@ -1378,6 +1404,13 @@ class GstReader:
         self.legacy_hls = True
         debuglog.write("Stream", f"{self.host}: hlsdemux2: {err.message}; "
                                  f"trying the old {LEGACY_HLS_DEMUXER}")
+        if debuglog.enabled():
+            # what hlsdemux2 could not make out, so that the cause can be
+            # found from a log rather than only worked around
+            url = self.source_uri or self.url
+            threading.Thread(target=lambda: debuglog.write(
+                "Stream", f"{self.host}: first segment: {segment_sample(url)}"),
+                name="lindvb-segment-sample", daemon=True).start()
         self._restart_now()
         return True
 
@@ -1438,7 +1471,10 @@ class GstReader:
         pl, self.pipeline = self.pipeline, None
         if pl is not None:
             pl.get_bus().remove_signal_watch()
-            pl.set_state(self.Gst.State.NULL)
+            # not straight to NULL: the old hlsdemux, which the reader falls
+            # back to, can hang there when a segment is refused (lindvb.pipestop)
+            from .pipestop import stop_pipeline
+            stop_pipeline(pl, what="stream reader")
 
     def _broken(self, gen, reason, event=sourcestate.NETWORK):
         if gen != self._gen or self.closed:

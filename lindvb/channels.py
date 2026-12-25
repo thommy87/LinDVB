@@ -135,6 +135,14 @@ class Channel:
         return self.is_iptv and not self.tvh_server and not self.buffered
 
     @property
+    def takes_capture(self):
+        """Watching or recording it takes a capture (a tuner, a SAT>IP or
+        HDHomeRun tuner, a Tvheadend stream or LinDVB's own reader of an
+        internet stream), which can run short. The capability the timers ask
+        for instead of the kind of reception."""
+        return not self.via_url
+
+    @property
     def buffered(self):
         """An internet TV or radio channel that LinDVB reads into a capture
         itself (lindvb.ipstream) for timeshift. The song titles of a radio

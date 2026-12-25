@@ -6327,3 +6327,7 @@ msgstr "Tosaigh cainéil idirlín"
 #: lindvb/ui/dialogs.py
 msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
 msgstr "Seinneann cainéil nach gcraolann ach pictiúr socair, ar nós freenet TV connect, a gclár ón idirlíon láithreach."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "Tá GStreamer ar crochadh (níorbh fhéidir {n} sruth a stopadh). Atosaigh LinDVB."

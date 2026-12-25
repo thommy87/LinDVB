@@ -6691,3 +6691,7 @@ msgstr "Nis kanalet e internetit"
 #: lindvb/ui/dialogs.py
 msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
 msgstr "Kanalet që transmetojnë vetëm një pamje të palëvizshme, si freenet TV connect, luajnë menjëherë programin e tyre nga interneti."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer është bllokuar ({n} transmetime nuk u ndalën dot). Ju lutemi rinisni LinDVB."

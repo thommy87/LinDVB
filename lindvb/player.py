@@ -25,7 +25,7 @@ from .media_info import (AudioTrack, audio_track_labels, hls_has_alternate_audio
                          language_track, playback_language, is_audio_description)
 from .audioviz import AudioAnalysis, parse_spectrum  # noqa: E402
 from .loudness import LoudnessMeter, k_weighting  # noqa: E402
-from . import (aribcap, captions, compat, dashlive, debuglog, delivery,  # noqa: E402
+from . import (aribcap, captions, compat, dashlive, debuglog,  # noqa: E402
                flowwatch, hwaccel, passthrough, subrender, trackcatalog, tsclock, vttdraw,
                vttload, widevine, xds)
 from .teletext import (DEFAULT_SUBTITLE_PAGES, TeletextPage, subtitle_pages_from_pmt,  # noqa: E402
@@ -485,60 +485,15 @@ VIDEO_OUTPUT_ENV = "LINDVB_VIDEO_OUTPUT"
 _gl_output_failed = False       # the GPU video output failed in this session
 
 
-# How long the UI waits for a pipeline to stop before leaving it behind.
-STOP_TIMEOUT = 2.0
-_stuck_pipelines = []           # pipelines that did not stop in time (kept alive)
+# stopping pipelines without hanging the UI: lindvb.pipestop (the names stay
+# here for the callers and tests that use them)
+from .pipestop import STOP_TIMEOUT, stuck as _stuck_pipelines  # noqa: E402,F401
+from . import pipestop  # noqa: E402
 
 
 def stop_pipeline(pipeline, timeout=None, what="pipeline"):
-    """Set *pipeline* to NULL without hanging the caller (the UI).
-
-    The state change runs on a thread of its own; when it has not finished
-    after *timeout* seconds the pipeline is left behind (kept referenced, so
-    it is never finalized while stuck) and False is returned. GStreamer 1.24's
-    old hlsdemux (classic playbin) can deadlock inside itself when a segment
-    download fails (souphttpsrc posting the 403 while the URI downloader stops
-    it): setting such a pipeline to NULL never returns, and switching the
-    channel froze LinDVB for good (hang.log of 15.12.2026).
-
-    On success the caller holds the last reference again, so the pipeline is
-    finalized on the main thread as before."""
-    if timeout is None:
-        timeout = STOP_TIMEOUT
-    box = [pipeline]                # the worker reaches it only through here
-    lock = threading.Lock()
-    state = {"done": False, "abandoned": False}
-    finished = threading.Event()
-
-    def work():
-        box[0].set_state(Gst.State.NULL)
-        with lock:
-            state["done"] = True
-            if state["abandoned"]:  # given up on: let go of it on the main thread
-                GLib.idle_add(_forget_stuck, box[0])
-        finished.set()
-
-    threading.Thread(target=work, name="lindvb-stop", daemon=True).start()
-    finished.wait(timeout)
-    with lock:
-        if state["done"]:
-            box.clear()
-            return True
-        state["abandoned"] = True
-    _stuck_pipelines.append(pipeline)
-    print(f"LinDVB: the {what} did not stop within {timeout:.0f} s "
-          f"(GStreamer hangs); leaving it behind")
-    debuglog.write("Player", f"the {what} did not stop within {timeout:.0f} s "
-                             f"(GStreamer hangs); left behind, "
-                             f"{len(_stuck_pipelines)} stuck so far")
-    return False
-
-
-def _forget_stuck(pipeline):
-    if pipeline in _stuck_pipelines:
-        _stuck_pipelines.remove(pipeline)
-        debuglog.write("Player", "a pipeline left behind has stopped after all")
-    return False
+    """lindvb.pipestop.stop_pipeline with this module's STOP_TIMEOUT."""
+    return pipestop.stop_pipeline(pipeline, STOP_TIMEOUT if timeout is None else timeout, what)
 
 
 def gtk4_sink_wanted(settings):
@@ -810,8 +765,11 @@ class Player(GObject.Object):
         self._meta_timer = 0
         self._bcues = None              # the subtitle cues in the buffer (vttdraw.BufferCues)
         self._arib_tracks = []          # ARIB captions: [(PID, language number, code)]
-        self._arib_draw = None          # and what draws them: (key, CaptionDrawer)
-        self._arib_early = []           # captions that wait for the video clock
+        self._arib = None               # and their renderer (subrender.AribRenderer)
+        self._arib_demux = None         # the tsdemux it reads in front of, when shown
+        self._arib_probe_id = 0
+        self._arib_clock = None
+        self._arib_own_clock = None
 
     # -- pipeline -----------------------------------------------------------
 
@@ -2019,133 +1977,145 @@ class Player(GObject.Object):
             if clock is not None else "-"
         debuglog.write("Player", f"the picture {what} (running time {now}): {flow.summary()}")
 
-    # -- the ARIB captions of ISDB (lindvb.aribcap) ------------------------------------
-
-    def _arib_wanted(self):
-        """What plays is an ISDB service, or a TS that names ARIB captions."""
-        if not aribcap.available():
-            return False
-        try:
-            if self.capture is not None:
-                channel = getattr(self.capture, "channel", None)
-                if delivery.info(getattr(channel, "delsys", "")).descriptors == "arib":
-                    return True
-                reader = SegmentReader(self.capture.store, self._start_offset)
-                try:
-                    data = reader.read(aribcap.SNIFF - aribcap.SNIFF % TS_PACKET)
-                finally:
-                    reader.close()
-                return bool(data) and aribcap.in_stream(data, self.sid)
-            path = Gst.uri_get_location(self.uri) if (self.uri or "").startswith("file://") else ""
-            if not path or not path.lower().endswith((".ts", ".m2ts", ".mts", ".trp")):
-                return False
-            with open(path, "rb") as f:
-                return aribcap.in_stream(f.read(aribcap.SNIFF))
-        except Exception as e:  # noqa: BLE001 - looking must never cost the playback
-            debuglog.write("Player", f"ARIB captions: {e}")
-            return False
+    # -- the ARIB captions of ISDB (lindvb.aribcap, subrender.AribRenderer) ------------
 
     def _arib_hook(self, pb):
-        """ISDB: the captions are read in front of tsdemux, which hands them
-        on to nobody, and a video clock ties their PTS to the picture."""
-        self._arib_tracks, self._arib_early = [], []
-        if not self._arib_wanted():
+        """ISDB: the captions are a stream tsdemux hands on to nobody. The
+        tracks come from the PMT (``_arib_pmt``); only while one is shown
+        does the renderer read the stream in front of tsdemux, with a video
+        clock that ties their PTS to the picture (concept section 10: only
+        what is active costs)."""
+        self._arib_tracks, self._arib_demux, self._arib_probe_id = [], None, 0
+        self._arib_clock = None
+        if not aribcap.available():
+            self._arib = None
             return
-        pb.connect("deep-element-added", self._on_arib_element, self._token)
-        if self._sub_choice and self._sub_choice[0] == "arib":
-            self._arib_follow(*self._sub_choice)
+        token = self._token
+        self._arib = subrender.AribRenderer(
+            self.sid, self._cue_position, self._arib_clock_offset,
+            lambda text: self.emit("caption-text", text),
+            lambda fn, *a: GLib.idle_add(lambda: token == self._token and fn(*a) and False),
+            self._on_arib_tracks)
+        pb.connect("deep-element-added", self._on_arib_element, token)
 
     def _on_arib_element(self, _bin, _sub, element, token):
+        """Note the tsdemux of the programme (not one inside an adaptive
+        demuxer); nothing is attached to it until captions are shown."""
         try:
             f = element.get_factory()
-            if f is None or f.get_name() != "tsdemux":
+            if f is None or f.get_name() != "tsdemux" or _inside_demuxer(element):
                 return
-            if not self._ts_clocks:          # debug mode or the buffer's cues have one
-                self._on_ts_element(None, None, element, self._ts_clocks,
-                                    _inside_demuxer(element))
-            feed = aribcap.AribFeed(
-                self.sid,
-                lambda tracks: GLib.idle_add(self._on_arib_tracks, token, tracks),
-                lambda *caption: GLib.idle_add(self._on_arib_caption, token, *caption))
-            element.get_static_pad("sink").add_probe(
-                Gst.PadProbeType.BUFFER | Gst.PadProbeType.EVENT_DOWNSTREAM,
-                self._arib_probe, feed, token)
+            GLib.idle_add(self._arib_demux_found, token, element)
         except Exception as e:  # noqa: BLE001 - captions must never cost the playback
             debuglog.write("Player", f"ARIB captions: {e}")
 
-    def _arib_probe(self, _pad, info, feed, token):
+    def _arib_demux_found(self, token, element):
+        if token == self._token and self._arib is not None:
+            self._arib_demux = element
+            if self._sub_choice and self._sub_choice[0] == "arib":
+                self._arib_follow(*self._sub_choice)
+        return False
+
+    def _arib_pmt(self, raw, pmt):
+        """Main loop: the PMT of what plays names the caption streams."""
+        if self._arib is None:
+            return False
+        self._arib.pmt(raw)
+        pids = [pid for pid, _profile in aribcap.caption_streams(pmt)]
+        if set(pids) == {t[0] for t in self._arib_tracks}:
+            return False                 # the same streams: keep the languages they told
+        from . import channelcontext
+        lang = channelcontext.arib_language(getattr(self.capture, "channel", None), self.settings)
+        self._on_arib_tracks([(pid, 1, lang) for pid in pids])
+        return True
+
+    def _arib_clock_offset(self):
+        clock = self._arib_clock
+        return None if clock is None else clock.offset
+
+    def _arib_attach(self):
+        """Read the stream in front of tsdemux while captions are shown."""
+        demux = self._arib_demux
+        if demux is None or self._arib_probe_id:
+            return
+        clock = next((c for c in self._ts_clocks if c.offset is not None), None)
+        if clock is None:
+            clock = tsclock.TsClock()
+            clock.watch(demux)
+            self._arib_own_clock = clock
+        self._arib_clock = clock
+        self._arib_probe_id = demux.get_static_pad("sink").add_probe(
+            Gst.PadProbeType.BUFFER | Gst.PadProbeType.EVENT_DOWNSTREAM, self._arib_probe)
+
+    def _arib_detach(self):
+        demux, probe = self._arib_demux, self._arib_probe_id
+        self._arib_probe_id = 0
+        if demux is not None and probe:
+            demux.get_static_pad("sink").remove_probe(probe)
+        own, self._arib_own_clock = getattr(self, "_arib_own_clock", None), None
+        if own is not None:
+            own.unwatch()
+        self._arib_clock = None
+
+    def _arib_probe(self, _pad, info):
+        arib = self._arib
         try:
-            if info.type & Gst.PadProbeType.BUFFER:
+            if arib is None:
+                pass
+            elif info.type & Gst.PadProbeType.BUFFER:
                 buf = info.get_buffer()
                 ok, m = buf.map(Gst.MapFlags.READ)
                 if ok:
                     data = bytes(m.data)
                     buf.unmap(m)
-                    feed.feed(data)
+                    arib.feed(data)
             elif info.get_event().type == Gst.EventType.FLUSH_STOP:
-                feed.flush()
-                GLib.idle_add(self._arib_seeked, token)
+                arib.flush()
         except Exception as e:  # noqa: BLE001
             debuglog.write("Player", f"ARIB captions: {e}")
         return Gst.PadProbeReturn.OK
 
-    def _arib_seeked(self, token):
-        """Main loop: the captions from before a seek go."""
-        if token == self._token and self._arib_draw is not None:
-            self._arib_early = []
-            self._arib_draw[1].stop()
-            self._arib_draw[1].start()
-        return False
-
-    def _on_arib_tracks(self, token, tracks):
-        if token == self._token:
-            self._arib_tracks = tracks
-            add = getattr(self.capture, "add_pid", None)
-            for pid in {t[0] for t in tracks} if add is not None else ():
-                add(pid)                     # a channel list without the captions' PID
-            self.emit("tracks")
-        return False
-
-    def _on_arib_caption(self, token, pid, number, text, pts, seconds):
-        """Main loop: a caption, a little before its picture shows."""
-        if token == self._token and self._arib_draw is not None and \
-                self._arib_draw[0] == (pid, number):
-            self._arib_early.append((text, pts, seconds))
-            del self._arib_early[:-50]
-            self._arib_flush()
-        return False
-
-    def _arib_flush(self):
-        clock = self._video_clock()
-        if clock is None or clock.offset is None or self._arib_draw is None:
+    def _on_arib_tracks(self, tracks):
+        """The caption tracks: from the PMT, then with the languages the
+        captions announce."""
+        if tracks == self._arib_tracks:
             return
-        drawer = self._arib_draw[1]
-        early, self._arib_early = self._arib_early, []
-        for text, pts, seconds in early:
-            t = None if pts is None else \
-                aribcap.stream_time(pts, clock.offset, self._cue_position())
-            drawer.add(text, t)
-            if text and seconds and t is not None:
-                drawer.add("", t + round(seconds * Gst.SECOND))
+        self._arib_tracks = list(tracks)
+        add = getattr(self.capture, "add_pid", None)
+        for pid in {t[0] for t in tracks} if add is not None else ():
+            add(pid)                     # a channel list without the captions' PID
+        self.emit("tracks")
 
     def _arib_follow(self, kind, key):
-        """The subtitle choice changed: draw the ARIB captions *key* (PID,
+        """The subtitle choice changed: show the ARIB captions *key* (PID,
         language number) when *kind* is "arib", else none."""
-        draw, self._arib_draw = self._arib_draw, None
-        self._arib_early = []
-        if draw is not None:
-            draw[1].stop()
-            if debuglog.enabled():
-                debuglog.write("Player", f"ARIB captions: {draw[1].summary()}")
+        arib = getattr(self, "_arib", None)
+        if arib is None:
+            return
         if kind == "arib":
-            drawer = subrender.CaptionDrawer(self._cue_position,
-                                             lambda text: self.emit("caption-text", text))
-            self._arib_draw = (key, drawer)
-            drawer.start()
+            arib.show(trackcatalog.Track(trackcatalog.SUBTITLE, subrender.ARIB,
+                                         origin=subrender.arib_origin(*key)))
+            self._arib_attach()
+            return
+        if not arib.state().on:
+            return
+        self._arib_detach()
+        drawer = arib.off()
+        if drawer is not None and debuglog.enabled():
+            debuglog.write("Player", f"ARIB captions: {arib.summary(drawer)}")
+
+    def _arib_shown(self):
+        """(PID, language number) of the captions shown, or None."""
+        arib = getattr(self, "_arib", None)
+        if arib is None or not arib.state().on:
+            return None
+        return subrender.arib_key(arib.state().track)
 
     def _end_arib(self):
         self._arib_follow(None, None)
+        self._arib_detach()
         self._arib_tracks = []
+        self._arib_demux = None
 
     def _arib_label(self, code):
         name = language_name(code)
@@ -2393,6 +2363,7 @@ class Player(GObject.Object):
         if bytes(raw) != self._pmt_raw:
             self._pmt_raw = bytes(raw)
             self._shadow_catalog_later()
+            self._arib_pmt(bytes(raw), pmt)
         cc = captions.caption_services_from_descriptors(pmt.program_info)
         for _st, _pid, _ca, info in pmt.streams:
             cc.update(captions.caption_services_from_descriptors(info))
@@ -3238,9 +3209,9 @@ class Player(GObject.Object):
         if self._bcues is not None and self._bcues.name:
             cur = next((i for i, e in enumerate(entries) if e[:2] == ("cue", self._bcues.name)),
                        -1)
-        elif self._arib_draw is not None:
+        elif self._arib_shown() is not None:
             cur = next((i for i, e in enumerate(entries)
-                        if e[:2] == ("arib", self._arib_draw[0])), -1)
+                        if e[:2] == ("arib", self._arib_shown())), -1)
         elif self.ttx_page:
             cur = next((i for i, e in enumerate(entries) if e[:2] == ("ttx", self.ttx_page)), -1)
         elif self.cc is not None and self.cc.service:

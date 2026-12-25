@@ -269,6 +269,13 @@ _CODECS = {"audio/mpeg": "MP3", "audio/mp3": "MP3", "audio/aac": "AAC", "audio/a
            "audio/flac": "FLAC"}
 
 
+def _adaptive(url):
+    """HLS, DASH or Smooth Streaming: the stream chooses its bitrates itself
+    (the source adapter's one definition, lindvb.ipstream.stream_kind)."""
+    from .ipstream import stream_kind
+    return stream_kind(url) == "adaptive"
+
+
 def radio_streams(bearers):
     """The internet streams of a station's RadioDNS bearers (lindvb.radiodns:
     {"id", "bitrate" in kbit/s, "mime", "cost"}) as variants with their
@@ -281,7 +288,7 @@ def radio_streams(bearers):
         url, kbps = b.get("id", ""), b.get("bitrate") or 0
         if not url.lower().startswith(("http://", "https://")) or not kbps:
             continue
-        if any(x in url.lower().split("?")[0] for x in (".m3u8", ".mpd")):
+        if _adaptive(url):
             continue
         rate = int(kbps) * 1000
         cost = int(b.get("cost") or 0)
@@ -305,8 +312,7 @@ def play_url(channel, settings):
     streams (RadioDNS) at the one its sound quality picks, else its own."""
     url = getattr(channel, "url", "") or ""
     ident = getattr(channel, "spi_id", "")
-    if not (getattr(channel, "radio", False) and ident and url) or \
-            any(x in url.lower().split("?")[0] for x in (".m3u8", ".mpd")):
+    if not (getattr(channel, "radio", False) and ident and url) or _adaptive(url):
         return url
     from . import radiodns
     streams = radio_streams(radiodns.station_streams(ident))

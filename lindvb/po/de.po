@@ -7429,3 +7429,7 @@ msgstr "Internetsender starten"
 #: lindvb/ui/dialogs.py
 msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
 msgstr "Sender, die nur ein Standbild ausstrahlen, etwa freenet TV connect, spielen ihr Programm sofort aus dem Internet ab."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer hängt ({n} Streams ließen sich nicht stoppen). Bitte starten Sie LinDVB neu."

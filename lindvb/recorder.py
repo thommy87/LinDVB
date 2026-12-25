@@ -772,7 +772,7 @@ class TimerManager(GObject.Object):
     def _start_over_overtime(self, t, ch, now):
         """No tuner was free for timer *t*: end the recordings that run past
         their own end (VPS/PDC), one by one, until it can start."""
-        if ch.via_url:
+        if not ch.takes_capture:
             return None
         for late in list(self.timers):
             if late.vps and late.id in self.active and now >= late.rec_end:
