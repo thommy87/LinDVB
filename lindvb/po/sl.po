@@ -6263,3 +6263,11 @@ msgstr "Opis"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Klicni znak"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Zaženi internetne kanale"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanali, ki oddajajo le mirujočo sliko, kot je freenet TV connect, takoj predvajajo svoj program z interneta."

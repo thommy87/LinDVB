@@ -6263,3 +6263,11 @@ msgstr "الوصف"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "رمز النداء"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "تشغيل قنوات الإنترنت"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "القنوات التي تبث صورة ثابتة فقط، مثل freenet TV connect، تعرض برنامجها من الإنترنت فورًا."

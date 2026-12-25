@@ -6654,3 +6654,11 @@ msgstr "描述"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "呼號"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "啟動網路頻道"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "只播出靜態畫面的頻道（如 freenet TV connect）會立即從網路播放其節目。"

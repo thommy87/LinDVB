@@ -6627,3 +6627,11 @@ msgstr "Përshkrimi"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Shenja e thirrjes"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Nis kanalet e internetit"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanalet që transmetojnë vetëm një pamje të palëvizshme, si freenet TV connect, luajnë menjëherë programin e tyre nga interneti."

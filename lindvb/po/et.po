@@ -6263,3 +6263,11 @@ msgstr "Kirjeldus"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Kutsung"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Käivita internetikanalid"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanalid, mis edastavad ainult liikumatut pilti, näiteks freenet TV connect, esitavad oma saadet kohe internetist."
