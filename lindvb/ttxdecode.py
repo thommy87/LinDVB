@@ -81,6 +81,12 @@ class TtxPage:
         self.rows = [None] * ROWS           # rows 1..24: 40 character codes
         self.links = [None] * 6             # Fastext: red green yellow blue, -, index
 
+    def copy(self):
+        """The page as it is now (the rows themselves are never changed in place)."""
+        page = TtxPage(self.number, self.subcode, self.national, self.flags)
+        page.header, page.rows, page.links = list(self.header), list(self.rows), list(self.links)
+        return page
+
     def clear(self):
         self.rows = [None] * ROWS
         self.links = [None] * 6
@@ -152,11 +158,14 @@ class TeletextDecoder:
         self.latest = {}                    # number -> subcode received last
         self._current = [None] * 8          # page being received per magazine
         self.rolling_header = ""            # header of the last page that started
+        self.finished = {}                  # number -> copy of each page whose
+                                            # transmission ended in feed()
 
     def feed(self, pes):
         """Read one PES payload (data identifier first). Returns the page
         numbers that changed."""
         changed = set()
+        self.finished = {}
         if not pes or not 0x10 <= pes[0] <= 0x1F:
             return changed
         with self.lock:
@@ -193,12 +202,18 @@ class TeletextDecoder:
         return page if page.number else None
 
     def _header(self, magazine, body):
+        # a header ends the page its magazine sent so far (in serial mode the
+        # page of any magazine): that page is complete now
         n = [UNHAM[x] for x in body[:8]]
+        serial = min(n) >= 0 and n[7] & 1   # C11 serial mode: one page at a time
+        for m in range(8) if serial else (magazine,):
+            if self._current[m] is not None:
+                self.finished[self._current[m].number] = self._current[m].copy()
         if min(n) < 0:
             self._current[magazine] = None
             return None
         units, tens, s1, s2, s3, s4, c7_10, c11_14 = n
-        if c11_14 & 1:                      # C11 serial mode: one page at a time
+        if serial:
             self._current = [None] * 8
         number = page_label(magazine, tens, units)
         if number is None:                  # time filling or hex page

@@ -1312,26 +1312,19 @@ class Player(GObject.Object):
             return
         if self._ttx_dec is not None or pad.is_linked():
             return
-        if Gst.ElementFactory.find("teletextdec") is None:
-            return
         parent = demux.get_parent()
         q = Gst.ElementFactory.make("queue")
         q.set_property("max-size-buffers", 0)
         q.set_property("max-size-time", 0)
         q.set_property("max-size-bytes", 0)
-        dec = Gst.ElementFactory.make("teletextdec")
-        dec.set_property("page", self.ttx_page or DEFAULT_SUBTITLE_PAGES[0])
-        dec.set_property("subtitles-mode", True)
-        dec.set_property("subtitles-template", "%s\n")
-        cf = Gst.ElementFactory.make("capsfilter")
-        cf.set_property("caps", Gst.Caps.from_string("text/x-raw,format=utf-8"))
+        # LinDVB's own decoder: teletextdec loses about half of the subtitles
+        dec = subrender.TeletextSubtitles(self.ttx_page or DEFAULT_SUBTITLE_PAGES[0])
         sink = Gst.ElementFactory.make("appsink")
         sink.set_property("sync", True)
         sink.set_property("async", False)
         sink.set_property("emit-signals", True)
-        sink.set_property("max-buffers", 4)
-        sink.connect("new-sample", self._on_ttx_sample)
-        chain = (q, dec, cf, sink)
+        sink.connect("new-sample", self._on_ttx_sample, dec)
+        chain = (q, sink)
         for e in chain:
             parent.add(e)
         for a, b in zip(chain, chain[1:]):
@@ -1567,16 +1560,16 @@ class Player(GObject.Object):
         if new:
             self._update_metadata(new, self._token)
 
-    def _on_ttx_sample(self, sink):
+    def _on_ttx_sample(self, sink, dec):
         sample = sink.emit("pull-sample")
         if sample is None:
             return Gst.FlowReturn.OK
         buf = sample.get_buffer()
         ok, info = buf.map(Gst.MapFlags.READ)
         if ok:
-            text = subrender.teletext_text(info.data)
+            text = dec.feed(bytes(info.data))
             buf.unmap(info)
-            if self.ttx_page and text != self._ttx_last:
+            if self.ttx_page and text is not None and text != self._ttx_last:
                 self._ttx_last = text
                 GLib.idle_add(self._show_subtitle, text)
         return Gst.FlowReturn.OK
@@ -3283,7 +3276,7 @@ class Player(GObject.Object):
         if kind == "ttx":
             self.ttx_page = key
             if self._ttx_dec is not None:
-                self._ttx_dec.set_property("page", key)
+                self._ttx_dec.page = key
         elif kind == "cc":
             self.cc.show(key)
         elif kind == "text":

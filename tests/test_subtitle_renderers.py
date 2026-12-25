@@ -272,6 +272,35 @@ def test_exactly_one_renderer_is_on():
     assert sw.active is None and all(r.calls[-1] == ("off",) for r in (ttx, dvb, c708))
 
 
+def test_teletext_subtitles_show_a_page_once_it_is_complete():
+    """LinDVB's own decoder: teletextdec lost about half of the 3sat subtitles
+    (Alex, 25.12.2026). A page counts when the next header of its magazine
+    begins, with the text it had then."""
+    subs = sr.TeletextSubtitles(150)
+    page = streamkit._ttx_page
+    assert subs.feed(page("Untertitel 1", 0x150)) is None         # still on its way
+    assert subs.feed(page("Untertitel 2", 0x150)) == "Untertitel 1"
+    assert subs.feed(page("Untertitel 2", 0x150)) == "Untertitel 2"
+    assert subs.feed(page("Untertitel 2", 0x150)) is None         # sent again: no change
+    assert subs.feed(page("andere Seite", 0x888)) is None          # another magazine
+    assert subs.feed(page("Untertitel 3", 0x150)) is None         # 2 once more
+    assert subs.feed(page("", 0x150)) == "Untertitel 3"
+    assert subs.feed(page("", 0x150)) == ""                       # blank page: off
+    assert subs.feed(b"") is None and subs.feed(b"\x00garbage") is None
+
+
+def test_teletext_subtitles_switch_pages():
+    subs = sr.TeletextSubtitles(150)
+    page = streamkit._ttx_page
+    subs.feed(page("Untertitel", 0x150))
+    subs.page = 777
+    assert subs.feed(page("Untertitel", 0x150)) is None           # not the chosen page
+    subs.feed(page("Untertitel 777", 0x777))
+    assert subs.feed(page("Untertitel 777", 0x777)) == "Untertitel 777"
+    subs.page = 0                                                 # off
+    assert subs.feed(page("weiter", 0x777)) is None
+
+
 def test_teletext_text():
     assert sr.teletext_text(b"  Untertitel 1 \n\n  zwei  \n\x00") == "Untertitel 1\nzwei"
     assert sr.teletext_text(b"\x00\x00") == ""
