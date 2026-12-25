@@ -29,7 +29,7 @@ NO_STREAM_ID_FILTER = 0xFFFFFFFF
 MODULATION_QPSK = 0
 FEC_AUTO = 9
 PILOT_AUTO = 2
-ROLLOFF_AUTO = 3
+ROLLOFF_35 = 0
 
 
 class DmxPesFilterParams(ctypes.Structure):
@@ -57,10 +57,15 @@ def tuning_properties(channel, if_khz):
         props.append((festats.DTV_MODULATION, festats.MODULATIONS.index(mod)))
     elif channel.delsys == "dvb-s":
         props.append((festats.DTV_MODULATION, MODULATION_QPSK))
+    elif channel.delsys == "dvb-s2":
+        # QAM_AUTO is refused by demodulators that need the constellation (NXP TDA10071)
+        props.append((festats.DTV_MODULATION, festats.MODULATIONS.index("8psk")))
     fec = channel.fec if channel.fec in festats.CODE_RATES else "auto"
     props.append((festats.DTV_INNER_FEC, festats.CODE_RATES.index(fec)))
     if channel.delsys != "dvb-s":
-        props += [(festats.DTV_PILOT, PILOT_AUTO), (festats.DTV_ROLLOFF, ROLLOFF_AUTO)]
+        # roll-off 0.35, not AUTO: the NXP TDA10071 (PCTV 460e) refuses AUTO, and
+        # the demodulators that detect the roll-off themselves ignore it
+        props += [(festats.DTV_PILOT, PILOT_AUTO), (festats.DTV_ROLLOFF, ROLLOFF_35)]
     props.append((festats.DTV_STREAM_ID,
                   channel.stream_id if channel.stream_id >= 0 else NO_STREAM_ID_FILTER))
     props.append((DTV_TUNE, 0))

@@ -79,6 +79,14 @@ def dvbsrc_properties(ch, settings, adapter, frontend, lnb=None):
         p["modulation"] = ch.modulation
     elif ch.delsys.startswith("dvb-c") or ch.delsys.startswith("dvb-t"):
         p["modulation"] = "auto"
+    elif ch.delsys == "dvb-s2":
+        # dvbsrc would send its default QAM 16, which a DVB-S2 demodulator that
+        # needs the constellation (NXP TDA10071) refuses; 8PSK is the common one
+        p["modulation"] = "8psk"
+    if ch.delsys == "dvb-s2":
+        # dvbsrc sends roll-off AUTO by default, which the NXP TDA10071 (PCTV 460e)
+        # refuses without a word; demodulators that detect it themselves ignore it
+        p["rolloff"] = "35"
     if ch.fec and ch.fec != "auto":
         p["code-rate-hp"] = ch.fec
     if ch.stream_id >= 0:
