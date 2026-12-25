@@ -1429,7 +1429,7 @@ class TunerManager(GObject.Object):
         self.plugins = plugins
         self.captures = {}           # adapter -> Capture
         self._probe = probe or tunerprofiles.probe_delivery_systems
-        self._systems = {}           # (adapter, frontend) -> delivery systems
+        self._systems = {}           # (adapter, frontend, device node) -> delivery systems
         # buffers a crashed or killed LinDVB left (on the disk gigabytes, in
         # RAM they would stay until a reboot)
         for folder, size in timeshift.cleanup_stale(settings):
@@ -1441,7 +1441,14 @@ class TunerManager(GObject.Object):
         return {"plugins": self.plugins} if self.plugins is not None else {}
 
     def _systems_for(self, adapter, frontend):
-        key = (adapter, frontend)
+        # the device node is made anew when a stick is plugged in, so another
+        # stick at the same adapter number is asked again
+        try:
+            st = os.stat(f"/dev/dvb/adapter{adapter}/frontend{frontend}")
+            node = (st.st_ino, st.st_ctime_ns)
+        except OSError:
+            node = None
+        key = (adapter, frontend, node)
         if key not in self._systems:
             self._systems[key] = self._probe(adapter, frontend)
         return self._systems[key]

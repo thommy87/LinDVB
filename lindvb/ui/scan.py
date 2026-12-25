@@ -176,9 +176,10 @@ class ScanEngine:
         # how many satellites the tuner's switch or single cable tells apart
         self.max_ports = diseqc.max_ports(prof)
         self.switch_text = diseqc.describe(prof)
-        systems = list((prof or {}).get("systems") or [])
-        if not systems:
-            systems = tunerprofiles.probe_delivery_systems(a, f)
+        # what the frontend reports now wins over the stored systems: another
+        # stick can sit at the same adapter number than when it was saved
+        systems = tunerprofiles.current_systems(prof) if prof else \
+            tunerprofiles.probe_delivery_systems(a, f)
         self.systems = systems
         self.virtual = is_virtual_adapter(a, f)
         self.systems_label.set_text(_("Receives: {systems}").format(

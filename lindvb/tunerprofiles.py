@@ -257,18 +257,34 @@ def network_profiles(saved, settings):
     return hdhomerun.merge_profiles(satip.merge_profiles(saved, settings), settings)
 
 
+def current_systems(profile, probe=probe_delivery_systems):
+    """The delivery systems of the tuner as it is connected now.
+
+    For a local tuner the frontend is asked (*probe(adapter, frontend)*): the
+    device at an adapter number can be another one than when the profile was
+    saved, such as a DVB-S2 stick plugged in where a DVB-C/T stick was, and
+    then the stored systems are the old stick's. The stored ones are kept for
+    a network tuner and when the frontend does not answer (not connected).
+    """
+    stored = list((profile or {}).get("systems") or [])
+    if not profile or is_network(profile):
+        return stored
+    found = probe(profile["adapter"], profile.get("frontend", 0))
+    return list(found) if found else stored
+
+
 def active_profiles(settings, systems_for=None, detect=None):
     """Enabled profiles, highest priority first (then by adapter).
 
-    *systems_for(adapter, frontend)* fills in the delivery systems of a profile
-    that has none stored.
+    *systems_for(adapter, frontend)* gives the delivery systems a local tuner
+    reports now; they replace the stored ones (see :func:`current_systems`).
     """
     out = []
     for i, p in enumerate(configured_profiles(settings, detect)):
         if not p.get("enabled", True):
             continue
-        if not p.get("systems") and systems_for is not None:
-            p["systems"] = list(systems_for(p["adapter"], p.get("frontend", 0)))
+        if systems_for is not None:
+            p["systems"] = current_systems(p, systems_for)
         out.append((-int(p.get("priority", 0) or 0), i, p))
     return [p for _, _, p in sorted(out, key=lambda t: t[:2])]
 
