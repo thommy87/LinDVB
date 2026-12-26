@@ -301,3 +301,26 @@ def test_no_tuner_reason(tmp_path):
     assert tp.no_tuner_reason({"SNAP_NAME": "lindvb"}, str(tmp_path / "missing")) == "driver"
     assert tp.no_tuner_reason({}, str(tmp_path / "missing")) == "driver"
     assert tp.no_tuner_reason({}, str(tmp_path)) == ""
+
+
+def test_stop_ends_a_dvbsrc_that_still_waits_for_a_lock():
+    # zapping away from a channel that never locks froze the window for the
+    # whole tuning timeout: stop() now makes dvbsrc give up at once
+    import threading
+    from lindvb import tuner
+
+    class Src:
+        def __init__(self):
+            self.props = {}
+
+        def set_property(self, name, value):
+            self.props[name] = value
+
+    cap = tuner.Capture.__new__(tuner.Capture)
+    cap._src, cap._tune_done = Src(), threading.Event()
+    cap._end_tuning()
+    assert cap._src.props == {"tuning-timeout": 1}
+    cap._src, cap._tune_done = Src(), threading.Event()
+    cap._tune_done.set()                    # locked (or failed) already
+    cap._end_tuning()
+    assert cap._src.props == {}

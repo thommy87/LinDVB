@@ -865,7 +865,7 @@ class Capture(GObject.Object):
         """Start dvbsrc in a thread, so the window keeps answering while a
         weak signal takes long to lock or never does (the main loop stood
         still for up to 10 s, and dvbsrc's messages piled up on the bus)."""
-        done = threading.Event()
+        done = self._tune_done = threading.Event()
 
         def protect():
             # the frontend, demux and DVR are open from the start of the tune
@@ -879,6 +879,21 @@ class Capture(GObject.Object):
 
         GLib.timeout_add(200, protect)
         threading.Thread(target=work, daemon=True, name=f"tune-adapter{self.adapter}").start()
+
+    def _end_tuning(self):
+        """Let a dvbsrc that still waits for a lock give up now. The state
+        change to NULL waits for the one to PLAYING, and dvbsrc waits there up
+        to its tuning timeout (10 s) for a lock that may never come (no signal,
+        a satellite the switch does not reach): zapping away from such a
+        channel froze the window that long. dvbsrc reads the timeout on every
+        round of its lock loop, so a timeout of 1 ends the loop at once."""
+        done = getattr(self, "_tune_done", None)
+        if done is None or done.is_set() or self._src is None:
+            return
+        try:
+            self._src.set_property("tuning-timeout", 1)
+        except TypeError:
+            pass
 
     def _started(self, ret):
         # dvbsrc has opened the frontend, demux and DVR now: keep them out of
@@ -1230,6 +1245,7 @@ class Capture(GObject.Object):
         self._time_limit = None
         if self.ca is not None:
             self.ca.stop()
+        self._end_tuning()
         self.pipeline.set_state(Gst.State.NULL)
         self._let_go()
         for ext in getattr(self, "_observers", []) + getattr(self, "_filters", []):
