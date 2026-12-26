@@ -4316,6 +4316,10 @@ msgstr "levy on lähes täynnä"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Ajansiirto on pois (Asetukset › Toisto)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} on salattu eikä salausta pureta: ajansiirto on pois"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Vianetsintä"
@@ -6263,6 +6267,152 @@ msgstr "Kuvaus"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Kutsutunnus"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nVerkkojen kanavanumeroita luetaan…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Verkko lähettää alueellisia kanavia. Mitä aluetta katsot?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanavat, jotka menettivät numeronsa toiselle, voivat saada sen kanavaeditorissa.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Verkko tarjoaa useita kanavaluetteloita. Minkä pitäisi numeroida kanavat?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numero {n}: {winner}; siirretty: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenni"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Valtakunnallisten tai alueellisten kanavanippujen numerot, kuten televisio ne näyttää."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Monet kaapeliverkot lähettävät omia numeroitaan."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelliittinumerot kuuluvat yleensä yhden palveluntarjoajan pakettiin."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Kanavanumero"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Kanavanumerot"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Numero, jonka verkko antaa kanavalle (0: ei mitään). Jos kaksi kanavaa haluaa saman numeron, syötä se tähän sille, jolla sen kuuluu olla; toinen siirtyy vapaaseen numeroon 850:stä alkaen."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numerot verkosta: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ei toistettavissa"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Käynnistä internetkanavat"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanavat, jotka lähettävät vain pysäytyskuvan, kuten freenet TV connect, toistavat ohjelmansa heti internetistä."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer on jumissa ({n} virtaa ei voitu pysäyttää). Käynnistä LinDVB uudelleen."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Miksaa kuvailutulkkaus"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Jotkin kanavat (Iso-Britannia, Irlanti, Pohjoismaat, Australia, Uusi-Seelanti) lähettävät vain kertojan äänen. LinDVB toistaa sen yhdessä päääänen kanssa ja hiljentää pääääntä kertojan puhuessa. Koskee satelliitti-, kaapeli- ja antennikanavia seuraavasta kanavanvaihdosta alkaen; ei äänen läpivientiä (passthrough) käytettäessä."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Automaattinen säilyttää noin tunnin jokaisella vastaanottotavalla: internet ja DVB-T 4 Gt, DVB-S ja DVB-C 6 Gt, koko transponderi 16 Gt."
+
+msgid "Report a Problem…"
+msgstr "Ilmoita ongelmasta…"
+
+msgid "Report a Problem"
+msgstr "Ilmoita ongelmasta"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Kuvaile, mikä meni vikaan. Mitään ei lähetetä ennen kuin valitset ”Lähetä raportti”, ja silloinkin vain se, mitä tämä ikkuna näyttää."
+
+msgid "What happened"
+msgstr "Mitä tapahtui"
+
+msgid "What you expected (optional)"
+msgstr "Mitä odotit (valinnainen)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub-käyttäjänimi (valinnainen)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Vain mainitaksemme sinut, jos raportti julkaistaan GitHubissa."
+
+msgid "Include diagnostics"
+msgstr "Liitä diagnostiikka"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Virheenjäljitystila on pois päältä, joten mukana ovat vain tämän käynnistyksen viimeiset viestit. Kattavampaa raporttia varten kytke se päälle, toista ongelma ja ilmoita siitä sitten."
+
+msgid "Turn On Debug Mode"
+msgstr "Kytke virheenjäljitystila päälle"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "”Lähetä raportti” lähettää tiedot näytetyssä muodossa; voit muokata tai poistaa niistä mitä tahansa. ”Avaa GitHubissa” tallentaa ne tiedostoon, jonka liität sinne; niitä ei koskaan laiteta linkkiin."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Raportti menee luottamuksellisesti LinDVB-tiimille sähköpostitse. Jos kyse on todellisesta ongelmasta, voimme julkaista sen GitHubissa kuvauksesi ja diagnostiikan kanssa seurantaa varten, joten jätä luottamukselliset tiedot pois."
+
+msgid "Open on GitHub"
+msgstr "Avaa GitHubissa"
+
+msgid "Send Report"
+msgstr "Lähetä raportti"
+
+msgid "Your e-mail program has the report"
+msgstr "Sähköpostiohjelmassasi on raportti"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Lähetä valmisteltu viesti osoitteeseen {address} viimeistelläksesi. LinDVB ei lähetä mitään itse."
+
+msgid "No e-mail program could be opened"
+msgstr "Sähköpostiohjelmaa ei voitu avata"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Raportti on kopioitu. Liitä se viestiin osoitteeseen {address} aiheella ”{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Tallenna liitettävä raportti"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue-lomake avautuu selaimessa"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Liitä {name} issueen (vedä se Diagnostics-kenttään) ja lähetä se sitten."
+
+msgid "Check the issue and submit it."
+msgstr "Tarkista issue ja lähetä se."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

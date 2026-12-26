@@ -4316,6 +4316,10 @@ msgstr "disk je gotovo pun"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Vremenski pomak je isključen (Postavke › Reprodukcija)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} je kodiran i ne dekodira se: vremenski pomak je isključen"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Otklanjanje pogrešaka"
@@ -6263,6 +6267,152 @@ msgstr "Opis"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Pozivni znak"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nČitanje brojeva programa iz mreža…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Mreža emitira regionalne programe. Koju regiju gledate?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Programi koji su izgubili svoj broj u korist drugoga mogu ga dobiti u uređivaču programa.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Mreža nudi nekoliko popisa programa. Koji treba numerirati programe?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Broj {n}: {winner}; premješteni: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antena"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Brojevi nacionalnih ili regionalnih multipleksa, kako ih prikazuje televizor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Mnoge kabelske mreže šalju vlastite brojeve."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelitski brojevi obično pripadaju paketu jednog pružatelja."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Broj programa"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Brojevi programa"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Broj koji mreža daje programu (0: nijedan). Ako dva programa žele isti broj, unesite ga ovdje kod onoga koji ga treba imati; drugi prelazi na slobodan broj od 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Brojevi iz mreže: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nije moguće reproducirati"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Pokreni internetske kanale"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanali koji emitiraju samo nepomičnu sliku, poput freenet TV connect, odmah reproduciraju svoj program s interneta."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer je zapeo ({n} streamova nije bilo moguće zaustaviti). Ponovno pokrenite LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Umiješaj audioopis"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Neke postaje (Ujedinjeno Kraljevstvo, Irska, nordijske zemlje, Australija, Novi Zeland) šalju samo glas pripovjedača. LinDVB ga reproducira zajedno s glavnim zvukom i stišava ga dok pripovjedač govori. Vrijedi za satelitske, kabelske i zemaljske postaje od sljedeće promjene postaje; ne uz prosljeđivanje zvuka (passthrough)."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Automatski čuva otprilike sat vremena za svaku vrstu prijema: internet i DVB-T 4 GB, DVB-S i DVB-C 6 GB, cijeli transponder 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Prijavi problem…"
+
+msgid "Report a Problem"
+msgstr "Prijavi problem"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Opišite što je pošlo po zlu. Ništa se ne šalje dok ne odaberete „Pošalji izvješće”, i tada samo ono što prikazuje ovaj prozor."
+
+msgid "What happened"
+msgstr "Što se dogodilo"
+
+msgid "What you expected (optional)"
+msgstr "Što ste očekivali (neobavezno)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub korisničko ime (neobavezno)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Samo da vas spomenemo ako se izvješće objavi na GitHubu."
+
+msgid "Include diagnostics"
+msgstr "Priloži dijagnostiku"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Način otklanjanja pogrešaka je isključen, pa su priložene samo posljednje poruke ovog pokretanja. Za potpunije izvješće uključite ga, ponovite ono što je pošlo po zlu i zatim prijavite."
+
+msgid "Turn On Debug Mode"
+msgstr "Uključi način otklanjanja pogrešaka"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„Pošalji izvješće” šalje podatke kako su prikazani; u njima možete bilo što promijeniti ili izbrisati. „Otvori na GitHubu” sprema ih u datoteku koju tamo priložite; nikad se ne stavljaju u poveznicu."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Izvješće ide povjerljivo e-poštom timu LinDVB. Ako je riječ o stvarnom problemu, možemo ga objaviti na GitHubu s vašim opisom i dijagnostikom radi praćenja, pa izostavite sve povjerljivo."
+
+msgid "Open on GitHub"
+msgstr "Otvori na GitHubu"
+
+msgid "Send Report"
+msgstr "Pošalji izvješće"
+
+msgid "Your e-mail program has the report"
+msgstr "Vaš program za e-poštu ima izvješće"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Za kraj pošaljite pripremljenu poruku na {address}. LinDVB sam ništa ne šalje."
+
+msgid "No e-mail program could be opened"
+msgstr "Nije moguće otvoriti program za e-poštu"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Izvješće je kopirano. Zalijepite ga u poruku na {address} s predmetom „{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Spremi izvješće za prilaganje"
+
+msgid "The issue form opens in your browser"
+msgstr "Obrazac za issue otvara se u pregledniku"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Priložite {name} uz issue (povucite u polje Diagnostics), zatim ga pošaljite."
+
+msgid "Check the issue and submit it."
+msgstr "Provjerite issue i pošaljite ga."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

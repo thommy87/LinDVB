@@ -17,7 +17,8 @@ from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 
 from .. import sitree
 from ..alignment import MODES, AlignTracker, beep_interval, tone_frequency
-from ..analysis import (EPG_SHORT, AnalysisSession, ca_lines, caption_lines, epg_origin,
+from ..analysis import (EPG_SHORT, AnalysisSession, audio_notes, ca_lines, caption_lines,
+                        catalog_subtitle_lines, epg_origin,
                         no_playlist, playlist_rows, report_json)
 from ..esparse import AFD_NAMES
 from ..i18n import _, strftime as ui_strftime
@@ -1479,11 +1480,7 @@ class MediaPage(Page):
             if d["kind"] != "audio":
                 continue
             e = es.get(pid, {})
-            notes = []
-            if d.get("audio_description"):
-                notes.append(_("audio description"))
-            if d.get("hard_of_hearing"):
-                notes.append(_("clean audio"))
+            notes = audio_notes(d, st.get("catalog"), pid)
             if e.get("mode") and e["mode"] not in ("stereo",):
                 notes.append(e["mode"])
             rows.append((ai, [str(pid), (PALETTE[ai % len(PALETTE)], d.get("language") or "–",
@@ -1518,7 +1515,7 @@ class MediaPage(Page):
             _("Measured on the decoded sound of the channel on screen, before the equaliser.") +
             (" " + _("{n} loudness jumps of 6 LU or more (programme ↔ advertising).").format(n=jumps_n)
              if jumps_n else "") if on else _("Loudness is measured for the channel on screen only."))
-        lines = []
+        lines = catalog_subtitle_lines(st.get("catalog"))
         for pid, d in pmt.get("streams", []):
             if d["kind"] == "teletext":
                 types = {1: _("index"), 2: _("subtitles"), 3: _("info"), 4: _("schedule"),

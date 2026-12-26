@@ -18,9 +18,16 @@ of the memory; it grows when the live view joins it (Capture.set_live).
 
 Profiles (stage G): the "timeshift_profile" preference picks the buffer
 sizes and the time limit as a bundle: "lean", "standard", "generous", or
-"custom" for the user's own values in the timeshift_* keys; "standard" is
-the default. "auto" takes "lean" on a small machine (little memory, little
+"custom" for the user's own values in the timeshift_* keys; "auto" is
+the default (it was "standard" before the sizes followed the reception).
+"auto" takes "lean" on a small machine (little memory, little
 free disk, a buffer on an SD card or eMMC) and "standard" everywhere else.
+
+With "auto" the standard sizes also follow the way the channel is received
+(:func:`reception`): about an hour to go back to on every one of them, as
+far as the disk and the memory allow (``RECEPTION_VALUES``). A fixed size
+reaches very differently far back: 4 GB are some 90 minutes of an internet
+stream, 45 of DVB-S HD and ten of a whole transponder.
 """
 
 import os
@@ -56,6 +63,18 @@ PROFILE_VALUES = {
     "generous": {"timeshift_max_mb": 16384, "timeshift_ram_mb": 2048, "timeshift_minutes": 0},
 }
 GENEROUS_RAM_FROM_MB = 16 * 1024  # the generous RAM buffer only with this much memory
+# "auto" on a machine that is not small: the standard sizes for each way of
+# reception (lindvb.delivery families, "full" for a whole transponder), about
+# an hour at their usual rates: internet streams 5-8 Mbit/s, DVB-T2 HD
+# 3-8 Mbit/s, DVB-S/C HD 10-14 Mbit/s, a whole transponder some 50 Mbit/s
+RECEPTIONS = ("ip", "ter", "sat", "cab", "full")
+RECEPTION_VALUES = {
+    "ip": {"timeshift_max_mb": 4096, "timeshift_ram_mb": 1024},
+    "ter": {"timeshift_max_mb": 4096, "timeshift_ram_mb": 1024},
+    "sat": {"timeshift_max_mb": 6144, "timeshift_ram_mb": 1536},
+    "cab": {"timeshift_max_mb": 6144, "timeshift_ram_mb": 1536},
+    "full": {"timeshift_max_mb": 16384, "timeshift_ram_mb": 2048},
+}
 LIMITS = (0, 15, 30, 60, 120)     # the time limits offered, minutes (0 = none)
 RADIO_LIMIT_FACTOR = 2            # radio keeps twice as long: it takes little room
 # "auto" takes the lean profile below these, or on an SD card / eMMC
@@ -128,15 +147,40 @@ def active_profile(settings, **probe):
     return auto_profile(settings, **probe)[0] if p == "auto" else p
 
 
-def value(settings, key, **probe):
+def reception(channel, settings, tuner=None):
+    """How *channel* is received, for the sizes of "auto" (one of
+    RECEPTIONS): its delivery family, or "full" when a local DVB adapter
+    takes the whole transponder (as lindvb.tuner.dvb_params decides it).
+    *tuner*: the capture's tuner profile; a network tuner (SAT>IP,
+    HDHomeRun), Tvheadend or an internet stream sends one service."""
+    from . import delivery
+    info = delivery.info(getattr(channel, "delsys", "") or "")
+    kind = (tuner or {}).get("type")
+    if info.family == "ip" or kind == "stream":
+        return "ip"
+    if kind in ("satip", "hdhomerun", "tvheadend"):
+        return info.family if info.family in RECEPTIONS else "sat"
+    software_ca = getattr(channel, "encrypted", False) and \
+        settings.get("ca_provider", "none") not in ("none", "ci", "")
+    if settings.get("full_transponder") or not getattr(channel, "pmt_pid", 0) or \
+            software_ca or info.full_ts:
+        return "full"
+    return info.family if info.family in RECEPTIONS else "sat"
+
+
+def value(settings, key, reception=None, **probe):
     """A PROFILE_KEYS value as it applies: the profile's, or the user's own
-    for the custom profile."""
+    for the custom profile. *reception* (one of RECEPTIONS): the sizes of
+    "auto" for that way of reception."""
     p = active_profile(settings, **probe)
     if p == "custom":
         from .config import DEFAULTS
         v = settings.get(key, DEFAULTS.get(key, 0))
     else:
         v = PROFILE_VALUES[p][key]
+        if p == "standard" and profile(settings) == "auto" and \
+                key in RECEPTION_VALUES.get(reception, {}):
+            v = RECEPTION_VALUES[reception][key]
         if p == "generous" and key == "timeshift_ram_mb":
             total = (probe.get("_mem") or _meminfo())[0]
             if not total or total < GENEROUS_RAM_FROM_MB:
@@ -166,10 +210,10 @@ def limit_minutes(settings, radio=False, **probe):
     return m * RADIO_LIMIT_FACTOR if radio else m
 
 
-def max_mb(settings, **probe):
+def max_mb(settings, reception=None, **probe):
     """The buffer size for the current mode, as the profile sets it."""
     key = "timeshift_ram_mb" if mode(settings) == "ram" else "timeshift_max_mb"
-    return max(MIN_MB, value(settings, key, **probe))
+    return max(MIN_MB, value(settings, key, reception, **probe))
 
 
 def files_for(limit_s, bytes_per_s, segment_bytes, most):
@@ -279,15 +323,16 @@ def _small(directory):
     return Plan(directory, SMALL_SEGMENT_BYTES, SMALL_SEGMENTS, full=False)
 
 
-def plan(settings, live=True, _mem=None, _free=None):
-    """The buffer of a new capture. *live*: the live view watches it."""
+def plan(settings, live=True, _mem=None, _free=None, reception=None):
+    """The buffer of a new capture. *live*: the live view watches it;
+    *reception*: how its channel is received (:func:`reception`)."""
     from .i18n import _
     m = mode(settings)
     ram = ram_dir()
     lean = active_profile(settings, _mem=_mem, _free=_free) == "lean"
     if m == "off" or (not live and (m == "ram" or lean)):
         return _small(ram or disk_dir(settings))
-    want = max_mb(settings, _mem=_mem, _free=_free)
+    want = max_mb(settings, reception, _mem=_mem, _free=_free)
     seg = SMALL_SEGMENT_BYTES if lean else SEGMENT_BYTES
     if m == "ram":
         if ram is None:

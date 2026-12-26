@@ -147,3 +147,82 @@ def test_refused_hls_segments_do_not_hang_the_stop():
         assert time.monotonic() - t < 3
     finally:
         server.shutdown()
+
+
+def test_stream_reader_does_not_hang_on_a_stuck_pipeline(monkeypatch):
+    """The timeshift reader of internet streams stops through stop_pipeline
+    too: its fallback to the old hlsdemux can hang the same way."""
+    from lindvb import ipstream, pipestop
+    monkeypatch.setattr(pipestop, "STOP_TIMEOUT", 0.3)
+    r = ipstream.GstReader("http://127.0.0.1:9/live.m3u8", lambda b: None, reconnect=False)
+    stuck = StuckPipeline()
+    r.pipeline = stuck
+    t = time.monotonic()
+    r.close()
+    assert time.monotonic() - t < 2
+    assert stuck.watch_removed and r.pipeline is None
+    assert stuck in pipestop.stuck
+    stuck.release.set()
+    stuck.stopped.wait(2)
+    _drain(0.3)
+    assert stuck not in pipestop.stuck
+
+
+def test_too_many_stuck_pipelines_ask_for_a_restart(monkeypatch):
+    from lindvb import pipestop
+    told = []
+    monkeypatch.setattr(pipestop, "on_too_many", [told.append])
+    # without the pipelines earlier tests left behind for good (the old
+    # hlsdemux of test_refused_hls_segments_do_not_hang_the_stop)
+    monkeypatch.setattr(pipestop, "stuck", [])
+    pipes = [StuckPipeline() for _ in range(pipestop.STUCK_LIMIT)]
+    try:
+        for i, p in enumerate(pipes, 1):
+            assert pipestop.stop_pipeline(p, timeout=0.1) is False
+            assert told == ([pipestop.STUCK_LIMIT] if i == pipestop.STUCK_LIMIT else [])
+        assert pipestop.too_many()
+    finally:
+        for p in pipes:
+            p.release.set()
+            p.stopped.wait(2)
+        _drain(0.3)
+    assert not pipestop.too_many()
+
+
+class _Hls(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *_a):
+        pass
+
+    def do_GET(self):
+        if self.path == "/master.m3u8":
+            body, ctype = b"#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nv/index.m3u8\n", "application/x-mpegurl"
+        elif self.path == "/v/index.m3u8":
+            body, ctype = b"#EXTM3U\n#EXTINF:4,\nseg1.ts\n", "application/x-mpegurl"
+        elif self.path == "/v/seg1.ts":
+            body, ctype = bytes([0x47, 0x40, 0x00, 0x10]) + bytes(200), "video/mp2t"
+        else:
+            self.send_response(403)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def test_segment_sample_for_the_debug_log():
+    from lindvb import ipstream
+
+    class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
+        daemon_threads = True
+    server = Server(("127.0.0.1", 0), _Hls)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+    try:
+        sample = ipstream.segment_sample(base + "/master.m3u8")
+        assert sample.startswith("video/mp2t, 47 40 00 10") and "/v/seg1.ts" in sample
+        assert ipstream.segment_sample(base + "/gone.m3u8").startswith("HTTP 403")
+    finally:
+        server.shutdown()

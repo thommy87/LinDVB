@@ -534,7 +534,10 @@ class EPGWindow(Gtk.Window):
                 chip.append(sign)
             chip.append(Gtk.Label(label=label))
             self.chips.append(chip)
-        desc = "\n\n".join(x for x in (e.description or "", _credits(e)) if x)
+        # a warning about the content (UK guidance) comes first
+        advisory = getattr(e, "advisory", "")
+        desc = "\n\n".join(x for x in (f"⚠ {advisory}" if advisory else "",
+                                        e.description or "", _credits(e)) if x)
         self.desc_lbl.set_text(desc)
         self.desc_lbl.set_visible(bool(desc))
         self.desc_sw.get_vadjustment().set_value(0)
@@ -770,7 +773,7 @@ class EPGWindow(Gtk.Window):
     def on_series(self):
         if self.selected_event:
             c, e = self.selected_event
-            self.app.timers.add_series(e.title, c.key)
+            self.app.timers.add_series(e.title, c.key, getattr(e, "series_id", ""))
             self.app.window.set_status(_("Series recording: {title}").format(title=e.title))
 
     def on_remind(self):

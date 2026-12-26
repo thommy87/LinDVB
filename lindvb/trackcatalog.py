@@ -7,10 +7,14 @@ id and the same fields, whatever the source: kind, format, language (ISO
 easy language, original sound), origin (PID, HLS rendition, teletext page,
 caption service) and whether it is in the timeshift buffer.
 
-For now the catalog runs in the shadow of the menus: the player builds it
-next to its old track lists and writes the differences to the debug log
-(``compare``). Nothing the user sees comes from it yet; the menus move to it
-once the logs show no more differences.
+The sound and subtitle menus, the OSD's sound marks, the channel analysis
+and the recording's choice of sound tracks read it (lindvb.player,
+lindvb.analysis, lindvb.recformat); where it does not know a track, each
+keeps what the stream says. In debug mode the player still writes the
+catalog and any difference to its own track lists to the debug log
+(``compare``). The reader of an HLS stream writes the catalog into the
+timeshift buffer, so jumps back and TS recordings keep the names and roles
+of its renditions (lindvb.catalogbuffer).
 
 Kept free of GTK and GStreamer so it can be tested on its own."""
 
@@ -31,13 +35,22 @@ EASY = "easy"                        # easy-to-understand language (ARD/ZDF "Kla
 ORIGINAL = "original"                # the original sound of a film or series
 _SPECIAL_ROLES = {DESCRIPTION, HARD_OF_HEARING, EASY}
 
-ROLE_NAMES = {MAIN: "", DESCRIPTION: "Audio description", HARD_OF_HEARING: "Hard of hearing",
-              EASY: "Easy language", ORIGINAL: "Original"}
+
+
+def N_(message):
+    """Marks *message* for translation; label() translates it."""
+    return message
+
+
+# the role names in labels: the wording the guide and the OSD use already
+ROLE_NAMES = {MAIN: "", DESCRIPTION: N_("Audio description"), HARD_OF_HEARING: N_("hard of hearing"),
+              EASY: N_("Clear speech"), ORIGINAL: N_("Original language")}
 
 # ISO 639 codes that name no language, and the codes for special tracks
 _NO_LANGUAGE = {"", "und", "zxx", "nar", "unk"}
 _ORIGINAL_CODES = {"qaa", "qof", "orig", "ov", "mis"}
-_DESCRIPTION_CODES = {"qad", "nar_ad"}
+# "ads": RTVE's audio description renditions (LANGUAGE="ads")
+_DESCRIPTION_CODES = {"qad", "nar_ad", "ads"}
 
 # words in track names, without spaces and hyphens, lower case
 _DESCRIPTION_WORDS = ("audiodescription", "audiodeskription", "hörfilm", "audiodescripción",
@@ -54,7 +67,29 @@ _HOH_CHARACTERISTICS = ("public.accessibility.transcribes-spoken-dialog",
                         "public.accessibility.describes-music-and-sound")
 
 # formats as tsanalysis.describe_stream names them -> catalog formats
-_FORMATS = {"MPEG-1 Audio": "MP2", "MPEG-2 Audio": "MP2", "HE-AAC (LATM)": "AAC"}
+_FORMATS = {"MPEG-1 Audio": "MP2", "MPEG-2 Audio": "MP2", "HE-AAC (LATM)": "AAC",
+            "MPEG-H 3D Audio": "MPEG-H"}
+# Sound formats of the newer broadcasts (UHD DVB-T2 in France, DVB-T2 tests in
+# Italy and Spain) that not every GStreamer has a decoder for: the GStreamer
+# caps their decoder takes. A track without one is listed as not playable
+# rather than chosen and left silent.
+DECODER_CAPS = {"AC-4": "audio/x-ac4", "MPEG-H": "audio/x-mpeg-h"}
+
+
+def _no_check(caps):
+    return True
+
+
+# Answers whether a decoder takes *caps*; the player puts the GStreamer
+# registry behind it (lindvb.player). Without GStreamer every format counts
+# as playable.
+has_decoder = _no_check
+
+
+def playable(fmt):
+    caps = DECODER_CAPS.get(fmt)
+    return caps is None or bool(has_decoder(caps))
+
 DVB_SUB = "DVB-SUB"
 # DVB subtitling types (EN 300 468 6.2.41) for the hard of hearing
 _HOH_SUBTITLING = range(0x20, 0x26)
@@ -71,6 +106,11 @@ class Track:
     roles: frozenset = field(default_factory=frozenset)
     origin: str = ""                # "pid:0x1F5", "rendition:TV Ton", "ttx:150", "cc:1"
     in_buffer: bool = True          # False: only when the stream plays directly
+    playable: bool = True           # False: no decoder for its format here (AC-4, MPEG-H)
+    # audio description sent as the narration alone (supplementary audio
+    # descriptor, mix_type 0: UK, Ireland, Nordic countries, Australia, New
+    # Zealand): the receiver mixes it into the main sound (lindvb.admix)
+    receiver_mix: bool = False
 
     @property
     def id(self):
@@ -154,8 +194,10 @@ def _stream_tracks(pid, d):
     if d["kind"] == "audio":
         roles |= {r for r, on in ((DESCRIPTION, d.get("audio_description")),
                                   (HARD_OF_HEARING, d.get("hard_of_hearing"))) if on}
-        return [Track(AUDIO, _FORMATS.get(d["codec"], d["codec"]), lang,
-                      roles=_with_main(roles), origin=origin)]
+        fmt = _FORMATS.get(d["codec"], d["codec"])
+        return [Track(AUDIO, fmt, lang, roles=_with_main(roles), origin=origin,
+                      playable=playable(fmt),
+                      receiver_mix=bool(d.get("audio_description") and d.get("receiver_mix")))]
     if d["kind"] == "subtitle":
         if any(t in _HOH_SUBTITLING for _l, t in d.get("subtitles", ())):
             roles.add(HARD_OF_HEARING)
@@ -233,9 +275,14 @@ def with_renditions(pmt_tracks, media, rendition_for_pid, held_subtitles=()):
 
 def merged(tracks):
     """The tracks once: the same track from redundant variants (two CDN
-    copies of a playlist) is kept the first time it comes."""
+    copies of a playlist) is kept the first time it comes. Tracks on PIDs
+    of their own are different tracks, even when nothing tells them apart
+    (two sound tracks without a language)."""
     seen, out = set(), []
     for t in tracks:
+        if t.origin.startswith("pid:"):
+            out.append(t)
+            continue
         if t.key in seen:
             continue
         seen.add(t.key)
@@ -259,7 +306,9 @@ def label(track, language_name=None, gettext=None):
              if r in track.roles]
     parts += [r for r in roles if r.casefold() not in head.casefold()]
     if track.format:
-        parts.append(track.format)
+        parts.append(_with_place(track))
+    if not track.playable:
+        parts.append(tr("not playable"))
     if not parts:
         # nothing to name it by (a sound without language in the buffer):
         # where it comes from, rather than nothing
@@ -267,7 +316,15 @@ def label(track, language_name=None, gettext=None):
     return " · ".join(parts)
 
 
-# -- shadow mode ----------------------------------------------------------------------
+def _with_place(track):
+    """The format, with the teletext page it is on ("Teletext 150"): viewers
+    know subtitles by their page."""
+    if track.format == "Teletext" and track.origin.startswith("ttx:"):
+        return f"{track.format} {track.origin[4:]}"
+    return track.format
+
+
+# -- the catalog of what plays ----------------------------------------------------------------------
 
 def catalog_for(pmt_section=None, media=(), rendition_for_pid=None, buffered=None,
                 held_subtitles=()):
@@ -316,7 +373,9 @@ def compare(catalog, audio, subtitles, is_described):
         if old_ad != new_ad:
             out.append(f"audio description: {old_ad} in the menu, {new_ad} in the catalog")
         # the languages on offer ("mul", several languages, says nothing)
-        old_langs = sorted({norm_lang(t.language) for t in audio} - _NO_LANGUAGE - {"mul"})
+        # the menu's codes read as the catalog reads them (qaa…qtz and "mis"
+        # are the original sound, "qad" and "ads" a description: no language)
+        old_langs = sorted({language_and_roles(t.language)[0] for t in audio} - {"", "mul"})
         new_langs = sorted({t.language for t in cat_audio} - {"", "mul"})
         if old_langs and new_langs and old_langs != new_langs:
             out.append(f"audio languages: menu {old_langs}, catalog {new_langs}")

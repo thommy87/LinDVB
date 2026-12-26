@@ -1053,3 +1053,66 @@ def test_diagnostic_log_records_what_the_app_asks(monkeypatch, tmp_path):
         debuglog.configure({})
         debuglog._path = None
         monkeypatch.setattr(ui, "DEBUG", False)
+
+
+class _Probe:
+    def __init__(self, verdict):
+        self.answer = verdict
+
+    def verdict(self, now=None):
+        return self.answer
+
+
+def test_ip_channel_starts_its_application_with_autostart_off():
+    """A channel that broadcasts only a still picture (freenet TV connect):
+    its autostart application plays the programme from the internet, so it
+    starts by itself although autostart is off. A channel with a moving
+    picture keeps waiting for the red button."""
+    from lindvb.ui.hbbtv import HbbTV
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_address[1]}/"
+    try:
+        ch = Channel("Das Erste", delsys="dvb-t2", sid=28106, onid=1, tsid=1019)
+        win = FakeWindow(ch)
+        win.settings["hbbtv_autostart"] = False
+        win.window.present()
+        hbb = HbbTV(win)
+        win.overlay.connect("get-child-position",
+                            lambda o, w, r: hbb.place(o, r) if w is hbb.view else False)
+
+        def tune(channel, verdict):
+            cap = FakeCapture()
+            cap.ait_monitor = ait.AitMonitor(channel.sid)
+            cap.ait_monitor.picture = _Probe(verdict)
+            cap.add_pid = lambda pid: None
+            hbb.channel_changed(channel, cap)
+            a = Ait(0x10, 1, transports=[Transport(ait.PROTOCOL_HTTP, 1, [url])])
+            a.apps = [AitApp(0x13, 1, ait.AUTOSTART, labels=[1], location="index.html")]
+            cap.ait = a
+            cap.emit("ait", a)
+            return cap
+
+        cap = tune(ch, None)                       # not sure yet
+        assert not _wait(lambda: hbb.life.active, timeout=1.5)
+        cap.ait_monitor.picture.answer = ait.PICTURE_MOVING
+        assert not _wait(lambda: hbb.life.active, timeout=1.5)
+        assert hbb._picture_timer is None          # decided: no more looking
+
+        other = Channel("freenet connect", delsys="dvb-t2", sid=28107, onid=1, tsid=1019)
+        cap = tune(other, None)
+        cap.ait_monitor.picture.answer = ait.PICTURE_STILL
+        assert _wait(lambda: hbb.life.active, timeout=5)
+        assert _wait(lambda: (hbb.view.get_title() or "").startswith("ready"))
+        # EXIT closes it, and it stays closed on this channel
+        assert hbb.handle_key("Escape") is True
+        assert not _wait(lambda: hbb.life.active, timeout=1.5)
+
+        # switched off in the preferences: only the red button
+        win.settings["hbbtv_ip_channels"] = False
+        tune(ch, ait.PICTURE_STILL)
+        assert not _wait(lambda: hbb.life.active, timeout=1.5)
+        win.window.destroy()
+    finally:
+        server.shutdown()

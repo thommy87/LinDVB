@@ -7,7 +7,9 @@ provider, a terrestrial tuner country and region. Lists and blind scans come
 from lindvb.scanlists.
 """
 
+import re
 import tempfile
+import threading
 from pathlib import Path
 
 from gi.repository import Gio, GLib, Gtk
@@ -15,11 +17,16 @@ from gi.repository import Gio, GLib, Gtk
 from .. import satedit
 from .. import scanlists as sl
 from ..channels import parse_dvbv5
-from ..scan import (count_kinds, find_adapters, is_virtual_adapter, scan_command, signal_meter,
+from ..scan import (EncryptionReader, count_kinds, find_adapters, is_table_line,
+                    is_virtual_adapter, repair_sat_channels, scan_command, signal_meter,
                     status_bits, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from .common import dropdown, labeled, scrolled
 from ..i18n import _
+
+# dvbv5-scan's lines: the frequency searched and the C/N it reports
+_SCANNING = re.compile(r"Scanning frequency #\d+\s+(\d{6,})")
+_CN = re.compile(r"C/N\s*=\s*(-?[\d.]+)\s*dB")
 
 def NO_SIGNAL_HINT():       # noqa: N802 - a translated text, looked up when shown
     return _("The tuner did not see a signal on any frequency. Check the antenna and its "
@@ -177,9 +184,10 @@ class ScanEngine:
         # how many satellites the tuner's switch or single cable tells apart
         self.max_ports = diseqc.max_ports(prof)
         self.switch_text = diseqc.describe(prof)
-        systems = list((prof or {}).get("systems") or [])
-        if not systems:
-            systems = tunerprofiles.probe_delivery_systems(a, f)
+        # what the frontend reports now wins over the stored systems: another
+        # stick can sit at the same adapter number than when it was saved
+        systems = tunerprofiles.current_systems(prof) if prof else \
+            tunerprofiles.probe_delivery_systems(a, f)
         self.systems = systems
         self.virtual = is_virtual_adapter(a, f)
         self.systems_label.set_text(_("Receives: {systems}").format(
@@ -257,6 +265,7 @@ class ScanEngine:
             self.log_line(f"\n== {job['root']} ==\n")
         self.log_line("$ " + " ".join(cmd) + "\n")
         self._debug_start(job, a, f, cmd)
+        self._encryption = EncryptionReader()
         self.proc = Gio.Subprocess.new(cmd, Gio.SubprocessFlags.STDOUT_PIPE |
                                        Gio.SubprocessFlags.STDERR_MERGE)
         self.stream = Gio.DataInputStream.new(self.proc.get_stdout_pipe())
@@ -458,12 +467,18 @@ class ScanEngine:
         if line is None:
             self.proc.wait_async(None, self._finished)
             return
+        self._encryption.feed(line)
+        if is_table_line(line):
+            # the tables of -v only tell which channels are encrypted and their ids
+            stream.read_line_async(GLib.PRIORITY_DEFAULT, None, self._on_line)
+            return
         self.log_line(line + "\n")
         self._debug_line(line)
         bits = status_bits(line)
         if bits is not None:
             self._status_seen += 1
             self._status_any |= bits
+        self._note_quality(line)
         if line.lstrip().startswith(("Scanning frequency", "Scanning")):
             self.done += 1
             if self.total:
@@ -480,6 +495,19 @@ class ScanEngine:
             except OSError:
                 text = ""
             found = parse_dvbv5(text, root=job["root"]) if text else []
+            self._encryption.apply(found)
+            ids = self._encryption.correct_ids(found)
+            if ids:
+                from .. import debuglog
+                debuglog.write("Scan", f"{ids} channels got the transport stream id of their "
+                                       "own transponder (dvbv5-scan wrote the network's first)")
+            tpl = job.get("tpl")
+            if found and tpl is not None and tpl.kind == "sat":
+                fixed = repair_sat_channels(found, tpl.transponders)
+                if fixed:
+                    from .. import debuglog
+                    debuglog.write("Scan", f"{fixed} channels had a symbol rate the tuner "
+                                           "cannot tune; took the one of the list instead")
             self.found += found
             self._show_found(self.found)
             self._debug_end(proc, len(found))
@@ -544,12 +572,136 @@ class ScanEngine:
             label.set_text(found_text(chans))
             label.set_visible(True)
 
+    def _note_quality(self, line):
+        """The C/N of each frequency dvbv5-scan reports: the better signal
+        wins when two services ask for one programme number (lindvb.netinfo)."""
+        m = _SCANNING.search(line)
+        if m:
+            self._scan_khz = int(m.group(1)) // 1000
+            return
+        m = _CN.search(line)
+        khz = getattr(self, "_scan_khz", 0)
+        if m and khz:
+            q = getattr(self, "quality", None)
+            if q is None:
+                q = self.quality = {}
+            q[khz] = max(q.get(khz, 0.0), float(m.group(1)))
+
     def _all_done(self):
         self._meter_stop()
+        found, self.found = getattr(self, "found", []), []
+        if self._read_networks(found):
+            return
         self.start_btn.set_sensitive(True)
         self.stop_btn.set_sensitive(False)
-        found, self.found = getattr(self, "found", []), []
         self._search_done(found)
+
+    def _read_networks(self, found):
+        """After dvbv5-scan: listen to the NIT of the frequencies found, on a
+        thread, then go on with the search's end. False when there is nothing
+        to read (no source whose numbers apply)."""
+        from .. import netinfo, nitprobe
+        sources = set(self.app.settings.get("lcn_sources", netinfo.DEFAULT_SOURCES) or ())
+        mine = [c for c in found if netinfo.numbered_family(c) in sources]
+        if not mine:
+            return False
+        a, f = self._current_adapter()
+        self.log_line(_("\nReading the programme numbers of the networks…\n"))
+        info, settings = self.app.networks.info, dict(self.app.settings)
+        self._nit_stop = False
+
+        def log(text):
+            GLib.idle_add(self._debug_note, text)
+
+        def work():
+            try:
+                nitprobe.read(mine, settings, a, f, info, log=log,
+                              cancelled=lambda: self._nit_stop)
+            except Exception as e:  # noqa: BLE001 - the channels found stay found
+                log(f"NIT: {e}")
+            GLib.idle_add(self._networks_read, found)
+
+        threading.Thread(target=work, name="lindvb-nit", daemon=True).start()
+        return True
+
+    def _debug_note(self, text):
+        from .. import debuglog
+        debuglog.write("Scan", text)
+        return False
+
+    def _networks_read(self, found):
+        self.app.networks.save()
+        self.start_btn.set_sensitive(True)
+        self.stop_btn.set_sensitive(False)
+        self._search_done(found)
+        return False
+
+
+    # -- programme numbers from the networks (lindvb.netinfo) ---------------------------
+
+    def _number_from_networks(self):
+        """Number the channels as their networks say; ask once for the region
+        or the NorDig channel list when the networks offer several."""
+        info, st = self.app.networks.info, self.app.settings
+        conflicts = self.app.apply_networks(getattr(self, "quality", None)) or []
+        for _group, number, winner, losers in conflicts:
+            self.log_line(_("Programme number {n}: {winner}; moved: {losers}\n").format(
+                n=number, winner=winner.name,
+                losers=", ".join(f"{c.name} ({c.lcn})" for c in losers)))
+        regions = [(k, n) for k, n in info.regions() if n]
+        if len(regions) > 1 and st.get("lcn_region", "") not in dict(regions):
+            self._ask_choice(_("Region"), _("The network sends regional channels. "
+                                            "Which region do you watch?"),
+                             regions, self._region_chosen)
+        lists = info.lists()
+        nets = {nid for nid, *_r in lists}
+        chosen = st.get("lcn_lists", {}) or {}
+        for nid in sorted(nets):
+            mine = [(lid, f"{name} ({country})") for n, lid, name, country in lists if n == nid]
+            if len(mine) > 1 and str(chosen.get(str(nid), "")) not in dict(mine):
+                self._ask_choice(_("Channel list"), _("The network offers several channel "
+                                                      "lists. Which one should number "
+                                                      "the channels?"),
+                                 mine, lambda key, nid=nid: self._list_chosen(nid, key))
+        if conflicts:
+            self.log_line(_("Channels that lost a programme number to another one can "
+                            "be given it in the channel editor.\n"))
+
+    def _ask_choice(self, title, text, items, on_chosen):
+        """A small window with *text* and a choice of *items* [(key, label)]."""
+        win = Gtk.Window(title=title, transient_for=self, modal=True, default_width=420)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12,
+                      margin_top=18, margin_bottom=18, margin_start=18, margin_end=18)
+        label = Gtk.Label(label=text, wrap=True, xalign=0)
+        drop = dropdown([lbl for _k, lbl in items])
+        ok = Gtk.Button(label=_("OK"), halign=Gtk.Align.END)
+        ok.add_css_class("suggested-action")
+
+        def done(_b):
+            on_chosen(items[drop.get_selected()][0])
+            win.close()
+
+        ok.connect("clicked", done)
+        for w in (label, drop, ok):
+            box.append(w)
+        win.set_child(box)
+        win.present()
+
+    def _region_chosen(self, key):
+        self.app.settings["lcn_region"] = key
+        self.app.settings.save()
+        self._renumber_after_choice()
+
+    def _list_chosen(self, nid, key):
+        lists = dict(self.app.settings.get("lcn_lists", {}) or {})
+        lists[str(nid)] = key
+        self.app.settings["lcn_lists"] = lists
+        self.app.settings.save()
+        self._renumber_after_choice()
+
+    def _renumber_after_choice(self):
+        if self.app.apply_networks(getattr(self, "quality", None)) is not None:
+            self.app.window.reload_channels()
 
 
 class ScanWindow(ScanEngine, Gtk.Window):
@@ -1015,6 +1167,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
                                            fta_only=self.fta.get_active(),
                                            update_names=self.upd_names.get_active())
         self.app.db.save()
+        self._number_from_networks()
         self.app.window.reload_channels()
         self.progress.set_fraction(1)
         self.log_line("\n" + found_text(chans))

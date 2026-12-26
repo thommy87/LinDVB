@@ -323,3 +323,20 @@ def test_twenty_thousand_channels_filter_quickly():
     assert refilter < 0.05, f"filtering took {refilter * 1000:.0f} ms"
     assert steps < 0.005, f"the steps took {steps * 1000:.1f} ms"
     assert prepare < 0.3, f"preparing took {prepare * 1000:.0f} ms"
+
+
+@pytest.mark.parametrize("q,number,name,vch,want", [
+    ("", 5, "ZDF", "", True),
+    ("3", 12, "3sat", "", True),          # digits found in the name
+    ("1", 42, "Sport1 HD", "", True),
+    ("24", 7, "ProSieben MAXX 24", "", True),
+    ("12", 123, "ZDF", "", True),         # and still the start of the number
+    ("12", 99, "ZDF", "", False),
+    ("23", 123, "ZDF", "", False),        # the number matches from its start only
+    ("zdf", 1, "ZDFneo", "", True),
+    ("7.1", 3, "KABC", "7.1", True),
+    ("7-1", 3, "KABC", "7.1", True),
+    ("7.1", 3, "KABC", "", False),
+])
+def test_search_matches(q, number, name, vch, want):
+    assert lf.search_matches(q, number, name, vch) is want

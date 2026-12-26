@@ -25,7 +25,7 @@ from .media_info import (AudioTrack, audio_track_labels, hls_has_alternate_audio
                          language_track, playback_language, is_audio_description)
 from .audioviz import AudioAnalysis, parse_spectrum  # noqa: E402
 from .loudness import LoudnessMeter, k_weighting  # noqa: E402
-from . import (aribcap, captions, compat, dashlive, debuglog, delivery,  # noqa: E402
+from . import (admix, aribcap, captions, compat, dashlive, debuglog,  # noqa: E402
                flowwatch, hwaccel, passthrough, subrender, trackcatalog, tsclock, vttdraw,
                vttload, widevine, xds)
 from .teletext import (DEFAULT_SUBTITLE_PAGES, TeletextPage, subtitle_pages_from_pmt,  # noqa: E402
@@ -88,6 +88,26 @@ def subtitle_font_desc(settings, base_points=18):
     if not family and scale == 100:
         return None
     return f"{family or 'Sans'} {max(6, round(base_points * scale / 100))}"
+
+
+_DECODERS = {}
+
+
+def _has_decoder(caps):
+    """A GStreamer decoder takes *caps* (cached: the registry is asked once
+    per format)."""
+    if caps not in _DECODERS:
+        try:
+            factories = Gst.ElementFactory.list_get_elements(
+                Gst.ELEMENT_FACTORY_TYPE_DECODER, Gst.Rank.MARGINAL)
+            _DECODERS[caps] = bool(Gst.ElementFactory.list_filter(
+                factories, Gst.Caps.from_string(caps), Gst.PadDirection.SINK, False))
+        except Exception:  # noqa: BLE001 - an odd registry: rather list it than hide it
+            _DECODERS[caps] = True
+    return _DECODERS[caps]
+
+
+trackcatalog.has_decoder = _has_decoder
 
 
 def _codec_from_caps(st):
@@ -359,6 +379,20 @@ def ssm_rtp_to_udp(url):
     return f"udp://{m.group(3)}:{m.group(4)}", m.group(2)
 
 
+# bytes read from the start of a TS recording for its track catalog
+# (lindvb.catalogbuffer): it comes every 2 s, so a few seconds are enough
+FILE_CATALOG_READ = TS_PACKET * 4096 * 16
+
+
+def _held_catalog(buf, pmt):
+    """The track catalog of *buf* ((PMT CRC, [Track]) from the buffer or a
+    recording) while the PMT section *pmt* it was built with plays, else None."""
+    if buf is None or not pmt:
+        return None
+    from .catalogbuffer import pmt_crc
+    return list(buf[1]) if buf[0] == pmt_crc(pmt) else None
+
+
 class Feeder(threading.Thread):
     """Pushes TS data from a SegmentReader into an appsrc, blocking when full.
 
@@ -366,13 +400,21 @@ class Feeder(threading.Thread):
     (lindvb.ipstream.META_PID) with their byte offset in the capture.
     *on_cue(pid, start, end, text, epoch)* the subtitle cues in the buffer
     (lindvb.cuebuffer); *before* is a SegmentReader a little before the
-    start, read for the cues that began there (and closed) first."""
+    start, read for the cues that began there (and closed) first.
+    *on_catalog(pmt_crc, tracks)* gets the track catalogs in the buffer
+    (lindvb.catalogbuffer)."""
 
-    def __init__(self, reader, appsrc, on_meta=None, on_cue=None, before=None):
+    def __init__(self, reader, appsrc, on_meta=None, on_cue=None, before=None,
+                 on_catalog=None):
         super().__init__(daemon=True)
         self.reader, self.appsrc = reader, appsrc
         self.on_meta = on_meta
         self.on_cue = on_cue
+        self.on_catalog = on_catalog
+        self._catalogs = None
+        if on_catalog is not None:
+            from .catalogbuffer import CatalogReader
+            self._catalogs = CatalogReader()
         self._before = before
         self._cues = None
         if on_cue is not None:
@@ -400,6 +442,14 @@ class Feeder(threading.Thread):
             self._cues = None
             debuglog.write("Player", f"subtitles from the buffer: {e}")
 
+    def _find_catalogs(self, data):
+        try:
+            for _pos, crc, tracks in self._catalogs.feed(data):
+                self.on_catalog(crc, tracks)
+        except Exception as e:  # noqa: BLE001 - the catalog must never cost the picture
+            self._catalogs = None
+            debuglog.write("Player", f"track catalog from the buffer: {e}")
+
     def run(self):
         if self._before is not None and self._cues is not None:
             try:
@@ -420,6 +470,8 @@ class Feeder(threading.Thread):
                     self.on_meta(start + pos, fields)
             if self._cues is not None:
                 self._find_cues(data)
+            if self._catalogs is not None:
+                self._find_catalogs(data)
             if self.appsrc.emit("push-buffer", Gst.Buffer.new_wrapped(data)) != Gst.FlowReturn.OK:
                 break
         self.reader.close()
@@ -465,60 +517,15 @@ VIDEO_OUTPUT_ENV = "LINDVB_VIDEO_OUTPUT"
 _gl_output_failed = False       # the GPU video output failed in this session
 
 
-# How long the UI waits for a pipeline to stop before leaving it behind.
-STOP_TIMEOUT = 2.0
-_stuck_pipelines = []           # pipelines that did not stop in time (kept alive)
+# stopping pipelines without hanging the UI: lindvb.pipestop (the names stay
+# here for the callers and tests that use them)
+from .pipestop import STOP_TIMEOUT, stuck as _stuck_pipelines  # noqa: E402,F401
+from . import pipestop  # noqa: E402
 
 
 def stop_pipeline(pipeline, timeout=None, what="pipeline"):
-    """Set *pipeline* to NULL without hanging the caller (the UI).
-
-    The state change runs on a thread of its own; when it has not finished
-    after *timeout* seconds the pipeline is left behind (kept referenced, so
-    it is never finalized while stuck) and False is returned. GStreamer 1.24's
-    old hlsdemux (classic playbin) can deadlock inside itself when a segment
-    download fails (souphttpsrc posting the 403 while the URI downloader stops
-    it): setting such a pipeline to NULL never returns, and switching the
-    channel froze LinDVB for good (hang.log of 15.12.2026).
-
-    On success the caller holds the last reference again, so the pipeline is
-    finalized on the main thread as before."""
-    if timeout is None:
-        timeout = STOP_TIMEOUT
-    box = [pipeline]                # the worker reaches it only through here
-    lock = threading.Lock()
-    state = {"done": False, "abandoned": False}
-    finished = threading.Event()
-
-    def work():
-        box[0].set_state(Gst.State.NULL)
-        with lock:
-            state["done"] = True
-            if state["abandoned"]:  # given up on: let go of it on the main thread
-                GLib.idle_add(_forget_stuck, box[0])
-        finished.set()
-
-    threading.Thread(target=work, name="lindvb-stop", daemon=True).start()
-    finished.wait(timeout)
-    with lock:
-        if state["done"]:
-            box.clear()
-            return True
-        state["abandoned"] = True
-    _stuck_pipelines.append(pipeline)
-    print(f"LinDVB: the {what} did not stop within {timeout:.0f} s "
-          f"(GStreamer hangs); leaving it behind")
-    debuglog.write("Player", f"the {what} did not stop within {timeout:.0f} s "
-                             f"(GStreamer hangs); left behind, "
-                             f"{len(_stuck_pipelines)} stuck so far")
-    return False
-
-
-def _forget_stuck(pipeline):
-    if pipeline in _stuck_pipelines:
-        _stuck_pipelines.remove(pipeline)
-        debuglog.write("Player", "a pipeline left behind has stopped after all")
-    return False
+    """lindvb.pipestop.stop_pipeline with this module's STOP_TIMEOUT."""
+    return pipestop.stop_pipeline(pipeline, STOP_TIMEOUT if timeout is None else timeout, what)
 
 
 def gtk4_sink_wanted(settings):
@@ -729,7 +736,17 @@ class Player(GObject.Object):
         self.stream_quality = "auto"
         self._cc_pmt = {}               # caption services the PMT names {service: language}
         self._ad_pids = set()           # audio description PIDs the PMT names
+        self._catalog_key = None        # what the track catalog was built from
+        self._catalog = []
+        self._admix = None              # lindvb.admix.AdMix: a narration mixed in
+        self._admix_track = None        # the catalog id of that narration
+        self._admix_choice = None       # the narration chosen (kept over jumps)
+        self._duck = None               # the volume that turns the main sound down
+        self._duck_probe = 0
         self._pmt_raw = b""             # the PMT section of what plays (track catalog)
+        # the track catalog the buffer or recording holds (lindvb.catalogbuffer):
+        # (CRC of the PMT it was built with, [Track]), or None
+        self._buf_catalog = None
         self._catalog_logged = None     # what the debug log last said about the catalog
         self._catalog_timer = 0
         # Internet streams with the audio in separate HLS renditions run on
@@ -790,8 +807,11 @@ class Player(GObject.Object):
         self._meta_timer = 0
         self._bcues = None              # the subtitle cues in the buffer (vttdraw.BufferCues)
         self._arib_tracks = []          # ARIB captions: [(PID, language number, code)]
-        self._arib_draw = None          # and what draws them: (key, CaptionDrawer)
-        self._arib_early = []           # captions that wait for the video clock
+        self._arib = None               # and their renderer (subrender.AribRenderer)
+        self._arib_demux = None         # the tsdemux it reads in front of, when shown
+        self._arib_probe_id = 0
+        self._arib_clock = None
+        self._arib_own_clock = None
 
     # -- pipeline -----------------------------------------------------------
 
@@ -944,11 +964,16 @@ class Player(GObject.Object):
         for effect in self._plugin_effects("audio"):
             effects += [effect, Gst.ElementFactory.make("audioconvert")]
         if self.eq is None and self.spectrum is None:
-            if not effects:
+            if not effects and not self.settings.get("ad_receiver_mix"):
+                self._duck = None
                 return None
             tee = None                   # nothing to measure: no loudness branch
-        chain = [e for e in (Gst.ElementFactory.make("audioconvert"), *effects, tee, self.eq,
-                             self.spectrum) if e is not None]
+        # the main sound turned down under a narration mixed in (lindvb.admix):
+        # only with the setting on; its probe only while a narration plays
+        self._duck = Gst.ElementFactory.make("volume", "ad-duck") \
+            if self.settings.get("ad_receiver_mix") else None
+        chain = [e for e in (Gst.ElementFactory.make("audioconvert"), self._duck, *effects, tee,
+                             self.eq, self.spectrum) if e is not None]
         bin_ = Gst.Bin.new("afilter")
         for e in chain:
             bin_.add(e)
@@ -1247,6 +1272,7 @@ class Player(GObject.Object):
         if self.feeder:
             self.feeder.stop()
             self.feeder = None
+        self._stop_admix()
         self._stop_meta()
         if self.playbin:
             pb, self.playbin = self.playbin, None
@@ -1288,8 +1314,10 @@ class Player(GObject.Object):
                 token = self._token
                 on_meta = lambda off, fields: self._queue_meta(off, fields, token)
             on_cue, before = self._buffer_cue_feed()
+            token = self._token
             self.feeder = Feeder(SegmentReader(self.capture.store, self._start_offset), src,
-                                 on_meta, on_cue, before)
+                                 on_meta, on_cue, before,
+                                 lambda crc, tracks: self._buffer_catalog_came(crc, tracks, token))
             self.feeder.start()
         elif name == "udpsrc" and self._ssm_source:
             if src.find_property("multicast-source"):
@@ -1334,26 +1362,19 @@ class Player(GObject.Object):
             return
         if self._ttx_dec is not None or pad.is_linked():
             return
-        if Gst.ElementFactory.find("teletextdec") is None:
-            return
         parent = demux.get_parent()
         q = Gst.ElementFactory.make("queue")
         q.set_property("max-size-buffers", 0)
         q.set_property("max-size-time", 0)
         q.set_property("max-size-bytes", 0)
-        dec = Gst.ElementFactory.make("teletextdec")
-        dec.set_property("page", self.ttx_page or DEFAULT_SUBTITLE_PAGES[0])
-        dec.set_property("subtitles-mode", True)
-        dec.set_property("subtitles-template", "%s\n")
-        cf = Gst.ElementFactory.make("capsfilter")
-        cf.set_property("caps", Gst.Caps.from_string("text/x-raw,format=utf-8"))
+        # LinDVB's own decoder: teletextdec loses about half of the subtitles
+        dec = subrender.TeletextSubtitles(self.ttx_page or DEFAULT_SUBTITLE_PAGES[0])
         sink = Gst.ElementFactory.make("appsink")
         sink.set_property("sync", True)
         sink.set_property("async", False)
         sink.set_property("emit-signals", True)
-        sink.set_property("max-buffers", 4)
-        sink.connect("new-sample", self._on_ttx_sample)
-        chain = (q, dec, cf, sink)
+        sink.connect("new-sample", self._on_ttx_sample, dec)
+        chain = (q, sink)
         for e in chain:
             parent.add(e)
         for a, b in zip(chain, chain[1:]):
@@ -1381,6 +1402,7 @@ class Player(GObject.Object):
         self._ad_pids = set()
         self._pmt_raw = b""
         self._catalog_logged = None
+        self._buf_catalog = None
         self.own_titles = False
         if self.metadata:
             self.metadata = {}
@@ -1589,16 +1611,16 @@ class Player(GObject.Object):
         if new:
             self._update_metadata(new, self._token)
 
-    def _on_ttx_sample(self, sink):
+    def _on_ttx_sample(self, sink, dec):
         sample = sink.emit("pull-sample")
         if sample is None:
             return Gst.FlowReturn.OK
         buf = sample.get_buffer()
         ok, info = buf.map(Gst.MapFlags.READ)
         if ok:
-            text = subrender.teletext_text(info.data)
+            text = dec.feed(bytes(info.data))
             buf.unmap(info)
-            if self.ttx_page and text != self._ttx_last:
+            if self.ttx_page and text is not None and text != self._ttx_last:
                 self._ttx_last = text
                 GLib.idle_add(self._show_subtitle, text)
         return Gst.FlowReturn.OK
@@ -1999,133 +2021,145 @@ class Player(GObject.Object):
             if clock is not None else "-"
         debuglog.write("Player", f"the picture {what} (running time {now}): {flow.summary()}")
 
-    # -- the ARIB captions of ISDB (lindvb.aribcap) ------------------------------------
-
-    def _arib_wanted(self):
-        """What plays is an ISDB service, or a TS that names ARIB captions."""
-        if not aribcap.available():
-            return False
-        try:
-            if self.capture is not None:
-                channel = getattr(self.capture, "channel", None)
-                if delivery.info(getattr(channel, "delsys", "")).descriptors == "arib":
-                    return True
-                reader = SegmentReader(self.capture.store, self._start_offset)
-                try:
-                    data = reader.read(aribcap.SNIFF - aribcap.SNIFF % TS_PACKET)
-                finally:
-                    reader.close()
-                return bool(data) and aribcap.in_stream(data, self.sid)
-            path = Gst.uri_get_location(self.uri) if (self.uri or "").startswith("file://") else ""
-            if not path or not path.lower().endswith((".ts", ".m2ts", ".mts", ".trp")):
-                return False
-            with open(path, "rb") as f:
-                return aribcap.in_stream(f.read(aribcap.SNIFF))
-        except Exception as e:  # noqa: BLE001 - looking must never cost the playback
-            debuglog.write("Player", f"ARIB captions: {e}")
-            return False
+    # -- the ARIB captions of ISDB (lindvb.aribcap, subrender.AribRenderer) ------------
 
     def _arib_hook(self, pb):
-        """ISDB: the captions are read in front of tsdemux, which hands them
-        on to nobody, and a video clock ties their PTS to the picture."""
-        self._arib_tracks, self._arib_early = [], []
-        if not self._arib_wanted():
+        """ISDB: the captions are a stream tsdemux hands on to nobody. The
+        tracks come from the PMT (``_arib_pmt``); only while one is shown
+        does the renderer read the stream in front of tsdemux, with a video
+        clock that ties their PTS to the picture (concept section 10: only
+        what is active costs)."""
+        self._arib_tracks, self._arib_demux, self._arib_probe_id = [], None, 0
+        self._arib_clock = None
+        if not aribcap.available():
+            self._arib = None
             return
-        pb.connect("deep-element-added", self._on_arib_element, self._token)
-        if self._sub_choice and self._sub_choice[0] == "arib":
-            self._arib_follow(*self._sub_choice)
+        token = self._token
+        self._arib = subrender.AribRenderer(
+            self.sid, self._cue_position, self._arib_clock_offset,
+            lambda text: self.emit("caption-text", text),
+            lambda fn, *a: GLib.idle_add(lambda: token == self._token and fn(*a) and False),
+            self._on_arib_tracks)
+        pb.connect("deep-element-added", self._on_arib_element, token)
 
     def _on_arib_element(self, _bin, _sub, element, token):
+        """Note the tsdemux of the programme (not one inside an adaptive
+        demuxer); nothing is attached to it until captions are shown."""
         try:
             f = element.get_factory()
-            if f is None or f.get_name() != "tsdemux":
+            if f is None or f.get_name() != "tsdemux" or _inside_demuxer(element):
                 return
-            if not self._ts_clocks:          # debug mode or the buffer's cues have one
-                self._on_ts_element(None, None, element, self._ts_clocks,
-                                    _inside_demuxer(element))
-            feed = aribcap.AribFeed(
-                self.sid,
-                lambda tracks: GLib.idle_add(self._on_arib_tracks, token, tracks),
-                lambda *caption: GLib.idle_add(self._on_arib_caption, token, *caption))
-            element.get_static_pad("sink").add_probe(
-                Gst.PadProbeType.BUFFER | Gst.PadProbeType.EVENT_DOWNSTREAM,
-                self._arib_probe, feed, token)
+            GLib.idle_add(self._arib_demux_found, token, element)
         except Exception as e:  # noqa: BLE001 - captions must never cost the playback
             debuglog.write("Player", f"ARIB captions: {e}")
 
-    def _arib_probe(self, _pad, info, feed, token):
+    def _arib_demux_found(self, token, element):
+        if token == self._token and self._arib is not None:
+            self._arib_demux = element
+            if self._sub_choice and self._sub_choice[0] == "arib":
+                self._arib_follow(*self._sub_choice)
+        return False
+
+    def _arib_pmt(self, raw, pmt):
+        """Main loop: the PMT of what plays names the caption streams."""
+        if self._arib is None:
+            return False
+        self._arib.pmt(raw)
+        pids = [pid for pid, _profile in aribcap.caption_streams(pmt)]
+        if set(pids) == {t[0] for t in self._arib_tracks}:
+            return False                 # the same streams: keep the languages they told
+        from . import channelcontext
+        lang = channelcontext.arib_language(getattr(self.capture, "channel", None), self.settings)
+        self._on_arib_tracks([(pid, 1, lang) for pid in pids])
+        return True
+
+    def _arib_clock_offset(self):
+        clock = self._arib_clock
+        return None if clock is None else clock.offset
+
+    def _arib_attach(self):
+        """Read the stream in front of tsdemux while captions are shown."""
+        demux = self._arib_demux
+        if demux is None or self._arib_probe_id:
+            return
+        clock = next((c for c in self._ts_clocks if c.offset is not None), None)
+        if clock is None:
+            clock = tsclock.TsClock()
+            clock.watch(demux)
+            self._arib_own_clock = clock
+        self._arib_clock = clock
+        self._arib_probe_id = demux.get_static_pad("sink").add_probe(
+            Gst.PadProbeType.BUFFER | Gst.PadProbeType.EVENT_DOWNSTREAM, self._arib_probe)
+
+    def _arib_detach(self):
+        demux, probe = self._arib_demux, self._arib_probe_id
+        self._arib_probe_id = 0
+        if demux is not None and probe:
+            demux.get_static_pad("sink").remove_probe(probe)
+        own, self._arib_own_clock = getattr(self, "_arib_own_clock", None), None
+        if own is not None:
+            own.unwatch()
+        self._arib_clock = None
+
+    def _arib_probe(self, _pad, info):
+        arib = self._arib
         try:
-            if info.type & Gst.PadProbeType.BUFFER:
+            if arib is None:
+                pass
+            elif info.type & Gst.PadProbeType.BUFFER:
                 buf = info.get_buffer()
                 ok, m = buf.map(Gst.MapFlags.READ)
                 if ok:
                     data = bytes(m.data)
                     buf.unmap(m)
-                    feed.feed(data)
+                    arib.feed(data)
             elif info.get_event().type == Gst.EventType.FLUSH_STOP:
-                feed.flush()
-                GLib.idle_add(self._arib_seeked, token)
+                arib.flush()
         except Exception as e:  # noqa: BLE001
             debuglog.write("Player", f"ARIB captions: {e}")
         return Gst.PadProbeReturn.OK
 
-    def _arib_seeked(self, token):
-        """Main loop: the captions from before a seek go."""
-        if token == self._token and self._arib_draw is not None:
-            self._arib_early = []
-            self._arib_draw[1].stop()
-            self._arib_draw[1].start()
-        return False
-
-    def _on_arib_tracks(self, token, tracks):
-        if token == self._token:
-            self._arib_tracks = tracks
-            add = getattr(self.capture, "add_pid", None)
-            for pid in {t[0] for t in tracks} if add is not None else ():
-                add(pid)                     # a channel list without the captions' PID
-            self.emit("tracks")
-        return False
-
-    def _on_arib_caption(self, token, pid, number, text, pts, seconds):
-        """Main loop: a caption, a little before its picture shows."""
-        if token == self._token and self._arib_draw is not None and \
-                self._arib_draw[0] == (pid, number):
-            self._arib_early.append((text, pts, seconds))
-            del self._arib_early[:-50]
-            self._arib_flush()
-        return False
-
-    def _arib_flush(self):
-        clock = self._video_clock()
-        if clock is None or clock.offset is None or self._arib_draw is None:
+    def _on_arib_tracks(self, tracks):
+        """The caption tracks: from the PMT, then with the languages the
+        captions announce."""
+        if tracks == self._arib_tracks:
             return
-        drawer = self._arib_draw[1]
-        early, self._arib_early = self._arib_early, []
-        for text, pts, seconds in early:
-            t = None if pts is None else \
-                aribcap.stream_time(pts, clock.offset, self._cue_position())
-            drawer.add(text, t)
-            if text and seconds and t is not None:
-                drawer.add("", t + round(seconds * Gst.SECOND))
+        self._arib_tracks = list(tracks)
+        add = getattr(self.capture, "add_pid", None)
+        for pid in {t[0] for t in tracks} if add is not None else ():
+            add(pid)                     # a channel list without the captions' PID
+        self.emit("tracks")
 
     def _arib_follow(self, kind, key):
-        """The subtitle choice changed: draw the ARIB captions *key* (PID,
+        """The subtitle choice changed: show the ARIB captions *key* (PID,
         language number) when *kind* is "arib", else none."""
-        draw, self._arib_draw = self._arib_draw, None
-        self._arib_early = []
-        if draw is not None:
-            draw[1].stop()
-            if debuglog.enabled():
-                debuglog.write("Player", f"ARIB captions: {draw[1].summary()}")
+        arib = getattr(self, "_arib", None)
+        if arib is None:
+            return
         if kind == "arib":
-            drawer = subrender.CaptionDrawer(self._cue_position,
-                                             lambda text: self.emit("caption-text", text))
-            self._arib_draw = (key, drawer)
-            drawer.start()
+            arib.show(trackcatalog.Track(trackcatalog.SUBTITLE, subrender.ARIB,
+                                         origin=subrender.arib_origin(*key)))
+            self._arib_attach()
+            return
+        if not arib.state().on:
+            return
+        self._arib_detach()
+        drawer = arib.off()
+        if drawer is not None and debuglog.enabled():
+            debuglog.write("Player", f"ARIB captions: {arib.summary(drawer)}")
+
+    def _arib_shown(self):
+        """(PID, language number) of the captions shown, or None."""
+        arib = getattr(self, "_arib", None)
+        if arib is None or not arib.state().on:
+            return None
+        return subrender.arib_key(arib.state().track)
 
     def _end_arib(self):
         self._arib_follow(None, None)
+        self._arib_detach()
         self._arib_tracks = []
+        self._arib_demux = None
 
     def _arib_label(self, code):
         name = language_name(code)
@@ -2373,6 +2407,7 @@ class Player(GObject.Object):
         if bytes(raw) != self._pmt_raw:
             self._pmt_raw = bytes(raw)
             self._shadow_catalog_later()
+            self._arib_pmt(bytes(raw), pmt)
         cc = captions.caption_services_from_descriptors(pmt.program_info)
         for _st, _pid, _ca, info in pmt.streams:
             cc.update(captions.caption_services_from_descriptors(info))
@@ -2448,6 +2483,15 @@ class Player(GObject.Object):
         self._pending_seek = None
         self._token += 1
         self._fallback_done = False
+        if uri.startswith("file://") and uri.lower().endswith((".ts", ".m2ts", ".mts")):
+            # a TS recording of an HLS channel holds its track catalog
+            try:
+                path = GLib.filename_from_uri(uri)[0]
+            except (GLib.Error, TypeError):
+                path = None
+            if path:
+                threading.Thread(target=self._read_file_catalog,
+                                 args=(path, self._token), daemon=True).start()
         if _is_hls_url(uri) and (uri not in self._hls_alt_audio or
                                  self._hls_quality.get(uri) != self.stream_quality):
             # look at the master playlist first (in the background): its
@@ -2776,6 +2820,13 @@ class Player(GObject.Object):
             self._delay += time.time() - self._paused_at
             self._paused_at = None
         self.playbin.set_state(Gst.State.PAUSED if self.paused else Gst.State.PLAYING)
+        if self._admix is not None:
+            if self.paused:
+                self._admix.pause()
+            else:
+                # the main pipeline gets its new base time when it plays again
+                GLib.timeout_add(50, lambda: (self._admix is not None
+                                              and self._admix.resume(), False)[1])
         self.emit("state", "paused" if self.paused else "playing")
 
     def timeshift_delay(self):
@@ -2876,6 +2927,7 @@ class Player(GObject.Object):
             def fire():
                 self._tracks_pending = False
                 self._apply_audio_preference()
+                self._restore_admix()
                 self.emit("tracks")
                 self._shadow_catalog_later()
                 return False
@@ -2899,9 +2951,7 @@ class Player(GObject.Object):
         if token != self._token or not self.playbin or not debuglog.enabled():
             return False
         try:
-            catalog = trackcatalog.catalog_for(self._pmt_raw, self._media(), rendition_for_pid,
-                                               buffered=True if self.capture else None,
-                                               held_subtitles=self.buffer_subtitles())
+            catalog = self.track_catalog()
             tracks, _cur = self.audio_track_info()
             kinds = [kind for kind, _key, _label in self._subtitle_entries()]
             diff = trackcatalog.compare(catalog, tracks, kinds, is_audio_description)
@@ -3081,7 +3131,7 @@ class Player(GObject.Object):
         """([AudioTrack], index of the current one or -1)."""
         if not self.playbin:
             return [], -1
-        tracks, cur = [], -1
+        tracks, cur, pids = [], -1, []
         if self._pb3:
             for i, st in enumerate(self._streams(Gst.StreamType.AUDIO)):
                 t = self._track_from(st.get_tags(), st.get_caps(), Gst.TAG_AUDIO_CODEC)
@@ -3097,6 +3147,7 @@ class Player(GObject.Object):
                 t.description = _describes_video(m) or \
                     _pid_of(st.get_stream_id()) in self._ad_pids
                 tracks.append(t)
+                pids.append(_pid_of(st.get_stream_id()))
                 if st.get_stream_id() in self._selected:
                     cur = i
         else:
@@ -3116,10 +3167,165 @@ class Player(GObject.Object):
                 if pad is not None and _pid_of(pad.get_stream_id()) in self._ad_pids:
                     t.description = True
                 tracks.append(t)
+                pids.append(_pid_of(pad.get_stream_id()) if pad is not None else -1)
             cur = self.playbin.get_property("current-audio") if tracks else -1
         if 0 <= cur < len(tracks) and not tracks[cur].channels:
             tracks[cur].channels = self._decoded_channels()
+        self._with_catalog(tracks, pids)
+        if self._admix is not None and self._admix_track is not None:
+            # the narration is mixed into the main sound: its entry is the one chosen
+            cur = next((i for i, t in enumerate(tracks)
+                        if t.track_id == self._admix_track), cur)
         return tracks, cur
+
+    # -- audio description mixed by the receiver (lindvb.admix) -----------------------
+
+    def _admix_wanted(self, track):
+        """*track* is a narration LinDVB mixes into the main sound: the setting
+        is on, a second reader can follow the buffer that plays and the main
+        sound is decoded."""
+        return bool(track.receiver_mix and self.settings.get("ad_receiver_mix")
+                    and getattr(self.capture, "store", None) is not None
+                    and not self.passthrough_formats
+                    and self._duck is not None)
+
+    def _start_admix(self, track):
+        """Play the narration *track* beside the main sound."""
+        self._stop_admix()
+        try:
+            pid = int(track.track_id.rsplit("0x", 1)[1], 16)
+            mix = admix.AdMix(self.playbin, self.sid, pid, lambda src: Feeder(
+                SegmentReader(self.capture.store, self._start_offset), src))
+            mix.start()
+        except Exception as e:  # noqa: BLE001 - the main sound plays on without it
+            debuglog.write("Player", f"audio description mix: {e}")
+            return False
+        self._admix, self._admix_track = mix, track.track_id
+        self._duck_probe = self._duck.get_static_pad("sink").add_probe(
+            Gst.PadProbeType.BUFFER, self._on_duck)
+        if self.paused:
+            mix.pause()
+        debuglog.write("Player", f"audio description mixed in: {track.track_id}")
+        return True
+
+    def _stop_admix(self):
+        mix, self._admix, self._admix_track = self._admix, None, None
+        probe, self._duck_probe = getattr(self, "_duck_probe", 0), 0
+        if probe and self._duck is not None:
+            self._duck.get_static_pad("sink").remove_probe(probe)
+            self._duck.set_property("volume", 1.0)
+        if mix is not None:
+            mix.stop()
+
+    def _on_duck(self, pad, info):
+        """Streaming thread: the main sound at the gain the narration asks for."""
+        mix = self._admix
+        try:
+            buf = info.get_buffer()
+            seg = pad.get_sticky_event(Gst.EventType.SEGMENT, 0)
+            if mix is not None and seg is not None and buf.pts != Gst.CLOCK_TIME_NONE:
+                t = seg.parse_segment().to_running_time(Gst.Format.TIME, buf.pts)
+                self._duck.set_property("volume", mix.gain_at(t))
+        except Exception:  # noqa: BLE001
+            pass
+        return Gst.PadProbeReturn.OK
+
+    def _restore_admix(self):
+        """After a jump in the buffer (a new pipeline): the narration chosen
+        before is mixed in again once its track is known."""
+        want = getattr(self, "_admix_choice", None)
+        if not want or self._admix is not None or not self.playbin:
+            return
+        tracks, _cur = self.audio_track_info()
+        i = next((k for k, t in enumerate(tracks) if t.track_id == want), None)
+        if i is not None and self._admix_wanted(tracks[i]):
+            self.select_audio(i)
+
+    def _buffer_catalog_came(self, crc, tracks, token):
+        """Feeder or file thread: a track catalog in the buffer or recording."""
+        if token != self._token:
+            return
+        new = (crc, tuple(tracks))
+        if new != self._buf_catalog:
+            self._buf_catalog = new
+            GLib.idle_add(self._buffer_catalog_changed, token)
+
+    def _buffer_catalog_changed(self, token):
+        if token == self._token:
+            self._shadow_catalog_later()
+        return False
+
+    def _catalog_from_buffer(self):
+        """The buffer's catalog while the PMT it was built with plays, else None."""
+        return _held_catalog(getattr(self, "_buf_catalog", None), self._pmt_raw)
+
+    def _read_file_catalog(self, path, token):
+        """Thread: the track catalog at the start of a TS recording."""
+        from .catalogbuffer import CatalogReader
+        reader = CatalogReader()
+        try:
+            with open(path, "rb") as f:
+                for _k in range(FILE_CATALOG_READ // (TS_PACKET * 4096)):
+                    data = f.read(TS_PACKET * 4096)
+                    if not data or token != self._token:
+                        return
+                    found = reader.feed(data)
+                    if found:
+                        self._buffer_catalog_came(found[0][1], found[0][2], token)
+                        return
+        except OSError:
+            pass
+
+    def track_catalog(self):
+        """The track catalog of what plays (lindvb.trackcatalog): [Track],
+        built again only when the PMT, the renditions or the subtitles in
+        the buffer change; [] when it cannot be built.
+
+        Where the buffer or the recording holds the catalog (an HLS stream
+        with renditions, lindvb.catalogbuffer) and the PMT it was built with
+        plays, that catalog is the one: it knows which rendition is on
+        which PID, and a recording played later still names its tracks."""
+        held_catalog = _held_catalog(getattr(self, "_buf_catalog", None), self._pmt_raw)
+        if held_catalog is not None:
+            return held_catalog
+        if not (self._pmt_raw or self._media()):
+            return []
+        media = self._media()
+        held = tuple(self.buffer_subtitles())
+        # _media() gives a new list each time: the renditions themselves are the key
+        key = (self._pmt_raw, tuple(id(m) for m in media), held, bool(self.capture))
+        if self._catalog_key != key:
+            self._catalog_key = key
+            try:
+                self._catalog = trackcatalog.catalog_for(
+                    self._pmt_raw, media, rendition_for_pid,
+                    buffered=True if self.capture else None, held_subtitles=held)
+            except (ValueError, IndexError):
+                self._catalog = []
+        return self._catalog
+
+    def _catalog_by(self, kind):
+        """The tracks of *kind* in the catalog, by origin ("pid:0x1F5")."""
+        return {t.origin: t for t in self.track_catalog() if t.kind == kind}
+
+    def _with_catalog(self, tracks, pids):
+        """Stage D: the sound menu takes what the track catalog knows of a
+        track (its id, the audio description role, a narration to mix in)
+        rather than working it out again; tracks the catalog does not know
+        keep what the stream says."""
+        by = self._catalog_by(trackcatalog.AUDIO)
+        if not by:
+            return
+        for t, pid in zip(tracks, pids):
+            cat = by.get(f"pid:0x{pid:X}") if pid is not None and pid >= 0 else None
+            if cat is None:
+                continue
+            t.track_id = cat.id
+            if cat.name:
+                t.title = cat.name
+            t.description = cat.described or t.description
+            t.receiver_mix = cat.receiver_mix
+            t.roles = cat.roles
 
     def _text_streams(self):
         """[(key, label)] of the text and DVB subtitle streams: the key is the
@@ -3192,7 +3398,13 @@ class Player(GObject.Object):
     def _subtitle_entries(self):
         """[(kind, key, label)]: text/DVB subtitle streams, teletext subtitle
         pages, the closed caption services of the video and the subtitle
-        renditions in the buffer of an internet channel."""
+        renditions in the buffer of an internet channel.
+
+        Stage D: an entry the track catalog knows is named by the catalog
+        (language, roles such as hard of hearing, format, teletext page);
+        the others keep the name the stream gives. Only the names come from
+        the catalog: the entries, their order and what choosing one does
+        stay as they are."""
         out = [("text", k, lab) for k, lab in self._text_streams()]
         if self._bcues is not None:
             out += [("cue", name, name) for name in self._bcues.pids]
@@ -3202,7 +3414,42 @@ class Player(GObject.Object):
         if self.cc is not None and self.cc.present:
             out += [("cc", svc, self.caption_label(svc)) for svc in self.cc.services]
             out += [("cc", -ch, self.caption_label(-ch)) for ch in self.cc.channels]
-        return out
+        by = self._catalog_by(trackcatalog.SUBTITLE)
+        if not by:
+            return out
+        return [(kind, key, self._catalog_label(by, kind, key) or lab) for kind, key, lab in out]
+
+    def _catalog_label(self, by, kind, key):
+        """The catalog's name of subtitle entry (*kind*, *key*), or "" when the
+        catalog does not know it."""
+        origin = None
+        if kind == "ttx":
+            origin = f"ttx:{key}"
+        elif kind == "cue":
+            origin = f"rendition:{key}"
+        elif kind == "text":
+            origin = self._text_origin(key)
+        track = by.get(origin) if origin else None
+        if track is None:
+            return ""
+        return trackcatalog.label(track, language_name, _)
+
+    def _text_origin(self, key):
+        """Where text stream *key* (a stream id with playbin3, else an index)
+        comes from, as the catalog writes it: "rendition:Deutsch" for an HLS
+        rendition, "pid:0x1F6" for DVB subtitles, None when not known."""
+        if self._pb3:
+            name = self._stream_name(key, "text")
+            if name:
+                return f"rendition:{name}"
+            pid = _pid_of(key)
+        else:
+            if getattr(self, "_sub_file_label", "") and \
+                    key == self.playbin.get_property("n-text") - 1:
+                return None             # the subtitle file beside a recording
+            pad = self.playbin.emit("get-text-pad", key)
+            pid = _pid_of(pad.get_stream_id()) if pad is not None else -1
+        return f"pid:0x{pid:X}" if pid is not None and pid >= 0 else None
 
     def audio_tracks(self):
         """Readable labels ('German, Stereo', ...) and the index of the current track."""
@@ -3218,9 +3465,9 @@ class Player(GObject.Object):
         if self._bcues is not None and self._bcues.name:
             cur = next((i for i, e in enumerate(entries) if e[:2] == ("cue", self._bcues.name)),
                        -1)
-        elif self._arib_draw is not None:
+        elif self._arib_shown() is not None:
             cur = next((i for i, e in enumerate(entries)
-                        if e[:2] == ("arib", self._arib_draw[0])), -1)
+                        if e[:2] == ("arib", self._arib_shown())), -1)
         elif self.ttx_page:
             cur = next((i for i, e in enumerate(entries) if e[:2] == ("ttx", self.ttx_page)), -1)
         elif self.cc is not None and self.cc.service:
@@ -3243,6 +3490,19 @@ class Player(GObject.Object):
     def select_audio(self, i):
         if not self.playbin:
             return
+        # a track chosen ends the automatic choice (Preferences › Playback):
+        # its late codec tags must not switch away from it, nor stop a
+        # narration mixed in
+        self._audio_pref_done = True
+        tracks, _cur = self.audio_track_info()
+        if 0 <= i < len(tracks) and self._admix_wanted(tracks[i]):
+            main = admix.main_for(tracks, i)
+            if main is not None and self._start_admix(tracks[i]):
+                self._admix_choice = tracks[i].track_id
+                i = main
+        else:
+            self._admix_choice = None
+            self._stop_admix()
         if self._pb3:
             streams = self._streams(Gst.StreamType.AUDIO)
             if 0 <= i < len(streams):
@@ -3292,7 +3552,7 @@ class Player(GObject.Object):
         if kind == "ttx":
             self.ttx_page = key
             if self._ttx_dec is not None:
-                self._ttx_dec.set_property("page", key)
+                self._ttx_dec.page = key
         elif kind == "cc":
             self.cc.show(key)
         elif kind == "text":

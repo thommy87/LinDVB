@@ -399,3 +399,49 @@ def test_played_directly_with_a_quality(tmp_path, player, engine, quality, varia
     finally:
         player.stop()
         srv.close()
+
+
+def _pmt_section(data):
+    """The last PMT section in a TS (whole section, for the catalog's CRC)."""
+    from lindvb.catalogbuffer import PmtWatch
+    w = PmtWatch()
+    w.feed(data[:len(data) - len(data) % 188])
+    return w.section
+
+
+def test_buffer_holds_the_track_catalog(ard, monkeypatch):
+    """Stage D: the reader writes the track catalog into the buffer, and it
+    is the catalog the player builds from the same PMT and playlist."""
+    from lindvb import catalogbuffer, trackcatalog
+    # the stream is read faster than it plays: repeat with every output
+    monkeypatch.setattr(catalogbuffer, "CATALOG_REPEAT", 0.0)
+    url, _folder = ard
+    _r, data, errors = _read_all(ipstream.GstReader, url,
+                                 retry=ipstream.Retry(delays=(5,), give_up=30))
+    assert not errors
+    pmt = _pmt_section(data)
+    crc, tracks = catalogbuffer.find_catalog(data)
+    assert crc == catalogbuffer.pmt_crc(pmt)
+    live = trackcatalog.catalog_for(pmt, parse_hls(MASTER)["media"], ipstream.rendition_for_pid,
+                                    buffered=True)
+    assert tracks == live
+    names = {t.name for t in tracks if t.kind == trackcatalog.AUDIO and t.in_buffer}
+    assert names == {"Deutsch", "Klare Sprache"}
+    # and it comes again and again, for a jump back in the buffer
+    assert len(catalogbuffer.CatalogReader().feed(data)) >= 2
+
+
+def test_recording_names_its_renditions_without_the_playlist(ard, tmp_path, player):
+    """A TS recording of the buffer played later: the player has no
+    playlist, the catalog in the file names 'Klare Sprache'."""
+    url, _folder = ard
+    _r, data, errors = _read_all(ipstream.GstReader, url,
+                                 retry=ipstream.Retry(delays=(5,), give_up=30))
+    out = tmp_path / "recording.ts"
+    out.write_bytes(data)
+    player.play_uri(str(out))
+    _run(10, lambda: len(player.audio_tracks()[0]) == 2 and player.track_catalog() and
+         player._catalog_from_buffer() is not None)
+    labels, _cur = player.audio_tracks()
+    assert player._catalog_from_buffer() is not None
+    assert any(lab.startswith("Klare Sprache") for lab in labels), labels

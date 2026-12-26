@@ -482,6 +482,101 @@ class AitCollector:
 
 VIDEO_STREAM_TYPES = (0x01, 0x02, 0x10, 0x1B, 0x24, 0x42)
 
+# PictureProbe verdicts
+PICTURE_UNKNOWN = None
+PICTURE_MOVING = "moving"
+PICTURE_STILL = "still"          # a still picture: the programme comes from the internet
+PICTURE_NONE = "none"            # neither picture nor sound: only the application
+
+
+def _still_flag(stream_type, info):
+    """The PMT says the video is a still picture: MPEG-2 video_stream_descriptor
+    still_picture_flag, AVC_video_descriptor AVC_still_present."""
+    for tag, body in descriptors(info):
+        if tag == 0x02 and stream_type in (0x01, 0x02) and body and body[0] & 0x01:
+            return True
+        if tag == 0x28 and stream_type == 0x1B and len(body) >= 4 and body[3] & 0x80:
+            return True
+    return False
+
+
+class PictureProbe:
+    """Tells a service that shows a moving picture from one that only shows a
+    still picture (or nothing) while its HbbTV application plays the
+    programme from the internet ("hybrid" or IP channels such as freenet TV
+    connect: the broadcast carries a slide, the autostart application starts
+    the stream at once).
+
+    pmt(streams) takes the PMT's (stream_type, pid, ca, info) entries,
+    video(packet, at) the packets of the video PID with their monotonic time
+    in seconds. verdict() is None until it is sure. A still picture is either
+    flagged so in the PMT, or video that sends only a few pictures a second
+    (a slide repeated now and then) or carries almost no data (a slide
+    followed by empty pictures)."""
+
+    WINDOW = 3.0                 # seconds of video looked at
+    SILENT = 6.0                 # seconds after the PMT without any video packet
+    STILL_RATE = 100_000         # bit/s below which video is a slide
+    STILL_PICTURES = 5           # pictures a second below which video is a slide
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.video_pid = 0
+        self.has_audio = False
+        self.flagged = False
+        self.known = False           # a PMT was seen
+        self._pmt_at = 0.0
+        self._first = None           # time of the first video packet
+        self._bytes = 0
+        self._pictures = 0           # PES packets begun
+        self._done = None
+
+    def pmt(self, streams, at=None):
+        import time
+        from .recformat import AUDIO_DESCRIPTORS, AUDIO_STREAM_TYPES
+        self.reset()
+        self.known = True
+        self._pmt_at = time.monotonic() if at is None else at
+        for stream_type, pid, _ca, info in streams:
+            if stream_type in VIDEO_STREAM_TYPES and not self.video_pid:
+                self.video_pid = pid
+                self.flagged = _still_flag(stream_type, info)
+            elif stream_type in AUDIO_STREAM_TYPES or (
+                    stream_type == 0x06 and AUDIO_DESCRIPTORS & {t for t, _b in descriptors(info)}):
+                self.has_audio = True
+
+    def video(self, packet, at):
+        if self._done is not None:
+            return
+        if self._first is None:
+            self._first = at
+        self._bytes += 188
+        if packet[1] & 0x40:
+            self._pictures += 1                   # one PES per picture in DVB
+        span = at - self._first
+        if span >= self.WINDOW:
+            rate = self._bytes * 8 / span
+            still = rate < self.STILL_RATE or self._pictures / span < self.STILL_PICTURES
+            self._done = PICTURE_STILL if still else PICTURE_MOVING
+
+    def verdict(self, now=None):
+        """PICTURE_STILL, PICTURE_NONE, PICTURE_MOVING or None (not sure yet,
+        or a radio service). *now*: monotonic seconds."""
+        if not self.known:
+            return PICTURE_UNKNOWN
+        if self.flagged:
+            return PICTURE_STILL
+        if not self.video_pid:
+            return PICTURE_UNKNOWN if self.has_audio else PICTURE_NONE   # radio: not ours
+        if self._done is None and self._first is None:
+            import time
+            now = time.monotonic() if now is None else now
+            if now - self._pmt_at >= self.SILENT:
+                return PICTURE_NONE              # a video stream that never sends anything
+        return self._done
+
 
 class AitMonitor:
     """Watches a transport stream for the AIT of one service.
@@ -513,6 +608,7 @@ class AitMonitor:
         self.on_pts = None            # callable(pts in 90 kHz, monotonic ns): broadcast timeline
         self._pts_at = 0
         self._watched = {}            # pid -> (SectionReader, [fn]); replaced, never mutated
+        self.picture = PictureProbe()  # still picture or moving (IP channels)
 
     def _pes_pts(self, packet):
         """The PTS of a video PES that starts in *packet*, twice a second at most."""
@@ -560,8 +656,12 @@ class AitMonitor:
 
     def feed_packet(self, packet):
         pid = ((packet[1] & 0x1F) << 8) | packet[2]
-        if pid == self.video_pid and self.on_pts is not None and packet[1] & 0x40:
-            self._pes_pts(packet)
+        if pid == self.video_pid and pid:
+            if self.on_pts is not None and packet[1] & 0x40:
+                self._pes_pts(packet)
+            if self.picture._done is None:
+                import time
+                self.picture.video(packet, time.monotonic())
         watched = self._watched.get(pid)
         if watched is not None:
             reader, fns = watched
@@ -603,6 +703,7 @@ class AitMonitor:
                 pmt = parse_pmt(section)
                 self.components = components_from_pmt(pmt)
                 self.video_pid = next((p for t, p, _c, _i in pmt.streams if t in VIDEO_STREAM_TYPES), 0)
+                self.picture.pmt(pmt.streams)
                 if self.on_pmt:
                     self.on_pmt(self.components)
                 pids = set(pids)

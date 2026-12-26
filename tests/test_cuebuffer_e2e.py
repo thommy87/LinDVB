@@ -96,8 +96,12 @@ def _cues(shown):
 
 
 def _english(player):
+    """The English rendition's entry: "English", or as the track catalog
+    names it ("English · WebVTT") once the catalog knows the rendition (from
+    the master playlist, or from the buffer itself, lindvb.catalogbuffer)."""
     labels, _cur = player.subtitle_tracks()
-    return labels.index("English") if "English" in labels else None
+    return next((i for i, lab in enumerate(labels)
+                 if lab == "English" or lab.startswith("English · ")), None)
 
 
 LATE = 0.5      # s a cue may show after its time (the drawer's, as in the tests of #239)

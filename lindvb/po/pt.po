@@ -4316,6 +4316,10 @@ msgstr "o disco está quase cheio"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "O timeshift está desligado (Preferências › Reprodução)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} está encriptado e não é desencriptado: o timeshift está desligado"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Depuração"
@@ -6449,6 +6453,152 @@ msgstr "Descrição"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Indicativo"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nA ler os números de canal das redes…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "A rede transmite canais regionais. Que região vê?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Os canais que perderam o número para outro podem recebê-lo no editor de canais.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "A rede oferece várias listas de canais. Qual deve numerar os canais?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Número {n}: {winner}; movidos: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antena"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Os números dos multiplexes nacionais ou regionais, tal como um televisor os mostra."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Muitas redes de cabo enviam números próprios."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Os números de satélite pertencem normalmente ao pacote de um operador."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Número do canal"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Números dos canais"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "O número que a rede dá ao canal (0: nenhum). Se dois canais quiserem o mesmo número, introduza-o aqui no que o deve ter; o outro passa para um número livre a partir de 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Números da rede: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "não reproduzível"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Iniciar canais da internet"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Os canais que transmitem apenas uma imagem fixa, como o freenet TV connect, reproduzem logo o seu programa a partir da internet."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "O GStreamer está bloqueado ({n} fluxos não puderam ser parados). Reinicie o LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Misturar a audiodescrição"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Alguns canais (Reino Unido, Irlanda, países nórdicos, Austrália, Nova Zelândia) enviam apenas a voz do narrador. O LinDVB reprodu-la juntamente com o som principal e baixa este enquanto o narrador fala. Aplica-se a canais de satélite, cabo e antena a partir da próxima mudança de canal; não com o passthrough de áudio."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Automático guarda cerca de uma hora em cada tipo de receção: internet e DVB-T 4 GB, DVB-S e DVB-C 6 GB, um transponder inteiro 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Comunicar um problema…"
+
+msgid "Report a Problem"
+msgstr "Comunicar um problema"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Descreva o que correu mal. Nada é enviado até escolher «Enviar relatório», e apenas o que esta janela mostra."
+
+msgid "What happened"
+msgstr "O que aconteceu"
+
+msgid "What you expected (optional)"
+msgstr "O que esperava (opcional)"
+
+msgid "GitHub user name (optional)"
+msgstr "Nome de utilizador do GitHub (opcional)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Apenas para o mencionar se o relatório for publicado no GitHub."
+
+msgid "Include diagnostics"
+msgstr "Incluir diagnóstico"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "O modo de depuração está desligado, por isso só são incluídas as últimas mensagens desta sessão. Para um relatório mais completo, ligue-o, repita o que correu mal e comunique-o depois."
+
+msgid "Turn On Debug Mode"
+msgstr "Ligar modo de depuração"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "«Enviar relatório» envia os dados tal como mostrados; pode alterar ou apagar o que quiser. «Abrir no GitHub» guarda-os num ficheiro para anexar lá; nunca são colocados na ligação."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "O relatório vai em privado para a equipa do LinDVB por e-mail. Se for um problema real, poderemos publicá-lo no GitHub com a sua descrição e o diagnóstico para o acompanhar, por isso omita qualquer dado confidencial."
+
+msgid "Open on GitHub"
+msgstr "Abrir no GitHub"
+
+msgid "Send Report"
+msgstr "Enviar relatório"
+
+msgid "Your e-mail program has the report"
+msgstr "O seu programa de e-mail tem o relatório"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Envie a mensagem preparada para {address} para concluir. O LinDVB não envia nada sozinho."
+
+msgid "No e-mail program could be opened"
+msgstr "Não foi possível abrir um programa de e-mail"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "O relatório foi copiado. Cole-o numa mensagem para {address} com o assunto «{subject}»."
+
+msgid "Save the report to attach"
+msgstr "Guardar o relatório para anexar"
+
+msgid "The issue form opens in your browser"
+msgstr "O formulário do issue abre no navegador"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Anexe {name} ao issue (arraste-o para o campo Diagnostics) e depois submeta-o."
+
+msgid "Check the issue and submit it."
+msgstr "Verifique o issue e submeta-o."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

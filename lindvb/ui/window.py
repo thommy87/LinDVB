@@ -19,7 +19,7 @@ from ..channels import import_file, is_lindvb_json, parse_lindvb_json, short_tex
 from ..config import APP_NAME, CACHE_DIR, old_snap_folder
 from ..epg import Event, details_line, programme_details
 from ..media_info import (aspect_label, audio_badges, audio_summary, is_audio_description, is_hdr,
-                           source_label, system_label, video_class)
+                           osd_languages, source_label, system_label, video_class)
 from ..player import EQ_BANDS, Player
 from ..library import Positions, delete_info
 from ..recordings import find_recordings, sort_recordings
@@ -208,6 +208,12 @@ class MainWindow(Gtk.ApplicationWindow):
         self._build_actions()
         self._build_ui()
         self.player = Player(self.picture, self.settings)
+        # streams GStreamer could not stop (lindvb.pipestop): from the third
+        # one, ask for a restart instead of letting them pile up unnoticed
+        from .. import pipestop
+        pipestop.on_too_many.append(lambda n: GLib.idle_add(lambda: self.set_status(
+            _("GStreamer hangs ({n} streams could not be stopped). Please start "
+              "LinDVB again.").format(n=n)) and False))
         self.player.effects = self.app.plugins          # plugin audio and video effects
         self.player.connect("error", lambda _p, m: self._on_play_error(_("Playback error: {m}").format(m=m)))
         self.player.connect("vis-error", self._on_vis_error)
@@ -280,7 +286,8 @@ class MainWindow(Gtk.ApplicationWindow):
             "vol-down": lambda: self.change_volume(-0.05),
             "screenshot": self.on_screenshot, "osd": lambda: self.show_osd(),
             "picture": self.on_picture_settings, "equalizer": self.on_equalizer,
-            "about": self.on_about, "keep-timeshift": self.on_keep_timeshift,
+            "about": self.on_about, "report-problem": self.show_problem_report,
+            "keep-timeshift": self.on_keep_timeshift,
             "playlist-next": lambda: self.playlist_step(1),
             "playlist-prev": lambda: self.playlist_step(-1),
             "sleep-off": self.sleep_cancel, "sleep-programme": self.sleep_after_programme,
@@ -559,6 +566,7 @@ class MainWindow(Gtk.ApplicationWindow):
         end.append(_("Plugins…"), "win.plugins")
         for i, (_plugin, label, _cb) in enumerate(self.app.plugins.menu_actions):
             end.append(label, f"win.plugin-action({i})")
+        end.append(_("Report a Problem…"), "win.report-problem")
         end.append(_("About LinDVB"), "win.about")
         m.append_section(None, end)
         return m
@@ -743,8 +751,12 @@ class MainWindow(Gtk.ApplicationWindow):
         self.osd_num = Gtk.Label(css_classes=["lv-osd-num"], valign=Gtk.Align.CENTER)
         self.osd_title = Gtk.Label(xalign=0, css_classes=["title"], hexpand=True,
                                    ellipsize=Pango.EllipsizeMode.END)
+        # the lock of an encrypted channel, as in the channel list
+        self.osd_lock = Gtk.Image(icon_name="channel-secure-symbolic", pixel_size=18,
+                                  css_classes=["lv-osd-icon"], valign=Gtk.Align.CENTER,
+                                  tooltip_text=_("Encrypted"), visible=False)
         self.osd_clock = Gtk.Label(css_classes=["lv-osd-time"])
-        for w in (self.osd_num, self.osd_title, self.osd_clock):
+        for w in (self.osd_num, self.osd_title, self.osd_lock, self.osd_clock):
             top.append(w)
         self.osd_now = Gtk.Label(xalign=0, css_classes=["lv-osd-now"], ellipsize=Pango.EllipsizeMode.END)
         # progress of the programme on air and the minutes it has left
@@ -1097,13 +1109,9 @@ class MainWindow(Gtk.ApplicationWindow):
             if st.value and not chansort.in_group(c, st.sort, st.value):
                 return False
         if q:
-            if q.isdigit():
-                if fav:              # a favourites list is numbered 1, 2, 3 ...
-                    return str(self._fav_pos.get(id(c), "")).startswith(q)
-                return str(c.number).startswith(q)
-            if c.vchannel and q.replace("-", ".").replace(".", "").isdigit():
-                return c.vchannel.startswith(q.replace("-", "."))      # ATSC "7.1"
-            return q in c.name.lower()
+            # a favourites list is numbered 1, 2, 3 ...
+            number = self._fav_pos.get(id(c), "") if fav else c.number
+            return listfilter.search_matches(q, number, c.name, c.vchannel)
         return True
 
     def reload_channels(self):
@@ -1359,8 +1367,21 @@ class MainWindow(Gtk.ApplicationWindow):
             if self.rec_filtered.get_n_items():
                 self.play_recording(self.rec_filtered.get_item(0).data)
             return
-        if self.filtered.get_n_items():
-            self.zap(self.filtered.get_item(0).data)
+        n = self.filtered.get_n_items()
+        if not n:
+            return
+        q = self.search.get_text().strip()
+        if q.isdigit():
+            # digits also find names ("3sat"): Enter still tunes the channel
+            # with that number when it is in the list
+            fav = self._list_fav is not None
+            for i in range(n):
+                c = self.filtered.get_item(i).data
+                num = self._fav_pos.get(id(c), "") if fav else c.number
+                if str(num) == q:
+                    self.zap(c)
+                    return
+        self.zap(self.filtered.get_item(0).data)
 
     def _list_context(self, gesture, _n, x, y):
         pos = self.selection.get_selected()
@@ -2135,12 +2156,16 @@ class MainWindow(Gtk.ApplicationWindow):
             self.capture.connect("provider-epg", self.app.on_provider_epg)
             self.capture.connect("tsid", self.app.on_tsid)
             self.capture.connect("service-type", self._on_service_type)
+            self.capture.connect("nit", self.app.on_nit)
             self.capture.connect("ait-pid", self.app.on_ait_pid)
+            self.capture.connect("scrambled", self._on_scrambled)
             # HbbTV follows the AIT of the channel the tuner was tuned for; a
             # channel that only shares its transponder starts without signalling.
             # A channel that only shares the transponder (a recording tuned
             # it) gets a view of its own signalling on the same capture.
             cap = self.capture
+            if hasattr(cap, "watch_scrambling"):
+                cap.watch_scrambling(c)     # the channel that plays, not the one tuned
             own = cap if cap.channel.key == c.key else \
                 getattr(cap, "service_view", lambda _c: None)(c)
             self.hbbtv.channel_changed(c, own)
@@ -2158,6 +2183,25 @@ class MainWindow(Gtk.ApplicationWindow):
             debuglog.write("Channel", "context: " + ctx.describe())
         except (OSError, RuntimeError, AttributeError, TypeError, ValueError) as e:
             debuglog.write("Channel", f"context: not available ({e})")
+
+    def _timeshift_off_text(self):
+        """Why the live view cannot pause or jump back."""
+        if self.current and getattr(self.capture, "scrambled", False):
+            return _("{name} is encrypted and not descrambled: timeshift is off").format(
+                name=self.current.name)
+        return _("Timeshift is off (Preferences › Playback)")
+
+    def _on_scrambled(self, cap, scrambled):
+        """The tracks of the channel that plays stay scrambled (nothing
+        descrambles them): no timeshift over a buffer without a picture."""
+        if cap is not self.capture:
+            return
+        if scrambled:
+            if self.player.paused and self.player.capture is cap:
+                self.player.go_live()       # it could not be resumed any more
+            self.set_status(self._timeshift_off_text())
+        elif self.current:
+            self.set_status(self.current.name)
 
     def _on_capture_error(self, cap, msg):
         """An internet channel that never delivered into the timeshift buffer
@@ -2380,10 +2424,13 @@ class MainWindow(Gtk.ApplicationWindow):
             if 0 < num <= len(chans) and chans[num - 1].selectable:
                 self.zap(chans[num - 1])
             return
-        for c in self.app.db.channels:
-            if c.number == num and c.selectable:
-                self.zap(c)
-                return
+        # numbers count per source (antenna, cable, satellite): the same
+        # number on the source of the channel on now comes first
+        from ..channels import number_group
+        here = number_group(self.current) if self.current else None
+        hits = [c for c in self.app.db.channels if c.number == num and c.selectable]
+        if hits:
+            self.zap(next((c for c in hits if number_group(c) == here), hits[0]))
 
     def _osd_width(self):
         try:
@@ -2812,7 +2859,7 @@ class MainWindow(Gtk.ApplicationWindow):
     def on_keep_timeshift(self):
         """Save the whole timeshift buffer, then continue recording live."""
         if self.current and self.capture and not getattr(self.capture, "timeshift", True):
-            self.set_status(_("Timeshift is off (Preferences › Playback)"))
+            self.set_status(self._timeshift_off_text())
             return
         if self.current and self.capture:
             start, _end = self.capture.store.bounds()
@@ -2852,7 +2899,7 @@ class MainWindow(Gtk.ApplicationWindow):
             self.zap(self.stopped)          # Play after Stop: switch the channel back on
             return
         if not self.player.can_timeshift():
-            self.set_status(_("Timeshift is off (Preferences › Playback)"))
+            self.set_status(self._timeshift_off_text())
             return
         self.player.toggle_pause()
 
@@ -2938,8 +2985,9 @@ class MainWindow(Gtk.ApplicationWindow):
     def _radio_streams_used(c):
         """A radio station whose streams RadioDNS lists (not HLS/DASH, which
         offer their bitrates inside the stream)."""
-        return bool(c is not None and c.radio and c.spi_id and c.url and not any(
-            x in c.url.lower().split("?")[0] for x in (".m3u8", ".mpd")))
+        from ..ipstream import stream_kind
+        return bool(c is not None and c.radio and c.spi_id and c.url and
+                    stream_kind(c.url) != "adaptive")
 
     def _rebuild_quality_menu(self):
         """Stream Quality: the profile of the preferences, automatic, and the
@@ -3212,10 +3260,10 @@ class MainWindow(Gtk.ApplicationWindow):
                 if codec:
                     b.append(Gtk.Label(label=codec, css_classes=["lv-osd-codec"]))
                 self.osd_tags.append(b)
-            sound = features.on_air(self.app.epg.now_next(c.epg_key)[0], tracks)
-            if features.ORIGINAL in sound:
-                langs = [lang for lang in langs if lang != "OV"]      # the symbol says it
-            if len(langs) > 1:
+            now = self.app.epg.now_next(c.epg_key)[0]
+            sound = features.on_air(now, tracks)
+            langs = osd_languages(langs, features.ORIGINAL in sound)
+            if langs:
                 _layouts, names = audio_summary(tracks, cur)
                 self.osd_tags.append(Gtk.Label(label=" · ".join(langs), css_classes=["lv-osd-tag"],
                                                tooltip_text=" / ".join(names) or None))
@@ -3223,12 +3271,18 @@ class MainWindow(Gtk.ApplicationWindow):
             for f in (features.ORIGINAL, features.CLEAR_SPEECH):
                 if f in sound:
                     self.osd_tags.append(_osd_mark(style, f))
-            if any(is_audio_description(t) for t in tracks):
+            # audio description and subtitles as the guide names them for the
+            # programme on now, where it does: a channel keeps their streams
+            # on air all day
+            offered = features.offered(
+                now, any(is_audio_description(t) for t in tracks), self.player.has_subtitles(),
+                now is None or features.writes_subtitles(self.app.epg.for_key(c.epg_key)))
+            if features.DESCRIPTION in offered:
                 self.osd_tags.append(_osd_mark(style, features.DESCRIPTION))
             # closed captions (CEA-608/708 in the video) have the CC symbol,
             # the other subtitles (DVB, teletext, text streams) the ear; one
             # CC for both where the style writes subtitles as CC
-            signs = styles.subtitle_signs(style, self.player.has_subtitles(),
+            signs = styles.subtitle_signs(style, features.SUBTITLES in offered,
                                           self.player.has_closed_captions())
             if "subtitles" in signs:
                 self.osd_tags.append(_osd_mark(style, features.SUBTITLES))
@@ -3243,6 +3297,10 @@ class MainWindow(Gtk.ApplicationWindow):
             rating, colour = ratings.event_rating(now, country_for(self.settings, c))
             if rating:
                 self.osd_tags.append(rating_label(rating, colour, ["lv-osd-tag"]))
+            # a warning about the content (UK guidance), "G" as on Freeview
+            if getattr(now, "advisory", ""):
+                self.osd_tags.append(Gtk.Label(label="G", css_classes=["lv-osd-tag"],
+                                               tooltip_text=now.advisory))
         self.osd_tech.set_visible(bool(list(_children(self.osd_video)) or list(_children(self.osd_tags))))
         # the picture size is known once the first frame is decoded: look again
         if self.osd.get_visible() and not getattr(self, "_osd_tech_retry", None) and \
@@ -3609,14 +3667,19 @@ class MainWindow(Gtk.ApplicationWindow):
         return False
 
     # ------------------------------------------------------------------ OSD / status
-    def show_osd(self, seconds=None):
+    def show_osd(self, seconds=None, refresh=False):
+        """Show the OSD for *seconds* (the preferences' OSD time by default).
+        *refresh*: only fill the OSD that is up again, without giving it
+        more time."""
         c = self.current
         if not c:
             return
-        self._osd_secs = seconds
+        if not refresh:
+            self._osd_secs = seconds
         now, nxt = self._now_next_xds(*self.app.epg.now_next(c.epg_key))
         self.osd_num.set_text(c.vchannel or str(c.number))
         self.osd_title.set_text(c.name)
+        self.osd_lock.set_visible(bool(c.encrypted))
         self.osd_clock.set_text(hm(now.start) + "–" + hm(now.end) if now and now.duration
                                 else hm(time.time()))
         self._update_heading()
@@ -3639,6 +3702,8 @@ class MainWindow(Gtk.ApplicationWindow):
             self.osd_prog_row.set_visible(False)
         self.osd_next.set_text(_("Next: {v0}  {title}").format(v0=hm(nxt.start), title=nxt.title) if nxt else "")
         self.osd_next.set_visible(bool(nxt))
+        if refresh and self._osd_timeout:
+            return
         if self._osd_timeout:
             GLib.source_remove(self._osd_timeout)
         self._osd_timeout = GLib.timeout_add_seconds(seconds or self.settings["osd_seconds"],
@@ -3785,7 +3850,9 @@ class MainWindow(Gtk.ApplicationWindow):
         if self.nowplaying.get_visible():
             self._update_nowplaying()
         if self.osd.get_visible():
-            self.show_osd(getattr(self, "_osd_secs", None))
+            # new guide data (the DVB guide comes in every few seconds): fill
+            # the OSD again, but leave its time to disappear as it is
+            self.show_osd(getattr(self, "_osd_secs", None), refresh=True)
 
     def mpris_status(self):
         if not self.player.playbin:
@@ -3999,6 +4066,10 @@ class MainWindow(Gtk.ApplicationWindow):
         return False
 
     # ------------------------------------------------------------------ misc
+    def show_problem_report(self):
+        from .problemreport import show
+        show(self.app, self)
+
     def show_shortcuts(self):
         from .shortcuts import ShortcutsWindow
         ShortcutsWindow(self).present()

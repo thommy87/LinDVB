@@ -35,12 +35,13 @@ WINDOWS = {
     "export": _window("lindvb.ui.export", "ExportWindow"),
     "favourites": _window("lindvb.ui.favourites", "FavouritesWindow"),
     "xmltvmatch": _window("lindvb.ui.xmltvmatch", "XMLTVMatchWindow"),
+    "problemreport": _window("lindvb.ui.problemreport", "ProblemReportWindow"),
 }
 
 
 def headless_app():
     """What the windows reach through app (lindvb.app.App,
-    do_handle_local_options and do_startup)."""
+    _load and do_startup)."""
     from lindvb.channels import ChannelDB
     from lindvb.config import Settings
     from lindvb.epg import EPGStore

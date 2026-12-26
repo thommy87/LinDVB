@@ -117,13 +117,60 @@ def write_scan_file(tplist, diseqc=-1):
             out.append(f"\tSYMBOL_RATE = {t.symbol_rate * 1000}")
         if t.bandwidth_hz:
             out.append(f"\tBANDWIDTH_HZ = {t.bandwidth_hz}")
-        if t.modulation in DVBV5_MOD_REV:
+        if t.delsys == "dvb-s2" and t.modulation in ("", "auto"):
+            out.append(f"\tMODULATION = {DVBV5_MOD_REV['8psk']}")   # not QAM_AUTO
+        elif t.modulation in DVBV5_MOD_REV:
             out.append(f"\tMODULATION = {DVBV5_MOD_REV[t.modulation]}")
         out.append(f"\tINNER_FEC = {t.fec.upper() if t.fec != 'auto' else 'AUTO'}")
+        if t.delsys == "dvb-s2":
+            # without these libdvbv5 sends roll-off AUTO and an undefined pilot,
+            # which the NXP TDA10071 (PCTV 460e) refuses: no DVB-S2 transponder locks
+            out.append("\tPILOT = AUTO")
+            out.append("\tROLLOFF = 35")
         if diseqc >= 0:
             out.append(f"\tSAT_NUMBER = {diseqc}")
         out.append("")
     return "\n".join(out) + "\n"
+
+
+# the symbol rates (kBd) a satellite transponder can have; DVB-S2 frontends
+# take 1000 to 45000
+SAT_SYMBOL_RATES = (1000, 45000)
+
+
+def repair_sat_channels(channels, transponders):
+    """Correct the tuning data of satellite channels found by dvbv5-scan.
+
+    dvbv5-scan stores what the frontend reads back after the lock. Some
+    drivers read back nonsense there (the NXP TDA10071 of the PCTV 460e gives
+    a symbol rate of 1 825 244 kBd for a 22 000 kBd transponder), and such a
+    channel can never be tuned again. A channel with a symbol rate outside
+    :data:`SAT_SYMBOL_RATES` takes the symbol rate and delivery system of
+    the transponder of the searched list that it was found on (same
+    polarisation, the nearest frequency within half the symbol rate, at least
+    5 MHz), and its modulation and FEC where the list has them. Returns the number of channels corrected.
+    """
+    low, high = SAT_SYMBOL_RATES
+    fixed = 0
+    for c in channels:
+        if not c.is_sat or low <= c.symbol_rate <= high:
+            continue
+        near = [t for t in transponders
+                if t.symbol_rate and t.polarity[:1] == c.polarity[:1]
+                and abs(t.frequency - c.frequency) <= max(5000, t.symbol_rate // 2)]
+        if not near:
+            continue
+        t = min(near, key=lambda t: abs(t.frequency - c.frequency))
+        c.symbol_rate = t.symbol_rate
+        c.delsys = t.delsys
+        # the constellation and code rate the frontend read back stay when the
+        # list does not know them
+        if t.modulation not in ("", "auto"):
+            c.modulation = t.modulation
+        if t.fec not in ("", "auto"):
+            c.fec = t.fec
+        fixed += 1
+    return fixed
 
 
 def find_transponder_lists(extra_dirs=()):
@@ -155,14 +202,23 @@ def scan_command(adapter, frontend, scan_file, out_file, lnb="UNIVERSAL",
     tool = shutil.which("dvbv5-scan")
     if not tool:
         raise FileNotFoundError("dvbv5-scan not found. Install v4l-utils / dvb-tools.")
-    cmd = [tool, "-a", str(adapter), "-f", str(frontend), "-O", "DVBV5", "-o", out_file]
+    # -v: dvbv5-scan prints the tables it reads (PAT, PMT, SDT). Its channel
+    # file has no field for conditional access, so the free_CA_mode of the
+    # SDT and the CA descriptors of the PMT are read from that print
+    # (EncryptionReader) to mark the encrypted channels.
+    cmd = [tool, "-v", "-a", str(adapter), "-f", str(frontend), "-O", "DVBV5", "-o", out_file]
     # dvbv5-scan writes "Scanning frequency #n" to stdout, which a pipe buffers until
     # the end: line buffering lets the search show its progress as it goes.
     stdbuf = shutil.which("stdbuf")
     if stdbuf:
         cmd = [stdbuf, "-oL", *cmd]
     if lnb:
-        cmd += ["-l", lnb]
+        # libdvbv5's "UNIVERSAL" is the old European LNB that covers only 10.8 to
+        # 11.8 and 11.6 to 12.7 GHz, so dvbv5-scan refuses the transponders below
+        # 10.8 and above 12.7 GHz. "EXTENDED" is today's universal LNB with the
+        # same oscillators (9750/10600 MHz, switch at 11700 MHz) and the whole
+        # band of 10.7 to 12.75 GHz.
+        cmd += ["-l", "EXTENDED" if lnb == "UNIVERSAL" else lnb]
     if diseqc >= 0:
         cmd += ["-S", str(diseqc)]
     if nit:
@@ -171,6 +227,142 @@ def scan_command(adapter, frontend, scan_file, out_file, lnb="UNIVERSAL",
         cmd += ["-F"]
     cmd.append(scan_file)
     return cmd
+
+
+# the titles of the tables libdvbv5 prints in verbose mode; their lines start with "|"
+TABLE_TITLES = frozenset({"PAT", "PMT", "SDT", "NIT", "VCT", "CAT", "EIT", "MGT", "TVCT", "CVCT"})
+_SCANNING = re.compile(r"Scanning frequency #\d+\s+(\d+)")
+_TS_ID = re.compile(r"^\|\s*transport_stream_id\s+(\d+)")
+_PAT_PROGRAM = re.compile(r"^\|\s*pid 0x[0-9a-fA-F]+: service 0x([0-9a-fA-F]+)")
+_SDT_SERVICE = re.compile(r"^\|-\s*service 0x([0-9a-fA-F]+)")
+_FREE_CA = re.compile(r"^\|\s*free CA mode\s+(\d+)")
+_SDT_NETWORK = re.compile(r"^\|\s*network_id\s+(\d+)")
+_CA_DESCRIPTOR = re.compile(r"^\|\s+0x09: ")
+
+
+def is_table_line(line):
+    """True for a line of the tables dvbv5-scan -v prints and the section
+    reader's messages: left out of the search log, which they would flood."""
+    s = line.strip()
+    return s.startswith("|") or s in TABLE_TITLES or s.startswith(("dvb_", "Program #"))
+
+
+class EncryptionReader:
+    """What the tables dvbv5-scan prints with -v tell about its channels:
+    which services are encrypted, and the real ids of their transport stream.
+
+    A service counts as encrypted when the SDT sets its free_CA_mode or its
+    PMT carries a CA descriptor (tag 0x09, for the programme or a stream).
+    dvbv5-scan writes the transport stream id (and network id) of the
+    network's first transponder into its channel file, not the ones of the
+    transponder the service is on (libdvbv5 takes them from the first entry
+    of the NIT). The guide (keyed by tsid:sid) and the picons (keyed by
+    sid, tsid, onid) then miss these channels, so the ids of the PAT and the
+    SDT are kept too (correct_ids). Everything is kept per searched frequency
+    (the one of "Scanning frequency #n F") and matched with the channels by
+    frequency.
+    """
+
+    def __init__(self):
+        self.freq = None             # the frequency searched now, as dvbv5-scan prints it
+        self.table = None
+        self.sid = None              # the PMT's programme or the SDT's service
+        self.services = {}           # frequency -> {sid: encrypted}
+        self.ts_ids = {}             # frequency -> transport_stream_id of its PAT (or SDT)
+        self.onids = {}              # frequency -> original_network_id of its SDT
+
+    def feed(self, line):
+        s = line.strip()
+        m = _SCANNING.search(s)
+        if m:
+            self.freq = int(m.group(1))
+            self.table, self.sid = None, None
+            return
+        if s in TABLE_TITLES:
+            self.table, self.sid = s, None
+            return
+        if not s.startswith("|") or self.freq is None or self.table not in ("PAT", "PMT", "SDT"):
+            return
+        found = self.services.setdefault(self.freq, {})
+        if self.table == "PAT":
+            m = _TS_ID.match(s)              # a PAT's table id extension is its transport stream
+            if m:
+                self.ts_ids[self.freq] = int(m.group(1))
+                return
+            m = _PAT_PROGRAM.match(s)
+            if m and int(m.group(1), 16):
+                found.setdefault(int(m.group(1), 16), False)
+        elif self.table == "PMT":
+            m = _TS_ID.match(s)              # a PMT's table id extension is its programme number
+            if m:
+                self.sid = int(m.group(1))
+                found.setdefault(self.sid, False)
+            elif self.sid is not None and _CA_DESCRIPTOR.match(s):
+                found[self.sid] = True
+        else:
+            if self.sid is None:
+                # the header of the SDT, before its services
+                m = _TS_ID.match(s)
+                if m:
+                    self.ts_ids.setdefault(self.freq, int(m.group(1)))
+                    return
+                m = _SDT_NETWORK.match(s)
+                if m:
+                    self.onids[self.freq] = int(m.group(1))
+                    return
+            m = _SDT_SERVICE.match(s)
+            if m:
+                self.sid = int(m.group(1), 16)
+                found.setdefault(self.sid, False)
+                return
+            m = _FREE_CA.match(s)
+            if m and self.sid is not None and int(m.group(1)):
+                found[self.sid] = True
+
+    def _searched_frequency(self, c):
+        """The searched frequency whose tables carry channel *c*, or None."""
+        # dvbv5-scan prints satellite frequencies in kHz, the others in Hz
+        freq = c.frequency if c.is_sat else c.frequency * 1000
+        near = [(abs(f - freq), f) for f, found in self.services.items() if c.sid in found]
+        if not near:
+            return None
+        diff, f = min(near)
+        # the frontend may read back a frequency a little off the searched one
+        if diff > max(5000 if c.is_sat else 5000000, freq // 200):
+            return None
+        return f
+
+    def apply(self, channels):
+        """Mark the encrypted ones of *channels* (parsed from dvbv5-scan's channel
+        file). Returns the number of channels marked."""
+        marked = 0
+        for c in channels:
+            f = self._searched_frequency(c)
+            if f is not None and self.services[f][c.sid] and not c.encrypted:
+                c.encrypted = True
+                marked += 1
+        return marked
+
+    def correct_ids(self, channels):
+        """Give *channels* the transport stream id (and original network id) of
+        the transponder they were found on, in place of the ones of the
+        network's first transponder dvbv5-scan wrote. Returns the number of
+        channels changed."""
+        changed = 0
+        for c in channels:
+            f = self._searched_frequency(c)
+            if f is None:
+                continue
+            tsid, onid = self.ts_ids.get(f), self.onids.get(f)
+            fixed = False
+            if tsid is not None and c.tsid != tsid:
+                c.tsid = tsid
+                fixed = True
+            if onid and c.onid != onid:
+                c.onid = onid
+                fixed = True
+            changed += fixed
+        return changed
 
 
 _STATUS = re.compile(r"\((0x[0-9a-fA-F]+)\)")

@@ -41,6 +41,24 @@ def country(settings, channel):
     return country_for(settings, channel)
 
 
+# the language ARIB captions are in where the PMT does not say (it never
+# does; the captions name it once they are decoded): by the ISDB country
+_ARIB_LANGUAGES = {"JPN": "jpn", "BRA": "por", "PHL": "eng"}
+_ISDB_TB = {"ARG", "BOL", "CHL", "CRI", "ECU", "GTM", "HND", "NIC", "PER", "PRY", "SLV",
+            "URY", "VEN", "DOM"}
+
+
+def arib_language(channel, settings):
+    """The likely language of the ARIB captions of *channel* before they are
+    decoded: Japanese for ISDB-S and in Japan, Portuguese in Brazil, Spanish
+    in the other ISDB-Tb countries; "" when the country does not tell."""
+    from . import delivery
+    if delivery.info(getattr(channel, "delsys", "")).symbols == "jpn":
+        return "jpn"
+    c = country(settings or {}, channel)
+    return _ARIB_LANGUAGES.get(c, "spa" if c in _ISDB_TB else "")
+
+
 def carries_subtitles(channel):
     """A broadcast channel whose channel search found subtitles (DVB
     subtitles or a teletext service)."""

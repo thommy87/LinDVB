@@ -234,3 +234,78 @@ def test_ait_for_url():
     assert one.url(one.autostart()) == "https://x/a.html"
     assert one.apps[0].key != two.apps[0].key
     assert ait.ait_for_url("https://x/a.html").apps[0].key == one.apps[0].key
+
+
+def _video_packets(pid, pictures, seconds, probe):
+    """Feed *probe* one PES per picture of *pictures* (bytes), spread over *seconds*."""
+    n = len(pictures)
+    for i, pic in enumerate(pictures):
+        pts = bytes([0x21, 0, 1, 0, 1 + 2 * (i % 100)])       # a different PTS each time
+        pes = bytes([0, 0, 1, 0xE0, 0, 0, 0x80, 0x80, 5]) + pts + pic
+        at = seconds * i / max(1, n - 1)
+        first = True
+        while pes:
+            chunk, pes = pes[:184], pes[184:]
+            chunk += b"\xff" * (184 - len(chunk))
+            probe.video(bytes([0x47, (0x40 if first else 0) | (pid >> 8), pid & 0xFF, 0x10]) + chunk, at)
+            first = False
+
+
+def _probe(streams):
+    p = ait.PictureProbe()
+    p.pmt(streams, at=0.0)
+    return p
+
+
+def test_still_picture_repeated_slide():
+    """An IP channel sends its slide twice a second: a still picture, even
+    at a bit rate a real channel could have."""
+    p = _probe([(0x02, 0x100, [], b""), (0x03, 0x101, [], b"")])
+    _video_packets(0x100, [os.urandom(40_000) for _ in range(8)], 3.5, p)
+    assert p.verdict(now=4.0) == ait.PICTURE_STILL
+
+
+def test_moving_picture():
+    p = _probe([(0x1B, 0x100, [], b""), (0x03, 0x101, [], b"")])
+    _video_packets(0x100, [os.urandom(5_000) for _ in range(90)], 3.5, p)
+    assert p.verdict(now=4.0) == ait.PICTURE_MOVING
+
+
+def test_picture_undecided_before_the_window():
+    p = _probe([(0x1B, 0x100, [], b"")])
+    _video_packets(0x100, [os.urandom(5_000) for _ in range(20)], 1.0, p)
+    assert p.verdict(now=1.0) is None
+
+
+def test_very_low_video_rate_is_still():
+    p = _probe([(0x1B, 0x100, [], b"")])
+    _video_packets(0x100, [os.urandom(2_000) for _ in range(5)], 4.0, p)   # ~20 kbit/s
+    assert p.verdict(now=4.0) == ait.PICTURE_STILL
+
+
+def test_still_flag_in_pmt():
+    mpeg2 = _desc(0x02, bytes([0x01]))                     # still_picture_flag
+    assert _probe([(0x02, 0x100, [], mpeg2)]).verdict(now=0.1) == ait.PICTURE_STILL
+    avc = _desc(0x28, bytes([0x64, 0x00, 0x28, 0x80]))     # AVC_still_present
+    assert _probe([(0x1B, 0x100, [], avc)]).verdict(now=0.1) == ait.PICTURE_STILL
+    assert _probe([(0x1B, 0x100, [], _desc(0x28, bytes([0x64, 0, 0x28, 0x3F])))]) \
+        .verdict(now=0.1) is None
+
+
+def test_no_picture_no_sound_but_radio_is_not_an_ip_channel():
+    assert _probe([(0x05, 0x0FA1, [], b"")]).verdict(now=0.1) == ait.PICTURE_NONE
+    assert _probe([(0x03, 0x101, [], b""), (0x05, 0x0FA1, [], b"")]).verdict(now=9) is None
+    aac = _desc(0x7C, bytes([0x58]))
+    assert _probe([(0x06, 0x101, [], aac)]).verdict(now=9) is None
+
+
+def test_video_that_never_comes():
+    p = _probe([(0x1B, 0x100, [], b""), (0x03, 0x101, [], b"")])
+    assert p.verdict(now=2.0) is None
+    assert p.verdict(now=7.0) == ait.PICTURE_NONE
+
+
+def test_monitor_probes_its_video():
+    mon = ait.AitMonitor(0x6D66, pmt_pid=0x0100)
+    mon.feed_buffer(_packets(0x0100, _pmt()))
+    assert mon.video_pid == 0x01FF and mon.picture.known

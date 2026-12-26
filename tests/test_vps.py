@@ -175,7 +175,7 @@ def _manager(tmp_path, monkeypatch, timers, clock):
     monkeypatch.setattr(recorder.TimerManager, "path", tmp_path / "timers.json")
     monkeypatch.setattr(recorder.GLib, "timeout_add_seconds", lambda *a: 0)
     monkeypatch.setattr(recorder.time, "time", lambda: clock[0])
-    ch = SimpleNamespace(key="k", name="Ch", sid=10, via_url="")
+    ch = SimpleNamespace(key="k", name="Ch", sid=10, takes_capture=True)
     tm = recorder.TimerManager(SimpleNamespace(
         settings={}, db=SimpleNamespace(by_key=lambda _k: ch)))
     tm.timers = timers

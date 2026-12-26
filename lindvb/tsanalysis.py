@@ -39,7 +39,8 @@ STREAM_TYPES = {
     0x06: ("data", "PES private data"), 0x0B: ("data", "DSM-CC U-N"),
     0x0C: ("data", "DSM-CC stream descriptors"), 0x0D: ("data", "DSM-CC sections"),
     0x0F: ("audio", "AAC"), 0x11: ("audio", "HE-AAC (LATM)"), 0x15: ("data", "Metadata"),
-    0x1B: ("video", "H.264"), 0x24: ("video", "HEVC"), 0x33: ("video", "VVC"),
+    0x1B: ("video", "H.264"), 0x24: ("video", "HEVC"),
+    0x2D: ("audio", "MPEG-H 3D Audio"), 0x2E: ("audio", "MPEG-H 3D Audio"), 0x33: ("video", "VVC"),
     0x42: ("video", "AVS"), 0x81: ("audio", "AC-3"), 0x86: ("data", "SCTE-35"),
     0x87: ("audio", "E-AC-3"), 0xD2: ("video", "AVS2"),
 }
@@ -203,6 +204,9 @@ def describe_stream(stream_type, info):
                 d.update(kind="audio", codec="AC-4")
             elif body[0] == 0x06 and len(body) >= 2:      # supplementary audio
                 d["audio_description"] = ((body[1] >> 2) & 0x1F) == 1
+                # mix_type 0: a supplementary stream (the narration alone),
+                # which the receiver mixes into the main sound
+                d["receiver_mix"] = not body[1] & 0x80
                 if len(body) >= 5 and body[1] & 1:
                     d.setdefault("language", _lang(body[2:5]))
         elif tag == 0x56:

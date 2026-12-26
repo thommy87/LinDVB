@@ -4,9 +4,13 @@ changed (hang.log of 13.12.: 9 s at every start in EPGStore.load and 8 s at
 the end in EPGStore.save with 500,000 programmes)."""
 
 import json
+import os
+import sys
 import time
 
-from lindvb import epg
+import pytest
+
+from lindvb import epg, epgreader
 from lindvb.epg import EPGStore, Event, FILE_VERSION
 
 LATER = int(time.time()) + 3600
@@ -59,7 +63,23 @@ def test_an_old_file_is_still_read_and_cleaned(tmp_path, monkeypatch):
     assert "xmltv:b" in EPGStore(persist=True).events
 
 
-def test_load_async_keeps_what_came_meanwhile_and_saves_nothing_before(tmp_path, monkeypatch):
+def _run_main_loop(calls, done, timeout=30):
+    """Run what load_async() hands to the main loop until *done* is set;
+    a call returning True runs again (GLib.idle_add)."""
+    until = time.monotonic() + timeout
+    while not done and time.monotonic() < until:
+        if not calls:
+            time.sleep(0.005)
+            continue
+        fn = calls.pop(0)
+        if fn():
+            calls.append(fn)
+    assert done
+
+
+@pytest.mark.parametrize("separate", [True, False])
+def test_load_async_keeps_what_came_meanwhile_and_saves_nothing_before(
+        tmp_path, monkeypatch, separate):
     store = _store(tmp_path, monkeypatch, persist=True)
     _guide(store, 5)
     store.save()
@@ -68,8 +88,8 @@ def test_load_async_keeps_what_came_meanwhile_and_saves_nothing_before(tmp_path,
     fresh = EPGStore(persist=True, defer_load=True)
     assert fresh.events == {}
     done = []
-    fresh.load_async(later.append, lambda: done.append(1))
-    for _ in range(200):                 # the reader thread hands over its result
+    fresh.load_async(later.append, lambda: done.append(1), separate=separate)
+    for _ in range(500):                 # the reader hands over its result
         if later:
             break
         time.sleep(0.01)
@@ -79,12 +99,73 @@ def test_load_async_keeps_what_came_meanwhile_and_saves_nothing_before(tmp_path,
     fresh.save()                         # LinDVB ended before the guide was read
     fresh.save_async()
     assert (tmp_path / "epg.json").stat().st_size == size
-    later[0]()
+    _run_main_loop(later, done)
     assert done == [1] and not fresh.loading
     eit = fresh.events["1:0"]["eit"]
     assert {e.title for e in eit.values()} == {"EIT 0", "New EIT"}
     assert len(fresh.events) == 10
     assert fresh.dirty                   # the new programme still has to be written
+
+
+def _rich_guide(store, channels=30, per_channel=150):
+    # more than one part of the reader process, with every kind of field
+    for i in range(channels):
+        store.add_many(f"xmltv:ch{i}", [Event(
+            LATER + j * 600, 600, f"Show {i}.{j}", subtitle="Sub", description="Text " * 20,
+            categories=["Film", "Drama"], credits=[["actor", "A B"]], repeat=bool(j % 2),
+            ratings=[["DEU", 12, "FSK 12"]], min_age=12) for j in range(per_channel)], "xmltv")
+
+
+def test_the_reader_process_hands_over_the_whole_guide(tmp_path, monkeypatch):
+    store = _store(tmp_path, monkeypatch, persist=True)
+    _rich_guide(store)
+    store.save()
+    calls, done = [], []
+    fresh = EPGStore(persist=True, defer_load=True)
+    fresh.load_async(calls.append, lambda: done.append(1))
+    _run_main_loop(calls, done)
+    assert fresh.events == store.events
+    assert not fresh.loading and not fresh.dirty
+
+
+def test_a_failing_reader_process_falls_back_to_reading_here(tmp_path, monkeypatch):
+    store = _store(tmp_path, monkeypatch, persist=True)
+    _rich_guide(store, 3, 10)
+    store.save()
+    # a Python that ends without a word (e.g. broken in a package)
+    monkeypatch.setattr(epgreader, "_command", lambda: (
+        [sys.executable, "-c", "pass"], dict(os.environ, PYTHONPATH=str(tmp_path))))
+    calls, done = [], []
+    fresh = EPGStore(persist=True, defer_load=True)
+    fresh.load_async(calls.append, lambda: done.append(1))
+    _run_main_loop(calls, done)
+    assert fresh.events == store.events
+
+
+def test_without_a_python_to_start_the_guide_is_read_in_a_thread(tmp_path, monkeypatch):
+    store = _store(tmp_path, monkeypatch, persist=True)
+    _rich_guide(store, 2, 5)
+    store.save()
+    monkeypatch.setattr(sys, "executable", "")
+    calls, done = [], []
+    fresh = EPGStore(persist=True, defer_load=True)
+    fresh.load_async(calls.append, lambda: done.append(1))
+    _run_main_loop(calls, done)
+    assert fresh.events == store.events
+
+
+def test_a_broken_file_ends_the_reading_with_what_came(tmp_path, monkeypatch):
+    store = _store(tmp_path, monkeypatch, persist=True)
+    _rich_guide(store, 3, 10)
+    store.save()
+    path = tmp_path / "epg.json"
+    path.write_text(path.read_text()[:-200])         # a write cut off
+    calls, done = [], []
+    fresh = EPGStore(persist=True, defer_load=True)
+    fresh.load_async(calls.append, lambda: done.append(1))
+    _run_main_loop(calls, done)
+    assert done and not fresh.loading
+    assert 0 < len(fresh.events) < 3
 
 
 def test_nothing_changed_nothing_written(tmp_path, monkeypatch):

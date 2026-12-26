@@ -14,6 +14,9 @@ stream is read into a transport stream (lindvb.ipstream, as for the
 timeshift buffer) and that is played back. ``--offline`` leaves the network
 checks out.
 
+It also has the stored guide read by a second Python process, as LinDVB
+does at every start (lindvb.epgreader).
+
 Decoded sound is measured too: a test stream whose sound comes out silent
 fails, so a decoder or remuxer that only produces buffers of silence is
 noticed, not just one that produces none.
@@ -118,6 +121,41 @@ def check_gtk(report):
         report.ok(f"GTK {version}: window shown, text laid out ({width} px)")
     else:
         report.fail(f"GTK {version}: the window was not laid out")
+
+
+def check_guide_reader(report, timeout=30):
+    """The stored guide is read by a second Python process
+    (lindvb.epgreader); where it cannot be started, the guide is read in
+    LinDVB and the window stops answering for seconds at every start."""
+    import tempfile
+    from . import epg, epgreader
+    with tempfile.TemporaryDirectory() as tmp:
+        store = epg.EPGStore(persist=False)
+        store.path = Path(tmp) / "epg.json"
+        start = int(time.time()) + 3600
+        store.add_many("xmltv:check", [epg.Event(start + i * 600, 600, f"Show {i}")
+                                       for i in range(3)], "xmltv")
+        store._write(store._snapshot())
+        calls, result, failed = [], {}, []
+        if not epgreader.load(store.path, calls.append,
+                              lambda found, _version: result.update(found) or False,
+                              lambda: failed.append(1)):
+            report.fail(f"guide reader: no Python process could be started ({sys.executable!r})")
+            return
+        deadline = time.monotonic() + timeout
+        while not result and not failed and time.monotonic() < deadline:
+            if calls:
+                fn = calls.pop(0)
+                if fn():
+                    calls.append(fn)
+            else:
+                time.sleep(0.01)
+    shows = len(result.get("xmltv:check", {}).get("xmltv", {}))
+    if shows == 3:
+        report.ok("guide reader: the stored guide is read in a separate process")
+    else:
+        report.fail("guide reader: the separate process " +
+                    ("failed" if failed else "gave no guide" if result else "did not answer"))
 
 
 def check_preferences(report):
@@ -655,7 +693,7 @@ def run(argv=None, out=None):
     where = compat.bundled() or "system packages"
     out.write(f"LinDVB {__version__} self-check ({where}, {Gst.version_string()})\n")
     checks = [check_gtk, check_preferences, check_elements, check_video_output,
-              check_playback, check_hbbtv, check_arib]
+              check_playback, check_hbbtv, check_arib, check_guide_reader]
     if "--offline" not in argv:
         checks += [check_tls, check_proxy, check_stream, check_iptv, check_widevine]
     else:

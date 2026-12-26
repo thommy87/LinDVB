@@ -4316,6 +4316,10 @@ msgstr "disk je téměř plný"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Timeshift je vypnutý (Předvolby › Přehrávání)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} je kódovaný a není dekódován: timeshift je vypnutý"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Ladění"
@@ -6263,6 +6267,152 @@ msgstr "Popis"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Volací znak"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nNačítají se čísla kanálů ze sítí…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Síť vysílá regionální kanály. Který region sledujete?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanály, které ztratily své číslo ve prospěch jiného, ho mohou dostat v editoru kanálů.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Síť nabízí několik seznamů kanálů. Který má kanály číslovat?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Číslo {n}: {winner}; přesunuto: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Anténa"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Čísla celostátních nebo regionálních multiplexů, jak je ukazuje televizor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Mnoho kabelových sítí posílá vlastní čísla."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelitní čísla obvykle patří k balíčku jednoho poskytovatele."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Číslo kanálu"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Čísla kanálů"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Číslo, které síť kanálu přiděluje (0: žádné). Chtějí-li dva kanály stejné číslo, zadejte ho zde u toho, který ho má mít; druhý se přesune na volné číslo od 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Čísla ze sítě: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nelze přehrát"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Spouštět internetové kanály"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanály, které vysílají jen statický obrázek, například freenet TV connect, hned přehrají svůj program z internetu."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer se zasekl ({n} streamů nešlo zastavit). Spusťte LinDVB znovu."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Přimíchat audiopopis"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Některé stanice (Spojené království, Irsko, severské země, Austrálie, Nový Zéland) vysílají jen hlas vypravěče. LinDVB jej přehrává spolu s hlavním zvukem a ztlumí ho, když vypravěč mluví. Platí pro satelitní, kabelové a pozemní stanice od příštího přepnutí stanice; ne s průchodem zvuku (passthrough)."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Automaticky uchová asi hodinu u každého druhu příjmu: internet a DVB-T 4 GB, DVB-S a DVB-C 6 GB, celý transpondér 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Nahlásit problém…"
+
+msgid "Report a Problem"
+msgstr "Nahlásit problém"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Popište, co se pokazilo. Nic se neodešle, dokud nezvolíte „Odeslat hlášení“, a pak jen to, co ukazuje toto okno."
+
+msgid "What happened"
+msgstr "Co se stalo"
+
+msgid "What you expected (optional)"
+msgstr "Co jste očekávali (volitelné)"
+
+msgid "GitHub user name (optional)"
+msgstr "Uživatelské jméno na GitHubu (volitelné)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Jen abychom vás mohli zmínit, pokud hlášení zveřejníme na GitHubu."
+
+msgid "Include diagnostics"
+msgstr "Přiložit diagnostiku"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Režim ladění je vypnutý, takže jsou přiloženy jen poslední zprávy z tohoto běhu. Pro úplnější hlášení ho zapněte, zopakujte, co se pokazilo, a pak to nahlaste."
+
+msgid "Turn On Debug Mode"
+msgstr "Zapnout režim ladění"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„Odeslat hlášení“ odešle údaje tak, jak jsou zobrazeny; cokoli v nich můžete upravit nebo smazat. „Otevřít na GitHubu“ je uloží do souboru, který tam přiložíte; nikdy se nevkládají do odkazu."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Hlášení odchází důvěrně e-mailem týmu LinDVB. Pokud jde o skutečný problém, můžeme ho zveřejnit na GitHubu s vaším popisem a diagnostikou, abychom ho mohli sledovat, proto vynechte vše důvěrné."
+
+msgid "Open on GitHub"
+msgstr "Otevřít na GitHubu"
+
+msgid "Send Report"
+msgstr "Odeslat hlášení"
+
+msgid "Your e-mail program has the report"
+msgstr "Váš e-mailový program má hlášení"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Pro dokončení odešlete připravenou zprávu na {address}. LinDVB sám nic neodesílá."
+
+msgid "No e-mail program could be opened"
+msgstr "Nepodařilo se otevřít žádný e-mailový program"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Hlášení je zkopírováno. Vložte ho do zprávy na {address} s předmětem „{subject}“."
+
+msgid "Save the report to attach"
+msgstr "Uložit hlášení k přiložení"
+
+msgid "The issue form opens in your browser"
+msgstr "Formulář issue se otevře v prohlížeči"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Přiložte {name} k issue (přetáhněte do pole Diagnostics) a pak ho odešlete."
+
+msgid "Check the issue and submit it."
+msgstr "Zkontrolujte issue a odešlete ho."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

@@ -24,7 +24,7 @@ from gi.repository import GLib, GObject, Gst  # noqa: E402
 from .epg import section_bytes  # noqa: E402
 from .tsanalysis import sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
-from . import debuglog, delivery, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
+from . import debuglog, delivery, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, scramblewatch, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
 try:
     gi.require_version("GstMpegts", "1.0")
@@ -79,6 +79,14 @@ def dvbsrc_properties(ch, settings, adapter, frontend, lnb=None):
         p["modulation"] = ch.modulation
     elif ch.delsys.startswith("dvb-c") or ch.delsys.startswith("dvb-t"):
         p["modulation"] = "auto"
+    elif ch.delsys == "dvb-s2":
+        # dvbsrc would send its default QAM 16, which a DVB-S2 demodulator that
+        # needs the constellation (NXP TDA10071) refuses; 8PSK is the common one
+        p["modulation"] = "8psk"
+    if ch.delsys == "dvb-s2":
+        # dvbsrc sends roll-off AUTO by default, which the NXP TDA10071 (PCTV 460e)
+        # refuses without a word; demodulators that detect it themselves ignore it
+        p["rolloff"] = "35"
     if ch.fec and ch.fec != "auto":
         p["code-rate-hp"] = ch.fec
     if ch.stream_id >= 0:
@@ -258,6 +266,9 @@ class Capture(GObject.Object):
         "tsid": (GObject.SignalFlags.RUN_LAST, None, (int,)),
         # the service type of the channel from the SDT, when it is new to the channel
         "service-type": (GObject.SignalFlags.RUN_LAST, None, (int,)),
+        # a network information table section (raw bytes) with what the network
+        # says about its channel list (lindvb.netinfo); repeats are dropped there
+        "nit": (GObject.SignalFlags.RUN_LAST, None, (object,)),
         # HbbTV: a new version of the service's AIT (lindvb.ait.Ait)
         "ait": (GObject.SignalFlags.RUN_LAST, None, (object,)),
         # HbbTV: the AIT PID from the PMT, when it is not yet in the channel list
@@ -265,6 +276,9 @@ class Capture(GObject.Object):
         # internet streams and Tvheadend: (kind, message) while the connection
         # is opened again; kind "reconnecting" or "reconnected"
         "connection": (GObject.SignalFlags.RUN_LAST, None, (str, str)),
+        # the tracks of the watched channel stay scrambled (True: nothing
+        # descrambles them) or became clear again (lindvb.scramblewatch)
+        "scrambled": (GObject.SignalFlags.RUN_LAST, None, (bool,)),
     }
 
     def __init__(self, channel, adapter, frontend, settings, ca_provider=None, tuner=None,
@@ -324,7 +338,8 @@ class Capture(GObject.Object):
             from .atsc import AtscGuide
             self._atsc = AtscGuide(self.epg_language)
         # the buffer (lindvb.timeshift): disk, RAM or the small one
-        self.plan = timeshift.plan(settings, live=live)
+        self.reception = timeshift.reception(channel, settings, self.tuner)
+        self.plan = timeshift.plan(settings, live=live, reception=self.reception)
         # the time limit of the buffer (stage G), on top of its size
         self._limit_s = timeshift.limit_minutes(settings, radio=channel.radio) * 60
         self._time_limit = None
@@ -440,6 +455,13 @@ class Capture(GObject.Object):
             a.link(b)
         if filt is not None:
             self._probe(filt.get_static_pad("src"), self._drop_probe)
+        # scrambled tracks after the descrambler (lindvb.scramblewatch): the
+        # live view then offers no timeshift over a buffer without a picture
+        self.scrambled = False
+        self._scramble = None
+        if not ipstream.is_stream(self.tuner):
+            self.watch_scrambling(channel)
+            self._probe(parse.get_static_pad("sink"), self._scramble_probe)
 
         if self.ca is not None:
             # Descramble the stream before it is parsed and written to disk, so
@@ -839,12 +861,60 @@ class Capture(GObject.Object):
             self._hdhr_status.start()
         elif self._direct is not None and not self._start_direct():
             return
-        if self.pipeline.set_state(Gst.State.PLAYING) == Gst.StateChangeReturn.FAILURE:
-            self._log_busy()
-            self.emit("error", f"Could not open DVB adapter {self.adapter}.")
+        if self._tunes_in_start():
+            self._start_in_thread()
+            return
+        self._started(self.pipeline.set_state(Gst.State.PLAYING))
+
+    def _tunes_in_start(self):
+        """True for dvbsrc: it tunes inside the state change and waits there
+        up to its tuning timeout (10 s) for a lock."""
+        f = self._src.get_factory() if self._src is not None else None
+        return f is not None and f.get_name() == "dvbsrc"
+
+    def _start_in_thread(self):
+        """Start dvbsrc in a thread, so the window keeps answering while a
+        weak signal takes long to lock or never does (the main loop stood
+        still for up to 10 s, and dvbsrc's messages piled up on the bus)."""
+        done = self._tune_done = threading.Event()
+
+        def protect():
+            # the frontend, demux and DVR are open from the start of the tune
+            dvbfds.protect()
+            return not done.is_set()
+
+        def work():
+            ret = self.pipeline.set_state(Gst.State.PLAYING)
+            done.set()
+            GLib.idle_add(lambda: (self._started(ret), False)[1])
+
+        GLib.timeout_add(200, protect)
+        threading.Thread(target=work, daemon=True, name=f"tune-adapter{self.adapter}").start()
+
+    def _end_tuning(self):
+        """Let a dvbsrc that still waits for a lock give up now. The state
+        change to NULL waits for the one to PLAYING, and dvbsrc waits there up
+        to its tuning timeout (10 s) for a lock that may never come (no signal,
+        a satellite the switch does not reach): zapping away from such a
+        channel froze the window that long. dvbsrc reads the timeout on every
+        round of its lock loop, so a timeout of 1 ends the loop at once."""
+        done = getattr(self, "_tune_done", None)
+        if done is None or done.is_set() or self._src is None:
+            return
+        try:
+            self._src.set_property("tuning-timeout", 1)
+        except TypeError:
+            pass
+
+    def _started(self, ret):
         # dvbsrc has opened the frontend, demux and DVR now: keep them out of
         # the HbbTV browser's processes (lindvb.dvbfds)
         dvbfds.protect()
+        if self.store.finished:          # stopped while it was tuning
+            return
+        if ret == Gst.StateChangeReturn.FAILURE:
+            self._log_busy()
+            self.emit("error", f"Could not open DVB adapter {self.adapter}.")
         self._start_time_limit()
 
     def _log_busy(self):
@@ -1162,8 +1232,47 @@ class Capture(GObject.Object):
 
     @property
     def timeshift(self):
-        """Can the live view pause and jump back in this capture's buffer?"""
-        return self.plan.full
+        """Can the live view pause and jump back in this capture's buffer?
+        Not while the watched channel stays scrambled: nothing in the buffer
+        could be shown."""
+        return self.plan.full and not self.scrambled
+
+    def watch_scrambling(self, channel):
+        """Watch the tracks of *channel* (the one the live view plays, which
+        can be another service of this transponder) for scrambling."""
+        if getattr(self, "_scramble", None) is not None and \
+                self._scramble.pids == scramblewatch.track_pids(channel):
+            return
+        self._scramble_channel = channel
+        self._scramble = scramblewatch.ScrambleWatch(scramblewatch.track_pids(channel))
+        if self.scrambled:
+            self.scrambled = False
+            self.emit("scrambled", False)
+
+    def _scramble_probe(self, _pad, info):
+        """Streaming thread, on tsparse's sink pad (after the descrambler)."""
+        watch = self._scramble
+        now = time.monotonic()
+        if watch is None or not watch.due(now):
+            return Gst.PadProbeReturn.OK
+        buf = info.get_buffer()
+        if buf is None or buf.get_size() < TS_PACKET:
+            return Gst.PadProbeReturn.OK
+        state = watch.feed(buf.extract_dup(0, buf.get_size()), now)
+        if state is not None:
+            GLib.idle_add(self._scramble_changed, watch, state)
+        return Gst.PadProbeReturn.OK
+
+    def _scramble_changed(self, watch, state):
+        if watch is self._scramble and state != self.scrambled:
+            self.scrambled = state
+            name = getattr(self._scramble_channel, "name", "?")
+            debuglog.write("Timeshift", f"{name}: the picture and sound stay scrambled, "
+                                        "timeshift is off" if state else
+                                        f"{name}: the picture and sound are clear again, "
+                                        "timeshift is on")
+            self.emit("scrambled", state)
+        return False
 
     def set_live(self):
         """The live view joined a capture that so far only recorded: give it
@@ -1171,7 +1280,7 @@ class Capture(GObject.Object):
         segment; multifilesink reads both properties at each new file)."""
         if self.plan.full or timeshift.mode(self.settings) != "ram":
             return
-        p = timeshift.plan(self.settings, live=True)
+        p = timeshift.plan(self.settings, live=True, reception=getattr(self, "reception", None))
         if not p.full or p.dir != self.plan.dir:
             return
         self.plan = p
@@ -1186,6 +1295,7 @@ class Capture(GObject.Object):
         self._time_limit = None
         if self.ca is not None:
             self.ca.stop()
+        self._end_tuning()
         self.pipeline.set_state(Gst.State.NULL)
         self._let_go()
         for ext in getattr(self, "_observers", []) + getattr(self, "_filters", []):
@@ -1260,7 +1370,8 @@ class Capture(GObject.Object):
             for k in ("signal", "snr", "ber", "unc"):
                 st.pop(k, None)
             v5 = directtune.dvb_stats(fe.read())
-            st.update((k, v5[k]) for k in ("signal", "snr", "ber", "unc") if k in v5)
+            st.update((k, v5[k]) for k in ("signal", "snr", "ber", "unc", "post_ber")
+                      if k in v5)
         return st
 
     def _v5_frontend(self):
@@ -1293,12 +1404,19 @@ class Capture(GObject.Object):
                     if section.section_type == GstMpegts.SectionType.PAT and \
                             self._tvh is not None:
                         self._learn_service(section)
-                    elif section.section_type == GstMpegts.SectionType.PAT and not self.tsid:
+                    elif section.section_type == GstMpegts.SectionType.PAT and \
+                            section.subtable_extension and \
+                            section.subtable_extension != self.tsid:
+                        # a channel without a transport stream id, or with a wrong
+                        # one (dvbv5-scan wrote the network's first transponder's
+                        # for every channel): the PAT tells the real one
                         self.tsid = section.subtable_extension
                         self.emit("tsid", self.tsid)
                     elif section.section_type == GstMpegts.SectionType.SDT and \
                             section.table_id == 0x42:
                         self._learn_service_type(section)
+                    elif section.table_id in (0x40, 0x41) and self._tvh is None:
+                        self.emit("nit", section_bytes(section))
                     if self._atsc is not None:
                         for key, events in self._atsc.feed(section, GstMpegts):
                             self.emit("eit", key, events)
@@ -1390,7 +1508,7 @@ class TunerManager(GObject.Object):
         self.plugins = plugins
         self.captures = {}           # adapter -> Capture
         self._probe = probe or tunerprofiles.probe_delivery_systems
-        self._systems = {}           # (adapter, frontend) -> delivery systems
+        self._systems = {}           # (adapter, frontend, device node) -> delivery systems
         # buffers a crashed or killed LinDVB left (on the disk gigabytes, in
         # RAM they would stay until a reboot)
         for folder, size in timeshift.cleanup_stale(settings):
@@ -1402,7 +1520,14 @@ class TunerManager(GObject.Object):
         return {"plugins": self.plugins} if self.plugins is not None else {}
 
     def _systems_for(self, adapter, frontend):
-        key = (adapter, frontend)
+        # the device node is made anew when a stick is plugged in, so another
+        # stick at the same adapter number is asked again
+        try:
+            st = os.stat(f"/dev/dvb/adapter{adapter}/frontend{frontend}")
+            node = (st.st_ino, st.st_ctime_ns)
+        except OSError:
+            node = None
+        key = (adapter, frontend, node)
         if key not in self._systems:
             self._systems[key] = self._probe(adapter, frontend)
         return self._systems[key]

@@ -100,6 +100,7 @@ def test_dvb_stats():
     st = directtune.dvb_stats({"status": {"lock": True}, "cnr_db": 7.5, "signal_dbm": -50.0,
                                "post_ber": 1e-7, "block_errors": 3})
     assert st["lock"] and st["snr"] == 32767 and st["signal"] == 32767 and st["unc"] == 3
+    assert st["post_ber"] == 1e-7
 
 
 def test_single_cable_tuners_share_a_cable():

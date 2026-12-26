@@ -347,8 +347,9 @@ def test_old_sizes_become_the_custom_profile(tmp_path, monkeypatch):
            if k not in ("timeshift_profile", "timeshift_minutes")}
     path.write_text(json.dumps(dict(old, timeshift_max_mb=8000)))
     assert config.Settings()["timeshift_profile"] == "custom"
+    # sizes still at the old default follow the default profile (now "auto")
     path.write_text(json.dumps(old))
-    assert config.Settings()["timeshift_profile"] == "standard"
+    assert config.Settings()["timeshift_profile"] == config.DEFAULTS["timeshift_profile"] == "auto"
 
 
 def test_multifilesink_drops_the_oldest_segments_when_max_files_is_lowered(tmp_path):
@@ -399,3 +400,76 @@ def test_the_capture_sets_max_files_from_the_time_limit(monkeypatch):
     assert props == {"max-files": 5}
     c.store.finished = True
     assert c._trim() is False
+
+
+# -- stage G: the sizes of "auto" follow the way of reception ---------------------------
+
+def test_reception_of_a_channel():
+    from types import SimpleNamespace as Ch
+    s = {"full_transponder": False, "ca_provider": "none"}
+    sat = Ch(delsys="dvb-s2", pmt_pid=0x100, encrypted=False)
+    assert timeshift.reception(sat, s) == "sat"
+    assert timeshift.reception(Ch(delsys="dvb-c", pmt_pid=0x100), s) == "cab"
+    assert timeshift.reception(Ch(delsys="dvb-t2", pmt_pid=0x100), s) == "ter"
+    assert timeshift.reception(Ch(delsys="iptv", pmt_pid=0), s) == "ip"
+    # a local adapter takes the whole transponder: the setting, ATSC, no PMT PID,
+    # a softcam that needs the ECM PIDs
+    assert timeshift.reception(sat, dict(s, full_transponder=True)) == "full"
+    assert timeshift.reception(Ch(delsys="atsc", pmt_pid=0x30), s) == "full"
+    assert timeshift.reception(Ch(delsys="dvb-s2", pmt_pid=0), s) == "full"
+    pay = Ch(delsys="dvb-s2", pmt_pid=0x100, encrypted=True)
+    assert timeshift.reception(pay, dict(s, ca_provider="oscam")) == "full"
+    assert timeshift.reception(pay, dict(s, ca_provider="ci")) == "sat"
+    # network tuners and Tvheadend send one service; a stream profile is internet
+    for kind in ("satip", "hdhomerun", "tvheadend"):
+        assert timeshift.reception(Ch(delsys="dvb-s2", pmt_pid=0), s, {"type": kind}) == "sat"
+    assert timeshift.reception(sat, s, {"type": "stream"}) == "ip"
+
+
+def test_auto_sizes_follow_the_reception(tmp_path):
+    auto = settings(tmp_path, timeshift_profile="auto")
+    sizes = {r: timeshift.max_mb(auto, r, **BIG) for r in timeshift.RECEPTIONS}
+    assert sizes == {"ip": 4096, "ter": 4096, "sat": 6144, "cab": 6144, "full": 16384}
+    assert timeshift.max_mb(auto, **BIG) == 4096          # not known: the standard size
+    ram = settings(tmp_path, timeshift_profile="auto", timeshift_mode="ram")
+    assert timeshift.max_mb(ram, "sat", **BIG) == 1536
+    assert timeshift.max_mb(ram, "full", **BIG) == 2048
+    # no time limit with any of them
+    assert timeshift.limit_minutes(auto, **BIG) == 0
+    # the plan still keeps the reserve on the disk
+    p = timeshift.plan(auto, reception="full", _mem=(16000, 12000), _free=10_000)
+    assert p.size_mb <= 10_000 - timeshift.DISK_RESERVE_MB
+
+
+def test_chosen_profiles_ignore_the_reception(tmp_path):
+    """Only "auto" follows the reception: standard, generous, lean and the
+    own values stay what they are."""
+    for name, mb in (("standard", 4096), ("generous", 16384), ("lean", 2048)):
+        s = settings(tmp_path, timeshift_profile=name)
+        assert {timeshift.max_mb(s, r, **BIG) for r in timeshift.RECEPTIONS} == {mb}
+    own = settings(tmp_path, timeshift_max_mb=777)
+    assert timeshift.max_mb(own, "full", **BIG) == 777
+    # a small machine: auto is lean on every reception
+    auto = settings(tmp_path, timeshift_profile="auto")
+    small = dict(_mem=(3000, 2000), _free=500_000, _mmc=False)
+    assert {timeshift.max_mb(auto, r, **small) for r in timeshift.RECEPTIONS} == {2048}
+
+
+def test_capture_sizes_its_buffer_by_reception(tmp_path, monkeypatch):
+    import pytest
+    pytest.importorskip("gi.repository.Gst")
+    from lindvb import tuner
+    from lindvb.channels import Channel
+    cap, s = _capture(tmp_path, monkeypatch, timeshift_profile="auto")
+    try:
+        assert cap.reception == "ter" and cap.plan.size_mb <= 4096
+    finally:
+        cap.destroy()
+    monkeypatch.setattr(timeshift, "_free_mb", lambda _base: 500_000)
+    monkeypatch.setattr(timeshift, "_on_mmc", lambda _p: False)
+    ch = Channel("Das Erste HD", delsys="dvb-s2", frequency=11494, sid=10301, pmt_pid=0x1450)
+    cap = tuner.Capture(ch, 0, 0, s)
+    try:
+        assert cap.reception == "sat" and cap.plan.size_mb == 6144
+    finally:
+        cap.destroy()

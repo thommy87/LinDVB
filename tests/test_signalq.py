@@ -82,3 +82,23 @@ def test_buffering_never_green():
     m.reset("iptv")
     m.feed_buffering(99)
     assert m.level != GOOD
+
+
+def test_high_bit_error_rate_pulls_down():
+    """The WinTV-dualHD's Si2168 reports a CNR of 34 dB and a block counter
+    that never moves while every tenth bit is wrong: the bar showed green
+    over a broken picture."""
+    clk = Clock()
+    m = Meter(clk)
+    m.reset("dvb")
+    st = {"lock": True, "signal": 0, "snr": 65535, "unc": 114907}
+    m.feed_stats(st)
+    assert m.level == GOOD
+    m.feed_stats(dict(st, post_ber=65.4e-3))
+    assert m.level == BAD
+    clk.t += signalq.UNC_PENALTY_SECONDS + 1
+    m.feed_stats(dict(st, post_ber=2e-5))
+    assert m.level == POOR
+    clk.t += signalq.UNC_PENALTY_SECONDS + 1
+    m.feed_stats(dict(st, post_ber=1e-8))
+    assert m.level == GOOD

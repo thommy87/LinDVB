@@ -35,7 +35,7 @@ import gi
 gi.require_version("Gst", "1.0")
 from gi.repository import GLib, GObject, Gst  # noqa: E402
 
-from . import linkbudget
+from . import linkbudget, trackcatalog
 from .festats import Frontend
 from .i18n import _
 from .receptionlog import ReceptionLog
@@ -641,6 +641,7 @@ class AnalysisSession(GObject.Object):
                 self.bars = player.picture_bars()
             st["bars"] = self.bars
             st["tracks"] = player.audio_track_info()
+            st["catalog"] = player.track_catalog() if hasattr(player, "track_catalog") else []
             loud = player.loudness
             st["loudness"] = {"momentary": loud.momentary, "short": loud.short_term,
                               "integrated": loud.integrated, "lra": loud.loudness_range,
@@ -1194,11 +1195,7 @@ def _audio_sections(session, st):
         if d["kind"] != "audio":
             continue
         e = es.get(pid, {})
-        notes = []
-        if d.get("audio_description"):
-            notes.append(_("audio description"))
-        if d.get("hard_of_hearing"):
-            notes.append(_("clean audio"))
+        notes = audio_notes(d, st.get("catalog"), pid)
         if e.get("mode") and e["mode"] not in ("stereo",):
             notes.append(e["mode"])
         if on and ai == cur:
@@ -1233,7 +1230,7 @@ def _audio_sections(session, st):
     else:
         rows = [(_("Loudness"), _("Loudness is measured for the channel on screen only."))]
     out.append(_section(_("Loudness (EBU R 128)"), rows))
-    lines = []
+    lines = catalog_subtitle_lines(st.get("catalog"))
     for pid, d in pmt.get("streams", []):
         if d["kind"] == "teletext":
             types = {1: _("index"), 2: _("subtitles"), 3: _("info"), 4: _("schedule"),
@@ -1261,6 +1258,41 @@ def _caption_part(label, data):
     else:
         text = _("no text, only commands")
     return f"   {label}: {_kb(size)}, {text}"
+
+
+def _catalog_track(catalog, kind, origin):
+    return next((t for t in catalog or () if t.kind == kind and t.origin == origin), None)
+
+
+def audio_notes(d, catalog, pid):
+    """The notes on the sound on *pid* (described by tsanalysis as *d*): its
+    roles from the track catalog of the channel on screen (stage D), or
+    what the PMT says where the catalog does not know the track."""
+    t = _catalog_track(catalog, trackcatalog.AUDIO, f"pid:0x{pid:X}")
+    if t is None:
+        return [n for n, on in ((_("audio description"), d.get("audio_description")),
+                                (_("clean audio"), d.get("hard_of_hearing"))) if on]
+    notes = [n for n, role in ((_("audio description"), trackcatalog.DESCRIPTION),
+                               (_("clean audio"), trackcatalog.HARD_OF_HEARING),
+                               (_("Clear speech"), trackcatalog.EASY),
+                               (_("Original language"), trackcatalog.ORIGINAL)) if role in t.roles]
+    if not t.playable:
+        notes.append(_("not playable"))
+    return notes
+
+
+def catalog_subtitle_lines(catalog):
+    """The subtitle tracks of the track catalog of the channel on screen, as
+    the subtitle menu names them, with where each comes from; HLS
+    renditions the timeshift buffer does not hold are marked."""
+    from .media_info import language_name
+    lines = []
+    for t in catalog or ():
+        if t.kind != trackcatalog.SUBTITLE:
+            continue
+        text = f"{trackcatalog.label(t, language_name, _)}  ({t.origin})"
+        lines.append(text if t.in_buffer else _("{name} (without timeshift)").format(name=text))
+    return lines
 
 
 def caption_lines(info):

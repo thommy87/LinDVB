@@ -73,6 +73,7 @@ def clear_data(app):
 
 
 AUTOSTART_DELAY = 1.5          # seconds on a channel before its AUTOSTART app loads
+PICTURE_WATCH = 12.0           # seconds after a zap to tell a still picture (IP channel)
 CAROUSEL_TIMEOUT = 30          # seconds to wait for a file of the object carousel
 _companion = None               # lindvb.hbbtvcs.CompanionService of this process
 _views = weakref.WeakKeyDictionary()     # WebView -> HbbTV
@@ -250,6 +251,7 @@ class HbbTV:
         self._drm_timeout = None
         self._tuned_at = 0.0            # monotonic time of the last zap
         self._autostart_timer = None
+        self._picture_timer = None      # watches for a still picture (IP channels)
 
     # -- channel -------------------------------------------------------------
 
@@ -304,6 +306,7 @@ class HbbTV:
             self._unlocked = set()
             self._tuned_at = time.monotonic()
             self._cancel_autostart()
+            self._cancel_picture_watch()
             self.life.channel_changed()
         if self.view is not None and self.life.active:
             self._js("channelChanged", self._channel_json(channel))
@@ -315,6 +318,7 @@ class HbbTV:
     def stopped(self):
         """Live TV stopped (no channel)."""
         self._cancel_autostart()
+        self._cancel_picture_watch()
         self._new_dsmcc(None)
         self.capture = None
         self.life.no_signalling()
@@ -584,6 +588,7 @@ class HbbTV:
         self._notify()
 
     def _on_ait(self, ait):
+        self._watch_picture(ait)
         if DEBUG and (self.life.ait is None or self.life.ait.version != ait.version
                       or len(self.life.ait.apps) != len(ait.apps)):
             try:
@@ -610,6 +615,48 @@ class HbbTV:
             self.life.on_ait(self.life.ait)
             self._notify()
         return False
+
+    def _watch_picture(self, ait):
+        """IP channels (freenet TV connect and the like) broadcast only a still
+        picture; their autostart application plays the programme from the
+        internet at once. Start that application even with autostart off as
+        soon as the broadcast turns out to be a still picture (or nothing)."""
+        if self._picture_timer or self.life.active or \
+                not self.settings.get("hbbtv_ip_channels", True):
+            return
+        app = ait.autostart()
+        if app is None or not ait.url(app).startswith(("http:", "https:")):
+            return
+        if time.monotonic() - self._tuned_at > PICTURE_WATCH:
+            return                              # the AIT changed long after the zap
+        key = self._channel_key
+        self._picture_timer = GLib.timeout_add(500, self._check_picture, key)
+
+    def _check_picture(self, key):
+        from .. import ait as aitmod
+        mon = getattr(self.capture, "ait_monitor", None)
+        if key != self._channel_key or mon is None or not self.enabled or self.life.active:
+            self._picture_timer = None
+            return False
+        verdict = mon.picture.verdict()
+        if verdict in (aitmod.PICTURE_STILL, aitmod.PICTURE_NONE):
+            self._picture_timer = None
+            if DEBUG:
+                log("IP channel:", "still picture" if verdict == aitmod.PICTURE_STILL
+                    else "no picture", "- starting its application")
+            if self.life.start_service_app():
+                self._notify()
+            return False
+        if verdict == aitmod.PICTURE_MOVING or \
+                time.monotonic() - self._tuned_at > PICTURE_WATCH:
+            self._picture_timer = None
+            return False
+        return True
+
+    def _cancel_picture_watch(self):
+        if self._picture_timer:
+            GLib.source_remove(self._picture_timer)
+            self._picture_timer = None
 
     def _cancel_autostart(self):
         if self._autostart_timer:

@@ -12,8 +12,9 @@ interface:
 * ``state()``: a :class:`State`: on or off, the track, whether data arrives
   and whether text was decoded.
 
-There are five: DVB subtitles (bitmaps), teletext (teletextdec),
-CEA-608, CEA-708 and text cues (WebVTT/TTML). Exactly one is on
+There are six: DVB subtitles (bitmaps), teletext (lindvb.ttxdecode),
+CEA-608, CEA-708, text cues (WebVTT/TTML) and the ARIB captions of ISDB
+(:class:`AribRenderer`). Exactly one is on
 (:class:`Switch`); "Off" switches all of them off. Renderers do not know
 each other and share nothing but which one is on.
 
@@ -140,6 +141,48 @@ def teletext_text(data):
     return "\n".join(ln.strip() for ln in text.splitlines() if ln.strip())
 
 
+class TeletextSubtitles:
+    """The text of one teletext subtitle page, read from the PES payloads of
+    the teletext stream (as tsdemux sends them, data identifier first) with
+    lindvb.ttxdecode.
+
+    GStreamer's teletextdec (zvbi) loses about half of the subtitles: on a
+    3sat recording it gave 9 of 15 texts and none of the blank pages between
+    them (Alex, 25.12.2026). A page counts once it is complete, that is once
+    the next header of its magazine begins, so a text never shows half sent.
+
+    ``feed(pes)`` returns the page's new text ("" when it went blank), or
+    None when nothing changed. ``page`` (100..899) can be set at any time."""
+
+    def __init__(self, page=0):
+        from .ttxdecode import TeletextDecoder
+        self._dec = TeletextDecoder()
+        self._page = page
+        self.last = None
+
+    @property
+    def page(self):
+        return self._page
+
+    @page.setter
+    def page(self, number):
+        if number != self._page:
+            self._page, self.last = number, None
+
+    def feed(self, pes):
+        dec = self._dec
+        dec.feed(pes)
+        pg = dec.finished.get(self._page) if self._page else None
+        if pg is None:
+            return None
+        rows = pg.text_rows()[1:]                       # without the header
+        text = "\n".join(t for t in (r.strip() for r in rows) if t)
+        if text == self.last:
+            return None
+        self.last = text
+        return text
+
+
 def _page(track):
     origin = getattr(track, "origin", "")
     try:
@@ -149,10 +192,10 @@ def _page(track):
 
 
 class TeletextRenderer(Renderer):
-    """Teletext subtitle pages, decoded by teletextdec.
+    """Teletext subtitle pages, decoded by :class:`TeletextSubtitles`.
 
     ``element`` is a bin to link the teletext pad of tsdemux to: leaky
-    queue, teletextdec, appsink. *on_text(text)* gets each new text and ""
+    queue, appsink. *on_text(text)* gets each new text and ""
     when the page goes off; it is called from a streaming thread.
 
     *warm*: keep decoding while off (showing nothing), as the old path does.
@@ -174,20 +217,13 @@ class TeletextRenderer(Renderer):
         q.set_property("max-size-time", 0)
         q.set_property("max-size-bytes", 0)
         q.connect("overrun", self._overrun)
-        dec = Gst.ElementFactory.make("teletextdec")
-        dec.set_property("page", page)
-        dec.set_property("subtitles-mode", True)
-        dec.set_property("subtitles-template", "%s\n")
-        cf = Gst.ElementFactory.make("capsfilter")
-        cf.set_property("caps", Gst.Caps.from_string("text/x-raw,format=utf-8"))
         sink = Gst.ElementFactory.make("appsink")
         sink.set_property("sync", sync)
         sink.set_property("async", False)
         sink.set_property("emit-signals", True)
-        sink.set_property("max-buffers", 4)
-        sink.set_property("drop", True)
+        sink.set_property("max-buffers", 0)      # every packet counts: the queue drops
         sink.connect("new-sample", self._on_sample)
-        chain = (q, dec, cf, sink)
+        chain = (q, sink)
         for e in chain:
             self.element.add(e)
         for a, b in zip(chain, chain[1:]):
@@ -196,7 +232,7 @@ class TeletextRenderer(Renderer):
         self.element.add_pad(Gst.GhostPad.new("sink", pad))
         # "Off" takes in no data (unless warm): buffers are dropped before the queue
         pad.add_probe(Gst.PadProbeType.BUFFER, self._intake)
-        self._dec = dec
+        self._subs = TeletextSubtitles(page)
         self.warm = warm
 
     # -- the interface ---------------------------------------------------------------
@@ -206,7 +242,8 @@ class TeletextRenderer(Renderer):
         if not page:
             self.off()
             return
-        self._dec.set_property("page", page)
+        self._subs.page = page
+        self._subs.last = None          # the next complete page shows, even unchanged
         self._state = State(TELETEXT, on=True, track=track.origin)
 
     def off(self):
@@ -235,16 +272,16 @@ class TeletextRenderer(Renderer):
     def _on_sample(self, sink):
         from gi.repository import Gst
         sample = sink.emit("pull-sample")
-        s = self._state
-        if sample is None or not s.on:
+        if sample is None:
             return Gst.FlowReturn.OK
         buf = sample.get_buffer()
         ok, info = buf.map(Gst.MapFlags.READ)
         if not ok:
             return Gst.FlowReturn.OK
-        text = teletext_text(info.data)
+        text = self._subs.feed(bytes(info.data))   # also while off (warm): the pages go on
         buf.unmap(info)
-        if text != s.last:
+        s = self._state
+        if s.on and text is not None and text != s.last:
             s.last = text
             s.decoded += 1
             self._on_text(text)
@@ -1288,3 +1325,152 @@ def _few(texts):
     shown = ", ".join(repr(t[:40]) for t in texts[:3])
     more = f" and {len(texts) - 3} more" if len(texts) > 3 else ""
     return (shown + more) or "none"
+
+
+# captions of the ARIB renderer that wait for the video clock
+ARIB_EARLY_KEEP = 50
+
+
+def arib_origin(pid, number):
+    """The track origin of ARIB captions: their PID and language number."""
+    return f"arib:0x{pid:X}:{number}"
+
+
+def arib_key(origin):
+    """(PID, language number) of an ARIB track origin, None for another."""
+    try:
+        kind, pid, number = (origin or "").split(":")
+        return (int(pid, 16), int(number)) if kind == "arib" else None
+    except ValueError:
+        return None
+
+
+class AribRenderer(Renderer):
+    """The ARIB closed captions of ISDB (lindvb.aribcap): the sixth renderer.
+
+    tsdemux hands the caption PES on to nobody, so the player puts a probe in
+    front of it, but only while this renderer is on (``wants_stream``):
+    :meth:`feed` (a streaming thread) gets the transport stream then, finds
+    the captions of the track shown and decodes them. Off, no packet goes
+    through Python. The tracks themselves come from the PMT the player sees
+    anyway (:meth:`pmt`); the languages the captions announce come with the
+    first data (*on_tracks*).
+
+    *post(fn, *args)* runs a call on the main loop (GLib.idle_add);
+    *position()* is the stream time of the picture shown (ns) and
+    *clock_offset()* the video clock's offset (lindvb.tsclock), None while
+    it is not known."""
+
+    kind = ARIB
+
+    def __init__(self, sid, position, clock_offset, on_text, post, on_tracks=None):
+        self.sid = sid
+        self._position = position
+        self._clock_offset = clock_offset
+        self._on_text = on_text
+        self._post = post
+        self._on_tracks = on_tracks or (lambda tracks: None)
+        self._state = State(ARIB)
+        self._feed = None                # the aribcap.AribFeed while on
+        self._drawer = None
+        self._key = None                 # (PID, language number) shown
+        self._early = []
+        self._pmt = b""
+
+    @property
+    def wants_stream(self):
+        return self._feed is not None
+
+    def pmt(self, section):
+        """The PMT section of what plays: the next feed starts with it."""
+        self._pmt = bytes(section)
+
+    def show(self, track):
+        from . import aribcap
+        self.off()
+        key = arib_key(getattr(track, "origin", ""))
+        if key is None:
+            return
+        feed = aribcap.AribFeed(self.sid,
+                                lambda tracks: self._post(self._tracks, feed, tracks),
+                                lambda *caption: self._post(self._caption, feed, *caption))
+        if self._pmt:
+            feed.use_pmt(self._pmt)
+        self._key, self._early = key, []
+        self._drawer = CaptionDrawer(self._position, self._shown)
+        self._drawer.start()
+        self._state = State(ARIB, on=True, track=track.origin)
+        self._feed = feed
+
+    def off(self):
+        feed, self._feed = self._feed, None
+        drawer, self._drawer = self._drawer, None
+        self._early, self._key = [], None
+        if drawer is not None:
+            drawer.stop()
+        if feed is not None or self._state.on:
+            self._state = State(ARIB, last=self._state.last)
+        return drawer
+
+    def state(self):
+        return self._state
+
+    # -- streaming thread ---------------------------------------------------------------
+
+    def feed(self, data):
+        feed = self._feed
+        if feed is not None:
+            self._state.data += 1
+            feed.feed(data)
+
+    def flush(self):
+        """A seek: what was in progress, and the captions from before, go."""
+        feed = self._feed
+        if feed is not None:
+            feed.flush()
+            self._post(self._seeked, feed)
+
+    # -- main loop ----------------------------------------------------------------------
+
+    def _seeked(self, feed):
+        if feed is self._feed and self._drawer is not None:
+            self._early = []
+            self._drawer.stop()
+            self._drawer.start()
+        return False
+
+    def _tracks(self, feed, tracks):
+        if feed is self._feed:
+            self._on_tracks(tracks)
+        return False
+
+    def _caption(self, feed, pid, number, text, pts, seconds):
+        """A caption, a little before its picture shows."""
+        if feed is self._feed and (pid, number) == self._key:
+            self._early.append((text, pts, seconds))
+            del self._early[:-ARIB_EARLY_KEEP]
+            self.draw_due()
+        return False
+
+    def draw_due(self):
+        """Hand the drawer the captions that wait, once the clock is known."""
+        from . import aribcap
+        offset = self._clock_offset()
+        if offset is None or self._drawer is None:
+            return
+        early, self._early = self._early, []
+        for text, pts, seconds in early:
+            t = None if pts is None else aribcap.stream_time(pts, offset, self._position())
+            self._drawer.add(text, t)
+            if text and seconds and t is not None:
+                self._drawer.add("", t + round(seconds * 1_000_000_000))
+
+    def _shown(self, text):
+        if text:
+            self._state.decoded += 1
+            self._state.last = text
+        self._on_text(text)
+
+    def summary(self, drawer=None):
+        d = drawer or self._drawer
+        return d.summary() if d is not None else ""

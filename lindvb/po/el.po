@@ -4316,6 +4316,10 @@ msgstr "ο δίσκος είναι σχεδόν γεμάτος"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Η χρονομετατόπιση είναι ανενεργή (Προτιμήσεις › Αναπαραγωγή)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "Το {name} είναι κρυπτογραφημένο και δεν αποκρυπτογραφείται: η χρονομετατόπιση είναι ανενεργή"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Αποσφαλμάτωση"
@@ -6263,6 +6267,152 @@ msgstr "Περιγραφή"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Διακριτικό κλήσης"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nΑνάγνωση των αριθμών καναλιών από τα δίκτυα…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Το δίκτυο εκπέμπει περιφερειακά κανάλια. Ποια περιοχή παρακολουθείτε;"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Τα κανάλια που έχασαν τον αριθμό τους υπέρ άλλου μπορούν να τον πάρουν στον επεξεργαστή καναλιών.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Το δίκτυο προσφέρει πολλές λίστες καναλιών. Ποια να αριθμήσει τα κανάλια;"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Αριθμός {n}: {winner}· μετακινήθηκαν: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Κεραία"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Οι αριθμοί των εθνικών ή περιφερειακών πολυπλεκτών, όπως τους δείχνει μια τηλεόραση."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Πολλά καλωδιακά δίκτυα στέλνουν δικούς τους αριθμούς."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Οι δορυφορικοί αριθμοί ανήκουν συνήθως στο πακέτο ενός παρόχου."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Αριθμός καναλιού"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Αριθμοί καναλιών"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Ο αριθμός που δίνει το δίκτυο στο κανάλι (0: κανένας). Αν δύο κανάλια θέλουν τον ίδιο αριθμό, εισαγάγετέ τον εδώ σε αυτό που πρέπει να τον έχει· το άλλο μετακινείται σε ελεύθερο αριθμό από το 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Αριθμοί από το δίκτυο: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "δεν αναπαράγεται"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Εκκίνηση καναλιών διαδικτύου"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Τα κανάλια που εκπέμπουν μόνο σταθερή εικόνα, όπως το freenet TV connect, παίζουν αμέσως το πρόγραμμά τους από το διαδίκτυο."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "Το GStreamer κόλλησε ({n} ροές δεν μπόρεσαν να σταματήσουν). Επανεκκινήστε το LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Μίξη της ακουστικής περιγραφής"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Ορισμένα κανάλια (Ηνωμένο Βασίλειο, Ιρλανδία, Σκανδιναβία, Αυστραλία, Νέα Ζηλανδία) στέλνουν μόνο τη φωνή του αφηγητή. Το LinDVB την αναπαράγει μαζί με τον κύριο ήχο και χαμηλώνει τον κύριο ήχο όσο μιλά ο αφηγητής. Ισχύει για δορυφορικά, καλωδιακά και επίγεια κανάλια από την επόμενη αλλαγή καναλιού· όχι με passthrough ήχου."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Η αυτόματη επιλογή κρατά περίπου μία ώρα σε κάθε τρόπο λήψης: διαδίκτυο και DVB-T 4 GB, DVB-S και DVB-C 6 GB, ολόκληρος αναμεταδότης 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Αναφορά προβλήματος…"
+
+msgid "Report a Problem"
+msgstr "Αναφορά προβλήματος"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Περιγράψτε τι πήγε στραβά. Τίποτα δεν αποστέλλεται μέχρι να επιλέξετε «Αποστολή αναφοράς», και τότε μόνο ό,τι δείχνει αυτό το παράθυρο."
+
+msgid "What happened"
+msgstr "Τι συνέβη"
+
+msgid "What you expected (optional)"
+msgstr "Τι περιμένατε (προαιρετικό)"
+
+msgid "GitHub user name (optional)"
+msgstr "Όνομα χρήστη GitHub (προαιρετικό)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Μόνο για να σας αναφέρουμε αν η αναφορά δημοσιευτεί στο GitHub."
+
+msgid "Include diagnostics"
+msgstr "Συμπερίληψη διαγνωστικών"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Η λειτουργία εντοπισμού σφαλμάτων είναι απενεργοποιημένη, οπότε περιλαμβάνονται μόνο τα τελευταία μηνύματα αυτής της εκτέλεσης. Για πληρέστερη αναφορά, ενεργοποιήστε την, επαναλάβετε ό,τι πήγε στραβά και αναφέρετέ το μετά."
+
+msgid "Turn On Debug Mode"
+msgstr "Ενεργοποίηση εντοπισμού σφαλμάτων"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "Η «Αποστολή αναφοράς» στέλνει τα στοιχεία όπως φαίνονται· μπορείτε να αλλάξετε ή να διαγράψετε οτιδήποτε. Το «Άνοιγμα στο GitHub» τα αποθηκεύει σε αρχείο για να το επισυνάψετε εκεί· δεν μπαίνουν ποτέ στον σύνδεσμο."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Η αναφορά πηγαίνει εμπιστευτικά στην ομάδα του LinDVB μέσω email. Αν πρόκειται για πραγματικό πρόβλημα, ίσως τη δημοσιεύσουμε στο GitHub μαζί με την περιγραφή σας και τα διαγνωστικά για να το παρακολουθούμε, γι’ αυτό παραλείψτε οτιδήποτε εμπιστευτικό."
+
+msgid "Open on GitHub"
+msgstr "Άνοιγμα στο GitHub"
+
+msgid "Send Report"
+msgstr "Αποστολή αναφοράς"
+
+msgid "Your e-mail program has the report"
+msgstr "Το πρόγραμμα email σας έχει την αναφορά"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Στείλτε το έτοιμο μήνυμα στο {address} για να ολοκληρώσετε. Το LinDVB δεν στέλνει τίποτα μόνο του."
+
+msgid "No e-mail program could be opened"
+msgstr "Δεν ήταν δυνατό να ανοίξει πρόγραμμα email"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Η αναφορά αντιγράφηκε. Επικολλήστε την σε μήνυμα προς {address} με θέμα «{subject}»."
+
+msgid "Save the report to attach"
+msgstr "Αποθήκευση αναφοράς για επισύναψη"
+
+msgid "The issue form opens in your browser"
+msgstr "Η φόρμα του issue ανοίγει στον περιηγητή"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Επισυνάψτε το {name} στο issue (σύρετέ το στο πεδίο Diagnostics) και μετά υποβάλετέ το."
+
+msgid "Check the issue and submit it."
+msgstr "Ελέγξτε το issue και υποβάλετέ το."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

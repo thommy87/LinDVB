@@ -4704,6 +4704,10 @@ msgstr "սկավառակը գրեթե լիքն է"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Timeshift-ն անջատված է (Կարգավորումներ › Նվագարկում)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name}-ը կոդավորված է և չի ապակոդավորվում. Timeshift-ն անջատված է"
+
 msgid "HbbTV: the application is not signalled on this channel"
 msgstr "HbbTV՝ հավելվածը այս ալիքում ազդանշանավորված չէ"
 
@@ -6622,6 +6626,152 @@ msgstr "Նկարագրություն"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Կանչանշան"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nՑանցերի ալիքների համարները կարդացվում են…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Ցանցը հեռարձակում է տարածաշրջանային ալիքներ։ Ո՞ր տարածաշրջանն եք դիտում։"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Այն ալիքները, որոնք կորցրել են իրենց համարը մեկ այլի օգտին, կարող են այն ստանալ ալիքների խմբագրիչում։\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Ցանցն առաջարկում է ալիքների մի քանի ցուցակ։ Ո՞րը պետք է համարակալի ալիքները։"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Համար {n}՝ {winner}. տեղափոխված՝ {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Ալեհավաք"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Ազգային կամ տարածաշրջանային մուլտիպլեքսների համարները, ինչպես դրանք ցույց է տալիս հեռուստացույցը։"
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Շատ մալուխային ցանցեր ուղարկում են իրենց համարները։"
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Արբանյակային համարները սովորաբար պատկանում են մեկ մատակարարի փաթեթին։"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Ալիքի համար"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Ալիքների համարներ"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Համարը, որը ցանցը տալիս է ալիքին (0՝ չկա)։ Եթե երկու ալիք ուզում են նույն համարը, մուտքագրեք այն այստեղ այն ալիքի համար, որը պետք է ունենա այն. մյուսը կտեղափոխվի 850-ից սկսվող ազատ համարի։"
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Համարներ ցանցից՝ {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "հնարավոր չէ նվագարկել"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Գործարկել ինտերնետային ալիքները"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Ալիքները, որոնք հեռարձակում են միայն անշարժ պատկեր, օրինակ՝ freenet TV connect, անմիջապես նվագարկում են իրենց հաղորդումը ինտերնետից։"
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer-ը կախված է ({n} հոսք հնարավոր չեղավ կանգնեցնել)։ Խնդրում ենք վերագործարկել LinDVB-ն։"
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Խառնել աուդիոնկարագրությունը"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Որոշ ալիքներ (Միացյալ Թագավորություն, Իռլանդիա, Սկանդինավյան երկրներ, Ավստրալիա, Նոր Զելանդիա) ուղարկում են միայն պատմողի ձայնը։ LinDVB-ն այն նվագարկում է հիմնական ձայնի հետ միասին և իջեցնում է հիմնական ձայնը, մինչ պատմողը խոսում է։ Վերաբերում է արբանյակային, մալուխային և եթերային ալիքներին՝ հաջորդ ալիքափոխումից սկսած. ոչ աուդիո passthrough-ի դեպքում։"
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Ավտոմատը յուրաքանչյուր ընդունման դեպքում պահում է մոտ մեկ ժամ. ինտերնետ և DVB-T 4 GB, DVB-S և DVB-C 6 GB, ամբողջ տրանսպոնդեր 16 GB։"
+
+msgid "Report a Problem…"
+msgstr "Հայտնել խնդրի մասին…"
+
+msgid "Report a Problem"
+msgstr "Հայտնել խնդրի մասին"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Նկարագրեք, թե ինչն է սխալ գնացել։ Ոչինչ չի ուղարկվում, մինչև չընտրեք «Ուղարկել հաշվետվությունը», և այդ ժամանակ միայն այն, ինչ ցույց է տալիս այս պատուհանը։"
+
+msgid "What happened"
+msgstr "Ինչ պատահեց"
+
+msgid "What you expected (optional)"
+msgstr "Ինչ էիք սպասում (ըստ ցանկության)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub-ի օգտանուն (ըստ ցանկության)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Միայն ձեզ նշելու համար, եթե հաշվետվությունը հրապարակվի GitHub-ում։"
+
+msgid "Include diagnostics"
+msgstr "Ներառել ախտորոշումը"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Վրիպազերծման ռեժիմն անջատված է, ուստի ներառված են միայն այս գործարկման վերջին հաղորդագրությունները։ Ավելի ամբողջական հաշվետվության համար միացրեք այն, կրկնեք սխալը և հետո հայտնեք։"
+
+msgid "Turn On Debug Mode"
+msgstr "Միացնել վրիպազերծման ռեժիմը"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "«Ուղարկել հաշվետվությունը»-ն ուղարկում է տվյալները այնպես, ինչպես ցուցադրված են․ կարող եք դրանցում ցանկացած բան փոխել կամ ջնջել։ «Բացել GitHub-ում»-ը պահում է դրանք ֆայլում՝ այնտեղ կցելու համար․ դրանք երբեք չեն դրվում հղման մեջ։"
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Հաշվետվությունը գաղտնի ուղարկվում է LinDVB թիմին էլ. փոստով։ Եթե դա իրական խնդիր է, կարող ենք այն հրապարակել GitHub-ում ձեր նկարագրության և ախտորոշման հետ՝ հետևելու համար, ուստի բաց թողեք ամեն գաղտնի բան։"
+
+msgid "Open on GitHub"
+msgstr "Բացել GitHub-ում"
+
+msgid "Send Report"
+msgstr "Ուղարկել հաշվետվությունը"
+
+msgid "Your e-mail program has the report"
+msgstr "Ձեր էլ. փոստի ծրագրում է հաշվետվությունը"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Ավարտելու համար ուղարկեք պատրաստված նամակը {address} հասցեին։ LinDVB-ն ինքը ոչինչ չի ուղարկում։"
+
+msgid "No e-mail program could be opened"
+msgstr "Չհաջողվեց բացել էլ. փոստի ծրագիր"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Հաշվետվությունը պատճենված է։ Տեղադրեք այն {address} հասցեին ուղղված նամակում՝ «{subject}» թեմայով։"
+
+msgid "Save the report to attach"
+msgstr "Պահել հաշվետվությունը կցելու համար"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue-ի ձևը բացվում է դիտարկիչում"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Կցեք {name}-ը issue-ին (քաշեք Diagnostics դաշտ), ապա ուղարկեք։"
+
+msgid "Check the issue and submit it."
+msgstr "Ստուգեք issue-ն և ուղարկեք։"
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

@@ -276,6 +276,16 @@ class AribFeed:
             i += TS_PACKET + self._gap
         self._rest = data[i:] if i >= 0 else b""
 
+    def use_pmt(self, section):
+        """Start with the PMT the player already saw, so that the captions
+        are found without waiting for the tables to come round again."""
+        try:
+            pmt = parse_pmt(bytes(section))
+        except ValueError:
+            return
+        if not self.sid or pmt.program_number == self.sid:
+            self._read_pmt(bytes(section))
+
     def _table_packet(self, pid, packet):
         for section in (self._pat if pid == 0 else self._pmt).feed(packet):
             if pid == 0:

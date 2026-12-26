@@ -4704,6 +4704,10 @@ msgstr "disku është pothuajse plot"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Timeshift është joaktiv (Parapëlqimet › Luajtja)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} është i koduar dhe nuk po deshifrohet: timeshift është joaktiv"
+
 msgid "HbbTV: the application is not signalled on this channel"
 msgstr "HbbTV: aplikacioni nuk sinjalizohet në këtë kanal"
 
@@ -6627,6 +6631,152 @@ msgstr "Përshkrimi"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Shenja e thirrjes"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nPo lexohen numrat e kanaleve nga rrjetet…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Rrjeti transmeton kanale rajonale. Cilin rajon shikoni?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanalet që humbën numrin e tyre në favor të një tjetri mund ta marrin atë te redaktori i kanaleve.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Rrjeti ofron disa lista kanalesh. Cila duhet t’i numërojë kanalet?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numri {n}: {winner}; të zhvendosur: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenë"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Numrat e multiplekseve kombëtare ose rajonale, siç i tregon një televizor."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Shumë rrjete kabllore dërgojnë numrat e tyre."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Numrat satelitorë zakonisht i përkasin paketës së një ofruesi."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Numri i kanalit"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Numrat e kanaleve"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Numri që rrjeti i jep kanalit (0: asnjë). Nëse dy kanale duan të njëjtin numër, shkruajeni këtu te ai që duhet ta ketë; tjetri kalon në një numër të lirë nga 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numrat nga rrjeti: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nuk mund të luhet"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Nis kanalet e internetit"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanalet që transmetojnë vetëm një pamje të palëvizshme, si freenet TV connect, luajnë menjëherë programin e tyre nga interneti."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer është bllokuar ({n} transmetime nuk u ndalën dot). Ju lutemi rinisni LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Përziej përshkrimin zanor"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Disa kanale (Mbretëria e Bashkuar, Irlanda, vendet nordike, Australia, Zelanda e Re) dërgojnë vetëm zërin e rrëfyesit. LinDVB e luan atë së bashku me zërin kryesor dhe e ul këtë të fundit ndërsa rrëfyesi flet. Vlen për kanalet satelitore, kabllore dhe me antenë nga ndërrimi i ardhshëm i kanalit; jo me passthrough audio."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Automatik ruan rreth një orë për çdo lloj marrjeje: interneti dhe DVB-T 4 GB, DVB-S dhe DVB-C 6 GB, një transponder i tërë 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Raporto një problem…"
+
+msgid "Report a Problem"
+msgstr "Raporto një problem"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Përshkruani çfarë shkoi keq. Asgjë nuk dërgohet derisa të zgjidhni “Dërgo raportin”, dhe atëherë vetëm ajo që tregon kjo dritare."
+
+msgid "What happened"
+msgstr "Çfarë ndodhi"
+
+msgid "What you expected (optional)"
+msgstr "Çfarë prisnit (opsionale)"
+
+msgid "GitHub user name (optional)"
+msgstr "Emri i përdoruesit në GitHub (opsionale)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Vetëm për t’ju përmendur nëse raporti publikohet në GitHub."
+
+msgid "Include diagnostics"
+msgstr "Përfshi diagnostikimin"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Mënyra e korrigjimit është e fikur, ndaj përfshihen vetëm mesazhet e fundit të këtij ekzekutimi. Për një raport më të plotë, ndizeni, përsëritni atë që shkoi keq dhe pastaj raportojeni."
+
+msgid "Turn On Debug Mode"
+msgstr "Ndiz mënyrën e korrigjimit"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“Dërgo raportin” i dërgon të dhënat siç shfaqen; mund të ndryshoni ose fshini çdo gjë në to. “Hape në GitHub” i ruan në një skedar për ta bashkëngjitur atje; nuk vendosen kurrë në lidhje."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Raporti shkon në mënyrë private te ekipi i LinDVB me email. Nëse është problem i vërtetë, mund ta publikojmë në GitHub bashkë me përshkrimin tuaj dhe diagnostikimin për ta ndjekur, ndaj lini jashtë çdo gjë konfidenciale."
+
+msgid "Open on GitHub"
+msgstr "Hape në GitHub"
+
+msgid "Send Report"
+msgstr "Dërgo raportin"
+
+msgid "Your e-mail program has the report"
+msgstr "Programi juaj i email-it e ka raportin"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Dërgojeni mesazhin e përgatitur te {address} për të përfunduar. LinDVB nuk dërgon asgjë vetë."
+
+msgid "No e-mail program could be opened"
+msgstr "Nuk u hap dot asnjë program email-i"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Raporti u kopjua. Ngjiteni në një mesazh për {address} me subjektin “{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Ruaj raportin për bashkëngjitje"
+
+msgid "The issue form opens in your browser"
+msgstr "Formulari i issue hapet në shfletues"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Bashkëngjitni {name} te issue (tërhiqeni në fushën Diagnostics), pastaj dërgojeni."
+
+msgid "Check the issue and submit it."
+msgstr "Kontrolloni issue dhe dërgojeni."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

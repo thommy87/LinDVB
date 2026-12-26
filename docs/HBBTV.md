@@ -29,6 +29,7 @@ Preferences ▸ Tuner and Channels ▸ HbbTV:
 |---|---|---|
 | Interactive services (HbbTV) | on | Watch the AIT and offer the red button |
 | Start automatically | off | Start the AUTOSTART application by itself, as a TV does (that application shows the "red button" banner). It loads 1.5 s after a zap, so zapping through channels loads no pages. Off: only with the red button. Note that autostarted applications report every channel you watch to the broadcaster |
+| Start internet channels | on | Channels that broadcast only a still picture and play their programme from the internet through their application (freenet TV connect on DVB-T2 and the like) start that application by themselves, also with autostart off. See "IP channels" below |
 | Subtitles in media libraries | off | `configuration.subtitlesEnabled`; DASH videos start with subtitles on |
 | Audio description in media libraries | off | `configuration.audioDescriptionEnabled`; DASH videos prefer the describing soundtrack |
 | Teletext from the interactive service | on | TXT opens the HbbTV teletext of the channel where there is one |
@@ -42,6 +43,19 @@ The HbbTV side of a bug report (the AIT, launched URLs, createApplication,
 navigations, keys, video errors, the application's console messages and what it
 asks the terminal: hasCapability, isObjectSupported, canPlayType …) is in the
 log of **Preferences ▸ Debug ▸ Debug mode**, `~/.cache/lindvb/debug.log`.
+
+**IP channels** (hybrid channels such as freenet TV connect on DVB-T2) are
+broadcast services that carry only a still picture and an AUTOSTART
+application; the application plays the programme from the internet (MPEG-DASH
+in an A/V control object) as soon as it runs. LinDVB looks at the video of
+each channel for up to 12 seconds after a zap (`lindvb.ait.PictureProbe`): a
+picture flagged as still in the PMT (`still_picture_flag`,
+`AVC_still_present`), fewer than 5 pictures a second or less than 100 kbit/s
+over 3 seconds, a video stream that sends nothing for 6 seconds, or a service
+without picture and sound counts as a still picture. Then the application
+starts like with the red button (youth protection applies, Esc closes it for
+this channel). Channels with a moving picture and radio channels keep
+waiting for the red button.
 
 **DVB-I internet channels** have no broadcast AIT. Their service list links the
 applications instead (an XML AIT or an application page), and LinDVB starts

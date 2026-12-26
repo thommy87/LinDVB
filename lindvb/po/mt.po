@@ -4316,6 +4316,10 @@ msgstr "id-diska hija kważi mimlija"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "It-timeshift huwa mitfi (Preferenzi › Riproduzzjoni)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} huwa kriptat u mhux qed jiġi dekriptat: it-timeshift huwa mitfi"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Debugging"
@@ -6263,6 +6267,152 @@ msgstr "Deskrizzjoni"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Sinjal tas-sejħa"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nQed jinqraw in-numri tal-kanali min-netwerks…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "In-netwerk jxandar kanali reġjonali. Liema reġjun tara?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanali li tilfu n-numru tagħhom favur ieħor jistgħu jieħduh fl-editur tal-kanali.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "In-netwerk joffri diversi listi ta’ kanali. Liema waħda għandha tinnumera l-kanali?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numru {n}: {winner}; imċaqalqa: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antenna"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "In-numri tal-multiplexes nazzjonali jew reġjonali, kif juruhom it-televixins."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Ħafna netwerks tal-kejbil jibagħtu n-numri tagħhom."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "In-numri tas-satellita normalment jappartjenu għall-pakkett ta’ fornitur wieħed."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Numru tal-kanal"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Numri tal-kanali"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "In-numru li n-netwerk jagħti lill-kanal (0: xejn). Jekk żewġ kanali jridu l-istess numru, daħħlu hawn għal dak li għandu jkollu; l-ieħor jiċċaqlaq għal numru ħieles minn 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numri min-netwerk: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ma jistax jindaqq"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Ibda l-kanali tal-internet"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Il-kanali li jxandru biss stampa wieqfa, bħal freenet TV connect, iduru l-programm tagħhom mill-internet minnufih."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer weħel ({n} streams ma setgħux jitwaqqfu). Jekk jogħġbok erġa' ibda LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Ħallat id-deskrizzjoni awdjo"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Xi xandara (ir-Renju Unit, l-Irlanda, il-pajjiżi Nordiċi, l-Awstralja, New Zealand) jibagħtu biss il-vuċi tan-narratur. LinDVB idoqqha flimkien mal-ħoss ewlieni u jbaxxi dan waqt li n-narratur ikun qed jitkellem. Japplika għal stazzjonijiet bis-satellita, bil-kejbil u bl-antenna mill-bidla tal-istazzjon li jmiss; mhux mal-passthrough tal-awdjo."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Awtomatiku jżomm madwar siegħa għal kull tip ta' riċezzjoni: internet u DVB-T 4 GB, DVB-S u DVB-C 6 GB, transponder sħiħ 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Irrapporta problema…"
+
+msgid "Report a Problem"
+msgstr "Irrapporta problema"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Iddeskrivi x’mar ħażin. Xejn ma jintbagħat sakemm tagħżel “Ibgħat ir-rapport”, u mbagħad biss dak li turi din it-tieqa."
+
+msgid "What happened"
+msgstr "X’ġara"
+
+msgid "What you expected (optional)"
+msgstr "X’kont qed tistenna (mhux obbligatorju)"
+
+msgid "GitHub user name (optional)"
+msgstr "Isem tal-utent fuq GitHub (mhux obbligatorju)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Biss biex insemmuk jekk ir-rapport jiġi ppubblikat fuq GitHub."
+
+msgid "Include diagnostics"
+msgstr "Inkludi d-dijanjostika"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Il-modalità debug hija mitfija, għalhekk huma inklużi biss l-aħħar messaġġi ta’ din it-tħaddima. Għal rapport aktar sħiħ, ixgħelha, irrepeti dak li mar ħażin u mbagħad irrapportah."
+
+msgid "Turn On Debug Mode"
+msgstr "Ixgħel il-modalità debug"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“Ibgħat ir-rapport” jibgħat id-dettalji kif jidhru; tista’ tbiddel jew tħassar kull ħaġa fihom. “Iftaħ fuq GitHub” jissejvjahom f’fajl biex tehmżu hemm; qatt ma jitqiegħdu fil-link."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Ir-rapport imur b’mod privat lit-tim ta’ LinDVB bl-email. Jekk hija problema vera, nistgħu nippubblikawh fuq GitHub flimkien mad-deskrizzjoni tiegħek u d-dijanjostika biex insegwuha, għalhekk ħalli barra kull ħaġa kunfidenzjali."
+
+msgid "Open on GitHub"
+msgstr "Iftaħ fuq GitHub"
+
+msgid "Send Report"
+msgstr "Ibgħat ir-rapport"
+
+msgid "Your e-mail program has the report"
+msgstr "Il-programm tal-email tiegħek għandu r-rapport"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Ibgħat il-messaġġ ippreparat lil {address} biex tlesti. LinDVB ma jibgħat xejn waħdu."
+
+msgid "No e-mail program could be opened"
+msgstr "Ma setax jinfetaħ programm tal-email"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Ir-rapport ġie kkupjat. Waħħlu f’messaġġ lil {address} bis-suġġett “{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Issejvja r-rapport biex tehmżu"
+
+msgid "The issue form opens in your browser"
+msgstr "Il-formola tal-issue tinfetaħ fil-browser"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Ehmeż {name} mal-issue (kaxkru fil-kaxxa Diagnostics), imbagħad ibagħtu."
+
+msgid "Check the issue and submit it."
+msgstr "Iċċekkja l-issue u ibagħtu."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

@@ -65,3 +65,55 @@ def test_missing_index_is_an_error(tmp_path):
     except picondl.Error:
         return
     raise AssertionError("no error")
+
+
+def test_one_failing_logo_does_not_end_the_download(tmp_path):
+    calls = []
+    serve = fake_server(calls)
+    tries = {"n": 0}
+
+    def flaky(url):
+        if "daserstehd" in url:
+            tries["n"] += 1
+            raise picondl.Error("HTTP 429: " + url)
+        return serve(url)
+    ard = Channel("Das Erste HD", delsys="dvb-s2", root="Astra 19.2°E", sid=0x283D,
+                  tsid=0x3FB, onid=1)
+    cab = Channel("Kabel Eins", delsys="dvb-c-a", sid=0x2B66, tsid=0x3F3, onid=1)
+    zdf = Channel("ZDF HD", delsys="iptv")
+    try:
+        picondl.download([ard, cab, zdf], str(tmp_path), fetcher=flaky)
+    except picondl.Error as e:
+        assert "1 logos could not be fetched" in str(e)
+        assert "2 downloaded" in str(e)
+    else:
+        raise AssertionError("no error")
+    assert tries["n"] == 2                                  # tried once more
+    assert sorted(p.name for p in tmp_path.iterdir()) == \
+        ["1_0_1_2B66_3F3_1_FFFF0000_0_0_0.png", "zdfhd.png"]
+
+
+def test_many_failures_in_a_row_stop_the_download(tmp_path):
+    calls = []
+    serve = fake_server(calls)
+
+    def offline(url):
+        if "/logos/" in url:
+            calls.append(url)
+            raise picondl.Error("timed out")
+        return serve(url)
+    chans = [Channel(f"Ch {i}", delsys="iptv") for i in range(20)]
+    snp = b"".join(b"ch%d=logo%d\n" % (i, i) for i in range(20))
+    files = {"srp.index": SRP, "snp.index": snp}
+
+    def fetch(url):
+        rel = url[len(picondl.BASE):]
+        if rel in files:
+            return files[rel]
+        return offline(url)
+    try:
+        picondl.download(chans, str(tmp_path), fetcher=fetch)
+    except picondl.Error as e:
+        assert f"{picondl.MAX_FAILURES_IN_A_ROW} logos could not be fetched" in str(e)
+    else:
+        raise AssertionError("no error")

@@ -211,7 +211,10 @@ def test_player_draws_the_captions_in_time(library, tmp_path, monkeypatch, sourc
         run(10, lambda: any("ARIB" in t for t in player.subtitle_tracks()[0]))
         labels, cur = player.subtitle_tracks()
         assert len(labels) == 1 and cur == -1 and player.has_subtitles()
+        # the track comes from the PMT: nothing reads the stream yet
+        assert not player._arib_probe_id and not player._arib.wants_stream
         player.select_subtitle(0)
+        assert player._arib_probe_id and player._arib.wants_stream
         assert player.subtitle_tracks()[1] == 0
         run(12, lambda: sum(bool(t) for t, _p in shown) >= 3)
         assert re.search(r"\(ARIB\)", player.subtitle_tracks()[0][0])
@@ -223,7 +226,32 @@ def test_player_draws_the_captions_in_time(library, tmp_path, monkeypatch, sourc
             assert capture.pids and set(capture.pids) == {bk.ARIB_PID}
         player.select_subtitle(-1)
         assert shown[-1][0] == "" and player.subtitle_tracks()[1] == -1
+        assert not player._arib_probe_id and not player._arib.wants_stream
     finally:
         player.stop()
         if openal is not None:
             openal.set_rank(openal_rank)
+
+
+def test_renderer_reads_only_while_on():
+    """The sixth renderer: off, nothing goes through it."""
+    from lindvb import subrender, trackcatalog
+    posted, texts = [], []
+    r = subrender.AribRenderer(1, lambda: None, lambda: None, texts.append,
+                               lambda fn, *a: posted.append((fn, a)))
+    track = trackcatalog.Track(trackcatalog.SUBTITLE, subrender.ARIB,
+                               origin=subrender.arib_origin(0x120, 1))
+    assert r.can(track) and not r.wants_stream and not r.state().on
+    r.feed(b"\x47" + bytes(187))
+    assert r.state().data == 0
+    assert subrender.arib_key(track.origin) == (0x120, 1)
+    assert subrender.arib_key("ttx:150") is None
+
+
+def test_arib_language_by_country():
+    from types import SimpleNamespace as NS
+    from lindvb.channelcontext import arib_language
+    assert arib_language(NS(delsys="isdb-s"), {}) == "jpn"
+    assert arib_language(NS(delsys="isdb-t"), {"hbbtv_country": "BRA"}) == "por"
+    assert arib_language(NS(delsys="isdb-t"), {"hbbtv_country": "PER"}) == "spa"
+    assert arib_language(NS(delsys="isdb-t"), {"hbbtv_country": "DEU"}) == ""

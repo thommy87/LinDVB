@@ -427,6 +427,23 @@ _OLD_KEYS = ("list_filter", "list_group", "list_tag", "list_sort", "list_sort_va
 _OLD_FILTERS = ("all", "fav:0", "fta", "enc", "hd", "iptv")    # before "list_filter" held keys
 
 
+def search_matches(q, number, name, vchannel=""):
+    """Whether a channel fits the search text *q* (lowercase, stripped).
+
+    Digits match the start of the list number, but also any place in the
+    name ("3sat", "Sport1", "ProSieben MAXX 24"); an ATSC virtual channel
+    ("7.1", "7-1") matches its start. Other text matches any place in the
+    name, case ignored."""
+    if not q:
+        return True
+    lname = (name or "").lower()
+    if q.isdigit():
+        return str(number).startswith(q) or q in lname
+    if vchannel and q.replace("-", ".").replace(".", "").isdigit():
+        return vchannel.startswith(q.replace("-", ".")) or q in lname
+    return q in lname
+
+
 def migrate(settings, channels):
     """Turn the list settings of older versions (one filter, one group, one
     tag, one sort for TV and radio together) into the choices of both list

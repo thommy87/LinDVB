@@ -4316,6 +4316,10 @@ msgstr "disks ir gandrīz pilns"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Laika nobīde ir izslēgta (Iestatījumi › Atskaņošana)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} ir šifrēts un netiek atšifrēts: laika nobīde ir izslēgta"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Atkļūdošana"
@@ -6263,6 +6267,152 @@ msgstr "Apraksts"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Izsaukuma signāls"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nTiek nolasīti tīklu kanālu numuri…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "Tīkls pārraida reģionālos kanālus. Kuru reģionu jūs skatāties?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "Kanāli, kas zaudēja savu numuru citam, to var saņemt kanālu redaktorā.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "Tīkls piedāvā vairākus kanālu sarakstus. Kuram jānumurē kanāli?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "Numurs {n}: {winner}; pārvietoti: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "Antena"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "Valsts vai reģionālo multipleksu numuri, kā tos rāda televizors."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "Daudzi kabeļtīkli sūta savus numurus."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "Satelīta numuri parasti pieder viena pakalpojumu sniedzēja paketei."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "Kanāla numurs"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "Kanālu numuri"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "Numurs, ko tīkls piešķir kanālam (0: nav). Ja diviem kanāliem vajag vienu numuru, ievadiet to šeit tam, kuram tas jāiegūst; otrs pāriet uz brīvu numuru no 850."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "Numuri no tīkla: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "nav atskaņojams"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "Palaist interneta kanālus"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "Kanāli, kas pārraida tikai nekustīgu attēlu, piemēram, freenet TV connect, uzreiz atskaņo savu programmu no interneta."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer ir iestrēdzis ({n} straumes neizdevās apturēt). Lūdzu, restartējiet LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Iejaukt audioaprakstu"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Daži kanāli (Apvienotā Karaliste, Īrija, Ziemeļvalstis, Austrālija, Jaunzēlande) sūta tikai stāstītāja balsi. LinDVB to atskaņo kopā ar galveno skaņu un pieklusina galveno skaņu, kamēr stāstītājs runā. Attiecas uz satelīta, kabeļa un antenas kanāliem no nākamās kanāla maiņas; ne ar audio caurlaidi (passthrough)."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Automātiski katram uztveršanas veidam saglabā apmēram stundu: internets un DVB-T 4 GB, DVB-S un DVB-C 6 GB, viss transponders 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Ziņot par problēmu…"
+
+msgid "Report a Problem"
+msgstr "Ziņot par problēmu"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Aprakstiet, kas nogāja greizi. Nekas netiek nosūtīts, kamēr neizvēlaties “Sūtīt ziņojumu”, un tad tikai tas, ko rāda šis logs."
+
+msgid "What happened"
+msgstr "Kas notika"
+
+msgid "What you expected (optional)"
+msgstr "Ko gaidījāt (nav obligāti)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub lietotājvārds (nav obligāti)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Tikai lai jūs pieminētu, ja ziņojumu publicēsim GitHub."
+
+msgid "Include diagnostics"
+msgstr "Pievienot diagnostiku"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Atkļūdošanas režīms ir izslēgts, tāpēc pievienoti tikai pēdējie šīs palaišanas ziņojumi. Pilnīgākam ziņojumam ieslēdziet to, atkārtojiet kļūmi un tad ziņojiet."
+
+msgid "Turn On Debug Mode"
+msgstr "Ieslēgt atkļūdošanas režīmu"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“Sūtīt ziņojumu” nosūta datus tā, kā tie parādīti; tajos varat jebko mainīt vai dzēst. “Atvērt GitHub” saglabā tos failā, ko tur pievienojat; saitē tie nekad netiek ielikti."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Ziņojums konfidenciāli nonāk pie LinDVB komandas pa e-pastu. Ja tā ir īsta problēma, varam to publicēt GitHub kopā ar jūsu aprakstu un diagnostiku, lai to izsekotu, tāpēc neiekļaujiet neko konfidenciālu."
+
+msgid "Open on GitHub"
+msgstr "Atvērt GitHub"
+
+msgid "Send Report"
+msgstr "Sūtīt ziņojumu"
+
+msgid "Your e-mail program has the report"
+msgstr "Jūsu e-pasta programmā ir ziņojums"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Lai pabeigtu, nosūtiet sagatavoto vēstuli uz {address}. LinDVB pats neko nesūta."
+
+msgid "No e-mail program could be opened"
+msgstr "Neizdevās atvērt e-pasta programmu"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Ziņojums nokopēts. Ielīmējiet to vēstulē uz {address} ar tematu “{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Saglabāt ziņojumu pievienošanai"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue veidlapa atveras pārlūkā"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Pievienojiet {name} issue (ievelciet laukā Diagnostics), tad iesniedziet."
+
+msgid "Check the issue and submit it."
+msgstr "Pārbaudiet issue un iesniedziet to."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

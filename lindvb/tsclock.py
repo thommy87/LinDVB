@@ -209,13 +209,33 @@ class TsClock:
     # -- streaming threads ---------------------------------------------------------
 
     def watch(self, tsdemux):
-        tsdemux.get_static_pad("sink").add_probe(
-            Gst.PadProbeType.BUFFER | Gst.PadProbeType.EVENT_DOWNSTREAM, self._probe_ts)
-        tsdemux.connect("pad-added", self._on_pad)
+        """Read the stream going into *tsdemux* and the frames coming out of
+        it. Also for a demuxer that runs already (its video pad is there):
+        a clock that is only wanted for a while (ARIB captions) comes late
+        and goes again with :meth:`unwatch`."""
+        self._watched = []
+        sink = tsdemux.get_static_pad("sink")
+        self._watched.append((sink, sink.add_probe(
+            Gst.PadProbeType.BUFFER | Gst.PadProbeType.EVENT_DOWNSTREAM, self._probe_ts)))
+        self._pad_handler = (tsdemux, tsdemux.connect("pad-added", self._on_pad))
+        for pad in list(tsdemux.srcpads):
+            self._on_pad(tsdemux, pad)
+
+    def unwatch(self):
+        """Stop reading: the probes and the handler of :meth:`watch` go."""
+        for pad, probe in getattr(self, "_watched", ()):
+            pad.remove_probe(probe)
+        self._watched = []
+        demux, handler = getattr(self, "_pad_handler", (None, 0))
+        if demux is not None and handler:
+            demux.disconnect(handler)
+        self._pad_handler = (None, 0)
 
     def _on_pad(self, _demux, pad):
         if pad.get_name().startswith("video"):
-            pad.add_probe(Gst.PadProbeType.BUFFER, self._probe_frame)
+            probe = pad.add_probe(Gst.PadProbeType.BUFFER, self._probe_frame)
+            if hasattr(self, "_watched"):
+                self._watched.append((pad, probe))
 
     def _probe_ts(self, _pad, info):
         try:

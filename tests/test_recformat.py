@@ -6,7 +6,8 @@ from datetime import datetime
 from lindvb.channels import Channel
 from lindvb.recformat import (EXTRAS, PidFilter, allowed_formats, audio_extension, choose_audio,
                               choose_from_pmt, effective_format, expand_scheme, keep_pids,
-                              needs_pmt, pmt_audio_tracks)
+                              needs_pmt, pmt_audio_tracks,
+                              pmt_audio_tracks_plain)
 
 
 def test_teletext_and_epg_force_ts():
@@ -70,9 +71,66 @@ PMT = _pmt([(0x1B, 5101, b""),                                  # H.264 video
             (0x06, 5104, bytes([0x56, 5]) + b"deu\x09\x00")])   # teletext
 
 
+# PMTs as broadcast in the countries LinDVB is used in, for the recording's
+# track choice before and after stage D
+_SUPPLEMENTARY_AD = bytes([0x7F, 2, 0x06, 0b1_00001_1_0])     # audio description, broadcast mix
+_SAMPLE_PMTS = {
+    "de": PMT,
+    "uk_narration": _pmt([(0x1B, 0x100, b""), (0x03, 0x101, _lang("eng")),
+                          (0x03, 0x102, _SUPPLEMENTARY_AD + _lang("eng"))]),
+    "hard_of_hearing": _pmt([(0x1B, 0x100, b""), (0x03, 0x101, _lang("fra", 2)),
+                             (0x03, 0x102, _lang("fra"))]),
+    "codecs": _pmt([(0x24, 0x100, b""), (0x0F, 0x101, _lang("ita")), (0x11, 0x102, _lang("spa")),
+                    (0x81, 0x103, _lang("eng")), (0x87, 0x104, _lang("eng")),
+                    (0x06, 0x105, bytes([0x7A, 1, 0]) + _lang("deu")),
+                    (0x06, 0x106, bytes([0x7B, 1, 0]) + _lang("deu")),
+                    (0x06, 0x107, bytes([0x7C, 1, 0]) + _lang("pol"))]),
+    "no_language": _pmt([(0x02, 0x100, b""), (0x03, 0x101, b""), (0x03, 0x102, b"")]),
+    "original": _pmt([(0x1B, 0x100, b""), (0x03, 0x101, _lang("deu")), (0x03, 0x102, _lang("qaa"))]),
+    "ac4": _pmt([(0x24, 0x100, b""), (0x06, 0x101, bytes([0x7A, 1, 0]) + _lang("spa")),
+                 (0x06, 0x102, bytes([0x7F, 1, 0x15]) + _lang("spa"))]),
+}
+
+
+def test_recording_picks_the_same_tracks_with_the_catalog():
+    """Stage D: the recording reads its tracks from the track catalog. On
+    every sample it records what it recorded before, except the two
+    corrections the catalog brings, which are spelled out here."""
+    def changed(name, mode, language, single):
+        # a UK narration told only by the supplementary audio descriptor is
+        # an audio description: "preferred language only" leaves it out
+        if (name, mode, language, single) == ("uk_narration", "language", "eng", False):
+            return [0x101, 0x102], [0x101]
+        # the AC-4 track is sound now (before it was not seen as sound): all
+        # tracks and the Spanish ones keep it beside the E-AC-3 track
+        if name == "ac4" and not single and (mode == "all" or (mode, language) == ("language", "spa")):
+            return [0x101], [0x101, 0x102]
+        return None
+    for name, pmt in _SAMPLE_PMTS.items():
+        for mode in ("all", "language", "first"):
+            for language in ("", "deu", "eng", "fra", "spa", "ger"):
+                for single in (False, True):
+                    old = choose_audio(pmt_audio_tracks_plain(pmt), mode, language, single)
+                    new = choose_audio(pmt_audio_tracks(pmt), mode, language, single)
+                    key = (name, mode, language, single)
+                    assert (old, new) == (changed(*key) or (old, old)), key
+
+
+def test_recording_falls_back_when_the_catalog_fails(monkeypatch):
+    from lindvb import trackcatalog
+
+    def broken(_section):
+        raise IndexError("broken descriptor")
+    monkeypatch.setattr(trackcatalog, "from_pmt", broken)
+    assert pmt_audio_tracks(PMT) == pmt_audio_tracks_plain(PMT)
+
+
 def test_pmt_audio_tracks():
+    # the track catalog gives the languages as ISO 639-2/T ("ger" -> "deu")
     assert pmt_audio_tracks(PMT) == [(5102, "deu", False), (5103, "deu", True),
-                                     (5106, "ger", False), (5107, "eng", False)]
+                                     (5106, "deu", False), (5107, "eng", False)]
+    assert pmt_audio_tracks_plain(PMT) == [(5102, "deu", False), (5103, "deu", True),
+                                           (5106, "ger", False), (5107, "eng", False)]
 
 
 def test_choose_audio():

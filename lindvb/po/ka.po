@@ -4719,6 +4719,10 @@ msgstr "დისკი თითქმის სავსეა"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "დროის გადაწევა გამორთულია (პარამეტრები › დაკვრა)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} დაშიფრულია და არ იშიფრება: დროის გადაწევა გამორთულია"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "გამართვა"
@@ -6654,6 +6658,152 @@ msgstr "აღწერა"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "სახმობი ნიშანი"
+
+#: lindvb/ui/scan.py
+msgid "\nReading the programme numbers of the networks…\n"
+msgstr "\nქსელებიდან არხების ნომრების წაკითხვა…\n"
+
+#: lindvb/ui/scan.py
+msgid "The network sends regional channels. Which region do you watch?"
+msgstr "ქსელი რეგიონულ არხებს გადასცემს. რომელ რეგიონს უყურებთ?"
+
+#: lindvb/ui/scan.py
+msgid "Channels that lost a programme number to another one can be given it in the channel editor.\n"
+msgstr "არხებს, რომლებმაც ნომერი სხვას დაუთმეს, შეუძლიათ მისი მიღება არხების რედაქტორში.\n"
+
+#: lindvb/ui/scan.py
+msgid "The network offers several channel lists. Which one should number the channels?"
+msgstr "ქსელი რამდენიმე არხების სიას გთავაზობთ. რომელმა უნდა დანომროს არხები?"
+
+#: lindvb/ui/scan.py
+msgid "Programme number {n}: {winner}; moved: {losers}\n"
+msgstr "ნომერი {n}: {winner}; გადატანილი: {losers}\n"
+
+#: lindvb/ui/dialogs.py
+msgid "Antenna"
+msgstr "ანტენა"
+
+#: lindvb/ui/dialogs.py
+msgid "The numbers of the national or regional multiplexes, as a TV set shows them."
+msgstr "ეროვნული ან რეგიონული მულტიპლექსების ნომრები, როგორც მათ ტელევიზორი აჩვენებს."
+
+#: lindvb/ui/dialogs.py
+msgid "Many cable networks send numbers of their own."
+msgstr "ბევრი საკაბელო ქსელი საკუთარ ნომრებს აგზავნის."
+
+#: lindvb/ui/dialogs.py
+msgid "Satellite numbers usually belong to one provider's package."
+msgstr "სატელიტური ნომრები ჩვეულებრივ ერთი პროვაიდერის პაკეტს ეკუთვნის."
+
+#: lindvb/ui/dialogs.py
+msgid "Channel number"
+msgstr "არხის ნომერი"
+
+#: lindvb/ui/dialogs.py
+msgid "Channel numbers"
+msgstr "არხების ნომრები"
+
+#: lindvb/ui/dialogs.py
+msgid "The number the network gives the channel (0: none). When two channels want the same number, enter it here for the one that should have it; the other moves to a free number from 850."
+msgstr "ნომერი, რომელსაც ქსელი არხს აძლევს (0: არცერთი). თუ ორ არხს ერთი და იგივე ნომერი სურს, შეიყვანეთ იგი აქ იმ არხისთვის, რომელსაც ის უნდა ჰქონდეს; მეორე გადავა თავისუფალ ნომერზე 850-დან."
+
+#: lindvb/ui/dialogs.py
+msgid "Numbers from the network: {source}"
+msgstr "ნომრები ქსელიდან: {source}"
+
+#: lindvb/trackcatalog.py
+msgid "not playable"
+msgstr "ვერ დაიკვრება"
+
+#: lindvb/ui/dialogs.py
+msgid "Start internet channels"
+msgstr "ინტერნეტ არხების გაშვება"
+
+#: lindvb/ui/dialogs.py
+msgid "Channels that broadcast only a still picture, such as freenet TV connect, play their programme from the internet at once."
+msgstr "არხები, რომლებიც მხოლოდ უძრავ სურათს გადასცემენ, მაგალითად freenet TV connect, მაშინვე უკრავენ თავიანთ გადაცემას ინტერნეტიდან."
+
+#: lindvb/ui/window.py
+msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
+msgstr "GStreamer გაიჭედა ({n} ნაკადის შეჩერება ვერ მოხერხდა). გთხოვთ, თავიდან გაუშვათ LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "აუდიოაღწერის შერევა"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "ზოგიერთი არხი (გაერთიანებული სამეფო, ირლანდია, სკანდინავიის ქვეყნები, ავსტრალია, ახალი ზელანდია) მხოლოდ მთხრობელის ხმას გადასცემს. LinDVB მას მთავარ ხმასთან ერთად უკრავს და მთავარ ხმას აჩუმებს, სანამ მთხრობელი საუბრობს. ეხება სატელიტურ, საკაბელო და მიწისზედა არხებს შემდეგი არხის გადართვიდან; არა აუდიო passthrough-ით."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "ავტომატური ყოველი მიღების ტიპისთვის დაახლოებით ერთ საათს ინახავს: ინტერნეტი და DVB-T 4 GB, DVB-S და DVB-C 6 GB, მთელი ტრანსპონდერი 16 GB."
+
+msgid "Report a Problem…"
+msgstr "პრობლემის შეტყობინება…"
+
+msgid "Report a Problem"
+msgstr "პრობლემის შეტყობინება"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "აღწერეთ, რა მოხდა არასწორად. არაფერი გაიგზავნება, სანამ არ აირჩევთ „ანგარიშის გაგზავნას“, და მაშინაც მხოლოდ ის, რასაც ეს ფანჯარა აჩვენებს."
+
+msgid "What happened"
+msgstr "რა მოხდა"
+
+msgid "What you expected (optional)"
+msgstr "რას ელოდით (არასავალდებულო)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub-ის მომხმარებლის სახელი (არასავალდებულო)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "მხოლოდ თქვენი მოსახსენიებლად, თუ ანგარიში GitHub-ზე გამოქვეყნდება."
+
+msgid "Include diagnostics"
+msgstr "დიაგნოსტიკის დართვა"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "გამართვის რეჟიმი გამორთულია, ამიტომ დართულია მხოლოდ ამ გაშვების ბოლო შეტყობინებები. სრული ანგარიშისთვის ჩართეთ ის, გაიმეორეთ შეცდომა და შემდეგ შეგვატყობინეთ."
+
+msgid "Turn On Debug Mode"
+msgstr "გამართვის რეჟიმის ჩართვა"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„ანგარიშის გაგზავნა“ აგზავნის მონაცემებს ისე, როგორც ნაჩვენებია; შეგიძლიათ მათში ნებისმიერი რამ შეცვალოთ ან წაშალოთ. „GitHub-ზე გახსნა“ ინახავს მათ ფაილში იქ დასართავად; ბმულში ისინი არასოდეს ხვდება."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "ანგარიში კონფიდენციალურად მიდის LinDVB-ის გუნდთან ელფოსტით. თუ ეს ნამდვილი პრობლემაა, შესაძლოა გამოვაქვეყნოთ GitHub-ზე თქვენს აღწერასთან და დიაგნოსტიკასთან ერთად თვალყურის სადევნებლად, ამიტომ გამოტოვეთ ყველაფერი კონფიდენციალური."
+
+msgid "Open on GitHub"
+msgstr "GitHub-ზე გახსნა"
+
+msgid "Send Report"
+msgstr "ანგარიშის გაგზავნა"
+
+msgid "Your e-mail program has the report"
+msgstr "ანგარიში თქვენს საფოსტო პროგრამაშია"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "დასასრულებლად გაგზავნეთ მომზადებული წერილი მისამართზე {address}. LinDVB თავად არაფერს აგზავნის."
+
+msgid "No e-mail program could be opened"
+msgstr "საფოსტო პროგრამის გახსნა ვერ მოხერხდა"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "ანგარიში დაკოპირდა. ჩასვით ის წერილში მისამართზე {address} თემით „{subject}“."
+
+msgid "Save the report to attach"
+msgstr "ანგარიშის შენახვა დასართავად"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue-ის ფორმა იხსნება ბრაუზერში"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "დაურთეთ {name} issue-ს (გადაიტანეთ ველში Diagnostics), შემდეგ გაგზავნეთ."
+
+msgid "Check the issue and submit it."
+msgstr "შეამოწმეთ issue და გაგზავნეთ."
 
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"

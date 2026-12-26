@@ -113,6 +113,10 @@ DEFAULTS = {
     "hbbtv_enabled": True,
     # start a channel's AUTOSTART application by itself (else only with the red button)
     "hbbtv_autostart": False,
+    # IP channels (freenet TV connect ...): a channel that broadcasts only a
+    # still picture starts its application, which plays the programme from
+    # the internet, also with autostart off
+    "hbbtv_ip_channels": True,
     "hbbtv_third_party_cookies": False,
     # configuration.countryId (ISO 3166 alpha-3) for satellite, cable,
     # antenna and IPTV channels, the desktop's country by default; DVB-I
@@ -134,6 +138,8 @@ DEFAULTS = {
     "hbbtv_device_uuid": "",            # DIAL/UPnP device id, made on first use
     # Preferences ▸ Debug: write ~/.cache/lindvb/debug.log (lindvb.debuglog, for bug reports)
     "debug_mode": False,
+    # ☰ ▸ Report a Problem: the GitHub user name given last (lindvb.problemreport)
+    "report_github_user": "",
     # timeshift buffer (lindvb.timeshift): "disk" (in timeshift_dir), "ram"
     # (tmpfs, at most half of the memory) or "off" (no pause / jumping back)
     "timeshift_mode": "disk",
@@ -142,9 +148,10 @@ DEFAULTS = {
     "timeshift_store": "disk",
     "timeshift_dir": str(CACHE_DIR / "timeshift"),
     # profile of the buffer sizes and time limit (lindvb.timeshift.PROFILES):
-    # "standard" (the default), "auto" (lean on a small machine, else
-    # standard), "lean", "generous", or "custom" for the three values below
-    "timeshift_profile": "standard",
+    # "auto" (the default: lean on a small machine, else the standard sizes
+    # for the way the channel is received), "standard", "lean", "generous",
+    # or "custom" for the three values below
+    "timeshift_profile": "auto",
     "timeshift_max_mb": 4096,
     "timeshift_ram_mb": 1024,
     "timeshift_minutes": 0,             # how far back at most (0 = only the size)
@@ -213,6 +220,15 @@ DEFAULTS = {
     "fav_last": 0,                   # favourites list shown last (and favourite zapping)
     "iptv_sources": [],             # imported IPTV lists (lindvb.iptvsources)
     "channel_order_manual": False,  # the channel editor's own order, not the DVB-I LCNs
+    # programme numbers the broadcast networks send (NIT, lindvb.netinfo): the
+    # source families they apply to ("ter" antenna, "cab" cable, "sat"
+    # satellite), the chosen region (target region key), the chosen NorDig
+    # channel list per network id, and the numbers the user gave a channel
+    # that lost a conflict {channel key: number}
+    "lcn_sources": ["ter"],
+    "lcn_region": "",
+    "lcn_lists": {},
+    "lcn_overrides": {},
     # Radio visualisation: a built-in style (glow, nebula, ribbons, pulsar, supernova, sunset, aurora,
     # goomhd, bars, vu, scope, off) or "plugin:<name>" for one registered by a plugin.
     "visualizer": "glow",
@@ -320,6 +336,11 @@ DEFAULTS = {
     # Start with the audio description track (for blind and visually
     # impaired viewers) when there is one; off, it plays only when chosen.
     "audio_description_prefer": False,
+    # Audio description sent as the narration alone (UK, Ireland, Nordic
+    # countries, Australia, New Zealand): LinDVB mixes it into the main sound
+    # and turns that down while the narrator speaks (lindvb.admix). Off: such
+    # a track plays alone, as before.
+    "ad_receiver_mix": False,
     # Audio passthrough (lindvb.passthrough): formats sent undecoded to an AV
     # receiver ("ac3", "eac3", "dts"; empty = off) and the output: "" is the
     # sound server (PulseAudio / PipeWire), else an ALSA device such as

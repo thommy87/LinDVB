@@ -130,3 +130,25 @@ def test_symbols_are_installed():
     for name in pf.ICONS.values():
         # scalable, or drawn per size (16x16, 24x24 and 32x32 for the ears)
         assert any(icons.glob(f"*/actions/{name}.svg")), name
+
+
+def test_osd_shows_description_and_subtitles_only_where_the_programme_has_them():
+    """Das Erste and ZDF keep their audio description and subtitle streams
+    on air all day; the guide tells which programme uses them."""
+    film = Event(START, 60, "Film", features=[pf.STEREO, pf.DESCRIPTION, pf.SUBTITLES])
+    news = Event(START, 60, "News", features=[pf.STEREO])
+    both = {pf.DESCRIPTION, pf.SUBTITLES}
+    assert pf.offered(film, True, True) == both
+    assert pf.offered(news, True, True) == set()
+    # no stream, no symbol, whatever the guide says
+    assert pf.offered(film, False, False) == set()
+    # without a programme, or a guide that says nothing: the streams decide
+    assert pf.offered(None, True, True) == both
+    assert pf.offered(Event(START, 60, "x"), True, True) == both
+    # the picture alone says nothing about the sound
+    assert pf.offered(Event(START, 60, "x", features=[pf.HD]), True, False) == {pf.DESCRIPTION}
+    # a channel whose guide never writes subtitles says nothing about them
+    assert pf.offered(news, False, True, guide_writes_subtitles=False) == {pf.SUBTITLES}
+    assert pf.writes_subtitles([news, film]) and not pf.writes_subtitles([news])
+    # DVB-I writes them as accessibility
+    assert pf.offered(Event(START, 60, "x", access=[SUBTITLES]), False, True) == {pf.SUBTITLES}
