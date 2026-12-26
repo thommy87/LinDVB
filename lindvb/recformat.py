@@ -241,7 +241,27 @@ def pmt_audio_tracks(section):
 
     *language* is the ISO 639 code ("" when not announced), *special* is True for
     audio description and hearing-impaired tracks.
+
+    Stage D: the tracks come from the track catalog (lindvb.trackcatalog), so
+    the recording picks its tracks as the sound menu names them; an audio
+    description told only by the supplementary audio descriptor (UK, Nordic
+    countries) counts as special too. Should the catalog fail on a PMT, the
+    PMT's own descriptors decide as before.
     """
+    from . import trackcatalog
+    try:
+        return [(int(t.origin[6:], 16), t.language,
+                 bool(t.roles & {trackcatalog.DESCRIPTION, trackcatalog.HARD_OF_HEARING}))
+                for t in trackcatalog.from_pmt(section)
+                if t.kind == trackcatalog.AUDIO and t.origin.startswith("pid:0x")]
+    except (ValueError, IndexError, KeyError, TypeError):
+        return pmt_audio_tracks_plain(section)
+
+
+def pmt_audio_tracks_plain(section):
+    """pmt_audio_tracks from the PMT's descriptors alone, without the track
+    catalog: the way recordings chose their tracks before stage D, and what
+    they fall back on."""
     tracks = []
     for stream_type, pid, _ca, info in parse_pmt(section).streams:
         tags = dict(_descriptors(info))

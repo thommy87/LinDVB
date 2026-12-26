@@ -96,6 +96,9 @@ class AudioTrack:
     # receiver mixes into the main sound (lindvb.admix)
     track_id: str = ""
     receiver_mix: bool = False
+    # its roles in the catalog (trackcatalog.MAIN, DESCRIPTION, EASY ...),
+    # empty where the catalog does not know it
+    roles: frozenset = frozenset()
 
     @property
     def language_name(self):

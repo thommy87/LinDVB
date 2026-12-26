@@ -704,8 +704,8 @@ class Player(GObject.Object):
         self.stream_quality = "auto"
         self._cc_pmt = {}               # caption services the PMT names {service: language}
         self._ad_pids = set()           # audio description PIDs the PMT names
-        self._audio_catalog_key = None  # what the sound tracks of the catalog were built from
-        self._audio_catalog_by = {}
+        self._catalog_key = None        # what the track catalog was built from
+        self._catalog = []
         self._admix = None              # lindvb.admix.AdMix: a narration mixed in
         self._admix_track = None        # the catalog id of that narration
         self._admix_choice = None       # the narration chosen (kept over jumps)
@@ -2904,9 +2904,7 @@ class Player(GObject.Object):
         if token != self._token or not self.playbin or not debuglog.enabled():
             return False
         try:
-            catalog = trackcatalog.catalog_for(self._pmt_raw, self._media(), rendition_for_pid,
-                                               buffered=True if self.capture else None,
-                                               held_subtitles=self.buffer_subtitles())
+            catalog = self.track_catalog()
             tracks, _cur = self.audio_track_info()
             kinds = [kind for kind, _key, _label in self._subtitle_entries()]
             diff = trackcatalog.compare(catalog, tracks, kinds, is_audio_description)
@@ -3196,30 +3194,36 @@ class Player(GObject.Object):
         if i is not None and self._admix_wanted(tracks[i]):
             self.select_audio(i)
 
-    def _audio_catalog(self):
-        """The sound tracks of the track catalog of what plays, by origin
-        ("pid:0x1F5"); built again only when the PMT or the renditions change."""
+    def track_catalog(self):
+        """The track catalog of what plays (lindvb.trackcatalog): [Track],
+        built again only when the PMT, the renditions or the subtitles in
+        the buffer change; [] when it cannot be built."""
+        if not (self._pmt_raw or self._media()):
+            return []
         media = self._media()
+        held = tuple(self.buffer_subtitles())
         # _media() gives a new list each time: the renditions themselves are the key
-        key = (self._pmt_raw, tuple(id(m) for m in media))
-        if self._audio_catalog_key != key:
-            self._audio_catalog_key = key
+        key = (self._pmt_raw, tuple(id(m) for m in media), held, bool(self.capture))
+        if self._catalog_key != key:
+            self._catalog_key = key
             try:
-                catalog = trackcatalog.catalog_for(
+                self._catalog = trackcatalog.catalog_for(
                     self._pmt_raw, media, rendition_for_pid,
-                    buffered=True if self.capture else None)
+                    buffered=True if self.capture else None, held_subtitles=held)
             except (ValueError, IndexError):
-                catalog = []
-            self._audio_catalog_by = {t.origin: t for t in catalog
-                                      if t.kind == trackcatalog.AUDIO}
-        return self._audio_catalog_by
+                self._catalog = []
+        return self._catalog
+
+    def _catalog_by(self, kind):
+        """The tracks of *kind* in the catalog, by origin ("pid:0x1F5")."""
+        return {t.origin: t for t in self.track_catalog() if t.kind == kind}
 
     def _with_catalog(self, tracks, pids):
         """Stage D: the sound menu takes what the track catalog knows of a
         track (its id, the audio description role, a narration to mix in)
         rather than working it out again; tracks the catalog does not know
         keep what the stream says."""
-        by = self._audio_catalog() if self._pmt_raw or self._media() else {}
+        by = self._catalog_by(trackcatalog.AUDIO)
         if not by:
             return
         for t, pid in zip(tracks, pids):
@@ -3229,6 +3233,7 @@ class Player(GObject.Object):
             t.track_id = cat.id
             t.description = cat.described or t.description
             t.receiver_mix = cat.receiver_mix
+            t.roles = cat.roles
 
     def _text_streams(self):
         """[(key, label)] of the text and DVB subtitle streams: the key is the
@@ -3301,7 +3306,13 @@ class Player(GObject.Object):
     def _subtitle_entries(self):
         """[(kind, key, label)]: text/DVB subtitle streams, teletext subtitle
         pages, the closed caption services of the video and the subtitle
-        renditions in the buffer of an internet channel."""
+        renditions in the buffer of an internet channel.
+
+        Stage D: an entry the track catalog knows is named by the catalog
+        (language, roles such as hard of hearing, format, teletext page);
+        the others keep the name the stream gives. Only the names come from
+        the catalog: the entries, their order and what choosing one does
+        stay as they are."""
         out = [("text", k, lab) for k, lab in self._text_streams()]
         if self._bcues is not None:
             out += [("cue", name, name) for name in self._bcues.pids]
@@ -3311,7 +3322,42 @@ class Player(GObject.Object):
         if self.cc is not None and self.cc.present:
             out += [("cc", svc, self.caption_label(svc)) for svc in self.cc.services]
             out += [("cc", -ch, self.caption_label(-ch)) for ch in self.cc.channels]
-        return out
+        by = self._catalog_by(trackcatalog.SUBTITLE)
+        if not by:
+            return out
+        return [(kind, key, self._catalog_label(by, kind, key) or lab) for kind, key, lab in out]
+
+    def _catalog_label(self, by, kind, key):
+        """The catalog's name of subtitle entry (*kind*, *key*), or "" when the
+        catalog does not know it."""
+        origin = None
+        if kind == "ttx":
+            origin = f"ttx:{key}"
+        elif kind == "cue":
+            origin = f"rendition:{key}"
+        elif kind == "text":
+            origin = self._text_origin(key)
+        track = by.get(origin) if origin else None
+        if track is None:
+            return ""
+        return trackcatalog.label(track, language_name, _)
+
+    def _text_origin(self, key):
+        """Where text stream *key* (a stream id with playbin3, else an index)
+        comes from, as the catalog writes it: "rendition:Deutsch" for an HLS
+        rendition, "pid:0x1F6" for DVB subtitles, None when not known."""
+        if self._pb3:
+            name = self._stream_name(key, "text")
+            if name:
+                return f"rendition:{name}"
+            pid = _pid_of(key)
+        else:
+            if getattr(self, "_sub_file_label", "") and \
+                    key == self.playbin.get_property("n-text") - 1:
+                return None             # the subtitle file beside a recording
+            pad = self.playbin.emit("get-text-pad", key)
+            pid = _pid_of(pad.get_stream_id()) if pad is not None else -1
+        return f"pid:0x{pid:X}" if pid is not None and pid >= 0 else None
 
     def audio_tracks(self):
         """Readable labels ('German, Stereo', ...) and the index of the current track."""

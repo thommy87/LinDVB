@@ -105,7 +105,10 @@ def on_air(ev, tracks):
     from ..trackcatalog import language_and_roles
     found = set()
     for t in tracks:
-        _lang, roles = language_and_roles(getattr(t, "language", ""), getattr(t, "title", ""))
+        # the roles the track catalog gives the track (stage D), and what
+        # its language code and name say where the catalog does not know it
+        roles = set(getattr(t, "roles", None) or ()) | \
+            language_and_roles(getattr(t, "language", ""), getattr(t, "title", ""))[1]
         found |= {ROLES[r] for r in roles if r in ROLES} & {ORIGINAL, CLEAR_SPEECH}
     return found
 
