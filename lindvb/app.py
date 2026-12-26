@@ -41,20 +41,41 @@ def option_path(value):
 
 
 class LinDVBApp(Gtk.Application):
+    """LinDVB runs once per user session: starting it again (from the menu, a
+    file manager, "lindvb --channel ZDF" or "lindvb --import list.m3u") hands
+    the command line to the running LinDVB, which brings its window to the
+    front. Where the session bus does not let LinDVB own its name (a sandbox
+    without the permission), it runs on its own as before."""
+
     def __init__(self):
         super().__init__(application_id=APP_ID, flags=Gio.ApplicationFlags.HANDLES_OPEN |
-                         Gio.ApplicationFlags.NON_UNIQUE)
+                         Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
         self.window = None
         self.add_main_option("import", ord("i"), GLib.OptionFlags.NONE, GLib.OptionArg.FILENAME_ARRAY,
                              _("Import a channel list (dvbv5, VDR, lamedb, M3U, CSV, DVBViewer .ini)"), "FILE")
         self.add_main_option("channel", ord("c"), GLib.OptionFlags.NONE, GLib.OptionArg.STRING,
                              _("Start with this channel (name or number)"), "NAME")
-        self._start_channel = None
+        self.add_main_option(GLib.OPTION_REMAINING, 0, GLib.OptionFlags.NONE, GLib.OptionArg.FILENAME_ARRAY,
+                             _("Files or addresses to play"), "FILE")
         self._epg_dirty = False
         self._plugins_checked = False
+        self._teletext_window = None
 
-    def do_handle_local_options(self, options):
-        opts = options.end().unpack()
+    def do_handle_local_options(self, _options):
+        # registering here decides whether this process is LinDVB or only
+        # passes its command line on; do_startup (channel list, plugins,
+        # tuners) runs in the first case only
+        try:
+            self.register(None)
+        except GLib.Error as e:
+            sys.stderr.write(f"LinDVB: no single instance ({e.message}), starting on its own\n")
+            self.set_flags(self.get_flags() | Gio.ApplicationFlags.NON_UNIQUE)
+            self.register(None)
+        return -1
+
+    def _load(self):
+        """Settings, plugins and the channel list: the first thing the running
+        LinDVB does (do_startup)."""
         Gst.init(None)
         self.settings = Settings()
         from . import debuglog
@@ -82,10 +103,18 @@ class LinDVBApp(Gtk.Application):
         from . import dvbi_countries
         if dvbi_countries.label_old_channels(self.settings, self.db.channels):
             self.db.save()
-        for path in opts.get("import", []):
+        from .favourites import FavouriteLists
+        from .listfilter import migrate
+        migrate(self.settings, self.db.channels)
+        self.favs = FavouriteLists(self.db)
+
+    def _import_lists(self, paths, cwd, out=print):
+        """Import the channel lists named on the command line ("lindvb --import
+        FILE"), *cwd* being the directory of the command line."""
+        for path in paths:
             path = option_path(path)
-            if not os.path.isabs(path) and os.environ.get("LINDVB_ORIG_CWD"):
-                path = os.path.join(os.environ["LINDVB_ORIG_CWD"], path)   # AppImage
+            if not os.path.isabs(path) and cwd:
+                path = os.path.join(cwd, path)
             loader = self.plugins.importer_for(path)
             channels = loader(path) if loader else import_file(path)
             from . import iptvsources
@@ -98,14 +127,12 @@ class LinDVBApp(Gtk.Application):
                 self.settings.save()
             else:
                 added, updated = self.db.merge(channels)
-            print(f"{path}: {added} added, {updated} updated")
+            out(f"{path}: {added} added, {updated} updated\n")
             self.db.save()
-        from .favourites import FavouriteLists
-        from .listfilter import migrate
-        migrate(self.settings, self.db.channels)
-        self.favs = FavouriteLists(self.db)
-        self._start_channel = opts.get("channel")
-        return -1
+        if paths:
+            self.favs.sync()
+            if self.window is not None:
+                self.window.reload_channels()
 
     def _drm_license(self, url):
         """The Widevine licence spec of the channel playing *url* (lindvb.widevine)."""
@@ -115,6 +142,7 @@ class LinDVBApp(Gtk.Application):
         return ""
 
     def do_startup(self):
+        self._load()
         Gtk.Application.do_startup(self)
         apply_timezone(self.settings)
         # the stored guide is read in the background: with 500,000 programmes
@@ -205,7 +233,36 @@ class LinDVBApp(Gtk.Application):
             from .ui.common import message
             message(self.window, *report)
 
+    def do_command_line(self, cmdline):
+        """The command line of this or of a second start of LinDVB, which only
+        passes it on (do_handle_local_options)."""
+        opts = cmdline.get_options_dict().end().unpack()
+        # the AppImage starts LinDVB in its own directory and keeps the
+        # caller's in LINDVB_ORIG_CWD
+        cwd = cmdline.getenv("LINDVB_ORIG_CWD") or cmdline.get_cwd()
+        out = getattr(cmdline, "print_literal", None) or (lambda text: print(text, end=""))
+        try:
+            self._import_lists(opts.get("import", []), cwd, out)
+        except Exception as e:   # noqa: BLE001  (a broken list must not stop the running LinDVB)
+            out(f"LinDVB: {e}\n")
+        files = []
+        for arg in opts.get(GLib.OPTION_REMAINING, []):
+            arg = option_path(arg)
+            if "://" not in arg and not os.path.isabs(arg) and cwd:
+                arg = os.path.join(cwd, arg)
+            files.append(Gio.File.new_for_commandline_arg(arg))
+        if files:
+            self.open(files, "")
+        else:
+            self.activate_with(opts.get("channel"))
+        return 0
+
     def do_activate(self):
+        self.activate_with(None)
+
+    def activate_with(self, start_channel):
+        """Show the window; at the start, or with *start_channel* ("lindvb
+        --channel NAME"), tune to a channel."""
         from .ui.window import MainWindow
         if not self.window:
             self.window = MainWindow(self)
@@ -217,8 +274,8 @@ class LinDVBApp(Gtk.Application):
             # a newer release? In the background, a while after the start
             GLib.timeout_add_seconds(10, lambda: (self.window.start_update_check(), False)[1])
         target = None
-        if self._start_channel:
-            s = self._start_channel
+        if start_channel:
+            s = start_channel
             target = next((c for c in self.db.channels if c.name.lower() == s.lower() or
                            str(c.number) == s), None)
         elif first_start:
@@ -1240,7 +1297,20 @@ class LinDVBApp(Gtk.Application):
 
     def show_teletext(self, capture, channel):
         from .ui.teletext import TeletextWindow
-        TeletextWindow(self, self.window, capture, channel).present()
+        win = self._teletext_window
+        if win is not None and (win.capture is not capture or win.channel is not channel):
+            win.close()             # opened for a channel no longer playing
+            win = None
+        if win is None:
+            win = TeletextWindow(self, self.window, capture, channel)
+            win.connect("close-request", self._teletext_closed)
+            self._teletext_window = win
+        win.present()
+
+    def _teletext_closed(self, win):
+        if self._teletext_window is win:
+            self._teletext_window = None
+        return False
 
 
 def main():

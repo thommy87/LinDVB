@@ -22,7 +22,7 @@ from lindvb.ui.dialogs import PrefsWindow  # noqa: E402
 
 @pytest.fixture
 def prefs():
-    # what the pages read of the app (lindvb.app.App.do_handle_local_options)
+    # what the pages read of the app (lindvb.app.App._load)
     settings = Settings()
     db = ChannelDB()
     app = types.SimpleNamespace(settings=settings, db=db, favs=FavouriteLists(db),
