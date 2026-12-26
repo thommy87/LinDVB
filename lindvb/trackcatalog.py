@@ -12,7 +12,9 @@ and the recording's choice of sound tracks read it (lindvb.player,
 lindvb.analysis, lindvb.recformat); where it does not know a track, each
 keeps what the stream says. In debug mode the player still writes the
 catalog and any difference to its own track lists to the debug log
-(``compare``).
+(``compare``). The reader of an HLS stream writes the catalog into the
+timeshift buffer, so jumps back and TS recordings keep the names and roles
+of its renditions (lindvb.catalogbuffer).
 
 Kept free of GTK and GStreamer so it can be tested on its own."""
 

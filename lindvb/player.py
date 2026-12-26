@@ -379,6 +379,20 @@ def ssm_rtp_to_udp(url):
     return f"udp://{m.group(3)}:{m.group(4)}", m.group(2)
 
 
+# bytes read from the start of a TS recording for its track catalog
+# (lindvb.catalogbuffer): it comes every 2 s, so a few seconds are enough
+FILE_CATALOG_READ = TS_PACKET * 4096 * 16
+
+
+def _held_catalog(buf, pmt):
+    """The track catalog of *buf* ((PMT CRC, [Track]) from the buffer or a
+    recording) while the PMT section *pmt* it was built with plays, else None."""
+    if buf is None or not pmt:
+        return None
+    from .catalogbuffer import pmt_crc
+    return list(buf[1]) if buf[0] == pmt_crc(pmt) else None
+
+
 class Feeder(threading.Thread):
     """Pushes TS data from a SegmentReader into an appsrc, blocking when full.
 
@@ -386,13 +400,21 @@ class Feeder(threading.Thread):
     (lindvb.ipstream.META_PID) with their byte offset in the capture.
     *on_cue(pid, start, end, text, epoch)* the subtitle cues in the buffer
     (lindvb.cuebuffer); *before* is a SegmentReader a little before the
-    start, read for the cues that began there (and closed) first."""
+    start, read for the cues that began there (and closed) first.
+    *on_catalog(pmt_crc, tracks)* gets the track catalogs in the buffer
+    (lindvb.catalogbuffer)."""
 
-    def __init__(self, reader, appsrc, on_meta=None, on_cue=None, before=None):
+    def __init__(self, reader, appsrc, on_meta=None, on_cue=None, before=None,
+                 on_catalog=None):
         super().__init__(daemon=True)
         self.reader, self.appsrc = reader, appsrc
         self.on_meta = on_meta
         self.on_cue = on_cue
+        self.on_catalog = on_catalog
+        self._catalogs = None
+        if on_catalog is not None:
+            from .catalogbuffer import CatalogReader
+            self._catalogs = CatalogReader()
         self._before = before
         self._cues = None
         if on_cue is not None:
@@ -420,6 +442,14 @@ class Feeder(threading.Thread):
             self._cues = None
             debuglog.write("Player", f"subtitles from the buffer: {e}")
 
+    def _find_catalogs(self, data):
+        try:
+            for _pos, crc, tracks in self._catalogs.feed(data):
+                self.on_catalog(crc, tracks)
+        except Exception as e:  # noqa: BLE001 - the catalog must never cost the picture
+            self._catalogs = None
+            debuglog.write("Player", f"track catalog from the buffer: {e}")
+
     def run(self):
         if self._before is not None and self._cues is not None:
             try:
@@ -440,6 +470,8 @@ class Feeder(threading.Thread):
                     self.on_meta(start + pos, fields)
             if self._cues is not None:
                 self._find_cues(data)
+            if self._catalogs is not None:
+                self._find_catalogs(data)
             if self.appsrc.emit("push-buffer", Gst.Buffer.new_wrapped(data)) != Gst.FlowReturn.OK:
                 break
         self.reader.close()
@@ -712,6 +744,9 @@ class Player(GObject.Object):
         self._duck = None               # the volume that turns the main sound down
         self._duck_probe = 0
         self._pmt_raw = b""             # the PMT section of what plays (track catalog)
+        # the track catalog the buffer or recording holds (lindvb.catalogbuffer):
+        # (CRC of the PMT it was built with, [Track]), or None
+        self._buf_catalog = None
         self._catalog_logged = None     # what the debug log last said about the catalog
         self._catalog_timer = 0
         # Internet streams with the audio in separate HLS renditions run on
@@ -1279,8 +1314,10 @@ class Player(GObject.Object):
                 token = self._token
                 on_meta = lambda off, fields: self._queue_meta(off, fields, token)
             on_cue, before = self._buffer_cue_feed()
+            token = self._token
             self.feeder = Feeder(SegmentReader(self.capture.store, self._start_offset), src,
-                                 on_meta, on_cue, before)
+                                 on_meta, on_cue, before,
+                                 lambda crc, tracks: self._buffer_catalog_came(crc, tracks, token))
             self.feeder.start()
         elif name == "udpsrc" and self._ssm_source:
             if src.find_property("multicast-source"):
@@ -1365,6 +1402,7 @@ class Player(GObject.Object):
         self._ad_pids = set()
         self._pmt_raw = b""
         self._catalog_logged = None
+        self._buf_catalog = None
         self.own_titles = False
         if self.metadata:
             self.metadata = {}
@@ -2445,6 +2483,15 @@ class Player(GObject.Object):
         self._pending_seek = None
         self._token += 1
         self._fallback_done = False
+        if uri.startswith("file://") and uri.lower().endswith((".ts", ".m2ts", ".mts")):
+            # a TS recording of an HLS channel holds its track catalog
+            try:
+                path = GLib.filename_from_uri(uri)[0]
+            except (GLib.Error, TypeError):
+                path = None
+            if path:
+                threading.Thread(target=self._read_file_catalog,
+                                 args=(path, self._token), daemon=True).start()
         if _is_hls_url(uri) and (uri not in self._hls_alt_audio or
                                  self._hls_quality.get(uri) != self.stream_quality):
             # look at the master playlist first (in the background): its
@@ -3194,10 +3241,53 @@ class Player(GObject.Object):
         if i is not None and self._admix_wanted(tracks[i]):
             self.select_audio(i)
 
+    def _buffer_catalog_came(self, crc, tracks, token):
+        """Feeder or file thread: a track catalog in the buffer or recording."""
+        if token != self._token:
+            return
+        new = (crc, tuple(tracks))
+        if new != self._buf_catalog:
+            self._buf_catalog = new
+            GLib.idle_add(self._buffer_catalog_changed, token)
+
+    def _buffer_catalog_changed(self, token):
+        if token == self._token:
+            self._shadow_catalog_later()
+        return False
+
+    def _catalog_from_buffer(self):
+        """The buffer's catalog while the PMT it was built with plays, else None."""
+        return _held_catalog(getattr(self, "_buf_catalog", None), self._pmt_raw)
+
+    def _read_file_catalog(self, path, token):
+        """Thread: the track catalog at the start of a TS recording."""
+        from .catalogbuffer import CatalogReader
+        reader = CatalogReader()
+        try:
+            with open(path, "rb") as f:
+                for _k in range(FILE_CATALOG_READ // (TS_PACKET * 4096)):
+                    data = f.read(TS_PACKET * 4096)
+                    if not data or token != self._token:
+                        return
+                    found = reader.feed(data)
+                    if found:
+                        self._buffer_catalog_came(found[0][1], found[0][2], token)
+                        return
+        except OSError:
+            pass
+
     def track_catalog(self):
         """The track catalog of what plays (lindvb.trackcatalog): [Track],
         built again only when the PMT, the renditions or the subtitles in
-        the buffer change; [] when it cannot be built."""
+        the buffer change; [] when it cannot be built.
+
+        Where the buffer or the recording holds the catalog (an HLS stream
+        with renditions, lindvb.catalogbuffer) and the PMT it was built with
+        plays, that catalog is the one: it knows which rendition is on
+        which PID, and a recording played later still names its tracks."""
+        held_catalog = _held_catalog(getattr(self, "_buf_catalog", None), self._pmt_raw)
+        if held_catalog is not None:
+            return held_catalog
         if not (self._pmt_raw or self._media()):
             return []
         media = self._media()
@@ -3231,6 +3321,8 @@ class Player(GObject.Object):
             if cat is None:
                 continue
             t.track_id = cat.id
+            if cat.name:
+                t.title = cat.name
             t.description = cat.described or t.description
             t.receiver_mix = cat.receiver_mix
             t.roles = cat.roles

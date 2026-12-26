@@ -149,6 +149,11 @@ def keep_pids(channel, extras, fmt, audio_mode="all"):
         return None
     extras = set(extras)
     keep = {0x00, 0x01, 0x10, 0x11, 0x14, channel.pmt_pid}      # PAT CAT NIT SDT TDT PMT
+    if fmt == "TS":
+        # the track catalog of an HLS channel (lindvb.catalogbuffer): the
+        # recording, played later, still names its sound tracks
+        from .catalogbuffer import CATALOG_PID
+        keep.add(CATALOG_PID)
     if "epg_data" in extras and fmt == "TS":
         keep.add(0x12)                                          # EIT
     for pid in (channel.pcr_pid, channel.video_pid):
