@@ -3260,7 +3260,8 @@ class MainWindow(Gtk.ApplicationWindow):
                 if codec:
                     b.append(Gtk.Label(label=codec, css_classes=["lv-osd-codec"]))
                 self.osd_tags.append(b)
-            sound = features.on_air(self.app.epg.now_next(c.epg_key)[0], tracks)
+            now = self.app.epg.now_next(c.epg_key)[0]
+            sound = features.on_air(now, tracks)
             langs = osd_languages(langs, features.ORIGINAL in sound)
             if langs:
                 _layouts, names = audio_summary(tracks, cur)
@@ -3270,12 +3271,18 @@ class MainWindow(Gtk.ApplicationWindow):
             for f in (features.ORIGINAL, features.CLEAR_SPEECH):
                 if f in sound:
                     self.osd_tags.append(_osd_mark(style, f))
-            if any(is_audio_description(t) for t in tracks):
+            # audio description and subtitles as the guide names them for the
+            # programme on now, where it does: a channel keeps their streams
+            # on air all day
+            offered = features.offered(
+                now, any(is_audio_description(t) for t in tracks), self.player.has_subtitles(),
+                now is None or features.writes_subtitles(self.app.epg.for_key(c.epg_key)))
+            if features.DESCRIPTION in offered:
                 self.osd_tags.append(_osd_mark(style, features.DESCRIPTION))
             # closed captions (CEA-608/708 in the video) have the CC symbol,
             # the other subtitles (DVB, teletext, text streams) the ear; one
             # CC for both where the style writes subtitles as CC
-            signs = styles.subtitle_signs(style, self.player.has_subtitles(),
+            signs = styles.subtitle_signs(style, features.SUBTITLES in offered,
                                           self.player.has_closed_captions())
             if "subtitles" in signs:
                 self.osd_tags.append(_osd_mark(style, features.SUBTITLES))

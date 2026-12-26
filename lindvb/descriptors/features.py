@@ -113,6 +113,35 @@ def on_air(ev, tracks):
     return found
 
 
+def offered(ev, description_track, subtitle_streams, guide_writes_subtitles=True):
+    """Which of audio description and subtitles the OSD shows for the
+    programme on now (*ev*): a channel keeps such streams on air all day,
+    whether the programme has them or not.
+
+    A symbol needs its stream (*description_track*, *subtitle_streams*).
+    Audio description also needs the guide to name it, where the guide says
+    anything about the programme's sound (has_sound_info). Subtitles need
+    the guide to name them where the entry names any feature and the
+    channel's guide names subtitles for any programme at all
+    (*guide_writes_subtitles*): a guide that never writes them says nothing
+    about them."""
+    found = set(event_features(ev)) if ev is not None else set()
+    shown = set()
+    if description_track and (ev is None or not has_sound_info(ev) or DESCRIPTION in found):
+        shown.add(DESCRIPTION)
+    # an entry that names no component at all (a programme guide from the
+    # internet, an EIT without component descriptors) says nothing either
+    if subtitle_streams and (not found or not guide_writes_subtitles or SUBTITLES in found):
+        shown.add(SUBTITLES)
+    return shown
+
+
+def writes_subtitles(events):
+    """The guide of a channel names subtitles for any of its *events*."""
+    return any(SUBTITLES in (getattr(e, "features", None) or ()) or
+               SUBTITLES in event_features(e) for e in events)
+
+
 # -- not a programme ----------------------------------------------------------------
 # Guides fill the hours a channel is off air with an entry of its own: KiKA's
 # "Sendepause" from 21.00 to 6.00, "Sendeschluss", a test card, "Off Air".
