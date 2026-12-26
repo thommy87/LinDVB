@@ -229,6 +229,7 @@ _TS_ID = re.compile(r"^\|\s*transport_stream_id\s+(\d+)")
 _PAT_PROGRAM = re.compile(r"^\|\s*pid 0x[0-9a-fA-F]+: service 0x([0-9a-fA-F]+)")
 _SDT_SERVICE = re.compile(r"^\|-\s*service 0x([0-9a-fA-F]+)")
 _FREE_CA = re.compile(r"^\|\s*free CA mode\s+(\d+)")
+_SDT_NETWORK = re.compile(r"^\|\s*network_id\s+(\d+)")
 _CA_DESCRIPTOR = re.compile(r"^\|\s+0x09: ")
 
 
@@ -240,14 +241,19 @@ def is_table_line(line):
 
 
 class EncryptionReader:
-    """Which services dvbv5-scan found encrypted, from the tables it prints with -v.
+    """What the tables dvbv5-scan prints with -v tell about its channels:
+    which services are encrypted, and the real ids of their transport stream.
 
     A service counts as encrypted when the SDT sets its free_CA_mode or its
     PMT carries a CA descriptor (tag 0x09, for the programme or a stream).
-    dvbv5-scan writes the transport stream id of the network's first
-    transponder into its channel file, not the one of the transponder the
-    service is on, so services are kept per searched frequency (the one of
-    "Scanning frequency #n F") and matched with the channels by frequency.
+    dvbv5-scan writes the transport stream id (and network id) of the
+    network's first transponder into its channel file, not the ones of the
+    transponder the service is on (libdvbv5 takes them from the first entry
+    of the NIT). The guide (keyed by tsid:sid) and the picons (keyed by
+    sid, tsid, onid) then miss these channels, so the ids of the PAT and the
+    SDT are kept too (correct_ids). Everything is kept per searched frequency
+    (the one of "Scanning frequency #n F") and matched with the channels by
+    frequency.
     """
 
     def __init__(self):
@@ -255,6 +261,8 @@ class EncryptionReader:
         self.table = None
         self.sid = None              # the PMT's programme or the SDT's service
         self.services = {}           # frequency -> {sid: encrypted}
+        self.ts_ids = {}             # frequency -> transport_stream_id of its PAT (or SDT)
+        self.onids = {}              # frequency -> original_network_id of its SDT
 
     def feed(self, line):
         s = line.strip()
@@ -270,6 +278,10 @@ class EncryptionReader:
             return
         found = self.services.setdefault(self.freq, {})
         if self.table == "PAT":
+            m = _TS_ID.match(s)              # a PAT's table id extension is its transport stream
+            if m:
+                self.ts_ids[self.freq] = int(m.group(1))
+                return
             m = _PAT_PROGRAM.match(s)
             if m and int(m.group(1), 16):
                 found.setdefault(int(m.group(1), 16), False)
@@ -281,6 +293,16 @@ class EncryptionReader:
             elif self.sid is not None and _CA_DESCRIPTOR.match(s):
                 found[self.sid] = True
         else:
+            if self.sid is None:
+                # the header of the SDT, before its services
+                m = _TS_ID.match(s)
+                if m:
+                    self.ts_ids.setdefault(self.freq, int(m.group(1)))
+                    return
+                m = _SDT_NETWORK.match(s)
+                if m:
+                    self.onids[self.freq] = int(m.group(1))
+                    return
             m = _SDT_SERVICE.match(s)
             if m:
                 self.sid = int(m.group(1), 16)
@@ -290,24 +312,50 @@ class EncryptionReader:
             if m and self.sid is not None and int(m.group(1)):
                 found[self.sid] = True
 
+    def _searched_frequency(self, c):
+        """The searched frequency whose tables carry channel *c*, or None."""
+        # dvbv5-scan prints satellite frequencies in kHz, the others in Hz
+        freq = c.frequency if c.is_sat else c.frequency * 1000
+        near = [(abs(f - freq), f) for f, found in self.services.items() if c.sid in found]
+        if not near:
+            return None
+        diff, f = min(near)
+        # the frontend may read back a frequency a little off the searched one
+        if diff > max(5000 if c.is_sat else 5000000, freq // 200):
+            return None
+        return f
+
     def apply(self, channels):
         """Mark the encrypted ones of *channels* (parsed from dvbv5-scan's channel
         file). Returns the number of channels marked."""
         marked = 0
         for c in channels:
-            # dvbv5-scan prints satellite frequencies in kHz, the others in Hz
-            freq = c.frequency if c.is_sat else c.frequency * 1000
-            near = [(abs(f - freq), f) for f, found in self.services.items() if c.sid in found]
-            if not near:
-                continue
-            diff, f = min(near)
-            # the frontend may read back a frequency a little off the searched one
-            if diff > max(5000 if c.is_sat else 5000000, freq // 200):
-                continue
-            if self.services[f][c.sid] and not c.encrypted:
+            f = self._searched_frequency(c)
+            if f is not None and self.services[f][c.sid] and not c.encrypted:
                 c.encrypted = True
                 marked += 1
         return marked
+
+    def correct_ids(self, channels):
+        """Give *channels* the transport stream id (and original network id) of
+        the transponder they were found on, in place of the ones of the
+        network's first transponder dvbv5-scan wrote. Returns the number of
+        channels changed."""
+        changed = 0
+        for c in channels:
+            f = self._searched_frequency(c)
+            if f is None:
+                continue
+            tsid, onid = self.ts_ids.get(f), self.onids.get(f)
+            fixed = False
+            if tsid is not None and c.tsid != tsid:
+                c.tsid = tsid
+                fixed = True
+            if onid and c.onid != onid:
+                c.onid = onid
+                fixed = True
+            changed += fixed
+        return changed
 
 
 _STATUS = re.compile(r"\((0x[0-9a-fA-F]+)\)")

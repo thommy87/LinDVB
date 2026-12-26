@@ -340,8 +340,10 @@ class LinDVBApp(Gtk.Application):
         self.epg.relink()
 
     def on_tsid(self, cap, tsid):
-        """Channel lists without transport stream ids (older scans) learn it from
-        the PAT, so the DVB guide (keyed by tsid:sid) finds its channels."""
+        """Channel lists without transport stream ids (older scans), or with the
+        wrong one dvbv5-scan wrote (its network's first transponder's), learn
+        it from the PAT, so the DVB guide (keyed by tsid:sid) and the picons
+        find their channels."""
         if cap.channel.tvh_server:
             # a Tvheadend stream: the capture kept the service's ids on the
             # channel; its broadcast guide now links to the server's guide
@@ -349,14 +351,19 @@ class LinDVBApp(Gtk.Application):
             self.epg.relink()
             self._epg_dirty = True
             return
-        mux = cap.channel.mux_key
-        changed = False
+        mux, root = cap.channel.mux_key, cap.channel.root
+        changed = 0
         for c in self.db.channels:
-            if not c.tsid and not c.is_iptv and c.mux_key == mux:
+            # the same frequency on another satellite is another transponder
+            if c.tsid != tsid and not c.is_iptv and c.mux_key == mux and c.root == root:
                 c.tsid = tsid
-                changed = True
+                changed += 1
         if changed:
+            from . import debuglog
+            debuglog.write("Channel", f"transport stream id {tsid} from the PAT for "
+                                      f"{changed} channels of {mux}")
             self.db.save()
+            self.epg.relink()
             self._epg_dirty = True
 
     def on_nit(self, cap, data):

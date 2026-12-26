@@ -1355,7 +1355,12 @@ class Capture(GObject.Object):
                     if section.section_type == GstMpegts.SectionType.PAT and \
                             self._tvh is not None:
                         self._learn_service(section)
-                    elif section.section_type == GstMpegts.SectionType.PAT and not self.tsid:
+                    elif section.section_type == GstMpegts.SectionType.PAT and \
+                            section.subtable_extension and \
+                            section.subtable_extension != self.tsid:
+                        # a channel without a transport stream id, or with a wrong
+                        # one (dvbv5-scan wrote the network's first transponder's
+                        # for every channel): the PAT tells the real one
                         self.tsid = section.subtable_extension
                         self.emit("tsid", self.tsid)
                     elif section.section_type == GstMpegts.SectionType.SDT and \
