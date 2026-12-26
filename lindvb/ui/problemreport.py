@@ -15,7 +15,7 @@ The text and addresses are built in lindvb.problemreport.
 
 from pathlib import Path
 
-from gi.repository import Gdk, Gio, GLib, Gtk
+from gi.repository import Gdk, GLib, Gtk
 
 from .. import debuglog
 from .. import problemreport as pr
