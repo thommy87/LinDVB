@@ -5201,6 +5201,10 @@ msgstr "यह चैनल पहले से रिकॉर्ड हो र
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "टाइमशिफ़्ट बंद है (सेटिंग्स › प्लेबैक)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} एन्क्रिप्टेड है और डिक्रिप्ट नहीं हो रहा: टाइमशिफ़्ट बंद है"
+
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "चैनल की इंटरैक्टिव सेवा का टेलीटेक्स्ट (Ctrl+Shift+T)"
 

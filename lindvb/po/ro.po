@@ -4316,6 +4316,10 @@ msgstr "discul este aproape plin"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Timeshift este dezactivat (Preferințe › Redare)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} este criptat și nu este decriptat: timeshift este dezactivat"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Depanare"

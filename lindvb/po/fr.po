@@ -4316,6 +4316,10 @@ msgstr "le disque est presque plein"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Le timeshift est désactivé (Préférences › Lecture)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} est crypté et n'est pas décrypté : le timeshift est désactivé"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Débogage"

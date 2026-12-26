@@ -4316,6 +4316,10 @@ msgstr "diskas beveik pilnas"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Laiko poslinkis išjungtas (Nuostatos › Atkūrimas)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} užkoduotas ir neiškoduojamas: laiko poslinkis išjungtas"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Derinimas"

@@ -4704,6 +4704,10 @@ msgstr "ดิสก์ใกล้เต็ม"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "ไทม์ชิฟต์ปิดอยู่ (การตั้งค่า › การเล่น)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} เข้ารหัสอยู่และไม่ได้ถอดรหัส: ไทม์ชิฟต์ปิดอยู่"
+
 msgid "HbbTV: the application is not signalled on this channel"
 msgstr "HbbTV: ช่องนี้ไม่ได้ส่งสัญญาณแอปพลิเคชัน"
 

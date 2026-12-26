@@ -4316,6 +4316,10 @@ msgstr "disken är nästan full"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Timeshift är av (Inställningar › Uppspelning)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} är krypterad och dekrypteras inte: timeshift är av"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Felsökning"

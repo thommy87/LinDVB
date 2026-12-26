@@ -4316,6 +4316,10 @@ msgstr "disk je takmer plný"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Timeshift je vypnutý (Predvoľby › Prehrávanie)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} je kódovaný a nie je dekódovaný: timeshift je vypnutý"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Ladenie"

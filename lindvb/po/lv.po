@@ -4316,6 +4316,10 @@ msgstr "disks ir gandrīz pilns"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Laika nobīde ir izslēgta (Iestatījumi › Atskaņošana)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} ir šifrēts un netiek atšifrēts: laika nobīde ir izslēgta"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Atkļūdošana"

@@ -2158,11 +2158,14 @@ class MainWindow(Gtk.ApplicationWindow):
             self.capture.connect("service-type", self._on_service_type)
             self.capture.connect("nit", self.app.on_nit)
             self.capture.connect("ait-pid", self.app.on_ait_pid)
+            self.capture.connect("scrambled", self._on_scrambled)
             # HbbTV follows the AIT of the channel the tuner was tuned for; a
             # channel that only shares its transponder starts without signalling.
             # A channel that only shares the transponder (a recording tuned
             # it) gets a view of its own signalling on the same capture.
             cap = self.capture
+            if hasattr(cap, "watch_scrambling"):
+                cap.watch_scrambling(c)     # the channel that plays, not the one tuned
             own = cap if cap.channel.key == c.key else \
                 getattr(cap, "service_view", lambda _c: None)(c)
             self.hbbtv.channel_changed(c, own)
@@ -2180,6 +2183,25 @@ class MainWindow(Gtk.ApplicationWindow):
             debuglog.write("Channel", "context: " + ctx.describe())
         except (OSError, RuntimeError, AttributeError, TypeError, ValueError) as e:
             debuglog.write("Channel", f"context: not available ({e})")
+
+    def _timeshift_off_text(self):
+        """Why the live view cannot pause or jump back."""
+        if self.current and getattr(self.capture, "scrambled", False):
+            return _("{name} is encrypted and not descrambled: timeshift is off").format(
+                name=self.current.name)
+        return _("Timeshift is off (Preferences › Playback)")
+
+    def _on_scrambled(self, cap, scrambled):
+        """The tracks of the channel that plays stay scrambled (nothing
+        descrambles them): no timeshift over a buffer without a picture."""
+        if cap is not self.capture:
+            return
+        if scrambled:
+            if self.player.paused and self.player.capture is cap:
+                self.player.go_live()       # it could not be resumed any more
+            self.set_status(self._timeshift_off_text())
+        elif self.current:
+            self.set_status(self.current.name)
 
     def _on_capture_error(self, cap, msg):
         """An internet channel that never delivered into the timeshift buffer
@@ -2837,7 +2859,7 @@ class MainWindow(Gtk.ApplicationWindow):
     def on_keep_timeshift(self):
         """Save the whole timeshift buffer, then continue recording live."""
         if self.current and self.capture and not getattr(self.capture, "timeshift", True):
-            self.set_status(_("Timeshift is off (Preferences › Playback)"))
+            self.set_status(self._timeshift_off_text())
             return
         if self.current and self.capture:
             start, _end = self.capture.store.bounds()
@@ -2877,7 +2899,7 @@ class MainWindow(Gtk.ApplicationWindow):
             self.zap(self.stopped)          # Play after Stop: switch the channel back on
             return
         if not self.player.can_timeshift():
-            self.set_status(_("Timeshift is off (Preferences › Playback)"))
+            self.set_status(self._timeshift_off_text())
             return
         self.player.toggle_pause()
 

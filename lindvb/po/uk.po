@@ -4316,6 +4316,10 @@ msgstr "диск майже заповнений"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Timeshift вимкнено (Налаштування › Відтворення)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} закодований і не декодується: Timeshift вимкнено"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Налагодження"

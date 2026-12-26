@@ -4640,6 +4640,10 @@ msgstr "ディスクがほぼいっぱいです"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "タイムシフトはオフです (設定 › 再生)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} は暗号化されていて復号されていません: タイムシフトはオフです"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "デバッグ"
