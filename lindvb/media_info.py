@@ -91,6 +91,11 @@ class AudioTrack:
     # the stream says it describes the picture (HLS CHARACTERISTICS
     # public.accessibility.describes-video), whatever its name
     description: bool = False
+    # from the track catalog (lindvb.trackcatalog) where it knows the track:
+    # its id ("audio/pid:0x1F5") and whether it is a narration that the
+    # receiver mixes into the main sound (lindvb.admix)
+    track_id: str = ""
+    receiver_mix: bool = False
 
     @property
     def language_name(self):

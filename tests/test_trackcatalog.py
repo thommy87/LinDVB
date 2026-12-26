@@ -143,6 +143,23 @@ def test_compare_agrees_and_differs():
     assert tc.compare([], same, ["text"], is_audio_description) == []
 
 
+def test_compare_reads_the_menu_codes_like_the_catalog():
+    """From the debug logs: original-sound and description codes in the menu
+    (mis, qks, qaa) are no language difference."""
+    pmt = _pmt([(0x1B, 0x100, b""), (0x0F, 0x101, _lang("deu")), (0x0F, 0x102, _lang("mis")),
+                (0x0F, 0x103, _lang("qks"))])
+    menu = [AudioTrack(language="deu"), AudioTrack(language="mis"),
+            AudioTrack(language="qks")]
+    assert tc.compare(tc.from_pmt(pmt), menu, [], is_audio_description) == []
+
+
+def test_rtve_description_and_spanish_codes():
+    # RTVE: LANGUAGE="ads" on its audio description rendition
+    assert tc.language_and_roles("ads", "Audio Descripcion") == ("", {tc.DESCRIPTION})
+    # Disney Channel Spain names its Spanish "esl"
+    assert tc.language_and_roles("esl")[0] == "spa"
+
+
 def test_compare_subtitles_without_captions():
     catalog = tc.catalog_for(None, parse_hls(sk.REDUNDANT_MASTER)["media"])
     audio = [AudioTrack(title="TV Ton", language="deu"), AudioTrack(title="Klare Sprache"),
@@ -183,3 +200,39 @@ def test_shadow_mode_costs_nothing_without_the_debug_log(monkeypatch):
     fake = types.SimpleNamespace(_catalog_timer=0, _token=1)
     Player._shadow_catalog_later(fake)
     assert fake._catalog_timer == 0                  # no timer started
+
+
+# supplementary audio descriptor: audio description, mix_type 0 (the narration alone)
+NARRATION = bytes([0x7F, 2, 0x06, 0b0_00001_1_0])
+BROADCAST_MIX = bytes([0x7F, 2, 0x06, 0b1_00001_1_0])
+
+
+def test_catalog_knows_how_the_description_is_mixed():
+    pmt = _pmt([(0x1B, 0x100, b""), (0x03, 0x101, _lang("eng")),
+                (0x03, 0x102, NARRATION + _lang("eng")),
+                (0x03, 0x103, BROADCAST_MIX + _lang("eng"))])
+    audio = [t for t in tc.from_pmt(pmt) if t.kind == tc.AUDIO]
+    assert [(t.described, t.receiver_mix) for t in audio] == [
+        (False, False), (True, True), (True, False)]
+
+
+def test_sound_menu_reads_the_catalog():
+    """Step D: a menu entry the catalog knows (by its PID) takes its id, the
+    audio description role and the mix type; one it does not know keeps
+    what the stream says."""
+    from lindvb.player import Player
+    pmt = _pmt([(0x1B, 0x100, b""), (0x03, 0x101, _lang("eng")),
+                (0x03, 0x102, NARRATION + _lang("eng"))])
+    fake = types.SimpleNamespace(_pmt_raw=pmt, capture=object(), _media=lambda kind=None: [],
+                                 _audio_catalog_key=None, _audio_catalog_by={})
+    fake._audio_catalog = lambda: Player._audio_catalog(fake)
+    tracks = [AudioTrack(language="eng"), AudioTrack(language="eng"),
+              AudioTrack(language="deu", description=True)]
+    Player._with_catalog(fake, tracks, [0x101, 0x102, 0x1FF])
+    assert [t.track_id for t in tracks] == ["audio/pid:0x101", "audio/pid:0x102", ""]
+    assert [t.description for t in tracks] == [False, True, True]
+    assert [t.receiver_mix for t in tracks] == [False, True, False]
+    # built once for the same PMT
+    built = fake._audio_catalog_by
+    Player._with_catalog(fake, tracks, [0x101, 0x102, 0x1FF])
+    assert fake._audio_catalog_by is built

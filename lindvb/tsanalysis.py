@@ -204,6 +204,9 @@ def describe_stream(stream_type, info):
                 d.update(kind="audio", codec="AC-4")
             elif body[0] == 0x06 and len(body) >= 2:      # supplementary audio
                 d["audio_description"] = ((body[1] >> 2) & 0x1F) == 1
+                # mix_type 0: a supplementary stream (the narration alone),
+                # which the receiver mixes into the main sound
+                d["receiver_mix"] = not body[1] & 0x80
                 if len(body) >= 5 and body[1] & 1:
                     d.setdefault("language", _lang(body[2:5]))
         elif tag == 0x56:

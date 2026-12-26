@@ -100,6 +100,7 @@ _LANG_ALIASES = {
     "gre": "ell", "chi": "zho", "per": "fas", "rum": "ron", "ice": "isl",
     "wel": "cym", "alb": "sqi", "arm": "hye", "baq": "eus", "geo": "kat",
     "mac": "mkd", "may": "msa", "bur": "mya", "tib": "bod", "mao": "mri",
+    "esl": "spa",                    # "español" (Disney Channel Spain on Astra)
 }
 # ISO 639-1 (XMLTV usually uses these) -> ISO 639-2/T.
 _LANG_2TO3 = {
