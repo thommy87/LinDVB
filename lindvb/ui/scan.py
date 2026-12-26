@@ -87,7 +87,8 @@ class ScanEngine:
     def _list_adapters(self, configured=True):
         """Fill ``adapters`` [(adapter, frontend, name)] and ``satip_profiles``: the
         tuners found and one entry per SAT>IP server (the server picks a free tuner).
-        *configured*: without any tuner, offer the adapters of the settings."""
+        *configured*: without any tuner, offer the adapters of the settings.
+        Tuners switched off in the tuner settings are left out."""
         from .. import tunerprofiles
         app = self.app
         adapters = find_adapters()
@@ -103,6 +104,8 @@ class ScanEngine:
         if not adapters and not net and configured:
             local = [(a, app.settings["frontend"], f"Adapter {a}")
                      for a in app.settings["adapters"]]
+        off = tunerprofiles.disabled_frontends(app.settings)
+        local = [t for t in local if t[:2] not in off]     # switched off under "Tuners"
         self.adapters = local + net
         return [n if a in self.satip_profiles else f"{n} (adapter{a}/frontend{f})"
                 for a, f, n in self.adapters]

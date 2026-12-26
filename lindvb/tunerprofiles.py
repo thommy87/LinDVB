@@ -245,6 +245,13 @@ def configured_profiles(settings, detect=None):
     return network_profiles(legacy_profiles(settings), settings)
 
 
+def disabled_frontends(settings):
+    """{(adapter, frontend)}: the local tuners switched off in the tuner settings,
+    which the channel search does not offer either."""
+    return {(p["adapter"], p.get("frontend", 0)) for p in configured_profiles(settings)
+            if not is_network(p) and not p.get("enabled", True)}
+
+
 def is_network(profile):
     """True for a tuner on the network (SAT>IP server, HDHomeRun)."""
     return bool(profile) and profile.get("type") in NETWORK_TYPES
