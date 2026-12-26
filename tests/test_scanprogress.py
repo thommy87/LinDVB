@@ -73,3 +73,11 @@ def test_nothing_started():
     assert p.current is None and p.fraction == 0 and p.live_counts() == (0, 0)
     assert p.sections[0].cells == [] and p.sections[0].size == 4
     assert all(c.state == TODO for c in p.sections[0].cells)
+
+
+def test_service_line_with_commas_in_the_name():
+    from lindvb.scanprogress import parse_service
+    assert parse_service("Service Rai 1, HD, provider RAI: digital television") == ("Rai 1, HD", False)
+    assert parse_service("Service WDR 2, provider ARD: advanced codec digital radio sound") == \
+        ("WDR 2", True)
+    assert parse_service("Lock   (0x1f) Signal= -48.00dBm") is None

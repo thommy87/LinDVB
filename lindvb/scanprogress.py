@@ -21,10 +21,20 @@ TODO, CURRENT, FOUND, LOCK, NONE = "todo", "current", "found", "lock", "none"
 
 _DVBV5 = re.compile(r"Scanning frequency #\d+\s+(\d+)")
 _NET = re.compile(r"Scanning frequency \d+/\d+:\s*([\d.]+)\s*MHz\s*([HVLR])?")
-_SERVICE = re.compile(r"^\s*Service (.*), provider (.*?): (.*)$")
 _SERVICES = re.compile(r"^\s+(\d+) services$")
 _FAILED = ("no signal", "tuning failed")
 LOCK_BIT = 0x10
+
+
+def parse_service(line):
+    """(name, radio) of a "Service ZDF HD, provider ZDFvision: digital television"
+    line of dvbv5-scan, or None."""
+    s = line.strip()
+    if not s.startswith("Service ") or ", provider " not in s:
+        return None
+    name, rest = s[8:].rsplit(", provider ", 1)
+    _provider, _sep, kind = rest.partition(": ")
+    return name.strip(), "radio" in kind.lower()
 
 
 def dvbv5_mhz(value):
@@ -155,10 +165,10 @@ class ScanProgress:
                 cell.locked = True
                 return True
             return False
-        m = _SERVICE.match(line)
-        if m:
+        service = parse_service(line)
+        if service:
             cell.locked = True
-            cell.services.append((m.group(1).strip(), "radio" in m.group(3).lower()))
+            cell.services.append(service)
             return True
         m = _SERVICES.match(line)
         if m:
