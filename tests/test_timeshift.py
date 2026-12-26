@@ -347,8 +347,9 @@ def test_old_sizes_become_the_custom_profile(tmp_path, monkeypatch):
            if k not in ("timeshift_profile", "timeshift_minutes")}
     path.write_text(json.dumps(dict(old, timeshift_max_mb=8000)))
     assert config.Settings()["timeshift_profile"] == "custom"
+    # sizes still at the old default follow the default profile (now "auto")
     path.write_text(json.dumps(old))
-    assert config.Settings()["timeshift_profile"] == "standard"
+    assert config.Settings()["timeshift_profile"] == config.DEFAULTS["timeshift_profile"] == "auto"
 
 
 def test_multifilesink_drops_the_oldest_segments_when_max_files_is_lowered(tmp_path):
