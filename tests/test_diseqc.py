@@ -116,3 +116,12 @@ def test_describe():
     assert "4" in diseqc.describe({})
     assert "64" in diseqc.describe({"unicable": {"standard": "en50607", "frequency": 1210000}})
     assert unicable.POSITIONS["en50494"] == 2
+
+
+def test_committed_switch_gets_only_the_committed_command():
+    """Ports 3 and 4 of a DiSEqC 1.0 switch, searched with LinDVB's own tuning
+    (dvbv5-scan sends them without voltage and tone for the LNB)."""
+    high_h = diseqc.commands({"switch": "1.0"}, sat(12616000, "h", 3), LNB)
+    assert high_h == [bytes([0xE0, 0x10, 0x38, 0xFF])]
+    low_v = diseqc.commands({"switch": "1.0"}, sat(11034000, "v", 3), LNB)
+    assert low_v == [bytes([0xE0, 0x10, 0x38, 0xFC])]

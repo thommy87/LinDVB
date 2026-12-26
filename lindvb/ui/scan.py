@@ -166,7 +166,15 @@ class ScanEngine:
         from .. import diseqc
         a, f = self._current_adapter()
         top = max((j["diseqc"] for j in jobs), default=-1)
-        return diseqc.config(self._profile(a, f), top)
+        setup = diseqc.config(self._profile(a, f), top)
+        if setup is None and top >= 2:
+            # dvbv5-scan (libdvbv5) sends ports 3 and 4 with 13 V and no 22 kHz
+            # tone, the polarisation and band only in the DiSEqC command: behind
+            # a plain committed switch the LNB then gives the low band vertical
+            # whatever is searched, and the channels of 11766 V were stored as
+            # 12616 H. LinDVB switches and tunes those ports itself, as it plays.
+            setup = {"switch": "1.0"}
+        return setup
 
     def _current_adapter(self):
         if not self.adapters:

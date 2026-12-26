@@ -101,7 +101,9 @@ def commands(setup, channel, lnb):
     if setup["switch"] == "1.1u":
         out.append(bytes([0xE0, 0x10, 0x39, 0xF0 | port]))
         return out
-    out.append(bytes([0xE0, 0x10, 0x39, 0xF0 | port // 4]))
+    if setup["switch"] != "1.0":
+        # the uncommitted switch in front of the committed ones (1.1)
+        out.append(bytes([0xE0, 0x10, 0x39, 0xF0 | port // 4]))
     committed = 0xF0 | (port % 4) << 2 | _horizontal(channel) << 1 | high
     out.append(bytes([0xE0, 0x10, 0x38, committed]))
     return out
