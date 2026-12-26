@@ -6923,3 +6923,127 @@ msgstr "Issue を確認して送信してください。"
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "検出: テレビ {tv} 局、ラジオ {radio} 局"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} 秒"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} 分 {s} 秒"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "チャンネル検出"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "ロック、チャンネルなし"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "チャンネルスキャンの準備完了"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "左でチューナーと検索対象を選び、スキャンを開始してください。"
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "テレビ"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "ラジオ"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "チャンネル検出（明るいほど多い）"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "検索中"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "技術ログ"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "最初の周波数を待っています…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "新規追加"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "新しいスキャン"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "チャンネルリストへ"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "スキャン完了"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "チャンネルが見つかりません"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{k} 衛星の {n} トランスポンダー（{time}）"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} 周波数（{time}）"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} トランスポンダー、信号あり {k}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} 周波数、信号あり {k}"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "周波数"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "テレビ {tv} · ラジオ {radio}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "信号のないトランスポンダー {n}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "信号のない周波数 {n}"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "主にリストにある、もう使われていない周波数です"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "トランスポンダー"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "ログをコピー"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "コピー"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "コピーしました"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "トランスポンダー…"

@@ -6417,3 +6417,127 @@ msgstr "Patikrinkite issue ir pateikite."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Rasta: {tv} TV ir {radio} radijo kanalų"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} s"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Rasti kanalai"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Užfiksuota, kanalų nėra"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Pasiruošta kanalų paieškai"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Kairėje pasirinkite imtuvą ir ką ieškoti, tada pradėkite paiešką."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "TV kanalai"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Radijo kanalai"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Rasti kanalai (šviesesnis: daugiau)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Dabar ieškoma"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Techninis žurnalas"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Laukiama pirmo dažnio…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Naujai pridėti"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Nauja paieška"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Į kanalų sąrašą"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Paieška baigta"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Kanalų nerasta"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} retransliatorių {k} palydovuose per {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} dažnių per {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} retransliatorių, {k} su signalu"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} dažnių, {k} su signalu"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Dažniai"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} radijas"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} retransliatorių be signalo"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} dažnių be signalo"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Daugiausia sąrašo dažniai, kurie nebenaudojami"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Retransliatoriai"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Kopijuoti žurnalą"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Kopijuoti"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Nukopijuota"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Retransliatoriai…"

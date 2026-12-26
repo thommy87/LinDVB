@@ -8106,3 +8106,127 @@ msgid "Check the issue and submit it."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr ""
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr ""
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr ""
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr ""

@@ -6417,3 +6417,127 @@ msgstr "Kontrolli issue üle ja saada see."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Leitud: {tv} tele- ja {radio} raadiokanalit"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} s"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Leitud kanalid"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Lukus, kanaleid pole"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Valmis kanaliotsinguks"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Vali vasakult tuuner ja mida otsida, siis alusta otsingut."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "Telekanalid"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Raadiokanalid"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Leitud kanalid (heledam: rohkem)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Praegu otsitakse"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Tehniline logi"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Ootan esimest sagedust…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Lisatud"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Uus otsing"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Kanalite loendisse"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Otsing lõpetatud"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Kanaleid ei leitud"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} transpondrit {k} satelliidil, aeg {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} sagedust, aeg {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} transpondrit, {k} signaaliga"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} sagedust, {k} signaaliga"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Sagedused"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} raadio"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} transpondrit ilma signaalita"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} sagedust ilma signaalita"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Enamasti loendi sagedused, mida enam ei kasutata"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Transpondrid"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Kopeeri logi"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Kopeeri"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Kopeeritud"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Transpondrid…"

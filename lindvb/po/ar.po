@@ -6417,3 +6417,127 @@ msgstr "راجع الـ issue ثم أرسله."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "تم العثور على: {tv} قناة تلفزيونية و{radio} قناة إذاعية"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} ث"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} د {s} ث"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "قنوات موجودة"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "مقفل، لا قنوات"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "جاهز للبحث عن القنوات"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "اختر من اليسار الموالف وما تريد البحث عنه، ثم ابدأ البحث."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "قنوات تلفزيونية"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "قنوات إذاعية"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "قنوات موجودة (الأفتح: أكثر)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "يجري البحث الآن"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "السجل التقني"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "في انتظار التردد الأول…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "أضيفت حديثًا"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "بحث جديد"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "إلى قائمة القنوات"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "اكتمل البحث"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "لم يتم العثور على قنوات"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} مرسل مستجيب على {k} أقمار في {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} تردد في {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} مرسل مستجيب، {k} بإشارة"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} تردد، {k} بإشارة"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "الترددات"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} تلفزيون · {radio} راديو"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} مرسل مستجيب بلا إشارة"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} تردد بلا إشارة"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "غالبًا ترددات من القائمة لم تعد مستخدمة"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "المرسلات المستجيبة"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "نسخ السجل"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "نسخ"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "تم النسخ"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "المرسلات المستجيبة…"

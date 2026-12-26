@@ -6417,3 +6417,127 @@ msgstr "Seiceáil an issue agus seol é."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Aimsithe: {tv} cainéal teilifíse agus {radio} cainéal raidió"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} s"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} nóim {s} s"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Cainéil aimsithe"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Glasáilte, gan cainéil"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Réidh don chuardach cainéal"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Roghnaigh an tiúnóir agus cad le cuardach ar chlé, ansin tosaigh an cuardach."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "Cainéil teilifíse"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Cainéil raidió"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Cainéil aimsithe (níos gile: níos mó)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Á chuardach anois"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Logchomhad teicniúil"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Ag fanacht leis an gcéad mhinicíocht…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Curtha leis as an nua"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Cuardach nua"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Chuig liosta na gcainéal"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Cuardach críochnaithe"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Níor aimsíodh aon chainéal"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} trasfhreagróir ar {k} satailít in {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} minicíocht in {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} trasfhreagróir, {k} le comhartha"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} minicíocht, {k} le comhartha"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Minicíochtaí"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} teilifís · {radio} raidió"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} trasfhreagróir gan comhartha"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} minicíocht gan comhartha"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Minicíochtaí den liosta nach n-úsáidtear a thuilleadh, den chuid is mó"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Trasfhreagróirí"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Cóipeáil an logchomhad"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Cóipeáil"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Cóipeáilte"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Trasfhreagróirí…"

@@ -6781,3 +6781,127 @@ msgstr "ตรวจสอบ issue แล้วส่ง"
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "พบ: ช่องทีวี {tv} ช่อง และช่องวิทยุ {radio} ช่อง"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} วิ"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} นาที {s} วิ"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "พบช่อง"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "ล็อกได้ ไม่มีช่อง"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "พร้อมค้นหาช่อง"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "เลือกจูนเนอร์และสิ่งที่จะค้นหาทางซ้าย แล้วเริ่มค้นหา"
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "ช่องทีวี"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "ช่องวิทยุ"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "พบช่อง (สว่างกว่า: มากกว่า)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "กำลังค้นหา"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "บันทึกทางเทคนิค"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "กำลังรอความถี่แรก…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "เพิ่มใหม่"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "ค้นหาใหม่"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "ไปที่รายการช่อง"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "ค้นหาเสร็จแล้ว"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "ไม่พบช่อง"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} ทรานสพอนเดอร์ บน {k} ดาวเทียม ใน {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} ความถี่ ใน {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} ทรานสพอนเดอร์ มีสัญญาณ {k}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} ความถี่ มีสัญญาณ {k}"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "ความถี่"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "ทีวี {tv} · วิทยุ {radio}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} ทรานสพอนเดอร์ไม่มีสัญญาณ"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} ความถี่ไม่มีสัญญาณ"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "ส่วนใหญ่เป็นความถี่ในรายการที่ไม่ได้ใช้งานแล้ว"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "ทรานสพอนเดอร์"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "คัดลอกบันทึก"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "คัดลอก"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "คัดลอกแล้ว"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "ทรานสพอนเดอร์…"

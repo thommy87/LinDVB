@@ -10,6 +10,7 @@ from lindvb.scanlists.
 import re
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 from gi.repository import Gio, GLib, Gtk
@@ -21,7 +22,8 @@ from ..scan import (EncryptionReader, count_kinds, find_adapters, is_table_line,
                     is_virtual_adapter, repair_sat_channels, scan_command, signal_meter,
                     status_bits, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
-from .common import dropdown, labeled, scrolled
+from . import scanview
+from .common import dropdown
 from ..i18n import _
 
 # dvbv5-scan's lines: the frequency searched and the C/N it reports
@@ -138,7 +140,7 @@ class ScanEngine:
         if win.capture and win.capture.adapter == a:
             win.stop_playback()
         self._status_seen = self._status_any = 0     # dvbv5-scan's frontend status lines
-        self._show_found([])
+        self._scan_started(jobs)
         if self.satip is not None:
             self._start_satip(jobs)
             return
@@ -220,6 +222,8 @@ class ScanEngine:
         self.lnb.set_visible(local)
         self.lnb_label.set_visible(local)
         self.uc_label.set_visible(not local)
+        self._lnb_local = local
+        self._update_lnb_rows()
         if self.satip is not None and self.satip.get("type") == "hdhomerun":
             self.uc_label.set_text(_("The HDHomeRun tunes each frequency of the list itself."))
         elif self.satip is not None:
@@ -233,6 +237,14 @@ class ScanEngine:
     def _usable(self):
         """The lists for this tuner; the vidtv test lists only for the virtual tuner."""
         return [x for x in self.lists if self.virtual or x.country != sl.VIRTUAL]
+
+    def _update_lnb_rows(self):
+        """The window's LNB rows: only for satellite reception (lindvb.ui.scan.ScanWindow)."""
+        sat = getattr(self, "family", None) == sl.SAT
+        local = getattr(self, "_lnb_local", True)
+        for name, show in (("lnb_row", sat and local), ("uc_row", sat and not local)):
+            if getattr(self, name, None) is not None:
+                getattr(self, name).set_visible(show)
 
     def _stop(self):
         self._cancel = True                  # single-cable search (thread)
@@ -266,6 +278,7 @@ class ScanEngine:
             return
         if job["tpl"] is not None:
             self.log_line(f"\n== {job['root']} ==\n")
+        self._scan_section(job)
         self.log_line("$ " + " ".join(cmd) + "\n")
         self._debug_start(job, a, f, cmd)
         self._encryption = EncryptionReader()
@@ -304,6 +317,7 @@ class ScanEngine:
         def log(text):
             def show():
                 self.log_line(text + "\n")
+                self._scan_line(text)
                 if text.startswith("Scanning frequency"):
                     self.done += 1
                     self.progress.set_fraction(min(1, self.done / self.total))
@@ -389,6 +403,7 @@ class ScanEngine:
         """A log line from a search thread; counts the frequencies for the progress."""
         def show():
             self.log_line(text + "\n")
+            self._scan_line(text)
             if text.startswith("Scanning frequency"):
                 self.done += 1
                 self.progress.set_fraction(min(1, self.done / max(1, self.total)))
@@ -476,6 +491,7 @@ class ScanEngine:
             stream.read_line_async(GLib.PRIORITY_DEFAULT, None, self._on_line)
             return
         self.log_line(line + "\n")
+        self._scan_line(line)
         self._debug_line(line)
         bits = status_bits(line)
         if bits is not None:
@@ -511,8 +527,8 @@ class ScanEngine:
                     from .. import debuglog
                     debuglog.write("Scan", f"{fixed} channels had a symbol rate the tuner "
                                            "cannot tune; took the one of the list instead")
+            self._scan_section_done(found)
             self.found += found
-            self._show_found(self.found)
             self._debug_end(proc, len(found))
         self._run_next()
 
@@ -567,13 +583,20 @@ class ScanEngine:
         debuglog.write("Scan", f"dvbv5-scan ended ({code}), {found} channels; signal meter "
                        f"last read: {stats or 'nothing'}")
 
-    def _show_found(self, chans):
-        """The TV and radio channels found so far, under the progress bar of the window
-        that has a label for them."""
-        label = getattr(self, "found_label", None)
-        if label is not None:
-            label.set_text(found_text(chans))
-            label.set_visible(True)
+    # what the channel search window shows of the search (lindvb.ui.scanview);
+    # the tuning of a single frequency shows none of it
+
+    def _scan_started(self, jobs):
+        pass
+
+    def _scan_section(self, job):
+        pass
+
+    def _scan_line(self, line):
+        pass
+
+    def _scan_section_done(self, found):
+        pass
 
     def _note_quality(self, line):
         """The C/N of each frequency dvbv5-scan reports: the better signal
@@ -710,7 +733,10 @@ class ScanEngine:
 class ScanWindow(ScanEngine, Gtk.Window):
     def __init__(self, app, parent):
         super().__init__(title=_("Channel Search"), transient_for=parent,
-                         default_width=720, default_height=600)
+                         default_width=1320, default_height=800)
+        scanview.install_css()
+        self.add_css_class("lindvb")
+        self.add_css_class("lv-scan")
         self.app = app
         self.proc = None
         self._cancel = False
@@ -723,111 +749,131 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self.position_choices = []
         self.memory = dict(app.settings.get("scan_choice") or {})
 
-        g = Gtk.Grid(row_spacing=6, column_spacing=8, margin_start=12, margin_end=12, margin_top=12)
-        self.adapter = labeled(g, 0, _("Device"), dropdown(
-            self._list_adapters() or [_("(no tuner)")]))
-        self.systems_label = Gtk.Label(xalign=0, css_classes=["dim-label"])
-        g.attach(self.systems_label, 1, 1, 1, 1)
-        self.recep_label = Gtk.Label(label=_("Reception"), xalign=0)
-        self.recep = Gtk.DropDown.new_from_strings([""])
-        self.recep.set_hexpand(True)
-        g.attach(self.recep_label, 0, 2, 1, 1)
-        g.attach(self.recep, 1, 2, 1, 1)
+        sv = scanview
+        side_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, margin_start=14, margin_end=14,
+                           margin_bottom=8)
+
+        # reception: the tuner, what it receives, the LNB
+        group, rows = sv.settings_group(_("Reception"))
+        self.adapter = sv.compact_dropdown(dropdown(self._list_adapters() or [_("(no tuner)")]), 22)
+        self.systems_label = Gtk.Label(wrap=True)
+        sv.settings_row(rows, _("Device"), self.adapter, sub=self.systems_label,
+                        icon="media-removable-symbolic")
+        self.recep_label = Gtk.Label(label=_("Reception"))
+        self.recep = sv.compact_dropdown(Gtk.DropDown.new_from_strings([""]))
+        sv.follow_visible(self.recep_label, sv.settings_row(
+            rows, self.recep_label, self.recep, icon="network-transmit-receive-symbolic"))
         self.recep_families = []
+        self.lnb_label = Gtk.Label(label=_("LNB type"))
+        self.lnb = sv.compact_dropdown(dropdown([n for n, _unused in LNB_TYPES]), 20)
+        self.lnb_row = sv.settings_row(rows, self.lnb_label, self.lnb, icon="emblem-system-symbolic")
+        self.uc_label = Gtk.Label(wrap=True, css_classes=["lv-dim"])
+        self.uc_row = sv.settings_row(rows, self.uc_label, icon="emblem-system-symbolic")
+        side_box.append(group)
 
         # satellite: one row per dish position, each with its DiSEqC port
-        self.stack = Gtk.Stack(vhomogeneous=False)
-        sat = Gtk.Grid(row_spacing=6, column_spacing=8)
-        sat.attach(Gtk.Label(label=_("Satellites"), xalign=0, yalign=0, margin_top=6), 0, 0, 1, 1)
-        self.sat_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, hexpand=True)
-        sat.attach(self.sat_box, 1, 0, 1, 1)
-        add_sat = Gtk.Button(label=_("Add satellite"), halign=Gtk.Align.START,
+        self.stack = Gtk.Stack(vhomogeneous=False, hhomogeneous=False)
+        add_sat = Gtk.Button(label="+ " + _("Add satellite"), css_classes=["lv-link", "flat"],
                              tooltip_text=_("Search several dish positions behind a DiSEqC "
                                             "switch in one go"))
         add_sat.connect("clicked", lambda *_a: self._add_sat_row())
-        add_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        add_box.append(add_sat)
+        sat, self.sat_box = sv.settings_group(_("Satellites"), add_sat)
         # how many satellites the tuner's DiSEqC switch or single cable supports
-        self.switch_label = Gtk.Label(xalign=0, wrap=True, css_classes=["dim-label"])
-        add_box.append(self.switch_label)
-        sat.attach(add_box, 1, 1, 1, 1)
-        self.lnb_label = Gtk.Label(label=_("LNB type"), xalign=0)
-        self.lnb = dropdown([n for n, _unused in LNB_TYPES])
-        self.lnb.set_hexpand(True)
-        sat.attach(self.lnb_label, 0, 2, 1, 1)
-        sat.attach(self.lnb, 1, 2, 1, 1)
-        self.uc_label = Gtk.Label(xalign=0, wrap=True, css_classes=["dim-label"])
-        sat.attach(self.uc_label, 1, 3, 1, 1)
+        self.switch_label = Gtk.Label(xalign=0, wrap=True, css_classes=["lv-set-note"])
+        sat.append(self.switch_label)
         self.stack.add_named(sat, sl.SAT)
 
         # cable and terrestrial: country, then provider or region
         self.country_dd, self.region_dd = {}, {}
         for fam, second in ((sl.CABLE, _("Provider")), (sl.TERR, _("Region"))):
-            pg = Gtk.Grid(row_spacing=6, column_spacing=8)
-            self.country_dd[fam] = labeled(pg, 0, _("Country"), _search_dropdown([""]))
-            self.region_dd[fam] = labeled(pg, 1, second, _search_dropdown([""]))
+            pg, prow = sv.settings_group(_("Area"))
+            self.country_dd[fam] = sv.compact_dropdown(_search_dropdown([""]), 20)
+            self.region_dd[fam] = sv.compact_dropdown(_search_dropdown([""]), 20)
+            sv.settings_row(prow, _("Country"), self.country_dd[fam])
+            sv.settings_row(prow, second, self.region_dd[fam])
             self.country_dd[fam].connect("notify::selected",
                                          lambda *_a, f=fam: self._fill_regions(f))
             self.region_dd[fam].connect("notify::selected", lambda *_a: self._show_info())
             self.stack.add_named(pg, fam)
-        g.attach(self.stack, 0, 3, 2, 1)
-        self.info = Gtk.Label(xalign=0, wrap=True, css_classes=["dim-label"])
-        g.attach(self.info, 1, 4, 1, 1)
+        side_box.append(self.stack)
+        self.info = Gtk.Label(xalign=0, wrap=True, css_classes=["lv-set-note"])
+        side_box.append(self.info)
 
-        # the rest is rarely changed
-        adv = Gtk.Grid(row_spacing=6, column_spacing=8, margin_top=6)
-        self.root = labeled(adv, 0, _("Target group"), Gtk.Entry())
-        opts = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=2)
-        self.nit = Gtk.CheckButton(label=_("Search for additional frequencies (NIT)"), active=True)
-        self.fta = Gtk.CheckButton(label=_("Only add free-to-air channels"))
-        self.upd_only = Gtk.CheckButton(label=_("Only update existing channels"))
-        self.upd_names = Gtk.CheckButton(label=_("Update channel names"), active=True)
-        for w in (self.nit, self.fta, self.upd_only, self.upd_names):
-            opts.append(w)
-        adv.attach(opts, 0, 1, 2, 1)
-        self.group_by = labeled(adv, 2, _("Group by"), dropdown(GROUP_BY))
-        add = Gtk.Button(label=_("Add folder…"), halign=Gtk.Align.START,
+        # options: the common ones as switches, the rest under "More options"
+        group, rows = sv.settings_group(_("Options"))
+        self.fta = Gtk.Switch()
+        self.upd_names = Gtk.Switch(active=True)
+        self.nit = Gtk.Switch(active=True)
+        self.upd_only = Gtk.Switch()
+        sv.settings_row(rows, _("Only add free-to-air channels"), self.fta)
+        sv.settings_row(rows, _("Update channel names"), self.upd_names)
+        more = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-set-card"],
+                       margin_top=8)
+        sv.settings_row(more, _("Search for additional frequencies (NIT)"), self.nit)
+        sv.settings_row(more, _("Only update existing channels"), self.upd_only)
+        self.root = Gtk.Entry()
+        sv.settings_row(more, _("Target group"), self.root, below=True)
+        self.group_by = sv.compact_dropdown(dropdown(GROUP_BY), 14)
+        sv.settings_row(more, _("Group by"), self.group_by)
+        add = Gtk.Button(label=_("Add folder…"),
                          tooltip_text=_("Folder with transponder lists "
                                         "(dtv-scan-tables or DVBViewer style .ini)"))
         add.connect("clicked", lambda *_a: self.on_add_folder())
-        labeled(adv, 3, _("Own lists"), add).set_hexpand(False)
-        expander = Gtk.Expander(label=_("More options"), child=adv)
-        g.attach(expander, 0, 5, 2, 1)
+        sv.settings_row(more, _("Own lists"), add)
+        expander = Gtk.Expander(label=_("More options"), child=more, css_classes=["lv-set-more"])
+        exp_row = Gtk.Box(css_classes=["lv-set-row"])
+        exp_row.append(expander)
+        expander.set_hexpand(True)
+        rows.append(exp_row)
+        side_box.append(group)
 
-        bar = Gtk.Box(spacing=6, margin_start=12, margin_end=12)
-        self.start_btn = Gtk.Button(label=_("Start Search"), css_classes=["suggested-action"])
+        self.start_btn = Gtk.Button(label=_("Start Search"), css_classes=["suggested-action"],
+                                    hexpand=True)
         self.start_btn.connect("clicked", lambda *_a: self.on_start())
-        self.stop_btn = Gtk.Button(label=_("Stop"), sensitive=False)
+        self.stop_btn = Gtk.Button(label=_("Stop"), sensitive=False, hexpand=True,
+                                   css_classes=["lv-stop"])
         self.stop_btn.connect("clicked", lambda *_a: self._stop())
-        self.progress = Gtk.ProgressBar(hexpand=True, valign=Gtk.Align.CENTER, show_text=True)
-        for w in (self.start_btn, self.stop_btn, self.progress):
-            bar.append(w)
-        self.found_label = Gtk.Label(xalign=0, visible=False, margin_start=12, margin_end=12)
+        bar = Gtk.Box(spacing=8, margin_start=12, margin_end=12, margin_top=10, margin_bottom=12)
+        bar.append(self.start_btn)
+        bar.append(self.stop_btn)
+        # the engine counts the frequencies on a progress bar; the ring shows them here
+        self.progress = Gtk.ProgressBar()
 
         self._build_meter()
         self.connect("close-request", lambda *_a: self._meter_stop() or False)
-
         self.log = Gtk.TextView(editable=False, monospace=True, cursor_visible=False)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        box.append(g)
-        box.append(bar)
-        box.append(self.found_label)
-        box.append(self.meter)
-        sw = scrolled(self.log)
-        sw.set_margin_start(12); sw.set_margin_end(12); sw.set_margin_bottom(12)
-        sw.set_size_request(-1, 140)
-        box.append(sw)
-        self.set_child(box)
-        # one label column for the grids on top, on the stack pages and under "More options"
-        labels = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
-        for grid in (g, sat, adv, *[self.stack.get_child_by_name(x) for x in (sl.CABLE, sl.TERR)]):
-            child = grid.get_first_child()
-            while child is not None:
-                if isinstance(child, Gtk.Label) and grid.query_child(child)[0] == 0 \
-                        and grid.query_child(child)[2] == 1:
-                    labels.add_widget(child)
-                child = child.get_next_sibling()
 
+        # left: what to search; right: before, during and after the search
+        side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-scan-side"])
+        side_scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER,
+                                         child=side_box)
+        side_scroll.set_size_request(440, -1)
+        side.append(side_scroll)
+        side.append(bar)
+        accent = scanview.resolve_accent(app.settings)
+        self.ready_view = scanview.ReadyView()
+        self.run_view = scanview.RunView(accent, self.meter)
+        self.log_panel = scanview.LogPanel(self.log)
+        self.summary_view = scanview.SummaryView(self._new_search, self._to_channel_list)
+        self.view = Gtk.Stack(hexpand=True, transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.view.add_named(self.ready_view, "ready")
+        self.view.add_named(Gtk.ScrolledWindow(child=self.run_view,
+                                               hscrollbar_policy=Gtk.PolicyType.NEVER), "run")
+        self.view.add_named(Gtk.ScrolledWindow(child=self.summary_view,
+                                               hscrollbar_policy=Gtk.PolicyType.NEVER), "done")
+        self.view.add_css_class("lv-scan-main")
+        self.info.connect("notify::label", lambda *_a: self.ready_view.info.set_text(
+            self.info.get_text()))
+        right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True,
+                        css_classes=["lv-scan-main"])
+        self.view.set_vexpand(True)
+        right.append(self.view)
+        right.append(self.log_panel)
+        box = Gtk.Box()
+        box.append(side)
+        box.append(right)
+        self.set_child(box)
+        self.prog = None
         self.adapter.connect("notify::selected", lambda *_a: self._tuner_changed())
         self.recep.connect("notify::selected", lambda *_a: self._family_changed())
         self._reload_lists()
@@ -841,6 +887,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
             return
         self.family = self.recep_families[min(i, len(self.recep_families) - 1)]
         self.stack.set_visible_child_name(self.family)
+        self._update_lnb_rows()
         if self.family == sl.SAT:
             self._fill_positions()
         else:
@@ -864,7 +911,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
     def _add_sat_row(self, port=None, pos=None, labels=None, active=True):
         if labels is None:
             labels = [c.label for c in self.position_choices] or [_("(no lists found)")]
-        row = Gtk.Box(spacing=6)
+        row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["lv-set-row"])
         check = Gtk.CheckButton(active=active, valign=Gtk.Align.CENTER,
                                 tooltip_text=_("Search this satellite"))
         check.connect("toggled", lambda *_a: self._show_info())
@@ -879,7 +926,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
                 port = 1
         port = min(port, self.max_ports - 1)
         dd_port.set_selected(port + 1)
-        dd_pos = _search_dropdown(labels)
+        dd_pos = scanview.compact_dropdown(_search_dropdown(labels), 24)
         if pos is None:
             taken = {r[2].get_selected() for r in self.sat_rows}
             pos = next((p for p in NEXT_POSITIONS
@@ -887,8 +934,8 @@ class ScanWindow(ScanEngine, Gtk.Window):
                        DEFAULT_POSITION)
         i = sl.find_position(self.position_choices, pos)
         dd_pos.set_selected(max(i, 0))
-        rm = Gtk.Button(icon_name="list-remove-symbolic", tooltip_text=_("Remove"))
-        tps = Gtk.Button(icon_name="view-list-symbolic",
+        rm = Gtk.Button(label=_("Remove"), css_classes=["flat"], halign=Gtk.Align.FILL)
+        tps = Gtk.Button(label=_("Transponders…"), css_classes=["flat"],
                          tooltip_text=_("Transponders: search single ones, add, change "
                                         "or remove them"))
         # "only": the transponders (lindvb.satedit.key) to search, None: all
@@ -897,8 +944,26 @@ class ScanWindow(ScanEngine, Gtk.Window):
         tps.connect("clicked", lambda *_a: self._open_transponders(entry))
         dd_port.connect("notify::selected", lambda *_a: self._show_info())
         dd_pos.connect("notify::selected", lambda *_a: self._pos_changed(entry))
-        for w in (check, dd_port, dd_pos, tps, rm):
-            row.append(w)
+        # first line: tick, satellite, menu; second line: the DiSEqC port
+        menu_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        for w in (tps, rm):
+            w.get_child().set_xalign(0)
+            menu_box.append(w)
+        popover = Gtk.Popover(child=menu_box)
+        tps.connect("clicked", lambda *_a: popover.popdown())
+        rm.connect("clicked", lambda *_a: popover.popdown())
+        menu = Gtk.MenuButton(icon_name="view-more-symbolic", popover=popover,
+                              css_classes=["flat"], valign=Gtk.Align.CENTER)
+        line = Gtk.Box(spacing=8)
+        dd_pos.set_hexpand(True)
+        for w in (check, dd_pos, menu):
+            line.append(w)
+        port_line = Gtk.Box(spacing=8, margin_start=4)
+        port_line.append(Gtk.Label(label=_("DiSEqC port"), css_classes=["lv-set-sub"],
+                                   hexpand=True, xalign=0))
+        port_line.append(dd_port)
+        row.append(line)
+        row.append(port_line)
         self.sat_box.append(row)
         self.sat_rows.append(entry)
         self._update_sat_rows()
@@ -1150,14 +1215,115 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self._remember()
         self._begin(jobs, a, f)
 
+    # -- the right side: progress and summary ------------------------------------------
+
+    def _build_meter(self):
+        """The signal of the frequency being searched, as rows under the lock state
+        (the same widgets the engine fills, laid out for the card above the cells)."""
+        from .charts import Bar
+        self.meter = Gtk.Grid(column_spacing=10, row_spacing=4, hexpand=True, visible=False)
+        self.lock_label = Gtk.Label(xalign=0)
+        self.meter.attach(self.lock_label, 0, 0, 3, 1)
+        self.meter_bars = {}
+        for row, (key, title) in enumerate((("level", _("Signal")),
+                                            ("quality", _("Signal quality"))), start=1):
+            self.meter.attach(Gtk.Label(label=title, xalign=0, css_classes=["lv-dim"]), 0, row, 1, 1)
+            bar = Bar(height=6)
+            bar.set_valign(Gtk.Align.CENTER)
+            value = Gtk.Label(xalign=1, width_chars=10)
+            self.meter.attach(bar, 1, row, 1, 1)
+            self.meter.attach(value, 2, row, 1, 1)
+            self.meter_bars[key] = (bar, value)
+        self._meter_source = None
+        self._meter_fe = None
+        self._meter_timer = 0
+        return self.meter
+
+    def _scan_started(self, jobs):
+        from ..scanprogress import ScanProgress
+        sections = []
+        for j in jobs:
+            tpl = j.get("tpl")
+            pols = {round(t.frequency / 1000): t.polarity.upper()[:1]
+                    for t in (tpl.transponders if tpl is not None else ()) if t.polarity}
+            sections.append((j["root"], j["total"], pols))
+        self.prog = ScanProgress(sections)
+        self._known = {c.key for c in self.app.db.channels}
+        self._started = time.monotonic()
+        self.found = []
+        self.view.set_visible_child_name("run")
+        self._refresh_run()
+
+    def _scan_section(self, job):
+        if self.prog is not None:
+            self.prog.start_section(job["root"])
+            self._refresh_run()
+
+    def _scan_line(self, line):
+        if self.prog is not None and self.prog.feed(line):
+            self._refresh_run()
+
+    def _scan_section_done(self, found):
+        if self.prog is not None:
+            self.prog.finish()
+            self.prog.apply_channels(found)
+            self._refresh_run(found_extra=found)
+
+    def _refresh_run(self, found_extra=()):
+        prog = self.prog
+        found = list(getattr(self, "found", [])) + list(found_extra)
+        tv, radio = count_kinds(found)
+        live_tv, live_radio = prog.live_counts()
+        new = sum(1 for c in found if c.key not in self._known)
+        encrypted = sum(1 for c in found if c.encrypted)
+        s = prog.current
+        name = (s.name if s else "") or self._default_target() or ""
+        what = _("Transponders") if self.family == sl.SAT else _("Frequencies")
+        title = f"{what} · {name}" if name else what
+        self.run_view.update(prog, (tv + live_tv, radio + live_radio, new, encrypted), title)
+
+    def _summary_sections(self, chans):
+        out = []
+        for s in self.prog.sections if self.prog else []:
+            mine = [c for c in chans if c.root == s.name] if len(self.prog.sections) > 1 else chans
+            if not s.done_searching:
+                self.prog.index = self.prog.sections.index(s)
+                self.prog.finish()
+                self.prog.apply_channels(mine)
+            tv, radio = count_kinds(mine)
+            out.append((s.name, s.searched, s.with_signal, tv, radio))
+        return out
+
+    def _show_summary(self, chans, added=0, updated=0, hint=""):
+        if self.prog is not None:
+            self.prog.finish()
+        tv, radio = count_kinds(chans)
+        seconds = time.monotonic() - getattr(self, "_started", time.monotonic())
+        self.summary_view.show(self._summary_sections(chans), (tv, radio, added, updated),
+                               seconds, self.family == sl.SAT, hint)
+        self.view.set_visible_child_name("done")
+
+    def _new_search(self):
+        self.prog = None
+        self.view.set_visible_child_name("ready")
+
+    def _to_channel_list(self):
+        win = self.app.window
+        self.close()
+        if win is not None:
+            win.present()
+
     def _search_done(self, chans):
-        self._show_found(chans)
         if not chans:
             self.log_line(_("\nNo channels found.\n"))
+            hint = ""
             if getattr(self, "_status_seen", 0) and not self._status_any:
-                self.log_line(NO_SIGNAL_HINT() + "\n")
+                hint = NO_SIGNAL_HINT()
+                self.log_line(hint + "\n")
+            self._show_summary([], hint=hint)
             return
-        self._merge(chans)
+        added, updated = self._merge(chans)
+        self._show_summary(chans, added, updated)
 
     def _merge(self, chans):
         grp = self.group_by.get_selected()
@@ -1175,3 +1341,4 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self.progress.set_fraction(1)
         self.log_line("\n" + found_text(chans))
         self.log_line(_("\nDone: {added} new, {updated} updated channels.\n").format(added=added, updated=updated))
+        return added, updated

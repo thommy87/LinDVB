@@ -6417,3 +6417,127 @@ msgstr "Kontrollera ärendet och skicka det."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Hittade: {tv} tv- och {radio} radiokanaler"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} s"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Kanaler hittade"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Låst, inga kanaler"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Redo för kanalsökning"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Välj tuner och vad som ska sökas till vänster och starta sedan sökningen."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "Tv-kanaler"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Radiokanaler"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Kanaler hittade (ljusare: fler)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Söks nu"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Teknisk logg"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Väntar på den första frekvensen…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Nytillagda"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Ny sökning"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Till kanallistan"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Sökningen klar"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Inga kanaler hittades"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} transpondrar på {k} satelliter på {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} frekvenser på {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} transpondrar, {k} med signal"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} frekvenser, {k} med signal"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Frekvenser"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} tv · {radio} radio"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} transpondrar utan signal"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} frekvenser utan signal"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Mest frekvenser i listan som inte längre används"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Transpondrar"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Kopiera loggen"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Kopiera"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Kopierat"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Transpondrar…"

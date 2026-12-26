@@ -6417,3 +6417,127 @@ msgstr "Iċċekkja l-issue u ibagħtu."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Instabu: {tv} stazzjon tat-televiżjoni u {radio} stazzjon tar-radju"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} s"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Stazzjonijiet misjuba"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Lock, l-ebda stazzjon"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Lest għat-tfittxija tal-istazzjonijiet"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Agħżel fuq ix-xellug it-tuner u x'għandu jitfittex, imbagħad ibda t-tfittxija."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "Stazzjonijiet tat-televiżjoni"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Stazzjonijiet tar-radju"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Stazzjonijiet misjuba (eħfef: aktar)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Qed jitfittex issa"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Reġistru tekniku"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Qed nistenna l-ewwel frekwenza…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Miżjuda ġodda"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Tfittxija ġdida"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Għal-lista tal-istazzjonijiet"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "It-tfittxija spiċċat"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Ma nstab l-ebda stazzjon"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} transponders fuq {k} satelliti f'{time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} frekwenzi f'{time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} transponders, {k} b'sinjal"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} frekwenzi, {k} b'sinjal"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Frekwenzi"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} radju"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} transponders mingħajr sinjal"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} frekwenzi mingħajr sinjal"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "L-aktar frekwenzi tal-lista li m'għadhomx jintużaw"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Transponders"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Ikkopja r-reġistru"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Ikkopja"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Ikkupjat"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Transponders…"

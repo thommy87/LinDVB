@@ -6417,3 +6417,127 @@ msgstr "Ελέγξτε το issue και υποβάλετέ το."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Βρέθηκαν: {tv} τηλεοπτικά και {radio} ραδιοφωνικά κανάλια"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} δ"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} λ {s} δ"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Βρέθηκαν κανάλια"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Κλείδωμα, χωρίς κανάλια"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Έτοιμο για αναζήτηση καναλιών"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Επιλέξτε αριστερά τον δέκτη και τι θα αναζητηθεί και ξεκινήστε την αναζήτηση."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "Τηλεοπτικά κανάλια"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Ραδιοφωνικά κανάλια"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Βρέθηκαν κανάλια (πιο ανοιχτό: περισσότερα)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Αναζήτηση τώρα"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Τεχνικό αρχείο"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Αναμονή για την πρώτη συχνότητα…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Νέα"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Νέα αναζήτηση"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Στη λίστα καναλιών"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Η αναζήτηση ολοκληρώθηκε"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Δεν βρέθηκαν κανάλια"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} αναμεταδότες σε {k} δορυφόρους σε {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} συχνότητες σε {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} αναμεταδότες, {k} με σήμα"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} συχνότητες, {k} με σήμα"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Συχνότητες"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} ραδιόφωνο"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} αναμεταδότες χωρίς σήμα"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} συχνότητες χωρίς σήμα"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Κυρίως συχνότητες της λίστας που δεν χρησιμοποιούνται πια"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Αναμεταδότες"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Αντιγραφή αρχείου"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Αντιγράφηκε"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Αναμεταδότες…"
