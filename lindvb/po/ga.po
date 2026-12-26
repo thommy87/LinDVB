@@ -6331,3 +6331,11 @@ msgstr "Seinneann cainéil nach gcraolann ach pictiúr socair, ar nós freenet T
 #: lindvb/ui/window.py
 msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
 msgstr "Tá GStreamer ar crochadh (níorbh fhéidir {n} sruth a stopadh). Atosaigh LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Measc an tuairisc fuaime isteach"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Ní sheolann roinnt craoltóirí (an Ríocht Aontaithe, Éire, na tíortha Nordacha, an Astráil, an Nua-Shéalainn) ach guth an scéalaí. Seinneann LinDVB é in éineacht leis an bpríomhfhuaim agus íslíonn sé an phríomhfhuaim fad a bhíonn an scéalaí ag caint. Baineann sé le cainéil satailíte, cábla agus aeróige ón gcéad athrú cainéil eile; ní le passthrough fuaime."

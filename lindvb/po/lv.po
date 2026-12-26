@@ -6331,3 +6331,11 @@ msgstr "Kanāli, kas pārraida tikai nekustīgu attēlu, piemēram, freenet TV c
 #: lindvb/ui/window.py
 msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
 msgstr "GStreamer ir iestrēdzis ({n} straumes neizdevās apturēt). Lūdzu, restartējiet LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Iejaukt audioaprakstu"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Daži kanāli (Apvienotā Karaliste, Īrija, Ziemeļvalstis, Austrālija, Jaunzēlande) sūta tikai stāstītāja balsi. LinDVB to atskaņo kopā ar galveno skaņu un pieklusina galveno skaņu, kamēr stāstītājs runā. Attiecas uz satelīta, kabeļa un antenas kanāliem no nākamās kanāla maiņas; ne ar audio caurlaidi (passthrough)."

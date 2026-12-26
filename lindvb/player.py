@@ -25,7 +25,7 @@ from .media_info import (AudioTrack, audio_track_labels, hls_has_alternate_audio
                          language_track, playback_language, is_audio_description)
 from .audioviz import AudioAnalysis, parse_spectrum  # noqa: E402
 from .loudness import LoudnessMeter, k_weighting  # noqa: E402
-from . import (aribcap, captions, compat, dashlive, debuglog,  # noqa: E402
+from . import (admix, aribcap, captions, compat, dashlive, debuglog,  # noqa: E402
                flowwatch, hwaccel, passthrough, subrender, trackcatalog, tsclock, vttdraw,
                vttload, widevine, xds)
 from .teletext import (DEFAULT_SUBTITLE_PAGES, TeletextPage, subtitle_pages_from_pmt,  # noqa: E402
@@ -706,6 +706,11 @@ class Player(GObject.Object):
         self._ad_pids = set()           # audio description PIDs the PMT names
         self._audio_catalog_key = None  # what the sound tracks of the catalog were built from
         self._audio_catalog_by = {}
+        self._admix = None              # lindvb.admix.AdMix: a narration mixed in
+        self._admix_track = None        # the catalog id of that narration
+        self._admix_choice = None       # the narration chosen (kept over jumps)
+        self._duck = None               # the volume that turns the main sound down
+        self._duck_probe = 0
         self._pmt_raw = b""             # the PMT section of what plays (track catalog)
         self._catalog_logged = None     # what the debug log last said about the catalog
         self._catalog_timer = 0
@@ -924,11 +929,16 @@ class Player(GObject.Object):
         for effect in self._plugin_effects("audio"):
             effects += [effect, Gst.ElementFactory.make("audioconvert")]
         if self.eq is None and self.spectrum is None:
-            if not effects:
+            if not effects and not self.settings.get("ad_receiver_mix"):
+                self._duck = None
                 return None
             tee = None                   # nothing to measure: no loudness branch
-        chain = [e for e in (Gst.ElementFactory.make("audioconvert"), *effects, tee, self.eq,
-                             self.spectrum) if e is not None]
+        # the main sound turned down under a narration mixed in (lindvb.admix):
+        # only with the setting on; its probe only while a narration plays
+        self._duck = Gst.ElementFactory.make("volume", "ad-duck") \
+            if self.settings.get("ad_receiver_mix") else None
+        chain = [e for e in (Gst.ElementFactory.make("audioconvert"), self._duck, *effects, tee,
+                             self.eq, self.spectrum) if e is not None]
         bin_ = Gst.Bin.new("afilter")
         for e in chain:
             bin_.add(e)
@@ -1227,6 +1237,7 @@ class Player(GObject.Object):
         if self.feeder:
             self.feeder.stop()
             self.feeder = None
+        self._stop_admix()
         self._stop_meta()
         if self.playbin:
             pb, self.playbin = self.playbin, None
@@ -2762,6 +2773,13 @@ class Player(GObject.Object):
             self._delay += time.time() - self._paused_at
             self._paused_at = None
         self.playbin.set_state(Gst.State.PAUSED if self.paused else Gst.State.PLAYING)
+        if self._admix is not None:
+            if self.paused:
+                self._admix.pause()
+            else:
+                # the main pipeline gets its new base time when it plays again
+                GLib.timeout_add(50, lambda: (self._admix is not None
+                                              and self._admix.resume(), False)[1])
         self.emit("state", "paused" if self.paused else "playing")
 
     def timeshift_delay(self):
@@ -2862,6 +2880,7 @@ class Player(GObject.Object):
             def fire():
                 self._tracks_pending = False
                 self._apply_audio_preference()
+                self._restore_admix()
                 self.emit("tracks")
                 self._shadow_catalog_later()
                 return False
@@ -3108,7 +3127,74 @@ class Player(GObject.Object):
         if 0 <= cur < len(tracks) and not tracks[cur].channels:
             tracks[cur].channels = self._decoded_channels()
         self._with_catalog(tracks, pids)
+        if self._admix is not None and self._admix_track is not None:
+            # the narration is mixed into the main sound: its entry is the one chosen
+            cur = next((i for i, t in enumerate(tracks)
+                        if t.track_id == self._admix_track), cur)
         return tracks, cur
+
+    # -- audio description mixed by the receiver (lindvb.admix) -----------------------
+
+    def _admix_wanted(self, track):
+        """*track* is a narration LinDVB mixes into the main sound: the setting
+        is on, a second reader can follow the buffer that plays and the main
+        sound is decoded."""
+        return bool(track.receiver_mix and self.settings.get("ad_receiver_mix")
+                    and getattr(self.capture, "store", None) is not None
+                    and not self.passthrough_formats
+                    and self._duck is not None)
+
+    def _start_admix(self, track):
+        """Play the narration *track* beside the main sound."""
+        self._stop_admix()
+        try:
+            pid = int(track.track_id.rsplit("0x", 1)[1], 16)
+            mix = admix.AdMix(self.playbin, self.sid, pid, lambda src: Feeder(
+                SegmentReader(self.capture.store, self._start_offset), src))
+            mix.start()
+        except Exception as e:  # noqa: BLE001 - the main sound plays on without it
+            debuglog.write("Player", f"audio description mix: {e}")
+            return False
+        self._admix, self._admix_track = mix, track.track_id
+        self._duck_probe = self._duck.get_static_pad("sink").add_probe(
+            Gst.PadProbeType.BUFFER, self._on_duck)
+        if self.paused:
+            mix.pause()
+        debuglog.write("Player", f"audio description mixed in: {track.track_id}")
+        return True
+
+    def _stop_admix(self):
+        mix, self._admix, self._admix_track = self._admix, None, None
+        probe, self._duck_probe = getattr(self, "_duck_probe", 0), 0
+        if probe and self._duck is not None:
+            self._duck.get_static_pad("sink").remove_probe(probe)
+            self._duck.set_property("volume", 1.0)
+        if mix is not None:
+            mix.stop()
+
+    def _on_duck(self, pad, info):
+        """Streaming thread: the main sound at the gain the narration asks for."""
+        mix = self._admix
+        try:
+            buf = info.get_buffer()
+            seg = pad.get_sticky_event(Gst.EventType.SEGMENT, 0)
+            if mix is not None and seg is not None and buf.pts != Gst.CLOCK_TIME_NONE:
+                t = seg.parse_segment().to_running_time(Gst.Format.TIME, buf.pts)
+                self._duck.set_property("volume", mix.gain_at(t))
+        except Exception:  # noqa: BLE001
+            pass
+        return Gst.PadProbeReturn.OK
+
+    def _restore_admix(self):
+        """After a jump in the buffer (a new pipeline): the narration chosen
+        before is mixed in again once its track is known."""
+        want = getattr(self, "_admix_choice", None)
+        if not want or self._admix is not None or not self.playbin:
+            return
+        tracks, _cur = self.audio_track_info()
+        i = next((k for k, t in enumerate(tracks) if t.track_id == want), None)
+        if i is not None and self._admix_wanted(tracks[i]):
+            self.select_audio(i)
 
     def _audio_catalog(self):
         """The sound tracks of the track catalog of what plays, by origin
@@ -3267,8 +3353,18 @@ class Player(GObject.Object):
         if not self.playbin:
             return
         # a track chosen ends the automatic choice (Preferences › Playback):
-        # its late codec tags must not switch away from it
+        # its late codec tags must not switch away from it, nor stop a
+        # narration mixed in
         self._audio_pref_done = True
+        tracks, _cur = self.audio_track_info()
+        if 0 <= i < len(tracks) and self._admix_wanted(tracks[i]):
+            main = admix.main_for(tracks, i)
+            if main is not None and self._start_admix(tracks[i]):
+                self._admix_choice = tracks[i].track_id
+                i = main
+        else:
+            self._admix_choice = None
+            self._stop_admix()
         if self._pb3:
             streams = self._streams(Gst.StreamType.AUDIO)
             if 0 <= i < len(streams):

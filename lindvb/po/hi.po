@@ -6482,3 +6482,11 @@ msgstr "जो चैनल केवल एक स्थिर चित्र 
 #: lindvb/ui/window.py
 msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
 msgstr "GStreamer अटक गया है ({n} स्ट्रीम रोकी नहीं जा सकीं)। कृपया LinDVB फिर से शुरू करें।"
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "ऑडियो विवरण मिलाएँ"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "कुछ चैनल (यूके, आयरलैंड, नॉर्डिक देश, ऑस्ट्रेलिया, न्यूज़ीलैंड) केवल वाचक की आवाज़ भेजते हैं। LinDVB उसे मुख्य ध्वनि के साथ चलाता है और वाचक के बोलते समय मुख्य ध्वनि धीमी कर देता है। यह उपग्रह, केबल और एंटीना चैनलों पर अगले चैनल बदलने से लागू होता है; ऑडियो पासथ्रू के साथ नहीं।"

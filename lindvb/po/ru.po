@@ -6331,3 +6331,11 @@ msgstr "Каналы, которые транслируют только неп�
 #: lindvb/ui/window.py
 msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
 msgstr "GStreamer завис (не удалось остановить потоков: {n}). Перезапустите LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Подмешивать тифлокомментарий"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Некоторые каналы (Великобритания, Ирландия, Северные страны, Австралия, Новая Зеландия) передают только голос диктора. LinDVB воспроизводит его вместе с основным звуком и приглушает основной звук, пока диктор говорит. Действует для спутниковых, кабельных и эфирных каналов со следующего переключения канала; не с передачей звука (passthrough)."

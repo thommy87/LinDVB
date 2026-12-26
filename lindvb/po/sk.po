@@ -6331,3 +6331,11 @@ msgstr "Kanály, ktoré vysielajú len statický obrázok, napríklad freenet TV
 #: lindvb/ui/window.py
 msgid "GStreamer hangs ({n} streams could not be stopped). Please start LinDVB again."
 msgstr "GStreamer sa zasekol ({n} streamov sa nepodarilo zastaviť). Spustite LinDVB znova."
+
+#: lindvb/ui/dialogs.py
+msgid "Mix in the audio description"
+msgstr "Primiešať audiopopis"
+
+#: lindvb/ui/dialogs.py
+msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
+msgstr "Niektoré stanice (Spojené kráľovstvo, Írsko, severské krajiny, Austrália, Nový Zéland) vysielajú len hlas rozprávača. LinDVB ho prehráva spolu s hlavným zvukom a stlmí ho, keď rozprávač hovorí. Platí pre satelitné, káblové a pozemné stanice od nasledujúceho prepnutia stanice; nie s priechodom zvuku (passthrough)."
