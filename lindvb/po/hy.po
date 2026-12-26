@@ -6698,3 +6698,7 @@ msgstr "Խառնել աուդիոնկարագրությունը"
 #: lindvb/ui/dialogs.py
 msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
 msgstr "Որոշ ալիքներ (Միացյալ Թագավորություն, Իռլանդիա, Սկանդինավյան երկրներ, Ավստրալիա, Նոր Զելանդիա) ուղարկում են միայն պատմողի ձայնը։ LinDVB-ն այն նվագարկում է հիմնական ձայնի հետ միասին և իջեցնում է հիմնական ձայնը, մինչ պատմողը խոսում է։ Վերաբերում է արբանյակային, մալուխային և եթերային ալիքներին՝ հաջորդ ալիքափոխումից սկսած. ոչ աուդիո passthrough-ի դեպքում։"
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Ավտոմատը յուրաքանչյուր ընդունման դեպքում պահում է մոտ մեկ ժամ. ինտերնետ և DVB-T 4 GB, DVB-S և DVB-C 6 GB, ամբողջ տրանսպոնդեր 16 GB։"

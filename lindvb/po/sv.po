@@ -6339,3 +6339,7 @@ msgstr "Blanda in syntolkning"
 #: lindvb/ui/dialogs.py
 msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
 msgstr "Vissa kanaler (Storbritannien, Irland, Norden, Australien, Nya Zeeland) skickar bara berättarens röst. LinDVB spelar den tillsammans med huvudljudet och sänker huvudljudet medan berättaren talar. Gäller satellit-, kabel- och antennkanaler från nästa kanalbyte; inte med ljud-passthrough."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Automatiskt sparar ungefär en timme för varje mottagningssätt: internet och DVB-T 4 GB, DVB-S och DVB-C 6 GB, en hel transponder 16 GB."

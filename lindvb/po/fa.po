@@ -6382,3 +6382,7 @@ msgstr "ترکیب توصیف صوتی"
 #: lindvb/ui/dialogs.py
 msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
 msgstr "برخی شبکه‌ها (بریتانیا، ایرلند، کشورهای شمال اروپا، استرالیا، نیوزیلند) فقط صدای راوی را می‌فرستند. LinDVB آن را همراه با صدای اصلی پخش می‌کند و هنگام صحبت راوی صدای اصلی را کم می‌کند. برای شبکه‌های ماهواره‌ای، کابلی و آنتنی از تعویض بعدی شبکه اعمال می‌شود؛ نه با عبور مستقیم صدا (passthrough)."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "حالت خودکار برای هر نوع دریافت حدود یک ساعت نگه می‌دارد: اینترنت و DVB-T ‏4 GB، DVB-S و DVB-C ‏6 GB، یک ترانسپوندر کامل 16 GB."

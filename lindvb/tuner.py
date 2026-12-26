@@ -335,7 +335,8 @@ class Capture(GObject.Object):
             from .atsc import AtscGuide
             self._atsc = AtscGuide(self.epg_language)
         # the buffer (lindvb.timeshift): disk, RAM or the small one
-        self.plan = timeshift.plan(settings, live=live)
+        self.reception = timeshift.reception(channel, settings, self.tuner)
+        self.plan = timeshift.plan(settings, live=live, reception=self.reception)
         # the time limit of the buffer (stage G), on top of its size
         self._limit_s = timeshift.limit_minutes(settings, radio=channel.radio) * 60
         self._time_limit = None
@@ -1230,7 +1231,7 @@ class Capture(GObject.Object):
         segment; multifilesink reads both properties at each new file)."""
         if self.plan.full or timeshift.mode(self.settings) != "ram":
             return
-        p = timeshift.plan(self.settings, live=True)
+        p = timeshift.plan(self.settings, live=True, reception=getattr(self, "reception", None))
         if not p.full or p.dir != self.plan.dir:
             return
         self.plan = p

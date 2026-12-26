@@ -6703,3 +6703,7 @@ msgstr "ผสมเสียงบรรยายภาพ"
 #: lindvb/ui/dialogs.py
 msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
 msgstr "บางช่อง (สหราชอาณาจักร ไอร์แลนด์ กลุ่มประเทศนอร์ดิก ออสเตรเลีย นิวซีแลนด์) ส่งเฉพาะเสียงผู้บรรยาย LinDVB จะเล่นเสียงนั้นพร้อมเสียงหลักและลดเสียงหลักลงขณะผู้บรรยายพูด ใช้กับช่องดาวเทียม เคเบิล และเสาอากาศตั้งแต่การเปลี่ยนช่องครั้งถัดไป ไม่ใช้กับการส่งผ่านเสียง (passthrough)"
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "อัตโนมัติจะเก็บไว้ประมาณหนึ่งชั่วโมงสำหรับการรับสัญญาณทุกแบบ: อินเทอร์เน็ตและ DVB-T 4 GB, DVB-S และ DVB-C 6 GB, ทรานสพอนเดอร์ทั้งหมด 16 GB"

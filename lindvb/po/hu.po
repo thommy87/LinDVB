@@ -6339,3 +6339,7 @@ msgstr "Hangalámondás bekeverése"
 #: lindvb/ui/dialogs.py
 msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
 msgstr "Egyes csatornák (Egyesült Királyság, Írország, északi országok, Ausztrália, Új-Zéland) csak a narrátor hangját küldik. A LinDVB ezt a fő hanggal együtt játssza le, és lehalkítja a fő hangot, amíg a narrátor beszél. A műholdas, kábeles és földi csatornákra érvényes a következő csatornaváltástól; hangátvitellel (passthrough) nem."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Az automatikus minden vételi módnál nagyjából egy órát tárol: internet és DVB-T 4 GB, DVB-S és DVB-C 6 GB, teljes transzponder 16 GB."

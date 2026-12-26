@@ -6730,3 +6730,7 @@ msgstr "混入口述影像"
 #: lindvb/ui/dialogs.py
 msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
 msgstr "部分頻道（英國、愛爾蘭、北歐國家、澳洲、紐西蘭）只傳送口述者的聲音。LinDVB 會將其與主聲音一起播放，並在口述者說話時降低主聲音。適用於衛星、有線及天線頻道，自下次轉台起生效；音訊直通時不可用。"
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "自動模式在每種接收方式下保留約一小時：網際網路和 DVB-T 4 GB，DVB-S 和 DVB-C 6 GB，整個轉頻器 16 GB。"

@@ -6339,3 +6339,7 @@ msgstr "Підмішувати аудіоопис"
 #: lindvb/ui/dialogs.py
 msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
 msgstr "Деякі канали (Велика Британія, Ірландія, Північні країни, Австралія, Нова Зеландія) передають лише голос диктора. LinDVB відтворює його разом з основним звуком і приглушує основний звук, поки диктор говорить. Діє для супутникових, кабельних та ефірних каналів з наступного перемикання каналу; не з прямою передачею звуку (passthrough)."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Автоматично зберігає близько години для кожного способу приймання: інтернет і DVB-T 4 ГБ, DVB-S і DVB-C 6 ГБ, увесь транспондер 16 ГБ."
