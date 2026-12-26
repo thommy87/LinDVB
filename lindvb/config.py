@@ -146,9 +146,10 @@ DEFAULTS = {
     "timeshift_store": "disk",
     "timeshift_dir": str(CACHE_DIR / "timeshift"),
     # profile of the buffer sizes and time limit (lindvb.timeshift.PROFILES):
-    # "standard" (the default), "auto" (lean on a small machine, else
-    # standard), "lean", "generous", or "custom" for the three values below
-    "timeshift_profile": "standard",
+    # "auto" (the default: lean on a small machine, else the standard sizes
+    # for the way the channel is received), "standard", "lean", "generous",
+    # or "custom" for the three values below
+    "timeshift_profile": "auto",
     "timeshift_max_mb": 4096,
     "timeshift_ram_mb": 1024,
     "timeshift_minutes": 0,             # how far back at most (0 = only the size)

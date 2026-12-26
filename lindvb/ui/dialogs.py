@@ -1558,6 +1558,9 @@ class PrefsWindow(Gtk.Window):
         if self._ts_profile() == "auto" and reason:
             hint += "\n" + _("Automatic chooses Lean on this computer: {reason}.").format(
                 reason=reason)
+        elif self._ts_profile() == "auto":
+            hint += "\n" + _("Automatic keeps about an hour on every reception: internet "
+                              "and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB.")
         self._ts_profile_hint.set_text(hint)
 
     def _timeshift_mode_for_profile(self):

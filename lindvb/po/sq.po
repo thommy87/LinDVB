@@ -6703,3 +6703,7 @@ msgstr "Përziej përshkrimin zanor"
 #: lindvb/ui/dialogs.py
 msgid "Some broadcasters (UK, Ireland, Nordic countries, Australia, New Zealand) send only the narrator's voice. LinDVB plays it together with the main sound and turns that down while the narrator speaks. Applies to satellite, cable and antenna channels from the next channel change; not with audio passthrough."
 msgstr "Disa kanale (Mbretëria e Bashkuar, Irlanda, vendet nordike, Australia, Zelanda e Re) dërgojnë vetëm zërin e rrëfyesit. LinDVB e luan atë së bashku me zërin kryesor dhe e ul këtë të fundit ndërsa rrëfyesi flet. Vlen për kanalet satelitore, kabllore dhe me antenë nga ndërrimi i ardhshëm i kanalit; jo me passthrough audio."
+
+#: lindvb/ui/dialogs.py
+msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
+msgstr "Automatik ruan rreth një orë për çdo lloj marrjeje: interneti dhe DVB-T 4 GB, DVB-S dhe DVB-C 6 GB, një transponder i tërë 16 GB."
