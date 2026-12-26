@@ -1,0 +1,29 @@
+name: Problem report
+description: Something in LinDVB does not work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In LinDVB, ☰ ▸ Report a Problem… fills this in for you and saves the diagnostics
+        (versions, the last lines LinDVB logged) in a file to attach below.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What I expected
+  - type: input
+    id: version
+    attributes:
+      label: LinDVB version
+      description: As shown in ☰ ▸ About LinDVB
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: Drag the report file that LinDVB saved (lindvb-report-….md) into this box, or the debug log (Preferences ▸ Debug).

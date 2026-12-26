@@ -6529,3 +6529,69 @@ msgstr "Certaines chaînes (Royaume-Uni, Irlande, pays nordiques, Australie, Nou
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automatique conserve environ une heure pour chaque mode de réception : internet et DVB-T 4 Go, DVB-S et DVB-C 6 Go, un transpondeur entier 16 Go."
+
+msgid "Report a Problem…"
+msgstr "Signaler un problème…"
+
+msgid "Report a Problem"
+msgstr "Signaler un problème"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Décrivez ce qui n’a pas fonctionné. Rien n’est envoyé avant que vous choisissiez « Envoyer le rapport », et seulement ce que cette fenêtre affiche."
+
+msgid "What happened"
+msgstr "Ce qui s’est passé"
+
+msgid "What you expected (optional)"
+msgstr "Ce que vous attendiez (facultatif)"
+
+msgid "GitHub user name (optional)"
+msgstr "Nom d’utilisateur GitHub (facultatif)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Uniquement pour vous mentionner si le rapport est publié sur GitHub."
+
+msgid "Include diagnostics"
+msgstr "Inclure les diagnostics"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Le mode débogage est désactivé : seuls les derniers messages de cette session sont inclus. Pour un rapport plus complet, activez-le, reproduisez le problème puis signalez-le."
+
+msgid "Turn On Debug Mode"
+msgstr "Activer le mode débogage"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "« Envoyer le rapport » envoie les informations telles qu’affichées ; vous pouvez y modifier ou supprimer ce que vous voulez. « Ouvrir sur GitHub » les enregistre dans un fichier à joindre là-bas ; elles ne sont jamais mises dans le lien."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Le rapport est envoyé en privé à l’équipe LinDVB par e-mail. S’il s’agit d’un vrai problème, nous pourrons le publier sur GitHub avec votre description et les diagnostics pour en assurer le suivi ; n’y mettez donc rien de confidentiel."
+
+msgid "Open on GitHub"
+msgstr "Ouvrir sur GitHub"
+
+msgid "Send Report"
+msgstr "Envoyer le rapport"
+
+msgid "Your e-mail program has the report"
+msgstr "Votre logiciel de messagerie contient le rapport"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Envoyez le message préparé à {address} pour terminer. LinDVB n’envoie rien lui-même."
+
+msgid "No e-mail program could be opened"
+msgstr "Aucun logiciel de messagerie n’a pu être ouvert"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Le rapport est copié. Collez-le dans un message à {address} avec l’objet « {subject} »."
+
+msgid "Save the report to attach"
+msgstr "Enregistrer le rapport à joindre"
+
+msgid "The issue form opens in your browser"
+msgstr "Le formulaire de ticket s’ouvre dans votre navigateur"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Joignez {name} au ticket (faites-le glisser dans le champ Diagnostics), puis envoyez-le."
+
+msgid "Check the issue and submit it."
+msgstr "Vérifiez le ticket et envoyez-le."

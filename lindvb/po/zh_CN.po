@@ -6734,3 +6734,69 @@ msgstr "部分频道（英国、爱尔兰、北欧国家、澳大利亚、新西
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "自动模式在每种接收方式下保留约一小时：互联网和 DVB-T 4 GB，DVB-S 和 DVB-C 6 GB，整个转发器 16 GB。"
+
+msgid "Report a Problem…"
+msgstr "报告问题…"
+
+msgid "Report a Problem"
+msgstr "报告问题"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "请描述出了什么问题。在您选择“发送报告”之前不会发送任何内容，并且只发送此窗口显示的内容。"
+
+msgid "What happened"
+msgstr "发生了什么"
+
+msgid "What you expected (optional)"
+msgstr "您期望的结果（可选）"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub 用户名（可选）"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "仅用于在 GitHub 上公开报告时提及您。"
+
+msgid "Include diagnostics"
+msgstr "包含诊断信息"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "调试模式已关闭，因此只包含本次运行的最新消息。若要更完整的报告，请打开调试模式，重现问题后再报告。"
+
+msgid "Turn On Debug Mode"
+msgstr "打开调试模式"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“发送报告”会按显示的内容发送；您可以修改或删除其中任何内容。“在 GitHub 上打开”会将其保存为文件供您在那里附加；这些内容绝不会放入链接中。"
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "报告会通过电子邮件私下发送给 LinDVB 团队。如果确实是问题，我们可能会将其连同您的描述和诊断信息发布到 GitHub 以便跟踪，因此请勿填写任何机密信息。"
+
+msgid "Open on GitHub"
+msgstr "在 GitHub 上打开"
+
+msgid "Send Report"
+msgstr "发送报告"
+
+msgid "Your e-mail program has the report"
+msgstr "您的邮件程序中已有报告"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "请将准备好的邮件发送到 {address} 以完成。LinDVB 本身不会发送任何内容。"
+
+msgid "No e-mail program could be opened"
+msgstr "无法打开邮件程序"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "报告已复制。请将其粘贴到发给 {address} 的邮件中，主题为“{subject}”。"
+
+msgid "Save the report to attach"
+msgstr "保存要附加的报告"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue 表单将在浏览器中打开"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "请将 {name} 附加到 Issue（拖入 Diagnostics 框），然后提交。"
+
+msgid "Check the issue and submit it."
+msgstr "请检查 Issue 并提交。"

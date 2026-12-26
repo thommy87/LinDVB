@@ -6343,3 +6343,69 @@ msgstr "Някои канали (Обединеното кралство, Ирл
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Автоматично пази около час при всеки вид приемане: интернет и DVB-T 4 GB, DVB-S и DVB-C 6 GB, цял транспондер 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Докладване на проблем…"
+
+msgid "Report a Problem"
+msgstr "Докладване на проблем"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Опишете какво се обърка. Нищо не се изпраща, докато не изберете „Изпращане на доклада“, и тогава само това, което показва този прозорец."
+
+msgid "What happened"
+msgstr "Какво се случи"
+
+msgid "What you expected (optional)"
+msgstr "Какво очаквахте (по избор)"
+
+msgid "GitHub user name (optional)"
+msgstr "Потребителско име в GitHub (по избор)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Само за да ви споменем, ако докладът бъде публикуван в GitHub."
+
+msgid "Include diagnostics"
+msgstr "Включване на диагностика"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Режимът за отстраняване на грешки е изключен, затова са включени само последните съобщения от това стартиране. За по-пълен доклад го включете, повторете проблема и тогава го докладвайте."
+
+msgid "Turn On Debug Mode"
+msgstr "Включване на режима за отстраняване на грешки"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„Изпращане на доклада“ изпраща данните така, както са показани; можете да промените или изтриете всичко в тях. „Отваряне в GitHub“ ги записва във файл, който да прикачите там; те никога не се слагат във връзката."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Докладът отива поверително по имейл до екипа на LinDVB. Ако е истински проблем, може да го публикуваме в GitHub заедно с описанието ви и диагностиката, за да го проследим, затова пропуснете всичко поверително."
+
+msgid "Open on GitHub"
+msgstr "Отваряне в GitHub"
+
+msgid "Send Report"
+msgstr "Изпращане на доклада"
+
+msgid "Your e-mail program has the report"
+msgstr "Докладът е в пощенската ви програма"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Изпратете подготвеното съобщение до {address}, за да завършите. LinDVB сам не изпраща нищо."
+
+msgid "No e-mail program could be opened"
+msgstr "Не можа да се отвори пощенска програма"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Докладът е копиран. Поставете го в съобщение до {address} с тема „{subject}“."
+
+msgid "Save the report to attach"
+msgstr "Запис на доклада за прикачване"
+
+msgid "The issue form opens in your browser"
+msgstr "Формулярът за issue се отваря в браузъра"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Прикачете {name} към issue (плъзнете го в полето Diagnostics) и след това го изпратете."
+
+msgid "Check the issue and submit it."
+msgstr "Проверете issue и го изпратете."

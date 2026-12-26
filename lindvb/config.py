@@ -138,6 +138,8 @@ DEFAULTS = {
     "hbbtv_device_uuid": "",            # DIAL/UPnP device id, made on first use
     # Preferences ▸ Debug: write ~/.cache/lindvb/debug.log (lindvb.debuglog, for bug reports)
     "debug_mode": False,
+    # ☰ ▸ Report a Problem: the GitHub user name given last (lindvb.problemreport)
+    "report_github_user": "",
     # timeshift buffer (lindvb.timeshift): "disk" (in timeshift_dir), "ram"
     # (tmpfs, at most half of the memory) or "off" (no pause / jumping back)
     "timeshift_mode": "disk",

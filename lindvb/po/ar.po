@@ -6343,3 +6343,69 @@ msgstr "بعض القنوات (المملكة المتحدة، أيرلندا، 
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "يحتفظ الوضع التلقائي بنحو ساعة لكل نوع استقبال: الإنترنت وDVB-T ‏4 GB، وDVB-S وDVB-C ‏6 GB، والمرسِل الكامل 16 GB."
+
+msgid "Report a Problem…"
+msgstr "الإبلاغ عن مشكلة…"
+
+msgid "Report a Problem"
+msgstr "الإبلاغ عن مشكلة"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "صف ما حدث من خطأ. لا يُرسل شيء حتى تختار «إرسال التقرير»، وعندها فقط ما تعرضه هذه النافذة."
+
+msgid "What happened"
+msgstr "ما الذي حدث"
+
+msgid "What you expected (optional)"
+msgstr "ما كنت تتوقعه (اختياري)"
+
+msgid "GitHub user name (optional)"
+msgstr "اسم المستخدم على GitHub (اختياري)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "فقط لذكرك إذا نُشر التقرير على GitHub."
+
+msgid "Include diagnostics"
+msgstr "تضمين بيانات التشخيص"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "وضع التصحيح متوقف، لذا لا تُضمَّن إلا آخر رسائل هذا التشغيل. للحصول على تقرير أوفى، شغّله وكرّر ما حدث ثم أبلغ عنه."
+
+msgid "Turn On Debug Mode"
+msgstr "تشغيل وضع التصحيح"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "يرسل «إرسال التقرير» البيانات كما هي معروضة؛ يمكنك تعديل أي شيء فيها أو حذفه. يحفظها «فتح على GitHub» في ملف لترفقه هناك؛ ولا توضع أبدًا في الرابط."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "يصل التقرير بشكل سري إلى فريق LinDVB بالبريد الإلكتروني. إذا كانت مشكلة حقيقية فقد ننشره على GitHub مع وصفك وبيانات التشخيص لمتابعتها، لذا لا تذكر أي معلومات سرية."
+
+msgid "Open on GitHub"
+msgstr "فتح على GitHub"
+
+msgid "Send Report"
+msgstr "إرسال التقرير"
+
+msgid "Your e-mail program has the report"
+msgstr "التقرير في برنامج البريد لديك"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "أرسل الرسالة المُعدّة إلى {address} لإتمام العملية. لا يرسل LinDVB شيئًا من تلقاء نفسه."
+
+msgid "No e-mail program could be opened"
+msgstr "تعذّر فتح برنامج بريد"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "نُسخ التقرير. الصقه في رسالة إلى {address} بالموضوع «{subject}»."
+
+msgid "Save the report to attach"
+msgstr "حفظ التقرير لإرفاقه"
+
+msgid "The issue form opens in your browser"
+msgstr "يُفتح نموذج الـ issue في المتصفح"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "أرفق {name} بالـ issue (اسحبه إلى حقل Diagnostics) ثم أرسله."
+
+msgid "Check the issue and submit it."
+msgstr "راجع الـ issue ثم أرسله."

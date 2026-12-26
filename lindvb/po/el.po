@@ -6343,3 +6343,69 @@ msgstr "Ορισμένα κανάλια (Ηνωμένο Βασίλειο, Ιρλ
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Η αυτόματη επιλογή κρατά περίπου μία ώρα σε κάθε τρόπο λήψης: διαδίκτυο και DVB-T 4 GB, DVB-S και DVB-C 6 GB, ολόκληρος αναμεταδότης 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Αναφορά προβλήματος…"
+
+msgid "Report a Problem"
+msgstr "Αναφορά προβλήματος"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Περιγράψτε τι πήγε στραβά. Τίποτα δεν αποστέλλεται μέχρι να επιλέξετε «Αποστολή αναφοράς», και τότε μόνο ό,τι δείχνει αυτό το παράθυρο."
+
+msgid "What happened"
+msgstr "Τι συνέβη"
+
+msgid "What you expected (optional)"
+msgstr "Τι περιμένατε (προαιρετικό)"
+
+msgid "GitHub user name (optional)"
+msgstr "Όνομα χρήστη GitHub (προαιρετικό)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Μόνο για να σας αναφέρουμε αν η αναφορά δημοσιευτεί στο GitHub."
+
+msgid "Include diagnostics"
+msgstr "Συμπερίληψη διαγνωστικών"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Η λειτουργία εντοπισμού σφαλμάτων είναι απενεργοποιημένη, οπότε περιλαμβάνονται μόνο τα τελευταία μηνύματα αυτής της εκτέλεσης. Για πληρέστερη αναφορά, ενεργοποιήστε την, επαναλάβετε ό,τι πήγε στραβά και αναφέρετέ το μετά."
+
+msgid "Turn On Debug Mode"
+msgstr "Ενεργοποίηση εντοπισμού σφαλμάτων"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "Η «Αποστολή αναφοράς» στέλνει τα στοιχεία όπως φαίνονται· μπορείτε να αλλάξετε ή να διαγράψετε οτιδήποτε. Το «Άνοιγμα στο GitHub» τα αποθηκεύει σε αρχείο για να το επισυνάψετε εκεί· δεν μπαίνουν ποτέ στον σύνδεσμο."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Η αναφορά πηγαίνει εμπιστευτικά στην ομάδα του LinDVB μέσω email. Αν πρόκειται για πραγματικό πρόβλημα, ίσως τη δημοσιεύσουμε στο GitHub μαζί με την περιγραφή σας και τα διαγνωστικά για να το παρακολουθούμε, γι’ αυτό παραλείψτε οτιδήποτε εμπιστευτικό."
+
+msgid "Open on GitHub"
+msgstr "Άνοιγμα στο GitHub"
+
+msgid "Send Report"
+msgstr "Αποστολή αναφοράς"
+
+msgid "Your e-mail program has the report"
+msgstr "Το πρόγραμμα email σας έχει την αναφορά"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Στείλτε το έτοιμο μήνυμα στο {address} για να ολοκληρώσετε. Το LinDVB δεν στέλνει τίποτα μόνο του."
+
+msgid "No e-mail program could be opened"
+msgstr "Δεν ήταν δυνατό να ανοίξει πρόγραμμα email"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Η αναφορά αντιγράφηκε. Επικολλήστε την σε μήνυμα προς {address} με θέμα «{subject}»."
+
+msgid "Save the report to attach"
+msgstr "Αποθήκευση αναφοράς για επισύναψη"
+
+msgid "The issue form opens in your browser"
+msgstr "Η φόρμα του issue ανοίγει στον περιηγητή"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Επισυνάψτε το {name} στο issue (σύρετέ το στο πεδίο Diagnostics) και μετά υποβάλετέ το."
+
+msgid "Check the issue and submit it."
+msgstr "Ελέγξτε το issue και υποβάλετέ το."

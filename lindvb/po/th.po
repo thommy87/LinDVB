@@ -6707,3 +6707,69 @@ msgstr "บางช่อง (สหราชอาณาจักร ไอร
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "อัตโนมัติจะเก็บไว้ประมาณหนึ่งชั่วโมงสำหรับการรับสัญญาณทุกแบบ: อินเทอร์เน็ตและ DVB-T 4 GB, DVB-S และ DVB-C 6 GB, ทรานสพอนเดอร์ทั้งหมด 16 GB"
+
+msgid "Report a Problem…"
+msgstr "รายงานปัญหา…"
+
+msgid "Report a Problem"
+msgstr "รายงานปัญหา"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "อธิบายว่าเกิดอะไรผิดพลาด จะไม่มีการส่งสิ่งใดจนกว่าคุณจะเลือก “ส่งรายงาน” และจะส่งเฉพาะสิ่งที่หน้าต่างนี้แสดงเท่านั้น"
+
+msgid "What happened"
+msgstr "เกิดอะไรขึ้น"
+
+msgid "What you expected (optional)"
+msgstr "สิ่งที่คุณคาดหวัง (ไม่บังคับ)"
+
+msgid "GitHub user name (optional)"
+msgstr "ชื่อผู้ใช้ GitHub (ไม่บังคับ)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "ใช้เพื่อกล่าวถึงคุณเท่านั้น หากรายงานถูกเผยแพร่บน GitHub"
+
+msgid "Include diagnostics"
+msgstr "รวมข้อมูลวินิจฉัย"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "โหมดดีบักปิดอยู่ จึงรวมเฉพาะข้อความล่าสุดของการทำงานครั้งนี้ หากต้องการรายงานที่ครบถ้วนกว่า ให้เปิดโหมดนี้ ทำซ้ำสิ่งที่ผิดพลาด แล้วจึงรายงาน"
+
+msgid "Turn On Debug Mode"
+msgstr "เปิดโหมดดีบัก"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“ส่งรายงาน” จะส่งข้อมูลตามที่แสดง คุณแก้ไขหรือลบส่วนใดก็ได้ “เปิดบน GitHub” จะบันทึกข้อมูลเป็นไฟล์เพื่อแนบที่นั่น และจะไม่ใส่ไว้ในลิงก์เลย"
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "รายงานจะส่งถึงทีม LinDVB เป็นการส่วนตัวทางอีเมล หากเป็นปัญหาจริง เราอาจเผยแพร่บน GitHub พร้อมคำอธิบายและข้อมูลวินิจฉัยของคุณเพื่อติดตาม ดังนั้นโปรดอย่าใส่ข้อมูลที่เป็นความลับ"
+
+msgid "Open on GitHub"
+msgstr "เปิดบน GitHub"
+
+msgid "Send Report"
+msgstr "ส่งรายงาน"
+
+msgid "Your e-mail program has the report"
+msgstr "โปรแกรมอีเมลของคุณมีรายงานแล้ว"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "ส่งข้อความที่เตรียมไว้ไปยัง {address} เพื่อดำเนินการให้เสร็จ LinDVB ไม่ส่งสิ่งใดเอง"
+
+msgid "No e-mail program could be opened"
+msgstr "ไม่สามารถเปิดโปรแกรมอีเมลได้"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "คัดลอกรายงานแล้ว วางลงในข้อความถึง {address} โดยใช้หัวเรื่อง “{subject}”"
+
+msgid "Save the report to attach"
+msgstr "บันทึกรายงานเพื่อแนบ"
+
+msgid "The issue form opens in your browser"
+msgstr "แบบฟอร์ม issue จะเปิดในเบราว์เซอร์"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "แนบ {name} กับ issue (ลากไปที่ช่อง Diagnostics) แล้วส่ง"
+
+msgid "Check the issue and submit it."
+msgstr "ตรวจสอบ issue แล้วส่ง"

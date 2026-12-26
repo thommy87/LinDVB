@@ -6343,3 +6343,69 @@ msgstr "Daži kanāli (Apvienotā Karaliste, Īrija, Ziemeļvalstis, Austrālija
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automātiski katram uztveršanas veidam saglabā apmēram stundu: internets un DVB-T 4 GB, DVB-S un DVB-C 6 GB, viss transponders 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Ziņot par problēmu…"
+
+msgid "Report a Problem"
+msgstr "Ziņot par problēmu"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Aprakstiet, kas nogāja greizi. Nekas netiek nosūtīts, kamēr neizvēlaties “Sūtīt ziņojumu”, un tad tikai tas, ko rāda šis logs."
+
+msgid "What happened"
+msgstr "Kas notika"
+
+msgid "What you expected (optional)"
+msgstr "Ko gaidījāt (nav obligāti)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub lietotājvārds (nav obligāti)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Tikai lai jūs pieminētu, ja ziņojumu publicēsim GitHub."
+
+msgid "Include diagnostics"
+msgstr "Pievienot diagnostiku"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Atkļūdošanas režīms ir izslēgts, tāpēc pievienoti tikai pēdējie šīs palaišanas ziņojumi. Pilnīgākam ziņojumam ieslēdziet to, atkārtojiet kļūmi un tad ziņojiet."
+
+msgid "Turn On Debug Mode"
+msgstr "Ieslēgt atkļūdošanas režīmu"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“Sūtīt ziņojumu” nosūta datus tā, kā tie parādīti; tajos varat jebko mainīt vai dzēst. “Atvērt GitHub” saglabā tos failā, ko tur pievienojat; saitē tie nekad netiek ielikti."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Ziņojums konfidenciāli nonāk pie LinDVB komandas pa e-pastu. Ja tā ir īsta problēma, varam to publicēt GitHub kopā ar jūsu aprakstu un diagnostiku, lai to izsekotu, tāpēc neiekļaujiet neko konfidenciālu."
+
+msgid "Open on GitHub"
+msgstr "Atvērt GitHub"
+
+msgid "Send Report"
+msgstr "Sūtīt ziņojumu"
+
+msgid "Your e-mail program has the report"
+msgstr "Jūsu e-pasta programmā ir ziņojums"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Lai pabeigtu, nosūtiet sagatavoto vēstuli uz {address}. LinDVB pats neko nesūta."
+
+msgid "No e-mail program could be opened"
+msgstr "Neizdevās atvērt e-pasta programmu"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Ziņojums nokopēts. Ielīmējiet to vēstulē uz {address} ar tematu “{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Saglabāt ziņojumu pievienošanai"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue veidlapa atveras pārlūkā"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Pievienojiet {name} issue (ievelciet laukā Diagnostics), tad iesniedziet."
+
+msgid "Check the issue and submit it."
+msgstr "Pārbaudiet issue un iesniedziet to."

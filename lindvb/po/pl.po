@@ -6343,3 +6343,69 @@ msgstr "Niektórzy nadawcy (Wielka Brytania, Irlandia, kraje nordyckie, Australi
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automatycznie przechowuje około godziny przy każdym rodzaju odbioru: internet i DVB-T 4 GB, DVB-S i DVB-C 6 GB, cały transponder 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Zgłoś problem…"
+
+msgid "Report a Problem"
+msgstr "Zgłoś problem"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Opisz, co poszło nie tak. Nic nie zostanie wysłane, dopóki nie wybierzesz „Wyślij zgłoszenie”, i wtedy tylko to, co pokazuje to okno."
+
+msgid "What happened"
+msgstr "Co się stało"
+
+msgid "What you expected (optional)"
+msgstr "Czego oczekiwałeś (opcjonalnie)"
+
+msgid "GitHub user name (optional)"
+msgstr "Nazwa użytkownika GitHub (opcjonalnie)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Tylko po to, by cię wspomnieć, jeśli zgłoszenie zostanie opublikowane na GitHubie."
+
+msgid "Include diagnostics"
+msgstr "Dołącz dane diagnostyczne"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Tryb debugowania jest wyłączony, więc dołączone są tylko ostatnie komunikaty z tego uruchomienia. Aby zgłoszenie było pełniejsze, włącz go, powtórz to, co poszło nie tak, i dopiero wtedy zgłoś."
+
+msgid "Turn On Debug Mode"
+msgstr "Włącz tryb debugowania"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„Wyślij zgłoszenie” wysyła dane tak, jak są pokazane; możesz w nich wszystko zmienić lub usunąć. „Otwórz na GitHubie” zapisuje je w pliku do załączenia tam; nigdy nie trafiają do linku."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Zgłoszenie trafia poufnie e-mailem do zespołu LinDVB. Jeśli to rzeczywisty problem, możemy opublikować je na GitHubie wraz z twoim opisem i danymi diagnostycznymi, by śledzić sprawę, więc pomiń wszelkie poufne informacje."
+
+msgid "Open on GitHub"
+msgstr "Otwórz na GitHubie"
+
+msgid "Send Report"
+msgstr "Wyślij zgłoszenie"
+
+msgid "Your e-mail program has the report"
+msgstr "Twój program pocztowy ma zgłoszenie"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Wyślij przygotowaną wiadomość na {address}, aby zakończyć. LinDVB sam niczego nie wysyła."
+
+msgid "No e-mail program could be opened"
+msgstr "Nie udało się otworzyć programu pocztowego"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Zgłoszenie zostało skopiowane. Wklej je do wiadomości na {address} z tematem „{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Zapisz zgłoszenie do załączenia"
+
+msgid "The issue form opens in your browser"
+msgstr "Formularz zgłoszenia otwiera się w przeglądarce"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Załącz {name} do zgłoszenia (przeciągnij do pola Diagnostics), a potem je wyślij."
+
+msgid "Check the issue and submit it."
+msgstr "Sprawdź zgłoszenie i wyślij je."

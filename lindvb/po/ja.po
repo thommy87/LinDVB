@@ -6849,3 +6849,69 @@ msgstr "一部の放送局（英国、アイルランド、北欧、オースト
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "自動では受信方式ごとに約1時間分を保持します：インターネットとDVB-Tは4 GB、DVB-SとDVB-Cは6 GB、トランスポンダー全体は16 GB。"
+
+msgid "Report a Problem…"
+msgstr "問題を報告…"
+
+msgid "Report a Problem"
+msgstr "問題を報告"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "何が起きたかを記入してください。「レポートを送信」を選ぶまで何も送信されず、送信されるのもこのウィンドウに表示された内容だけです。"
+
+msgid "What happened"
+msgstr "何が起きたか"
+
+msgid "What you expected (optional)"
+msgstr "期待していた動作（任意）"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub ユーザー名（任意）"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "レポートを GitHub で公開する場合にあなたをメンションするためだけに使います。"
+
+msgid "Include diagnostics"
+msgstr "診断情報を含める"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "デバッグモードがオフのため、今回の実行の最新メッセージだけが含まれます。より詳しいレポートにするには、オンにして問題を再現してから報告してください。"
+
+msgid "Turn On Debug Mode"
+msgstr "デバッグモードをオン"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "「レポートを送信」は表示どおりの内容を送信します。内容は自由に編集・削除できます。「GitHub で開く」は内容をファイルに保存し、そこで添付します。リンクに含まれることはありません。"
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "レポートはメールで LinDVB チームに非公開で届きます。実際の問題であれば、追跡のために説明と診断情報とともに GitHub で公開することがあるため、機密情報は含めないでください。"
+
+msgid "Open on GitHub"
+msgstr "GitHub で開く"
+
+msgid "Send Report"
+msgstr "レポートを送信"
+
+msgid "Your e-mail program has the report"
+msgstr "メールソフトにレポートが入りました"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "完了するには、用意されたメッセージを {address} に送信してください。LinDVB が自動で送信することはありません。"
+
+msgid "No e-mail program could be opened"
+msgstr "メールソフトを開けませんでした"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "レポートをコピーしました。{address} 宛てのメッセージに件名「{subject}」で貼り付けてください。"
+
+msgid "Save the report to attach"
+msgstr "添付するレポートを保存"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue フォームがブラウザーで開きます"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "{name} を Issue に添付し（Diagnostics 欄にドラッグ）、送信してください。"
+
+msgid "Check the issue and submit it."
+msgstr "Issue を確認して送信してください。"

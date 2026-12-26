@@ -6734,3 +6734,69 @@ msgstr "部分頻道（英國、愛爾蘭、北歐國家、澳洲、紐西蘭）
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "自動模式在每種接收方式下保留約一小時：網際網路和 DVB-T 4 GB，DVB-S 和 DVB-C 6 GB，整個轉頻器 16 GB。"
+
+msgid "Report a Problem…"
+msgstr "回報問題…"
+
+msgid "Report a Problem"
+msgstr "回報問題"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "請描述出了什麼問題。在您選擇「傳送報告」之前不會傳送任何內容，而且只傳送此視窗顯示的內容。"
+
+msgid "What happened"
+msgstr "發生了什麼"
+
+msgid "What you expected (optional)"
+msgstr "您預期的結果（選填）"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub 使用者名稱（選填）"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "僅用於在 GitHub 上公開報告時提及您。"
+
+msgid "Include diagnostics"
+msgstr "包含診斷資訊"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "除錯模式已關閉，因此只包含本次執行的最新訊息。若要更完整的報告，請開啟除錯模式，重現問題後再回報。"
+
+msgid "Turn On Debug Mode"
+msgstr "開啟除錯模式"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "「傳送報告」會依顯示的內容傳送；您可以修改或刪除其中任何內容。「在 GitHub 上開啟」會將其存成檔案供您在那裡附加；這些內容絕不會放入連結中。"
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "報告會透過電子郵件私下傳送給 LinDVB 團隊。如果確實是問題，我們可能會將其連同您的描述與診斷資訊發布到 GitHub 以便追蹤，因此請勿填寫任何機密資訊。"
+
+msgid "Open on GitHub"
+msgstr "在 GitHub 上開啟"
+
+msgid "Send Report"
+msgstr "傳送報告"
+
+msgid "Your e-mail program has the report"
+msgstr "您的郵件程式中已有報告"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "請將準備好的郵件傳送至 {address} 以完成。LinDVB 本身不會傳送任何內容。"
+
+msgid "No e-mail program could be opened"
+msgstr "無法開啟郵件程式"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "報告已複製。請將其貼到寄給 {address} 的郵件中，主旨為「{subject}」。"
+
+msgid "Save the report to attach"
+msgstr "儲存要附加的報告"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue 表單將在瀏覽器中開啟"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "請將 {name} 附加到 Issue（拖入 Diagnostics 欄位），然後送出。"
+
+msgid "Check the issue and submit it."
+msgstr "請檢查 Issue 並送出。"

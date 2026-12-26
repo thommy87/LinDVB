@@ -286,7 +286,8 @@ class MainWindow(Gtk.ApplicationWindow):
             "vol-down": lambda: self.change_volume(-0.05),
             "screenshot": self.on_screenshot, "osd": lambda: self.show_osd(),
             "picture": self.on_picture_settings, "equalizer": self.on_equalizer,
-            "about": self.on_about, "keep-timeshift": self.on_keep_timeshift,
+            "about": self.on_about, "report-problem": self.show_problem_report,
+            "keep-timeshift": self.on_keep_timeshift,
             "playlist-next": lambda: self.playlist_step(1),
             "playlist-prev": lambda: self.playlist_step(-1),
             "sleep-off": self.sleep_cancel, "sleep-programme": self.sleep_after_programme,
@@ -565,6 +566,7 @@ class MainWindow(Gtk.ApplicationWindow):
         end.append(_("Plugins…"), "win.plugins")
         for i, (_plugin, label, _cb) in enumerate(self.app.plugins.menu_actions):
             end.append(label, f"win.plugin-action({i})")
+        end.append(_("Report a Problem…"), "win.report-problem")
         end.append(_("About LinDVB"), "win.about")
         m.append_section(None, end)
         return m
@@ -4030,6 +4032,10 @@ class MainWindow(Gtk.ApplicationWindow):
         return False
 
     # ------------------------------------------------------------------ misc
+    def show_problem_report(self):
+        from .problemreport import show
+        show(self.app, self)
+
     def show_shortcuts(self):
         from .shortcuts import ShortcutsWindow
         ShortcutsWindow(self).present()

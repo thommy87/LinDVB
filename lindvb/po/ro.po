@@ -6343,3 +6343,69 @@ msgstr "Unele posturi (Regatul Unit, Irlanda, țările nordice, Australia, Noua 
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automat păstrează aproximativ o oră pentru fiecare tip de recepție: internet și DVB-T 4 GB, DVB-S și DVB-C 6 GB, un transponder întreg 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Raportează o problemă…"
+
+msgid "Report a Problem"
+msgstr "Raportează o problemă"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Descrieți ce nu a mers. Nu se trimite nimic până nu alegeți „Trimite raportul”, și atunci doar ce arată această fereastră."
+
+msgid "What happened"
+msgstr "Ce s-a întâmplat"
+
+msgid "What you expected (optional)"
+msgstr "Ce vă așteptați (opțional)"
+
+msgid "GitHub user name (optional)"
+msgstr "Nume de utilizator GitHub (opțional)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Doar pentru a vă menționa dacă raportul este publicat pe GitHub."
+
+msgid "Include diagnostics"
+msgstr "Include diagnosticul"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Modul de depanare este oprit, așa că sunt incluse doar ultimele mesaje din această rulare. Pentru un raport mai complet, porniți-l, repetați ce nu a mers și raportați apoi."
+
+msgid "Turn On Debug Mode"
+msgstr "Pornește modul de depanare"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„Trimite raportul” trimite datele așa cum sunt afișate; puteți modifica sau șterge orice din ele. „Deschide pe GitHub” le salvează într-un fișier de atașat acolo; nu sunt puse niciodată în link."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Raportul ajunge confidențial la echipa LinDVB prin e-mail. Dacă este o problemă reală, îl putem publica pe GitHub împreună cu descrierea și diagnosticul pentru a o urmări, așa că omiteți orice informație confidențială."
+
+msgid "Open on GitHub"
+msgstr "Deschide pe GitHub"
+
+msgid "Send Report"
+msgstr "Trimite raportul"
+
+msgid "Your e-mail program has the report"
+msgstr "Programul de e-mail are raportul"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Trimiteți mesajul pregătit la {address} pentru a termina. LinDVB nu trimite nimic singur."
+
+msgid "No e-mail program could be opened"
+msgstr "Nu s-a putut deschide niciun program de e-mail"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Raportul a fost copiat. Lipiți-l într-un mesaj către {address} cu subiectul „{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Salvează raportul de atașat"
+
+msgid "The issue form opens in your browser"
+msgstr "Formularul de issue se deschide în browser"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Atașați {name} la issue (trageți-l în câmpul Diagnostics), apoi trimiteți-l."
+
+msgid "Check the issue and submit it."
+msgstr "Verificați issue-ul și trimiteți-l."

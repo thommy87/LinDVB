@@ -6343,3 +6343,69 @@ msgstr "Xi xandara (ir-Renju Unit, l-Irlanda, il-pajjiżi Nordiċi, l-Awstralja,
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Awtomatiku jżomm madwar siegħa għal kull tip ta' riċezzjoni: internet u DVB-T 4 GB, DVB-S u DVB-C 6 GB, transponder sħiħ 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Irrapporta problema…"
+
+msgid "Report a Problem"
+msgstr "Irrapporta problema"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Iddeskrivi x’mar ħażin. Xejn ma jintbagħat sakemm tagħżel “Ibgħat ir-rapport”, u mbagħad biss dak li turi din it-tieqa."
+
+msgid "What happened"
+msgstr "X’ġara"
+
+msgid "What you expected (optional)"
+msgstr "X’kont qed tistenna (mhux obbligatorju)"
+
+msgid "GitHub user name (optional)"
+msgstr "Isem tal-utent fuq GitHub (mhux obbligatorju)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Biss biex insemmuk jekk ir-rapport jiġi ppubblikat fuq GitHub."
+
+msgid "Include diagnostics"
+msgstr "Inkludi d-dijanjostika"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Il-modalità debug hija mitfija, għalhekk huma inklużi biss l-aħħar messaġġi ta’ din it-tħaddima. Għal rapport aktar sħiħ, ixgħelha, irrepeti dak li mar ħażin u mbagħad irrapportah."
+
+msgid "Turn On Debug Mode"
+msgstr "Ixgħel il-modalità debug"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“Ibgħat ir-rapport” jibgħat id-dettalji kif jidhru; tista’ tbiddel jew tħassar kull ħaġa fihom. “Iftaħ fuq GitHub” jissejvjahom f’fajl biex tehmżu hemm; qatt ma jitqiegħdu fil-link."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Ir-rapport imur b’mod privat lit-tim ta’ LinDVB bl-email. Jekk hija problema vera, nistgħu nippubblikawh fuq GitHub flimkien mad-deskrizzjoni tiegħek u d-dijanjostika biex insegwuha, għalhekk ħalli barra kull ħaġa kunfidenzjali."
+
+msgid "Open on GitHub"
+msgstr "Iftaħ fuq GitHub"
+
+msgid "Send Report"
+msgstr "Ibgħat ir-rapport"
+
+msgid "Your e-mail program has the report"
+msgstr "Il-programm tal-email tiegħek għandu r-rapport"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Ibgħat il-messaġġ ippreparat lil {address} biex tlesti. LinDVB ma jibgħat xejn waħdu."
+
+msgid "No e-mail program could be opened"
+msgstr "Ma setax jinfetaħ programm tal-email"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Ir-rapport ġie kkupjat. Waħħlu f’messaġġ lil {address} bis-suġġett “{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Issejvja r-rapport biex tehmżu"
+
+msgid "The issue form opens in your browser"
+msgstr "Il-formola tal-issue tinfetaħ fil-browser"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Ehmeż {name} mal-issue (kaxkru fil-kaxxa Diagnostics), imbagħad ibagħtu."
+
+msgid "Check the issue and submit it."
+msgstr "Iċċekkja l-issue u ibagħtu."
