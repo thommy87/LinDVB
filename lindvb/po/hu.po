@@ -6417,3 +6417,123 @@ msgstr "Ellenőrizze az issue-t, és küldje el."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Találat: {tv} TV- és {radio} rádióadó"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} mp"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} perc {s} mp"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Talált adók"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Szinkron, nincs adó"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Készen áll az adókeresésre"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Bal oldalon válassza ki a tunert és a keresési területet, majd indítsa el a keresést."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "TV-adók"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Rádióadók"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Talált adók (világosabb: több)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Éppen keresés alatt"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Technikai napló"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Várakozás az első frekvenciára…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Újonnan hozzáadva"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Új keresés"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Az adólistához"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "A keresés befejeződött"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Nem található adó"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} transzponder {k} műholdon, {time} alatt"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} frekvencia {time} alatt"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} transzponder, {k} jellel"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} frekvencia, {k} jellel"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Frekvenciák"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} rádió"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} transzponder jel nélkül"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} frekvencia jel nélkül"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Többnyire a lista már nem használt frekvenciái"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Transzponderek"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Napló másolása"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Másolás"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Másolva"

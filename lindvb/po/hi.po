@@ -6568,3 +6568,123 @@ msgstr "issue जाँचें और सबमिट करें।"
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "मिले: {tv} टीवी और {radio} रेडियो चैनल"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} से"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} मि {s} से"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "चैनल मिले"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "लॉक, कोई चैनल नहीं"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "चैनल खोज के लिए तैयार"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "बाईं ओर ट्यूनर और खोज का दायरा चुनें, फिर खोज शुरू करें।"
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "टीवी चैनल"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "रेडियो चैनल"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "चैनल मिले (जितना हल्का, उतने ज़्यादा)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "अभी खोजा जा रहा है"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "तकनीकी लॉग"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "पहली फ़्रीक्वेंसी की प्रतीक्षा…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "नए जोड़े गए"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "नई खोज"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "चैनल सूची पर जाएँ"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "खोज पूरी हुई"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "कोई चैनल नहीं मिला"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{k} उपग्रहों पर {n} ट्रांसपोंडर, {time} में"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} फ़्रीक्वेंसी, {time} में"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} ट्रांसपोंडर, {k} सिग्नल के साथ"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} फ़्रीक्वेंसी, {k} सिग्नल के साथ"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "फ़्रीक्वेंसी"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} टीवी · {radio} रेडियो"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} ट्रांसपोंडर बिना सिग्नल"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} फ़्रीक्वेंसी बिना सिग्नल"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "ज़्यादातर सूची की वे फ़्रीक्वेंसी जो अब इस्तेमाल नहीं होतीं"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "ट्रांसपोंडर"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "लॉग कॉपी करें"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "कॉपी करें"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "कॉपी हो गया"

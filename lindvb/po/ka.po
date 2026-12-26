@@ -6808,3 +6808,123 @@ msgstr "შეამოწმეთ issue და გაგზავნეთ."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "ნაპოვნია: {tv} სატელევიზიო და {radio} რადიო არხი"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} წმ"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} წთ {s} წმ"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "ნაპოვნი არხები"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "დაჭერილია, არხები არ არის"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "მზადაა არხების ძიებისთვის"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "მარცხნივ აირჩიეთ ტიუნერი და რა მოიძებნოს, შემდეგ დაიწყეთ ძიება."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "სატელევიზიო არხები"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "რადიოარხები"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "ნაპოვნი არხები (ღია ფერი: მეტი)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "ახლა იძებნება"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "ტექნიკური ჟურნალი"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "ველოდები პირველ სიხშირეს…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "ახლად დამატებული"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "ახალი ძიება"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "არხების სიაში"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "ძიება დასრულდა"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "არხები ვერ მოიძებნა"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} ტრანსპონდერი {k} თანამგზავრზე, {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} სიხშირე, {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} ტრანსპონდერი, {k} სიგნალით"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} სიხშირე, {k} სიგნალით"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "სიხშირეები"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} რადიო"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} ტრანსპონდერი სიგნალის გარეშე"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} სიხშირე სიგნალის გარეშე"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "ძირითადად სიის სიხშირეები, რომლებიც აღარ გამოიყენება"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "ტრანსპონდერები"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "ჟურნალის კოპირება"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "კოპირება"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "დაკოპირდა"

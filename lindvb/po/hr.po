@@ -6417,3 +6417,123 @@ msgstr "Provjerite issue i pošaljite ga."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Pronađeno: {tv} TV i {radio} radijskih programa"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} s"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Pronađeni programi"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Zaključano, nema programa"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Spremno za pretraživanje programa"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Lijevo odaberite prijemnik i što tražiti, zatim pokrenite pretraživanje."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "TV programi"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Radijski programi"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Pronađeni programi (svjetlije: više)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Upravo se pretražuje"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Tehnički zapisnik"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Čeka se prva frekvencija…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Novo dodano"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Novo pretraživanje"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Na popis programa"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Pretraživanje završeno"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Nije pronađen nijedan program"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} transpondera na {k} satelita za {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} frekvencija za {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} transpondera, {k} sa signalom"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} frekvencija, {k} sa signalom"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Frekvencije"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} radio"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} transpondera bez signala"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} frekvencija bez signala"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Uglavnom frekvencije s popisa koje se više ne koriste"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Transponderi"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Kopiraj zapisnik"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Kopiraj"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Kopirano"

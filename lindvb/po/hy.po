@@ -6776,3 +6776,123 @@ msgstr "Ստուգեք issue-ն և ուղարկեք։"
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Գտնվել է՝ {tv} հեռուստա- և {radio} ռադիոալիք"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} վ"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} ր {s} վ"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Գտնված ալիքներ"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Կապ կա, ալիքներ չկան"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Պատրաստ է ալիքների որոնմանը"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Ձախից ընտրեք թյուները և ինչ որոնել, ապա սկսեք որոնումը։"
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "Հեռուստաալիքներ"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Ռադիոալիքներ"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Գտնված ալիքներ (ավելի բաց՝ ավելի շատ)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Հիմա որոնվում է"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Տեխնիկական մատյան"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Սպասում է առաջին հաճախությանը…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Նոր ավելացված"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Նոր որոնում"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Ալիքների ցանկին"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Որոնումն ավարտվեց"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Ալիքներ չեն գտնվել"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} տրանսպոնդեր {k} արբանյակի վրա {time}-ում"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} հաճախություն {time}-ում"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} տրանսպոնդեր, {k}-ը ազդանշանով"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} հաճախություն, {k}-ը ազդանշանով"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Հաճախություններ"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} ռադիո"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} տրանսպոնդեր առանց ազդանշանի"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} հաճախություն առանց ազդանշանի"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Հիմնականում ցանկի հաճախություններ, որոնք այլևս չեն օգտագործվում"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Տրանսպոնդերներ"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Պատճենել մատյանը"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Պատճենել"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Պատճենված է"

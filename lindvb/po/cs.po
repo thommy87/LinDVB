@@ -6417,3 +6417,123 @@ msgstr "Zkontrolujte issue a odešlete ho."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Nalezeno: {tv} televizních a {radio} rozhlasových stanic"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} s"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Nalezené stanice"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Zachyceno, žádné stanice"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Připraveno k ladění stanic"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Vlevo zvolte tuner a co hledat, pak spusťte ladění."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "Televizní stanice"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Rozhlasové stanice"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Nalezené stanice (světlejší: více)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Právě se prohledává"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Technický protokol"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Čeká se na první frekvenci…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Nově přidané"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Nové ladění"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Na seznam stanic"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Ladění dokončeno"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Nenalezeny žádné stanice"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} transpondérů na {k} satelitech za {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} frekvencí za {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} transpondérů, {k} se signálem"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} frekvencí, {k} se signálem"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Frekvence"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} rádio"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} transpondérů bez signálu"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} frekvencí bez signálu"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Většinou frekvence ze seznamu, které se už nepoužívají"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Transpondéry"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Kopírovat protokol"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Zkopírováno"

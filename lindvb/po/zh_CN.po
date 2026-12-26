@@ -6808,3 +6808,123 @@ msgstr "请检查 Issue 并提交。"
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "已找到：{tv} 个电视频道和 {radio} 个广播频道"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} 秒"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} 分 {s} 秒"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "找到频道"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "已锁定，无频道"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "准备搜索频道"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "在左侧选择调谐器和搜索范围，然后开始搜索。"
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "电视频道"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "广播频道"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "找到频道（越亮越多）"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "正在搜索"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "技术日志"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "正在等待第一个频率…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "新添加"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "重新搜索"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "前往频道列表"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "搜索完成"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "未找到频道"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{k} 颗卫星上的 {n} 个转发器，用时 {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} 个频率，用时 {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} 个转发器，{k} 个有信号"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} 个频率，{k} 个有信号"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "频率"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} 电视 · {radio} 广播"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} 个转发器无信号"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} 个频率无信号"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "大多是列表中已不再使用的频率"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "转发器"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "复制日志"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "复制"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "已复制"

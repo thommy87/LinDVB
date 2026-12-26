@@ -6417,3 +6417,123 @@ msgstr "Pārbaudiet issue un iesniedziet to."
 #: lindvb/ui/scan.py
 msgid "Found: {tv} TV and {radio} radio channels"
 msgstr "Atrasti: {tv} TV un {radio} radio kanāli"
+
+#: lindvb/ui/scanview.py
+msgid "{s} s"
+msgstr "{s} s"
+
+#: lindvb/ui/scanview.py
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found"
+msgstr "Atrasti kanāli"
+
+#: lindvb/ui/scanview.py
+msgid "Lock, no channels"
+msgstr "Bloķēts, nav kanālu"
+
+#: lindvb/ui/scanview.py
+msgid "Ready for the channel search"
+msgstr "Gatavs kanālu meklēšanai"
+
+#: lindvb/ui/scanview.py
+msgid "Choose the tuner and what to search on the left, then start the search."
+msgstr "Kreisajā pusē izvēlieties uztvērēju un ko meklēt, tad sāciet meklēšanu."
+
+#: lindvb/ui/scanview.py
+msgid "TV channels"
+msgstr "TV kanāli"
+
+#: lindvb/ui/scanview.py
+msgid "Radio channels"
+msgstr "Radio kanāli"
+
+#: lindvb/ui/scanview.py
+msgid "Channels found (brighter: more)"
+msgstr "Atrasti kanāli (gaišāks: vairāk)"
+
+#: lindvb/ui/scanview.py
+msgid "Searching now"
+msgstr "Pašlaik meklē"
+
+#: lindvb/ui/scanview.py
+msgid "Technical log"
+msgstr "Tehniskais žurnāls"
+
+#: lindvb/ui/scanview.py
+msgid "Waiting for the first frequency…"
+msgstr "Gaida pirmo frekvenci…"
+
+#: lindvb/ui/scanview.py
+msgid "Newly added"
+msgstr "Jauni pievienoti"
+
+#: lindvb/ui/scanview.py
+msgid "New search"
+msgstr "Jauna meklēšana"
+
+#: lindvb/ui/scanview.py
+msgid "To the channel list"
+msgstr "Uz kanālu sarakstu"
+
+#: lindvb/ui/scanview.py
+msgid "Search finished"
+msgstr "Meklēšana pabeigta"
+
+#: lindvb/ui/scanview.py
+msgid "No channels found"
+msgstr "Kanāli netika atrasti"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders on {k} satellites in {time}"
+msgstr "{n} transponderi {k} satelītos, {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies in {time}"
+msgstr "{n} frekvences, {time}"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders, {k} with signal"
+msgstr "{n} transponderi, {k} ar signālu"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies, {k} with signal"
+msgstr "{n} frekvences, {k} ar signālu"
+
+#: lindvb/ui/scanview.py
+msgid "Frequencies"
+msgstr "Frekvences"
+
+#: lindvb/ui/scanview.py
+msgid "{tv} TV · {radio} radio"
+msgstr "{tv} TV · {radio} radio"
+
+#: lindvb/ui/scanview.py
+msgid "{n} transponders without signal"
+msgstr "{n} transponderi bez signāla"
+
+#: lindvb/ui/scanview.py
+msgid "{n} frequencies without signal"
+msgstr "{n} frekvences bez signāla"
+
+#: lindvb/ui/scanview.py
+msgid "Mostly frequencies of the list that are no longer in use"
+msgstr "Pārsvarā saraksta frekvences, kas vairs netiek izmantotas"
+
+#: lindvb/ui/scan.py
+msgid "Transponders"
+msgstr "Transponderi"
+
+#: lindvb/ui/scanview.py
+msgid "Copy the log"
+msgstr "Kopēt žurnālu"
+
+#: lindvb/ui/scanview.py
+msgid "Copy"
+msgstr "Kopēt"
+
+#: lindvb/ui/scanview.py
+msgid "Copied"
+msgstr "Nokopēts"

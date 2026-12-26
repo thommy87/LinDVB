@@ -10,6 +10,7 @@ from lindvb.scanlists.
 import re
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 from gi.repository import Gio, GLib, Gtk
@@ -21,7 +22,8 @@ from ..scan import (EncryptionReader, count_kinds, find_adapters, is_table_line,
                     is_virtual_adapter, repair_sat_channels, scan_command, signal_meter,
                     status_bits, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
-from .common import dropdown, labeled, scrolled
+from . import scanview
+from .common import dropdown, labeled
 from ..i18n import _
 
 # dvbv5-scan's lines: the frequency searched and the C/N it reports
@@ -138,7 +140,7 @@ class ScanEngine:
         if win.capture and win.capture.adapter == a:
             win.stop_playback()
         self._status_seen = self._status_any = 0     # dvbv5-scan's frontend status lines
-        self._show_found([])
+        self._scan_started(jobs)
         if self.satip is not None:
             self._start_satip(jobs)
             return
@@ -266,6 +268,7 @@ class ScanEngine:
             return
         if job["tpl"] is not None:
             self.log_line(f"\n== {job['root']} ==\n")
+        self._scan_section(job)
         self.log_line("$ " + " ".join(cmd) + "\n")
         self._debug_start(job, a, f, cmd)
         self._encryption = EncryptionReader()
@@ -304,6 +307,7 @@ class ScanEngine:
         def log(text):
             def show():
                 self.log_line(text + "\n")
+                self._scan_line(text)
                 if text.startswith("Scanning frequency"):
                     self.done += 1
                     self.progress.set_fraction(min(1, self.done / self.total))
@@ -389,6 +393,7 @@ class ScanEngine:
         """A log line from a search thread; counts the frequencies for the progress."""
         def show():
             self.log_line(text + "\n")
+            self._scan_line(text)
             if text.startswith("Scanning frequency"):
                 self.done += 1
                 self.progress.set_fraction(min(1, self.done / max(1, self.total)))
@@ -476,6 +481,7 @@ class ScanEngine:
             stream.read_line_async(GLib.PRIORITY_DEFAULT, None, self._on_line)
             return
         self.log_line(line + "\n")
+        self._scan_line(line)
         self._debug_line(line)
         bits = status_bits(line)
         if bits is not None:
@@ -511,8 +517,8 @@ class ScanEngine:
                     from .. import debuglog
                     debuglog.write("Scan", f"{fixed} channels had a symbol rate the tuner "
                                            "cannot tune; took the one of the list instead")
+            self._scan_section_done(found)
             self.found += found
-            self._show_found(self.found)
             self._debug_end(proc, len(found))
         self._run_next()
 
@@ -567,13 +573,20 @@ class ScanEngine:
         debuglog.write("Scan", f"dvbv5-scan ended ({code}), {found} channels; signal meter "
                        f"last read: {stats or 'nothing'}")
 
-    def _show_found(self, chans):
-        """The TV and radio channels found so far, under the progress bar of the window
-        that has a label for them."""
-        label = getattr(self, "found_label", None)
-        if label is not None:
-            label.set_text(found_text(chans))
-            label.set_visible(True)
+    # what the channel search window shows of the search (lindvb.ui.scanview);
+    # the tuning of a single frequency shows none of it
+
+    def _scan_started(self, jobs):
+        pass
+
+    def _scan_section(self, job):
+        pass
+
+    def _scan_line(self, line):
+        pass
+
+    def _scan_section_done(self, found):
+        pass
 
     def _note_quality(self, line):
         """The C/N of each frequency dvbv5-scan reports: the better signal
@@ -710,7 +723,10 @@ class ScanEngine:
 class ScanWindow(ScanEngine, Gtk.Window):
     def __init__(self, app, parent):
         super().__init__(title=_("Channel Search"), transient_for=parent,
-                         default_width=720, default_height=600)
+                         default_width=1320, default_height=800)
+        scanview.install_css()
+        self.add_css_class("lindvb")
+        self.add_css_class("lv-scan")
         self.app = app
         self.proc = None
         self._cancel = False
@@ -794,30 +810,55 @@ class ScanWindow(ScanEngine, Gtk.Window):
         expander = Gtk.Expander(label=_("More options"), child=adv)
         g.attach(expander, 0, 5, 2, 1)
 
-        bar = Gtk.Box(spacing=6, margin_start=12, margin_end=12)
-        self.start_btn = Gtk.Button(label=_("Start Search"), css_classes=["suggested-action"])
+        self.start_btn = Gtk.Button(label=_("Start Search"), css_classes=["suggested-action"],
+                                    hexpand=True)
         self.start_btn.connect("clicked", lambda *_a: self.on_start())
-        self.stop_btn = Gtk.Button(label=_("Stop"), sensitive=False)
+        self.stop_btn = Gtk.Button(label=_("Stop"), sensitive=False, hexpand=True,
+                                   css_classes=["lv-stop"])
         self.stop_btn.connect("clicked", lambda *_a: self._stop())
-        self.progress = Gtk.ProgressBar(hexpand=True, valign=Gtk.Align.CENTER, show_text=True)
-        for w in (self.start_btn, self.stop_btn, self.progress):
-            bar.append(w)
-        self.found_label = Gtk.Label(xalign=0, visible=False, margin_start=12, margin_end=12)
+        bar = Gtk.Box(spacing=8, margin_start=12, margin_end=12, margin_top=10, margin_bottom=12)
+        bar.append(self.start_btn)
+        bar.append(self.stop_btn)
+        # the engine counts the frequencies on a progress bar; the ring shows them here
+        self.progress = Gtk.ProgressBar()
 
         self._build_meter()
         self.connect("close-request", lambda *_a: self._meter_stop() or False)
-
         self.log = Gtk.TextView(editable=False, monospace=True, cursor_visible=False)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        box.append(g)
-        box.append(bar)
-        box.append(self.found_label)
-        box.append(self.meter)
-        sw = scrolled(self.log)
-        sw.set_margin_start(12); sw.set_margin_end(12); sw.set_margin_bottom(12)
-        sw.set_size_request(-1, 140)
-        box.append(sw)
+
+        # left: what to search; right: before, during and after the search
+        side_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        side_box.append(g)
+        side = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-scan-side"])
+        side_scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER,
+                                         child=side_box)
+        side_scroll.set_size_request(440, -1)
+        side.append(side_scroll)
+        side.append(bar)
+        accent = scanview.resolve_accent(app.settings)
+        self.ready_view = scanview.ReadyView()
+        self.run_view = scanview.RunView(accent, self.meter)
+        self.log_panel = scanview.LogPanel(self.log)
+        self.summary_view = scanview.SummaryView(self._new_search, self._to_channel_list)
+        self.view = Gtk.Stack(hexpand=True, transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.view.add_named(self.ready_view, "ready")
+        self.view.add_named(Gtk.ScrolledWindow(child=self.run_view,
+                                               hscrollbar_policy=Gtk.PolicyType.NEVER), "run")
+        self.view.add_named(Gtk.ScrolledWindow(child=self.summary_view,
+                                               hscrollbar_policy=Gtk.PolicyType.NEVER), "done")
+        self.view.add_css_class("lv-scan-main")
+        self.info.connect("notify::label", lambda *_a: self.ready_view.info.set_text(
+            self.info.get_text()))
+        right = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True,
+                        css_classes=["lv-scan-main"])
+        self.view.set_vexpand(True)
+        right.append(self.view)
+        right.append(self.log_panel)
+        box = Gtk.Box()
+        box.append(side)
+        box.append(right)
         self.set_child(box)
+        self.prog = None
         # one label column for the grids on top, on the stack pages and under "More options"
         labels = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.HORIZONTAL)
         for grid in (g, sat, adv, *[self.stack.get_child_by_name(x) for x in (sl.CABLE, sl.TERR)]):
@@ -1150,14 +1191,115 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self._remember()
         self._begin(jobs, a, f)
 
+    # -- the right side: progress and summary ------------------------------------------
+
+    def _build_meter(self):
+        """The signal of the frequency being searched, as rows under the lock state
+        (the same widgets the engine fills, laid out for the card above the cells)."""
+        from .charts import Bar
+        self.meter = Gtk.Grid(column_spacing=10, row_spacing=4, hexpand=True, visible=False)
+        self.lock_label = Gtk.Label(xalign=0)
+        self.meter.attach(self.lock_label, 0, 0, 3, 1)
+        self.meter_bars = {}
+        for row, (key, title) in enumerate((("level", _("Signal")),
+                                            ("quality", _("Signal quality"))), start=1):
+            self.meter.attach(Gtk.Label(label=title, xalign=0, css_classes=["lv-dim"]), 0, row, 1, 1)
+            bar = Bar(height=6)
+            bar.set_valign(Gtk.Align.CENTER)
+            value = Gtk.Label(xalign=1, width_chars=10)
+            self.meter.attach(bar, 1, row, 1, 1)
+            self.meter.attach(value, 2, row, 1, 1)
+            self.meter_bars[key] = (bar, value)
+        self._meter_source = None
+        self._meter_fe = None
+        self._meter_timer = 0
+        return self.meter
+
+    def _scan_started(self, jobs):
+        from ..scanprogress import ScanProgress
+        sections = []
+        for j in jobs:
+            tpl = j.get("tpl")
+            pols = {round(t.frequency / 1000): t.polarity.upper()[:1]
+                    for t in (tpl.transponders if tpl is not None else ()) if t.polarity}
+            sections.append((j["root"], j["total"], pols))
+        self.prog = ScanProgress(sections)
+        self._known = {c.key for c in self.app.db.channels}
+        self._started = time.monotonic()
+        self.found = []
+        self.view.set_visible_child_name("run")
+        self._refresh_run()
+
+    def _scan_section(self, job):
+        if self.prog is not None:
+            self.prog.start_section(job["root"])
+            self._refresh_run()
+
+    def _scan_line(self, line):
+        if self.prog is not None and self.prog.feed(line):
+            self._refresh_run()
+
+    def _scan_section_done(self, found):
+        if self.prog is not None:
+            self.prog.finish()
+            self.prog.apply_channels(found)
+            self._refresh_run(found_extra=found)
+
+    def _refresh_run(self, found_extra=()):
+        prog = self.prog
+        found = list(getattr(self, "found", [])) + list(found_extra)
+        tv, radio = count_kinds(found)
+        live_tv, live_radio = prog.live_counts()
+        new = sum(1 for c in found if c.key not in self._known)
+        encrypted = sum(1 for c in found if c.encrypted)
+        s = prog.current
+        name = (s.name if s else "") or self._default_target() or ""
+        what = _("Transponders") if self.family == sl.SAT else _("Frequencies")
+        title = f"{what} · {name}" if name else what
+        self.run_view.update(prog, (tv + live_tv, radio + live_radio, new, encrypted), title)
+
+    def _summary_sections(self, chans):
+        out = []
+        for s in self.prog.sections if self.prog else []:
+            mine = [c for c in chans if c.root == s.name] if len(self.prog.sections) > 1 else chans
+            if not s.done_searching:
+                self.prog.index = self.prog.sections.index(s)
+                self.prog.finish()
+                self.prog.apply_channels(mine)
+            tv, radio = count_kinds(mine)
+            out.append((s.name, s.searched, s.with_signal, tv, radio))
+        return out
+
+    def _show_summary(self, chans, added=0, updated=0, hint=""):
+        if self.prog is not None:
+            self.prog.finish()
+        tv, radio = count_kinds(chans)
+        seconds = time.monotonic() - getattr(self, "_started", time.monotonic())
+        self.summary_view.show(self._summary_sections(chans), (tv, radio, added, updated),
+                               seconds, self.family == sl.SAT, hint)
+        self.view.set_visible_child_name("done")
+
+    def _new_search(self):
+        self.prog = None
+        self.view.set_visible_child_name("ready")
+
+    def _to_channel_list(self):
+        win = self.app.window
+        self.close()
+        if win is not None:
+            win.present()
+
     def _search_done(self, chans):
-        self._show_found(chans)
         if not chans:
             self.log_line(_("\nNo channels found.\n"))
+            hint = ""
             if getattr(self, "_status_seen", 0) and not self._status_any:
-                self.log_line(NO_SIGNAL_HINT() + "\n")
+                hint = NO_SIGNAL_HINT()
+                self.log_line(hint + "\n")
+            self._show_summary([], hint=hint)
             return
-        self._merge(chans)
+        added, updated = self._merge(chans)
+        self._show_summary(chans, added, updated)
 
     def _merge(self, chans):
         grp = self.group_by.get_selected()
@@ -1175,3 +1317,4 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self.progress.set_fraction(1)
         self.log_line("\n" + found_text(chans))
         self.log_line(_("\nDone: {added} new, {updated} updated channels.\n").format(added=added, updated=updated))
+        return added, updated
