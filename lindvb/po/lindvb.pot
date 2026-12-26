@@ -8102,4 +8102,7 @@ msgstr ""
 
 #: lindvb/ui/problemreport.py
 msgid "Check the issue and submit it."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
 msgstr ""

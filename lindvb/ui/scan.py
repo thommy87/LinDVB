@@ -17,9 +17,9 @@ from gi.repository import Gio, GLib, Gtk
 from .. import satedit
 from .. import scanlists as sl
 from ..channels import parse_dvbv5
-from ..scan import (EncryptionReader, find_adapters, is_table_line, is_virtual_adapter,
-                    repair_sat_channels, scan_command, signal_meter, status_bits,
-                    write_scan_file)
+from ..scan import (EncryptionReader, count_kinds, find_adapters, is_table_line,
+                    is_virtual_adapter, repair_sat_channels, scan_command, signal_meter,
+                    status_bits, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from .common import dropdown, labeled, scrolled
 from ..i18n import _
@@ -58,6 +58,12 @@ def _search_dropdown(strings):
     return d
 
 
+def found_text(chans):
+    """The line of the channel search that tells how many TV and radio channels it found."""
+    tv, radio = count_kinds(chans)
+    return _("Found: {tv} TV and {radio} radio channels").format(tv=tv, radio=radio)
+
+
 def _net_kind(profile):
     """"SAT>IP" or "HDHomeRun": the kind of a network tuner, for the log and the list."""
     return "HDHomeRun" if (profile or {}).get("type") == "hdhomerun" else "SAT>IP"
@@ -81,7 +87,8 @@ class ScanEngine:
     def _list_adapters(self, configured=True):
         """Fill ``adapters`` [(adapter, frontend, name)] and ``satip_profiles``: the
         tuners found and one entry per SAT>IP server (the server picks a free tuner).
-        *configured*: without any tuner, offer the adapters of the settings."""
+        *configured*: without any tuner, offer the adapters of the settings.
+        Tuners switched off in the tuner settings are left out."""
         from .. import tunerprofiles
         app = self.app
         adapters = find_adapters()
@@ -97,6 +104,8 @@ class ScanEngine:
         if not adapters and not net and configured:
             local = [(a, app.settings["frontend"], f"Adapter {a}")
                      for a in app.settings["adapters"]]
+        off = tunerprofiles.disabled_frontends(app.settings)
+        local = [t for t in local if t[:2] not in off]     # switched off under "Tuners"
         self.adapters = local + net
         return [n if a in self.satip_profiles else f"{n} (adapter{a}/frontend{f})"
                 for a, f, n in self.adapters]
@@ -129,6 +138,7 @@ class ScanEngine:
         if win.capture and win.capture.adapter == a:
             win.stop_playback()
         self._status_seen = self._status_any = 0     # dvbv5-scan's frontend status lines
+        self._show_found([])
         if self.satip is not None:
             self._start_satip(jobs)
             return
@@ -502,6 +512,7 @@ class ScanEngine:
                     debuglog.write("Scan", f"{fixed} channels had a symbol rate the tuner "
                                            "cannot tune; took the one of the list instead")
             self.found += found
+            self._show_found(self.found)
             self._debug_end(proc, len(found))
         self._run_next()
 
@@ -555,6 +566,14 @@ class ScanEngine:
         stats = getattr(self, "_meter_last", None) or {}
         debuglog.write("Scan", f"dvbv5-scan ended ({code}), {found} channels; signal meter "
                        f"last read: {stats or 'nothing'}")
+
+    def _show_found(self, chans):
+        """The TV and radio channels found so far, under the progress bar of the window
+        that has a label for them."""
+        label = getattr(self, "found_label", None)
+        if label is not None:
+            label.set_text(found_text(chans))
+            label.set_visible(True)
 
     def _note_quality(self, line):
         """The C/N of each frequency dvbv5-scan reports: the better signal
@@ -783,6 +802,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self.progress = Gtk.ProgressBar(hexpand=True, valign=Gtk.Align.CENTER, show_text=True)
         for w in (self.start_btn, self.stop_btn, self.progress):
             bar.append(w)
+        self.found_label = Gtk.Label(xalign=0, visible=False, margin_start=12, margin_end=12)
 
         self._build_meter()
         self.connect("close-request", lambda *_a: self._meter_stop() or False)
@@ -791,6 +811,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.append(g)
         box.append(bar)
+        box.append(self.found_label)
         box.append(self.meter)
         sw = scrolled(self.log)
         sw.set_margin_start(12); sw.set_margin_end(12); sw.set_margin_bottom(12)
@@ -1130,6 +1151,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self._begin(jobs, a, f)
 
     def _search_done(self, chans):
+        self._show_found(chans)
         if not chans:
             self.log_line(_("\nNo channels found.\n"))
             if getattr(self, "_status_seen", 0) and not self._status_any:
@@ -1151,4 +1173,5 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self._number_from_networks()
         self.app.window.reload_channels()
         self.progress.set_fraction(1)
+        self.log_line("\n" + found_text(chans))
         self.log_line(_("\nDone: {added} new, {updated} updated channels.\n").format(added=added, updated=updated))

@@ -6772,3 +6772,7 @@ msgstr "Կցեք {name}-ը issue-ին (քաշեք Diagnostics դաշտ), ապա 
 
 msgid "Check the issue and submit it."
 msgstr "Ստուգեք issue-ն և ուղարկեք։"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Գտնվել է՝ {tv} հեռուստա- և {radio} ռադիոալիք"

@@ -6413,3 +6413,7 @@ msgstr "Atașați {name} la issue (trageți-l în câmpul Diagnostics), apoi tri
 
 msgid "Check the issue and submit it."
 msgstr "Verificați issue-ul și trimiteți-l."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Găsite: {tv} canale TV și {radio} posturi radio"

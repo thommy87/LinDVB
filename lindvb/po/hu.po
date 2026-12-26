@@ -6413,3 +6413,7 @@ msgstr "Csatolja a(z) {name} fájlt az issue-hoz (húzza a Diagnostics mezőbe),
 
 msgid "Check the issue and submit it."
 msgstr "Ellenőrizze az issue-t, és küldje el."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Találat: {tv} TV- és {radio} rádióadó"

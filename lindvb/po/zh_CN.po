@@ -6804,3 +6804,7 @@ msgstr "请将 {name} 附加到 Issue（拖入 Diagnostics 框），然后提交
 
 msgid "Check the issue and submit it."
 msgstr "请检查 Issue 并提交。"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "已找到：{tv} 个电视频道和 {radio} 个广播频道"

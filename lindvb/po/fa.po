@@ -6456,3 +6456,7 @@ msgstr "{name} را به issue پیوست کنید (آن را به کادر Diag
 
 msgid "Check the issue and submit it."
 msgstr "issue را بررسی و ارسال کنید."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "پیدا شد: {tv} کانال تلویزیونی و {radio} کانال رادیویی"

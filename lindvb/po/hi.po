@@ -6564,3 +6564,7 @@ msgstr "{name} को issue से संलग्न करें (इसे Di
 
 msgid "Check the issue and submit it."
 msgstr "issue जाँचें और सबमिट करें।"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "मिले: {tv} टीवी और {radio} रेडियो चैनल"

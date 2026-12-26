@@ -6777,3 +6777,7 @@ msgstr "Bashkëngjitni {name} te issue (tërhiqeni në fushën Diagnostics), pas
 
 msgid "Check the issue and submit it."
 msgstr "Kontrolloni issue dhe dërgojeni."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "U gjetën: {tv} kanale televizive dhe {radio} radio"

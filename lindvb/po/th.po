@@ -6777,3 +6777,7 @@ msgstr "แนบ {name} กับ issue (ลากไปที่ช่อง D
 
 msgid "Check the issue and submit it."
 msgstr "ตรวจสอบ issue แล้วส่ง"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "พบ: ช่องทีวี {tv} ช่อง และช่องวิทยุ {radio} ช่อง"

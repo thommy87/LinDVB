@@ -6413,3 +6413,7 @@ msgstr "Приложите {name} к issue (перетащите в поле Dia
 
 msgid "Check the issue and submit it."
 msgstr "Проверьте issue и отправьте его."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Найдено: {tv} телеканалов и {radio} радиостанций"

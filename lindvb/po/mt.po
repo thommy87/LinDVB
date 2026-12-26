@@ -6413,3 +6413,7 @@ msgstr "Ehmeż {name} mal-issue (kaxkru fil-kaxxa Diagnostics), imbagħad ibagħ
 
 msgid "Check the issue and submit it."
 msgstr "Iċċekkja l-issue u ibagħtu."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Instabu: {tv} stazzjon tat-televiżjoni u {radio} stazzjon tar-radju"

@@ -6413,3 +6413,7 @@ msgstr "Ceangail {name} leis an issue (tarraing isteach sa bhosca Diagnostics é
 
 msgid "Check the issue and submit it."
 msgstr "Seiceáil an issue agus seol é."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Aimsithe: {tv} cainéal teilifíse agus {radio} cainéal raidió"

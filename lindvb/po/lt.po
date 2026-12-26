@@ -6413,3 +6413,7 @@ msgstr "Pridėkite {name} prie issue (nutempkite į lauką Diagnostics), tada pa
 
 msgid "Check the issue and submit it."
 msgstr "Patikrinkite issue ir pateikite."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Rasta: {tv} TV ir {radio} radijo kanalų"

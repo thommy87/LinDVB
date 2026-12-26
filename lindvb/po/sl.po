@@ -6413,3 +6413,7 @@ msgstr "Priložite {name} k issue (povlecite v polje Diagnostics) in ga nato odd
 
 msgid "Check the issue and submit it."
 msgstr "Preverite issue in ga oddajte."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Najdeno: {tv} TV- in {radio} radijskih programov"

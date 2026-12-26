@@ -6413,3 +6413,7 @@ msgstr "أرفق {name} بالـ issue (اسحبه إلى حقل Diagnostics) ث
 
 msgid "Check the issue and submit it."
 msgstr "راجع الـ issue ثم أرسله."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "تم العثور على: {tv} قناة تلفزيونية و{radio} قناة إذاعية"

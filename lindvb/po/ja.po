@@ -6919,3 +6919,7 @@ msgstr "{name} を Issue に添付し（Diagnostics 欄にドラッグ）、送�
 
 msgid "Check the issue and submit it."
 msgstr "Issue を確認して送信してください。"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "検出: テレビ {tv} 局、ラジオ {radio} 局"

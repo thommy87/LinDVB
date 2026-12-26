@@ -6804,3 +6804,7 @@ msgstr "დაურთეთ {name} issue-ს (გადაიტანეთ �
 
 msgid "Check the issue and submit it."
 msgstr "შეამოწმეთ issue და გაგზავნეთ."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "ნაპოვნია: {tv} სატელევიზიო და {radio} რადიო არხი"

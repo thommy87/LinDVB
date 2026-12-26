@@ -6413,3 +6413,7 @@ msgstr "Voeg {name} toe aan het issue (sleep het naar het veld Diagnostics) en v
 
 msgid "Check the issue and submit it."
 msgstr "Controleer het issue en verzend het."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Gevonden: {tv} tv- en {radio} radiozenders"

@@ -6413,3 +6413,7 @@ msgstr "Επισυνάψτε το {name} στο issue (σύρετέ το στο 
 
 msgid "Check the issue and submit it."
 msgstr "Ελέγξτε το issue και υποβάλετέ το."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Βρέθηκαν: {tv} τηλεοπτικά και {radio} ραδιοφωνικά κανάλια"

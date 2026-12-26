@@ -324,3 +324,10 @@ def test_stop_ends_a_dvbsrc_that_still_waits_for_a_lock():
     cap._tune_done.set()                    # locked (or failed) already
     cap._end_tuning()
     assert cap._src.props == {}
+
+
+def test_disabled_frontends_for_the_channel_search():
+    settings = {"tuners": [tp.new_profile(0, 0, enabled=True), tp.new_profile(1, 0, enabled=False),
+                           tp.new_profile(2, 1, enabled=False)]}
+    assert tp.disabled_frontends(settings) == {(1, 0), (2, 1)}
+    assert tp.disabled_frontends({"tuners": [tp.new_profile(0)]}) == set()

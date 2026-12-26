@@ -6413,3 +6413,7 @@ msgstr "Załącz {name} do zgłoszenia (przeciągnij do pola Diagnostics), a pot
 
 msgid "Check the issue and submit it."
 msgstr "Sprawdź zgłoszenie i wyślij je."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Znaleziono: {tv} kanałów TV i {radio} stacji radiowych"

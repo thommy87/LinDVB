@@ -6599,3 +6599,7 @@ msgstr "Adjunte {name} a la incidencia (arrástrelo al campo Diagnostics) y lueg
 
 msgid "Check the issue and submit it."
 msgstr "Revise la incidencia y envíela."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Encontrados: {tv} canales de TV y {radio} de radio"

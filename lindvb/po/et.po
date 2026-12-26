@@ -6413,3 +6413,7 @@ msgstr "Lisa {name} issue juurde (lohista see välja Diagnostics), seejärel saa
 
 msgid "Check the issue and submit it."
 msgstr "Kontrolli issue üle ja saada see."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Leitud: {tv} tele- ja {radio} raadiokanalit"

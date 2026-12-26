@@ -6413,3 +6413,7 @@ msgstr "Priložte {name} k issue (pretiahnite do poľa Diagnostics) a potom ho o
 
 msgid "Check the issue and submit it."
 msgstr "Skontrolujte issue a odošlite ho."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Nájdené: {tv} televíznych a {radio} rozhlasových staníc"

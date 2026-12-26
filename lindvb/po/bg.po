@@ -6413,3 +6413,7 @@ msgstr "Прикачете {name} към issue (плъзнете го в пол�
 
 msgid "Check the issue and submit it."
 msgstr "Проверете issue и го изпратете."
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Намерени: {tv} телевизионни и {radio} радио канала"
