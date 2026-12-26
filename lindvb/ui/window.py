@@ -749,8 +749,12 @@ class MainWindow(Gtk.ApplicationWindow):
         self.osd_num = Gtk.Label(css_classes=["lv-osd-num"], valign=Gtk.Align.CENTER)
         self.osd_title = Gtk.Label(xalign=0, css_classes=["title"], hexpand=True,
                                    ellipsize=Pango.EllipsizeMode.END)
+        # the lock of an encrypted channel, as in the channel list
+        self.osd_lock = Gtk.Image(icon_name="channel-secure-symbolic", pixel_size=18,
+                                  css_classes=["lv-osd-icon"], valign=Gtk.Align.CENTER,
+                                  tooltip_text=_("Encrypted"), visible=False)
         self.osd_clock = Gtk.Label(css_classes=["lv-osd-time"])
-        for w in (self.osd_num, self.osd_title, self.osd_clock):
+        for w in (self.osd_num, self.osd_title, self.osd_lock, self.osd_clock):
             top.append(w)
         self.osd_now = Gtk.Label(xalign=0, css_classes=["lv-osd-now"], ellipsize=Pango.EllipsizeMode.END)
         # progress of the programme on air and the minutes it has left
@@ -3644,6 +3648,7 @@ class MainWindow(Gtk.ApplicationWindow):
         now, nxt = self._now_next_xds(*self.app.epg.now_next(c.epg_key))
         self.osd_num.set_text(c.vchannel or str(c.number))
         self.osd_title.set_text(c.name)
+        self.osd_lock.set_visible(bool(c.encrypted))
         self.osd_clock.set_text(hm(now.start) + "–" + hm(now.end) if now and now.duration
                                 else hm(time.time()))
         self._update_heading()

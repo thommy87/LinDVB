@@ -195,7 +195,11 @@ def scan_command(adapter, frontend, scan_file, out_file, lnb="UNIVERSAL",
     tool = shutil.which("dvbv5-scan")
     if not tool:
         raise FileNotFoundError("dvbv5-scan not found. Install v4l-utils / dvb-tools.")
-    cmd = [tool, "-a", str(adapter), "-f", str(frontend), "-O", "DVBV5", "-o", out_file]
+    # -v: dvbv5-scan prints the tables it reads (PAT, PMT, SDT). Its channel
+    # file has no field for conditional access, so the free_CA_mode of the
+    # SDT and the CA descriptors of the PMT are read from that print
+    # (EncryptionReader) to mark the encrypted channels.
+    cmd = [tool, "-v", "-a", str(adapter), "-f", str(frontend), "-O", "DVBV5", "-o", out_file]
     # dvbv5-scan writes "Scanning frequency #n" to stdout, which a pipe buffers until
     # the end: line buffering lets the search show its progress as it goes.
     stdbuf = shutil.which("stdbuf")
@@ -216,6 +220,94 @@ def scan_command(adapter, frontend, scan_file, out_file, lnb="UNIVERSAL",
         cmd += ["-F"]
     cmd.append(scan_file)
     return cmd
+
+
+# the titles of the tables libdvbv5 prints in verbose mode; their lines start with "|"
+TABLE_TITLES = frozenset({"PAT", "PMT", "SDT", "NIT", "VCT", "CAT", "EIT", "MGT", "TVCT", "CVCT"})
+_SCANNING = re.compile(r"Scanning frequency #\d+\s+(\d+)")
+_TS_ID = re.compile(r"^\|\s*transport_stream_id\s+(\d+)")
+_PAT_PROGRAM = re.compile(r"^\|\s*pid 0x[0-9a-fA-F]+: service 0x([0-9a-fA-F]+)")
+_SDT_SERVICE = re.compile(r"^\|-\s*service 0x([0-9a-fA-F]+)")
+_FREE_CA = re.compile(r"^\|\s*free CA mode\s+(\d+)")
+_CA_DESCRIPTOR = re.compile(r"^\|\s+0x09: ")
+
+
+def is_table_line(line):
+    """True for a line of the tables dvbv5-scan -v prints and the section
+    reader's messages: left out of the search log, which they would flood."""
+    s = line.strip()
+    return s.startswith("|") or s in TABLE_TITLES or s.startswith(("dvb_", "Program #"))
+
+
+class EncryptionReader:
+    """Which services dvbv5-scan found encrypted, from the tables it prints with -v.
+
+    A service counts as encrypted when the SDT sets its free_CA_mode or its
+    PMT carries a CA descriptor (tag 0x09, for the programme or a stream).
+    dvbv5-scan writes the transport stream id of the network's first
+    transponder into its channel file, not the one of the transponder the
+    service is on, so services are kept per searched frequency (the one of
+    "Scanning frequency #n F") and matched with the channels by frequency.
+    """
+
+    def __init__(self):
+        self.freq = None             # the frequency searched now, as dvbv5-scan prints it
+        self.table = None
+        self.sid = None              # the PMT's programme or the SDT's service
+        self.services = {}           # frequency -> {sid: encrypted}
+
+    def feed(self, line):
+        s = line.strip()
+        m = _SCANNING.search(s)
+        if m:
+            self.freq = int(m.group(1))
+            self.table, self.sid = None, None
+            return
+        if s in TABLE_TITLES:
+            self.table, self.sid = s, None
+            return
+        if not s.startswith("|") or self.freq is None or self.table not in ("PAT", "PMT", "SDT"):
+            return
+        found = self.services.setdefault(self.freq, {})
+        if self.table == "PAT":
+            m = _PAT_PROGRAM.match(s)
+            if m and int(m.group(1), 16):
+                found.setdefault(int(m.group(1), 16), False)
+        elif self.table == "PMT":
+            m = _TS_ID.match(s)              # a PMT's table id extension is its programme number
+            if m:
+                self.sid = int(m.group(1))
+                found.setdefault(self.sid, False)
+            elif self.sid is not None and _CA_DESCRIPTOR.match(s):
+                found[self.sid] = True
+        else:
+            m = _SDT_SERVICE.match(s)
+            if m:
+                self.sid = int(m.group(1), 16)
+                found.setdefault(self.sid, False)
+                return
+            m = _FREE_CA.match(s)
+            if m and self.sid is not None and int(m.group(1)):
+                found[self.sid] = True
+
+    def apply(self, channels):
+        """Mark the encrypted ones of *channels* (parsed from dvbv5-scan's channel
+        file). Returns the number of channels marked."""
+        marked = 0
+        for c in channels:
+            # dvbv5-scan prints satellite frequencies in kHz, the others in Hz
+            freq = c.frequency if c.is_sat else c.frequency * 1000
+            near = [(abs(f - freq), f) for f, found in self.services.items() if c.sid in found]
+            if not near:
+                continue
+            diff, f = min(near)
+            # the frontend may read back a frequency a little off the searched one
+            if diff > max(5000 if c.is_sat else 5000000, freq // 200):
+                continue
+            if self.services[f][c.sid] and not c.encrypted:
+                c.encrypted = True
+                marked += 1
+        return marked
 
 
 _STATUS = re.compile(r"\((0x[0-9a-fA-F]+)\)")
