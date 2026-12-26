@@ -462,7 +462,7 @@ class ScanEngine:
             return
         self._encryption.feed(line)
         if is_table_line(line):
-            # the tables of -v only tell which channels are encrypted
+            # the tables of -v only tell which channels are encrypted and their ids
             stream.read_line_async(GLib.PRIORITY_DEFAULT, None, self._on_line)
             return
         self.log_line(line + "\n")
@@ -489,6 +489,11 @@ class ScanEngine:
                 text = ""
             found = parse_dvbv5(text, root=job["root"]) if text else []
             self._encryption.apply(found)
+            ids = self._encryption.correct_ids(found)
+            if ids:
+                from .. import debuglog
+                debuglog.write("Scan", f"{ids} channels got the transport stream id of their "
+                                       "own transponder (dvbv5-scan wrote the network's first)")
             tpl = job.get("tpl")
             if found and tpl is not None and tpl.kind == "sat":
                 fixed = repair_sat_channels(found, tpl.transponders)

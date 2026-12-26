@@ -23,6 +23,8 @@ from . import picons
 
 BASE = "https://raw.githubusercontent.com/picons/picons/master/build-source/"
 USER_AGENT = "LinDVB (https://github.com/thommy87/lindvb)"
+# stop the download after this many logos in a row could not be fetched
+MAX_FAILURES_IN_A_ROW = 5
 
 
 class Error(Exception):
@@ -119,15 +121,24 @@ def download(channels, folder, fetcher=fetch, progress=None, cancelled=None):
                 parse_snp(snp_text.decode("utf-8", "replace")))
     got = {}            # logo -> (data, ext), each logo fetched once
     done = 0
+    failed, in_a_row, last_error = 0, 0, None
     for i, (_c, logo, stem) in enumerate(jobs):
         if cancelled and cancelled():
             break
         if logo not in got:
-            got[logo] = None
-            for ext in (".svg", ".png"):
-                data = fetcher(f"{BASE}logos/{logo}.default{ext}")
-                if data:
-                    got[logo] = (data, ext)
+            # one logo that cannot be fetched (a timeout, GitHub answering 429
+            # or 5xx) must not end the whole download: it is tried once more,
+            # then left out, and the others still come. Only several failures
+            # in a row (no network) stop it.
+            try:
+                got[logo] = _fetch_logo(fetcher, logo)
+                in_a_row = 0
+            except Error as e:
+                got[logo] = None
+                failed += 1
+                in_a_row += 1
+                last_error = e
+                if in_a_row >= MAX_FAILURES_IN_A_ROW:
                     break
         if got[logo]:
             data, ext = got[logo]
@@ -140,4 +151,23 @@ def download(channels, folder, fetcher=fetch, progress=None, cancelled=None):
             done += 1
         if progress:
             progress(i + 1, len(jobs))
+    if failed:
+        raise Error(f"{failed} logos could not be fetched ({last_error}); {done} downloaded, "
+                    "the next run fetches the rest")
     return done, have, len(todo) - done
+
+
+def _fetch_logo(fetcher, logo):
+    """(data, ext) of *logo*, svg before png, or None if the set has neither.
+    Raises Error when it cannot be fetched, also after a second try."""
+    for attempt in (1, 2):
+        try:
+            for ext in (".svg", ".png"):
+                data = fetcher(f"{BASE}logos/{logo}.default{ext}")
+                if data:
+                    return data, ext
+            return None
+        except Error:
+            if attempt == 2:
+                raise
+    return None

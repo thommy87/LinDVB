@@ -170,3 +170,37 @@ def test_scan_prints_its_tables(monkeypatch):
     monkeypatch.setattr(scan.shutil, "which", lambda tool: "/usr/bin/" + tool)
     cmd = scan_command(0, 0, "in", "out")
     assert "-v" in cmd
+
+
+def test_channels_get_the_ids_of_their_own_transponder():
+    chans = parse_dvbv5(CHANNEL_FILE, root="Astra")
+    # dvbv5-scan wrote the network's first transponder for all of them
+    assert {c.tsid for c in chans if c.tsid} == {1019}
+    reader = _read(SCAN_OUTPUT)
+    assert reader.ts_ids == {11493750: 1083, 12480000: 1107}
+    assert reader.onids == {11493750: 1, 12480000: 1}
+    assert reader.correct_ids(chans) == 5
+    ids = {c.name: (c.tsid, c.onid) for c in chans}
+    # "Unknown" is in none of the tables: left as dvbv5-scan wrote it
+    assert ids == {"Das Erste HD": (1083, 1), "Pay Stream": (1083, 1), "Pay SDT": (1083, 1),
+                   "Pay Elsewhere": (1107, 1), "Free Too": (1107, 1), "Unknown": (0, 0)}
+    # a second pass changes nothing
+    assert reader.correct_ids(chans) == 0
+
+
+def test_sdt_tells_the_transport_stream_without_a_pat():
+    lines = ["Scanning frequency #1 11493750", *_sdt(1083, [(0x10, 0)])]
+    chans = parse_dvbv5("[A]\n\tSERVICE_ID = 16\n\tTRANSPORT_ID = 1019\n\tNETWORK_ID = 1\n"
+                        "\tDELIVERY_SYSTEM = DVBS2\n\tFREQUENCY = 11493750\n"
+                        "\tPOLARIZATION = HORIZONTAL\n")
+    assert _read(lines).correct_ids(chans) == 1
+    assert chans[0].tsid == 1083
+
+
+def test_ids_of_a_far_frequency_are_not_taken():
+    lines = ["Scanning frequency #1 11493750", *_pat(1083, [0x10]), *_sdt(1083, [(0x10, 0)])]
+    chans = parse_dvbv5("[Other]\n\tSERVICE_ID = 16\n\tTRANSPORT_ID = 1019\n"
+                        "\tDELIVERY_SYSTEM = DVBS2\n\tFREQUENCY = 11597000\n"
+                        "\tPOLARIZATION = VERTICAL\n")
+    assert _read(lines).correct_ids(chans) == 0
+    assert chans[0].tsid == 1019
