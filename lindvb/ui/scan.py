@@ -17,8 +17,9 @@ from gi.repository import Gio, GLib, Gtk
 from .. import satedit
 from .. import scanlists as sl
 from ..channels import parse_dvbv5
-from ..scan import (find_adapters, is_virtual_adapter, repair_sat_channels, scan_command,
-                    signal_meter, status_bits, write_scan_file)
+from ..scan import (EncryptionReader, find_adapters, is_table_line, is_virtual_adapter,
+                    repair_sat_channels, scan_command, signal_meter, status_bits,
+                    write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from .common import dropdown, labeled, scrolled
 from ..i18n import _
@@ -257,6 +258,7 @@ class ScanEngine:
             self.log_line(f"\n== {job['root']} ==\n")
         self.log_line("$ " + " ".join(cmd) + "\n")
         self._debug_start(job, a, f, cmd)
+        self._encryption = EncryptionReader()
         self.proc = Gio.Subprocess.new(cmd, Gio.SubprocessFlags.STDOUT_PIPE |
                                        Gio.SubprocessFlags.STDERR_MERGE)
         self.stream = Gio.DataInputStream.new(self.proc.get_stdout_pipe())
@@ -458,6 +460,11 @@ class ScanEngine:
         if line is None:
             self.proc.wait_async(None, self._finished)
             return
+        self._encryption.feed(line)
+        if is_table_line(line):
+            # the tables of -v only tell which channels are encrypted
+            stream.read_line_async(GLib.PRIORITY_DEFAULT, None, self._on_line)
+            return
         self.log_line(line + "\n")
         self._debug_line(line)
         bits = status_bits(line)
@@ -481,6 +488,7 @@ class ScanEngine:
             except OSError:
                 text = ""
             found = parse_dvbv5(text, root=job["root"]) if text else []
+            self._encryption.apply(found)
             tpl = job.get("tpl")
             if found and tpl is not None and tpl.kind == "sat":
                 fixed = repair_sat_channels(found, tpl.transponders)
