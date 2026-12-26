@@ -120,9 +120,14 @@ def test_label():
     assert tc.label(tc.Track(tc.AUDIO, "", "deu", "TV Ton", frozenset({tc.MAIN})),
                     names) == "German – TV Ton"
     assert tc.label(tc.Track(tc.AUDIO, "", "", "Klare Sprache", frozenset({tc.EASY})),
-                    names) == "Klare Sprache · Easy language"
+                    names) == "Klare Sprache · Clear speech"
     assert tc.label(tc.Track(tc.AUDIO, "MP2", "", roles=frozenset({tc.ORIGINAL})),
-                    names) == "Original · MP2"
+                    names) == "Original language · MP2"
+    # subtitles: the roles and, for teletext, the page viewers know them by
+    assert tc.label(tc.Track(tc.SUBTITLE, "Teletext", "deu", roles=frozenset({tc.HARD_OF_HEARING}),
+                             origin="ttx:149"), names) == "German · hard of hearing · Teletext 149"
+    assert tc.label(tc.Track(tc.SUBTITLE, "DVB-SUB", "eng", roles=frozenset({tc.MAIN}),
+                             origin="pid:0x1F6"), names) == "English · DVB-SUB"
     # the name already says it: no "Audio description" twice
     assert tc.label(tc.Track(tc.AUDIO, "", "", "Audio description",
                              frozenset({tc.DESCRIPTION}))) == "Audio description"
@@ -182,7 +187,9 @@ def test_player_writes_the_catalog_to_the_debug_log(monkeypatch):
         capture=None,
         _media=lambda kind=None: [],
         audio_track_info=lambda: ([AudioTrack(language="deu"), AudioTrack(language="eng")], 0),
-        _subtitle_entries=lambda: [], buffer_subtitles=lambda: [])
+        _subtitle_entries=lambda: [], buffer_subtitles=lambda: [], _catalog_key=None,
+        _catalog=[])
+    fake.track_catalog = lambda: Player.track_catalog(fake)
     assert Player._shadow_catalog(fake, 1) is False
     assert lines[0][0] == "Tracks" and "audio/pid:0x13EF" in lines[0][1]
     assert any("2 tracks in the menu, 4 in the catalog" in text for _c, text in lines)
@@ -223,16 +230,86 @@ def test_sound_menu_reads_the_catalog():
     from lindvb.player import Player
     pmt = _pmt([(0x1B, 0x100, b""), (0x03, 0x101, _lang("eng")),
                 (0x03, 0x102, NARRATION + _lang("eng"))])
-    fake = types.SimpleNamespace(_pmt_raw=pmt, capture=object(), _media=lambda kind=None: [],
-                                 _audio_catalog_key=None, _audio_catalog_by={})
-    fake._audio_catalog = lambda: Player._audio_catalog(fake)
+    fake = _fake_player(pmt)
     tracks = [AudioTrack(language="eng"), AudioTrack(language="eng"),
               AudioTrack(language="deu", description=True)]
     Player._with_catalog(fake, tracks, [0x101, 0x102, 0x1FF])
     assert [t.track_id for t in tracks] == ["audio/pid:0x101", "audio/pid:0x102", ""]
     assert [t.description for t in tracks] == [False, True, True]
     assert [t.receiver_mix for t in tracks] == [False, True, False]
+    assert tracks[1].roles == {tc.DESCRIPTION} and tracks[2].roles == frozenset()
     # built once for the same PMT
-    built = fake._audio_catalog_by
+    built = fake._catalog
     Player._with_catalog(fake, tracks, [0x101, 0x102, 0x1FF])
-    assert fake._audio_catalog_by is built
+    assert fake._catalog is built
+
+
+def _fake_player(pmt, media=(), held=(), capture=True):
+    from lindvb.player import Player
+    fake = types.SimpleNamespace(_pmt_raw=pmt, capture=object() if capture else None,
+                                 _media=lambda kind=None: list(media),
+                                 buffer_subtitles=lambda: list(held),
+                                 _catalog_key=None, _catalog=[])
+    fake.track_catalog = lambda: Player.track_catalog(fake)
+    fake._catalog_by = lambda kind: Player._catalog_by(fake, kind)
+    return fake
+
+
+def test_tracks_on_pids_of_their_own_are_never_merged():
+    """Two sound tracks nothing tells apart (no language, same format) are
+    still two tracks of the PMT: merging is for the redundant copies of a
+    playlist only, so a recording or a menu never loses a PID."""
+    pmt = _pmt([(0x1B, 0x100, b""), (0x03, 0x101, b""), (0x03, 0x102, b"")])
+    audio = [t for t in tc.catalog_for(pmt) if t.kind == tc.AUDIO]
+    assert [t.origin for t in audio] == ["pid:0x101", "pid:0x102"]
+
+
+# DVB subtitles (German, hard of hearing) and teletext subtitles on page 150
+_SUBS_PMT = _pmt([(0x1B, 0x100, b""), (0x03, 0x101, _lang("deu")),
+                  (0x06, 0x105, bytes([0x59, 8]) + b"deu\x20\x00\x02\x00\x02"),
+                  (0x06, 0x104, bytes([0x56, 5]) + b"deu\x11\x50")])
+
+
+def test_subtitle_menu_reads_the_catalog():
+    """Step D: subtitle entries the catalog knows get the catalog's name
+    (language, roles, format, teletext page); the others, their order and
+    what choosing them does stay as they were."""
+    from lindvb.player import Player
+    fake = _fake_player(_SUBS_PMT)
+    fake._pb3 = True
+    fake._stream_name = Player._stream_name
+    fake._text_origin = lambda key: Player._text_origin(fake, key)
+    entries = [("text", "abc/00000105", "deu (dvbsub)"), ("text", "abc/text-English", "English"),
+               ("ttx", 150, "Teletext 150 (deu)"), ("ttx", 888, "Teletext 888"),
+               ("cc", 1, "English (CC1)")]
+    by = Player._catalog_by(fake, tc.SUBTITLE)
+    names = [Player._catalog_label(fake, by, kind, key) or lab for kind, key, lab in entries]
+    assert names[0] == "German · hard of hearing · DVB-SUB"
+    assert names[1] == "English"                      # a rendition the catalog does not know
+    assert names[2] == "German · Teletext 150"
+    assert names[3:] == ["Teletext 888", "English (CC1)"]
+
+
+def test_subtitle_menu_names_buffered_renditions():
+    media = parse_hls(sk.PBS_MASTER)["media"]
+    fake = _fake_player(_pmt([(0x1B, 0x41, b""), (0x0F, 0x42, b"")]), media, held=["English"])
+    from lindvb.player import Player
+    by = Player._catalog_by(fake, tc.SUBTITLE)
+    assert Player._catalog_label(fake, by, "cue", "English", ).endswith("WebVTT")
+    assert Player._catalog_label(fake, by, "cue", "Spanish") == ""
+
+
+def test_channel_analysis_reads_the_catalog():
+    """Step D: the channel analysis names the sound's roles and the subtitle
+    tracks as the catalog does; without a catalog it reads the PMT as before."""
+    from lindvb.analysis import audio_notes, catalog_subtitle_lines
+    catalog = tc.from_pmt(_SUBS_PMT)
+    assert audio_notes({"audio_description": True}, [], 0x101) == ["audio description"]
+    assert audio_notes({"audio_description": True}, catalog, 0x101) == []   # the catalog knows it
+    lines = catalog_subtitle_lines(catalog)
+    assert lines == ["German · hard of hearing · DVB-SUB  (pid:0x105)",
+                     "German · Teletext 150  (ttx:150)"]
+    media = parse_hls(sk.PBS_MASTER)["media"]
+    direct = tc.catalog_for(_pmt([(0x1B, 0x41, b""), (0x0F, 0x42, b"")]), media,
+                            rendition_for_pid, buffered=True)
+    assert catalog_subtitle_lines(direct) == ["English · WebVTT  (rendition:English) (without timeshift)"]

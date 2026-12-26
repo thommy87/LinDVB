@@ -230,7 +230,7 @@ def test_direct_offers_subtitles_once(redundant, player):  # noqa: F811
     player.settings["stream_engine"] = "playbin3"
     player.play_uri(srv.url("master.m3u8"))
     _run(15, lambda: player.subtitle_tracks()[0] and player._played)
-    assert player.subtitle_tracks() == (["Untertitel deutsch"], -1)
+    assert player.subtitle_tracks() == (["German – Untertitel deutsch · WebVTT"], -1)
     assert len(player.audio_tracks()[0]) == 3
     ad = [t.title for t in player.audio_track_info()[0] if is_audio_description(t)]
     assert ad == ["Audio-Deskription"]
@@ -623,7 +623,7 @@ def test_live_subtitles_without_timestamps_keep_the_picture(player):  # noqa: F8
         _run(4)
         ok2, pos2 = player.playbin.query_position(Gst.Format.TIME)
         assert ok and ok2 and pos2 - pos >= 2 * Gst.SECOND
-        assert player.subtitle_tracks() == (["English"], 0)
+        assert player.subtitle_tracks() == (["English · WebVTT"], 0)       # named by the catalog
         assert not notices
     finally:
         srv.close()
@@ -837,7 +837,7 @@ def _check_live_drawn(player, shown, notices):  # noqa: F811
     # cue n is due at stream time n (X-TIMESTAMP-MAP 3600 s, the video's start)
     _check_cue_times(shown, cues, "Live")
     assert "" in [t for t, _p in shown[1:]], shown           # each goes after 0.8 s
-    assert player.subtitle_tracks() == (["English"], 0)
+    assert player.subtitle_tracks() == (["English · WebVTT"], 0)       # named by the catalog
     assert player._vtt_draw is not None and not notices
     assert not [st for st in player._streams(Gst.StreamType.TEXT)
                 if st.get_stream_id() in player._selected]
@@ -900,7 +900,7 @@ def test_webvtt_by_the_old_path_when_asked(player, monkeypatch):  # noqa: F811
         assert player._vtt_draw is None
         assert [st for st in player._streams(Gst.StreamType.TEXT)
                 if st.get_stream_id() in player._selected]
-        assert player.subtitle_tracks() == (["English"], 0)
+        assert player.subtitle_tracks() == (["English · WebVTT"], 0)       # named by the catalog
     finally:
         srv.close()
 
@@ -928,7 +928,7 @@ def test_webvtt_without_a_video_clock_goes_to_the_old_path(player, monkeypatch):
                    in ln for ln in lines), lines
         assert [st for st in player._streams(Gst.StreamType.TEXT)
                 if st.get_stream_id() in player._selected]
-        assert player.subtitle_tracks() == (["English"], 0)
+        assert player.subtitle_tracks() == (["English · WebVTT"], 0)       # named by the catalog
     finally:
         srv.close()
 

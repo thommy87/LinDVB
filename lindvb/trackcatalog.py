@@ -7,10 +7,12 @@ id and the same fields, whatever the source: kind, format, language (ISO
 easy language, original sound), origin (PID, HLS rendition, teletext page,
 caption service) and whether it is in the timeshift buffer.
 
-For now the catalog runs in the shadow of the menus: the player builds it
-next to its old track lists and writes the differences to the debug log
-(``compare``). Nothing the user sees comes from it yet; the menus move to it
-once the logs show no more differences.
+The sound and subtitle menus, the OSD's sound marks, the channel analysis
+and the recording's choice of sound tracks read it (lindvb.player,
+lindvb.analysis, lindvb.recformat); where it does not know a track, each
+keeps what the stream says. In debug mode the player still writes the
+catalog and any difference to its own track lists to the debug log
+(``compare``).
 
 Kept free of GTK and GStreamer so it can be tested on its own."""
 
@@ -31,8 +33,16 @@ EASY = "easy"                        # easy-to-understand language (ARD/ZDF "Kla
 ORIGINAL = "original"                # the original sound of a film or series
 _SPECIAL_ROLES = {DESCRIPTION, HARD_OF_HEARING, EASY}
 
-ROLE_NAMES = {MAIN: "", DESCRIPTION: "Audio description", HARD_OF_HEARING: "Hard of hearing",
-              EASY: "Easy language", ORIGINAL: "Original"}
+
+
+def N_(message):
+    """Marks *message* for translation; label() translates it."""
+    return message
+
+
+# the role names in labels: the wording the guide and the OSD use already
+ROLE_NAMES = {MAIN: "", DESCRIPTION: N_("Audio description"), HARD_OF_HEARING: N_("hard of hearing"),
+              EASY: N_("Clear speech"), ORIGINAL: N_("Original language")}
 
 # ISO 639 codes that name no language, and the codes for special tracks
 _NO_LANGUAGE = {"", "und", "zxx", "nar", "unk"}
@@ -263,9 +273,14 @@ def with_renditions(pmt_tracks, media, rendition_for_pid, held_subtitles=()):
 
 def merged(tracks):
     """The tracks once: the same track from redundant variants (two CDN
-    copies of a playlist) is kept the first time it comes."""
+    copies of a playlist) is kept the first time it comes. Tracks on PIDs
+    of their own are different tracks, even when nothing tells them apart
+    (two sound tracks without a language)."""
     seen, out = set(), []
     for t in tracks:
+        if t.origin.startswith("pid:"):
+            out.append(t)
+            continue
         if t.key in seen:
             continue
         seen.add(t.key)
@@ -289,7 +304,7 @@ def label(track, language_name=None, gettext=None):
              if r in track.roles]
     parts += [r for r in roles if r.casefold() not in head.casefold()]
     if track.format:
-        parts.append(track.format)
+        parts.append(_with_place(track))
     if not track.playable:
         parts.append(tr("not playable"))
     if not parts:
@@ -299,7 +314,15 @@ def label(track, language_name=None, gettext=None):
     return " · ".join(parts)
 
 
-# -- shadow mode ----------------------------------------------------------------------
+def _with_place(track):
+    """The format, with the teletext page it is on ("Teletext 150"): viewers
+    know subtitles by their page."""
+    if track.format == "Teletext" and track.origin.startswith("ttx:"):
+        return f"{track.format} {track.origin[4:]}"
+    return track.format
+
+
+# -- the catalog of what plays ----------------------------------------------------------------------
 
 def catalog_for(pmt_section=None, media=(), rendition_for_pid=None, buffered=None,
                 held_subtitles=()):
