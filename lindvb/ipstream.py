@@ -304,18 +304,24 @@ def fetch_manifest(url, limit=512 * 1024, timeout=REDIRECT_TIMEOUT):
     return text, final, is_compressed(data, enc)
 
 
-def hls_handover(url, timeout=REDIRECT_TIMEOUT, quality="auto"):
+def hls_handover(url, timeout=REDIRECT_TIMEOUT, quality="auto", media=None):
     """``(data: address, why)`` to start the HLS playlist *url* from instead
     of *url*, or ``(None, "")``: when the server sends it compressed (which
     GStreamer's HTTP source cannot read) or hlsdemux2 would leave out some of
-    its audio renditions (see lindvb.streaminfo.handover_master). Blocking."""
-    from .streaminfo import handover_master
+    its audio renditions (see lindvb.streaminfo.handover_master). Blocking.
+    *media*: a list that gets the playlist's renditions (EXT-X-MEDIA)."""
+    from .streaminfo import handover_master, parse_hls
     if not url.lower().startswith(("http://", "https://")):
         return None, ""
     try:
         text, final, compressed = fetch_manifest(url, timeout=timeout)
     except (OSError, ValueError):
         return None, ""
+    if media is not None:
+        try:
+            media.extend(parse_hls(text).get("media", []))
+        except (ValueError, KeyError, TypeError):
+            pass
     return handover_master(text, final, compressed, quality)
 
 
@@ -719,6 +725,10 @@ class GstReader:
     With *subtitles* set (stage H), the WebVTT subtitle renditions of an HLS
     stream are loaded beside it and their cues go into the transport stream
     as packets of their own (lindvb.cuebuffer); ``cue_pids`` names their PIDs.
+
+    An HLS stream with renditions gets its track catalog into the transport
+    stream too (stage D, lindvb.catalogbuffer): the names and roles of its
+    renditions and which PID each went on.
     """
 
     def __init__(self, url, on_data, on_error=None, on_status=None, quality="auto",
@@ -776,7 +786,13 @@ class GstReader:
         self._ttml_names = {}            # stream id -> rendition name
         self._joiners = {}               # stream id -> ttmlcues.Joiner
         self.ttml_samples = self.ttml_far = 0
-        if subtitles and stream_kind(url) == "adaptive" and ".m3u8" in url.lower():
+        # the track catalog into the stream (HLS: its renditions, stage D)
+        self.catalog = None
+        hls = stream_kind(url) == "adaptive" and ".m3u8" in url.lower()
+        if hls:
+            from .catalogbuffer import CatalogWriter
+            self.catalog = CatalogWriter(held=lambda: tuple(self.cue_pids))
+        if subtitles and hls:
             from .cuebuffer import CueWriter
             self.cues = CueWriter()
         elif subtitles and stream_kind(url) == "adaptive" and is_dash(url):
@@ -863,6 +879,8 @@ class GstReader:
                 self._gate_timer = 0
         if self.cues is not None:
             self.cues.restart()             # the new muxer starts its PTS again
+        if self.catalog is not None:
+            self.catalog.restart()          # new PIDs for the renditions
 
     def _build_legacy_hls(self, pl, gen):
         """The HLS pipeline with the old hlsdemux instead of urisourcebin
@@ -1021,6 +1039,19 @@ class GstReader:
             self._meta_due, self._meta_sent = False, now
             cc, self._meta_cc = self._meta_cc, (self._meta_cc + 1) & 0x0F
         return meta_packet(fields, cc) + data
+
+    def _catalog_out(self, data):
+        """*data* with the track catalog in front when it is due (stage D)."""
+        if self.catalog is None or self.passthrough is not False or not data or \
+                data[0] != TS_SYNC or len(data) % TS_PACKET:
+            return data
+        try:
+            return self.catalog.out(data) + data
+        except Exception as e:  # noqa: BLE001 - the catalog must never cost the stream
+            from . import debuglog
+            debuglog.write("Stream", f"{self.host}: no track catalog in the buffer ({e})")
+            self.catalog = None
+            return data
 
     def _on_parsed_pad(self, parse, pad):
         Gst = self.Gst
@@ -1265,6 +1296,8 @@ class GstReader:
         if pid is None:
             return None
         self._rendition_pids.add(pid)
+        if self.catalog is not None:
+            self.catalog.rendition(pid, rendition)
         code = self._language_of(st.get_tags())
         if code:
             tl = Gst.TagList.new_empty()
@@ -1331,7 +1364,7 @@ class GstReader:
         data = buf.extract_dup(0, buf.get_size())
         received = len(data)
         self._last_data = time.monotonic()
-        data = self._meta_out(data)
+        data = self._catalog_out(self._meta_out(data))
         if self.retry.up_since is None:
             self.retry.running()
             self.event = sourcestate.DATA
@@ -1597,8 +1630,13 @@ class GstReader:
     def _check_manifest(self, reason):
         if reason is None and self.quality != "auto" and is_dash(self.url):
             self._pick_variant()
-        uri, why = dash_handover(self.url) if is_dash(self.url) else \
-            hls_handover(self.url, quality=self.quality)
+        if is_dash(self.url):
+            uri, why = dash_handover(self.url)
+        else:
+            media = []
+            uri, why = hls_handover(self.url, quality=self.quality, media=media)
+            if self.catalog is not None and media:
+                self.catalog.set_media(media)
         self.GLib.idle_add(self._manifest_checked_done, uri, reason, why)
 
     def _pick_variant(self):
