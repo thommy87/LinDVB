@@ -6928,3 +6928,7 @@ msgstr "复制"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "已复制"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "转发器…"

@@ -6688,3 +6688,7 @@ msgstr "कॉपी करें"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "कॉपी हो गया"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "ट्रांसपोंडर…"

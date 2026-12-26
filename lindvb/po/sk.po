@@ -6537,3 +6537,7 @@ msgstr "Kopírovať"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "Skopírované"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Transpondéry…"

@@ -6928,3 +6928,7 @@ msgstr "კოპირება"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "დაკოპირდა"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "ტრანსპონდერები…"

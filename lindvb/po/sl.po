@@ -6537,3 +6537,7 @@ msgstr "Kopiraj"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "Kopirano"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Transponderji…"

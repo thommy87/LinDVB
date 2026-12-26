@@ -6537,3 +6537,7 @@ msgstr "Másolás"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "Másolva"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Transzponderek…"

@@ -7,6 +7,8 @@ from lindvb.scanprogress import FOUND, LOCK, NONE, TODO, ScanProgress, dvbv5_mhz
 def test_frequency_units_of_dvbv5():
     assert dvbv5_mhz(11538000) == 11538          # satellite: kHz
     assert dvbv5_mhz(474000000) == 474           # terrestrial / cable: Hz
+    assert dvbv5_mhz(57000000) == 57             # ATSC channel 2 (VHF band I)
+    assert dvbv5_mhz(21200000) == 21200          # Ka band satellite: kHz
 
 
 def test_dvbv5_log_fills_the_cells():

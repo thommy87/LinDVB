@@ -38,9 +38,10 @@ def parse_service(line):
 
 
 def dvbv5_mhz(value):
-    """MHz of a frequency dvbv5-scan prints: Hz for cable and terrestrial, kHz for
-    satellite (the intermediate frequency of the LNB is never printed)."""
-    return value / 1e6 if value >= 100_000_000 else value / 1e3
+    """MHz of a frequency dvbv5-scan prints: Hz for cable and terrestrial (from
+    about 45 MHz, VHF band I), kHz for satellite (up to about 22 GHz, Ka band;
+    the intermediate frequency of the LNB is never printed)."""
+    return value / 1e6 if value >= 30_000_000 else value / 1e3
 
 
 @dataclass

@@ -6896,3 +6896,7 @@ msgstr "Պատճենել"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "Պատճենված է"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Տրանսպոնդերներ…"

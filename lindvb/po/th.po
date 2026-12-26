@@ -6901,3 +6901,7 @@ msgstr "คัดลอก"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "คัดลอกแล้ว"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "ทรานสพอนเดอร์…"

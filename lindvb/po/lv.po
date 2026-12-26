@@ -6537,3 +6537,7 @@ msgstr "Kopēt"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "Nokopēts"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Transponderi…"

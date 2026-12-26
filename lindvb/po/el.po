@@ -6537,3 +6537,7 @@ msgstr "Αντιγραφή"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "Αντιγράφηκε"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "Αναμεταδότες…"

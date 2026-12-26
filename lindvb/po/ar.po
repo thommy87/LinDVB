@@ -6537,3 +6537,7 @@ msgstr "نسخ"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "تم النسخ"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "المرسلات المستجيبة…"

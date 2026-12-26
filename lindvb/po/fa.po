@@ -6580,3 +6580,7 @@ msgstr "کپی"
 #: lindvb/ui/scanview.py
 msgid "Copied"
 msgstr "کپی شد"
+
+#: lindvb/ui/scan.py
+msgid "Transponders…"
+msgstr "ترانسپوندرها…"

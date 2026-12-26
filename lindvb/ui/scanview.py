@@ -39,6 +39,22 @@ CSS = """
 .lv-scan .lv-done-icon.lv-warn { background: alpha(#F5891F, 0.16); color: #F5891F; }
 .lv-scan .lv-no-signal { color: #E5484D; }
 .lv-scan .lv-row-sep { border-top: 1px solid alpha(@lv_line, 0.06); }
+.lv-scan separator.lv-grid-sep { margin: 6px 0 4px 0; background: alpha(@lv_line, 0.08);
+  min-height: 1px; }
+.lv-scan .lv-set-title { font-size: 0.78em; font-weight: 700; letter-spacing: 1px;
+  color: @lv_text_dim; margin: 14px 4px 6px 4px; }
+.lv-scan .lv-set-card { background: @lv_surface_2; border: 1px solid alpha(@lv_line, 0.06);
+  border-radius: 12px; }
+.lv-scan .lv-set-row { padding: 9px 12px; border-top: 1px solid alpha(@lv_line, 0.06); }
+.lv-scan .lv-set-row:first-child { border-top: none; }
+.lv-scan .lv-set-icon { min-width: 28px; min-height: 28px; border-radius: 8px;
+  background: alpha(@lv_accent, 0.14); color: @lv_accent; }
+.lv-scan .lv-set-sub { color: @lv_text_dim; font-size: 0.88em; }
+.lv-scan .lv-set-note { color: @lv_text_dim; font-size: 0.88em; margin: 6px 4px 0 4px; }
+.lv-scan button.lv-link { color: @lv_accent; padding: 0 4px; min-height: 0; font-weight: 600;
+  background: none; box-shadow: none; }
+.lv-scan button.lv-link:hover { text-decoration: underline; }
+.lv-scan expander.lv-set-more > title { padding: 2px 0; }
 .lv-scan button.lv-stop { background: alpha(#E5484D, 0.16); color: #FF6B61; }
 .lv-scan button.lv-stop:disabled { background: alpha(@lv_line, 0.05); color: alpha(@lv_text_dim, 0.5); }
 """
@@ -93,6 +109,84 @@ def duration_text(seconds):
     if seconds < 60:
         return _("{s} s").format(s=seconds)
     return _("{m} min {s} s").format(m=seconds // 60, s=seconds % 60)
+
+
+# -- the settings on the left: groups of rows, as in a preferences dialog ---------------
+
+def compact_dropdown(dd, chars=18):
+    """*dd* with its choice shortened (…) to fit the row; the list shows the whole names."""
+    def setup(_f, item):
+        item.set_child(Gtk.Label(xalign=0, ellipsize=3, width_chars=6, max_width_chars=chars))
+
+    def bind(_f, item):
+        obj = item.get_item()
+        item.get_child().set_text(obj.get_string() if hasattr(obj, "get_string") else str(obj))
+        item.get_child().set_tooltip_text(item.get_child().get_text())
+    button = Gtk.SignalListItemFactory()
+    button.connect("setup", setup)
+    button.connect("bind", bind)
+
+    def setup_list(_f, item):
+        item.set_child(Gtk.Label(xalign=0))
+
+    def bind_list(_f, item):
+        obj = item.get_item()
+        item.get_child().set_text(obj.get_string() if hasattr(obj, "get_string") else str(obj))
+    full = Gtk.SignalListItemFactory()
+    full.connect("setup", setup_list)
+    full.connect("bind", bind_list)
+    dd.set_factory(button)
+    dd.set_list_factory(full)
+    return dd
+
+
+def settings_group(title, action=None):
+    """(group, card): a title, optionally with a link button on the right, over a card of rows."""
+    group = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    head = Gtk.Box()
+    head.append(label(title.upper(), ["lv-set-title"], hexpand=True))
+    if action is not None:
+        action.set_valign(Gtk.Align.END)
+        action.set_margin_bottom(4)
+        head.append(action)
+    group.append(head)
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-set-card"])
+    group.append(box)
+    return group, box
+
+
+def settings_row(card_box, title, control=None, sub=None, icon=None, below=False):
+    """A row of *card_box*: *title* (a text or a label) with *sub* under it, *control*
+    on the right (or under the text when *below*). Returns the row."""
+    row = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, css_classes=["lv-set-row"])
+    line = Gtk.Box(spacing=10)
+    if icon:
+        line.append(Gtk.Image(icon_name=icon, css_classes=["lv-set-icon"], valign=Gtk.Align.CENTER))
+    texts = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, valign=Gtk.Align.CENTER)
+    title_w = label(title) if isinstance(title, str) else title
+    title_w.set_xalign(0)
+    texts.append(title_w)
+    if sub is not None:
+        sub.add_css_class("lv-set-sub")
+        sub.set_xalign(0)
+        texts.append(sub)
+    line.append(texts)
+    if control is not None and not below:
+        control.set_valign(Gtk.Align.CENTER)
+        control.set_hexpand(False)
+        line.append(control)
+    row.append(line)
+    if control is not None and below:
+        control.set_hexpand(True)
+        row.append(control)
+    card_box.append(row)
+    return row
+
+
+def follow_visible(source, target):
+    """*target* is shown and hidden with *source* (the engine shows and hides the labels)."""
+    from gi.repository import GObject
+    source.bind_property("visible", target, "visible", GObject.BindingFlags.SYNC_CREATE)
 
 
 class ProgressRing(Gtk.DrawingArea):
@@ -312,6 +406,7 @@ class RunView(Gtk.Box):
         head.append(self.freq)
         head.append(meter)
         grid_card.append(head)
+        grid_card.append(Gtk.Separator(css_classes=["lv-grid-sep"]))
         self.grid = CellGrid(accent)
         grid_card.append(self.grid)
         legend = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, max_children_per_line=4,
