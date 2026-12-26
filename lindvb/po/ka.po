@@ -4719,6 +4719,10 @@ msgstr "დისკი თითქმის სავსეა"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "დროის გადაწევა გამორთულია (პარამეტრები › დაკვრა)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} დაშიფრულია და არ იშიფრება: დროის გადაწევა გამორთულია"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "გამართვა"

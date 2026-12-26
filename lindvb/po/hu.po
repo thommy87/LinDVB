@@ -4316,6 +4316,10 @@ msgstr "a lemez majdnem tele van"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Az időcsúsztatás ki van kapcsolva (Beállítások › Lejátszás)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "A(z) {name} kódolt, és nincs dekódolva: az időcsúsztatás ki van kapcsolva"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Hibakeresés"

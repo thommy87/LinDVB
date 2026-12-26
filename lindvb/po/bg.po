@@ -4316,6 +4316,10 @@ msgstr "дискът е почти пълен"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Отместването във времето е изключено (Настройки › Възпроизвеждане)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} е кодиран и не се декодира: отместването във времето е изключено"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Отстраняване на грешки"

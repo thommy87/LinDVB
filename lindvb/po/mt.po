@@ -4316,6 +4316,10 @@ msgstr "id-diska hija kważi mimlija"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "It-timeshift huwa mitfi (Preferenzi › Riproduzzjoni)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} huwa kriptat u mhux qed jiġi dekriptat: it-timeshift huwa mitfi"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Debugging"

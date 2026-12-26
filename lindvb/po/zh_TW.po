@@ -4719,6 +4719,10 @@ msgstr "磁碟快滿了"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "時光平移已關閉（偏好設定 › 播放）"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} 已加密且未解密：時光平移已關閉"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "除錯"

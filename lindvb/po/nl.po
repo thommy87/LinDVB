@@ -4316,6 +4316,10 @@ msgstr "de schijf is bijna vol"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Timeshift staat uit (Voorkeuren › Afspelen)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} is versleuteld en wordt niet ontsleuteld: timeshift staat uit"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Foutopsporing"

@@ -24,7 +24,7 @@ from gi.repository import GLib, GObject, Gst  # noqa: E402
 from .epg import section_bytes  # noqa: E402
 from .tsanalysis import sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
-from . import debuglog, delivery, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
+from . import debuglog, delivery, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, scramblewatch, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
 try:
     gi.require_version("GstMpegts", "1.0")
@@ -276,6 +276,9 @@ class Capture(GObject.Object):
         # internet streams and Tvheadend: (kind, message) while the connection
         # is opened again; kind "reconnecting" or "reconnected"
         "connection": (GObject.SignalFlags.RUN_LAST, None, (str, str)),
+        # the tracks of the watched channel stay scrambled (True: nothing
+        # descrambles them) or became clear again (lindvb.scramblewatch)
+        "scrambled": (GObject.SignalFlags.RUN_LAST, None, (bool,)),
     }
 
     def __init__(self, channel, adapter, frontend, settings, ca_provider=None, tuner=None,
@@ -452,6 +455,13 @@ class Capture(GObject.Object):
             a.link(b)
         if filt is not None:
             self._probe(filt.get_static_pad("src"), self._drop_probe)
+        # scrambled tracks after the descrambler (lindvb.scramblewatch): the
+        # live view then offers no timeshift over a buffer without a picture
+        self.scrambled = False
+        self._scramble = None
+        if not ipstream.is_stream(self.tuner):
+            self.watch_scrambling(channel)
+            self._probe(parse.get_static_pad("sink"), self._scramble_probe)
 
         if self.ca is not None:
             # Descramble the stream before it is parsed and written to disk, so
@@ -1222,8 +1232,47 @@ class Capture(GObject.Object):
 
     @property
     def timeshift(self):
-        """Can the live view pause and jump back in this capture's buffer?"""
-        return self.plan.full
+        """Can the live view pause and jump back in this capture's buffer?
+        Not while the watched channel stays scrambled: nothing in the buffer
+        could be shown."""
+        return self.plan.full and not self.scrambled
+
+    def watch_scrambling(self, channel):
+        """Watch the tracks of *channel* (the one the live view plays, which
+        can be another service of this transponder) for scrambling."""
+        if getattr(self, "_scramble", None) is not None and \
+                self._scramble.pids == scramblewatch.track_pids(channel):
+            return
+        self._scramble_channel = channel
+        self._scramble = scramblewatch.ScrambleWatch(scramblewatch.track_pids(channel))
+        if self.scrambled:
+            self.scrambled = False
+            self.emit("scrambled", False)
+
+    def _scramble_probe(self, _pad, info):
+        """Streaming thread, on tsparse's sink pad (after the descrambler)."""
+        watch = self._scramble
+        now = time.monotonic()
+        if watch is None or not watch.due(now):
+            return Gst.PadProbeReturn.OK
+        buf = info.get_buffer()
+        if buf is None or buf.get_size() < TS_PACKET:
+            return Gst.PadProbeReturn.OK
+        state = watch.feed(buf.extract_dup(0, buf.get_size()), now)
+        if state is not None:
+            GLib.idle_add(self._scramble_changed, watch, state)
+        return Gst.PadProbeReturn.OK
+
+    def _scramble_changed(self, watch, state):
+        if watch is self._scramble and state != self.scrambled:
+            self.scrambled = state
+            name = getattr(self._scramble_channel, "name", "?")
+            debuglog.write("Timeshift", f"{name}: the picture and sound stay scrambled, "
+                                        "timeshift is off" if state else
+                                        f"{name}: the picture and sound are clear again, "
+                                        "timeshift is on")
+            self.emit("scrambled", state)
+        return False
 
     def set_live(self):
         """The live view joined a capture that so far only recorded: give it

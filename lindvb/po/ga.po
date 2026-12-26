@@ -4316,6 +4316,10 @@ msgstr "tá an diosca beagnach lán"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Tá timeshift as (Sainroghanna › Athsheinm)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "Tá {name} criptithe agus níl sé á dhíchriptiú: tá timeshift as"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Dífhabhtú"

@@ -4316,6 +4316,10 @@ msgstr "disk je gotovo pun"
 msgid "Timeshift is off (Preferences › Playback)"
 msgstr "Vremenski pomak je isključen (Postavke › Reprodukcija)"
 
+#: lindvb/ui/window.py
+msgid "{name} is encrypted and not descrambled: timeshift is off"
+msgstr "{name} je kodiran i ne dekodira se: vremenski pomak je isključen"
+
 #: lindvb/ui/dialogs.py
 msgid "Debug"
 msgstr "Otklanjanje pogrešaka"
