@@ -6263,3 +6263,7 @@ msgstr "Cur síos"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Litreacha glaonna"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Aimsithe: {tv} cainéal teilifíse agus {radio} cainéal raidió"

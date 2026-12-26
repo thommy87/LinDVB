@@ -6306,3 +6306,7 @@ msgstr "توضیحات"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "شناسهٔ ایستگاه"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "پیدا شد: {tv} کانال تلویزیونی و {radio} کانال رادیویی"

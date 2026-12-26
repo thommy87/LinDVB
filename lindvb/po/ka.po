@@ -6654,3 +6654,7 @@ msgstr "აღწერა"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "სახმობი ნიშანი"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "ნაპოვნია: {tv} სატელევიზიო და {radio} რადიო არხი"

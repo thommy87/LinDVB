@@ -7932,3 +7932,7 @@ msgstr ""
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr ""
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr ""

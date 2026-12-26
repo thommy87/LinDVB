@@ -6414,3 +6414,7 @@ msgstr "विवरण"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "कॉल साइन"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "मिले: {tv} टीवी और {radio} रेडियो चैनल"

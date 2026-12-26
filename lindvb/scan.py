@@ -15,6 +15,13 @@ POLARIZATIONS = {"h": "HORIZONTAL", "v": "VERTICAL", "l": "LEFT", "r": "RIGHT"}
 FEC_CODES = {"12": "1/2", "23": "2/3", "34": "3/4", "35": "3/5", "45": "4/5",
              "56": "5/6", "78": "7/8", "89": "8/9", "910": "9/10"}
 
+
+def count_kinds(chans):
+    """(TV, radio): how many of the channels *chans* are television and radio."""
+    radio = sum(1 for c in chans if c.radio)
+    return len(chans) - radio, radio
+
+
 # Standard locations of the dtv-scan-tables package on common distributions.
 SCAN_TABLE_DIRS = ["/usr/share/dvb", "/usr/share/dvbv5", "/usr/share/dvb-scan-tables",
                    "/usr/local/share/dvb"]

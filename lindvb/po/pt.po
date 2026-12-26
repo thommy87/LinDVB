@@ -6449,3 +6449,7 @@ msgstr "Descrição"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Indicativo"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Encontrados: {tv} canais de TV e {radio} de rádio"

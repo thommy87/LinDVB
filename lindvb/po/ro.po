@@ -6263,3 +6263,7 @@ msgstr "Descriere"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Indicativ"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Găsite: {tv} canale TV și {radio} posturi radio"

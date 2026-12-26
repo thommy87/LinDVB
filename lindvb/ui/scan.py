@@ -15,7 +15,7 @@ from gi.repository import Gio, GLib, Gtk
 from .. import satedit
 from .. import scanlists as sl
 from ..channels import parse_dvbv5
-from ..scan import (find_adapters, is_virtual_adapter, scan_command, signal_meter,
+from ..scan import (count_kinds, find_adapters, is_virtual_adapter, scan_command, signal_meter,
                     status_bits, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from .common import dropdown, labeled, scrolled
@@ -49,6 +49,12 @@ def _search_dropdown(strings):
     d.set_expression(Gtk.PropertyExpression.new(Gtk.StringObject, None, "string"))
     d.set_hexpand(True)
     return d
+
+
+def found_text(chans):
+    """The line of the channel search that tells how many TV and radio channels it found."""
+    tv, radio = count_kinds(chans)
+    return _("Found: {tv} TV and {radio} radio channels").format(tv=tv, radio=radio)
 
 
 def _net_kind(profile):
@@ -122,6 +128,7 @@ class ScanEngine:
         if win.capture and win.capture.adapter == a:
             win.stop_playback()
         self._status_seen = self._status_any = 0     # dvbv5-scan's frontend status lines
+        self._show_found([])
         if self.satip is not None:
             self._start_satip(jobs)
             return
@@ -474,6 +481,7 @@ class ScanEngine:
                 text = ""
             found = parse_dvbv5(text, root=job["root"]) if text else []
             self.found += found
+            self._show_found(self.found)
             self._debug_end(proc, len(found))
         self._run_next()
 
@@ -527,6 +535,14 @@ class ScanEngine:
         stats = getattr(self, "_meter_last", None) or {}
         debuglog.write("Scan", f"dvbv5-scan ended ({code}), {found} channels; signal meter "
                        f"last read: {stats or 'nothing'}")
+
+    def _show_found(self, chans):
+        """The TV and radio channels found so far, under the progress bar of the window
+        that has a label for them."""
+        label = getattr(self, "found_label", None)
+        if label is not None:
+            label.set_text(found_text(chans))
+            label.set_visible(True)
 
     def _all_done(self):
         self._meter_stop()
@@ -631,6 +647,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self.progress = Gtk.ProgressBar(hexpand=True, valign=Gtk.Align.CENTER, show_text=True)
         for w in (self.start_btn, self.stop_btn, self.progress):
             bar.append(w)
+        self.found_label = Gtk.Label(xalign=0, visible=False, margin_start=12, margin_end=12)
 
         self._build_meter()
         self.connect("close-request", lambda *_a: self._meter_stop() or False)
@@ -639,6 +656,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.append(g)
         box.append(bar)
+        box.append(self.found_label)
         box.append(self.meter)
         sw = scrolled(self.log)
         sw.set_margin_start(12); sw.set_margin_end(12); sw.set_margin_bottom(12)
@@ -978,6 +996,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self._begin(jobs, a, f)
 
     def _search_done(self, chans):
+        self._show_found(chans)
         if not chans:
             self.log_line(_("\nNo channels found.\n"))
             if getattr(self, "_status_seen", 0) and not self._status_any:
@@ -998,4 +1017,5 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self.app.db.save()
         self.app.window.reload_channels()
         self.progress.set_fraction(1)
+        self.log_line("\n" + found_text(chans))
         self.log_line(_("\nDone: {added} new, {updated} updated channels.\n").format(added=added, updated=updated))

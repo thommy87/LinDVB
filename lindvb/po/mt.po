@@ -6263,3 +6263,7 @@ msgstr "Deskrizzjoni"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Sinjal tas-sejħa"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Instabu: {tv} stazzjon tat-televiżjoni u {radio} stazzjon tar-radju"

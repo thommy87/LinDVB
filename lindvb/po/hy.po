@@ -6622,3 +6622,7 @@ msgstr "Նկարագրություն"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Կանչանշան"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Գտնվել է՝ {tv} հեռուստա- և {radio} ռադիոալիք"

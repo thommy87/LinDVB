@@ -6263,3 +6263,7 @@ msgstr "Leírás"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Hívójel"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Találat: {tv} TV- és {radio} rádióadó"

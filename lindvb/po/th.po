@@ -6627,3 +6627,7 @@ msgstr "คำอธิบาย"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "สัญญาณเรียกขาน"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "พบ: ช่องทีวี {tv} ช่อง และช่องวิทยุ {radio} ช่อง"

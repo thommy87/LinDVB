@@ -6654,3 +6654,7 @@ msgstr "描述"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "呼号"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "已找到：{tv} 个电视频道和 {radio} 个广播频道"

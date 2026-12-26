@@ -6627,3 +6627,7 @@ msgstr "Përshkrimi"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Shenja e thirrjes"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "U gjetën: {tv} kanale televizive dhe {radio} radio"

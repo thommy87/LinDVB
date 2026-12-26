@@ -6263,3 +6263,7 @@ msgstr "Aprašas"
 #: lindvb/analysis.py
 msgid "Call letters"
 msgstr "Šaukinys"
+
+#: lindvb/ui/scan.py
+msgid "Found: {tv} TV and {radio} radio channels"
+msgstr "Rasta: {tv} TV ir {radio} radijo kanalų"
