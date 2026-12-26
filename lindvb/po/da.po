@@ -6343,3 +6343,69 @@ msgstr "Nogle kanaler (Storbritannien, Irland, Norden, Australien, New Zealand) 
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automatisk gemmer cirka en time ved hver modtagelsesform: internet og DVB-T 4 GB, DVB-S og DVB-C 6 GB, en hel transponder 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Rapportér et problem…"
+
+msgid "Report a Problem"
+msgstr "Rapportér et problem"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Beskriv, hvad der gik galt. Intet sendes, før du vælger »Send rapport«, og så kun det, vinduet viser."
+
+msgid "What happened"
+msgstr "Hvad der skete"
+
+msgid "What you expected (optional)"
+msgstr "Hvad du forventede (valgfrit)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub-brugernavn (valgfrit)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Kun for at nævne dig, hvis rapporten offentliggøres på GitHub."
+
+msgid "Include diagnostics"
+msgstr "Medtag diagnosedata"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Fejlsøgningstilstand er slået fra, så kun de seneste meddelelser fra denne kørsel medtages. For en fyldigere rapport slår du den til, gentager det, der gik galt, og rapporterer det derefter."
+
+msgid "Turn On Debug Mode"
+msgstr "Slå fejlsøgningstilstand til"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "»Send rapport« sender oplysningerne som vist; du kan ændre eller slette alt i dem. »Åbn på GitHub« gemmer dem i en fil, du vedhæfter der; de kommer aldrig med i linket."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Rapporten sendes fortroligt til LinDVB-teamet via e-mail. Er det et reelt problem, kan vi offentliggøre den på GitHub med din beskrivelse og diagnosedata for at følge op, så udelad fortrolige oplysninger."
+
+msgid "Open on GitHub"
+msgstr "Åbn på GitHub"
+
+msgid "Send Report"
+msgstr "Send rapport"
+
+msgid "Your e-mail program has the report"
+msgstr "Dit e-mailprogram har rapporten"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Send den forberedte besked til {address} for at afslutte. LinDVB sender intet selv."
+
+msgid "No e-mail program could be opened"
+msgstr "Intet e-mailprogram kunne åbnes"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Rapporten er kopieret. Indsæt den i en besked til {address} med emnet »{subject}«."
+
+msgid "Save the report to attach"
+msgstr "Gem rapporten til vedhæftning"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue-formularen åbnes i din browser"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Vedhæft {name} til issuet (træk den ind i feltet Diagnostics), og indsend det derefter."
+
+msgid "Check the issue and submit it."
+msgstr "Kontrollér issuet, og indsend det."

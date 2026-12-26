@@ -21,6 +21,7 @@ import re
 import sys
 import threading
 import time
+from collections import deque
 from pathlib import Path
 
 from .config import APP_NAME, CACHE_DIR
@@ -35,6 +36,11 @@ _path = None
 _hooks_installed = False
 _gst_hooked = False
 _orig = {}
+# the last lines of this run, also when debug mode is off (for a problem
+# report, lindvb.problemreport): (time, category, thread, message), scrubbed
+# only when read
+RECENT_LINES = 300
+_recent = deque(maxlen=RECENT_LINES)
 
 
 def path():
@@ -130,12 +136,16 @@ def _stamp(t):
 
 
 def write(category, *parts):
-    """Add a line to the log (nothing when debug mode is off)."""
-    if not _on:
-        return
+    """Add a line to the log (when debug mode is off, only to the last lines
+    of this run that :func:`recent` returns)."""
     try:
         msg = " ".join(str(p) for p in parts)
     except Exception:  # noqa: BLE001 - logging must never break LinDVB
+        return
+    thread = threading.current_thread()
+    _recent.append((time.time(), category,
+                    "" if thread is threading.main_thread() else thread.name, msg))
+    if not _on:
         return
     with _lock:
         _flush_repeats()
@@ -206,6 +216,38 @@ def _gst_line(key, text):
 
 def log(*parts):
     write("LinDVB", *parts)
+
+
+def recent(limit=RECENT_LINES):
+    """The last *limit* lines of this run, as the log writes them (scrubbed),
+    also those written while debug mode was off."""
+    lines = list(_recent)[-limit:] if limit else []
+    return [f"{_stamp(t)} {cat}{f' [{th}]' if th else ''}: {scrub(msg)}"
+            for t, cat, th, msg in lines]
+
+
+def tail(max_chars):
+    """The end of the log files: whole lines, at most *max_chars* characters
+    ("" without a log)."""
+    with _lock:
+        _flush_repeats()
+        if _file is not None:
+            try:
+                _file.flush()
+            except (OSError, ValueError):
+                pass
+        text = ""
+        for f in reversed(files()):
+            try:
+                text = f.read_text(encoding="utf-8", errors="replace") + text
+            except OSError:
+                continue
+            if len(text) >= max_chars:
+                break
+    if len(text) > max_chars:
+        text = text[-max_chars:]
+        text = text[text.find("\n") + 1:]
+    return text
 
 
 def _fd_kind(target):
@@ -454,7 +496,15 @@ def configure(settings=None, log_path=None):
 
 def _header(what, settings=None):
     from . import __version__
-    lines = [f"===== {APP_NAME} {__version__}: {what} ====="]
+    lines = [f"===== {APP_NAME} {__version__}: {what} ====="] + system_lines(settings)
+    for line in lines:
+        write("LinDVB", line)
+
+
+def system_lines(settings=None):
+    """Versions, package, desktop, DVB adapters (and the settings without
+    secrets when *settings* is given): the head of the log and of a problem report."""
+    lines = []
     lines.append(f"Python {platform.python_version()} on {platform.platform(terse=True)}"
                  f" ({platform.machine()})")
     pkg = ("AppImage" if os.environ.get("APPIMAGE") else
@@ -490,8 +540,7 @@ def _header(what, settings=None):
     lines.append("Open files limit: " + fdlimit.describe())
     if settings is not None:
         lines.append("Settings: " + settings_summary(settings))
-    for line in lines:
-        write("LinDVB", line)
+    return [scrub(line) for line in lines]
 
 
 # -- what is captured without log calls ----------------------------------------

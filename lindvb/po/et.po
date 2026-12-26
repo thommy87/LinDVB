@@ -6343,3 +6343,69 @@ msgstr "Mõned kanalid (Ühendkuningriik, Iirimaa, Põhjamaad, Austraalia, Uus-M
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automaatne hoiab iga vastuvõtuviisi puhul umbes tunni: internet ja DVB-T 4 GB, DVB-S ja DVB-C 6 GB, terve transponder 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Teata probleemist…"
+
+msgid "Report a Problem"
+msgstr "Teata probleemist"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Kirjelda, mis läks valesti. Midagi ei saadeta enne, kui valid „Saada aruanne“, ja siis ainult see, mida see aken näitab."
+
+msgid "What happened"
+msgstr "Mis juhtus"
+
+msgid "What you expected (optional)"
+msgstr "Mida ootasid (valikuline)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHubi kasutajanimi (valikuline)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Ainult sinu mainimiseks, kui aruanne GitHubis avaldatakse."
+
+msgid "Include diagnostics"
+msgstr "Lisa diagnostika"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Silumisrežiim on väljas, seega on kaasas ainult selle käivituse viimased teated. Põhjalikuma aruande jaoks lülita see sisse, korda tõrget ja teata siis."
+
+msgid "Turn On Debug Mode"
+msgstr "Lülita silumisrežiim sisse"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„Saada aruanne“ saadab andmed nii, nagu need on näidatud; võid neis kõike muuta või kustutada. „Ava GitHubis“ salvestab need faili, mille sinna lisad; neid ei panda kunagi linki."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Aruanne läheb e-postiga konfidentsiaalselt LinDVB meeskonnale. Kui tegu on päris probleemiga, võime selle jälgimiseks avaldada GitHubis koos sinu kirjelduse ja diagnostikaga, seega jäta konfidentsiaalne info välja."
+
+msgid "Open on GitHub"
+msgstr "Ava GitHubis"
+
+msgid "Send Report"
+msgstr "Saada aruanne"
+
+msgid "Your e-mail program has the report"
+msgstr "Sinu e-posti programmis on aruanne"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Lõpetamiseks saada ettevalmistatud kiri aadressile {address}. LinDVB ise midagi ei saada."
+
+msgid "No e-mail program could be opened"
+msgstr "E-posti programmi ei õnnestunud avada"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Aruanne on kopeeritud. Kleebi see kirja aadressile {address} teemaga „{subject}“."
+
+msgid "Save the report to attach"
+msgstr "Salvesta lisatav aruanne"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue vorm avaneb brauseris"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Lisa {name} issue juurde (lohista see välja Diagnostics), seejärel saada see."
+
+msgid "Check the issue and submit it."
+msgstr "Kontrolli issue üle ja saada see."

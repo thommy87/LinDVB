@@ -6494,3 +6494,69 @@ msgstr "कुछ चैनल (यूके, आयरलैंड, नॉर�
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "स्वचालित हर प्रकार के रिसेप्शन पर लगभग एक घंटा रखता है: इंटरनेट और DVB-T 4 GB, DVB-S और DVB-C 6 GB, पूरा ट्रांसपोंडर 16 GB।"
+
+msgid "Report a Problem…"
+msgstr "समस्या की रिपोर्ट करें…"
+
+msgid "Report a Problem"
+msgstr "समस्या की रिपोर्ट करें"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "बताइए कि क्या गड़बड़ हुई। जब तक आप “रिपोर्ट भेजें” नहीं चुनते, कुछ नहीं भेजा जाता, और तब भी केवल वही जो यह विंडो दिखाती है।"
+
+msgid "What happened"
+msgstr "क्या हुआ"
+
+msgid "What you expected (optional)"
+msgstr "आपको क्या अपेक्षा थी (वैकल्पिक)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub उपयोगकर्ता नाम (वैकल्पिक)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "केवल आपका उल्लेख करने के लिए, यदि रिपोर्ट GitHub पर प्रकाशित की जाए।"
+
+msgid "Include diagnostics"
+msgstr "निदान जानकारी शामिल करें"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "डीबग मोड बंद है, इसलिए केवल इस रन के अंतिम संदेश शामिल हैं। अधिक पूर्ण रिपोर्ट के लिए इसे चालू करें, गड़बड़ी दोहराएँ और फिर रिपोर्ट करें।"
+
+msgid "Turn On Debug Mode"
+msgstr "डीबग मोड चालू करें"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“रिपोर्ट भेजें” जानकारी को वैसे ही भेजता है जैसी दिखाई गई है; आप उसमें कुछ भी बदल या हटा सकते हैं। “GitHub पर खोलें” उसे एक फ़ाइल में सहेजता है जिसे आप वहाँ संलग्न करें; वह कभी लिंक में नहीं डाली जाती।"
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "रिपोर्ट ईमेल से गोपनीय रूप से LinDVB टीम को जाती है। यदि यह वास्तविक समस्या है, तो हम इसे ट्रैक करने के लिए आपके विवरण और निदान जानकारी के साथ GitHub पर प्रकाशित कर सकते हैं, इसलिए कोई भी गोपनीय जानकारी न डालें।"
+
+msgid "Open on GitHub"
+msgstr "GitHub पर खोलें"
+
+msgid "Send Report"
+msgstr "रिपोर्ट भेजें"
+
+msgid "Your e-mail program has the report"
+msgstr "रिपोर्ट आपके ईमेल प्रोग्राम में है"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "पूरा करने के लिए तैयार संदेश {address} पर भेजें। LinDVB स्वयं कुछ नहीं भेजता।"
+
+msgid "No e-mail program could be opened"
+msgstr "कोई ईमेल प्रोग्राम नहीं खुल सका"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "रिपोर्ट कॉपी हो गई। इसे {address} को “{subject}” विषय वाले संदेश में चिपकाएँ।"
+
+msgid "Save the report to attach"
+msgstr "संलग्न करने के लिए रिपोर्ट सहेजें"
+
+msgid "The issue form opens in your browser"
+msgstr "issue फ़ॉर्म ब्राउज़र में खुलता है"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "{name} को issue से संलग्न करें (इसे Diagnostics बॉक्स में खींचें), फिर सबमिट करें।"
+
+msgid "Check the issue and submit it."
+msgstr "issue जाँचें और सबमिट करें।"

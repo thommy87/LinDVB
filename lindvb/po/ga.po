@@ -6343,3 +6343,69 @@ msgstr "Ní sheolann roinnt craoltóirí (an Ríocht Aontaithe, Éire, na tíort
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Coinníonn Uathoibríoch thart ar uair an chloig do gach cineál glactha: idirlíon agus DVB-T 4 GB, DVB-S agus DVB-C 6 GB, trasfhreagróir iomlán 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Tuairiscigh fadhb…"
+
+msgid "Report a Problem"
+msgstr "Tuairiscigh fadhb"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Déan cur síos ar an rud a chuaigh mícheart. Ní sheoltar aon rud go roghnaíonn tú “Seol an tuairisc”, agus ansin ach an méid a thaispeánann an fhuinneog seo."
+
+msgid "What happened"
+msgstr "Cad a tharla"
+
+msgid "What you expected (optional)"
+msgstr "Cad a bhí súil agat leis (roghnach)"
+
+msgid "GitHub user name (optional)"
+msgstr "Ainm úsáideora GitHub (roghnach)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Le tú a lua amháin má fhoilsítear an tuairisc ar GitHub."
+
+msgid "Include diagnostics"
+msgstr "Cuir diagnóisic san áireamh"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Tá an mód dífhabhtaithe múchta, mar sin níl ach na teachtaireachtaí deireanacha den rith seo san áireamh. Le haghaidh tuairisce níos iomláine, cas air é, déan an rud a chuaigh mícheart arís agus tuairiscigh ansin é."
+
+msgid "Turn On Debug Mode"
+msgstr "Cas air an mód dífhabhtaithe"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "Seolann “Seol an tuairisc” na sonraí mar a thaispeántar iad; is féidir leat aon rud iontu a athrú nó a scriosadh. Sábhálann “Oscail ar GitHub” iad i gcomhad le ceangal ansin; ní chuirtear sa nasc iad riamh."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Téann an tuairisc go príobháideach chuig foireann LinDVB trí ríomhphost. Más fadhb cheart í, d’fhéadfaimis í a fhoilsiú ar GitHub mar aon le do chur síos agus an diagnóisic chun í a leanúint, mar sin fág aon rud rúnda amach."
+
+msgid "Open on GitHub"
+msgstr "Oscail ar GitHub"
+
+msgid "Send Report"
+msgstr "Seol an tuairisc"
+
+msgid "Your e-mail program has the report"
+msgstr "Tá an tuairisc i do ríomhchlár ríomhphoist"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Seol an teachtaireacht ullmhaithe chuig {address} le críochnú. Ní sheolann LinDVB aon rud leis féin."
+
+msgid "No e-mail program could be opened"
+msgstr "Níorbh fhéidir aon ríomhchlár ríomhphoist a oscailt"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Cóipeáladh an tuairisc. Greamaigh i dteachtaireacht chuig {address} í leis an ábhar “{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Sábháil an tuairisc le ceangal"
+
+msgid "The issue form opens in your browser"
+msgstr "Osclaítear foirm an issue sa bhrabhsálaí"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Ceangail {name} leis an issue (tarraing isteach sa bhosca Diagnostics é), ansin seol é."
+
+msgid "Check the issue and submit it."
+msgstr "Seiceáil an issue agus seol é."

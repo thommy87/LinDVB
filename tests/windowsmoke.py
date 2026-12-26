@@ -35,6 +35,7 @@ WINDOWS = {
     "export": _window("lindvb.ui.export", "ExportWindow"),
     "favourites": _window("lindvb.ui.favourites", "FavouritesWindow"),
     "xmltvmatch": _window("lindvb.ui.xmltvmatch", "XMLTVMatchWindow"),
+    "problemreport": _window("lindvb.ui.problemreport", "ProblemReportWindow"),
 }
 
 

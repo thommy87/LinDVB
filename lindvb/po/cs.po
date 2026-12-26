@@ -6343,3 +6343,69 @@ msgstr "Některé stanice (Spojené království, Irsko, severské země, Austr�
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automaticky uchová asi hodinu u každého druhu příjmu: internet a DVB-T 4 GB, DVB-S a DVB-C 6 GB, celý transpondér 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Nahlásit problém…"
+
+msgid "Report a Problem"
+msgstr "Nahlásit problém"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Popište, co se pokazilo. Nic se neodešle, dokud nezvolíte „Odeslat hlášení“, a pak jen to, co ukazuje toto okno."
+
+msgid "What happened"
+msgstr "Co se stalo"
+
+msgid "What you expected (optional)"
+msgstr "Co jste očekávali (volitelné)"
+
+msgid "GitHub user name (optional)"
+msgstr "Uživatelské jméno na GitHubu (volitelné)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Jen abychom vás mohli zmínit, pokud hlášení zveřejníme na GitHubu."
+
+msgid "Include diagnostics"
+msgstr "Přiložit diagnostiku"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Režim ladění je vypnutý, takže jsou přiloženy jen poslední zprávy z tohoto běhu. Pro úplnější hlášení ho zapněte, zopakujte, co se pokazilo, a pak to nahlaste."
+
+msgid "Turn On Debug Mode"
+msgstr "Zapnout režim ladění"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„Odeslat hlášení“ odešle údaje tak, jak jsou zobrazeny; cokoli v nich můžete upravit nebo smazat. „Otevřít na GitHubu“ je uloží do souboru, který tam přiložíte; nikdy se nevkládají do odkazu."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Hlášení odchází důvěrně e-mailem týmu LinDVB. Pokud jde o skutečný problém, můžeme ho zveřejnit na GitHubu s vaším popisem a diagnostikou, abychom ho mohli sledovat, proto vynechte vše důvěrné."
+
+msgid "Open on GitHub"
+msgstr "Otevřít na GitHubu"
+
+msgid "Send Report"
+msgstr "Odeslat hlášení"
+
+msgid "Your e-mail program has the report"
+msgstr "Váš e-mailový program má hlášení"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Pro dokončení odešlete připravenou zprávu na {address}. LinDVB sám nic neodesílá."
+
+msgid "No e-mail program could be opened"
+msgstr "Nepodařilo se otevřít žádný e-mailový program"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Hlášení je zkopírováno. Vložte ho do zprávy na {address} s předmětem „{subject}“."
+
+msgid "Save the report to attach"
+msgstr "Uložit hlášení k přiložení"
+
+msgid "The issue form opens in your browser"
+msgstr "Formulář issue se otevře v prohlížeči"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Přiložte {name} k issue (přetáhněte do pole Diagnostics) a pak ho odešlete."
+
+msgid "Check the issue and submit it."
+msgstr "Zkontrolujte issue a odešlete ho."

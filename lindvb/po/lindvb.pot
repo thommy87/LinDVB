@@ -8011,3 +8011,91 @@ msgstr ""
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Report a Problem…"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Report a Problem"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "What happened"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "What you expected (optional)"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "GitHub user name (optional)"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Only to mention you if the report is published on GitHub."
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Include diagnostics"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Turn On Debug Mode"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Open on GitHub"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Send Report"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Your e-mail program has the report"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "No e-mail program could be opened"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Save the report to attach"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "The issue form opens in your browser"
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr ""
+
+#: lindvb/ui/problemreport.py
+msgid "Check the issue and submit it."
+msgstr ""

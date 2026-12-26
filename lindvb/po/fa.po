@@ -6386,3 +6386,69 @@ msgstr "برخی شبکه‌ها (بریتانیا، ایرلند، کشورها
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "حالت خودکار برای هر نوع دریافت حدود یک ساعت نگه می‌دارد: اینترنت و DVB-T ‏4 GB، DVB-S و DVB-C ‏6 GB، یک ترانسپوندر کامل 16 GB."
+
+msgid "Report a Problem…"
+msgstr "گزارش مشکل…"
+
+msgid "Report a Problem"
+msgstr "گزارش مشکل"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "توضیح دهید چه چیزی اشتباه پیش رفت. تا وقتی «ارسال گزارش» را انتخاب نکنید چیزی فرستاده نمی‌شود، و آن هم فقط آنچه این پنجره نشان می‌دهد."
+
+msgid "What happened"
+msgstr "چه اتفاقی افتاد"
+
+msgid "What you expected (optional)"
+msgstr "چه انتظاری داشتید (اختیاری)"
+
+msgid "GitHub user name (optional)"
+msgstr "نام کاربری GitHub (اختیاری)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "فقط برای نام بردن از شما اگر گزارش در GitHub منتشر شود."
+
+msgid "Include diagnostics"
+msgstr "افزودن اطلاعات عیب‌یابی"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "حالت اشکال‌زدایی خاموش است، پس فقط آخرین پیام‌های این اجرا افزوده می‌شوند. برای گزارشی کامل‌تر آن را روشن کنید، مشکل را تکرار کنید و سپس گزارش دهید."
+
+msgid "Turn On Debug Mode"
+msgstr "روشن کردن حالت اشکال‌زدایی"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "«ارسال گزارش» اطلاعات را همان‌طور که نمایش داده شده می‌فرستد؛ می‌توانید هر چیزی را در آن تغییر دهید یا حذف کنید. «باز کردن در GitHub» آن‌ها را در فایلی ذخیره می‌کند تا آنجا پیوست کنید؛ هرگز در پیوند قرار نمی‌گیرند."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "گزارش به‌صورت محرمانه با ایمیل به تیم LinDVB می‌رسد. اگر مشکل واقعی باشد، ممکن است آن را همراه با توضیح شما و اطلاعات عیب‌یابی در GitHub منتشر کنیم تا پیگیری شود، پس هر چیز محرمانه‌ای را حذف کنید."
+
+msgid "Open on GitHub"
+msgstr "باز کردن در GitHub"
+
+msgid "Send Report"
+msgstr "ارسال گزارش"
+
+msgid "Your e-mail program has the report"
+msgstr "گزارش در برنامهٔ ایمیل شماست"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "برای پایان، پیام آماده را به {address} بفرستید. LinDVB خودش چیزی نمی‌فرستد."
+
+msgid "No e-mail program could be opened"
+msgstr "هیچ برنامهٔ ایمیلی باز نشد"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "گزارش کپی شد. آن را در پیامی به {address} با موضوع «{subject}» بچسبانید."
+
+msgid "Save the report to attach"
+msgstr "ذخیرهٔ گزارش برای پیوست"
+
+msgid "The issue form opens in your browser"
+msgstr "فرم issue در مرورگر باز می‌شود"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "{name} را به issue پیوست کنید (آن را به کادر Diagnostics بکشید) و سپس ارسال کنید."
+
+msgid "Check the issue and submit it."
+msgstr "issue را بررسی و ارسال کنید."

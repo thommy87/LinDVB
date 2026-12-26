@@ -6343,3 +6343,69 @@ msgstr "Деякі канали (Велика Британія, Ірландія
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Автоматично зберігає близько години для кожного способу приймання: інтернет і DVB-T 4 ГБ, DVB-S і DVB-C 6 ГБ, увесь транспондер 16 ГБ."
+
+msgid "Report a Problem…"
+msgstr "Повідомити про проблему…"
+
+msgid "Report a Problem"
+msgstr "Повідомити про проблему"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Опишіть, що пішло не так. Нічого не надсилається, доки ви не виберете «Надіслати звіт», і тоді лише те, що показує це вікно."
+
+msgid "What happened"
+msgstr "Що сталося"
+
+msgid "What you expected (optional)"
+msgstr "Чого ви очікували (необов’язково)"
+
+msgid "GitHub user name (optional)"
+msgstr "Ім’я користувача GitHub (необов’язково)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Лише щоб згадати вас, якщо звіт буде опубліковано на GitHub."
+
+msgid "Include diagnostics"
+msgstr "Додати діагностику"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Режим налагодження вимкнено, тому додано лише останні повідомлення цього запуску. Для повнішого звіту увімкніть його, повторіть те, що пішло не так, і тоді повідомте."
+
+msgid "Turn On Debug Mode"
+msgstr "Увімкнути режим налагодження"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "«Надіслати звіт» надсилає дані в показаному вигляді; у них можна будь-що змінити чи видалити. «Відкрити на GitHub» зберігає їх у файл, який треба додати там; у посилання вони ніколи не потрапляють."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Звіт конфіденційно надходить команді LinDVB електронною поштою. Якщо це справжня проблема, ми можемо опублікувати його на GitHub разом із вашим описом і діагностикою, щоб відстежувати її, тож не вказуйте нічого конфіденційного."
+
+msgid "Open on GitHub"
+msgstr "Відкрити на GitHub"
+
+msgid "Send Report"
+msgstr "Надіслати звіт"
+
+msgid "Your e-mail program has the report"
+msgstr "Звіт у вашій поштовій програмі"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Надішліть підготовлений лист на {address}, щоб завершити. LinDVB сам нічого не надсилає."
+
+msgid "No e-mail program could be opened"
+msgstr "Не вдалося відкрити поштову програму"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Звіт скопійовано. Вставте його в лист на {address} з темою «{subject}»."
+
+msgid "Save the report to attach"
+msgstr "Зберегти звіт для додавання"
+
+msgid "The issue form opens in your browser"
+msgstr "Форма issue відкривається в браузері"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Додайте {name} до issue (перетягніть у поле Diagnostics), потім надішліть його."
+
+msgid "Check the issue and submit it."
+msgstr "Перевірте issue і надішліть його."

@@ -6707,3 +6707,69 @@ msgstr "Disa kanale (Mbretëria e Bashkuar, Irlanda, vendet nordike, Australia, 
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automatik ruan rreth një orë për çdo lloj marrjeje: interneti dhe DVB-T 4 GB, DVB-S dhe DVB-C 6 GB, një transponder i tërë 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Raporto një problem…"
+
+msgid "Report a Problem"
+msgstr "Raporto një problem"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Përshkruani çfarë shkoi keq. Asgjë nuk dërgohet derisa të zgjidhni “Dërgo raportin”, dhe atëherë vetëm ajo që tregon kjo dritare."
+
+msgid "What happened"
+msgstr "Çfarë ndodhi"
+
+msgid "What you expected (optional)"
+msgstr "Çfarë prisnit (opsionale)"
+
+msgid "GitHub user name (optional)"
+msgstr "Emri i përdoruesit në GitHub (opsionale)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Vetëm për t’ju përmendur nëse raporti publikohet në GitHub."
+
+msgid "Include diagnostics"
+msgstr "Përfshi diagnostikimin"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Mënyra e korrigjimit është e fikur, ndaj përfshihen vetëm mesazhet e fundit të këtij ekzekutimi. Për një raport më të plotë, ndizeni, përsëritni atë që shkoi keq dhe pastaj raportojeni."
+
+msgid "Turn On Debug Mode"
+msgstr "Ndiz mënyrën e korrigjimit"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "“Dërgo raportin” i dërgon të dhënat siç shfaqen; mund të ndryshoni ose fshini çdo gjë në to. “Hape në GitHub” i ruan në një skedar për ta bashkëngjitur atje; nuk vendosen kurrë në lidhje."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Raporti shkon në mënyrë private te ekipi i LinDVB me email. Nëse është problem i vërtetë, mund ta publikojmë në GitHub bashkë me përshkrimin tuaj dhe diagnostikimin për ta ndjekur, ndaj lini jashtë çdo gjë konfidenciale."
+
+msgid "Open on GitHub"
+msgstr "Hape në GitHub"
+
+msgid "Send Report"
+msgstr "Dërgo raportin"
+
+msgid "Your e-mail program has the report"
+msgstr "Programi juaj i email-it e ka raportin"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Dërgojeni mesazhin e përgatitur te {address} për të përfunduar. LinDVB nuk dërgon asgjë vetë."
+
+msgid "No e-mail program could be opened"
+msgstr "Nuk u hap dot asnjë program email-i"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Raporti u kopjua. Ngjiteni në një mesazh për {address} me subjektin “{subject}”."
+
+msgid "Save the report to attach"
+msgstr "Ruaj raportin për bashkëngjitje"
+
+msgid "The issue form opens in your browser"
+msgstr "Formulari i issue hapet në shfletues"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Bashkëngjitni {name} te issue (tërhiqeni në fushën Diagnostics), pastaj dërgojeni."
+
+msgid "Check the issue and submit it."
+msgstr "Kontrolloni issue dhe dërgojeni."

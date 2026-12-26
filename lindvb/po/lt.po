@@ -6343,3 +6343,69 @@ msgstr "Kai kurie kanalai (Jungtinė Karalystė, Airija, Šiaurės šalys, Austr
 #: lindvb/ui/dialogs.py
 msgid "Automatic keeps about an hour on every reception: internet and DVB-T 4 GB, DVB-S and DVB-C 6 GB, a whole transponder 16 GB."
 msgstr "Automatinis kiekvienam priėmimo būdui laiko maždaug valandą: internetas ir DVB-T 4 GB, DVB-S ir DVB-C 6 GB, visas transponderis 16 GB."
+
+msgid "Report a Problem…"
+msgstr "Pranešti apie problemą…"
+
+msgid "Report a Problem"
+msgstr "Pranešti apie problemą"
+
+msgid "Describe what went wrong. Nothing is sent until you choose “Send Report”, and then only what this window shows."
+msgstr "Aprašykite, kas nepavyko. Niekas nesiunčiama, kol nepasirinksite „Siųsti ataskaitą“, ir tada tik tai, ką rodo šis langas."
+
+msgid "What happened"
+msgstr "Kas nutiko"
+
+msgid "What you expected (optional)"
+msgstr "Ko tikėjotės (nebūtina)"
+
+msgid "GitHub user name (optional)"
+msgstr "GitHub naudotojo vardas (nebūtina)"
+
+msgid "Only to mention you if the report is published on GitHub."
+msgstr "Tik tam, kad galėtume jus paminėti, jei ataskaita bus paskelbta GitHub."
+
+msgid "Include diagnostics"
+msgstr "Pridėti diagnostiką"
+
+msgid "Debug mode is off, so only the last messages of this run are included. For a fuller report, turn it on, repeat what went wrong and report it then."
+msgstr "Derinimo režimas išjungtas, todėl pridedami tik paskutiniai šio paleidimo pranešimai. Išsamesnei ataskaitai jį įjunkite, pakartokite tai, kas nepavyko, ir tada praneškite."
+
+msgid "Turn On Debug Mode"
+msgstr "Įjungti derinimo režimą"
+
+msgid "“Send Report” sends the details as shown; you can edit or delete anything in them. “Open on GitHub” saves them in a file to attach there; they are never put into the link."
+msgstr "„Siųsti ataskaitą“ siunčia duomenis taip, kaip parodyta; juose galite ką nors pakeisti ar ištrinti. „Atverti GitHub“ įrašo juos į failą, kurį ten pridedate; į nuorodą jie niekada nededami."
+
+msgid "The report goes privately to the LinDVB team by e-mail. If it is a real problem, we may publish it on GitHub together with your description and the diagnostics to keep track of it, so leave out anything confidential."
+msgstr "Ataskaita konfidencialiai siunčiama LinDVB komandai el. paštu. Jei tai tikra problema, galime ją paskelbti GitHub kartu su jūsų aprašymu ir diagnostika, kad galėtume sekti, todėl praleiskite viską, kas konfidencialu."
+
+msgid "Open on GitHub"
+msgstr "Atverti GitHub"
+
+msgid "Send Report"
+msgstr "Siųsti ataskaitą"
+
+msgid "Your e-mail program has the report"
+msgstr "Jūsų el. pašto programoje yra ataskaita"
+
+msgid "Send the prepared message to {address} to finish. LinDVB sends nothing by itself."
+msgstr "Norėdami užbaigti, išsiųskite paruoštą laišką adresu {address}. LinDVB pats nieko nesiunčia."
+
+msgid "No e-mail program could be opened"
+msgstr "Nepavyko atverti el. pašto programos"
+
+msgid "The report is copied. Paste it into a message to {address} with the subject “{subject}”."
+msgstr "Ataskaita nukopijuota. Įklijuokite ją į laišką adresu {address} su tema „{subject}“."
+
+msgid "Save the report to attach"
+msgstr "Įrašyti ataskaitą pridėjimui"
+
+msgid "The issue form opens in your browser"
+msgstr "Issue forma atsidaro naršyklėje"
+
+msgid "Attach {name} to the issue (drag it into the Diagnostics box), then submit it."
+msgstr "Pridėkite {name} prie issue (nutempkite į lauką Diagnostics), tada pateikite."
+
+msgid "Check the issue and submit it."
+msgstr "Patikrinkite issue ir pateikite."
