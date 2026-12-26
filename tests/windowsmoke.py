@@ -41,7 +41,7 @@ WINDOWS = {
 
 def headless_app():
     """What the windows reach through app (lindvb.app.App,
-    do_handle_local_options and do_startup)."""
+    _load and do_startup)."""
     from lindvb.channels import ChannelDB
     from lindvb.config import Settings
     from lindvb.epg import EPGStore
