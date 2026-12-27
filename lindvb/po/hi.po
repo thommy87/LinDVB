@@ -7089,3 +7089,12 @@ msgstr "{n} घंटे"
 #, python-brace-format
 msgid "{n} min."
 msgstr "{n} मिनट"
+
+msgid "New in the last search"
+msgstr "पिछली खोज में नए"
+
+msgid "Updated in the last search"
+msgstr "पिछली खोज में अपडेट किए गए"
+
+msgid "Show in the channel editor"
+msgstr "चैनल संपादक में दिखाएँ"

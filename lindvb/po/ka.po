@@ -7681,3 +7681,12 @@ msgstr "{n} წთ"
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · მინ. {min} %"
+
+msgid "New in the last search"
+msgstr "ახალი ბოლო ძიებისას"
+
+msgid "Updated in the last search"
+msgstr "განახლებული ბოლო ძიებისას"
+
+msgid "Show in the channel editor"
+msgstr "არხების რედაქტორში ჩვენება"

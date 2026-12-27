@@ -7664,3 +7664,12 @@ msgstr "{n} sintonizadores encontrados neste computador."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · mín. {min} %"
+
+msgid "New in the last search"
+msgstr "Novos na última pesquisa"
+
+msgid "Updated in the last search"
+msgstr "Atualizados na última pesquisa"
+
+msgid "Show in the channel editor"
+msgstr "Mostrar no editor de canais"

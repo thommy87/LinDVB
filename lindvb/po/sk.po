@@ -7735,3 +7735,12 @@ msgstr "V tomto počítači sa našli tunery: {n}."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min. {min} %"
+
+msgid "New in the last search"
+msgstr "Nové pri poslednom vyhľadávaní"
+
+msgid "Updated in the last search"
+msgstr "Aktualizované pri poslednom vyhľadávaní"
+
+msgid "Show in the channel editor"
+msgstr "Zobraziť v editore kanálov"

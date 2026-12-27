@@ -7641,3 +7641,12 @@ msgstr "{n} นาที"
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · ต่ำสุด {min} %"
+
+msgid "New in the last search"
+msgstr "ใหม่ในการค้นหาล่าสุด"
+
+msgid "Updated in the last search"
+msgstr "อัปเดตในการค้นหาล่าสุด"
+
+msgid "Show in the channel editor"
+msgstr "แสดงในตัวแก้ไขช่อง"

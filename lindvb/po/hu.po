@@ -7735,3 +7735,12 @@ msgstr "{n} tuner található ebben a számítógépben."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min. {min} %"
+
+msgid "New in the last search"
+msgstr "Új a legutóbbi keresésben"
+
+msgid "Updated in the last search"
+msgstr "Frissítve a legutóbbi keresésben"
+
+msgid "Show in the channel editor"
+msgstr "Megjelenítés a csatornaszerkesztőben"

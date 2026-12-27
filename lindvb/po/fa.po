@@ -7679,3 +7679,12 @@ msgstr "{n} گیرنده در این رایانه پیدا شد."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · کمینه {min} %"
+
+msgid "New in the last search"
+msgstr "جدید در آخرین جستجو"
+
+msgid "Updated in the last search"
+msgstr "به‌روزشده در آخرین جستجو"
+
+msgid "Show in the channel editor"
+msgstr "نمایش در ویرایشگر کانال‌ها"

@@ -7735,3 +7735,12 @@ msgstr "{n} mottagare hittades i datorn."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min {min} %"
+
+msgid "New in the last search"
+msgstr "Nya vid senaste sökningen"
+
+msgid "Updated in the last search"
+msgstr "Uppdaterade vid senaste sökningen"
+
+msgid "Show in the channel editor"
+msgstr "Visa i kanalredigeraren"

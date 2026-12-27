@@ -7664,3 +7664,12 @@ msgstr "{n} tuners trouvés dans cet ordinateur."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min {min} %"
+
+msgid "New in the last search"
+msgstr "Nouvelles lors de la dernière recherche"
+
+msgid "Updated in the last search"
+msgstr "Mises à jour lors de la dernière recherche"
+
+msgid "Show in the channel editor"
+msgstr "Afficher dans l'éditeur de chaînes"

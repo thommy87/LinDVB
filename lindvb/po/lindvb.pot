@@ -9391,3 +9391,12 @@ msgstr ""
 #: lindvb/ui/guidebook_us.py:146
 msgid "(cont’d)"
 msgstr ""
+
+msgid "New in the last search"
+msgstr ""
+
+msgid "Updated in the last search"
+msgstr ""
+
+msgid "Show in the channel editor"
+msgstr ""

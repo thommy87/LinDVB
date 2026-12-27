@@ -7735,3 +7735,12 @@ msgstr "Selles arvutis leiti {n} tuunerit."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min {min} %"
+
+msgid "New in the last search"
+msgstr "Uued viimases otsingus"
+
+msgid "Updated in the last search"
+msgstr "Uuendatud viimases otsingus"
+
+msgid "Show in the channel editor"
+msgstr "Näita kanaliredaktoris"

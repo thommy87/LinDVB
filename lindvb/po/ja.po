@@ -7662,3 +7662,12 @@ msgstr "このコンピューターに {n} 台のチューナーが見つかり�
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · 最小 {min} %"
+
+msgid "New in the last search"
+msgstr "前回の検索で新規"
+
+msgid "Updated in the last search"
+msgstr "前回の検索で更新"
+
+msgid "Show in the channel editor"
+msgstr "チャンネルエディターで表示"

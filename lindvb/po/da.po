@@ -7735,3 +7735,12 @@ msgstr "{n} tunere fundet i denne computer."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min. {min} %"
+
+msgid "New in the last search"
+msgstr "Nye ved seneste søgning"
+
+msgid "Updated in the last search"
+msgstr "Opdateret ved seneste søgning"
+
+msgid "Show in the channel editor"
+msgstr "Vis i kanaleditoren"

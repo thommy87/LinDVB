@@ -1340,11 +1340,22 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self.prog = None
         self.view.set_visible_child_name("ready")
 
+    def _remember_result(self, chans, before):
+        """The keys of the channels this search added and updated, for the
+        filters of the channel editor."""
+        kept = {c.key for c in self.app.db.channels}
+        keys = list(dict.fromkeys(c.key for c in chans if c.key in kept))
+        self.app.settings["last_scan"] = {
+            "new": [k for k in keys if k not in before],
+            "updated": [k for k in keys if k in before]}
+        self.app.settings.save()
+
     def _to_channel_list(self):
-        win = self.app.window
+        """The channel editor, with the channels the search added (or else updated)."""
+        last = self.app.settings.get("last_scan") or {}
         self.close()
-        if win is not None:
-            win.present()
+        key = "scan_new" if last.get("new") else "scan_updated" if last.get("updated") else None
+        self.app.show_editor(filter_key=key)
 
     def _search_done(self, chans):
         if not chans:
@@ -1353,6 +1364,8 @@ class ScanWindow(ScanEngine, Gtk.Window):
             if getattr(self, "_status_seen", 0) and not self._status_any:
                 hint = NO_SIGNAL_HINT()
                 self.log_line(hint + "\n")
+            self.app.settings["last_scan"] = {}
+            self.app.settings.save()
             self._show_summary([], hint=hint)
             return
         added, updated = self._merge(chans)
@@ -1365,9 +1378,11 @@ class ScanWindow(ScanEngine, Gtk.Window):
                 c.category = f"{c.frequency // 1000} MHz {c.polarity.upper()}"
             elif grp == 2:
                 c.category = c.name[:1].upper()
+        before = {c.key for c in self.app.db.channels}
         added, updated = self.app.db.merge(chans, update_only=self.upd_only.get_active(),
                                            fta_only=self.fta.get_active(),
                                            update_names=self.upd_names.get_active())
+        self._remember_result(chans, before)
         self.app.db.save()
         self._number_from_networks()
         self.app.window.reload_channels()

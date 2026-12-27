@@ -7735,3 +7735,12 @@ msgstr "{n} tunere găsite în acest calculator."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min. {min} %"
+
+msgid "New in the last search"
+msgstr "Noi la ultima căutare"
+
+msgid "Updated in the last search"
+msgstr "Actualizate la ultima căutare"
+
+msgid "Show in the channel editor"
+msgstr "Arată în editorul de canale"

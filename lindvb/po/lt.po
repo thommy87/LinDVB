@@ -7735,3 +7735,12 @@ msgstr "Šiame kompiuteryje rasta imtuvų: {n}."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min. {min} %"
+
+msgid "New in the last search"
+msgstr "Nauji paskutinėje paieškoje"
+
+msgid "Updated in the last search"
+msgstr "Atnaujinti paskutinėje paieškoje"
+
+msgid "Show in the channel editor"
+msgstr "Rodyti kanalų redaktoriuje"

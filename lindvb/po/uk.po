@@ -7735,3 +7735,12 @@ msgstr "Тюнерів знайдено в цьому комп'ютері: {n}."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · мін. {min} %"
+
+msgid "New in the last search"
+msgstr "Нові під час останнього пошуку"
+
+msgid "Updated in the last search"
+msgstr "Оновлені під час останнього пошуку"
+
+msgid "Show in the channel editor"
+msgstr "Показати в редакторі каналів"

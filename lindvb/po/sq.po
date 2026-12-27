@@ -7641,3 +7641,12 @@ msgstr "{n} min."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min. {min} %"
+
+msgid "New in the last search"
+msgstr "Të reja në kërkimin e fundit"
+
+msgid "Updated in the last search"
+msgstr "Të përditësuara në kërkimin e fundit"
+
+msgid "Show in the channel editor"
+msgstr "Shfaq në redaktuesin e kanaleve"

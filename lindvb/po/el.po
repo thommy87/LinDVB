@@ -7735,3 +7735,12 @@ msgstr "Βρέθηκαν {n} δέκτες σε αυτόν τον υπολογι�
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · ελάχ. {min} %"
+
+msgid "New in the last search"
+msgstr "Νέα στην τελευταία αναζήτηση"
+
+msgid "Updated in the last search"
+msgstr "Ενημερωμένα στην τελευταία αναζήτηση"
+
+msgid "Show in the channel editor"
+msgstr "Εμφάνιση στον επεξεργαστή καναλιών"

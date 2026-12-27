@@ -7735,3 +7735,12 @@ msgstr "U ovom računalu pronađeno je tunera: {n}."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min. {min} %"
+
+msgid "New in the last search"
+msgstr "Novi u zadnjem pretraživanju"
+
+msgid "Updated in the last search"
+msgstr "Ažurirani u zadnjem pretraživanju"
+
+msgid "Show in the channel editor"
+msgstr "Prikaži u uređivaču kanala"

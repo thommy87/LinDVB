@@ -7681,3 +7681,12 @@ msgstr "{n} 分鐘"
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · 最低 {min} %"
+
+msgid "New in the last search"
+msgstr "上次搜尋新增"
+
+msgid "Updated in the last search"
+msgstr "上次搜尋更新"
+
+msgid "Show in the channel editor"
+msgstr "在頻道編輯器中顯示"

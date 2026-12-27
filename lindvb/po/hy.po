@@ -7669,3 +7669,12 @@ msgstr "Այժմ {size}, առավելագույնը {max}։ «Պահպանել�
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · նվազ. {min} %"
+
+msgid "New in the last search"
+msgstr "Նոր՝ վերջին որոնման ժամանակ"
+
+msgid "Updated in the last search"
+msgstr "Թարմացված՝ վերջին որոնման ժամանակ"
+
+msgid "Show in the channel editor"
+msgstr "Ցույց տալ ալիքների խմբագրիչում"

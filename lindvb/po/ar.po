@@ -7735,3 +7735,12 @@ msgstr "تم العثور على {n} موالفات في هذا الحاسوب."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · الأدنى {min} %"
+
+msgid "New in the last search"
+msgstr "جديدة في آخر بحث"
+
+msgid "Updated in the last search"
+msgstr "محدّثة في آخر بحث"
+
+msgid "Show in the channel editor"
+msgstr "عرض في محرر القنوات"

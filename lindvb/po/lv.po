@@ -7735,3 +7735,12 @@ msgstr "Šajā datorā atrasti uztvērēji: {n}."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min. {min} %"
+
+msgid "New in the last search"
+msgstr "Jauni pēdējā meklēšanā"
+
+msgid "Updated in the last search"
+msgstr "Atjaunināti pēdējā meklēšanā"
+
+msgid "Show in the channel editor"
+msgstr "Rādīt kanālu redaktorā"

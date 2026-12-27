@@ -7735,3 +7735,12 @@ msgstr "Instabu {n} tuners f'dan il-kompjuter."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min {min} %"
+
+msgid "New in the last search"
+msgstr "Ġodda fl-aħħar tfittxija"
+
+msgid "Updated in the last search"
+msgstr "Aġġornati fl-aħħar tfittxija"
+
+msgid "Show in the channel editor"
+msgstr "Uri fl-editur tal-kanali"

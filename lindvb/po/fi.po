@@ -7735,3 +7735,12 @@ msgstr "Tästä tietokoneesta löytyi {n} viritintä."
 #, python-brace-format
 msgid "Ø {avg} % · min {min} %"
 msgstr "Ø {avg} % · min {min} %"
+
+msgid "New in the last search"
+msgstr "Uudet viimeisimmässä haussa"
+
+msgid "Updated in the last search"
+msgstr "Päivitetyt viimeisimmässä haussa"
+
+msgid "Show in the channel editor"
+msgstr "Näytä kanavaeditorissa"

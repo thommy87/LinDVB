@@ -1194,10 +1194,11 @@ class LinDVBApp(Gtk.Application):
         from .ui.dialogs import PrefsWindow
         PrefsWindow(self, self.window, page).present()
 
-    def show_editor(self, channel=None, fav_list=None):
-        """The channel editor; *fav_list* picks the favourites list it shows."""
+    def show_editor(self, channel=None, fav_list=None, filter_key=None):
+        """The channel editor; *fav_list* picks the favourites list it shows,
+        *filter_key* the filter of its list (EditorWindow.FILTERS)."""
         from .ui.dialogs import EditorWindow
-        EditorWindow(self, self.window, channel, fav_list).present()
+        EditorWindow(self, self.window, channel, fav_list, filter_key).present()
 
     def show_favourites(self):
         """The window to create, rename, delete and reorder favourites lists."""
