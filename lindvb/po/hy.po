@@ -7018,7 +7018,7 @@ msgstr "Քանակ"
 
 #: lindvb/ui/guidebook.py
 msgid "DOCU"
-msgstr "ՎԱՎԵՐ."
+msgstr "ՎԱՎ."
 
 #: lindvb/analysis.py
 msgid "DVB-I list"
@@ -7129,7 +7129,7 @@ msgstr "Ճապոնիա (ARIB)"
 
 #: lindvb/ui/guidebook.py
 msgid "KIDS"
-msgstr "ՄԱՆԿ."
+msgstr "ՄԱՆԿ"
 
 #: lindvb/ui/guidebook_us.py
 msgid "Late Night"
@@ -7173,7 +7173,7 @@ msgstr "ՖԻԼՄ"
 
 #: lindvb/ui/guidebook.py
 msgid "MUSIC"
-msgstr "ԵՐԱԺՇՏ."
+msgstr "ԵՐԳ"
 
 #: lindvb/ui/epgsettings.py
 msgid "Matching the IPTV channels again…"
@@ -7197,7 +7197,7 @@ msgstr "Երաժշտություն"
 
 #: lindvb/ui/guidebook.py
 msgid "NEWS"
-msgstr "ԼՈՒՐԵՐ"
+msgstr "ԼՈՒՐ"
 
 #: lindvb/app.py
 #, python-brace-format
@@ -7369,7 +7369,7 @@ msgstr "Կրկնություն"
 
 #: lindvb/ui/guidebook.py
 msgid "SERIES"
-msgstr "ՍԵՐԻԱԼ"
+msgstr "ՍԵՐԻԱ"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"

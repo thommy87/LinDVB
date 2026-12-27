@@ -7162,7 +7162,7 @@ msgstr "เพลย์ลิสต์ M3U"
 
 #: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
 msgid "MOVIE"
-msgstr "ภาพยนตร์"
+msgstr "หนัง"
 
 #: lindvb/ui/guidebook.py
 msgid "MUSIC"
@@ -7354,7 +7354,7 @@ msgstr "ซีรีส์"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"
-msgstr "วาไรตี้"
+msgstr "โชว์"
 
 #: lindvb/ui/guidebook.py
 msgid "SPORT"

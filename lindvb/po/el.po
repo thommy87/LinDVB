@@ -6984,7 +6984,7 @@ msgstr "ΤΑΙΝΙΑ"
 
 #: lindvb/ui/guidebook.py
 msgid "MUSIC"
-msgstr "ΜΟΥΣΙΚΗ"
+msgstr "ΜΟΥΣ."
 
 #: lindvb/ui/window.py
 msgid "Manage favourites lists…"
@@ -7036,7 +7036,7 @@ msgstr "Μουσική"
 
 #: lindvb/ui/guidebook.py
 msgid "NEWS"
-msgstr "ΕΙΔΗΣΕΙΣ"
+msgstr "ΕΙΔΗΣ."
 
 #: lindvb/ui/dvbi.py
 msgid "Name in the channel list"
@@ -7315,7 +7315,7 @@ msgstr "ΣΟΟΥ"
 
 #: lindvb/ui/guidebook.py
 msgid "SPORT"
-msgstr "ΑΘΛΗΤΙΚΑ"
+msgstr "ΑΘΛΗΤ."
 
 #: lindvb/chansort.py
 #, python-brace-format

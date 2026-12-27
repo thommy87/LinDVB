@@ -6756,7 +6756,7 @@ msgstr "कमेंटेटर"
 
 #: lindvb/ui/guidebook.py
 msgid "DOCU"
-msgstr "वृत्तचित्र"
+msgstr "डॉक्यू"
 
 #: lindvb/analysis.py
 msgid "DVB-I list"
@@ -6833,7 +6833,7 @@ msgstr "जापान (ARIB)"
 
 #: lindvb/ui/guidebook.py
 msgid "KIDS"
-msgstr "बच्चे"
+msgstr "बाल"
 
 #: lindvb/ui/guidebook_us.py
 msgid "Late Night"
@@ -6881,7 +6881,7 @@ msgstr "संगीत"
 
 #: lindvb/ui/guidebook.py
 msgid "NEWS"
-msgstr "समाचार"
+msgstr "ख़बर"
 
 #: lindvb/descriptors/styles.py
 msgid "New episode"
@@ -6963,7 +6963,7 @@ msgstr "पुनः प्रसारण"
 
 #: lindvb/ui/guidebook.py
 msgid "SERIES"
-msgstr "धारावाहिक"
+msgstr "सीरियल"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"

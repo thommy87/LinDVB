@@ -6984,7 +6984,7 @@ msgstr "فيلم"
 
 #: lindvb/ui/guidebook.py
 msgid "MUSIC"
-msgstr "موسيقى"
+msgstr "أغانٍ"
 
 #: lindvb/ui/window.py
 msgid "Manage favourites lists…"
@@ -7307,11 +7307,11 @@ msgstr "إعادة بث"
 
 #: lindvb/ui/guidebook.py
 msgid "SERIES"
-msgstr "مسلسل"
+msgstr "دراما"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"
-msgstr "منوعات"
+msgstr "ترفيه"
 
 #: lindvb/ui/guidebook.py
 msgid "SPORT"

@@ -7162,7 +7162,7 @@ msgstr "იაპონია (ARIB)"
 
 #: lindvb/ui/guidebook.py
 msgid "KIDS"
-msgstr "საბავშვო"
+msgstr "ბავშვ."
 
 #: lindvb/ui/guidebook_us.py
 msgid "Late Night"
@@ -7226,7 +7226,7 @@ msgstr "მუსიკა"
 
 #: lindvb/ui/guidebook.py
 msgid "NEWS"
-msgstr "ამბები"
+msgstr "ამბ."
 
 #: lindvb/app.py
 #, python-brace-format
@@ -7386,7 +7386,7 @@ msgstr "გამეორება"
 
 #: lindvb/ui/guidebook.py
 msgid "SERIES"
-msgstr "სერიალი"
+msgstr "სერია"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"
@@ -7394,7 +7394,7 @@ msgstr "შოუ"
 
 #: lindvb/ui/guidebook.py
 msgid "SPORT"
-msgstr "სპორტი"
+msgstr "სპორტ"
 
 #: lindvb/ui/guidebook_us.py
 msgid "Shaded: movies · Red frame: tonight's pick"

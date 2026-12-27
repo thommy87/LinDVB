@@ -6980,7 +6980,7 @@ msgstr "Seinmliosta M3U"
 
 #: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
 msgid "MOVIE"
-msgstr "SCANNÁN"
+msgstr "FILM"
 
 #: lindvb/ui/guidebook.py
 msgid "MUSIC"

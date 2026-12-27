@@ -6726,7 +6726,7 @@ msgstr "Twórz, zmieniaj nazwy, usuwaj i porządkuj swoje listy ulubionych."
 
 #: lindvb/ui/guidebook.py
 msgid "DOCU"
-msgstr "DOKUMENT"
+msgstr "DOKU"
 
 #: lindvb/analysis.py
 msgid "DVB-I list"
@@ -7311,7 +7311,7 @@ msgstr "SERIAL"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"
-msgstr "ROZRYWKA"
+msgstr "ROZRYW."
 
 #: lindvb/ui/guidebook.py
 msgid "SPORT"
