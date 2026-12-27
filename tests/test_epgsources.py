@@ -315,3 +315,10 @@ def test_title_over_several_lines():
     assert a.description.startswith("Nachrichten aus der Region")
     assert "Wiederholung" in a.description
     assert b.title == "Sport" and b.subtitle == "Die Woche"
+
+
+def test_dvb_text_survives_an_unknown_encoding():
+    from lindvb import tsanalysis
+    # 0x08 names ISO 8859-12, which does not exist: Python has no codec for it
+    assert tsanalysis.dvb_text(b"\x08Rai 1") == "Rai 1"
+    assert tsanalysis.dvb_text(b"\x0bArte HD") == "Arte HD"      # ISO 8859-15
