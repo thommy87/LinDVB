@@ -75,6 +75,9 @@ def clear_data(app):
 AUTOSTART_DELAY = 1.5          # seconds on a channel before its AUTOSTART app loads
 PICTURE_WATCH = 12.0           # seconds after a zap to tell a still picture (IP channel)
 CAROUSEL_TIMEOUT = 30          # seconds to wait for a file of the object carousel
+# seconds an app that survived a zap waits for the new channel's AIT (it is
+# sent at least every few seconds where there is one)
+AIT_WAIT = 6
 _companion = None               # lindvb.hbbtvcs.CompanionService of this process
 _views = weakref.WeakKeyDictionary()     # WebView -> HbbTV
 _schemes = set()
@@ -251,6 +254,7 @@ class HbbTV:
         self._drm_timeout = None
         self._tuned_at = 0.0            # monotonic time of the last zap
         self._autostart_timer = None
+        self._ait_timer = None
         self._picture_timer = None      # watches for a still picture (IP channels)
 
     # -- channel -------------------------------------------------------------
@@ -307,7 +311,12 @@ class HbbTV:
             self._tuned_at = time.monotonic()
             self._cancel_autostart()
             self._cancel_picture_watch()
+            self._cancel_ait_wait()
             self.life.channel_changed()
+            if self.life.active:
+                # an app that is not service bound waits for the new AIT;
+                # a channel without one (Al Jazeera after 24h) never sends it
+                self._ait_timer = GLib.timeout_add_seconds(AIT_WAIT, self._ait_wait_over)
         if self.view is not None and self.life.active:
             self._js("channelChanged", self._channel_json(channel))
         self._cap_handler = capture.connect("ait", lambda _c, a: self._on_ait(a))
@@ -318,6 +327,7 @@ class HbbTV:
     def stopped(self):
         """Live TV stopped (no channel)."""
         self._cancel_autostart()
+        self._cancel_ait_wait()
         self._cancel_picture_watch()
         self._new_dsmcc(None)
         self.capture = None
@@ -657,6 +667,19 @@ class HbbTV:
         if self._picture_timer:
             GLib.source_remove(self._picture_timer)
             self._picture_timer = None
+
+    def _ait_wait_over(self):
+        self._ait_timer = None
+        if self.life.active and self.life.ait is None:
+            log("no AIT on the new channel: the application ends")
+        self.life.ait_missing()
+        self._notify()
+        return False
+
+    def _cancel_ait_wait(self):
+        if self._ait_timer:
+            GLib.source_remove(self._ait_timer)
+            self._ait_timer = None
 
     def _cancel_autostart(self):
         if self._autostart_timer:

@@ -428,6 +428,14 @@ class Lifecycle:
         if self.active and (self.running is None or self.running.service_bound):
             self.stop()                  # broadcast-independent apps end on a zap too
 
+    def ait_missing(self):
+        """The new channel sent no AIT in time: a broadcast-related app that
+        survived the zap (not service bound) waited for it to be listed
+        again. Without an AIT nothing lists it, so it ends (TS 102 796
+        6.2.2.2), as it would when the AIT left it out."""
+        if self.ait is None and self.running is not None:
+            self.stop()
+
     def no_signalling(self):
         """The new channel has no AIT at all (IPTV, radio without HbbTV)."""
         self.ait = None
