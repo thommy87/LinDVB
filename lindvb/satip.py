@@ -32,6 +32,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 from . import fdwait
+from .scanprogress import report_channels
 
 ADAPTER_BASE = 1000
 TUNERS_PER_SERVER = 16           # adapter numbers each server may use
@@ -633,10 +634,12 @@ def _fetch(url):
 # -- channel search ----------------------------------------------------------------
 
 def scan(profile, tps, diseqc=-1, root="", log=print, cancelled=lambda: False,
-         lock_wait=4.0, read_wait=8.0, session_factory=None, on_status=None):
+         lock_wait=4.0, read_wait=8.0, session_factory=None, on_status=None,
+         on_channels=None):
     """Search the transponders *tps* (lindvb.scscan._Tp like objects) on a SAT>IP tuner.
 
-    *on_status(dict)* gets the server's signal reports (see :func:`parse_status`).
+    *on_status(dict)* gets the server's signal reports (see :func:`parse_status`),
+    *on_channels(chans)* the channels of each transponder as soon as they are read.
     Returns the channels found (lindvb.channels.Channel).
     """
     from .scscan import TransponderScan
@@ -693,6 +696,7 @@ def scan(profile, tps, diseqc=-1, root="", log=print, cancelled=lambda: False,
             chans = ts.channels(tp, root, diseqc if getattr(tp, "is_sat", False) else -1)
         for c in chans:
             c.bandwidth_hz = getattr(tp, "bandwidth_hz", 0) or c.bandwidth_hz
+        report_channels(chans, log, on_channels)
         log(f"  {len(chans)} services")
         found += chans
     return found

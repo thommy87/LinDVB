@@ -285,15 +285,17 @@ def test_status_poller_gives_up_without_control_port():
 # -- channel search ------------------------------------------------------------------
 
 def test_scan_finds_the_services(device):
-    lines, reports = [], []
+    lines, reports, handed = [], [], []
     tps = [satip.ScanTp(Channel("T", delsys="dvb-t2", frequency=474000, bandwidth_hz=8000000))]
     chans = hdhomerun.scan(_profile(device.port), tps, root="DVB-T2", log=lines.append,
-                           on_status=reports.append,
+                           on_status=reports.append, on_channels=handed.append,
                            getter=lambda h, n: "ch=auto lock=t8qam64 ss=80 snq=70 seq=100")
     assert [(c.name, c.sid, c.tsid, c.delsys, c.frequency, c.video_pid, c.bandwidth_hz)
             for c in chans] == [("Das Erste", 28, 1101, "dvb-t2", 474000, 0x101, 8000000)]
     assert "/tuner0/ch474000000" in device.requests
     assert lines[-1] == "  1 services"
+    assert lines[-2].startswith("Service Das Erste, provider ")
+    assert handed == [chans]
 
 
 def test_scan_uses_a_free_tuner_and_reports_no_signal():
