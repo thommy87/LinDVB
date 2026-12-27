@@ -117,3 +117,31 @@ def test_many_failures_in_a_row_stop_the_download(tmp_path):
         assert f"{picondl.MAX_FAILURES_IN_A_ROW} logos could not be fetched" in str(e)
     else:
         raise AssertionError("no error")
+
+
+def test_a_second_download_at_the_same_time_is_refused(tmp_path):
+    started, inner = [], []
+    serve = fake_server([])
+
+    def fetch(url):
+        if not started:
+            started.append(url)
+            # a second download while the first is still fetching
+            try:
+                picondl.download([Channel("ZDF HD", delsys="iptv")], str(tmp_path / "b"),
+                                 fetcher=serve)
+            except picondl.Error as e:
+                inner.append(str(e))
+        return serve(url)
+    assert picondl.download([Channel("ZDF HD", delsys="iptv")], str(tmp_path),
+                            fetcher=fetch) == (1, 0, 0)
+    assert inner == ["another logo download is still running"]
+    # and once it is done the next one runs
+    assert picondl.download([Channel("ZDF HD", delsys="iptv")], str(tmp_path / "c"),
+                            fetcher=serve) == (1, 0, 0)
+
+
+def test_logos_are_written_without_leftover_part_files(tmp_path):
+    picondl.download([Channel("ZDF HD", delsys="iptv")], str(tmp_path),
+                     fetcher=fake_server([]))
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["zdfhd.png"]
