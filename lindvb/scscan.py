@@ -313,6 +313,22 @@ def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
     too (the list *tps* grows). *on_channels(chans)* gets the channels of
     each transponder as soon as they are read. Returns the channels found.
     """
+    # read the DVR device without blocking: a blocking read only returns once
+    # the whole chunk is there, and with the few PIDs of a search (PAT, SDT,
+    # NIT, the PMTs: a dozen packets a second) that took longer than
+    # *read_wait*, so the PMTs never came
+    blocking = os.get_blocking(tuner.dvr)
+    os.set_blocking(tuner.dvr, False)
+    try:
+        return _scan(tuner, frontend_status, uc, lnb, tps, diseqc, root, log, cancelled,
+                     lock_wait, read_wait, nit, settle, on_channels, frontend_stats)
+    finally:
+        if tuner.dvr is not None:
+            os.set_blocking(tuner.dvr, blocking)
+
+
+def _scan(tuner, frontend_status, uc, lnb, tps, diseqc, root, log, cancelled, lock_wait,
+          read_wait, nit, settle, on_channels, frontend_stats):
     found = []
     known_nits = set()
     tps = list(tps)
