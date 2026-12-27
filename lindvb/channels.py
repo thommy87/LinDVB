@@ -220,6 +220,12 @@ class Channel:
             keys.append(self.tvh_eit_key)
         return list(dict.fromkeys(keys))
 
+    def has_stream_pids(self):
+        """The channel list knows the picture or sound PIDs of the channel. A
+        search that gave up before the PMT of a service came (big transponders)
+        stores the PMT PID alone: such a channel needs the whole transponder."""
+        return bool(self.video_pid or self.audio_pids)
+
     def pids(self):
         p = [0, 1, 16, 17, 18, 20, self.pmt_pid, self.pcr_pid, self.video_pid,
              self.teletext_pid, self.ait_pid, *self.audio_pids, *self.subtitle_pids]
