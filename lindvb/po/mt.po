@@ -7036,7 +7036,7 @@ msgstr "Mużika"
 
 #: lindvb/ui/guidebook.py
 msgid "NEWS"
-msgstr "AĦBARIJIET"
+msgstr "AĦBAR"
 
 #: lindvb/ui/dvbi.py
 msgid "Name in the channel list"

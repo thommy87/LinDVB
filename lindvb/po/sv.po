@@ -7311,7 +7311,7 @@ msgstr "SERIE"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"
-msgstr "UNDERHÅLLNING"
+msgstr "NÖJE"
 
 #: lindvb/ui/guidebook.py
 msgid "SPORT"

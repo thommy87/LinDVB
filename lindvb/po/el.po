@@ -7311,7 +7311,7 @@ msgstr "ΣΕΙΡΑ"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"
-msgstr "ΨΥΧΑΓΩΓΙΑ"
+msgstr "ΣΟΟΥ"
 
 #: lindvb/ui/guidebook.py
 msgid "SPORT"

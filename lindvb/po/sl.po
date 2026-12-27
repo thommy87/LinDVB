@@ -7307,7 +7307,7 @@ msgstr "Ponovitev"
 
 #: lindvb/ui/guidebook.py
 msgid "SERIES"
-msgstr "NADALJEVANKA"
+msgstr "SERIJA"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"

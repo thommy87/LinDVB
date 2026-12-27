@@ -7311,7 +7311,7 @@ msgstr "SARI"
 
 #: lindvb/ui/guidebook.py
 msgid "SHOW"
-msgstr "MEELELAHUTUS"
+msgstr "SHOW"
 
 #: lindvb/ui/guidebook.py
 msgid "SPORT"

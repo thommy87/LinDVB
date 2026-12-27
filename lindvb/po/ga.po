@@ -6726,7 +6726,7 @@ msgstr "Cruthaigh, athainmnigh, scrios agus athordaigh do liostaí ceanáin."
 
 #: lindvb/ui/guidebook.py
 msgid "DOCU"
-msgstr "CLÁR FAISNÉISE"
+msgstr "DOC"
 
 #: lindvb/analysis.py
 msgid "DVB-I list"

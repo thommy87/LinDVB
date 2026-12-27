@@ -7226,7 +7226,7 @@ msgstr "მუსიკა"
 
 #: lindvb/ui/guidebook.py
 msgid "NEWS"
-msgstr "ახალი ამბები"
+msgstr "ამბები"
 
 #: lindvb/app.py
 #, python-brace-format
