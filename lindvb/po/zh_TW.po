@@ -6933,6 +6933,755 @@ msgstr "已複製"
 msgid "Transponders…"
 msgstr "轉頻器…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "（續）"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "（{age}歲以上）"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "（重播）"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 小時"
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "與某個 IPTV 清單來自同一供應商的節目表對頻道的命名與該清單大致相同。其頻道會優先與該清單配對。自動：播放清單中指明該節目表（url-tvg）或來自同一伺服器的清單。"
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "LinDVB 在 GitHub 儲存庫中的一份公開的可用 RadioDNS 伺服器清單，每天下載一次。伺服器每週檢查一次；失效的會被移除。關閉：僅使用您自己的伺服器以及串流網域所指明的伺服器。"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "新增檔案…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "新增 XMLTV 節目表"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "請先在偏好設定中新增 XMLTV 來源（EPG ▸ 網路 EPG）"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "下午"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "所有時間均為當地時間 · 如有異動，恕不另行通知"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "也在"
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "自動（系統地區）"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "屬於 IPTV 清單："
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "雙語"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "廣播業者資料（網路電台）"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "沒有 RadioDNS 的廣播業者，其自有 App 會發布節目單、正在播放的歌曲和電台標誌。用於 RadioDNS 不認得的電台。"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "容量"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "演員"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "每頁頻道數"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "選擇資料夾"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "附聽障字幕"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "聽障字幕"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "聽障字幕（{tag}）"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "講評"
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "複製文字"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "無法載入 {name}"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "次數"
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "紀錄片"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "DVB-I 清單"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "DVB-I 服務清單"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "資料廣播"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "導演"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "導演：{names}"
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "歐洲"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "要播放的檔案或位址"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "最終位址"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "完結篇"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "已測量影格數"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "來源"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "來賓"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "節目表來自"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "節目表索引鍵"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "節目表已重新命名為 {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "已移除節目表 {name}"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "無法播放 HbbTV 影片：{msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV：此頻道未發送該應用程式的訊令"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "隱藏詳細資料"
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "節目表和節目資訊如何標示字幕、手語、口述影像和原音：使用 LinDVB 的符號，或依照某個國家電視節目表的方式（英國的 S、SL 和 AD，西班牙的「Dual」，日本的字和解）。年齡分級一律依照廣播業者所在國家。"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "IPTV 清單"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "記憶體中：不會寫入磁碟，但緩衝區會占用記憶體。磁碟上：最大的緩衝區。"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "為您的 IPTV 頻道提供的網路節目表（XMLTV），與廣播的 EPG 一起使用。許多播放清單都有自己的節目表；可隨意新增。"
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "間隔"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "日本"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "日本（ARIB）"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "兒童"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "深夜"
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "LinDVB 符號"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "清單位址"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "重新載入節目表"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "從電台自己的 RadioDNS 伺服器載入網路電台和 DVB 電台的節目單，每 6 小時更新一次。配對到的電台也會取得電台標誌。"
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "音量跳動"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "M3U 檔案"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "M3U 播放清單"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "電影"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "音樂"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "正在重新配對 IPTV 頻道…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "更多設定…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "上午"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "今晚電影"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "音樂"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "新聞"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "社群清單的新 RadioDNS 伺服器：{n}（偏好設定，EPG）"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "新的一集"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "新節目"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "沒有 XMLTV 節目表頻道與此頻道配對（偏好設定 ▸ EPG ▸ 配對 IPTV 頻道）。"
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "尚未載入 XMLTV 節目表。請在 EPG 設定中新增 XMLTV 來源並先下載節目表；下載後會自動開始配對。"
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "沒有任何節目表來源包含此頻道的節目。"
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "沒有新伺服器"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "未收到任何表格。"
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "尚未載入"
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "每行一個：以 主機:連接埠 形式表示的伺服器（連接埠 80 = http），或 RadioDNS 供應商的名稱，其伺服器會在 DNS 中查詢。網路串流不帶可用來找到其電台伺服器的 FM 或 DAB 識別碼，因此除了社群清單和串流網域在 DNS 中指明的伺服器之外，也會詢問這些伺服器。"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "開啟電子郵件"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "來源"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "自有 RadioDNS 伺服器"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "年齡分級"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "時段"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "暫停直播電視、倒轉，並將緩衝區保留為錄影。關閉：直播電視無法暫停或倒轉。"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "首播"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "主持：{names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "主持人"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "黃金時段"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "製作人"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "節目雜誌"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "廣播業者的節目資料"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "電台節目表"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "電台節目表（RadioDNS）"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "節目表來源"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "目前節目來自"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "節目符號"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "節目"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "節目如有異動，恕不另行通知"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS（網路電台）"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "RadioDNS 伺服器和廣播業者資料"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS：{m} 個電台的 {n} 個節目"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "移除該節目表及只有它才有的節目"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "正在移除節目表 {name}…"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "版本"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "重播"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "影集"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "綜藝"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "體育"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "陰影：電影 · 紅框：今晚推薦"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "分享（{n}）…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "與社群分享"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "與社群分享 {n} 個 RadioDNS 伺服器"
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "顯示畫面時不複製每一個影格，因此占用較少的處理器時間。若失敗，畫面會再以一般方式顯示。在 LinDVB 重新啟動後生效。"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "雜誌樣式"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "緩衝區中 HLS/DASH 頻道的字幕"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "電視節目表"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "表格"
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "HLS/DASH 頻道的 WebVTT/TTML 字幕也會進入時光平移緩衝區，因此開啟字幕時頻道仍保有時光平移。關閉：字幕開啟期間，頻道播放時沒有時光平移。"
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "XMLTV 節目表已在載入中…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "XMLTV 節目表的位址（.xml 或 .xml.gz）。使用「更新」或選單項目「更新網路 EPG（XMLTV）」重新載入。"
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "社群清單和您自己的 RadioDNS 伺服器、分享新伺服器，以及部分廣播業者自行發布的節目資料。"
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "該檔案已不存在。"
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "此串流的字幕會拖慢畫面，因此已關閉。"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "今晚推薦"
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Tvheadend 節目表"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "美國"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "美國"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "英國和愛爾蘭"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "至"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "全部更新"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "使用 RadioDNS 伺服器的社群清單"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "影片輸出"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "透過顯示卡輸出影片（測試）"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "透過顯示卡輸出影片失敗；畫面已再以一般方式顯示。"
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "當 LinDVB 找到一個尚未列在社群清單中的可用 RadioDNS 伺服器時，此選項會準備一封寄給 LinDVB 專案的電子郵件（不需要帳號）。寄出後，該伺服器會經過檢查並加入清單供所有人使用。不會自動寄出任何內容。"
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "視窗"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "編劇"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "XMLTV 檔案（.xml 或 .xml.gz）。可一次選擇多個檔案。"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "XMLTV 節目表（.xml、.xml.gz）"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV：已載入 {n} 個節目，已配對 {matched} 個 IPTV 頻道"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "您的電子郵件程式會開啟一封寄給 {address} 的預備郵件。寄出後，伺服器會經過檢查並加入社群清單供所有人使用。LinDVB 不會自行寄出任何內容。\n\n沒有電子郵件程式：複製文字並以主旨「{subject}」寄到該位址。\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "您的節目表"
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "背景接收"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "自動：{lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "手動選擇"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "自訂順序"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "逐格複製"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "來自 Tvheadend 串流"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "來自串流"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "節目表頻道 {id}"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "自動配對"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "{s} 秒內未收到資料"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "{s} 秒無資料"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "無節目表資料"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "沒有空閒的調諧器"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "否，直接播放"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "不是匯入的清單"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "播放中"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "訊號中斷"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "服務 {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "播放器的串流"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "調諧器正用於收看或錄影"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "透過顯示卡（gtk4paintablesink，OpenGL）"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "未知錯誤"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "無法讀取（伺服器宣告這是播放清單）"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "主演：{names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "主演：{names} 等"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "是，從時光平移緩衝區播放"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "第 {first}–{last} 個，共 {n} 個"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "已配對 {matched} 個 IPTV 頻道，{unmatched} 個沒有節目表"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{month}/{day}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name}（無時光平移）"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} 小時"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} 分鐘"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · 最低 {min} %"
+
 msgid "New in the last search"
 msgstr "上次搜尋新增"
 

@@ -6901,6 +6901,775 @@ msgstr "Պատճենված է"
 msgid "Transponders…"
 msgstr "Տրանսպոնդերներ…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(շարունակություն)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "({age}+)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(կրկնություն)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 ժ"
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "IPTV ցանկի նույն մատակարարի ուղեցույցը ալիքներն անվանում է գրեթե այնպես, ինչպես ցանկը։ Նրա ալիքները նախ համադրվում են այդ ցանկի հետ։ Ավտոմատ՝ այն ցանկը, որի նվագացանկը նշում է ուղեցույցը (url-tvg), կամ որը գալիս է նույն սերվերից։"
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Աշխատող RadioDNS սերվերների հանրային ցանկ LinDVB-ի GitHub պահոցում, ներբեռնվում է օրը մեկ անգամ։ Սերվերները ստուգվում են ամեն շաբաթ, չաշխատողները հեռացվում են։ Անջատված՝ միայն ձեր սեփական սերվերները և հոսքերի տիրույթների նշածները։"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Ավելացնել ֆայլեր…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "Ավելացնել XMLTV ուղեցույցներ"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Նախ ավելացրեք XMLTV աղբյուր կարգավորումներում (EPG ▸ Ինտերնետային EPG)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "Կեսօրից հետո"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Բոլոր ժամերը տեղական են · Հնարավոր են փոփոխություններ"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "Նաև"
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Ավտոմատ (համակարգի տարածաշրջան)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Պատկանում է IPTV ցանկին՝"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Երկլեզու"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Հեռարձակողների տվյալներ (ինտերնետ-ռադիո)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Առանց RadioDNS-ի հեռարձակողներ, որոնց սեփական հավելվածները հրապարակում են ծրագիրը, եթերում հնչող երգը և կայանների լոգոները։ Օգտագործվում է այն ռադիոկայանների համար, որոնց RadioDNS-ը չգիտի։"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Տարողություն"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Դերերում"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Ալիքներ էջում"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Ընտրել թղթապանակ"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Լսողության խնդիրներ ունեցողների ենթագրերով"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Ենթագրեր լսողության խնդիրներ ունեցողների համար"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Ենթագրեր լսողության խնդիրներ ունեցողների համար ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Մեկնաբան"
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Պատճենել տեքստը"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "Չհաջողվեց բեռնել {name}-ը"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Քանակ"
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "ՎԱՎ."
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "DVB-I ցանկ"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "DVB-I ծառայությունների ցանկ"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Տվյալների հեռարձակում"
+
+#: lindvb/ui/dialogs.py
+msgid "Debug"
+msgstr "Վրիպազերծում"
+
+#: lindvb/ui/dialogs.py
+msgid "Debug mode"
+msgstr "Վրիպազերծման ռեժիմ"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Ռեժիսոր"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Ռեժիսոր՝ {names}"
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "Եվրոպա"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Նվագարկվող ֆայլեր կամ հասցեներ"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Վերջնական հասցե"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "Վերջին սերիա"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Չափված կադրեր"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Ծագում"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Հյուրեր"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Ուղեցույցը՝"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Ուղեցույցի բանալի"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Ուղեցույցը վերանվանվեց {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "{name} ուղեցույցը հեռացվեց"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Թաքցնել մանրամասները"
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Ինչպես են ուղեցույցը և հաղորդման տեղեկությունները նշում ենթագրերը, ժեստերի լեզուն, աուդիոնկարագրությունը և բնօրինակ ձայնը՝ LinDVB-ի նշաններով կամ այնպես, ինչպես անում են երկրի հեռուստածրագրերը (S, SL և AD Միացյալ Թագավորությունում, «Dual» Իսպանիայում, 字 և 解 Ճապոնիայում)։ Տարիքային սահմանափակումները միշտ հետևում են հեռարձակողի երկրին։"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "IPTV ցանկ"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "Հիշողությունում՝ սկավառակին ոչինչ չի գրվում, բայց բուֆերը զբաղեցնում է RAM։ Սկավառակի վրա՝ ամենամեծ բուֆերը։"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Ինտերնետային հեռուստաուղեցույցներ (XMLTV) ձեր IPTV ալիքների համար, օգտագործվում են հեռարձակվող EPG-ին զուգահեռ։ Շատ նվագացանկեր ունեն իրենց ուղեցույցը, ավելացրեք որքան ուզում եք։"
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Միջակայք"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "Ճապոնիա"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "Ճապոնիա (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "ՄԱՆԿ"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Ուշ գիշեր"
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "LinDVB-ի նշաններ"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Ցանկի հասցե"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Կրկին բեռնել ուղեցույցը"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Բեռնում է ինտերնետ և DVB ռադիոկայանների ծրագիրը կայանների սեփական RadioDNS սերվերներից, թարմացվում է 6 ժամը մեկ։ Համադրված կայանները ստանում են նաև իրենց լոգոն։"
+
+#: lindvb/ui/dialogs.py
+msgid "Log file"
+msgstr "Մատյանի ֆայլ"
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Ձայնի ուժգնության թռիչքներ"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "M3U ֆայլ"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "M3U նվագացանկ"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "ՖԻԼՄ"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "ԵՐԳ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "IPTV ալիքները կրկին համադրվում են…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Լրացուցիչ կարգավորումներ…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Առավոտ"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Ֆիլմեր այս երեկո"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Երաժշտություն"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "ԼՈՒՐ"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Նոր RadioDNS սերվերներ համայնքային ցանկի համար՝ {n} (Կարգավորումներ, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Նոր սերիա"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Նոր հաղորդում"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Այս ալիքին XMLTV ուղեցույցի ոչ մի ալիք համադրված չէ (Կարգավորումներ ▸ EPG ▸ Համադրել IPTV ալիքները)։"
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "XMLTV ուղեցույց դեռ չի բեռնվել։ Ավելացրեք XMLTV աղբյուր EPG կարգավորումներում և նախ ներբեռնեք ուղեցույցը, համադրումն ինքնաշխատ կսկսվի ներբեռնումից հետո։"
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "Ուղեցույցի ոչ մի աղբյուր այս ալիքի համար հաղորդումներ չունի։"
+
+#: lindvb/ui/dialogs.py
+msgid "No log yet."
+msgstr "Մատյան դեռ չկա։"
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Նոր սերվերներ չկան"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Աղյուսակներ չեն ստացվել։"
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Դեռ չի բեռնվել"
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Մեկ տողում մեկը՝ սերվեր host:port տեսքով (պորտ 80 = http) կամ RadioDNS մատակարարի անուն, որի սերվերը փնտրվում է DNS-ում։ Ինտերնետային հոսքերը չունեն FM կամ DAB նույնացուցիչ՝ իրենց կայանի սերվերը գտնելու համար, ուստի այս սերվերներին հարցում է արվում համայնքային ցանկից և հոսքի տիրույթի կողմից DNS-ում նշված սերվերից բացի։"
+
+#: lindvb/ui/dialogs.py
+msgid "Open Folder"
+msgstr "Բացել թղթապանակը"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "Բացել էլ. նամակը"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Ծագում"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Սեփական RadioDNS սերվերներ"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Տարիքային սահմանափակում"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Օրվա մաս"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Դադարեցնել ուղիղ եթերը, հետ գնալ և պահել բուֆերը որպես ձայնագրություն։ Անջատված՝ ուղիղ եթերը հնարավոր չէ դադարեցնել կամ հետ տալ։"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Պրեմիերա"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Վարում է՝ {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Հաղորդավար"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Պիկ ժամ"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Պրոդյուսեր"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Ծրագրային ամսագիր"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Հեռարձակողների ծրագրային տվյալներ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Ռադիոկայանների ծրագրի ուղեցույց"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Ռադիոկայանների ծրագրի ուղեցույց (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Ծրագրի ուղեցույցի աղբյուրներ"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Ընթացիկ հաղորդումը՝"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Հաղորդումների նշաններ"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Հաղորդումներ"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "Ծրագրում հնարավոր են փոփոխություններ"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (ինտերնետ-ռադիո)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "RadioDNS սերվերներ և հեռարձակողների տվյալներ"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS՝ {n} հաղորդում {m} ռադիոկայանի համար"
+
+#: lindvb/ui/dialogs.py
+msgid "Records channel changes, tuning, playback, recordings, HbbTV, status messages, GStreamer warnings and errors in a log file. Passwords, PINs, your user name and your home folder are left out. Takes effect when you save; switch it off again when the problem is solved."
+msgstr "Գրանցում է ալիքների փոփոխությունները, լարումը, նվագարկումը, ձայնագրությունները, HbbTV-ն, կարգավիճակի հաղորդագրությունները, GStreamer-ի նախազգուշացումներն ու սխալները մատյանի ֆայլում։ Գաղտնաբառերը, PIN-երը, ձեր օգտանունը և տնային թղթապանակը բաց են թողնվում։ Ուժի մեջ է մտնում պահպանելիս. անջատեք այն կրկին, երբ խնդիրը լուծվի։"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "Հեռացնել ուղեցույցը և միայն դրանում եղած հաղորդումները"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "{name} ուղեցույցը հեռացվում է…"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Տարբերակներ"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Կրկնություն"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "ՍԵՐԻԱ"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "ՇՈՈՒ"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "ՍՊՈՐՏ"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Ստվերագծված՝ ֆիլմեր · Կարմիր շրջանակ՝ երեկոյի ընտրություն"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Կիսվել ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Կիսվել համայնքի հետ"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "Կիսվել {n} RadioDNS սերվերով համայնքի հետ"
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Ցուցադրում է պատկերն առանց յուրաքանչյուր կադր պատճենելու, ինչը պահանջում է ավելի քիչ պրոցեսորային ժամանակ։ Եթե չհաջողվի, պատկերը կրկին կցուցադրվի սովորական ձևով։ Ուժի մեջ է մտնում LinDVB-ի հաջորդ գործարկման ժամանակ։"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "Ամսագրի ոճ"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "HLS/DASH ալիքների ենթագրերը բուֆերում"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "Հեռուստածրագիր"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Աղյուսակներ"
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "HLS/DASH ալիքի WebVTT/TTML ենթագրերը նույնպես մտնում են timeshift բուֆեր, ուստի ալիքը պահպանում է timeshift-ը միացված ենթագրերով։ Անջատված՝ քանի դեռ դրանք միացված են, ալիքը նվագարկվում է առանց timeshift-ի։"
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "XMLTV ուղեցույցն արդեն բեռնվում է…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "XMLTV ուղեցույցի հասցե (.xml կամ .xml.gz)։ Կրկին բեռնվում է «Թարմացնել» կոճակով կամ «Թարմացնել ինտերնետային EPG-ն (XMLTV)» ընտրացանկի կետով։"
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "Համայնքային ցանկը և ձեր սեփական RadioDNS սերվերները, նոր սերվերներով կիսվելը և ծրագրային տվյալները, որոնք որոշ հեռարձակողներ իրենք են հրապարակում։"
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "Ֆայլն այլևս գոյություն չունի։"
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "Այս հոսքի ենթագրերը հետ են պահում պատկերը, ուստի դրանք անջատվեցին։"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "Երեկոյի ընտրություն"
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Tvheadend ուղեցույց"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "ԱՄՆ"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "ԱՄՆ"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "Միացյալ Թագավորություն և Իռլանդիա"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Մինչև"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Թարմացնել բոլորը"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "Օգտագործել RadioDNS սերվերների համայնքային ցանկը"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Վիդեոելք"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Վիդեոելք վիդեոքարտի միջոցով (փորձնական)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "Վիդեոելքը վիդեոքարտի միջոցով չհաջողվեց, պատկերը կրկին ցուցադրվում է սովորական ձևով։"
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Երբ LinDVB-ն գտնում է աշխատող RadioDNS սերվեր, որը դեռ համայնքային ցանկում չէ, սա պատրաստում է էլ. նամակ LinDVB նախագծին (հաշիվ պետք չէ)։ Ուղարկելուց հետո սերվերը ստուգվում և ավելացվում է ցանկին բոլորի համար։ Ոչինչ ինքնուրույն չի ուղարկվում։"
+
+#: lindvb/ui/dialogs.py
+msgid "When something does not work: switch on the debug mode, repeat what went wrong and attach the log to the bug report."
+msgstr "Երբ ինչ-որ բան չի աշխատում՝ միացրեք վրիպազերծման ռեժիմը, կրկնեք սխալ գնացածը և կցեք մատյանը սխալի հաշվետվությանը։"
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Պատուհան"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Սցենարիստ"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "XMLTV ֆայլեր (.xml կամ .xml.gz)։ Կարելի է միանգամից ընտրել մի քանի ֆայլ։"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "XMLTV ուղեցույցներ (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV՝ բեռնվել է {n} հաղորդում, համադրվել է {matched} IPTV ալիք"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Ձեր էլ. փոստի ծրագիրը կբացվի {address} հասցեին պատրաստված նամակով։ Երբ այն ուղարկեք, սերվերները կստուգվեն և կավելացվեն համայնքային ցանկին բոլորի համար։ LinDVB-ն ինքնուրույն ոչինչ չի ուղարկում։\n\nԱռանց էլ. փոստի ծրագրի՝ պատճենեք տեքստը և ուղարկեք այդ հասցեին «{subject}» թեմայով։\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Ձեր ուղեցույցները"
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "ֆոնային ընդունում"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "ավտո՝ {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "ընտրված ձեռքով"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "սեփական հերթականություն"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "պատճենված կադր առ կադր"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "Tvheadend հոսքից"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "հոսքից"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "ուղեցույցի ալիք {id}"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "համադրված ինքնաշխատ"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "{s} վ-ի ընթացքում տվյալներ չեկան"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "{s} վ առանց տվյալների"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "ուղեցույցի տվյալներ չկան"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "ազատ թյուներ չկա"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "ոչ, նվագարկվում է անմիջապես"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "ներմուծված ցանկ չէ"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "նվագարկվում է"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "ընդունումը կորավ"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "ծառայություն {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "նվագարկչի հոսքը"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "թյուները պետք էր դիտելու կամ ձայնագրելու համար"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "վիդեոքարտի միջոցով (gtk4paintablesink, OpenGL)"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "անընթեռնելի (սերվերը հայտարարում է նվագացանկ)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "դերերում՝ {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "դերերում՝ {names} և ուրիշներ"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "այո, նվագարկվում է timeshift բուֆերից"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last}՝ {n}-ից"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "Համադրվել է {matched} IPTV ալիք, {unmatched}-ն առանց ուղեցույցի"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}.{month}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (առանց timeshift-ի)"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} ժ"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} ր"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{size} now, at most {max}. Save… makes a copy to attach to a bug report."
+msgstr "Այժմ {size}, առավելագույնը {max}։ «Պահպանել…»-ը ստեղծում է պատճեն՝ սխալի հաշվետվությանը կցելու համար։"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · նվազ. {min} %"
+
 msgid "New in the last search"
 msgstr "Նոր՝ վերջին որոնման ժամանակ"
 

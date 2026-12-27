@@ -6542,6 +6542,1200 @@ msgstr "Αντιγράφηκε"
 msgid "Transponders…"
 msgstr "Αναμεταδότες…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(συνέχεια)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "(από {age})"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(επανάλ.)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 ώρα"
+
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "Βρέθηκε 1 δέκτης σε αυτόν τον υπολογιστή."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "Ένας οδηγός από τον ίδιο πάροχο με μια λίστα IPTV ονομάζει τα κανάλια σχεδόν όπως η λίστα. Τα κανάλια του αντιστοιχίζονται πρώτα σε αυτή τη λίστα. Αυτόματα: η λίστα της οποίας η playlist αναφέρει τον οδηγό (url-tvg) ή που προέρχεται από τον ίδιο διακομιστή."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Μια δημόσια λίστα λειτουργικών διακομιστών RadioDNS στο αποθετήριο του LinDVB στο GitHub, που λαμβάνεται μία φορά την ημέρα. Οι διακομιστές ελέγχονται κάθε εβδομάδα· όσοι δεν λειτουργούν αφαιρούνται. Ανενεργό: μόνο οι δικοί σας διακομιστές και όσοι υποδεικνύονται από τους τομείς των ροών."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Προσθήκη αρχείων…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "Προσθήκη οδηγών XMLTV"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Προσθέστε πρώτα μια πηγή XMLTV στις προτιμήσεις (EPG ▸ EPG από το διαδίκτυο)"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "Προσθήκη στη λίστα αγαπημένων"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "Απόγευμα"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "All of {name}"
+msgstr "Όλο το {name}"
+
+#: lindvb/ui/window.py
+msgid "All presets (shuffled)"
+msgstr "Όλες οι προρρυθμίσεις (τυχαία)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Όλες οι ώρες τοπικές · Με επιφύλαξη αλλαγών"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "Επίσης σε"
+
+#: lindvb/ui/dialogs.py
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "Εφαρμογή των αλλαγών όλων των επεξεργασμένων καναλιών (Ctrl+S)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Apply the changes to {n} channels?"
+msgstr "Εφαρμογή των αλλαγών σε {n} κανάλια;"
+
+#: lindvb/ui/dvbi.py
+msgid "Asked in this order, separated by spaces. Press Enter to keep a change; empty brings back the country's registries."
+msgstr "Ερωτώνται με αυτή τη σειρά, χωρισμένα με κενά. Πατήστε Enter για να κρατήσετε μια αλλαγή· το κενό επαναφέρει τα μητρώα της χώρας."
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Αυτόματα (περιοχή του συστήματος)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Ανήκει στη λίστα IPTV:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Δίγλωσσο"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Δεδομένα σταθμών (διαδικτυακό ραδιόφωνο)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Σταθμοί χωρίς RadioDNS των οποίων οι δικές τους εφαρμογές δημοσιεύουν το πρόγραμμα, το τραγούδι που παίζει και τα λογότυπα. Χρησιμοποιείται για τους ραδιοφωνικούς σταθμούς που δεν γνωρίζει το RadioDNS."
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "Κατά ομάδα και όνομα"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "Κατά τους αριθμούς της λίστας DVB-I"
+
+#: lindvb/ui/dvbi.py
+msgid "CAP"
+msgstr "CAP"
+
+#: lindvb/ui/dialogs.py
+msgid "Cable name"
+msgstr "Όνομα καλωδίου"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Χωρητικότητα"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Ηθοποιοί"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "Επεξεργασία καναλιών – {n} κανάλια δεν έχουν εφαρμοστεί ακόμα"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Κανάλια ανά σελίδα"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Επιλογή φακέλου"
+
+#: lindvb/ui/dvbi.py
+msgid "Choose…"
+msgstr "Επιλογή…"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Με υπότιτλους για κωφούς"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Υπότιτλοι για κωφούς"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Υπότιτλοι για κωφούς ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Σχολιαστής"
+
+#: lindvb/ui/dialogs.py
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "Συνήθεις συσκευές: ορίζει τον τύπο και τη συχνότητα της ζώνης χρήστη παραπάνω."
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "Συνδέστε έναν δέκτη και ανοίξτε ξανά τις προτιμήσεις."
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Αντιγραφή κειμένου"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "Δεν ήταν δυνατή η φόρτωση του {name}"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Πλήθος"
+
+#: lindvb/ui/dialogs.py
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "Δημιουργήστε, μετονομάστε, διαγράψτε και αναδιατάξτε τις λίστες αγαπημένων σας."
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "ΝΤΟΚΙΜ."
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "Λίστα DVB-I"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "Λίστα υπηρεσιών DVB-I"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Εκπομπή δεδομένων"
+
+#: lindvb/ui/favourites.py
+msgid "Delete list"
+msgstr "Διαγραφή λίστας"
+
+#: lindvb/ui/favourites.py
+#, python-brace-format
+msgid "Delete the list “{name}”?"
+msgstr "Διαγραφή της λίστας «{name}»;"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Σκηνοθεσία"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Σκηνοθεσία: {names}"
+
+#: lindvb/ui/dialogs.py
+msgid "Discard"
+msgstr "Απόρριψη"
+
+#: lindvb/ui/favourites.py
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "Κάθε λίστα διατηρεί τη δική της σειρά. Ταξινομήστε τα κανάλια μιας λίστας στη λίστα καναλιών: επιλέξτε τη λίστα και σύρετε τα κανάλια ή χρησιμοποιήστε το μενού δεξιού κλικ."
+
+#: lindvb/ui/dialogs.py
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "Κάθε δέκτης στο καλώδιο χρειάζεται διαφορετική ζώνη χρήστη. Ενεργοποιήστε παραπάνω το κοινό καλώδιο κεραίας για όλους."
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "Κενή. Σύρετε κανάλια εδώ ή χρησιμοποιήστε το κουμπί με το βέλος."
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "Ευρώπη"
+
+#: lindvb/favourites.py lindvb/remote.py lindvb/ui/shortcuts.py lindvb/ui/window.py
+msgid "Favourites"
+msgstr "Αγαπημένα"
+
+#: lindvb/ui/favourites.py
+msgid "Favourites Lists"
+msgstr "Λίστες αγαπημένων"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites Lists…"
+msgstr "Λίστες αγαπημένων…"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "Λίστα αγαπημένων"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites lists"
+msgstr "Λίστες αγαπημένων"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Αρχεία ή διευθύνσεις για αναπαραγωγή"
+
+#: lindvb/ui/dialogs.py
+msgid "Fill in from"
+msgstr "Συμπλήρωση από"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Τελική διεύθυνση"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "Τελευταίο επεισόδιο"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "Για κανάλια των οποίων ο τύπος μαντεύτηκε λάθος, π.χ. ροές διαδικτύου ή εισαγόμενες λίστες"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Μετρημένα καρέ"
+
+#: lindvb/ui/dvbi.py
+msgid "Free channels only"
+msgstr "Μόνο ελεύθερα κανάλια"
+
+#: lindvb/ui/dvbi.py
+msgid "Freeview region"
+msgstr "Περιοχή Freeview"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Προέλευση"
+
+#: lindvb/ui/dialogs.py
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "Από την ετικέτα ή το εγχειρίδιο του LNB ή του multiswitch."
+
+#: lindvb/compat.py
+msgid "GStreamer plugins are missing"
+msgstr "Λείπουν πρόσθετα GStreamer"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Καλεσμένοι"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Οδηγός από"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Κλειδί οδηγού"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Ο οδηγός μετονομάστηκε σε {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "Ο οδηγός {name} αφαιρέθηκε"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "Οι ροές διαδικτύου HLS και DASH εγγράφονται με ένα κομμάτι ήχου (την προτιμώμενη γλώσσα, όταν προσφέρεται)."
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "Δέκτες υλικού"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "Δεν ήταν δυνατή η αναπαραγωγή του βίντεο HbbTV: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: η εφαρμογή δεν σηματοδοτείται σε αυτό το κανάλι"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Απόκρυψη λεπτομερειών"
+
+#: lindvb/ui/dialogs.py
+msgid "Higher numbers are used first."
+msgstr "Οι μεγαλύτεροι αριθμοί χρησιμοποιούνται πρώτοι."
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Πώς ο οδηγός και οι πληροφορίες προγράμματος σημειώνουν υπότιτλους, νοηματική γλώσσα, ακουστική περιγραφή και τον πρωτότυπο ήχο: με τα σύμβολα του LinDVB ή όπως το κάνουν τα τηλεοπτικά προγράμματα μιας χώρας (S, SL και AD στο ΗΒ, «Dual» στην Ισπανία, 字 και 解 στην Ιαπωνία). Οι ηλικιακές διαβαθμίσεις ακολουθούν πάντα τη χώρα του σταθμού."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "Λίστα IPTV"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "Στη μνήμη: δεν γράφεται τίποτα στον δίσκο, αλλά η προσωρινή μνήμη καταλαμβάνει RAM. Στον δίσκο: η μεγαλύτερη προσωρινή μνήμη."
+
+#: lindvb/ui/dialogs.py
+msgid "In no favourites list"
+msgstr "Σε καμία λίστα αγαπημένων"
+
+#: lindvb/compat.py
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "Εγκαταστήστε τα πρόσθετα GStreamer base, bad και libav από τη διανομή σας."
+
+#: lindvb/compat.py
+msgid "Install them with:"
+msgstr "Εγκαταστήστε τα με:"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Οδηγοί προγράμματος από το διαδίκτυο (XMLTV) για τα κανάλια IPTV σας, που χρησιμοποιούνται επιπλέον του εκπεμπόμενου EPG. Πολλές playlists έχουν δικό τους οδηγό· προσθέστε όσους θέλετε."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Διάστημα"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "Ιαπωνία"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "Ιαπωνία (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "ΠΑΙΔΙΚΑ"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Αργά τη νύχτα"
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "Το LinDVB δεν βρίσκει αυτά τα στοιχεία GStreamer: {elements}. Η ζωντανή τηλεόραση ή ορισμένα κανάλια ενδέχεται να μην αναπαράγονται."
+
+#: lindvb/ui/dialogs.py
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "Το LinDVB εγγράφει και αναπαράγει σε πολλούς δέκτες ταυτόχρονα και χρησιμοποιεί πρώτα τους δέκτες με την υψηλότερη προτεραιότητα. Τα κανάλια ενός αναμεταδότη μοιράζονται έναν δέκτη."
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "Σύμβολα LinDVB"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "Το Linux δεν έχει ρυθμίσει συσκευή DVB (λείπει το /dev/dvb). Πιθανώς λείπει το πρόγραμμα οδήγησης ή το firmware του δέκτη· το «dmesg | grep -i dvb» δείχνει τι αναφέρει ο πυρήνας."
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Διεύθυνση λίστας"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Επαναφόρτωση του οδηγού"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Φορτώνει το πρόγραμμα των διαδικτυακών και DVB ραδιοφωνικών σταθμών από τους δικούς τους διακομιστές RadioDNS, με ανανέωση κάθε 6 ώρες. Οι αντιστοιχισμένοι σταθμοί παίρνουν και το λογότυπό τους."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Άλματα έντασης"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "Αρχείο M3U"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "Playlist M3U"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "ΤΑΙΝΙΑ"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "ΜΟΥΣ."
+
+#: lindvb/ui/window.py
+msgid "Manage favourites lists…"
+msgstr "Διαχείριση λιστών αγαπημένων…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "Νέα αντιστοίχιση των καναλιών IPTV…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Περισσότερες ρυθμίσεις…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Πρωί"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "Μετακίνηση κάτω στη λίστα καναλιών (Alt+Κάτω)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "Μετακίνηση κάτω στη λίστα αγαπημένων (Alt+Κάτω)"
+
+#: lindvb/ui/window.py
+msgid "Move to the bottom"
+msgstr "Μετακίνηση στο τέλος"
+
+#: lindvb/ui/window.py
+msgid "Move to the top"
+msgstr "Μετακίνηση στην αρχή"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "Μετακίνηση πάνω στη λίστα καναλιών (Alt+Πάνω)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "Μετακίνηση πάνω στη λίστα αγαπημένων (Alt+Πάνω)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Ταινίες απόψε"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Μουσική"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "ΕΙΔΗΣ."
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "Όνομα στη λίστα καναλιών"
+
+#: lindvb/ui/favourites.py
+msgid "Name of the favourites list"
+msgstr "Όνομα της λίστας αγαπημένων"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New Favourites List"
+msgstr "Νέα λίστα αγαπημένων"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Νέοι διακομιστές RadioDNS για την κοινοτική λίστα: {n} (Προτιμήσεις, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Νέο επεισόδιο"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New list"
+msgstr "Νέα λίστα"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "New list…"
+msgstr "Νέα λίστα…"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Νέα εκπομπή"
+
+#: lindvb/ui/dialogs.py
+msgid "No Unicable"
+msgstr "Χωρίς Unicable"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Δεν έχει αντιστοιχιστεί κανάλι οδηγού XMLTV σε αυτό το κανάλι (Προτιμήσεις ▸ EPG ▸ Αντιστοίχιση καναλιών IPTV)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "Δεν έχει φορτωθεί ακόμα οδηγός XMLTV. Προσθέστε μια πηγή XMLTV στις ρυθμίσεις EPG και κατεβάστε πρώτα τον οδηγό· η αντιστοίχιση ξεκινά αυτόματα μετά τη λήψη."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "Δεν υπάρχει ακόμα λίστα αγαπημένων. Χρησιμοποιήστε το αστέρι ενός καναλιού για να δημιουργήσετε μία."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "Καμία πηγή οδηγού δεν έχει εκπομπές για αυτό το κανάλι."
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "Δεν βρέθηκε δέκτης υλικού."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Κανένας νέος διακομιστής"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Δεν ελήφθησαν πίνακες."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Δεν έχει φορτωθεί ακόμα"
+
+#: lindvb/ui/dialogs.py
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "Ενεργό για δέκτες που βρίσκονται στο ίδιο καλώδιο με άλλους δέκτες (loop-through ή διαχωριστής σε μία έξοδο LNB). Χωρίς Unicable λαμβάνουν τότε μόνο μία ζώνη και μία πόλωση κάθε φορά."
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Ένας ανά γραμμή: ένας διακομιστής ως host:port (θύρα 80 = http) ή το όνομα ενός παρόχου RadioDNS, του οποίου ο διακομιστής αναζητείται στο DNS. Οι ροές διαδικτύου δεν φέρουν αναγνωριστικό FM ή DAB για να βρεθεί ο διακομιστής του σταθμού τους, γι' αυτό αυτοί οι διακομιστές ερωτώνται επιπλέον της κοινοτικής λίστας και εκείνου που υποδεικνύει στο DNS ο τομέας της ροής."
+
+#: lindvb/ui/dialogs.py
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "Μόνο για προστατευμένη ζώνη χρήστη (0-255). Συνήθως κενό."
+
+#: lindvb/ui/epg.py lindvb/ui/guidebook.py
+msgid "Only the channels of a favourites list"
+msgstr "Μόνο τα κανάλια μιας λίστας αγαπημένων"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "Άνοιγμα email"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Optional. Your {label} is sent to the service list server only."
+msgstr "Προαιρετικό. Το {label} σας αποστέλλεται μόνο στον διακομιστή της λίστας υπηρεσιών."
+
+#: lindvb/ui/dvbi.py lindvb/ui/scan.py
+msgid "Options"
+msgstr "Επιλογές"
+
+#: lindvb/ui/window.py
+msgid "Order in this list"
+msgstr "Σειρά σε αυτή τη λίστα"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Προέλευση"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Δικοί σας διακομιστές RadioDNS"
+
+#: lindvb/ui/dvbi.py
+msgid "Package"
+msgstr "Πακέτο"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Ηλικιακή διαβάθμιση"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Τμήμα της ημέρας"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Παύση ζωντανής τηλεόρασης, μετάβαση πίσω και διατήρηση της προσωρινής μνήμης ως εγγραφή. Ανενεργό: η ζωντανή τηλεόραση δεν μπορεί να σταματήσει ή να πάει πίσω."
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Please enter a postcode with {n} digits"
+msgstr "Εισαγάγετε ταχυδρομικό κώδικα με {n} ψηφία"
+
+#: lindvb/ui/dvbi.py
+msgid "Prefer antenna, cable and satellite to the internet stream when a channel has both"
+msgstr "Προτίμηση κεραίας, καλωδίου και δορυφόρου έναντι της ροής διαδικτύου όταν ένα κανάλι έχει και τα δύο"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Πρεμιέρα"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Παρουσίαση: {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Παρουσιαστής"
+
+#: lindvb/ui/dvbi.py
+msgid "Press Install again to use the channel numbers of this package."
+msgstr "Πατήστε ξανά Εγκατάσταση για να χρησιμοποιήσετε τους αριθμούς καναλιών αυτού του πακέτου."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Prime time"
+
+#: lindvb/analysis.py lindvb/ui/dialogs.py
+msgid "Priority"
+msgstr "Προτεραιότητα"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Παραγωγός"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Περιοδικό προγράμματος"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Δεδομένα προγράμματος σταθμών"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Οδηγός προγράμματος ραδιοφωνικών σταθμών"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Οδηγός προγράμματος ραδιοφωνικών σταθμών (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Πηγές του οδηγού προγράμματος"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Τρέχουσα εκπομπή από"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Σύμβολα προγράμματος"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Εκπομπές"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "Το πρόγραμμα υπόκειται σε αλλαγές"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (διαδικτυακό ραδιόφωνο)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "Διακομιστές RadioDNS και δεδομένα σταθμών"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} εκπομπές για {m} ραδιοφωνικούς σταθμούς"
+
+#: lindvb/ui/dialogs.py
+msgid "Reception types unknown"
+msgstr "Άγνωστοι τύποι λήψης"
+
+#: lindvb/ui/dvbi.py
+msgid "Region in the list"
+msgstr "Περιοχή στη λίστα"
+
+#: lindvb/ui/dvbi.py
+msgid "Regione"
+msgstr "Regione"
+
+#: lindvb/ui/dvbi.py
+msgid "Registry address"
+msgstr "Διεύθυνση μητρώου"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "Αφαίρεση από τη λίστα αγαπημένων"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Remove from “{name}”"
+msgstr "Αφαίρεση από «{name}»"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "Αφαίρεση του οδηγού και των εκπομπών που είχε μόνο αυτός"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "Αφαίρεση οδηγού {name}…"
+
+#: lindvb/ui/epgsettings.py lindvb/ui/favourites.py lindvb/ui/iptv.py
+msgid "Rename"
+msgstr "Μετονομασία"
+
+#: lindvb/ui/favourites.py
+msgid "Rename Favourites List"
+msgstr "Μετονομασία λίστας αγαπημένων"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Παραλλαγές"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Επανάληψη"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "ΣΕΙΡΑ"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "ΣΟΟΥ"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "ΑΘΛΗΤ."
+
+#: lindvb/chansort.py
+#, python-brace-format
+msgid "Satellite · DiSEqC port {n}"
+msgstr "Δορυφόρος · θύρα DiSEqC {n}"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Settings follow: {profile}"
+msgstr "Οι ρυθμίσεις ακολουθούν: {profile}"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Σκιασμένες: ταινίες · Κόκκινο πλαίσιο: η πρόταση της βραδιάς"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Κοινοποίηση ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Κοινοποίηση στην κοινότητα"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "Κοινοποίηση {n} διακομιστών RadioDNS στην κοινότητα"
+
+#: lindvb/ui/dialogs.py
+msgid "Shared antenna cable"
+msgstr "Κοινό καλώδιο κεραίας"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "Εμφανίζεται ως πηγή στο φίλτρο της λίστας καναλιών. Κενό: το όνομα που δίνει η λίστα στον εαυτό της."
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Εμφανίζει την εικόνα χωρίς να αντιγράφει κάθε καρέ, κάτι που απαιτεί λιγότερο χρόνο επεξεργαστή. Αν αποτύχει, η εικόνα εμφανίζεται ξανά με τον συνήθη τρόπο. Ισχύει μετά την επανεκκίνηση του LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "Ταξινομήστε κατά αριθμό για να μετακινήσετε κανάλια"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "Ταξινόμηση της λίστας καναλιών"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "Πηγή ή ομάδα"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "Στυλ του περιοδικού"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "Υπότιτλοι καναλιών HLS/DASH στην προσωρινή μνήμη"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "Τηλεοπτικό πρόγραμμα"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Πίνακες"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "Το πακέτο Snap μπορεί να χρησιμοποιήσει τους δέκτες μόνο όταν συνδεθεί η διεπαφή DVB του: εκτελέστε «sudo snap connect lindvb:dvb» και ξεκινήστε ξανά το LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "Οι υπότιτλοι WebVTT/TTML ενός καναλιού HLS/DASH μπαίνουν κι αυτοί στην προσωρινή μνήμη χρονομετατόπισης, ώστε το κανάλι να διατηρεί τη χρονομετατόπιση με ενεργούς υπότιτλους. Ανενεργό: το κανάλι αναπαράγεται χωρίς χρονομετατόπιση όσο είναι ενεργοί."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "Ο οδηγός XMLTV φορτώνεται ήδη…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "Η διεύθυνση ενός οδηγού XMLTV (.xml ή .xml.gz). Φορτώνεται ξανά με την Ενημέρωση ή με την επιλογή μενού Ενημέρωση EPG από το διαδίκτυο (XMLTV)."
+
+#: lindvb/ui/favourites.py
+msgid "The channels stay in the channel list."
+msgstr "Τα κανάλια παραμένουν στη λίστα καναλιών."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "Η κοινοτική λίστα και οι δικοί σας διακομιστές RadioDNS, η κοινοποίηση νέων διακομιστών και τα δεδομένα προγράμματος που δημοσιεύουν ορισμένοι σταθμοί μόνοι τους."
+
+#: lindvb/ui/dialogs.py
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "Οι αλλαγές δεν έχουν εφαρμοστεί ακόμα. Χωρίς εφαρμογή χάνονται."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "Το αρχείο δεν υπάρχει πια."
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "Το όνομα που δίνει η λίστα στον εαυτό της"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "The registry offers no service list for {country}."
+msgstr "Το μητρώο δεν προσφέρει λίστα υπηρεσιών για {country}."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "Οι υπότιτλοι αυτής της ροής καθυστερούν την εικόνα, γι' αυτό απενεργοποιήθηκαν."
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "Το {package} θα έπρεπε να τα περιλαμβάνει. Αναφέρετέ το ως σφάλμα."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "Η πρόταση της βραδιάς"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "Δέκτης {n}: {name}"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners"
+msgstr "Δέκτες"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners with the same name share one cable."
+msgstr "Οι δέκτες με το ίδιο όνομα μοιράζονται ένα καλώδιο."
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Οδηγός Tvheadend"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "ΗΠΑ"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "ΗΠΑ"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable"
+msgstr "Unicable"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "Ηνωμένο Βασίλειο και Ιρλανδία"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Έως"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Ενημέρωση όλων"
+
+#: lindvb/ui/dvbi.py
+msgid "Update the channel list automatically (daily)"
+msgstr "Αυτόματη ενημέρωση της λίστας καναλιών (καθημερινά)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "Χρήση της κοινοτικής λίστας διακομιστών RadioDNS"
+
+#: lindvb/ui/dialogs.py
+msgid "User band"
+msgstr "Ζώνη χρήστη"
+
+#: lindvb/ui/dialogs.py
+msgid "User band frequency (MHz)"
+msgstr "Συχνότητα ζώνης χρήστη (MHz)"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Έξοδος βίντεο"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Έξοδος βίντεο μέσω της κάρτας γραφικών (δοκιμή)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "Η έξοδος βίντεο μέσω της κάρτας γραφικών απέτυχε· η εικόνα εμφανίζεται ξανά με τον συνήθη τρόπο."
+
+#: lindvb/ui/dvbi.py
+msgid "Warning! With this switched off, LinDVB can no longer keep your channel list up to date with the channels on air."
+msgstr "Προσοχή! Με αυτό απενεργοποιημένο, το LinDVB δεν μπορεί πλέον να διατηρεί τη λίστα καναλιών σας ενημερωμένη με τα κανάλια που εκπέμπουν."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Όταν το LinDVB βρει έναν λειτουργικό διακομιστή RadioDNS που δεν είναι ακόμα στην κοινοτική λίστα, αυτό ετοιμάζει ένα email προς το έργο LinDVB (δεν χρειάζεται λογαριασμός). Αφού το στείλετε, ο διακομιστής ελέγχεται και προστίθεται στη λίστα για όλους. Τίποτα δεν αποστέλλεται από μόνο του."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Παράθυρο"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Σενάριο"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "Αρχεία XMLTV (.xml ή .xml.gz). Μπορούν να επιλεγούν πολλά αρχεία μαζί."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "Οδηγοί XMLTV (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: φορτώθηκαν {n} εκπομπές, αντιστοιχίστηκαν {matched} κανάλια IPTV"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Το πρόγραμμα email σας ανοίγει με ένα έτοιμο μήνυμα προς {address}. Όταν το στείλετε, οι διακομιστές ελέγχονται και προστίθενται στην κοινοτική λίστα για όλους. Το LinDVB δεν στέλνει τίποτα από μόνο του.\n\nΧωρίς πρόγραμμα email: αντιγράψτε το κείμενο και στείλτε το σε αυτή τη διεύθυνση με θέμα «{subject}».\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Οι οδηγοί σας"
+
+#: lindvb/ui/dvbi.py
+msgid "Your region selects the regional channels and their numbering."
+msgstr "Η περιοχή σας επιλέγει τα περιφερειακά κανάλια και την αρίθμησή τους."
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "μια λήψη στο παρασκήνιο"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "αυτόματα: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "επιλεγμένο χειροκίνητα"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "προσαρμοσμένη σειρά"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "e.g. {example}"
+msgstr "π.χ. {example}"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "αντιγραφή καρέ προς καρέ"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "από τη ροή του Tvheadend"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "από τη ροή"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "κανάλι οδηγού {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "περιθώριο"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "αντιστοιχίστηκε αυτόματα"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "δεν έφτασαν δεδομένα εντός {s} s"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "χωρίς δεδομένα για {s} s"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "χωρίς δεδομένα οδηγού"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "κανένας ελεύθερος δέκτης"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "όχι, αναπαράγεται απευθείας"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "δεν είναι εισαγόμενη λίστα"
+
+#: lindvb/ui/dialogs.py
+msgid "not connected"
+msgstr "μη συνδεδεμένο"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "pixel"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "αναπαράγεται"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "η λήψη χάθηκε"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "υπηρεσία {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "η ροή της συσκευής αναπαραγωγής"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "ο δέκτης χρειαζόταν για παρακολούθηση ή εγγραφή"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "μέσω της κάρτας γραφικών (gtk4paintablesink, OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "άγνωστο σφάλμα"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "μη αναγνώσιμο (ο διακομιστής ανακοινώνει playlist)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "με {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "με {names} κ.ά."
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "ναι, αναπαράγεται από την προσωρινή μνήμη χρονομετατόπισης"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} από {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "Αντιστοιχίστηκαν {matched} κανάλια IPTV, {unmatched} χωρίς οδηγό"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}/{month}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (χωρίς χρονομετατόπιση)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} could not start ({m}), showing {other} instead"
+msgstr "Το {name} δεν μπόρεσε να ξεκινήσει ({m}), εμφανίζεται το {other}"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} κανάλια · σύρετε για αναδιάταξη"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} ώρες"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} λεπ."
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "Βρέθηκαν {n} δέκτες σε αυτόν τον υπολογιστή."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · ελάχ. {min} %"
+
 msgid "New in the last search"
 msgstr "Νέα στην τελευταία αναζήτηση"
 

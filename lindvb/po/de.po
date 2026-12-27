@@ -7255,8 +7255,6 @@ msgstr "Tvheadend-Programmführer"
 msgid "Until"
 msgstr "Bis"
 
-msgid "automatic"
-msgstr "automatisch"
 
 msgid "chosen by hand"
 msgstr "von Hand gewählt"
@@ -7643,6 +7641,108 @@ msgstr "Kopiert"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transponder…"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "Zur Favoritenliste hinzufügen"
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "Nach Gruppe und Name"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "Nach den Nummern der DVB-I-Liste"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Ordner wählen"
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "Leer. Sender hierher ziehen oder die Pfeiltaste verwenden."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "Favoritenliste"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Dateien oder Adressen zum Abspielen"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "Für Sender, deren Art falsch erkannt wurde, z. B. Internet-Streams oder importierte Listen"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "HLS- und DASH-Internet-Streams werden mit einer Tonspur aufgenommen (der bevorzugten Sprache, wenn sie angeboten wird)."
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "In der Senderliste nach unten (Alt+Runter)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "In der Favoritenliste nach unten (Alt+Runter)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "In der Senderliste nach oben (Alt+Hoch)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "In der Favoritenliste nach oben (Alt+Hoch)"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "Name in der Senderliste"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "Noch keine Favoritenliste. Mit dem Stern eines Senders legen Sie eine an."
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "Aus der Favoritenliste entfernen"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "Wird im Filter der Senderliste als Quelle angezeigt. Leer: der Name, den sich die Liste selbst gibt."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "Zum Verschieben nach Nummer sortieren"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "Senderliste sortieren"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "Quelle oder Gruppe"
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "Der Name, den sich die Liste selbst gibt"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "Reserve"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "seit {s} s keine Daten"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "Pixel"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} Sender · ziehen zum Umsortieren"
 
 msgid "New in the last search"
 msgstr "Neu beim letzten Suchlauf"

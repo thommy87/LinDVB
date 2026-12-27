@@ -6693,6 +6693,403 @@ msgstr "कॉपी हो गया"
 msgid "Transponders…"
 msgstr "ट्रांसपोंडर…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(जारी)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "({age}+)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(पुनः प्रसारण)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 घंटा"
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "किसी IPTV सूची के ही प्रदाता की गाइड चैनलों के नाम लगभग उसी सूची जैसे रखती है। इसके चैनल पहले उसी सूची से मिलाए जाते हैं। स्वचालित: वह सूची जिसकी प्लेलिस्ट गाइड का नाम बताती है (url-tvg) या जो उसी सर्वर से आती है।"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "दोपहर"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "सभी समय स्थानीय · परिवर्तन संभव"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "इसमें भी"
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "स्वचालित (सिस्टम का क्षेत्र)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "IPTV सूची से संबंधित:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "द्विभाषी"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "कलाकार"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "प्रति पृष्ठ चैनल"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "बधिरों के लिए उपशीर्षक सहित"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "कमेंटेटर"
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "डॉक्यू"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "DVB-I सूची"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "DVB-I सेवा सूची"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "डेटा प्रसारण"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "निर्देशक"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "निर्देशक: {names}"
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "यूरोप"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "चलाने के लिए फ़ाइलें या पते"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "अंतिम एपिसोड"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "स्रोत"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "अतिथि"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "गाइड का स्रोत"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "गाइड कुंजी"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "HLS और DASH इंटरनेट स्ट्रीम एक ऑडियो ट्रैक के साथ रिकॉर्ड होती हैं (पसंदीदा भाषा, यदि उपलब्ध हो)।"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "विवरण छिपाएँ"
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "गाइड और कार्यक्रम जानकारी उपशीर्षक, सांकेतिक भाषा, ऑडियो विवरण और मूल ध्वनि को कैसे चिह्नित करें: LinDVB के प्रतीकों से या जैसे किसी देश की टीवी सूचियाँ करती हैं (यूके में S, SL और AD, स्पेन में “Dual”, जापान में 字 और 解)। आयु रेटिंग हमेशा प्रसारक के देश के अनुसार होती है।"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "IPTV सूची"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "जापान"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "जापान (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "बाल"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "देर रात"
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "LinDVB प्रतीक"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "सूची का पता"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "M3U फ़ाइल"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "M3U प्लेलिस्ट"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "फ़िल्म"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "संगीत"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "IPTV चैनल फिर से मिलाए जा रहे हैं…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "सुबह"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "आज रात की फ़िल्में"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "संगीत"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "ख़बर"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "नया एपिसोड"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "नया कार्यक्रम"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "इस चैनल से कोई XMLTV गाइड चैनल नहीं मिलाया गया है (सेटिंग्स ▸ EPG ▸ IPTV चैनल मिलाएँ)।"
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "किसी भी गाइड स्रोत में इस चैनल के कार्यक्रम नहीं हैं।"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "मूल"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "आयु रेटिंग"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "दिन का समय"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "प्रीमियर"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "प्रस्तुतकर्ता: {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "प्रस्तुतकर्ता"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "प्राइम टाइम"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "निर्माता"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "कार्यक्रम पत्रिका"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "कार्यक्रम गाइड के स्रोत"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "वर्तमान कार्यक्रम का स्रोत"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "कार्यक्रम प्रतीक"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "कार्यक्रमों में परिवर्तन संभव है"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "गाइड {name} हटाई जा रही है…"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "पुनः प्रसारण"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "सीरियल"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "शो"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "खेल"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "छायांकित: फ़िल्में · लाल फ़्रेम: आज रात की पसंद"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "पत्रिका की शैली"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "टीवी कार्यक्रम"
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "XMLTV गाइड पहले से लोड हो रही है…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "आज रात की पसंद"
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Tvheadend गाइड"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "अमेरिका"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "अमेरिका"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "यूनाइटेड किंगडम और आयरलैंड"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "तक"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "लेखक"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "स्वचालित: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "हाथ से चुना गया"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "अपना क्रम"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "Tvheadend स्ट्रीम से"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "स्ट्रीम से"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "गाइड चैनल {id}"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "स्वचालित रूप से मिलाया गया"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "कोई गाइड डेटा नहीं"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "आयात की गई सूची नहीं"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "{names} के साथ"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "{names} और अन्य के साथ"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{n} में से {first}–{last}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "{matched} IPTV चैनल मिलाए गए, {unmatched} बिना गाइड के"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}/{month}"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} घंटे"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} मिनट"
+
 msgid "New in the last search"
 msgstr "पिछली खोज में नए"
 

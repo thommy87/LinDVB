@@ -6542,6 +6542,1200 @@ msgstr "Cóipeáilte"
 msgid "Transponders…"
 msgstr "Trasfhreagróirí…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(ar lean)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "(ó {age} suas)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(athchraoladh)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 uair"
+
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "Aimsíodh 1 tiúnóir sa ríomhaire seo."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "Ainmníonn eolaire ón soláthraí céanna le liosta IPTV na cainéil beagnach mar a dhéanann an liosta. Meaitseáiltear a chainéil leis an liosta sin ar dtús. Uathoibríoch: an liosta a n-ainmníonn a sheinmliosta an t-eolaire (url-tvg) nó a thagann ón bhfreastalaí céanna."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Liosta poiblí de fhreastalaithe RadioDNS a oibríonn i stór LinDVB ar GitHub, íoslódáilte uair sa lá. Seiceáiltear na freastalaithe gach seachtain; baintear na cinn mharbha. As: do fhreastalaithe féin amháin agus na cinn a ainmníonn fearainn na sruthanna."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Cuir comhaid leis…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "Cuir eolairí XMLTV leis"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Cuir foinse XMLTV leis sna sainroghanna ar dtús (EPG ▸ EPG idirlín)"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "Cuir leis an liosta ceanáin"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "Tráthnóna"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "All of {name}"
+msgstr "{name} ar fad"
+
+#: lindvb/ui/window.py
+msgid "All presets (shuffled)"
+msgstr "Na réamhshocruithe go léir (measctha)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Gach am áitiúil · Faoi réir athraithe"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "Freisin i"
+
+#: lindvb/ui/dialogs.py
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "Cuir athruithe na gcainéal go léir a cuireadh in eagar i bhfeidhm (Ctrl+S)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Apply the changes to {n} channels?"
+msgstr "Cuir na hathruithe i bhfeidhm ar {n} cainéal?"
+
+#: lindvb/ui/dvbi.py
+msgid "Asked in this order, separated by spaces. Press Enter to keep a change; empty brings back the country's registries."
+msgstr "Fiafraítear san ord seo iad, scartha le spásanna. Brúigh Enter chun athrú a choinneáil; tugann folamh clárlanna na tíre ar ais."
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Uathoibríoch (réigiún an chórais)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Baineann le liosta IPTV:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Dátheangach"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Sonraí craoltóirí (raidió idirlín)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Craoltóirí gan RadioDNS a fhoilsíonn a n-aipeanna féin a sceideal, an t-amhrán ar an aer agus lógónna na stáisiún. Úsáidtear é do na stáisiúin raidió nach bhfuil aithne ag RadioDNS orthu."
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "De réir grúpa agus ainm"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "De réir uimhreacha an liosta DVB-I"
+
+#: lindvb/ui/dvbi.py
+msgid "CAP"
+msgstr "CAP"
+
+#: lindvb/ui/dialogs.py
+msgid "Cable name"
+msgstr "Ainm an chábla"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Toilleadh"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Foireann"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "Eagarthóir stáisiún – {n} cainéal nár cuireadh i bhfeidhm fós"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Cainéil ar leathanach"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Roghnaigh fillteán"
+
+#: lindvb/ui/dvbi.py
+msgid "Choose…"
+msgstr "Roghnaigh…"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Le fotheidil do dhaoine bodhra"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Fotheidil do dhaoine bodhra"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Fotheidil do dhaoine bodhra ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Tráchtaire"
+
+#: lindvb/ui/dialogs.py
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "Gléasanna coitianta: socraíonn sé cineál agus minicíocht an bhanna úsáideora thuas."
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "Ceangail tiúnóir agus oscail na sainroghanna arís."
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Cóipeáil an téacs"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "Níorbh fhéidir {name} a lódáil"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Líon"
+
+#: lindvb/ui/dialogs.py
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "Cruthaigh, athainmnigh, scrios agus athordaigh do liostaí ceanáin."
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "DOC"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "Liosta DVB-I"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "Liosta seirbhísí DVB-I"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Craoladh sonraí"
+
+#: lindvb/ui/favourites.py
+msgid "Delete list"
+msgstr "Scrios an liosta"
+
+#: lindvb/ui/favourites.py
+#, python-brace-format
+msgid "Delete the list “{name}”?"
+msgstr "Scrios an liosta “{name}”?"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Stiúrthóir"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Stiúrthóir: {names}"
+
+#: lindvb/ui/dialogs.py
+msgid "Discard"
+msgstr "Caith uait"
+
+#: lindvb/ui/favourites.py
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "Coinníonn gach liosta a ord féin. Sórtáil cainéil liosta sa liosta cainéal: roghnaigh an liosta, ansin tarraing na cainéil nó úsáid an roghchlár deaschliceála."
+
+#: lindvb/ui/dialogs.py
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "Teastaíonn banna úsáideora difriúil ó gach tiúnóir ar an gcábla. Cas air an cábla aeróige comhroinnte thuas dóibh go léir."
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "Folamh. Tarraing cainéil anseo nó úsáid an cnaipe saighde."
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "An Eoraip"
+
+#: lindvb/favourites.py lindvb/remote.py lindvb/ui/shortcuts.py lindvb/ui/window.py
+msgid "Favourites"
+msgstr "Ceanáin"
+
+#: lindvb/ui/favourites.py
+msgid "Favourites Lists"
+msgstr "Liostaí ceanáin"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites Lists…"
+msgstr "Liostaí ceanáin…"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "Liosta ceanáin"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites lists"
+msgstr "Liostaí ceanáin"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Comhaid nó seoltaí le seinm"
+
+#: lindvb/ui/dialogs.py
+msgid "Fill in from"
+msgstr "Líon isteach ó"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Seoladh deiridh"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "An eipeasóid dheireanach"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "Do chainéil ar tomhaiseadh a gcineál go mícheart, m.sh. sruthanna idirlín nó liostaí iompórtáilte"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Frámaí tomhaiste"
+
+#: lindvb/ui/dvbi.py
+msgid "Free channels only"
+msgstr "Cainéil saor in aisce amháin"
+
+#: lindvb/ui/dvbi.py
+msgid "Freeview region"
+msgstr "Réigiún Freeview"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Ó"
+
+#: lindvb/ui/dialogs.py
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "Ó lipéad nó lámhleabhar an LNB nó an ilsciorrthóra."
+
+#: lindvb/compat.py
+msgid "GStreamer plugins are missing"
+msgstr "Tá breiseáin GStreamer ar iarraidh"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Aíonna"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Eolaire ó"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Eochair an eolaire"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Athainmníodh an t-eolaire go {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "Baineadh an t-eolaire {name}"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "Taifeadtar sruthanna idirlín HLS agus DASH le rian fuaime amháin (an teanga is fearr leat nuair a thairgtear í)."
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "Tiúnóirí crua-earraí"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "Níorbh fhéidir físeán HbbTV a sheinm: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: níl an feidhmchlár comharthaithe ar an gcainéal seo"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Folaigh na sonraí"
+
+#: lindvb/ui/dialogs.py
+msgid "Higher numbers are used first."
+msgstr "Úsáidtear uimhreacha níos airde ar dtús."
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Conas a mharcálann an t-eolaire agus faisnéis an chláir fotheidil, teanga chomharthaíochta, closcríobh agus an fhuaim bhunaidh: le siombailí LinDVB nó mar a dhéanann liostaí teilifíse tíre (S, SL agus AD sa RA, “Dual” sa Spáinn, 字 agus 解 sa tSeapáin). Leanann rátálacha aoise tír an chraoltóra i gcónaí."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "Liosta IPTV"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "I gcuimhne: ní scríobhtar aon rud ar an diosca, ach tógann an maolán RAM. Ar diosca: an maolán is mó."
+
+#: lindvb/ui/dialogs.py
+msgid "In no favourites list"
+msgstr "I liosta ceanáin ar bith"
+
+#: lindvb/compat.py
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "Suiteáil na breiseáin GStreamer base, bad agus libav ó do dháileadh."
+
+#: lindvb/compat.py
+msgid "Install them with:"
+msgstr "Suiteáil iad le:"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Eolairí clár idirlín (XMLTV) do do chainéil IPTV, á n-úsáid chomh maith leis an EPG craolta. Tá eolaire dá gcuid féin ag go leor seinmliostaí; cuir an oiread leis agus is mian leat."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Eatramh"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "An tSeapáin"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "An tSeapáin (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "PÁISTÍ"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Déanach san oíche"
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "Ní féidir le LinDVB na heilimintí GStreamer seo a aimsiú: {elements}. B'fhéidir nach seinnfear teilifís bheo nó roinnt cainéal."
+
+#: lindvb/ui/dialogs.py
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "Taifeadann agus seinneann LinDVB ar roinnt tiúnóirí ag an am céanna agus úsáideann sé na tiúnóirí is airde tosaíocht ar dtús. Roinneann cainéil ar an trasfhreagróir céanna tiúnóir."
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "Siombailí LinDVB"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "Níor shocraigh Linux gléas DVB (tá /dev/dvb ar iarraidh). Is dócha go bhfuil tiománaí nó dochtearraí an tiúnóra ar iarraidh; taispeánann “dmesg | grep -i dvb” cad a thuairiscíonn an eithne."
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Seoladh an liosta"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Lódáil an t-eolaire arís"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Lódálann sé sceideal stáisiún raidió idirlín agus DVB ó fhreastalaithe RadioDNS na stáisiún féin, athnuaite gach 6 huaire. Faigheann stáisiúin mheaitseáilte a lógó freisin."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Léimeanna airde"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "Comhad M3U"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "Seinmliosta M3U"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "FILM"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "CEOL"
+
+#: lindvb/ui/window.py
+msgid "Manage favourites lists…"
+msgstr "Bainistigh liostaí ceanáin…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "Na cainéil IPTV á meaitseáil arís…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Tuilleadh socruithe…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Maidin"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "Bog síos sa liosta cainéal (Alt+Síos)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "Bog síos sa liosta ceanáin (Alt+Síos)"
+
+#: lindvb/ui/window.py
+msgid "Move to the bottom"
+msgstr "Bog go dtí an bun"
+
+#: lindvb/ui/window.py
+msgid "Move to the top"
+msgstr "Bog go dtí an barr"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "Bog suas sa liosta cainéal (Alt+Suas)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "Bog suas sa liosta ceanáin (Alt+Suas)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Scannáin anocht"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Ceol"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "NUACHT"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "Ainm sa liosta cainéal"
+
+#: lindvb/ui/favourites.py
+msgid "Name of the favourites list"
+msgstr "Ainm an liosta ceanáin"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New Favourites List"
+msgstr "Liosta ceanáin nua"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Freastalaithe RadioDNS nua don liosta pobail: {n} (Sainroghanna, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Eipeasóid nua"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New list"
+msgstr "Liosta nua"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "New list…"
+msgstr "Liosta nua…"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Clár nua"
+
+#: lindvb/ui/dialogs.py
+msgid "No Unicable"
+msgstr "Gan Unicable"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Níl aon chainéal eolaire XMLTV meaitseáilte leis an gcainéal seo (Sainroghanna ▸ EPG ▸ Meaitseáil cainéil IPTV)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "Níl aon eolaire XMLTV lódáilte fós. Cuir foinse XMLTV leis i socruithe EPG agus íoslódáil an t-eolaire ar dtús; tosaíonn an meaitseáil go huathoibríoch tar éis na híoslódála."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "Níl liosta ceanáin ann fós. Úsáid réalta cainéil chun ceann a dhéanamh."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "Níl cláir don chainéal seo ag foinse eolaire ar bith."
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "Níor aimsíodh aon tiúnóir crua-earraí."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Gan freastalaithe nua"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Níor fuarthas aon táblaí."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Gan lódáil fós"
+
+#: lindvb/ui/dialogs.py
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "Air do thiúnóirí atá ar an gcábla céanna le tiúnóirí eile (lúbtharlú nó scoilteoir ar aschur LNB amháin). Gan Unicable ní fhaigheann siad ansin ach banna agus polarú amháin ag an am."
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Ceann in aghaidh na líne: freastalaí mar óstach:port (port 80 = http), nó ainm soláthraí RadioDNS, a lorgaítear a fhreastalaí in DNS. Níl aon aitheantas FM nó DAB ag sruthanna idirlín chun freastalaí a stáisiúin a aimsiú, mar sin fiafraítear de na freastalaithe seo chomh maith leis an liosta pobail agus an ceann a ainmníonn fearann an tsrutha in DNS."
+
+#: lindvb/ui/dialogs.py
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "Do bhanna úsáideora cosanta amháin (0-255). Folamh de ghnáth."
+
+#: lindvb/ui/epg.py lindvb/ui/guidebook.py
+msgid "Only the channels of a favourites list"
+msgstr "Cainéil liosta ceanáin amháin"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "Oscail ríomhphost"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Optional. Your {label} is sent to the service list server only."
+msgstr "Roghnach. Ní sheoltar do {label} ach chuig freastalaí an liosta seirbhísí."
+
+#: lindvb/ui/dvbi.py lindvb/ui/scan.py
+msgid "Options"
+msgstr "Roghanna"
+
+#: lindvb/ui/window.py
+msgid "Order in this list"
+msgstr "Ord sa liosta seo"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Bunús"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Freastalaithe RadioDNS féin"
+
+#: lindvb/ui/dvbi.py
+msgid "Package"
+msgstr "Pacáiste"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Rátáil aoise"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Tráth den lá"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Cuir teilifís bheo ar sos, léim siar agus coinnigh an maolán mar thaifeadadh. As: ní féidir teilifís bheo a chur ar sos ná léim siar."
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Please enter a postcode with {n} digits"
+msgstr "Cuir isteach cód poist le {n} dhigit"
+
+#: lindvb/ui/dvbi.py
+msgid "Prefer antenna, cable and satellite to the internet stream when a channel has both"
+msgstr "Is fearr aeróg, cábla agus satailít ná an sruth idirlín nuair atá an dá cheann ag cainéal"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Céadléiriú"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Á chur i láthair ag {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Láithreoir"
+
+#: lindvb/ui/dvbi.py
+msgid "Press Install again to use the channel numbers of this package."
+msgstr "Brúigh Suiteáil arís chun uimhreacha cainéal an phacáiste seo a úsáid."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Buaicam"
+
+#: lindvb/analysis.py lindvb/ui/dialogs.py
+msgid "Priority"
+msgstr "Tosaíocht"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Léiritheoir"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Iris clár"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Sonraí clár na gcraoltóirí"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Eolaire clár stáisiún raidió"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Eolaire clár stáisiún raidió (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Foinsí an eolaire clár"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Clár reatha ó"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Siombailí clár"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Cláir"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "Tá na cláir faoi réir athraithe"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (raidió idirlín)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "Freastalaithe RadioDNS agus sonraí craoltóirí"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} clár do {m} stáisiún raidió"
+
+#: lindvb/ui/dialogs.py
+msgid "Reception types unknown"
+msgstr "Cineálacha glactha anaithnid"
+
+#: lindvb/ui/dvbi.py
+msgid "Region in the list"
+msgstr "Réigiún sa liosta"
+
+#: lindvb/ui/dvbi.py
+msgid "Regione"
+msgstr "Regione"
+
+#: lindvb/ui/dvbi.py
+msgid "Registry address"
+msgstr "Seoladh na clárlainne"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "Bain den liosta ceanáin"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Remove from “{name}”"
+msgstr "Bain de “{name}”"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "Bain an t-eolaire agus na cláir nach raibh ach aige"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "An t-eolaire {name} á bhaint…"
+
+#: lindvb/ui/epgsettings.py lindvb/ui/favourites.py lindvb/ui/iptv.py
+msgid "Rename"
+msgstr "Athainmnigh"
+
+#: lindvb/ui/favourites.py
+msgid "Rename Favourites List"
+msgstr "Athainmnigh an liosta ceanáin"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Leaganacha"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Athchraoladh"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "SRAITH"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "SEÓ"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "SPÓRT"
+
+#: lindvb/chansort.py
+#, python-brace-format
+msgid "Satellite · DiSEqC port {n}"
+msgstr "Satailít · port DiSEqC {n}"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Settings follow: {profile}"
+msgstr "Leanann na socruithe: {profile}"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Scáthaithe: scannáin · Fráma dearg: rogha na hoíche"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Comhroinn ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Comhroinn leis an bpobal"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "Comhroinn {n} freastalaí RadioDNS leis an bpobal"
+
+#: lindvb/ui/dialogs.py
+msgid "Shared antenna cable"
+msgstr "Cábla aeróige comhroinnte"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "Taispeántar é mar an fhoinse i scagaire an liosta cainéal. Folamh: an t-ainm a thugann an liosta air féin."
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Taispeánann sé an pictiúr gan gach fráma a chóipeáil, rud a thógann níos lú ama próiseálaí. Má theipeann air, taispeántar an pictiúr ar an ngnáthbhealach arís. Tagann sé i bhfeidhm nuair a thosaítear LinDVB arís."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "Sórtáil de réir uimhreach chun cainéil a bhogadh"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "Sórtáil an liosta cainéal"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "Foinse nó grúpa"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "Stíl na hirise"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "Fotheidil cainéal HLS/DASH sa mhaolán"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "Liostaí teilifíse"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Táblaí"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "Ní féidir leis an bpacáiste Snap na tiúnóirí a úsáid go dtí go mbeidh a chomhéadan DVB ceangailte: rith “sudo snap connect lindvb:dvb” agus tosaigh LinDVB arís."
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "Téann fotheidil WebVTT/TTML cainéil HLS/DASH isteach sa mhaolán timeshift freisin, ionas go gcoinníonn an cainéal a timeshift le fotheidil air. As: seinntear an cainéal gan timeshift fad is atá siad air."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "Tá an t-eolaire XMLTV á lódáil cheana…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "Seoladh eolaire XMLTV (.xml nó .xml.gz). Lódáiltear arís é le Nuashonraigh nó leis an iontráil roghchláir Nuashonraigh EPG idirlín (XMLTV)."
+
+#: lindvb/ui/favourites.py
+msgid "The channels stay in the channel list."
+msgstr "Fanann na cainéil sa liosta cainéal."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "An liosta pobail agus do fhreastalaithe RadioDNS féin, freastalaithe nua a chomhroinnt, agus na sonraí clár a fhoilsíonn roinnt craoltóirí iad féin."
+
+#: lindvb/ui/dialogs.py
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "Níor cuireadh na heagarthóireachtaí i bhfeidhm fós. Gan iad a chur i bhfeidhm, caillfear iad."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "Níl an comhad ann a thuilleadh."
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "An t-ainm a thugann an liosta air féin"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "The registry offers no service list for {country}."
+msgstr "Ní thairgeann an chlárlann aon liosta seirbhísí do {country}."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "Coinníonn fotheidil an tsrutha seo an pictiúr siar, mar sin múchadh iad."
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "Ba cheart go mbeadh siad sa {package}. Tuairiscigh é seo mar fhabht, le do thoil."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "Rogha na hoíche"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "Tiúnóir {n}: {name}"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners"
+msgstr "Tiúnóirí"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners with the same name share one cable."
+msgstr "Roinneann tiúnóirí leis an ainm céanna cábla amháin."
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Eolaire Tvheadend"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "SAM"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "SAM"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable"
+msgstr "Unicable"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "An Ríocht Aontaithe agus Éire"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Go dtí"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Nuashonraigh gach ceann"
+
+#: lindvb/ui/dvbi.py
+msgid "Update the channel list automatically (daily)"
+msgstr "Nuashonraigh an liosta cainéal go huathoibríoch (go laethúil)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "Úsáid liosta pobail na bhfreastalaithe RadioDNS"
+
+#: lindvb/ui/dialogs.py
+msgid "User band"
+msgstr "Banna úsáideora"
+
+#: lindvb/ui/dialogs.py
+msgid "User band frequency (MHz)"
+msgstr "Minicíocht an bhanna úsáideora (MHz)"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Aschur físe"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Aschur físe tríd an gcárta grafaice (tástáil)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "Theip ar aschur físe tríd an gcárta grafaice; taispeántar an pictiúr ar an ngnáthbhealach arís."
+
+#: lindvb/ui/dvbi.py
+msgid "Warning! With this switched off, LinDVB can no longer keep your channel list up to date with the channels on air."
+msgstr "Rabhadh! Leis seo múchta, ní féidir le LinDVB do liosta cainéal a choinneáil cothrom le dáta leis na cainéil ar an aer a thuilleadh."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Nuair a aimsíonn LinDVB freastalaí RadioDNS a oibríonn nach bhfuil ar an liosta pobail fós, ullmhaíonn sé seo ríomhphost chuig tionscadal LinDVB (níl cuntas ag teastáil). Tar éis duit é a sheoladh, seiceáiltear an freastalaí agus cuirtear leis an liosta é do chách. Ní sheoltar aon rud as féin."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Fuinneog"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Scríbhneoir"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "Comhaid XMLTV (.xml nó .xml.gz). Is féidir roinnt comhad a roghnú ag an am céanna."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "Eolairí XMLTV (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: {n} clár lódáilte, {matched} cainéal IPTV meaitseáilte"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Osclaíonn do ríomhchlár ríomhphoist le teachtaireacht ullmhaithe chuig {address}. Nuair a sheolann tú é, seiceáiltear na freastalaithe agus cuirtear leis an liosta pobail iad do chách. Ní sheolann LinDVB aon rud as féin.\n\nGan ríomhchlár ríomhphoist: cóipeáil an téacs agus seol chuig an seoladh sin é leis an ábhar “{subject}”.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Do chuid eolairí"
+
+#: lindvb/ui/dvbi.py
+msgid "Your region selects the regional channels and their numbering."
+msgstr "Roghnaíonn do réigiún na cainéil réigiúnacha agus a n-uimhriú."
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "glacadh sa chúlra"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "uathoibríoch: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "roghnaithe de láimh"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "ord saincheaptha"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "e.g. {example}"
+msgstr "m.sh. {example}"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "cóipeáilte fráma ar fhráma"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "ó shruth Tvheadend"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "ón sruth"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "cainéal eolaire {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "corrlach"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "meaitseáilte go huathoibríoch"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "níor tháinig aon sonraí laistigh de {s} s"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "gan sonraí le {s} s"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "gan sonraí eolaire"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "gan tiúnóir saor"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "níl, seinnte go díreach"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "ní liosta iompórtáilte é"
+
+#: lindvb/ui/dialogs.py
+msgid "not connected"
+msgstr "gan cheangal"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "picteilín"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "á sheinm"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "cailleadh an glacadh"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "seirbhís {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "sruth an tseinnteora"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "bhí an tiúnóir ag teastáil le féachaint nó le taifeadadh"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "tríd an gcárta grafaice (gtk4paintablesink, OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "earráid anaithnid"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "doléite (fógraíonn an freastalaí seinmliosta)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "le {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "le {names} agus daoine eile"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "is ea, seinnte ón maolán timeshift"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} as {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "{matched} cainéal IPTV meaitseáilte, {unmatched} gan eolaire"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}/{month}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (gan timeshift)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} could not start ({m}), showing {other} instead"
+msgstr "Níorbh fhéidir {name} a thosú ({m}), {other} á thaispeáint ina áit"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} cainéal · tarraing chun athordú"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} uair"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} nóim."
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "Aimsíodh {n} tiúnóir sa ríomhaire seo."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · íos. {min} %"
+
 msgid "New in the last search"
 msgstr "Nua sa chuardach deireanach"
 

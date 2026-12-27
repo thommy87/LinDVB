@@ -6542,6 +6542,1200 @@ msgstr "Nukopijuota"
 msgid "Transponders…"
 msgstr "Retransliatoriai…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(tęsinys)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "(nuo {age} m.)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(kart.)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 val."
+
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "Šiame kompiuteryje rastas 1 imtuvas."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "To paties tiekėjo kaip IPTV sąrašo gidas kanalus vadina beveik taip pat kaip sąrašas. Jo kanalai pirmiausia susiejami su tuo sąrašu. Automatiškai: sąrašas, kurio grojaraštis nurodo gidą (url-tvg) arba kuris gaunamas iš to paties serverio."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Viešas veikiančių RadioDNS serverių sąrašas LinDVB saugykloje „GitHub“, atsisiunčiamas kartą per dieną. Serveriai tikrinami kas savaitę; neveikiantys pašalinami. Išjungta: tik jūsų pačių serveriai ir tie, kuriuos nurodo srautų domenai."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Pridėti failų…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "Pridėti XMLTV gidų"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Pirmiausia nuostatose pridėkite XMLTV šaltinį (EPG ▸ Interneto EPG)"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "Pridėti į mėgstamųjų sąrašą"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "Popietė"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "All of {name}"
+msgstr "Visa {name}"
+
+#: lindvb/ui/window.py
+msgid "All presets (shuffled)"
+msgstr "Visos išankstinės nuostatos (sumaišytos)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Visas laikas vietinis · Galimi pakeitimai"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "Taip pat"
+
+#: lindvb/ui/dialogs.py
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "Taikyti visų redaguotų kanalų pakeitimus (Ctrl+S)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Apply the changes to {n} channels?"
+msgstr "Taikyti pakeitimus {n} kanalams?"
+
+#: lindvb/ui/dvbi.py
+msgid "Asked in this order, separated by spaces. Press Enter to keep a change; empty brings back the country's registries."
+msgstr "Klausiama šia tvarka, atskiriant tarpais. Spauskite Enter, kad išsaugotumėte pakeitimą; tuščia atkuria šalies registrus."
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Automatiškai (sistemos regionas)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Priklauso IPTV sąrašui:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Dvikalbis"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Transliuotojų duomenys (interneto radijas)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Transliuotojai be RadioDNS, kurių pačių programėlės skelbia programą, grojamą dainą ir stočių logotipus. Naudojama radijo stotims, kurių RadioDNS nežino."
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "Pagal grupę ir pavadinimą"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "Pagal DVB-I sąrašo numerius"
+
+#: lindvb/ui/dvbi.py
+msgid "CAP"
+msgstr "CAP"
+
+#: lindvb/ui/dialogs.py
+msgid "Cable name"
+msgstr "Kabelio pavadinimas"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Talpa"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Vaidina"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "Kanalų redaktorius – {n} kanalų dar nepritaikyta"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Kanalų puslapyje"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Pasirinkti aplanką"
+
+#: lindvb/ui/dvbi.py
+msgid "Choose…"
+msgstr "Pasirinkti…"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Su subtitrais kurtiesiems"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Subtitrai kurtiesiems"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Subtitrai kurtiesiems ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Komentatorius"
+
+#: lindvb/ui/dialogs.py
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "Įprasti įrenginiai: nustato aukščiau esančios naudotojo juostos tipą ir dažnį."
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "Prijunkite imtuvą ir vėl atverkite nuostatas."
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Kopijuoti tekstą"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "Nepavyko įkelti {name}"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Skaičius"
+
+#: lindvb/ui/dialogs.py
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "Kurkite, pervadinkite, šalinkite ir rikiuokite savo mėgstamųjų sąrašus."
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "DOKU"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "DVB-I sąrašas"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "DVB-I paslaugų sąrašas"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Duomenų transliacija"
+
+#: lindvb/ui/favourites.py
+msgid "Delete list"
+msgstr "Šalinti sąrašą"
+
+#: lindvb/ui/favourites.py
+#, python-brace-format
+msgid "Delete the list “{name}”?"
+msgstr "Šalinti sąrašą „{name}“?"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Režisierius"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Režisierius: {names}"
+
+#: lindvb/ui/dialogs.py
+msgid "Discard"
+msgstr "Atmesti"
+
+#: lindvb/ui/favourites.py
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "Kiekvienas sąrašas išlaiko savo tvarką. Rikiuokite sąrašo kanalus kanalų sąraše: pasirinkite sąrašą, tada vilkite kanalus arba naudokite kontekstinį meniu."
+
+#: lindvb/ui/dialogs.py
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "Kiekvienam imtuvui kabelyje reikia skirtingos naudotojo juostos. Aukščiau įjunkite bendrą antenos kabelį visiems."
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "Tuščia. Vilkite kanalus čia arba naudokite rodyklės mygtuką."
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "Europa"
+
+#: lindvb/favourites.py lindvb/remote.py lindvb/ui/shortcuts.py lindvb/ui/window.py
+msgid "Favourites"
+msgstr "Mėgstamieji"
+
+#: lindvb/ui/favourites.py
+msgid "Favourites Lists"
+msgstr "Mėgstamųjų sąrašai"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites Lists…"
+msgstr "Mėgstamųjų sąrašai…"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "Mėgstamųjų sąrašas"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites lists"
+msgstr "Mėgstamųjų sąrašai"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Atkuriami failai arba adresai"
+
+#: lindvb/ui/dialogs.py
+msgid "Fill in from"
+msgstr "Užpildyti iš"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Galutinis adresas"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "Paskutinė serija"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "Kanalams, kurių tipas atspėtas neteisingai, pvz., interneto srautams ar importuotiems sąrašams"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Išmatuoti kadrai"
+
+#: lindvb/ui/dvbi.py
+msgid "Free channels only"
+msgstr "Tik nemokami kanalai"
+
+#: lindvb/ui/dvbi.py
+msgid "Freeview region"
+msgstr "Freeview regionas"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Kilmė"
+
+#: lindvb/ui/dialogs.py
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "Iš LNB arba daugiajungiklio etiketės ar instrukcijos."
+
+#: lindvb/compat.py
+msgid "GStreamer plugins are missing"
+msgstr "Trūksta GStreamer papildinių"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Svečiai"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Gidas iš"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Gido raktas"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Gidas pervadintas į {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "Gidas {name} pašalintas"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "HLS ir DASH interneto srautai įrašomi su vienu garso takeliu (pageidaujama kalba, kai ji siūloma)."
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "Aparatiniai imtuvai"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "Nepavyko atkurti HbbTV vaizdo įrašo: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: šiame kanale programa nesignalizuojama"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Slėpti išsamią informaciją"
+
+#: lindvb/ui/dialogs.py
+msgid "Higher numbers are used first."
+msgstr "Didesni numeriai naudojami pirmiausia."
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Kaip gidas ir laidos informacija žymi subtitrus, gestų kalbą, garsinį vaizdavimą ir originalų garsą: LinDVB simboliais arba taip, kaip tai daro šalies TV programos (S, SL ir AD JK, „Dual“ Ispanijoje, 字 ir 解 Japonijoje). Amžiaus cenzai visada atitinka transliuotojo šalį."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "IPTV sąrašas"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "Atmintyje: į diską nieko nerašoma, bet buferis užima RAM. Diske: didžiausias buferis."
+
+#: lindvb/ui/dialogs.py
+msgid "In no favourites list"
+msgstr "Nė viename mėgstamųjų sąraše"
+
+#: lindvb/compat.py
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "Įdiekite GStreamer papildinius base, bad ir libav iš savo distribucijos."
+
+#: lindvb/compat.py
+msgid "Install them with:"
+msgstr "Įdiekite juos komanda:"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Interneto TV programos gidai (XMLTV) jūsų IPTV kanalams, naudojami kartu su transliuojamu EPG. Daugelis grojaraščių turi savo gidą; pridėkite kiek norite."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Intervalas"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "Japonija"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "Japonija (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "VAIKAMS"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Vėlyvas vakaras"
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "LinDVB neranda šių GStreamer elementų: {elements}. Tiesioginė TV ar kai kurie kanalai gali neveikti."
+
+#: lindvb/ui/dialogs.py
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "LinDVB įrašo ir atkuria keliais imtuvais vienu metu ir pirmiausia naudoja didžiausio prioriteto imtuvus. To paties transponderio kanalai dalijasi imtuvu."
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "LinDVB simboliai"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "Linux nenustatė jokio DVB įrenginio (nėra /dev/dvb). Tikriausiai trūksta imtuvo tvarkyklės arba programinės aparatinės įrangos; „dmesg | grep -i dvb“ parodo, ką praneša branduolys."
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Sąrašo adresas"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Įkelti gidą iš naujo"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Įkelia interneto ir DVB radijo stočių programą iš pačių stočių RadioDNS serverių, atnaujinama kas 6 valandas. Susietos stotys gauna ir savo logotipą."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Garsumo šuoliai"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "M3U failas"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "M3U grojaraštis"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "FILMAS"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "MUZIKA"
+
+#: lindvb/ui/window.py
+msgid "Manage favourites lists…"
+msgstr "Tvarkyti mėgstamųjų sąrašus…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "IPTV kanalai susiejami iš naujo…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Daugiau nuostatų…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Rytas"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "Perkelti žemyn kanalų sąraše (Alt+Žemyn)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "Perkelti žemyn mėgstamųjų sąraše (Alt+Žemyn)"
+
+#: lindvb/ui/window.py
+msgid "Move to the bottom"
+msgstr "Perkelti į apačią"
+
+#: lindvb/ui/window.py
+msgid "Move to the top"
+msgstr "Perkelti į viršų"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "Perkelti aukštyn kanalų sąraše (Alt+Aukštyn)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "Perkelti aukštyn mėgstamųjų sąraše (Alt+Aukštyn)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Filmai šįvakar"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Muzika"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "ŽINIOS"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "Pavadinimas kanalų sąraše"
+
+#: lindvb/ui/favourites.py
+msgid "Name of the favourites list"
+msgstr "Mėgstamųjų sąrašo pavadinimas"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New Favourites List"
+msgstr "Naujas mėgstamųjų sąrašas"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Nauji RadioDNS serveriai bendruomenės sąrašui: {n} (Nuostatos, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Nauja serija"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New list"
+msgstr "Naujas sąrašas"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "New list…"
+msgstr "Naujas sąrašas…"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Nauja laida"
+
+#: lindvb/ui/dialogs.py
+msgid "No Unicable"
+msgstr "Be Unicable"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Su šiuo kanalu nesusietas joks XMLTV gido kanalas (Nuostatos ▸ EPG ▸ Susieti IPTV kanalus)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "Dar neįkeltas joks XMLTV gidas. EPG nuostatose pridėkite XMLTV šaltinį ir pirmiausia atsisiųskite gidą; susiejimas prasidės automatiškai po atsisiuntimo."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "Dar nėra mėgstamųjų sąrašo. Sukurkite jį kanalo žvaigždute."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "Jokiame gido šaltinyje nėra šio kanalo laidų."
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "Aparatinis imtuvas nerastas."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Naujų serverių nėra"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Lentelių negauta."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Dar neįkelta"
+
+#: lindvb/ui/dialogs.py
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "Įjungta imtuvams, kurie yra viename kabelyje su kitais imtuvais (pratekamasis jungimas arba skirstytuvas viename LNB išėjime). Be Unicable jie tada vienu metu priima tik vieną juostą ir poliarizaciją."
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Po vieną eilutėje: serveris kaip mazgas:prievadas (prievadas 80 = http) arba RadioDNS tiekėjo pavadinimas, kurio serveris ieškomas DNS. Interneto srautai neturi FM ar DAB identifikatoriaus, pagal kurį būtų galima rasti jų stoties serverį, todėl šių serverių klausiama papildomai prie bendruomenės sąrašo ir serverio, kurį DNS nurodo srauto domenas."
+
+#: lindvb/ui/dialogs.py
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "Tik apsaugotai naudotojo juostai (0-255). Paprastai tuščia."
+
+#: lindvb/ui/epg.py lindvb/ui/guidebook.py
+msgid "Only the channels of a favourites list"
+msgstr "Tik mėgstamųjų sąrašo kanalai"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "Atverti el. laišką"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Optional. Your {label} is sent to the service list server only."
+msgstr "Neprivaloma. Jūsų {label} siunčiamas tik paslaugų sąrašo serveriui."
+
+#: lindvb/ui/dvbi.py lindvb/ui/scan.py
+msgid "Options"
+msgstr "Parinktys"
+
+#: lindvb/ui/window.py
+msgid "Order in this list"
+msgstr "Tvarka šiame sąraše"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Kilmė"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Savi RadioDNS serveriai"
+
+#: lindvb/ui/dvbi.py
+msgid "Package"
+msgstr "Paketas"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Amžiaus cenzas"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Paros metas"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Pristabdyti tiesioginę TV, grįžti atgal ir išlaikyti buferį kaip įrašą. Išjungta: tiesioginės TV negalima pristabdyti ar grįžti atgal."
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Please enter a postcode with {n} digits"
+msgstr "Įveskite pašto kodą iš {n} skaitmenų"
+
+#: lindvb/ui/dvbi.py
+msgid "Prefer antenna, cable and satellite to the internet stream when a channel has both"
+msgstr "Teikti pirmenybę antenai, kabeliui ir palydovui, o ne interneto srautui, kai kanalas turi abu"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Premjera"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Veda {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Vedėjas"
+
+#: lindvb/ui/dvbi.py
+msgid "Press Install again to use the channel numbers of this package."
+msgstr "Dar kartą spauskite Įdiegti, kad būtų naudojami šio paketo kanalų numeriai."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Geriausias laikas"
+
+#: lindvb/analysis.py lindvb/ui/dialogs.py
+msgid "Priority"
+msgstr "Prioritetas"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Prodiuseris"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Programos žurnalas"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Transliuotojų programos duomenys"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Radijo stočių programos gidas"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Radijo stočių programos gidas (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Programos gido šaltiniai"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Dabartinė laida iš"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Laidų simboliai"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Laidos"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "Galimi programos pakeitimai"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (interneto radijas)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "RadioDNS serveriai ir transliuotojų duomenys"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} laidų {m} radijo stotims"
+
+#: lindvb/ui/dialogs.py
+msgid "Reception types unknown"
+msgstr "Priėmimo tipai nežinomi"
+
+#: lindvb/ui/dvbi.py
+msgid "Region in the list"
+msgstr "Regionas sąraše"
+
+#: lindvb/ui/dvbi.py
+msgid "Regione"
+msgstr "Regione"
+
+#: lindvb/ui/dvbi.py
+msgid "Registry address"
+msgstr "Registro adresas"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "Pašalinti iš mėgstamųjų sąrašo"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Remove from “{name}”"
+msgstr "Pašalinti iš „{name}“"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "Pašalinti gidą ir laidas, kurias turėjo tik jis"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "Šalinamas gidas {name}…"
+
+#: lindvb/ui/epgsettings.py lindvb/ui/favourites.py lindvb/ui/iptv.py
+msgid "Rename"
+msgstr "Pervadinti"
+
+#: lindvb/ui/favourites.py
+msgid "Rename Favourites List"
+msgstr "Pervadinti mėgstamųjų sąrašą"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Variantai"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Pakartojimas"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "SERIALAS"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "ŠOU"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "SPORTAS"
+
+#: lindvb/chansort.py
+#, python-brace-format
+msgid "Satellite · DiSEqC port {n}"
+msgstr "Palydovas · DiSEqC prievadas {n}"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Settings follow: {profile}"
+msgstr "Nuostatos pagal: {profile}"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Užtamsinta: filmai · Raudonas rėmelis: vakaro rekomendacija"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Bendrinti ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Bendrinti su bendruomene"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "Bendrinti {n} RadioDNS serverius su bendruomene"
+
+#: lindvb/ui/dialogs.py
+msgid "Shared antenna cable"
+msgstr "Bendras antenos kabelis"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "Rodoma kaip šaltinis kanalų sąrašo filtre. Tuščia: pavadinimas, kurį sąrašas suteikia sau."
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Rodo vaizdą nekopijuodamas kiekvieno kadro, todėl reikia mažiau procesoriaus laiko. Jei nepavyksta, vaizdas vėl rodomas įprastai. Įsigalioja kitą kartą paleidus LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "Rikiuokite pagal numerį, kad galėtumėte perkelti kanalus"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "Rikiuoti kanalų sąrašą"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "Šaltinis arba grupė"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "Žurnalo stilius"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "HLS/DASH kanalų subtitrai buferyje"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "TV programa"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Lentelės"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "Snap paketas gali naudoti imtuvus tik prijungus jo DVB sąsają: paleiskite „sudo snap connect lindvb:dvb“ ir iš naujo paleiskite LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "HLS/DASH kanalo WebVTT/TTML subtitrai taip pat patenka į laiko poslinkio buferį, todėl kanalas išlaiko laiko poslinkį su įjungtais subtitrais. Išjungta: kanalas rodomas be laiko poslinkio, kol jie įjungti."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "XMLTV gidas jau įkeliamas…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "XMLTV gido adresas (.xml arba .xml.gz). Jis įkeliamas iš naujo mygtuku Atnaujinti arba meniu punktu Atnaujinti interneto EPG (XMLTV)."
+
+#: lindvb/ui/favourites.py
+msgid "The channels stay in the channel list."
+msgstr "Kanalai lieka kanalų sąraše."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "Bendruomenės sąrašas ir jūsų pačių RadioDNS serveriai, naujų serverių bendrinimas ir programos duomenys, kuriuos kai kurie transliuotojai skelbia patys."
+
+#: lindvb/ui/dialogs.py
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "Pakeitimai dar nepritaikyti. Nepritaikyti jie bus prarasti."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "Failo nebėra."
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "Pavadinimas, kurį sąrašas suteikia sau"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "The registry offers no service list for {country}."
+msgstr "Registras nesiūlo paslaugų sąrašo šaliai {country}."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "Šio srauto subtitrai stabdo vaizdą, todėl jie išjungti."
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "{package} turėtų juos turėti. Praneškite apie tai kaip apie klaidą."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "Vakaro rekomendacija"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "Imtuvas {n}: {name}"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners"
+msgstr "Imtuvai"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners with the same name share one cable."
+msgstr "Vienodo pavadinimo imtuvai dalijasi vienu kabeliu."
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Tvheadend gidas"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "JAV"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "JAV"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable"
+msgstr "Unicable"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "Jungtinė Karalystė ir Airija"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Iki"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Atnaujinti viską"
+
+#: lindvb/ui/dvbi.py
+msgid "Update the channel list automatically (daily)"
+msgstr "Automatiškai atnaujinti kanalų sąrašą (kasdien)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "Naudoti bendruomenės RadioDNS serverių sąrašą"
+
+#: lindvb/ui/dialogs.py
+msgid "User band"
+msgstr "Naudotojo juosta"
+
+#: lindvb/ui/dialogs.py
+msgid "User band frequency (MHz)"
+msgstr "Naudotojo juostos dažnis (MHz)"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Vaizdo išvestis"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Vaizdo išvestis per vaizdo plokštę (bandymas)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "Vaizdo išvestis per vaizdo plokštę nepavyko; vaizdas vėl rodomas įprastai."
+
+#: lindvb/ui/dvbi.py
+msgid "Warning! With this switched off, LinDVB can no longer keep your channel list up to date with the channels on air."
+msgstr "Dėmesio! Kai tai išjungta, LinDVB nebegali palaikyti jūsų kanalų sąrašo atnaujinto pagal transliuojamus kanalus."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Kai LinDVB randa veikiantį RadioDNS serverį, kurio dar nėra bendruomenės sąraše, tai paruošia el. laišką LinDVB projektui (paskyros nereikia). Jį išsiuntus, serveris patikrinamas ir įtraukiamas į sąrašą visiems. Niekas nesiunčiama savaime."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Langas"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Scenarijus"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "XMLTV failai (.xml arba .xml.gz). Vienu metu galima pasirinkti kelis failus."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "XMLTV gidai (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: įkelta laidų: {n}, susieta IPTV kanalų: {matched}"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Jūsų el. pašto programa atsidarys su paruoštu laišku adresu {address}. Jį išsiuntus, serveriai patikrinami ir įtraukiami į bendruomenės sąrašą visiems. LinDVB pats nieko nesiunčia.\n\nBe el. pašto programos: nukopijuokite tekstą ir išsiųskite jį tuo adresu su tema „{subject}“.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Jūsų gidai"
+
+#: lindvb/ui/dvbi.py
+msgid "Your region selects the regional channels and their numbering."
+msgstr "Jūsų regionas parenka regioninius kanalus ir jų numeraciją."
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "priėmimas fone"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "auto: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "pasirinkta rankiniu būdu"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "savo tvarka"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "e.g. {example}"
+msgstr "pvz., {example}"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "kopijuojama kadras po kadro"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "iš Tvheadend srauto"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "iš srauto"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "gido kanalas {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "rezervas"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "susieta automatiškai"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "per {s} s neatėjo jokių duomenų"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "{s} s nėra duomenų"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "nėra gido duomenų"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "nėra laisvo imtuvo"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "ne, atkuriama tiesiogiai"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "ne importuotas sąrašas"
+
+#: lindvb/ui/dialogs.py
+msgid "not connected"
+msgstr "neprijungta"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "pikselis"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "atkuriama"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "priėmimas prarastas"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "paslauga {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "grotuvo srautas"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "imtuvas buvo reikalingas žiūrėjimui ar įrašymui"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "per vaizdo plokštę (gtk4paintablesink, OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "nežinoma klaida"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "neįskaitoma (serveris skelbia grojaraštį)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "vaidina {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "vaidina {names} ir kt."
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "taip, atkuriama iš laiko poslinkio buferio"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} iš {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "Susieta IPTV kanalų: {matched}, be gido: {unmatched}"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{month}-{day}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (be laiko poslinkio)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} could not start ({m}), showing {other} instead"
+msgstr "Nepavyko paleisti {name} ({m}), vietoj jo rodomas {other}"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "Kanalų: {n} · vilkite, kad pakeistumėte tvarką"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} val."
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} min."
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "Šiame kompiuteryje rasta imtuvų: {n}."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · min. {min} %"
+
 msgid "New in the last search"
 msgstr "Nauji paskutinėje paieškoje"
 

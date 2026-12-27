@@ -7048,6 +7048,621 @@ msgstr "コピーしました"
 msgid "Transponders…"
 msgstr "トランスポンダー…"
 
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "このコンピューターに 1 台のチューナーが見つかりました。"
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "IPTV リストと同じ提供元の番組表は、チャンネルをリストとほぼ同じ名前で呼びます。そのチャンネルはまずそのリストと照合されます。自動：プレイリストが番組表を指定している（url-tvg）か、同じサーバーから来るリスト。"
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "GitHub 上の LinDVB リポジトリにある、動作中の RadioDNS サーバーの公開リストで、1 日 1 回ダウンロードされます。サーバーは毎週確認され、停止したものは削除されます。オフ：自分のサーバーと、ストリームのドメインが示すサーバーのみ。"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "ファイルを追加…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "XMLTV 番組表を追加"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "先に設定で XMLTV ソースを追加してください（EPG ▸ インターネット EPG）"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "お気に入りリストに追加"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "他の登録先"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "所属する IPTV リスト："
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "放送局のデータ（インターネットラジオ）"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "RadioDNS を持たず、自社アプリで番組表、放送中の曲、局ロゴを公開している放送局。RadioDNS が知らないラジオ局に使われます。"
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "グループと名前順"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "DVB-I リストの番号順"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "容量"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "フォルダーを選択"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "聴覚障害者用字幕"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "聴覚障害者用字幕（{tag}）"
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "チューナーを接続して、設定を開き直してください。"
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "テキストをコピー"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "{name} を読み込めませんでした"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "回数"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "DVB-I リスト"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "DVB-I サービスリスト"
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "空です。ここにチャンネルをドラッグするか、矢印ボタンを使ってください。"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "お気に入りリスト"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "再生するファイルまたはアドレス"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "最終アドレス"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "種類が誤って推測されたチャンネル用（例：インターネットストリームやインポートしたリスト）"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "測定したフレーム数"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "取得元"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "番組表の取得元"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "番組表キー"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "番組表の名前を {name} に変更しました"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "番組表 {name} を削除しました"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "HLS と DASH のインターネットストリームは 1 本の音声トラック（提供されていれば優先言語）で録画されます。"
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "ハードウェアチューナー"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "HbbTV の動画を再生できませんでした：{msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV：このチャンネルではアプリケーションが通知されていません"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "IPTV リスト"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "メモリー内：ディスクには何も書き込みませんが、バッファーが RAM を使います。ディスク上：最大のバッファー。"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "IPTV チャンネル用のインターネット番組表（XMLTV）で、放送の EPG に加えて使われます。多くのプレイリストには専用の番組表があります。いくつでも追加できます。"
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "間隔"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "Linux が DVB デバイスを設定していません（/dev/dvb がありません）。チューナーのドライバーかファームウェアが不足している可能性があります。「dmesg | grep -i dvb」でカーネルの報告を確認できます。"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "リストのアドレス"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "番組表を再読み込み"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "インターネットラジオ局と DVB ラジオ局の番組表を各局の RadioDNS サーバーから読み込み、6 時間ごとに更新します。照合された局にはロゴも付きます。"
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "音量の急変"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "M3U ファイル"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "M3U プレイリスト"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "IPTV チャンネルを再照合しています…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "その他の設定…"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "チャンネルリスト内で下へ移動（Alt+↓）"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "お気に入りリスト内で下へ移動（Alt+↓）"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "チャンネルリスト内で上へ移動（Alt+↑）"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "お気に入りリスト内で上へ移動（Alt+↑）"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "チャンネルリストでの名前"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "コミュニティリスト用の新しい RadioDNS サーバー：{n}（設定、EPG）"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "このチャンネルに照合された XMLTV 番組表のチャンネルはありません（設定 ▸ EPG ▸ IPTV チャンネルを照合）。"
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "XMLTV 番組表はまだ読み込まれていません。EPG 設定で XMLTV ソースを追加し、先に番組表をダウンロードしてください。ダウンロード後に照合が自動で始まります。"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "お気に入りリストはまだありません。チャンネルの星印で作成できます。"
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "このチャンネルの番組を持つ番組表ソースはありません。"
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "ハードウェアチューナーが見つかりません。"
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "新しいサーバーはありません"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "テーブルを受信していません。"
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "未読み込み"
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "1 行に 1 つ：host:port 形式のサーバー（ポート 80 = http）、または DNS でサーバーを検索する RadioDNS 提供者の名前。インターネットストリームには局のサーバーを見つけるための FM や DAB の ID がないため、コミュニティリストとストリームのドメインが DNS で示すサーバーに加えて、これらのサーバーにも問い合わせます。"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "メールを開く"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "由来"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "独自の RadioDNS サーバー"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "ライブ放送を一時停止・巻き戻しし、バッファーを録画として残せます。オフ：ライブ放送の一時停止や巻き戻しはできません。"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "放送局の番組データ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "ラジオ局の番組表"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "ラジオ局の番組表（RadioDNS）"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "番組表のソース"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "現在の番組の取得元"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "番組"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS（インターネットラジオ）"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "RadioDNS サーバーと放送局のデータ"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS：{m} 局のラジオに {n} 件の番組"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "お気に入りリストから削除"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "番組表と、それだけにあった番組を削除"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "番組表 {name} を削除しています…"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "バリアント"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "共有（{n}）…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "コミュニティと共有"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "{n} 件の RadioDNS サーバーをコミュニティと共有"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "チャンネルリストのフィルターにソースとして表示されます。空欄：リスト自身が名乗る名前。"
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "フレームごとにコピーせずに映像を表示し、プロセッサー時間を節約します。失敗した場合は通常の方法に戻ります。LinDVB の再起動後に有効になります。"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "チャンネルを移動するには番号順に並べ替えてください"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "チャンネルリストを並べ替え"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "ソースまたはグループ"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "バッファー内の HLS/DASH チャンネルの字幕"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "テーブル"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "Snap パッケージは DVB インターフェースが接続されて初めてチューナーを使えます：「sudo snap connect lindvb:dvb」を実行して LinDVB を再起動してください。"
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "HLS/DASH チャンネルの WebVTT/TTML 字幕もタイムシフトバッファーに入るため、字幕をオンにしてもタイムシフトが使えます。オフ：字幕がオンの間はタイムシフトなしで再生します。"
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "XMLTV 番組表はすでに読み込み中です…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "XMLTV 番組表のアドレス（.xml または .xml.gz）。「更新」またはメニュー項目「インターネット EPG を更新（XMLTV）」で再読み込みされます。"
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "コミュニティリストと独自の RadioDNS サーバー、新しいサーバーの共有、一部の放送局が自ら公開している番組データ。"
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "ファイルはもうありません。"
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "リスト自身が名乗る名前"
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "このストリームの字幕が映像を遅らせるため、字幕をオフにしました。"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "チューナー {n}：{name}"
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Tvheadend 番組表"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "終了"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "すべて更新"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "RadioDNS サーバーのコミュニティリストを使用"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "映像出力"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "グラフィックカード経由の映像出力（テスト）"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "グラフィックカード経由の映像出力に失敗しました。通常の方法で表示しています。"
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "LinDVB がコミュニティリストにまだない動作中の RadioDNS サーバーを見つけると、LinDVB プロジェクト宛てのメールを用意します（アカウント不要）。送信すると、サーバーが確認され、全員のリストに追加されます。自動的に送信されることはありません。"
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "期間"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "XMLTV ファイル（.xml または .xml.gz）。複数のファイルを一度に選べます。"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "XMLTV 番組表（.xml、.xml.gz）"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV：{n} 件の番組を読み込み、{matched} 件の IPTV チャンネルを照合しました"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "メールソフトが {address} 宛ての準備済みメッセージで開きます。送信すると、サーバーが確認され、全員のコミュニティリストに追加されます。LinDVB が自動で送信することはありません。\n\nメールソフトがない場合：テキストをコピーし、件名「{subject}」でそのアドレスへ送ってください。\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "自分の番組表"
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "バックグラウンド受信"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "自動：{lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "手動で選択"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "カスタム順"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "フレームごとにコピー"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "Tvheadend のストリームから"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "ストリームから"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "番組表チャンネル {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "マージン"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "自動照合"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "{s} 秒以内にデータが届きませんでした"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "{s} 秒間データなし"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "番組表データなし"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "空いているチューナーなし"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "いいえ、直接再生"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "インポートしたリストではありません"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "ピクセル"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "再生中"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "受信が途切れました"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "サービス {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "プレーヤーのストリーム"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "視聴または録画にチューナーが必要でした"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "グラフィックカード経由（gtk4paintablesink、OpenGL）"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "不明なエラー"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "読み取れません（サーバーがプレイリストを通知しています）"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "はい、タイムシフトバッファーから再生"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "{matched} 件の IPTV チャンネルを照合、{unmatched} 件は番組表なし"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name}（タイムシフトなし）"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} チャンネル · ドラッグで並べ替え"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "このコンピューターに {n} 台のチューナーが見つかりました。"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · 最小 {min} %"
+
 msgid "New in the last search"
 msgstr "前回の検索で新規"
 

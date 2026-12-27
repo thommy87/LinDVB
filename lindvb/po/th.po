@@ -6906,6 +6906,742 @@ msgstr "คัดลอกแล้ว"
 msgid "Transponders…"
 msgstr "ทรานสพอนเดอร์…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(ต่อ)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "({age}+)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(รีรัน)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 ชม."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "คู่มือรายการจากผู้ให้บริการเดียวกับรายการ IPTV จะตั้งชื่อช่องเกือบเหมือนกับรายการนั้น ช่องของคู่มือจะถูกจับคู่กับรายการนั้นก่อน อัตโนมัติ: รายการที่เพลย์ลิสต์ระบุคู่มือ (url-tvg) หรือที่มาจากเซิร์ฟเวอร์เดียวกัน"
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "รายการสาธารณะของเซิร์ฟเวอร์ RadioDNS ที่ใช้งานได้ในคลังของ LinDVB บน GitHub ดาวน์โหลดวันละครั้ง เซิร์ฟเวอร์จะถูกตรวจสอบทุกสัปดาห์ ที่ใช้งานไม่ได้จะถูกนำออก ปิด: ใช้เฉพาะเซิร์ฟเวอร์ของคุณเองและที่โดเมนของสตรีมระบุ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "เพิ่มไฟล์…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "เพิ่มคู่มือ XMLTV"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "เพิ่มแหล่ง XMLTV ในการตั้งค่าก่อน (EPG ▸ EPG จากอินเทอร์เน็ต)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "บ่าย"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "เวลาทั้งหมดเป็นเวลาท้องถิ่น · อาจมีการเปลี่ยนแปลง"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "อยู่ใน"
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "อัตโนมัติ (ภูมิภาคของระบบ)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "อยู่ในรายการ IPTV:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "สองภาษา"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "ข้อมูลจากผู้แพร่ภาพ (วิทยุอินเทอร์เน็ต)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "ผู้แพร่ภาพที่ไม่มี RadioDNS ซึ่งแอปของตนเองเผยแพร่ผังรายการ เพลงที่กำลังออกอากาศ และโลโก้สถานี ใช้กับสถานีวิทยุที่ RadioDNS ไม่รู้จัก"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "ความจุ"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "นักแสดง"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "จำนวนช่องต่อหน้า"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "เลือกโฟลเดอร์"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "มีคำบรรยายสำหรับผู้บกพร่องทางการได้ยิน"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "คำบรรยายสำหรับผู้บกพร่องทางการได้ยิน"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "คำบรรยายสำหรับผู้บกพร่องทางการได้ยิน ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "ผู้บรรยาย"
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "คัดลอกข้อความ"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "ไม่สามารถโหลด {name}"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "จำนวน"
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "สารคดี"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "รายการ DVB-I"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "รายการบริการ DVB-I"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "การกระจายข้อมูล"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "ผู้กำกับ"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "ผู้กำกับ: {names}"
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "ยุโรป"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "ไฟล์หรือที่อยู่ที่จะเล่น"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "ที่อยู่สุดท้าย"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "ตอนจบ"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "จำนวนเฟรมที่วัด"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "แหล่งที่มา"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "แขกรับเชิญ"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "คู่มือจาก"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "คีย์ของคู่มือ"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "เปลี่ยนชื่อคู่มือเป็น {name} แล้ว"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "นำคู่มือ {name} ออกแล้ว"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "ซ่อนรายละเอียด"
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "วิธีที่คู่มือและข้อมูลรายการทำเครื่องหมายคำบรรยาย ภาษามือ เสียงบรรยายภาพ และเสียงต้นฉบับ: ด้วยสัญลักษณ์ของ LinDVB หรือแบบที่ผังรายการทีวีของประเทศนั้นใช้ (S, SL และ AD ในสหราชอาณาจักร, “Dual” ในสเปน, 字 และ 解 ในญี่ปุ่น) การจัดเรตอายุจะเป็นไปตามประเทศของผู้แพร่ภาพเสมอ"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "รายการ IPTV"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "ในหน่วยความจำ: ไม่มีการเขียนลงดิสก์ แต่บัฟเฟอร์ใช้ RAM บนดิสก์: บัฟเฟอร์ที่ใหญ่ที่สุด"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "คู่มือรายการจากอินเทอร์เน็ต (XMLTV) สำหรับช่อง IPTV ของคุณ ใช้ร่วมกับ EPG ที่ออกอากาศ เพลย์ลิสต์จำนวนมากมีคู่มือของตัวเอง เพิ่มได้ตามต้องการ"
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "ช่วงเวลา"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "ญี่ปุ่น"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "ญี่ปุ่น (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "เด็ก"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "ดึก"
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "สัญลักษณ์ LinDVB"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "ที่อยู่รายการ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "โหลดคู่มืออีกครั้ง"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "โหลดผังรายการของสถานีวิทยุอินเทอร์เน็ตและ DVB จากเซิร์ฟเวอร์ RadioDNS ของสถานีเอง รีเฟรชทุก 6 ชั่วโมง สถานีที่จับคู่ได้จะได้รับโลโก้ด้วย"
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "ระดับเสียงกระโดด"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "ไฟล์ M3U"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "เพลย์ลิสต์ M3U"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "หนัง"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "ดนตรี"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "กำลังจับคู่ช่อง IPTV ใหม่…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "การตั้งค่าเพิ่มเติม…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "เช้า"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "ภาพยนตร์คืนนี้"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "ดนตรี"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "ข่าว"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "เซิร์ฟเวอร์ RadioDNS ใหม่สำหรับรายการชุมชน: {n} (การตั้งค่า, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "ตอนใหม่"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "รายการใหม่"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "ไม่มีช่องคู่มือ XMLTV ที่จับคู่กับช่องนี้ (การตั้งค่า ▸ EPG ▸ จับคู่ช่อง IPTV)"
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "ยังไม่ได้โหลดคู่มือ XMLTV เพิ่มแหล่ง XMLTV ในการตั้งค่า EPG และดาวน์โหลดคู่มือก่อน การจับคู่จะเริ่มโดยอัตโนมัติหลังดาวน์โหลด"
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "ไม่มีแหล่งคู่มือใดมีรายการสำหรับช่องนี้"
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "ไม่มีเซิร์ฟเวอร์ใหม่"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "ไม่ได้รับตาราง"
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "ยังไม่ได้โหลด"
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "บรรทัดละหนึ่ง: เซิร์ฟเวอร์ในรูปแบบ host:port (พอร์ต 80 = http) หรือชื่อผู้ให้บริการ RadioDNS ซึ่งเซิร์ฟเวอร์จะถูกค้นหาใน DNS สตรีมอินเทอร์เน็ตไม่มีรหัส FM หรือ DAB ที่ใช้ค้นหาเซิร์ฟเวอร์ของสถานีได้ จึงสอบถามเซิร์ฟเวอร์เหล่านี้เพิ่มเติมจากรายการชุมชนและเซิร์ฟเวอร์ที่โดเมนของสตรีมระบุใน DNS"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "เปิดอีเมล"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "ที่มา"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "เซิร์ฟเวอร์ RadioDNS ของตนเอง"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "การจัดเรตอายุ"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "ช่วงเวลาของวัน"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "หยุดทีวีสดชั่วคราว ย้อนกลับ และเก็บบัฟเฟอร์เป็นการบันทึก ปิด: ไม่สามารถหยุดทีวีสดชั่วคราวหรือย้อนกลับได้"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "ฉายครั้งแรก"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "ดำเนินรายการโดย {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "พิธีกร"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "ไพรม์ไทม์"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "ผู้อำนวยการสร้าง"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "นิตยสารรายการ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "ข้อมูลรายการของผู้แพร่ภาพ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "คู่มือรายการของสถานีวิทยุ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "คู่มือรายการของสถานีวิทยุ (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "แหล่งของคู่มือรายการ"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "รายการปัจจุบันจาก"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "สัญลักษณ์รายการ"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "รายการ"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "รายการอาจมีการเปลี่ยนแปลง"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (วิทยุอินเทอร์เน็ต)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "เซิร์ฟเวอร์ RadioDNS และข้อมูลผู้แพร่ภาพ"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} รายการสำหรับ {m} สถานีวิทยุ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "นำคู่มือและรายการที่มีเฉพาะในคู่มือนี้ออก"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "กำลังนำคู่มือ {name} ออก…"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "รูปแบบ"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "รีรัน"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "ซีรีส์"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "โชว์"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "กีฬา"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "แรเงา: ภาพยนตร์ · กรอบแดง: แนะนำคืนนี้"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "แชร์ ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "แชร์กับชุมชน"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "แชร์เซิร์ฟเวอร์ RadioDNS {n} รายการกับชุมชน"
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "แสดงภาพโดยไม่คัดลอกทุกเฟรม ซึ่งใช้เวลาประมวลผลน้อยลง หากล้มเหลว ภาพจะแสดงด้วยวิธีปกติอีกครั้ง มีผลเมื่อเริ่ม LinDVB ใหม่"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "รูปแบบนิตยสาร"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "คำบรรยายของช่อง HLS/DASH ในบัฟเฟอร์"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "ผังรายการทีวี"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "ตาราง"
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "คำบรรยาย WebVTT/TTML ของช่อง HLS/DASH จะเข้าไปในบัฟเฟอร์ไทม์ชิฟต์ด้วย ช่องจึงยังคงมีไทม์ชิฟต์เมื่อเปิดคำบรรยาย ปิด: ช่องจะเล่นโดยไม่มีไทม์ชิฟต์ขณะที่เปิดคำบรรยาย"
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "กำลังโหลดคู่มือ XMLTV อยู่แล้ว…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "ที่อยู่ของคู่มือ XMLTV (.xml หรือ .xml.gz) จะโหลดอีกครั้งด้วย อัปเดต หรือด้วยเมนู อัปเดต EPG จากอินเทอร์เน็ต (XMLTV)"
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "รายการชุมชนและเซิร์ฟเวอร์ RadioDNS ของคุณเอง การแชร์เซิร์ฟเวอร์ใหม่ และข้อมูลรายการที่ผู้แพร่ภาพบางรายเผยแพร่เอง"
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "ไม่มีไฟล์นี้แล้ว"
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "คำบรรยายของสตรีมนี้ทำให้ภาพล่าช้า จึงปิดไว้"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "แนะนำคืนนี้"
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "คู่มือ Tvheadend"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "สหรัฐฯ"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "สหรัฐอเมริกา"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "สหราชอาณาจักรและไอร์แลนด์"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "ถึง"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "อัปเดตทั้งหมด"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "ใช้รายการชุมชนของเซิร์ฟเวอร์ RadioDNS"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "เอาต์พุตวิดีโอ"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "เอาต์พุตวิดีโอผ่านการ์ดจอ (ทดสอบ)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "เอาต์พุตวิดีโอผ่านการ์ดจอล้มเหลว ภาพจะแสดงด้วยวิธีปกติอีกครั้ง"
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "เมื่อ LinDVB พบเซิร์ฟเวอร์ RadioDNS ที่ใช้งานได้และยังไม่อยู่ในรายการชุมชน ตัวเลือกนี้จะเตรียมอีเมลถึงโครงการ LinDVB (ไม่ต้องมีบัญชี) หลังจากคุณส่ง เซิร์ฟเวอร์จะถูกตรวจสอบและเพิ่มลงในรายการสำหรับทุกคน ไม่มีการส่งสิ่งใดโดยอัตโนมัติ"
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "หน้าต่าง"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "ผู้เขียนบท"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "ไฟล์ XMLTV (.xml หรือ .xml.gz) เลือกหลายไฟล์พร้อมกันได้"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "คู่มือ XMLTV (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: โหลด {n} รายการ จับคู่ช่อง IPTV ได้ {matched} ช่อง"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "โปรแกรมอีเมลของคุณจะเปิดพร้อมข้อความที่เตรียมไว้ถึง {address} เมื่อคุณส่ง เซิร์ฟเวอร์จะถูกตรวจสอบและเพิ่มลงในรายการชุมชนสำหรับทุกคน LinDVB จะไม่ส่งสิ่งใดเอง\n\nหากไม่มีโปรแกรมอีเมล: คัดลอกข้อความแล้วส่งไปยังที่อยู่นั้นพร้อมหัวเรื่อง “{subject}”\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "คู่มือของคุณ"
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "การรับสัญญาณเบื้องหลัง"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "อัตโนมัติ: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "เลือกเอง"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "ลำดับที่กำหนดเอง"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "คัดลอกทีละเฟรม"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "จากสตรีมของ Tvheadend"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "จากสตรีม"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "ช่องคู่มือ {id}"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "จับคู่อัตโนมัติ"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "ไม่มีข้อมูลมาถึงภายใน {s} วินาที"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "ไม่มีข้อมูลมา {s} วินาที"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "ไม่มีข้อมูลคู่มือ"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "ไม่มีจูนเนอร์ว่าง"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "ไม่ เล่นโดยตรง"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "ไม่ใช่รายการที่นำเข้า"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "กำลังเล่น"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "สัญญาณหาย"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "บริการ {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "สตรีมของเครื่องเล่น"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "จูนเนอร์จำเป็นต้องใช้สำหรับการรับชมหรือบันทึก"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "ผ่านการ์ดจอ (gtk4paintablesink, OpenGL)"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "อ่านไม่ได้ (เซิร์ฟเวอร์ประกาศว่าเป็นเพลย์ลิสต์)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "นำแสดงโดย {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "นำแสดงโดย {names} และคนอื่นๆ"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "ใช่ เล่นจากบัฟเฟอร์ไทม์ชิฟต์"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} จาก {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "จับคู่ช่อง IPTV ได้ {matched} ช่อง ไม่มีคู่มือ {unmatched} ช่อง"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}/{month}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (ไม่มีไทม์ชิฟต์)"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} ชม."
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} นาที"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · ต่ำสุด {min} %"
+
 msgid "New in the last search"
 msgstr "ใหม่ในการค้นหาล่าสุด"
 

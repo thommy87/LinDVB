@@ -6906,6 +6906,742 @@ msgstr "U kopjua"
 msgid "Transponders…"
 msgstr "Transponderët…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(vazhdim)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "(nga {age} vjeç)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(përsëritje)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 orë"
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "Një udhëzues nga i njëjti ofrues si një listë IPTV i emërton kanalet pothuajse si lista. Kanalet e tij përputhen fillimisht me atë listë. Automatike: lista, playlist-i i së cilës përmend udhëzuesin (url-tvg) ose që vjen nga i njëjti server."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Një listë publike e serverave RadioDNS që funksionojnë, në depon e LinDVB në GitHub, e shkarkuar një herë në ditë. Serverat kontrollohen çdo javë; ata që nuk funksionojnë hiqen. Joaktive: vetëm serverat tuaj dhe ata që përmenden nga domenet e transmetimeve."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Shto skedarë…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "Shto udhëzues XMLTV"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Shtoni fillimisht një burim XMLTV te parapëlqimet (EPG ▸ EPG nga interneti)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "Pasdite"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Të gjitha oraret lokale · Mund të ndryshojnë"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "Gjithashtu në"
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Automatike (rajoni i sistemit)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "I përket listës IPTV:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Dygjuhësh"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Të dhëna të transmetuesve (radio në internet)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Transmetues pa RadioDNS, aplikacionet e të cilëve publikojnë programin, këngën në transmetim dhe logot e stacioneve. Përdoret për stacionet e radios që RadioDNS nuk i njeh."
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Kapaciteti"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Aktorët"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Kanale për faqe"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Zgjidhni një dosje"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Me titra për të shurdhër"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Titra për të shurdhër"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Titra për të shurdhër ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Komentator"
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Kopjo tekstin"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "{name} nuk mund të ngarkohej"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Numri"
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "DOKU"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "Listë DVB-I"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "Listë shërbimesh DVB-I"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Transmetim të dhënash"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Regjia"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Regjia: {names}"
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "Evropa"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Skedarë ose adresa për t'u luajtur"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Adresa përfundimtare"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "Episodi i fundit"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Kuadro të matura"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Prejardhja"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Të ftuar"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Udhëzues nga"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Çelësi i udhëzuesit"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Udhëzuesi u riemërtua në {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "Udhëzuesi {name} u hoq"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Fshih detajet"
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Si i shënojnë udhëzuesi dhe informacioni i programit titrat, gjuhën e shenjave, përshkrimin audio dhe zërin origjinal: me simbolet e LinDVB ose siç e bëjnë programet televizive të një vendi (S, SL dhe AD në MB, „Dual“ në Spanjë, 字 dhe 解 në Japoni). Kufijtë e moshës ndjekin gjithmonë vendin e transmetuesit."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "Listë IPTV"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "Në kujtesë: asgjë nuk shkruhet në disk, por buferi zë RAM. Në disk: buferi më i madh."
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Udhëzues programesh nga interneti (XMLTV) për kanalet tuaja IPTV, të përdorur krahas EPG-së së transmetuar. Shumë playlist-a kanë udhëzuesin e tyre; shtoni sa të doni."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Intervali"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "Japonia"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "Japonia (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "FËMIJË"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Natën vonë"
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "Simbolet e LinDVB"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Adresa e listës"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Ringarko udhëzuesin"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Ngarkon programin e stacioneve të radios në internet dhe DVB nga serverat RadioDNS të vetë stacioneve, i rifreskuar çdo 6 orë. Stacionet e përputhura marrin edhe logon e tyre."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Kërcime të volumit"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "Skedar M3U"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "Playlist M3U"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "FILM"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "MUZIKË"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "Kanalet IPTV po përputhen sërish…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Më shumë cilësime…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Mëngjes"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Filmat e sonte"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Muzikë"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "LAJME"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Serverë të rinj RadioDNS për listën e komunitetit: {n} (Parapëlqimet, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Episod i ri"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Program i ri"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Asnjë kanal i udhëzuesit XMLTV nuk është përputhur me këtë kanal (Parapëlqimet ▸ EPG ▸ Përputh kanalet IPTV)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "Ende nuk është ngarkuar asnjë udhëzues XMLTV. Shtoni një burim XMLTV te cilësimet e EPG-së dhe shkarkoni fillimisht udhëzuesin; përputhja nis automatikisht pas shkarkimit."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "Asnjë burim udhëzuesi nuk ka programe për këtë kanal."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Asnjë server i ri"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Nuk u morën tabela."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Ende i pangarkuar"
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Një për rresht: një server si host:port (porta 80 = http), ose emri i një ofruesi RadioDNS, serveri i të cilit kërkohet në DNS. Transmetimet në internet nuk mbartin ID FM apo DAB për të gjetur serverin e stacionit të tyre, prandaj këta serverë pyeten krahas listës së komunitetit dhe atij që domeni i transmetimit përmend në DNS."
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "Hap email-in"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Origjina"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Serverat e tu RadioDNS"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Kufiri i moshës"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Pjesë e ditës"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Ndalo TV-në drejtpërdrejt, kthehu pas dhe mbaje buferin si regjistrim. Joaktive: TV-ja drejtpërdrejt nuk mund të ndalet as të kthehet pas."
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Premierë"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Prezantuar nga {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Prezantues"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Ora kryesore"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Producent"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Revistë programesh"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Të dhëna programi të transmetuesve"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Udhëzues programesh i stacioneve të radios"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Udhëzues programesh i stacioneve të radios (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Burimet e udhëzuesit të programeve"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Programi aktual nga"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Simbolet e programeve"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Programe"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "Programet mund të ndryshojnë"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (radio në internet)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "Serverat RadioDNS dhe të dhënat e transmetuesve"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} programe për {m} stacione radioje"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "Hiq udhëzuesin dhe programet që i kishte vetëm ai"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "Po hiqet udhëzuesi {name}…"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Variante"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Përsëritje"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "SERIAL"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "SHOW"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "SPORT"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Me hije: filma · Kornizë e kuqe: zgjedhja e mbrëmjes"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Ndaj ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Ndaj me komunitetin"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "Ndaj {n} serverë RadioDNS me komunitetin"
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Shfaq figurën pa kopjuar çdo kuadër, gjë që kërkon më pak kohë procesori. Nëse dështon, figura shfaqet sërish në mënyrën e zakonshme. Hyn në fuqi kur LinDVB niset sërish."
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "Stili i revistës"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "Titrat e kanaleve HLS/DASH në bufer"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "Programi televiziv"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Tabela"
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "Titrat WebVTT/TTML të një kanali HLS/DASH shkojnë gjithashtu në buferin e timeshift-it, kështu që kanali e ruan timeshift-in me titrat aktive. Joaktive: kanali luhet pa timeshift sa kohë që ato janë aktive."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "Udhëzuesi XMLTV po ngarkohet tashmë…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "Adresa e një udhëzuesi XMLTV (.xml ose .xml.gz). Ringarkohet me Përditëso ose me zërin e menysë Përditëso EPG-në nga interneti (XMLTV)."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "Lista e komunitetit dhe serverat tuaj RadioDNS, ndarja e serverave të rinj dhe të dhënat e programit që disa transmetues i publikojnë vetë."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "Skedari nuk ekziston më."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "Titrat e këtij transmetimi e vonojnë figurën, prandaj u çaktivizuan."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "Zgjedhja e mbrëmjes"
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Udhëzues Tvheadend"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "SHBA"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "SHBA"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "Mbretëria e Bashkuar dhe Irlanda"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Deri më"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Përditëso të gjitha"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "Përdor listën e komunitetit të serverave RadioDNS"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Dalja e videos"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Dalja e videos përmes kartës grafike (provë)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "Dalja e videos përmes kartës grafike dështoi; figura shfaqet sërish në mënyrën e zakonshme."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Kur LinDVB gjen një server RadioDNS që funksionon dhe që ende nuk është në listën e komunitetit, kjo përgatit një email për projektin LinDVB (nuk nevojitet llogari). Pasi ta dërgoni, serveri kontrollohet dhe shtohet në listë për të gjithë. Asgjë nuk dërgohet vetvetiu."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Dritarja"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Skenari"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "Skedarë XMLTV (.xml ose .xml.gz). Mund të zgjidhen disa skedarë njëherësh."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "Udhëzues XMLTV (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: u ngarkuan {n} programe, u përputhën {matched} kanale IPTV"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Programi juaj i email-it hapet me një mesazh të përgatitur për {address}. Kur ta dërgoni, serverat kontrollohen dhe shtohen në listën e komunitetit për të gjithë. LinDVB nuk dërgon asgjë vetë.\n\nPa program email-i: kopjoni tekstin dhe dërgojeni në atë adresë me subjektin „{subject}“.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Udhëzuesit tuaj"
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "një marrje në sfond"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "auto: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "zgjedhur me dorë"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "renditje e personalizuar"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "kopjuar kuadër pas kuadri"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "nga transmetimi i Tvheadend"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "nga transmetimi"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "kanali i udhëzuesit {id}"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "përputhur automatikisht"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "nuk mbërritën të dhëna brenda {s} s"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "pa të dhëna për {s} s"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "pa të dhëna udhëzuesi"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "asnjë marrës i lirë"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "jo, luajtur drejtpërdrejt"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "nuk është listë e importuar"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "po luhet"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "marrja humbi"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "shërbimi {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "transmetimi i luajtësit"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "marrësi nevojitej për shikim ose regjistrim"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "përmes kartës grafike (gtk4paintablesink, OpenGL)"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "i palexueshëm (serveri njofton një playlist)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "me {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "me {names} e të tjerë"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "po, luajtur nga buferi i timeshift-it"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} nga {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "U përputhën {matched} kanale IPTV, {unmatched} pa udhëzues"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}.{month}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (pa timeshift)"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} orë"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} min."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · min. {min} %"
+
 msgid "New in the last search"
 msgstr "Të reja në kërkimin e fundit"
 

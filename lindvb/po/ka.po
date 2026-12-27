@@ -6933,6 +6933,755 @@ msgstr "დაკოპირდა"
 msgid "Transponders…"
 msgstr "ტრანსპონდერები…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(გაგრძელება)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "({age}+)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(გამეორება)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 სთ"
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "IPTV სიის იმავე მომწოდებლის გიდი არხებს თითქმის ისე ასახელებს, როგორც სია. მისი არხები ჯერ ამ სიას შეუსაბამდება. ავტომატური: სია, რომლის დასაკრავი სია ასახელებს გიდს (url-tvg) ან რომელიც იმავე სერვერიდან მოდის."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "მომუშავე RadioDNS სერვერების საჯარო სია LinDVB-ის GitHub-ის საცავში, ჩამოიტვირთება დღეში ერთხელ. სერვერები ყოველ კვირა მოწმდება; უმოქმედოები იშლება. გამორთული: მხოლოდ თქვენი საკუთარი სერვერები და ის, რომლებსაც ნაკადების დომენები ასახელებს."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "ფაილების დამატება…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "XMLTV გიდების დამატება"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "ჯერ დაამატეთ XMLTV წყარო პარამეტრებში (EPG ▸ ინტერნეტ-EPG)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "შუადღე"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "ყველა დრო ადგილობრივია · შესაძლოა შეიცვალოს"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "ასევე"
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "ავტომატური (სისტემის რეგიონი)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "ეკუთვნის IPTV სიას:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "ორენოვანი"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "მაუწყებლების მონაცემები (ინტერნეტ-რადიო)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "მაუწყებლები RadioDNS-ის გარეშე, რომელთა საკუთარი აპები აქვეყნებს პროგრამას, ეთერში მიმდინარე სიმღერას და სადგურების ლოგოებს. გამოიყენება რადიოსადგურებისთვის, რომლებსაც RadioDNS არ იცნობს."
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "სიმძლავრე"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "როლებში"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "არხები გვერდზე"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "საქაღალდის არჩევა"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "სუბტიტრებით სმენადაქვეითებულთათვის"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "სუბტიტრები სმენადაქვეითებულთათვის"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "სუბტიტრები სმენადაქვეითებულთათვის ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "კომენტატორი"
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "ტექსტის კოპირება"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "{name}-ის ჩატვირთვა ვერ მოხერხდა"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "რაოდენობა"
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "დოკ."
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "DVB-I სია"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "DVB-I სერვისების სია"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "მონაცემთა მაუწყებლობა"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "რეჟისორი"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "რეჟისორი: {names}"
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "ევროპა"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "დასაკრავი ფაილები ან მისამართები"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "საბოლოო მისამართი"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "ბოლო სერია"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "გაზომილი კადრები"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "წარმომავლობა"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "სტუმრები"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "გიდი წყაროდან"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "გიდის გასაღები"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "გიდს სახელი გადაერქვა: {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "გიდი {name} წაიშალა"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "HbbTV ვიდეოს დაკვრა ვერ მოხერხდა: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: აპლიკაცია ამ არხზე სიგნალიზებული არ არის"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "დეტალების დამალვა"
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "როგორ აღნიშნავს გიდი და პროგრამის ინფორმაცია სუბტიტრებს, ჟესტების ენას, აუდიოაღწერას და ორიგინალ ხმას: LinDVB-ის სიმბოლოებით ან ისე, როგორც ამას ქვეყნის სატელევიზიო პროგრამები აკეთებს (S, SL და AD გაერთიანებულ სამეფოში, „Dual“ ესპანეთში, 字 და 解 იაპონიაში). ასაკობრივი შეზღუდვები ყოველთვის მაუწყებლის ქვეყანას მიჰყვება."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "IPTV სია"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "მეხსიერებაში: დისკზე არაფერი იწერება, მაგრამ ბუფერი RAM-ს იკავებს. დისკზე: ყველაზე დიდი ბუფერი."
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "ინტერნეტ-პროგრამის გიდები (XMLTV) თქვენი IPTV არხებისთვის, გამოიყენება გადაცემულ EPG-სთან ერთად. ბევრ დასაკრავ სიას საკუთარი გიდი აქვს; დაამატეთ რამდენიც გსურთ."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "ინტერვალი"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "იაპონია"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "იაპონია (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "ბავშვ."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "გვიან ღამით"
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "LinDVB-ის სიმბოლოები"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "სიის მისამართი"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "გიდის ხელახლა ჩატვირთვა"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "ტვირთავს ინტერნეტ- და DVB რადიოსადგურების პროგრამას სადგურების საკუთარი RadioDNS სერვერებიდან, ახლდება ყოველ 6 საათში. შესაბამისი სადგურები ლოგოსაც იღებენ."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "ხმის სიმაღლის ნახტომები"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "M3U ფაილი"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "M3U დასაკრავი სია"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "ფილმი"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "მუსიკა"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "IPTV არხების ხელახლა შესაბამისობა…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "მეტი პარამეტრი…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "დილა"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "ფილმები ამაღამ"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "მუსიკა"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "ამბ."
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "ახალი RadioDNS სერვერები საზოგადოების სიისთვის: {n} (პარამეტრები, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "ახალი სერია"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "ახალი გადაცემა"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "ამ არხს XMLTV გიდის არცერთი არხი არ შეესაბამება (პარამეტრები ▸ EPG ▸ IPTV არხების შესაბამისობა)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "XMLTV გიდი ჯერ არ არის ჩატვირთული. დაამატეთ XMLTV წყარო EPG-ის პარამეტრებში და ჯერ ჩამოტვირთეთ გიდი; შესაბამისობა ჩამოტვირთვის შემდეგ ავტომატურად დაიწყება."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "გიდის არცერთ წყაროს არ აქვს ამ არხის გადაცემები."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "ახალი სერვერები არ არის"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "ცხრილები არ მიღებულა."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "ჯერ არ არის ჩატვირთული"
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "თითო სტრიქონზე: სერვერი host:port სახით (პორტი 80 = http) ან RadioDNS მომწოდებლის სახელი, რომლის სერვერიც DNS-ში მოიძებნება. ინტერნეტ-ნაკადებს არ აქვთ FM ან DAB იდენტიფიკატორი, რომლითაც მათი სადგურის სერვერი მოიძებნება, ამიტომ ამ სერვერებს ეკითხება საზოგადოების სიასთან და ნაკადის დომენის მიერ DNS-ში დასახელებულ სერვერთან ერთად."
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "ელფოსტის გახსნა"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "წარმომავლობა"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "საკუთარი RadioDNS სერვერები"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "ასაკობრივი შეზღუდვა"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "დღის მონაკვეთი"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "პირდაპირი ეთერის დაპაუზება, უკან გადახვევა და ბუფერის ჩანაწერად შენახვა. გამორთული: პირდაპირი ეთერის დაპაუზება ან უკან გადახვევა შეუძლებელია."
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "პრემიერა"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "წამყვანი: {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "წამყვანი"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "პრაიმ-ტაიმი"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "პროდიუსერი"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "პროგრამის ჟურნალი"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "მაუწყებლების საპროგრამო მონაცემები"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "რადიოსადგურების პროგრამის გიდი"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "რადიოსადგურების პროგრამის გიდი (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "პროგრამის გიდის წყაროები"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "მიმდინარე გადაცემა წყაროდან"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "გადაცემების სიმბოლოები"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "გადაცემები"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "პროგრამა შესაძლოა შეიცვალოს"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (ინტერნეტ-რადიო)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "RadioDNS სერვერები და მაუწყებლების მონაცემები"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} გადაცემა {m} რადიოსადგურისთვის"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "გიდის და მხოლოდ მასში არსებული გადაცემების წაშლა"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "იშლება გიდი {name}…"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "ვარიანტები"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "გამეორება"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "სერია"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "შოუ"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "სპორტ"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "დაშტრიხული: ფილმები · წითელი ჩარჩო: საღამოს რჩეული"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "გაზიარება ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "საზოგადოებისთვის გაზიარება"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "{n} RadioDNS სერვერის საზოგადოებისთვის გაზიარება"
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "აჩვენებს სურათს ყოველი კადრის კოპირების გარეშე, რაც ნაკლებ პროცესორის დროს მოითხოვს. თუ ვერ მოხერხდა, სურათი ისევ ჩვეულებრივად გამოჩნდება. ძალაში შედის LinDVB-ის ხელახლა გაშვებისას."
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "ჟურნალის სტილი"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "HLS/DASH არხების სუბტიტრები ბუფერში"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "სატელევიზიო პროგრამა"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "ცხრილები"
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "HLS/DASH არხის WebVTT/TTML სუბტიტრებიც დროის გადაწევის ბუფერში ხვდება, ასე რომ არხი ჩართული სუბტიტრებითაც ინარჩუნებს დროის გადაწევას. გამორთული: სანამ ისინი ჩართულია, არხი დროის გადაწევის გარეშე უკრავს."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "XMLTV გიდი უკვე იტვირთება…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "XMLTV გიდის მისამართი (.xml ან .xml.gz). ხელახლა იტვირთება ღილაკით „განახლება“ ან მენიუს პუნქტით „ინტერნეტ-EPG-ის განახლება (XMLTV)“."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "საზოგადოების სია და თქვენი საკუთარი RadioDNS სერვერები, ახალი სერვერების გაზიარება და საპროგრამო მონაცემები, რომლებსაც ზოგიერთი მაუწყებელი თავად აქვეყნებს."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "ფაილი აღარ არსებობს."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "ამ ნაკადის სუბტიტრები სურათს აყოვნებს, ამიტომ ისინი გამოირთო."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "საღამოს რჩეული"
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Tvheadend-ის გიდი"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "აშშ"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "აშშ"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "გაერთიანებული სამეფო და ირლანდია"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "მდე"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "ყველას განახლება"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "RadioDNS სერვერების საზოგადოების სიის გამოყენება"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "ვიდეოგამოსავალი"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "ვიდეოგამოსავალი ვიდეობარათის გავლით (ტესტი)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "ვიდეოგამოსავალი ვიდეობარათის გავლით ვერ მოხერხდა; სურათი ისევ ჩვეულებრივად ჩანს."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "როცა LinDVB პოულობს მომუშავე RadioDNS სერვერს, რომელიც ჯერ არ არის საზოგადოების სიაში, ეს ამზადებს ელფოსტას LinDVB პროექტისთვის (ანგარიში არ არის საჭირო). გაგზავნის შემდეგ სერვერი მოწმდება და ყველასთვის ემატება სიას. არაფერი იგზავნება თავისით."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "ფანჯარა"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "სცენარისტი"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "XMLTV ფაილები (.xml ან .xml.gz). შესაძლებელია ერთდროულად რამდენიმე ფაილის არჩევა."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "XMLTV გიდები (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: ჩატვირთულია {n} გადაცემა, შესაბამისობაშია {matched} IPTV არხი"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "თქვენი ელფოსტის პროგრამა გაიხსნება მომზადებული წერილით მისამართზე {address}. გაგზავნისას სერვერები მოწმდება და ყველასთვის ემატება საზოგადოების სიას. LinDVB თავად არაფერს აგზავნის.\n\nელფოსტის პროგრამის გარეშე: დააკოპირეთ ტექსტი და გაგზავნეთ ამ მისამართზე თემით „{subject}“.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "თქვენი გიდები"
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "მიღება ფონურ რეჟიმში"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "ავტო: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "ხელით არჩეული"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "საკუთარი თანმიმდევრობა"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "კადრ-კადრ კოპირებული"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "Tvheadend-ის ნაკადიდან"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "ნაკადიდან"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "გიდის არხი {id}"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "ავტომატურად შესაბამისი"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "{s} წმ-ში მონაცემები არ მოსულა"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "{s} წმ მონაცემების გარეშე"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "გიდის მონაცემები არ არის"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "თავისუფალი ტიუნერი არ არის"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "არა, პირდაპირ დაკრული"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "არ არის იმპორტირებული სია"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "უკრავს"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "მიღება დაიკარგა"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "სერვისი {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "დამკვრელის ნაკადი"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "ტიუნერი საჭირო იყო ყურებისთვის ან ჩაწერისთვის"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "ვიდეობარათის გავლით (gtk4paintablesink, OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "უცნობი შეცდომა"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "წაუკითხავი (სერვერი დასაკრავ სიას აცხადებს)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "როლებში {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "როლებში {names} და სხვ."
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "დიახ, დროის გადაწევის ბუფერიდან დაკრული"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} / {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "შესაბამისობაშია {matched} IPTV არხი, {unmatched} გიდის გარეშე"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}.{month}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (დროის გადაწევის გარეშე)"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} სთ"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} წთ"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · მინ. {min} %"
+
 msgid "New in the last search"
 msgstr "ახალი ბოლო ძიებისას"
 

@@ -6542,6 +6542,1200 @@ msgstr "Másolva"
 msgid "Transponders…"
 msgstr "Transzponderek…"
 
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(folyt.)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "({age} éven felül)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(ism.)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 óra"
+
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "1 tuner található ebben a számítógépben."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "Egy IPTV-listával azonos szolgáltatótól származó műsorújság nagyjából úgy nevezi a csatornákat, mint a lista. Csatornáit először ehhez a listához párosítja. Automatikus: az a lista, amelynek lejátszási listája megnevezi a műsorújságot (url-tvg), vagy amely ugyanarról a szerverről származik."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Működő RadioDNS-szerverek nyilvános listája a LinDVB GitHub-tárolójában, naponta egyszer letöltve. A szervereket hetente ellenőrzik; a nem működőket eltávolítják. Ki: csak a saját szerverei és a streamek tartományai által megnevezettek."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Fájlok hozzáadása…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "XMLTV-műsorújságok hozzáadása"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Először adjon hozzá egy XMLTV-forrást a beállításokban (EPG ▸ Internetes EPG)"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "Hozzáadás a kedvenclistához"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "Délután"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "All of {name}"
+msgstr "Teljes {name}"
+
+#: lindvb/ui/window.py
+msgid "All presets (shuffled)"
+msgstr "Minden előbeállítás (keverve)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Minden időpont helyi idő · A változtatás jogát fenntartjuk"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "Ebben is"
+
+#: lindvb/ui/dialogs.py
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "Az összes szerkesztett csatorna módosításainak alkalmazása (Ctrl+S)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Apply the changes to {n} channels?"
+msgstr "Alkalmazza a módosításokat {n} csatornára?"
+
+#: lindvb/ui/dvbi.py
+msgid "Asked in this order, separated by spaces. Press Enter to keep a change; empty brings back the country's registries."
+msgstr "Ebben a sorrendben kérdezi le, szóközzel elválasztva. Nyomjon Entert egy módosítás megtartásához; üresen az ország nyilvántartásai állnak vissza."
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Automatikus (a rendszer régiója)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Ehhez az IPTV-listához tartozik:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Kétnyelvű"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Műsorszolgáltatói adatok (internetes rádió)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "RadioDNS nélküli műsorszolgáltatók, amelyek saját alkalmazásai közzéteszik a műsort, az éppen szóló dalt és az állomáslogókat. A RadioDNS által nem ismert rádióállomásokhoz használatos."
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "Csoport és név szerint"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "A DVB-I-lista számai szerint"
+
+#: lindvb/ui/dvbi.py
+msgid "CAP"
+msgstr "CAP"
+
+#: lindvb/ui/dialogs.py
+msgid "Cable name"
+msgstr "Kábel neve"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Kapacitás"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Szereplők"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "Csatornaszerkesztő – {n} csatorna még nincs alkalmazva"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Csatornák oldalanként"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Mappa kiválasztása"
+
+#: lindvb/ui/dvbi.py
+msgid "Choose…"
+msgstr "Kiválasztás…"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Siketeknek feliratozva"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Felirat siketeknek"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Felirat siketeknek ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Kommentátor"
+
+#: lindvb/ui/dialogs.py
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "Gyakori eszközök: beállítja a fenti felhasználói sáv típusát és frekvenciáját."
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "Csatlakoztasson egy tunert, és nyissa meg újra a beállításokat."
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Szöveg másolása"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "Nem sikerült betölteni: {name}"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Darab"
+
+#: lindvb/ui/dialogs.py
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "Kedvenclisták létrehozása, átnevezése, törlése és átrendezése."
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "DOKU"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "DVB-I-lista"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "DVB-I-szolgáltatáslista"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Adatsugárzás"
+
+#: lindvb/ui/favourites.py
+msgid "Delete list"
+msgstr "Lista törlése"
+
+#: lindvb/ui/favourites.py
+#, python-brace-format
+msgid "Delete the list “{name}”?"
+msgstr "Törli a(z) „{name}” listát?"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Rendező"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Rendező: {names}"
+
+#: lindvb/ui/dialogs.py
+msgid "Discard"
+msgstr "Elvetés"
+
+#: lindvb/ui/favourites.py
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "Minden lista megtartja a saját sorrendjét. Egy lista csatornáit a csatornalistában rendezheti: válassza ki a listát, majd húzza a csatornákat, vagy használja a helyi menüt."
+
+#: lindvb/ui/dialogs.py
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "A kábel minden tunerének másik felhasználói sáv kell. Kapcsolja be fent a közös antennakábelt mindegyikhez."
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "Üres. Húzzon ide csatornákat, vagy használja a nyíl gombot."
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "Európa"
+
+#: lindvb/favourites.py lindvb/remote.py lindvb/ui/shortcuts.py lindvb/ui/window.py
+msgid "Favourites"
+msgstr "Kedvencek"
+
+#: lindvb/ui/favourites.py
+msgid "Favourites Lists"
+msgstr "Kedvenclisták"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites Lists…"
+msgstr "Kedvenclisták…"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "Kedvenclista"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites lists"
+msgstr "Kedvenclisták"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Lejátszandó fájlok vagy címek"
+
+#: lindvb/ui/dialogs.py
+msgid "Fill in from"
+msgstr "Kitöltés innen"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Végső cím"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "Utolsó epizód"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "Olyan csatornákhoz, amelyek típusát rosszul ismerte fel, pl. internetes streamek vagy importált listák"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Mért képkockák"
+
+#: lindvb/ui/dvbi.py
+msgid "Free channels only"
+msgstr "Csak ingyenes csatornák"
+
+#: lindvb/ui/dvbi.py
+msgid "Freeview region"
+msgstr "Freeview-régió"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Honnan"
+
+#: lindvb/ui/dialogs.py
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "Az LNB vagy a multiswitch címkéjéről vagy kézikönyvéből."
+
+#: lindvb/compat.py
+msgid "GStreamer plugins are missing"
+msgstr "GStreamer-bővítmények hiányoznak"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Vendégek"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Műsorújság innen"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Műsorújság-kulcs"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Műsorújság átnevezve erre: {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "{name} műsorújság eltávolítva"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "A HLS- és DASH-internetes streamek egy hangsávval kerülnek rögzítésre (az előnyben részesített nyelvvel, ha elérhető)."
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "Hardveres tunerek"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "A HbbTV-videót nem sikerült lejátszani: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: az alkalmazás nincs jelezve ezen a csatornán"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Részletek elrejtése"
+
+#: lindvb/ui/dialogs.py
+msgid "Higher numbers are used first."
+msgstr "A nagyobb számok kerülnek előbb használatra."
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Hogyan jelöli a műsorújság és a műsorinformáció a feliratokat, a jelnyelvet, a hangalámondásos leírást és az eredeti hangot: a LinDVB szimbólumaival, vagy ahogy egy ország műsorújságai teszik (S, SL és AD az Egyesült Királyságban, „Dual” Spanyolországban, 字 és 解 Japánban). A korhatár-besorolás mindig a műsorszolgáltató országát követi."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "IPTV-lista"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "Memóriában: semmi sem íródik a lemezre, de a puffer RAM-ot foglal. Lemezen: a legnagyobb puffer."
+
+#: lindvb/ui/dialogs.py
+msgid "In no favourites list"
+msgstr "Egyik kedvenclistában sem"
+
+#: lindvb/compat.py
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "Telepítse a disztribúciójából a GStreamer base, bad és libav bővítményeit."
+
+#: lindvb/compat.py
+msgid "Install them with:"
+msgstr "Telepítse őket ezzel:"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Internetes műsorújságok (XMLTV) az IPTV-csatornáihoz, a sugárzott EPG mellett használva. Sok lejátszási listának saját műsorújsága van; adjon hozzá annyit, amennyit szeretne."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Időköz"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "Japán"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "Japán (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "GYEREK"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Késő este"
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "A LinDVB nem találja ezeket a GStreamer-elemeket: {elements}. Előfordulhat, hogy az élő tévé vagy egyes csatornák nem játszhatók le."
+
+#: lindvb/ui/dialogs.py
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "A LinDVB egyszerre több tuneren rögzít és játszik le, és először a legmagasabb prioritású tunereket használja. Egy transzponder csatornái közös tunert használnak."
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "LinDVB-szimbólumok"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "A Linux nem állított be DVB-eszközt (hiányzik a /dev/dvb). Valószínűleg hiányzik a tuner illesztőprogramja vagy firmware-e; a „dmesg | grep -i dvb” megmutatja, mit jelez a kernel."
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Lista címe"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Műsorújság újratöltése"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Betölti az internetes és DVB-rádióállomások műsorát az állomások saját RadioDNS-szervereiről, 6 óránként frissítve. A párosított állomások a logójukat is megkapják."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Hangerőugrások"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "M3U-fájl"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "M3U lejátszási lista"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "FILM"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "ZENE"
+
+#: lindvb/ui/window.py
+msgid "Manage favourites lists…"
+msgstr "Kedvenclisták kezelése…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "IPTV-csatornák újrapárosítása…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "További beállítások…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Délelőtt"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "Lejjebb a csatornalistában (Alt+Le)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "Lejjebb a kedvenclistában (Alt+Le)"
+
+#: lindvb/ui/window.py
+msgid "Move to the bottom"
+msgstr "Áthelyezés a végére"
+
+#: lindvb/ui/window.py
+msgid "Move to the top"
+msgstr "Áthelyezés az elejére"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "Feljebb a csatornalistában (Alt+Fel)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "Feljebb a kedvenclistában (Alt+Fel)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Ma esti filmek"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Zene"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "HÍREK"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "Név a csatornalistában"
+
+#: lindvb/ui/favourites.py
+msgid "Name of the favourites list"
+msgstr "A kedvenclista neve"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New Favourites List"
+msgstr "Új kedvenclista"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Új RadioDNS-szerverek a közösségi listához: {n} (Beállítások, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Új epizód"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New list"
+msgstr "Új lista"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "New list…"
+msgstr "Új lista…"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Új műsor"
+
+#: lindvb/ui/dialogs.py
+msgid "No Unicable"
+msgstr "Nincs Unicable"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Ehhez a csatornához nincs XMLTV-műsorújság-csatorna párosítva (Beállítások ▸ EPG ▸ IPTV-csatornák párosítása)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "Még nincs betöltve XMLTV-műsorújság. Adjon hozzá egy XMLTV-forrást az EPG-beállításokban, és először töltse le a műsorújságot; a párosítás a letöltés után automatikusan indul."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "Még nincs kedvenclista. Egy csatorna csillagával hozhat létre egyet."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "Egyik műsorújság-forrásban sincs műsor ehhez a csatornához."
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "Nem található hardveres tuner."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Nincsenek új szerverek"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Nem érkeztek táblák."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Még nincs betöltve"
+
+#: lindvb/ui/dialogs.py
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "Bekapcsolva olyan tunereknél, amelyek más tunerekkel egy kábelen vannak (átfűzés vagy elosztó egy LNB-kimeneten). Unicable nélkül ilyenkor egyszerre csak egy sávot és polarizációt vesznek."
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Soronként egy: egy szerver gazdagép:port formában (80-as port = http), vagy egy RadioDNS-szolgáltató neve, amelynek szerverét a DNS-ben keresi meg. Az internetes streamek nem hordoznak FM- vagy DAB-azonosítót, amellyel az állomás szervere megtalálható lenne, ezért ezeket a szervereket is lekérdezi a közösségi lista és a stream tartománya által a DNS-ben megnevezett szerver mellett."
+
+#: lindvb/ui/dialogs.py
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "Csak védett felhasználói sávhoz (0-255). Általában üres."
+
+#: lindvb/ui/epg.py lindvb/ui/guidebook.py
+msgid "Only the channels of a favourites list"
+msgstr "Csak egy kedvenclista csatornái"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "E-mail megnyitása"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Optional. Your {label} is sent to the service list server only."
+msgstr "Nem kötelező. A(z) {label} csak a szolgáltatáslista szerverére kerül elküldésre."
+
+#: lindvb/ui/dvbi.py lindvb/ui/scan.py
+msgid "Options"
+msgstr "Beállítások"
+
+#: lindvb/ui/window.py
+msgid "Order in this list"
+msgstr "Sorrend ebben a listában"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Eredet"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Saját RadioDNS-szerverek"
+
+#: lindvb/ui/dvbi.py
+msgid "Package"
+msgstr "Csomag"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Korhatár-besorolás"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Napszak"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Élő tévé szüneteltetése, visszaugrás és a puffer megtartása felvételként. Ki: az élő tévé nem szüneteltethető és nem tekerhető vissza."
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Please enter a postcode with {n} digits"
+msgstr "Adjon meg egy {n} számjegyű irányítószámot"
+
+#: lindvb/ui/dvbi.py
+msgid "Prefer antenna, cable and satellite to the internet stream when a channel has both"
+msgstr "Antenna, kábel és műhold előnyben részesítése az internetes streammel szemben, ha egy csatornának mindkettő van"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Premier"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Műsorvezető: {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Műsorvezető"
+
+#: lindvb/ui/dvbi.py
+msgid "Press Install again to use the channel numbers of this package."
+msgstr "Nyomja meg újra a Telepítés gombot a csomag csatornaszámainak használatához."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Főműsoridő"
+
+#: lindvb/analysis.py lindvb/ui/dialogs.py
+msgid "Priority"
+msgstr "Prioritás"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Producer"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Műsorújság-magazin"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Műsorszolgáltatók műsoradatai"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Rádióállomások műsorújságja"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Rádióállomások műsorújságja (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Műsorújság-források"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Aktuális műsor innen"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Műsorszimbólumok"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Műsorok"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "A műsorváltozás jogát fenntartjuk"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (internetes rádió)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "RadioDNS-szerverek és műsorszolgáltatói adatok"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} műsor {m} rádióállomáshoz"
+
+#: lindvb/ui/dialogs.py
+msgid "Reception types unknown"
+msgstr "Ismeretlen vételtípusok"
+
+#: lindvb/ui/dvbi.py
+msgid "Region in the list"
+msgstr "Régió a listában"
+
+#: lindvb/ui/dvbi.py
+msgid "Regione"
+msgstr "Regione"
+
+#: lindvb/ui/dvbi.py
+msgid "Registry address"
+msgstr "Nyilvántartás címe"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "Eltávolítás a kedvenclistából"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Remove from “{name}”"
+msgstr "Eltávolítás innen: „{name}”"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "A műsorújság és a csak benne szereplő műsorok eltávolítása"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "{name} műsorújság eltávolítása…"
+
+#: lindvb/ui/epgsettings.py lindvb/ui/favourites.py lindvb/ui/iptv.py
+msgid "Rename"
+msgstr "Átnevezés"
+
+#: lindvb/ui/favourites.py
+msgid "Rename Favourites List"
+msgstr "Kedvenclista átnevezése"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Változatok"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Ismétlés"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "SOROZAT"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "SHOW"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "SPORT"
+
+#: lindvb/chansort.py
+#, python-brace-format
+msgid "Satellite · DiSEqC port {n}"
+msgstr "Műhold · DiSEqC-port {n}"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Settings follow: {profile}"
+msgstr "A beállítások ezt követik: {profile}"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Árnyékolt: filmek · Piros keret: az est ajánlata"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Megosztás ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Megosztás a közösséggel"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "{n} RadioDNS-szerver megosztása a közösséggel"
+
+#: lindvb/ui/dialogs.py
+msgid "Shared antenna cable"
+msgstr "Közös antennakábel"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "Forrásként jelenik meg a csatornalista szűrőjében. Üres: az a név, amelyet a lista saját magának ad."
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Minden képkocka másolása nélkül jeleníti meg a képet, ami kevesebb processzoridőt igényel. Ha nem sikerül, a kép ismét a szokásos módon jelenik meg. A LinDVB következő indításakor lép érvénybe."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "Rendezzen szám szerint a csatornák áthelyezéséhez"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "Csatornalista rendezése"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "Forrás vagy csoport"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "A magazin stílusa"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "HLS/DASH-csatornák feliratai a pufferben"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "Tévéműsor"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Táblák"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "A Snap-csomag csak a DVB-interfész csatlakoztatása után használhatja a tunereket: futtassa a „sudo snap connect lindvb:dvb” parancsot, és indítsa újra a LinDVB-t."
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "Egy HLS/DASH-csatorna WebVTT/TTML-feliratai is az időcsúsztatási pufferbe kerülnek, így a csatorna bekapcsolt feliratokkal is megtartja az időcsúsztatást. Ki: a csatorna időcsúsztatás nélkül játszódik, amíg be vannak kapcsolva."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "Az XMLTV-műsorújság már töltődik…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "Egy XMLTV-műsorújság címe (.xml vagy .xml.gz). A Frissítés gombbal vagy az Internetes EPG frissítése (XMLTV) menüponttal töltődik be újra."
+
+#: lindvb/ui/favourites.py
+msgid "The channels stay in the channel list."
+msgstr "A csatornák a csatornalistában maradnak."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "A közösségi lista és a saját RadioDNS-szerverei, új szerverek megosztása, valamint a műsoradatok, amelyeket egyes műsorszolgáltatók maguk tesznek közzé."
+
+#: lindvb/ui/dialogs.py
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "A módosítások még nincsenek alkalmazva. Alkalmazás nélkül elvesznek."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "A fájl már nem létezik."
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "Az a név, amelyet a lista saját magának ad"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "The registry offers no service list for {country}."
+msgstr "A nyilvántartás nem kínál szolgáltatáslistát ehhez: {country}."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "A stream feliratai visszatartják a képet, ezért kikapcsoltuk őket."
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "A(z) {package} tartalmazná őket. Kérjük, jelentse ezt hibaként."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "Az est ajánlata"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "{n}. tuner: {name}"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners"
+msgstr "Tunerek"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners with the same name share one cable."
+msgstr "Az azonos nevű tunerek egy kábelen osztoznak."
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Tvheadend-műsorújság"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "USA"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "USA"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable"
+msgstr "Unicable"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "Egyesült Királyság és Írország"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Eddig"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Összes frissítése"
+
+#: lindvb/ui/dvbi.py
+msgid "Update the channel list automatically (daily)"
+msgstr "A csatornalista automatikus frissítése (naponta)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "A RadioDNS-szerverek közösségi listájának használata"
+
+#: lindvb/ui/dialogs.py
+msgid "User band"
+msgstr "Felhasználói sáv"
+
+#: lindvb/ui/dialogs.py
+msgid "User band frequency (MHz)"
+msgstr "A felhasználói sáv frekvenciája (MHz)"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Videokimenet"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Videokimenet a videokártyán keresztül (teszt)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "A videokártyán keresztüli videokimenet nem sikerült; a kép ismét a szokásos módon jelenik meg."
+
+#: lindvb/ui/dvbi.py
+msgid "Warning! With this switched off, LinDVB can no longer keep your channel list up to date with the channels on air."
+msgstr "Figyelem! Ha ez ki van kapcsolva, a LinDVB már nem tudja naprakészen tartani a csatornalistáját a sugárzott csatornákkal."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Ha a LinDVB olyan működő RadioDNS-szervert talál, amely még nincs a közösségi listán, ez előkészít egy e-mailt a LinDVB-projektnek (fiók nem szükséges). Elküldése után a szervert ellenőrzik, és mindenki számára felveszik a listára. Semmi sem kerül elküldésre magától."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Ablak"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Forgatókönyv"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "XMLTV-fájlok (.xml vagy .xml.gz). Egyszerre több fájl is kiválasztható."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "XMLTV-műsorújságok (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: {n} műsor betöltve, {matched} IPTV-csatorna párosítva"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "A levelezőprogramja egy előkészített üzenettel nyílik meg a(z) {address} címre. Amikor elküldi, a szervereket ellenőrzik, és mindenki számára felveszik a közösségi listára. A LinDVB magától semmit sem küld el.\n\nLevelezőprogram nélkül: másolja ki a szöveget, és küldje el erre a címre „{subject}” tárggyal.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Saját műsorújságok"
+
+#: lindvb/ui/dvbi.py
+msgid "Your region selects the regional channels and their numbering."
+msgstr "A régiója határozza meg a regionális csatornákat és számozásukat."
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "háttérben zajló vétel"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "auto: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "kézzel kiválasztva"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "egyéni sorrend"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "e.g. {example}"
+msgstr "pl. {example}"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "képkockánként másolva"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "a Tvheadend-streamből"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "a streamből"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "műsorújság-csatorna: {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "tartalék"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "automatikusan párosítva"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "{s} mp alatt nem érkezett adat"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "{s} mp óta nincs adat"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "nincs műsorújság-adat"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "nincs szabad tuner"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "nem, közvetlenül lejátszva"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "nem importált lista"
+
+#: lindvb/ui/dialogs.py
+msgid "not connected"
+msgstr "nincs csatlakoztatva"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "képpont"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "lejátszás"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "a vétel megszakadt"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "{n}. szolgáltatás"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "a lejátszó streamje"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "a tunerre nézéshez vagy felvételhez volt szükség"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "a videokártyán keresztül (gtk4paintablesink, OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "ismeretlen hiba"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "olvashatatlan (a szerver lejátszási listát jelez)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "szereplők: {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "szereplők: {names} és mások"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "igen, az időcsúsztatási pufferből lejátszva"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} / {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "{matched} IPTV-csatorna párosítva, {unmatched} műsorújság nélkül"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{month}. {day}."
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (időcsúsztatás nélkül)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} could not start ({m}), showing {other} instead"
+msgstr "{name} nem indult el ({m}), helyette ez látható: {other}"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} csatorna · húzással átrendezhető"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} óra"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} perc"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "{n} tuner található ebben a számítógépben."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · min. {min} %"
+
 msgid "New in the last search"
 msgstr "Új a legutóbbi keresésben"
 
