@@ -65,6 +65,7 @@ class Channel:
     sid: int = 0
     tsid: int = 0
     onid: int = 0
+    nid: int = 0                     # network id (NIT actual of the transponder)
     pmt_pid: int = 0
     pcr_pid: int = 0
     video_pid: int = 0
@@ -72,6 +73,7 @@ class Channel:
     teletext_pid: int = 0
     subtitle_pids: list = field(default_factory=list)
     ait_pid: int = 0                 # HbbTV application signalling (learnt from the PMT)
+    data_pids: list = field(default_factory=list)  # other streams of the PMT (data services)
     encrypted: bool = False
     radio: bool = False
     service_type: int = 0            # DVB service_type (SDT, or Tvheadend's), 0 = unknown
@@ -228,7 +230,8 @@ class Channel:
 
     def pids(self):
         p = [0, 1, 16, 17, 18, 20, self.pmt_pid, self.pcr_pid, self.video_pid,
-             self.teletext_pid, self.ait_pid, *self.audio_pids, *self.subtitle_pids]
+             self.teletext_pid, self.ait_pid, *self.audio_pids, *self.subtitle_pids,
+             *self.data_pids]
         return sorted({x for x in p if 0 <= x < 8191} | {0})
 
     @classmethod

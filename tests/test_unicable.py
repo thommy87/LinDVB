@@ -153,7 +153,7 @@ def test_transponder_scan_builds_channels():
     pmt2 = _section(0x02, 29, bytes([0xE1, 0x11, 0xF0, 0x00, 0x03, 0xE1, 0x11, 0xF0, 0x00]))
     ts = scscan.TransponderScan()
     assert ts.feed(_packet(0, pat))                      # the PMT PIDs are now known
-    assert ts.wanted_pids() == {0, 0x11, 0x100, 0x110}
+    assert ts.wanted_pids() == {0, 0x10, 0x11, 0x100, 0x110}
     ts.feed(_packet(0x11, sdt) + _packet(0x100, pmt1))
     assert not ts.complete
     ts.feed(_packet(0x110, pmt2))
