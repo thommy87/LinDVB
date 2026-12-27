@@ -6541,3 +6541,1197 @@ msgstr "Skopírované"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transpondéry…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(pokrač.)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "(od {age} rokov)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(repríza)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 hod."
+
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "V tomto počítači sa našiel 1 tuner."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "Sprievodca od rovnakého poskytovateľa ako zoznam IPTV pomenúva kanály podobne ako zoznam. Jeho kanály sa najprv priraďujú k tomuto zoznamu. Automaticky: zoznam, ktorého playlist uvádza sprievodcu (url-tvg) alebo ktorý pochádza z rovnakého servera."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Verejný zoznam funkčných serverov RadioDNS v repozitári LinDVB na GitHube, sťahovaný raz denne. Servery sa kontrolujú každý týždeň; nefunkčné sa odstraňujú. Vypnuté: iba vaše vlastné servery a tie, ktoré uvádzajú domény streamov."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Pridať súbory…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "Pridať sprievodcov XMLTV"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Najprv pridajte zdroj XMLTV v predvoľbách (EPG ▸ Internetové EPG)"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "Pridať do zoznamu obľúbených"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "Popoludnie"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "All of {name}"
+msgstr "Celé {name}"
+
+#: lindvb/ui/window.py
+msgid "All presets (shuffled)"
+msgstr "Všetky predvoľby (náhodne)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Všetky časy miestne · Zmeny vyhradené"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "Aj v"
+
+#: lindvb/ui/dialogs.py
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "Použiť zmeny všetkých upravených kanálov (Ctrl+S)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Apply the changes to {n} channels?"
+msgstr "Použiť zmeny na {n} kanálov?"
+
+#: lindvb/ui/dvbi.py
+msgid "Asked in this order, separated by spaces. Press Enter to keep a change; empty brings back the country's registries."
+msgstr "Dopytujú sa v tomto poradí, oddelené medzerami. Stlačením Enter zmenu ponecháte; prázdne obnoví registre krajiny."
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Automaticky (oblasť systému)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Patrí do zoznamu IPTV:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Dvojjazyčne"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Údaje vysielateľov (internetové rádio)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Vysielatelia bez RadioDNS, ktorých vlastné aplikácie zverejňujú program, práve hranú skladbu a logá staníc. Používa sa pre rozhlasové stanice, ktoré RadioDNS nepozná."
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "Podľa skupiny a názvu"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "Podľa čísel zoznamu DVB-I"
+
+#: lindvb/ui/dvbi.py
+msgid "CAP"
+msgstr "CAP"
+
+#: lindvb/ui/dialogs.py
+msgid "Cable name"
+msgstr "Názov kábla"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Kapacita"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Hrajú"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "Editor kanálov – {n} kanálov ešte nepoužitých"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Kanálov na stranu"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Vybrať priečinok"
+
+#: lindvb/ui/dvbi.py
+msgid "Choose…"
+msgstr "Vybrať…"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Skryté titulky pre nepočujúcich"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Titulky pre nepočujúcich"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Titulky pre nepočujúcich ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Komentátor"
+
+#: lindvb/ui/dialogs.py
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "Bežné zariadenia: nastaví typ a frekvenciu používateľského pásma vyššie."
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "Pripojte tuner a znova otvorte predvoľby."
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Kopírovať text"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "{name} sa nepodarilo načítať"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Počet"
+
+#: lindvb/ui/dialogs.py
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "Vytvárajte, premenúvajte, odstraňujte a zoraďujte svoje zoznamy obľúbených."
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "DOKU"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "Zoznam DVB-I"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "Zoznam služieb DVB-I"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Dátové vysielanie"
+
+#: lindvb/ui/favourites.py
+msgid "Delete list"
+msgstr "Odstrániť zoznam"
+
+#: lindvb/ui/favourites.py
+#, python-brace-format
+msgid "Delete the list “{name}”?"
+msgstr "Odstrániť zoznam „{name}“?"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Réžia"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Réžia: {names}"
+
+#: lindvb/ui/dialogs.py
+msgid "Discard"
+msgstr "Zahodiť"
+
+#: lindvb/ui/favourites.py
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "Každý zoznam má vlastné poradie. Kanály zoznamu zoraďte v zozname kanálov: vyberte zoznam a potom presúvajte kanály alebo použite kontextovú ponuku."
+
+#: lindvb/ui/dialogs.py
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "Každý tuner na kábli potrebuje iné používateľské pásmo. Zapnite vyššie zdieľaný anténny kábel pre všetky."
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "Prázdny. Presuňte sem kanály alebo použite tlačidlo so šípkou."
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "Európa"
+
+#: lindvb/favourites.py lindvb/remote.py lindvb/ui/shortcuts.py lindvb/ui/window.py
+msgid "Favourites"
+msgstr "Obľúbené"
+
+#: lindvb/ui/favourites.py
+msgid "Favourites Lists"
+msgstr "Zoznamy obľúbených"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites Lists…"
+msgstr "Zoznamy obľúbených…"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "Zoznam obľúbených"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites lists"
+msgstr "Zoznamy obľúbených"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Súbory alebo adresy na prehratie"
+
+#: lindvb/ui/dialogs.py
+msgid "Fill in from"
+msgstr "Vyplniť z"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Konečná adresa"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "Posledná časť"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "Pre kanály, ktorých typ bol odhadnutý nesprávne, napr. internetové streamy alebo importované zoznamy"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Namerané snímky"
+
+#: lindvb/ui/dvbi.py
+msgid "Free channels only"
+msgstr "Iba voľné kanály"
+
+#: lindvb/ui/dvbi.py
+msgid "Freeview region"
+msgstr "Oblasť Freeview"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Pôvod"
+
+#: lindvb/ui/dialogs.py
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "Zo štítku alebo návodu k LNB alebo multiprepínaču."
+
+#: lindvb/compat.py
+msgid "GStreamer plugins are missing"
+msgstr "Chýbajú zásuvné moduly GStreameru"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Hostia"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Sprievodca z"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Kľúč sprievodcu"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Sprievodca premenovaný na {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "Sprievodca {name} odstránený"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "Internetové streamy HLS a DASH sa nahrávajú s jednou zvukovou stopou (v uprednostňovanom jazyku, ak je ponúkaný)."
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "Hardvérové tunery"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "Video HbbTV sa nepodarilo prehrať: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: aplikácia nie je na tomto kanáli signalizovaná"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Skryť podrobnosti"
+
+#: lindvb/ui/dialogs.py
+msgid "Higher numbers are used first."
+msgstr "Vyššie čísla sa používajú prednostne."
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Ako sprievodca a informácie o relácii označujú titulky, posunkový jazyk, audiokomentár a pôvodný zvuk: symbolmi LinDVB alebo tak, ako to robia televízne programy danej krajiny (S, SL a AD vo Veľkej Británii, „Dual“ v Španielsku, 字 a 解 v Japonsku). Vekové obmedzenia sa vždy riadia krajinou vysielateľa."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "Zoznam IPTV"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "V pamäti: na disk sa nič nezapisuje, ale vyrovnávacia pamäť zaberá RAM. Na disku: najväčšia vyrovnávacia pamäť."
+
+#: lindvb/ui/dialogs.py
+msgid "In no favourites list"
+msgstr "V žiadnom zozname obľúbených"
+
+#: lindvb/compat.py
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "Nainštalujte zásuvné moduly GStreameru base, bad a libav z vašej distribúcie."
+
+#: lindvb/compat.py
+msgid "Install them with:"
+msgstr "Nainštalujte ich pomocou:"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Internetoví televízni sprievodcovia (XMLTV) pre vaše kanály IPTV, používaní popri vysielanom EPG. Mnoho playlistov má vlastného sprievodcu; pridajte ich, koľko chcete."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Interval"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "Japonsko"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "Japonsko (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "DETI"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Neskorý večer"
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "LinDVB nemôže nájsť tieto prvky GStreameru: {elements}. Živé vysielanie alebo niektoré kanály sa nemusia prehrávať."
+
+#: lindvb/ui/dialogs.py
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "LinDVB nahráva a prehráva na viacerých tuneroch súčasne a ako prvé používa tunery s najvyššou prioritou. Kanály na jednom transpondéri zdieľajú tuner."
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "Symboly LinDVB"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "Linux nenastavil žiadne zariadenie DVB (/dev/dvb chýba). Pravdepodobne chýba ovládač alebo firmvér tunera; „dmesg | grep -i dvb“ ukáže, čo hlási jadro."
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Adresa zoznamu"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Znova načítať sprievodcu"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Načítava program internetových a DVB rozhlasových staníc z vlastných serverov RadioDNS staníc, obnovovaný každých 6 hodín. Priradené stanice dostanú aj svoje logo."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Skoky hlasitosti"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "Súbor M3U"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "Playlist M3U"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "FILM"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "HUDBA"
+
+#: lindvb/ui/window.py
+msgid "Manage favourites lists…"
+msgstr "Spravovať zoznamy obľúbených…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "Znova priraďujem kanály IPTV…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Ďalšie nastavenia…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Doobeda"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "Posunúť nadol v zozname kanálov (Alt+Dole)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "Posunúť nadol v zozname obľúbených (Alt+Dole)"
+
+#: lindvb/ui/window.py
+msgid "Move to the bottom"
+msgstr "Presunúť úplne nadol"
+
+#: lindvb/ui/window.py
+msgid "Move to the top"
+msgstr "Presunúť úplne nahor"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "Posunúť nahor v zozname kanálov (Alt+Hore)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "Posunúť nahor v zozname obľúbených (Alt+Hore)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Filmy dnes večer"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Hudba"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "SPRÁVY"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "Názov v zozname kanálov"
+
+#: lindvb/ui/favourites.py
+msgid "Name of the favourites list"
+msgstr "Názov zoznamu obľúbených"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New Favourites List"
+msgstr "Nový zoznam obľúbených"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Nové servery RadioDNS pre komunitný zoznam: {n} (Predvoľby, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Nová časť"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New list"
+msgstr "Nový zoznam"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "New list…"
+msgstr "Nový zoznam…"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Nová relácia"
+
+#: lindvb/ui/dialogs.py
+msgid "No Unicable"
+msgstr "Bez Unicable"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "K tomuto kanálu nie je priradený žiadny kanál sprievodcu XMLTV (Predvoľby ▸ EPG ▸ Priradiť kanály IPTV)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "Zatiaľ nie je načítaný žiadny sprievodca XMLTV. Pridajte zdroj XMLTV v nastaveniach EPG a najprv sprievodcu stiahnite; priraďovanie sa začne automaticky po stiahnutí."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "Zatiaľ žiadny zoznam obľúbených. Vytvoríte ho hviezdičkou pri kanáli."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "Žiadny zdroj sprievodcu nemá relácie pre tento kanál."
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "Nenašiel sa žiadny hardvérový tuner."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Žiadne nové servery"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Neprijali sa žiadne tabuľky."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Zatiaľ nenačítané"
+
+#: lindvb/ui/dialogs.py
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "Zapnite pre tunery, ktoré sú na jednom kábli s inými tunermi (priechodné zapojenie alebo rozbočovač na jednom výstupe LNB). Bez Unicable potom prijímajú iba jedno pásmo a jednu polarizáciu naraz."
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Jeden na riadok: server ako hostiteľ:port (port 80 = http) alebo názov poskytovateľa RadioDNS, ktorého server sa vyhľadá v DNS. Internetové streamy nenesú žiadne ID FM ani DAB, podľa ktorého by sa našiel server ich stanice, preto sa tieto servery dopytujú popri komunitnom zozname a serveri, ktorý v DNS uvádza doména streamu."
+
+#: lindvb/ui/dialogs.py
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "Iba pre chránené používateľské pásmo (0-255). Zvyčajne prázdne."
+
+#: lindvb/ui/epg.py lindvb/ui/guidebook.py
+msgid "Only the channels of a favourites list"
+msgstr "Iba kanály zo zoznamu obľúbených"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "Otvoriť e-mail"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Optional. Your {label} is sent to the service list server only."
+msgstr "Voliteľné. Vaše {label} sa posiela iba serveru zoznamu služieb."
+
+#: lindvb/ui/dvbi.py lindvb/ui/scan.py
+msgid "Options"
+msgstr "Možnosti"
+
+#: lindvb/ui/window.py
+msgid "Order in this list"
+msgstr "Poradie v tomto zozname"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Pôvod"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Vlastné servery RadioDNS"
+
+#: lindvb/ui/dvbi.py
+msgid "Package"
+msgstr "Balík"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Vekové obmedzenie"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Časť dňa"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Pozastaviť živé vysielanie, pretočiť späť a ponechať vyrovnávaciu pamäť ako nahrávku. Vypnuté: živé vysielanie nemožno pozastaviť ani pretočiť späť."
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Please enter a postcode with {n} digits"
+msgstr "Zadajte PSČ s {n} číslicami"
+
+#: lindvb/ui/dvbi.py
+msgid "Prefer antenna, cable and satellite to the internet stream when a channel has both"
+msgstr "Uprednostniť anténu, kábel a satelit pred internetovým streamom, keď má kanál oboje"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Premiéra"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Uvádza {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Moderátor"
+
+#: lindvb/ui/dvbi.py
+msgid "Press Install again to use the channel numbers of this package."
+msgstr "Znova stlačte Inštalovať, aby sa použili čísla kanálov tohto balíka."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Hlavný vysielací čas"
+
+#: lindvb/analysis.py lindvb/ui/dialogs.py
+msgid "Priority"
+msgstr "Priorita"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Producent"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Programový časopis"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Programové údaje vysielateľov"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Programový sprievodca rozhlasových staníc"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Programový sprievodca rozhlasových staníc (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Zdroje programového sprievodcu"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Aktuálna relácia z"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Symboly relácií"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Relácie"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "Zmeny programu vyhradené"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (internetové rádio)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "Servery RadioDNS a údaje vysielateľov"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} relácií pre {m} rozhlasových staníc"
+
+#: lindvb/ui/dialogs.py
+msgid "Reception types unknown"
+msgstr "Neznáme typy príjmu"
+
+#: lindvb/ui/dvbi.py
+msgid "Region in the list"
+msgstr "Oblasť v zozname"
+
+#: lindvb/ui/dvbi.py
+msgid "Regione"
+msgstr "Regione"
+
+#: lindvb/ui/dvbi.py
+msgid "Registry address"
+msgstr "Adresa registra"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "Odobrať zo zoznamu obľúbených"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Remove from “{name}”"
+msgstr "Odobrať z „{name}“"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "Odstrániť sprievodcu a relácie, ktoré mal iba on"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "Odstraňujem sprievodcu {name}…"
+
+#: lindvb/ui/epgsettings.py lindvb/ui/favourites.py lindvb/ui/iptv.py
+msgid "Rename"
+msgstr "Premenovať"
+
+#: lindvb/ui/favourites.py
+msgid "Rename Favourites List"
+msgstr "Premenovať zoznam obľúbených"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Varianty"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Repríza"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "SERIÁL"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "ZÁBAVA"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "ŠPORT"
+
+#: lindvb/chansort.py
+#, python-brace-format
+msgid "Satellite · DiSEqC port {n}"
+msgstr "Satelit · port DiSEqC {n}"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Settings follow: {profile}"
+msgstr "Nastavenia sa riadia: {profile}"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Šrafované: filmy · Červený rámik: tip na večer"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Zdieľať ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Zdieľať s komunitou"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "Zdieľať {n} serverov RadioDNS s komunitou"
+
+#: lindvb/ui/dialogs.py
+msgid "Shared antenna cable"
+msgstr "Zdieľaný anténny kábel"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "Zobrazuje sa ako zdroj vo filtri zoznamu kanálov. Prázdne: názov, ktorý si zoznam dáva sám."
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Zobrazuje obraz bez kopírovania každej snímky, čo zaberie menej času procesora. Ak to zlyhá, obraz sa opäť zobrazí obvyklým spôsobom. Prejaví sa po ďalšom spustení LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "Na presun kanálov zoraďte podľa čísla"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "Zoradiť zoznam kanálov"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "Zdroj alebo skupina"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "Štýl časopisu"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "Titulky kanálov HLS/DASH vo vyrovnávacej pamäti"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "TV program"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Tabuľky"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "Balík Snap smie tunery používať, až keď je pripojené jeho rozhranie DVB: spustite „sudo snap connect lindvb:dvb“ a znova spustite LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "Titulky WebVTT/TTML kanála HLS/DASH sa ukladajú aj do vyrovnávacej pamäte timeshiftu, takže kanál si timeshift zachová aj so zapnutými titulkami. Vypnuté: kanál sa prehráva bez timeshiftu, kým sú zapnuté."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "Sprievodca XMLTV sa už načítava…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "Adresa sprievodcu XMLTV (.xml alebo .xml.gz). Znova sa načíta pomocou Aktualizovať alebo položky ponuky Aktualizovať internetové EPG (XMLTV)."
+
+#: lindvb/ui/favourites.py
+msgid "The channels stay in the channel list."
+msgstr "Kanály zostanú v zozname kanálov."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "Komunitný zoznam a vaše vlastné servery RadioDNS, zdieľanie nových serverov a programové údaje, ktoré niektorí vysielatelia zverejňujú sami."
+
+#: lindvb/ui/dialogs.py
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "Úpravy ešte neboli použité. Bez použitia sa stratia."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "Súbor už neexistuje."
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "Názov, ktorý si zoznam dáva sám"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "The registry offers no service list for {country}."
+msgstr "Register neponúka žiadny zoznam služieb pre {country}."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "Titulky tohto streamu zdržiavajú obraz, preto boli vypnuté."
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "{package} by ich mal obsahovať. Nahláste to, prosím, ako chybu."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "Tip na večer"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "Tuner {n}: {name}"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners"
+msgstr "Tunery"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners with the same name share one cable."
+msgstr "Tunery s rovnakým názvom zdieľajú jeden kábel."
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Sprievodca Tvheadend"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "USA"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "USA"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable"
+msgstr "Unicable"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "Spojené kráľovstvo a Írsko"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Do"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Aktualizovať všetko"
+
+#: lindvb/ui/dvbi.py
+msgid "Update the channel list automatically (daily)"
+msgstr "Aktualizovať zoznam kanálov automaticky (denne)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "Používať komunitný zoznam serverov RadioDNS"
+
+#: lindvb/ui/dialogs.py
+msgid "User band"
+msgstr "Používateľské pásmo"
+
+#: lindvb/ui/dialogs.py
+msgid "User band frequency (MHz)"
+msgstr "Frekvencia používateľského pásma (MHz)"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Výstup videa"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Výstup videa cez grafickú kartu (test)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "Výstup videa cez grafickú kartu zlyhal; obraz sa opäť zobrazuje obvyklým spôsobom."
+
+#: lindvb/ui/dvbi.py
+msgid "Warning! With this switched off, LinDVB can no longer keep your channel list up to date with the channels on air."
+msgstr "Upozornenie! Keď je toto vypnuté, LinDVB už nemôže udržiavať váš zoznam kanálov v súlade s vysielanými kanálmi."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Keď LinDVB nájde funkčný server RadioDNS, ktorý ešte nie je v komunitnom zozname, pripraví e-mail projektu LinDVB (účet nie je potrebný). Po jeho odoslaní sa server skontroluje a pridá do zoznamu pre všetkých. Nič sa neodosiela samo."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Okno"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Scenár"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "Súbory XMLTV (.xml alebo .xml.gz). Naraz možno vybrať viac súborov."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "Sprievodcovia XMLTV (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: načítaných {n} relácií, priradených {matched} kanálov IPTV"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Váš poštový program sa otvorí s pripravenou správou pre {address}. Po jej odoslaní sa servery skontrolujú a pridajú do komunitného zoznamu pre všetkých. LinDVB sám nič neodosiela.\n\nBez poštového programu: skopírujte text a pošlite ho na túto adresu s predmetom „{subject}“.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Vaši sprievodcovia"
+
+#: lindvb/ui/dvbi.py
+msgid "Your region selects the regional channels and their numbering."
+msgstr "Vaša oblasť určuje regionálne kanály a ich číslovanie."
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "príjem na pozadí"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "auto: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "vybrané ručne"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "vlastné poradie"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "e.g. {example}"
+msgstr "napr. {example}"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "kopírované snímka po snímke"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "zo streamu Tvheadend"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "zo streamu"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "kanál sprievodcu {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "rezerva"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "priradené automaticky"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "počas {s} s neprišli žiadne údaje"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "{s} s žiadne údaje"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "žiadne údaje sprievodcu"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "žiadny voľný tuner"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "nie, prehrané priamo"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "nie je importovaný zoznam"
+
+#: lindvb/ui/dialogs.py
+msgid "not connected"
+msgstr "nepripojené"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "pixel"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "prehráva sa"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "príjem stratený"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "služba {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "stream prehrávača"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "tuner bol potrebný na sledovanie alebo nahrávanie"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "cez grafickú kartu (gtk4paintablesink, OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "neznáma chyba"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "nečitateľné (server ohlasuje playlist)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "hrajú {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "hrajú {names} a ďalší"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "áno, prehrané z vyrovnávacej pamäte timeshiftu"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} z {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "Priradených {matched} kanálov IPTV, {unmatched} bez sprievodcu"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}. {month}."
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (bez timeshiftu)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} could not start ({m}), showing {other} instead"
+msgstr "{name} sa nepodarilo spustiť ({m}), namiesto toho sa zobrazuje {other}"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} kanálov · presunutím zmeníte poradie"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} hod."
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} min."
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "V tomto počítači sa našli tunery: {n}."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · min. {min} %"

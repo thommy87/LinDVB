@@ -6541,3 +6541,1197 @@ msgstr "Copiat"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transpondere…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(continuare)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "(de la {age} ani)"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(reluare)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "1 oră"
+
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "1 tuner găsit în acest calculator."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "Un ghid de la același furnizor ca o listă IPTV numește canalele aproape la fel ca lista. Canalele sale sunt asociate mai întâi cu acea listă. Automat: lista al cărei playlist numește ghidul (url-tvg) sau care provine de pe același server."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "O listă publică de servere RadioDNS funcționale în depozitul LinDVB de pe GitHub, descărcată o dată pe zi. Serverele sunt verificate săptămânal; cele nefuncționale sunt eliminate. Dezactivat: doar serverele proprii și cele indicate de domeniile fluxurilor."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Adaugă fișiere…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "Adaugă ghiduri XMLTV"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Adăugați mai întâi o sursă XMLTV în preferințe (EPG ▸ EPG din internet)"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "Adaugă în lista de favorite"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "După-amiază"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "All of {name}"
+msgstr "Tot {name}"
+
+#: lindvb/ui/window.py
+msgid "All presets (shuffled)"
+msgstr "Toate presetările (amestecate)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Toate orele sunt locale · Sub rezerva modificărilor"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "De asemenea în"
+
+#: lindvb/ui/dialogs.py
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "Aplică modificările tuturor canalelor editate (Ctrl+S)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Apply the changes to {n} channels?"
+msgstr "Aplicați modificările la {n} canale?"
+
+#: lindvb/ui/dvbi.py
+msgid "Asked in this order, separated by spaces. Press Enter to keep a change; empty brings back the country's registries."
+msgstr "Interogate în această ordine, separate prin spații. Apăsați Enter pentru a păstra o modificare; gol restabilește registrele țării."
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Automat (regiunea sistemului)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Aparține listei IPTV:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Bilingv"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Date ale radiodifuzorilor (radio pe internet)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Radiodifuzori fără RadioDNS ale căror aplicații proprii publică programul, melodia difuzată și siglele posturilor. Folosit pentru posturile de radio pe care RadioDNS nu le cunoaște."
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "După grup și nume"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "După numerele listei DVB-I"
+
+#: lindvb/ui/dvbi.py
+msgid "CAP"
+msgstr "CAP"
+
+#: lindvb/ui/dialogs.py
+msgid "Cable name"
+msgstr "Numele cablului"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Capacitate"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Distribuție"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "Editor de canale – {n} canale încă neaplicate"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Canale pe pagină"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Alegeți un dosar"
+
+#: lindvb/ui/dvbi.py
+msgid "Choose…"
+msgstr "Alegeți…"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Subtitrat pentru persoane cu deficiențe de auz"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Subtitrări pentru persoane cu deficiențe de auz"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Subtitrări pentru persoane cu deficiențe de auz ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Comentator"
+
+#: lindvb/ui/dialogs.py
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "Dispozitive obișnuite: setează tipul și frecvența benzii de utilizator de mai sus."
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "Conectați un tuner și deschideți din nou preferințele."
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Copiază textul"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "Nu s-a putut încărca {name}"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Număr"
+
+#: lindvb/ui/dialogs.py
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "Creați, redenumiți, ștergeți și reordonați listele de favorite."
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "DOCU"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "Listă DVB-I"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "Listă de servicii DVB-I"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Difuzare de date"
+
+#: lindvb/ui/favourites.py
+msgid "Delete list"
+msgstr "Șterge lista"
+
+#: lindvb/ui/favourites.py
+#, python-brace-format
+msgid "Delete the list “{name}”?"
+msgstr "Ștergeți lista „{name}”?"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Regie"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Regie: {names}"
+
+#: lindvb/ui/dialogs.py
+msgid "Discard"
+msgstr "Renunță"
+
+#: lindvb/ui/favourites.py
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "Fiecare listă își păstrează propria ordine. Sortați canalele unei liste în lista de canale: alegeți lista, apoi trageți canalele sau folosiți meniul contextual."
+
+#: lindvb/ui/dialogs.py
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "Fiecare tuner de pe cablu are nevoie de o bandă de utilizator diferită. Activați mai sus cablul de antenă partajat pentru toate."
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "Goală. Trageți canale aici sau folosiți butonul cu săgeată."
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "Europa"
+
+#: lindvb/favourites.py lindvb/remote.py lindvb/ui/shortcuts.py lindvb/ui/window.py
+msgid "Favourites"
+msgstr "Favorite"
+
+#: lindvb/ui/favourites.py
+msgid "Favourites Lists"
+msgstr "Liste de favorite"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites Lists…"
+msgstr "Liste de favorite…"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "Listă de favorite"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites lists"
+msgstr "Liste de favorite"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Fișiere sau adrese de redat"
+
+#: lindvb/ui/dialogs.py
+msgid "Fill in from"
+msgstr "Completează din"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Adresa finală"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "Ultimul episod"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "Pentru canalele al căror tip a fost ghicit greșit, de ex. fluxuri de internet sau liste importate"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Cadre măsurate"
+
+#: lindvb/ui/dvbi.py
+msgid "Free channels only"
+msgstr "Doar canale gratuite"
+
+#: lindvb/ui/dvbi.py
+msgid "Freeview region"
+msgstr "Regiune Freeview"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Proveniență"
+
+#: lindvb/ui/dialogs.py
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "De pe eticheta sau din manualul LNB-ului sau al multiswitch-ului."
+
+#: lindvb/compat.py
+msgid "GStreamer plugins are missing"
+msgstr "Lipsesc pluginuri GStreamer"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Invitați"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Ghid de la"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Cheia ghidului"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Ghid redenumit în {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "Ghidul {name} a fost eliminat"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "Fluxurile de internet HLS și DASH sunt înregistrate cu o singură pistă audio (limba preferată, când este oferită)."
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "Tunere hardware"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "Videoclipul HbbTV nu a putut fi redat: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: aplicația nu este semnalizată pe acest canal"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Ascunde detaliile"
+
+#: lindvb/ui/dialogs.py
+msgid "Higher numbers are used first."
+msgstr "Numerele mai mari sunt folosite primele."
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Cum marchează ghidul și informațiile despre emisiune subtitrările, limbajul semnelor, descrierea audio și sunetul original: cu simbolurile LinDVB sau așa cum o fac programele TV ale unei țări (S, SL și AD în Regatul Unit, „Dual” în Spania, 字 și 解 în Japonia). Clasificările de vârstă urmează întotdeauna țara radiodifuzorului."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "Listă IPTV"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "În memorie: nu se scrie nimic pe disc, dar memoria tampon ocupă RAM. Pe disc: cea mai mare memorie tampon."
+
+#: lindvb/ui/dialogs.py
+msgid "In no favourites list"
+msgstr "În nicio listă de favorite"
+
+#: lindvb/compat.py
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "Instalați pluginurile GStreamer base, bad și libav din distribuția dvs."
+
+#: lindvb/compat.py
+msgid "Install them with:"
+msgstr "Instalați-le cu:"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Ghiduri de programe de pe internet (XMLTV) pentru canalele IPTV, folosite pe lângă EPG-ul difuzat. Multe playlisturi au propriul ghid; adăugați câte doriți."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Interval"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "Japonia"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "Japonia (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "COPII"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Noaptea târziu"
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "LinDVB nu găsește aceste elemente GStreamer: {elements}. Este posibil ca TV-ul în direct sau unele canale să nu fie redate."
+
+#: lindvb/ui/dialogs.py
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "LinDVB înregistrează și redă pe mai multe tunere simultan și folosește mai întâi tunerele cu cea mai mare prioritate. Canalele de pe același transponder împart un tuner."
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "Simboluri LinDVB"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "Linux nu a configurat niciun dispozitiv DVB (lipsește /dev/dvb). Probabil lipsește driverul sau firmware-ul tunerului; „dmesg | grep -i dvb” arată ce raportează nucleul."
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Adresa listei"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Reîncarcă ghidul"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Încarcă programul posturilor de radio pe internet și DVB de pe serverele RadioDNS proprii ale posturilor, actualizat la fiecare 6 ore. Posturile asociate primesc și sigla lor."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Salturi de volum"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "Fișier M3U"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "Playlist M3U"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "FILM"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "MUZICĂ"
+
+#: lindvb/ui/window.py
+msgid "Manage favourites lists…"
+msgstr "Gestionează listele de favorite…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "Se reasociază canalele IPTV…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Mai multe setări…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Dimineață"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "Mută în jos în lista de canale (Alt+Jos)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "Mută în jos în lista de favorite (Alt+Jos)"
+
+#: lindvb/ui/window.py
+msgid "Move to the bottom"
+msgstr "Mută la final"
+
+#: lindvb/ui/window.py
+msgid "Move to the top"
+msgstr "Mută la început"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "Mută în sus în lista de canale (Alt+Sus)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "Mută în sus în lista de favorite (Alt+Sus)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Filme în seara aceasta"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Muzică"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "ȘTIRI"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "Nume în lista de canale"
+
+#: lindvb/ui/favourites.py
+msgid "Name of the favourites list"
+msgstr "Numele listei de favorite"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New Favourites List"
+msgstr "Listă nouă de favorite"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Servere RadioDNS noi pentru lista comunității: {n} (Preferințe, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Episod nou"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New list"
+msgstr "Listă nouă"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "New list…"
+msgstr "Listă nouă…"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Emisiune nouă"
+
+#: lindvb/ui/dialogs.py
+msgid "No Unicable"
+msgstr "Fără Unicable"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "Niciun canal de ghid XMLTV nu este asociat cu acest canal (Preferințe ▸ EPG ▸ Asociază canalele IPTV)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "Niciun ghid XMLTV încărcat încă. Adăugați o sursă XMLTV în setările EPG și descărcați mai întâi ghidul; asocierea începe automat după descărcare."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "Nicio listă de favorite încă. Folosiți steaua unui canal pentru a crea una."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "Nicio sursă de ghid nu are emisiuni pentru acest canal."
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "Nu s-a găsit niciun tuner hardware."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Niciun server nou"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Nu s-au primit tabele."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Încă neîncărcat"
+
+#: lindvb/ui/dialogs.py
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "Activat pentru tunerele aflate pe un cablu împreună cu alte tunere (buclă sau splitter pe o ieșire LNB). Fără Unicable, ele primesc atunci doar o bandă și o polarizare odată."
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Câte unul pe linie: un server ca gazdă:port (portul 80 = http) sau numele unui furnizor RadioDNS, al cărui server este căutat în DNS. Fluxurile de internet nu au niciun identificator FM sau DAB după care să se găsească serverul postului lor, așa că aceste servere sunt interogate pe lângă lista comunității și serverul indicat în DNS de domeniul fluxului."
+
+#: lindvb/ui/dialogs.py
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "Doar pentru o bandă de utilizator protejată (0-255). De obicei gol."
+
+#: lindvb/ui/epg.py lindvb/ui/guidebook.py
+msgid "Only the channels of a favourites list"
+msgstr "Doar canalele unei liste de favorite"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "Deschide e-mailul"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Optional. Your {label} is sent to the service list server only."
+msgstr "Opțional. {label} se trimite doar serverului listei de servicii."
+
+#: lindvb/ui/dvbi.py lindvb/ui/scan.py
+msgid "Options"
+msgstr "Opțiuni"
+
+#: lindvb/ui/window.py
+msgid "Order in this list"
+msgstr "Ordinea în această listă"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Origine"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Servere RadioDNS proprii"
+
+#: lindvb/ui/dvbi.py
+msgid "Package"
+msgstr "Pachet"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Clasificare de vârstă"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Parte a zilei"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Puneți TV-ul în direct pe pauză, derulați înapoi și păstrați memoria tampon ca înregistrare. Dezactivat: TV-ul în direct nu poate fi pus pe pauză sau derulat înapoi."
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Please enter a postcode with {n} digits"
+msgstr "Introduceți un cod poștal cu {n} cifre"
+
+#: lindvb/ui/dvbi.py
+msgid "Prefer antenna, cable and satellite to the internet stream when a channel has both"
+msgstr "Preferă antena, cablul și satelitul în locul fluxului de internet când un canal le are pe ambele"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Premieră"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Prezentat de {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Prezentator"
+
+#: lindvb/ui/dvbi.py
+msgid "Press Install again to use the channel numbers of this package."
+msgstr "Apăsați din nou Instalează pentru a folosi numerele de canal ale acestui pachet."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Prime time"
+
+#: lindvb/analysis.py lindvb/ui/dialogs.py
+msgid "Priority"
+msgstr "Prioritate"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Producător"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Revistă de programe"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Date de program ale radiodifuzorilor"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Ghidul de programe al posturilor de radio"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Ghidul de programe al posturilor de radio (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Sursele ghidului de programe"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Emisiunea curentă de la"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Simboluri ale emisiunilor"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Emisiuni"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "Programul poate suferi modificări"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (radio pe internet)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "Servere RadioDNS și date ale radiodifuzorilor"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} emisiuni pentru {m} posturi de radio"
+
+#: lindvb/ui/dialogs.py
+msgid "Reception types unknown"
+msgstr "Tipuri de recepție necunoscute"
+
+#: lindvb/ui/dvbi.py
+msgid "Region in the list"
+msgstr "Regiunea din listă"
+
+#: lindvb/ui/dvbi.py
+msgid "Regione"
+msgstr "Regione"
+
+#: lindvb/ui/dvbi.py
+msgid "Registry address"
+msgstr "Adresa registrului"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "Elimină din lista de favorite"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Remove from “{name}”"
+msgstr "Elimină din „{name}”"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "Elimină ghidul și emisiunile pe care doar el le avea"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "Se elimină ghidul {name}…"
+
+#: lindvb/ui/epgsettings.py lindvb/ui/favourites.py lindvb/ui/iptv.py
+msgid "Rename"
+msgstr "Redenumește"
+
+#: lindvb/ui/favourites.py
+msgid "Rename Favourites List"
+msgstr "Redenumește lista de favorite"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Variante"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Reluare"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "SERIAL"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "SHOW"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "SPORT"
+
+#: lindvb/chansort.py
+#, python-brace-format
+msgid "Satellite · DiSEqC port {n}"
+msgstr "Satelit · port DiSEqC {n}"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Settings follow: {profile}"
+msgstr "Setările urmează: {profile}"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Hașurat: filme · Chenar roșu: recomandarea serii"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Partajează ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Partajează cu comunitatea"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "Partajează {n} servere RadioDNS cu comunitatea"
+
+#: lindvb/ui/dialogs.py
+msgid "Shared antenna cable"
+msgstr "Cablu de antenă partajat"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "Afișat ca sursă în filtrul listei de canale. Gol: numele pe care și-l dă lista."
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Afișează imaginea fără a copia fiecare cadru, ceea ce necesită mai puțin timp de procesor. Dacă nu reușește, imaginea este afișată din nou în modul obișnuit. Intră în vigoare la următoarea pornire a LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "Sortați după număr pentru a muta canale"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "Sortează lista de canale"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "Sursă sau grup"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "Stilul revistei"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "Subtitrările canalelor HLS/DASH în memoria tampon"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "Program TV"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Tabele"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "Pachetul Snap poate folosi tunerele doar după ce interfața sa DVB este conectată: rulați „sudo snap connect lindvb:dvb” și reporniți LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "Subtitrările WebVTT/TTML ale unui canal HLS/DASH intră și ele în memoria tampon timeshift, astfel încât canalul își păstrează timeshift-ul cu subtitrările activate. Dezactivat: canalul este redat fără timeshift cât timp sunt activate."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "Ghidul XMLTV se încarcă deja…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "Adresa unui ghid XMLTV (.xml sau .xml.gz). Este reîncărcat cu Actualizează sau cu elementul de meniu Actualizează EPG din internet (XMLTV)."
+
+#: lindvb/ui/favourites.py
+msgid "The channels stay in the channel list."
+msgstr "Canalele rămân în lista de canale."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "Lista comunității și serverele RadioDNS proprii, partajarea serverelor noi și datele de program pe care unii radiodifuzori le publică singuri."
+
+#: lindvb/ui/dialogs.py
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "Modificările nu au fost încă aplicate. Fără aplicare se pierd."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "Fișierul nu mai există."
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "Numele pe care și-l dă lista"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "The registry offers no service list for {country}."
+msgstr "Registrul nu oferă nicio listă de servicii pentru {country}."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "Subtitrările acestui flux întârzie imaginea, așa că au fost dezactivate."
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "{package} ar trebui să le includă. Raportați aceasta ca eroare."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "Recomandarea serii"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "Tuner {n}: {name}"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners"
+msgstr "Tunere"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners with the same name share one cable."
+msgstr "Tunerele cu același nume împart un cablu."
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Ghid Tvheadend"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "SUA"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "SUA"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable"
+msgstr "Unicable"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "Regatul Unit și Irlanda"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Până la"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Actualizează tot"
+
+#: lindvb/ui/dvbi.py
+msgid "Update the channel list automatically (daily)"
+msgstr "Actualizează lista de canale automat (zilnic)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "Folosește lista comunității de servere RadioDNS"
+
+#: lindvb/ui/dialogs.py
+msgid "User band"
+msgstr "Bandă de utilizator"
+
+#: lindvb/ui/dialogs.py
+msgid "User band frequency (MHz)"
+msgstr "Frecvența benzii de utilizator (MHz)"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Ieșire video"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Ieșire video prin placa grafică (test)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "Ieșirea video prin placa grafică a eșuat; imaginea este afișată din nou în modul obișnuit."
+
+#: lindvb/ui/dvbi.py
+msgid "Warning! With this switched off, LinDVB can no longer keep your channel list up to date with the channels on air."
+msgstr "Atenție! Cu aceasta dezactivată, LinDVB nu mai poate ține lista de canale la zi cu canalele difuzate."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Când LinDVB găsește un server RadioDNS funcțional care nu este încă pe lista comunității, aceasta pregătește un e-mail către proiectul LinDVB (nu este nevoie de cont). După ce îl trimiteți, serverul este verificat și adăugat în listă pentru toți. Nimic nu se trimite de la sine."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Fereastră"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Scenariu"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "Fișiere XMLTV (.xml sau .xml.gz). Se pot alege mai multe fișiere deodată."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "Ghiduri XMLTV (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: {n} emisiuni încărcate, {matched} canale IPTV asociate"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Programul de e-mail se deschide cu un mesaj pregătit către {address}. Când îl trimiteți, serverele sunt verificate și adăugate în lista comunității pentru toți. LinDVB nu trimite nimic de la sine.\n\nFără program de e-mail: copiați textul și trimiteți-l la acea adresă cu subiectul „{subject}”.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Ghidurile dvs."
+
+#: lindvb/ui/dvbi.py
+msgid "Your region selects the regional channels and their numbering."
+msgstr "Regiunea dvs. alege canalele regionale și numerotarea lor."
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "o recepție în fundal"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "auto: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "ales manual"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "ordine personalizată"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "e.g. {example}"
+msgstr "de ex. {example}"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "copiat cadru cu cadru"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "din fluxul Tvheadend"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "din flux"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "canal de ghid {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "rezervă"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "asociat automat"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "nu au sosit date în {s} s"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "fără date de {s} s"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "fără date de ghid"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "niciun tuner liber"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "nu, redat direct"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "nu este o listă importată"
+
+#: lindvb/ui/dialogs.py
+msgid "not connected"
+msgstr "neconectat"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "pixel"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "se redă"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "recepție pierdută"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "serviciul {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "fluxul playerului"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "tunerul era necesar pentru vizionare sau înregistrare"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "prin placa grafică (gtk4paintablesink, OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "eroare necunoscută"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "ilizibil (serverul anunță un playlist)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "cu {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "cu {names} și alții"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "da, redat din memoria tampon timeshift"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} din {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "{matched} canale IPTV asociate, {unmatched} fără ghid"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}.{month}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (fără timeshift)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} could not start ({m}), showing {other} instead"
+msgstr "{name} nu a putut porni ({m}), se afișează {other} în schimb"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} canale · trageți pentru a reordona"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} ore"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} min."
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "{n} tunere găsite în acest calculator."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · min. {min} %"

@@ -6541,3 +6541,1197 @@ msgstr "Ikkupjat"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transponders…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(ikompli)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "(minn {age})"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(ripetizzjoni)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "siegħa"
+
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "Instab tuner 1 f'dan il-kompjuter."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "Gwida mill-istess fornitur ta' lista IPTV issemmi l-istazzjonijiet kważi bħal-lista. L-istazzjonijiet tagħha jitqabblu l-ewwel ma' dik il-lista. Awtomatiku: il-lista li l-playlist tagħha ssemmi l-gwida (url-tvg) jew li ġejja mill-istess server."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "Lista pubblika ta' servers RadioDNS li jaħdmu fir-repożitorju ta' LinDVB fuq GitHub, imniżżla darba kuljum. Is-servers jiġu ċċekkjati kull ġimgħa; dawk li ma jaħdmux jitneħħew. Mitfi: is-servers tiegħek biss u dawk imsemmija mid-dominji tal-istreams."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "Żid fajls…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "Żid gwidi XMLTV"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "Żid l-ewwel sors XMLTV fil-preferenzi (EPG ▸ EPG tal-internet)"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "Żid mal-lista tal-favoriti"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "Wara nofsinhar"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "All of {name}"
+msgstr "{name} kollu"
+
+#: lindvb/ui/window.py
+msgid "All presets (shuffled)"
+msgstr "Il-presets kollha (imħawdin)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "Il-ħinijiet kollha lokali · Suġġett għal bidla"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "Ukoll f'"
+
+#: lindvb/ui/dialogs.py
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "Applika l-bidliet tal-istazzjonijiet editjati kollha (Ctrl+S)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Apply the changes to {n} channels?"
+msgstr "Tapplika l-bidliet għal {n} stazzjonijiet?"
+
+#: lindvb/ui/dvbi.py
+msgid "Asked in this order, separated by spaces. Press Enter to keep a change; empty brings back the country's registries."
+msgstr "Mistoqsija f'din l-ordni, separati bi spazji. Agħfas Enter biex iżżomm bidla; vojt iġib lura r-reġistri tal-pajjiż."
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "Awtomatiku (reġjun tas-sistema)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "Tappartjeni għal-lista IPTV:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "Bilingwi"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "Data tax-xandara (radju tal-internet)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "Xandara mingħajr RadioDNS li l-apps tagħhom stess jippubblikaw il-programm, il-kanzunetta fuq l-arja u l-logos tal-istazzjonijiet. Użat għall-istazzjonijiet tar-radju li RadioDNS ma jafx."
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "Skont il-grupp u l-isem"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "Skont in-numri tal-lista DVB-I"
+
+#: lindvb/ui/dvbi.py
+msgid "CAP"
+msgstr "CAP"
+
+#: lindvb/ui/dialogs.py
+msgid "Cable name"
+msgstr "Isem il-kejbil"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "Kapaċità"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "Kast"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "Editur tal-istazzjonijiet – {n} stazzjonijiet għadhom mhux applikati"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "Stazzjonijiet f'paġna"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "Agħżel folder"
+
+#: lindvb/ui/dvbi.py
+msgid "Choose…"
+msgstr "Agħżel…"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "Sottotitolat għal min ma jismax"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "Sottotitoli għal min ma jismax"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "Sottotitoli għal min ma jismax ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "Kummentatur"
+
+#: lindvb/ui/dialogs.py
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "Apparati komuni: jissettja t-tip u l-frekwenza tal-user band ta' fuq."
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "Qabbad tuner u erġa' iftaħ il-preferenzi."
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "Ikkopja t-test"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "Ma setax jitgħabba {name}"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "Għadd"
+
+#: lindvb/ui/dialogs.py
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "Oħloq, semmi mill-ġdid, ħassar u rranġa l-listi tal-favoriti tiegħek."
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "DOKU"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "Lista DVB-I"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "Lista tas-servizzi DVB-I"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "Xandir tad-data"
+
+#: lindvb/ui/favourites.py
+msgid "Delete list"
+msgstr "Ħassar il-lista"
+
+#: lindvb/ui/favourites.py
+#, python-brace-format
+msgid "Delete the list “{name}”?"
+msgstr "Tħassar il-lista “{name}”?"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "Direttur"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "Direttur: {names}"
+
+#: lindvb/ui/dialogs.py
+msgid "Discard"
+msgstr "Armi"
+
+#: lindvb/ui/favourites.py
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "Kull lista żżomm l-ordni tagħha. Irranġa l-istazzjonijiet ta' lista fil-lista tal-istazzjonijiet: agħżel il-lista, imbagħad kaxkar l-istazzjonijiet jew uża l-menu tal-klikk il-lemin."
+
+#: lindvb/ui/dialogs.py
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "Kull tuner fuq il-kejbil jeħtieġ user band differenti. Ixgħel il-kejbil tal-antenna kondiviż hawn fuq għal kollha."
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "Vojta. Kaxkar stazzjonijiet hawn jew uża l-buttuna tal-vleġġa."
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "Ewropa"
+
+#: lindvb/favourites.py lindvb/remote.py lindvb/ui/shortcuts.py lindvb/ui/window.py
+msgid "Favourites"
+msgstr "Favoriti"
+
+#: lindvb/ui/favourites.py
+msgid "Favourites Lists"
+msgstr "Listi tal-favoriti"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites Lists…"
+msgstr "Listi tal-favoriti…"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "Lista tal-favoriti"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites lists"
+msgstr "Listi tal-favoriti"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "Fajls jew indirizzi biex jindaqqu"
+
+#: lindvb/ui/dialogs.py
+msgid "Fill in from"
+msgstr "Imla minn"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "Indirizz finali"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "L-aħħar episodju"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "Għal stazzjonijiet li t-tip tagħhom ġie maħsub ħażin, eż. streams tal-internet jew listi importati"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "Frames imkejla"
+
+#: lindvb/ui/dvbi.py
+msgid "Free channels only"
+msgstr "Stazzjonijiet b'xejn biss"
+
+#: lindvb/ui/dvbi.py
+msgid "Freeview region"
+msgstr "Reġjun Freeview"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "Oriġini"
+
+#: lindvb/ui/dialogs.py
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "Mit-tikketta jew mill-manwal tal-LNB jew tal-multiswitch."
+
+#: lindvb/compat.py
+msgid "GStreamer plugins are missing"
+msgstr "Nieqsa plugins ta' GStreamer"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "Mistednin"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "Gwida minn"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "Ċavetta tal-gwida"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "Il-gwida ngħatat l-isem {name}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "Il-gwida {name} tneħħiet"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "L-istreams tal-internet HLS u DASH jiġu rreġistrati b'track wieħed tal-awdjo (il-lingwa ppreferuta meta tkun offruta)."
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "Tuners tal-hardware"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "Il-vidjo HbbTV ma setax jindaqq: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: l-applikazzjoni mhix sinjalata fuq dan l-istazzjon"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "Aħbi d-dettalji"
+
+#: lindvb/ui/dialogs.py
+msgid "Higher numbers are used first."
+msgstr "In-numri ogħla jintużaw l-ewwel."
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "Kif il-gwida u l-informazzjoni tal-programm jimmarkaw is-sottotitoli, il-lingwa tas-sinjali, id-deskrizzjoni awdjo u l-ħoss oriġinali: bis-simboli ta' LinDVB jew kif jagħmlu l-programmi tat-TV ta' pajjiż (S, SL u AD fir-Renju Unit, “Dual” fi Spanja, 字 u 解 fil-Ġappun). Il-klassifikazzjonijiet tal-età dejjem isegwu l-pajjiż tax-xandar."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "Lista IPTV"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "Fil-memorja: xejn ma jinkiteb fuq id-diska, iżda l-buffer jieħu RAM. Fuq id-diska: l-akbar buffer."
+
+#: lindvb/ui/dialogs.py
+msgid "In no favourites list"
+msgstr "F'ebda lista tal-favoriti"
+
+#: lindvb/compat.py
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "Installa l-plugins ta' GStreamer base, bad u libav mid-distribuzzjoni tiegħek."
+
+#: lindvb/compat.py
+msgid "Install them with:"
+msgstr "Installahom b':"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "Gwidi tal-programmi tal-internet (XMLTV) għall-istazzjonijiet IPTV tiegħek, użati flimkien mal-EPG imxandar. Ħafna playlists għandhom gwida tagħhom; żid kemm trid."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "Intervall"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "Ġappun"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "Ġappun (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "TFAL"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "Tard bil-lejl"
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "LinDVB ma jistax isib dawn l-elementi ta' GStreamer: {elements}. It-TV live jew xi stazzjonijiet jistgħu ma jindaqqux."
+
+#: lindvb/ui/dialogs.py
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "LinDVB jirreġistra u jdoqq fuq diversi tuners fl-istess ħin u juża l-ewwel it-tuners bl-ogħla prijorità. L-istazzjonijiet fuq transponder wieħed jaqsmu tuner."
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "Simboli ta' LinDVB"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "Linux ma ssettja l-ebda apparat DVB (/dev/dvb nieqes). Probabbilment nieqes id-driver jew il-firmware tat-tuner; “dmesg | grep -i dvb” juri x'jirrapporta l-kernel."
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "Indirizz tal-lista"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "Erġa' għabbi l-gwida"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "Jgħabbi l-programm tal-istazzjonijiet tar-radju tal-internet u DVB mis-servers RadioDNS tal-istazzjonijiet stess, aġġornat kull 6 sigħat. L-istazzjonijiet imqabbla jieħdu wkoll il-logo tagħhom."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "Qabżiet fil-volum"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "Fajl M3U"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "Playlist M3U"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "FILM"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "MUŻIKA"
+
+#: lindvb/ui/window.py
+msgid "Manage favourites lists…"
+msgstr "Immaniġġja l-listi tal-favoriti…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "Qed jitqabblu mill-ġdid l-istazzjonijiet IPTV…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "Aktar settings…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "Filgħodu"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "Mexxi 'l isfel fil-lista tal-istazzjonijiet (Alt+Isfel)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "Mexxi 'l isfel fil-lista tal-favoriti (Alt+Isfel)"
+
+#: lindvb/ui/window.py
+msgid "Move to the bottom"
+msgstr "Mexxi għal isfel nett"
+
+#: lindvb/ui/window.py
+msgid "Move to the top"
+msgstr "Mexxi għal fuq nett"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "Mexxi 'l fuq fil-lista tal-istazzjonijiet (Alt+Fuq)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "Mexxi 'l fuq fil-lista tal-favoriti (Alt+Fuq)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "Films illejla"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "Mużika"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "AĦBARIJIET"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "Isem fil-lista tal-istazzjonijiet"
+
+#: lindvb/ui/favourites.py
+msgid "Name of the favourites list"
+msgstr "Isem il-lista tal-favoriti"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New Favourites List"
+msgstr "Lista ġdida tal-favoriti"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "Servers RadioDNS ġodda għal-lista tal-komunità: {n} (Preferenzi, EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "Episodju ġdid"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New list"
+msgstr "Lista ġdida"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "New list…"
+msgstr "Lista ġdida…"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "Programm ġdid"
+
+#: lindvb/ui/dialogs.py
+msgid "No Unicable"
+msgstr "Ebda Unicable"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "L-ebda stazzjon tal-gwida XMLTV mhu mqabbel ma' dan l-istazzjon (Preferenzi ▸ EPG ▸ Qabbel l-istazzjonijiet IPTV)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "L-ebda gwida XMLTV għadha mgħobbija. Żid sors XMLTV fis-settings tal-EPG u niżżel l-ewwel il-gwida; it-tqabbil jibda awtomatikament wara t-tniżżil."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "Għad m'hemmx lista tal-favoriti. Uża l-istilla ta' stazzjon biex toħloq waħda."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "L-ebda sors tal-gwida m'għandu programmi għal dan l-istazzjon."
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "Ma nstab l-ebda tuner tal-hardware."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "Ebda servers ġodda"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "Ma waslet l-ebda tabella."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "Għadu mhux mgħobbi"
+
+#: lindvb/ui/dialogs.py
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "Mixgħul għal tuners li huma fuq kejbil wieħed ma' tuners oħra (loop-through jew splitter fuq output wieħed tal-LNB). Mingħajr Unicable dawn jirċievu banda u polarizzazzjoni waħda biss kull darba."
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "Wieħed f'kull linja: server bħala host:port (port 80 = http), jew l-isem ta' fornitur RadioDNS, li s-server tiegħu jinstab fid-DNS. L-istreams tal-internet ma jġorru l-ebda ID FM jew DAB biex jinstab is-server tal-istazzjon tagħhom, għalhekk dawn is-servers jiġu mistoqsija flimkien mal-lista tal-komunità u dak li d-dominju tal-istream isemmi fid-DNS."
+
+#: lindvb/ui/dialogs.py
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "Għal user band protetta biss (0-255). Normalment vojt."
+
+#: lindvb/ui/epg.py lindvb/ui/guidebook.py
+msgid "Only the channels of a favourites list"
+msgstr "L-istazzjonijiet ta' lista tal-favoriti biss"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "Iftaħ l-email"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Optional. Your {label} is sent to the service list server only."
+msgstr "Fakultattiv. Il-{label} tiegħek jintbagħat lis-server tal-lista tas-servizzi biss."
+
+#: lindvb/ui/dvbi.py lindvb/ui/scan.py
+msgid "Options"
+msgstr "Għażliet"
+
+#: lindvb/ui/window.py
+msgid "Order in this list"
+msgstr "Ordni f'din il-lista"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "Oriġini"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "Servers RadioDNS tiegħek"
+
+#: lindvb/ui/dvbi.py
+msgid "Package"
+msgstr "Pakkett"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "Klassifikazzjoni tal-età"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "Parti tal-ġurnata"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "Ipponi t-TV live, aqbeż lura u żomm il-buffer bħala reġistrazzjoni. Mitfi: it-TV live ma jistax jiġi ppawżat jew imur lura."
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Please enter a postcode with {n} digits"
+msgstr "Daħħal kodiċi postali b'{n} ċifri"
+
+#: lindvb/ui/dvbi.py
+msgid "Prefer antenna, cable and satellite to the internet stream when a channel has both"
+msgstr "Ippreferi l-antenna, il-kejbil u s-satellita fuq l-istream tal-internet meta stazzjon ikollu t-tnejn"
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "Premiere"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "Ippreżentat minn {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "Preżentatur"
+
+#: lindvb/ui/dvbi.py
+msgid "Press Install again to use the channel numbers of this package."
+msgstr "Erġa' agħfas Installa biex tuża n-numri tal-istazzjonijiet ta' dan il-pakkett."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "Prime time"
+
+#: lindvb/analysis.py lindvb/ui/dialogs.py
+msgid "Priority"
+msgstr "Prijorità"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "Produttur"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "Rivista tal-programmi"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "Data tal-programmi tax-xandara"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "Gwida tal-programmi tal-istazzjonijiet tar-radju"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "Gwida tal-programmi tal-istazzjonijiet tar-radju (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "Sorsi tal-gwida tal-programmi"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "Programm attwali minn"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "Simboli tal-programmi"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "Programmi"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "Il-programmi huma suġġetti għal bidla"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (radju tal-internet)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "Servers RadioDNS u data tax-xandara"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} programmi għal {m} stazzjonijiet tar-radju"
+
+#: lindvb/ui/dialogs.py
+msgid "Reception types unknown"
+msgstr "Tipi ta' riċezzjoni mhux magħrufa"
+
+#: lindvb/ui/dvbi.py
+msgid "Region in the list"
+msgstr "Reġjun fil-lista"
+
+#: lindvb/ui/dvbi.py
+msgid "Regione"
+msgstr "Regione"
+
+#: lindvb/ui/dvbi.py
+msgid "Registry address"
+msgstr "Indirizz tar-reġistru"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "Neħħi mil-lista tal-favoriti"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Remove from “{name}”"
+msgstr "Neħħi minn “{name}”"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "Neħħi l-gwida u l-programmi li kellha hi biss"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "Qed titneħħa l-gwida {name}…"
+
+#: lindvb/ui/epgsettings.py lindvb/ui/favourites.py lindvb/ui/iptv.py
+msgid "Rename"
+msgstr "Semmi mill-ġdid"
+
+#: lindvb/ui/favourites.py
+msgid "Rename Favourites List"
+msgstr "Semmi mill-ġdid il-lista tal-favoriti"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "Varjanti"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "Ripetizzjoni"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "SERJE"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "SHOW"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "SPORT"
+
+#: lindvb/chansort.py
+#, python-brace-format
+msgid "Satellite · DiSEqC port {n}"
+msgstr "Satellita · port DiSEqC {n}"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "Settings follow: {profile}"
+msgstr "Is-settings isegwu: {profile}"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "Imdellel: films · Qafas aħmar: l-għażla tal-lejla"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "Aqsam ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "Aqsam mal-komunità"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "Aqsam {n} servers RadioDNS mal-komunità"
+
+#: lindvb/ui/dialogs.py
+msgid "Shared antenna cable"
+msgstr "Kejbil tal-antenna kondiviż"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "Jintwera bħala s-sors fil-filtru tal-lista tal-istazzjonijiet. Vojt: l-isem li l-lista tagħti lilha nfisha."
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "Juri l-istampa mingħajr ma jikkopja kull frame, li jieħu inqas ħin tal-proċessur. Jekk ifalli, l-istampa terġa' tintwera bil-mod tas-soltu. Jidħol fis-seħħ meta LinDVB jerġa' jinbeda."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "Irranġa skont in-numru biex tmexxi l-istazzjonijiet"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "Irranġa l-lista tal-istazzjonijiet"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "Sors jew grupp"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "Stil tar-rivista"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "Sottotitoli tal-istazzjonijiet HLS/DASH fil-buffer"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "Programmi tat-TV"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "Tabelli"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "Il-pakkett Snap jista' juża t-tuners biss ladarba l-interfaċċja DVB tiegħu tkun imqabbda: ħaddem “sudo snap connect lindvb:dvb” u erġa' ibda LinDVB."
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "Is-sottotitoli WebVTT/TTML ta' stazzjon HLS/DASH imorru wkoll fil-buffer tat-timeshift, għalhekk l-istazzjon iżomm it-timeshift bis-sottotitoli mixgħula. Mitfi: l-istazzjon jindaqq mingħajr timeshift sakemm ikunu mixgħula."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "Il-gwida XMLTV diġà qed titgħabba…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "L-indirizz ta' gwida XMLTV (.xml jew .xml.gz). Terġa' titgħabba b'Aġġorna jew bl-entrata tal-menu Aġġorna l-EPG tal-internet (XMLTV)."
+
+#: lindvb/ui/favourites.py
+msgid "The channels stay in the channel list."
+msgstr "L-istazzjonijiet jibqgħu fil-lista tal-istazzjonijiet."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "Il-lista tal-komunità u s-servers RadioDNS tiegħek, il-qsim ta' servers ġodda, u d-data tal-programmi li xi xandara jippubblikaw huma stess."
+
+#: lindvb/ui/dialogs.py
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "L-editjar għadu ma ġiex applikat. Mingħajr applikazzjoni jintilef."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "Il-fajl m'għadux hemm."
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "L-isem li l-lista tagħti lilha nfisha"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "The registry offers no service list for {country}."
+msgstr "Ir-reġistru ma joffri l-ebda lista tas-servizzi għal {country}."
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "Is-sottotitoli ta' dan l-istream iżommu lura l-istampa, għalhekk intfew."
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "Il-{package} għandu jinkludihom. Jekk jogħġbok irrapporta dan bħala bug."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "L-għażla tal-lejla"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "Tuner {n}: {name}"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners"
+msgstr "Tuners"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners with the same name share one cable."
+msgstr "It-tuners bl-istess isem jaqsmu kejbil wieħed."
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "Gwida ta' Tvheadend"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "USA"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "USA"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable"
+msgstr "Unicable"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "Ir-Renju Unit u l-Irlanda"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "Sa"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "Aġġorna kollox"
+
+#: lindvb/ui/dvbi.py
+msgid "Update the channel list automatically (daily)"
+msgstr "Aġġorna l-lista tal-istazzjonijiet awtomatikament (kuljum)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "Uża l-lista tal-komunità tas-servers RadioDNS"
+
+#: lindvb/ui/dialogs.py
+msgid "User band"
+msgstr "User band"
+
+#: lindvb/ui/dialogs.py
+msgid "User band frequency (MHz)"
+msgstr "Frekwenza tal-user band (MHz)"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "Output tal-vidjo"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "Output tal-vidjo permezz tal-grafika (test)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "L-output tal-vidjo permezz tal-grafika falla; l-istampa terġa' tintwera bil-mod tas-soltu."
+
+#: lindvb/ui/dvbi.py
+msgid "Warning! With this switched off, LinDVB can no longer keep your channel list up to date with the channels on air."
+msgstr "Twissija! B'dan mitfi, LinDVB ma jistax iżjed iżomm il-lista tal-istazzjonijiet tiegħek aġġornata mal-istazzjonijiet fuq l-arja."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "Meta LinDVB isib server RadioDNS li jaħdem li għadu mhux fuq il-lista tal-komunità, dan iħejji email lill-proġett LinDVB (m'hemmx bżonn kont). Wara li tibagħtu, is-server jiġi ċċekkjat u miżjud mal-lista għal kulħadd. Xejn ma jintbagħat waħdu."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "Tieqa"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "Kittieb"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "Fajls XMLTV (.xml jew .xml.gz). Jistgħu jintgħażlu diversi fajls f'daqqa."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "Gwidi XMLTV (.xml, .xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: {n} programmi mgħobbija, {matched} stazzjonijiet IPTV imqabbla"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "Il-programm tal-email tiegħek jinfetaħ b'messaġġ ippreparat għal {address}. Meta tibagħtu, is-servers jiġu ċċekkjati u miżjuda mal-lista tal-komunità għal kulħadd. LinDVB ma jibgħat xejn waħdu.\n\nMingħajr programm tal-email: ikkopja t-test u ibagħtu lil dak l-indirizz bis-suġġett “{subject}”.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "Il-gwidi tiegħek"
+
+#: lindvb/ui/dvbi.py
+msgid "Your region selects the regional channels and their numbering."
+msgstr "Ir-reġjun tiegħek jagħżel l-istazzjonijiet reġjonali u n-numerazzjoni tagħhom."
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "riċezzjoni fl-isfond"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "awto: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "magħżul bl-idejn"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "ordni personalizzata"
+
+#: lindvb/ui/dvbi.py
+#, python-brace-format
+msgid "e.g. {example}"
+msgstr "eż. {example}"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "ikkupjat frame b'frame"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "mill-istream ta' Tvheadend"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "mill-istream"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "stazzjon tal-gwida {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "marġni"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "imqabbel awtomatikament"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "ma waslet l-ebda data fi żmien {s} s"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "ebda data għal {s} s"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "ebda data tal-gwida"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "ebda tuner liberu"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "le, indaqq direttament"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "mhux lista importata"
+
+#: lindvb/ui/dialogs.py
+msgid "not connected"
+msgstr "mhux imqabbad"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "pixel"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "qed jindaqq"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "ir-riċezzjoni ntilfet"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "servizz {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "l-istream tal-plejer"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "it-tuner kien meħtieġ biex tara jew tirreġistra"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "permezz tal-grafika (gtk4paintablesink, OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "żball mhux magħruf"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "ma jinqarax (is-server iħabbar playlist)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "ma' {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "ma' {names} u oħrajn"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "iva, indaqq mill-buffer tat-timeshift"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} minn {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "{matched} stazzjonijiet IPTV imqabbla, {unmatched} mingħajr gwida"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{day}/{month}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (mingħajr timeshift)"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} could not start ({m}), showing {other} instead"
+msgstr "{name} ma setax jibda ({m}), qed jintwera {other} minfloku"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} stazzjonijiet · kaxkar biex tirranġa"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} sigħat"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} min."
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "Instabu {n} tuners f'dan il-kompjuter."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · min {min} %"

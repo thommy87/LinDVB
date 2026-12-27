@@ -6584,3 +6584,1098 @@ msgstr "کپی شد"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "ترانسپوندرها…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "(cont’d)"
+msgstr "(ادامه)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "(from {age})"
+msgstr "(از {age})"
+
+#: lindvb/ui/guidebook.py
+msgid "(rpt.)"
+msgstr "(تکرار)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "1 hr"
+msgstr "۱ ساعت"
+
+#: lindvb/ui/dialogs.py
+msgid "1 tuner found in this computer."
+msgstr "۱ گیرنده در این رایانه پیدا شد."
+
+#: lindvb/ui/epgsettings.py
+msgid "A guide from the same provider as an IPTV list names the channels much like the list. Its channels are matched to that list first. Automatic: the list whose playlist names the guide (url-tvg) or that comes from the same server."
+msgstr "راهنمایی از همان ارائه‌دهندهٔ یک فهرست IPTV کانال‌ها را تقریباً مانند آن فهرست نام‌گذاری می‌کند. کانال‌های آن ابتدا با همان فهرست تطبیق داده می‌شوند. خودکار: فهرستی که لیست پخش آن راهنما را نام می‌برد (url-tvg) یا از همان سرور می‌آید."
+
+#: lindvb/ui/epgsettings.py
+msgid "A public list of working RadioDNS servers in the LinDVB repository on GitHub, downloaded once a day. Servers are checked every week; dead ones are removed. Off: only your own servers and those named by the streams' domains."
+msgstr "فهرستی عمومی از سرورهای RadioDNS فعال در مخزن LinDVB در GitHub که روزی یک بار دریافت می‌شود. سرورها هر هفته بررسی می‌شوند؛ سرورهای از کار افتاده حذف می‌شوند. خاموش: فقط سرورهای خودتان و سرورهایی که دامنه‌های جریان‌ها نام می‌برند."
+
+#: lindvb/ui/epgsettings.py
+msgid "Add Files…"
+msgstr "افزودن فایل‌ها…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Add XMLTV guides"
+msgstr "افزودن راهنماهای XMLTV"
+
+#: lindvb/app.py
+msgid "Add an XMLTV source in the preferences first (EPG ▸ Internet EPG)"
+msgstr "ابتدا یک منبع XMLTV در تنظیمات اضافه کنید (EPG ▸ EPG اینترنتی)"
+
+#: lindvb/ui/dialogs.py
+msgid "Add to the favourites list"
+msgstr "افزودن به فهرست علاقه‌مندی‌ها"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Afternoon"
+msgstr "بعدازظهر"
+
+#: lindvb/ui/guidebook_us.py
+msgid "All times local · Subject to change"
+msgstr "همهٔ زمان‌ها محلی · قابل تغییر"
+
+#: lindvb/analysis.py
+msgid "Also in"
+msgstr "همچنین در"
+
+#: lindvb/ui/dialogs.py
+msgid "Apply the changes of all edited channels (Ctrl+S)"
+msgstr "اعمال تغییرات همهٔ کانال‌های ویرایش‌شده (Ctrl+S)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Apply the changes to {n} channels?"
+msgstr "تغییرات روی {n} کانال اعمال شود؟"
+
+#: lindvb/descriptors/styles.py
+msgid "Automatic (region of the system)"
+msgstr "خودکار (منطقهٔ سیستم)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Belongs to IPTV list:"
+msgstr "متعلق به فهرست IPTV:"
+
+#: lindvb/descriptors/styles.py
+msgid "Bilingual"
+msgstr "دوزبانه"
+
+#: lindvb/epgmerge.py
+msgid "Broadcaster data (internet radio)"
+msgstr "داده‌های پخش‌کنندگان (رادیوی اینترنتی)"
+
+#: lindvb/ui/epgsettings.py
+msgid "Broadcasters without RadioDNS whose own apps publish their programme, the song on air and the station logos. Used for the radio stations RadioDNS does not know."
+msgstr "پخش‌کنندگان بدون RadioDNS که برنامه‌های خودشان برنامهٔ پخش، آهنگ در حال پخش و نشان ایستگاه‌ها را منتشر می‌کنند. برای ایستگاه‌های رادیویی‌ای که RadioDNS نمی‌شناسد استفاده می‌شود."
+
+#: lindvb/ui/dialogs.py
+msgid "By group and name"
+msgstr "بر اساس گروه و نام"
+
+#: lindvb/ui/dialogs.py
+msgid "By the numbers of the DVB-I list"
+msgstr "بر اساس شماره‌های فهرست DVB-I"
+
+#: lindvb/ui/dialogs.py
+msgid "Cable name"
+msgstr "نام کابل"
+
+#: lindvb/analysis.py
+msgid "Capacity"
+msgstr "ظرفیت"
+
+#: lindvb/ui/epg.py
+msgid "Cast"
+msgstr "بازیگران"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Channel Editor – {n} channels not applied yet"
+msgstr "ویرایشگر کانال – {n} کانال هنوز اعمال نشده"
+
+#: lindvb/ui/guidebook.py
+msgid "Channels on a page"
+msgstr "کانال در هر صفحه"
+
+#: lindvb/ui/dialogs.py
+msgid "Choose a folder"
+msgstr "انتخاب پوشه"
+
+#: lindvb/descriptors/styles.py
+msgid "Closed captioned"
+msgstr "دارای زیرنویس برای ناشنوایان"
+
+#: lindvb/ui/window.py
+msgid "Closed captions"
+msgstr "زیرنویس برای ناشنوایان"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "Closed captions ({tag})"
+msgstr "زیرنویس برای ناشنوایان ({tag})"
+
+#: lindvb/ui/epg.py
+msgid "Commentator"
+msgstr "گزارشگر"
+
+#: lindvb/ui/dialogs.py
+msgid "Common devices: sets the type and the frequency of the user band above."
+msgstr "دستگاه‌های رایج: نوع و فرکانس باند کاربر بالا را تنظیم می‌کند."
+
+#: lindvb/ui/dialogs.py
+msgid "Connect a tuner and open the preferences again."
+msgstr "یک گیرنده وصل کنید و تنظیمات را دوباره باز کنید."
+
+#: lindvb/app.py
+msgid "Copy text"
+msgstr "رونوشت متن"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Could not load {name}"
+msgstr "بارگیری {name} ممکن نشد"
+
+#: lindvb/analysis.py
+msgid "Count"
+msgstr "تعداد"
+
+#: lindvb/ui/dialogs.py
+msgid "Create, rename, delete and reorder your favourites lists."
+msgstr "فهرست‌های علاقه‌مندی خود را بسازید، تغییر نام دهید، حذف و مرتب کنید."
+
+#: lindvb/ui/guidebook.py
+msgid "DOCU"
+msgstr "مستند"
+
+#: lindvb/analysis.py
+msgid "DVB-I list"
+msgstr "فهرست DVB-I"
+
+#: lindvb/analysis.py
+msgid "DVB-I service list"
+msgstr "فهرست خدمات DVB-I"
+
+#: lindvb/descriptors/styles.py
+msgid "Data broadcast"
+msgstr "پخش داده"
+
+#: lindvb/ui/favourites.py
+msgid "Delete list"
+msgstr "حذف فهرست"
+
+#: lindvb/ui/favourites.py
+#, python-brace-format
+msgid "Delete the list “{name}”?"
+msgstr "فهرست «{name}» حذف شود؟"
+
+#: lindvb/ui/epg.py
+msgid "Director"
+msgstr "کارگردان"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Director: {names}"
+msgstr "کارگردان: {names}"
+
+#: lindvb/ui/dialogs.py
+msgid "Discard"
+msgstr "دور انداختن"
+
+#: lindvb/ui/favourites.py
+msgid "Each list keeps its own order. Sort the channels of a list in the channel list: pick the list, then drag the channels or use the right-click menu."
+msgstr "هر فهرست ترتیب خودش را نگه می‌دارد. کانال‌های یک فهرست را در فهرست کانال‌ها مرتب کنید: فهرست را انتخاب کنید، سپس کانال‌ها را بکشید یا از منوی کلیک راست استفاده کنید."
+
+#: lindvb/ui/dialogs.py
+msgid "Each tuner on the cable needs a different user band. Switch on the shared antenna cable above for all of them."
+msgstr "هر گیرنده روی کابل به باند کاربر متفاوتی نیاز دارد. کابل آنتن مشترک را در بالا برای همه روشن کنید."
+
+#: lindvb/ui/dialogs.py
+msgid "Empty. Drag channels here or use the arrow button."
+msgstr "خالی. کانال‌ها را اینجا بکشید یا از دکمهٔ پیکان استفاده کنید."
+
+#: lindvb/ui/guidebook.py
+msgid "Europe"
+msgstr "اروپا"
+
+#: lindvb/favourites.py lindvb/remote.py lindvb/ui/shortcuts.py lindvb/ui/window.py
+msgid "Favourites"
+msgstr "علاقه‌مندی‌ها"
+
+#: lindvb/ui/favourites.py
+msgid "Favourites Lists"
+msgstr "فهرست‌های علاقه‌مندی"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites Lists…"
+msgstr "فهرست‌های علاقه‌مندی…"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites list"
+msgstr "فهرست علاقه‌مندی"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "Favourites lists"
+msgstr "فهرست‌های علاقه‌مندی"
+
+#: lindvb/app.py
+msgid "Files or addresses to play"
+msgstr "فایل‌ها یا نشانی‌ها برای پخش"
+
+#: lindvb/ui/dialogs.py
+msgid "Fill in from"
+msgstr "پر کردن از"
+
+#: lindvb/analysis.py
+msgid "Final address"
+msgstr "نشانی نهایی"
+
+#: lindvb/descriptors/features.py
+msgid "Final episode"
+msgstr "قسمت پایانی"
+
+#: lindvb/ui/dialogs.py
+msgid "For channels whose type was guessed wrong, e.g. internet streams or imported lists"
+msgstr "برای کانال‌هایی که نوعشان اشتباه حدس زده شده، مثلاً جریان‌های اینترنتی یا فهرست‌های واردشده"
+
+#: lindvb/analysis.py
+msgid "Frames measured"
+msgstr "فریم‌های اندازه‌گیری‌شده"
+
+#: lindvb/analysis.py
+msgid "From"
+msgstr "منشأ"
+
+#: lindvb/ui/dialogs.py
+msgid "From the label or manual of the LNB or multiswitch."
+msgstr "از برچسب یا دفترچهٔ راهنمای LNB یا مالتی‌سوئیچ."
+
+#: lindvb/compat.py
+msgid "GStreamer plugins are missing"
+msgstr "افزونه‌های GStreamer وجود ندارند"
+
+#: lindvb/ui/epg.py
+msgid "Guests"
+msgstr "مهمانان"
+
+#: lindvb/ui/analysis.py
+msgid "Guide from"
+msgstr "راهنما از"
+
+#: lindvb/analysis.py
+msgid "Guide key"
+msgstr "کلید راهنما"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide renamed to {name}"
+msgstr "نام راهنما به {name} تغییر کرد"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Guide {name} removed"
+msgstr "راهنمای {name} حذف شد"
+
+#: lindvb/recformat.py
+msgid "HLS and DASH internet streams are recorded with one audio track (the preferred language when it is offered)."
+msgstr "جریان‌های اینترنتی HLS و DASH با یک ترک صوتی ضبط می‌شوند (زبان ترجیحی، اگر ارائه شود)."
+
+#: lindvb/ui/dialogs.py
+msgid "Hardware Tuners"
+msgstr "گیرنده‌های سخت‌افزاری"
+
+#: lindvb/ui/hbbtv.py
+#, python-brace-format
+msgid "HbbTV video could not be played: {msg}"
+msgstr "ویدیوی HbbTV پخش نشد: {msg}"
+
+#: lindvb/ui/hbbtv.py
+msgid "HbbTV: the application is not signalled on this channel"
+msgstr "HbbTV: برنامه روی این کانال اعلام نشده است"
+
+#: lindvb/ui/epg.py
+msgid "Hide the details"
+msgstr "پنهان کردن جزئیات"
+
+#: lindvb/ui/dialogs.py
+msgid "Higher numbers are used first."
+msgstr "شماره‌های بالاتر ابتدا استفاده می‌شوند."
+
+#: lindvb/ui/dialogs.py
+msgid "How the guide and the programme info mark subtitles, sign language, audio description and the original sound: with LinDVB's symbols or the way listings of a country do (S, SL and AD in the UK, “Dual” in Spain, 字 and 解 in Japan). Age ratings always follow the broadcaster's country."
+msgstr "اینکه راهنما و اطلاعات برنامه چگونه زیرنویس، زبان اشاره، توصیف صوتی و صدای اصلی را نشان می‌دهند: با نمادهای LinDVB یا به شیوهٔ جدول‌های پخش یک کشور (S، SL و AD در بریتانیا، «Dual» در اسپانیا، 字 و 解 در ژاپن). رده‌بندی سنی همیشه از کشور پخش‌کننده پیروی می‌کند."
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "IPTV list"
+msgstr "فهرست IPTV"
+
+#: lindvb/ui/dialogs.py
+msgid "In memory: nothing is written to the disk, but the buffer takes RAM. On disk: the largest buffer."
+msgstr "در حافظه: چیزی روی دیسک نوشته نمی‌شود، اما بافر RAM اشغال می‌کند. روی دیسک: بزرگ‌ترین بافر."
+
+#: lindvb/ui/dialogs.py
+msgid "In no favourites list"
+msgstr "در هیچ فهرست علاقه‌مندی"
+
+#: lindvb/compat.py
+msgid "Install the GStreamer plugins base, bad and libav from your distribution."
+msgstr "افزونه‌های base، bad و libav مربوط به GStreamer را از توزیع خود نصب کنید."
+
+#: lindvb/compat.py
+msgid "Install them with:"
+msgstr "آن‌ها را با این دستور نصب کنید:"
+
+#: lindvb/ui/epgsettings.py
+msgid "Internet programme guides (XMLTV) for your IPTV channels, used in addition to the broadcast EPG. Many playlists have a guide of their own; add as many as you like."
+msgstr "راهنماهای برنامهٔ اینترنتی (XMLTV) برای کانال‌های IPTV شما، که در کنار EPG پخش‌شده استفاده می‌شوند. بسیاری از لیست‌های پخش راهنمای خودشان را دارند؛ هر تعداد که می‌خواهید اضافه کنید."
+
+#: lindvb/analysis.py
+msgid "Interval"
+msgstr "فاصله"
+
+#: lindvb/ui/guidebook.py
+msgid "Japan"
+msgstr "ژاپن"
+
+#: lindvb/descriptors/styles.py
+msgid "Japan (ARIB)"
+msgstr "ژاپن (ARIB)"
+
+#: lindvb/ui/guidebook.py
+msgid "KIDS"
+msgstr "کودک"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Late Night"
+msgstr "آخر شب"
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "LinDVB cannot find these GStreamer elements: {elements}. Live TV or some channels may not play."
+msgstr "LinDVB این عناصر GStreamer را پیدا نمی‌کند: {elements}. ممکن است تلویزیون زنده یا برخی کانال‌ها پخش نشوند."
+
+#: lindvb/ui/dialogs.py
+msgid "LinDVB records and plays on several tuners at once and uses the tuners with the highest priority first. Channels on one transponder share a tuner."
+msgstr "LinDVB هم‌زمان روی چند گیرنده ضبط و پخش می‌کند و ابتدا از گیرنده‌هایی با بالاترین اولویت استفاده می‌کند. کانال‌های یک ترنسپوندر یک گیرنده را به اشتراک می‌گذارند."
+
+#: lindvb/descriptors/styles.py
+msgid "LinDVB symbols"
+msgstr "نمادهای LinDVB"
+
+#: lindvb/ui/dialogs.py
+msgid "Linux has not set up a DVB device (/dev/dvb is missing). The driver or the firmware of the tuner is probably missing; “dmesg | grep -i dvb” shows what the kernel reports."
+msgstr "لینوکس هیچ دستگاه DVB را راه‌اندازی نکرده است (/dev/dvb وجود ندارد). احتمالاً درایور یا میان‌افزار گیرنده وجود ندارد؛ «dmesg | grep -i dvb» گزارش هسته را نشان می‌دهد."
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "List address"
+msgstr "نشانی فهرست"
+
+#: lindvb/ui/epgsettings.py
+msgid "Load the guide again"
+msgstr "بارگیری دوبارهٔ راهنما"
+
+#: lindvb/ui/epgsettings.py
+msgid "Loads the programme of internet and DVB radio stations from the stations' own RadioDNS servers, refreshed every 6 hours. Matched stations also get the station's logo."
+msgstr "برنامهٔ ایستگاه‌های رادیویی اینترنتی و DVB را از سرورهای RadioDNS خود ایستگاه‌ها بارگیری می‌کند و هر ۶ ساعت تازه می‌شود. ایستگاه‌های تطبیق‌یافته نشان خود را هم می‌گیرند."
+
+#: lindvb/analysis.py
+msgid "Loudness jumps"
+msgstr "پرش‌های بلندی صدا"
+
+#: lindvb/analysis.py
+msgid "M3U file"
+msgstr "فایل M3U"
+
+#: lindvb/analysis.py
+msgid "M3U playlist"
+msgstr "لیست پخش M3U"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+msgid "MOVIE"
+msgstr "فیلم"
+
+#: lindvb/ui/guidebook.py
+msgid "MUSIC"
+msgstr "موسیقی"
+
+#: lindvb/ui/window.py
+msgid "Manage favourites lists…"
+msgstr "مدیریت فهرست‌های علاقه‌مندی…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Matching the IPTV channels again…"
+msgstr "تطبیق دوبارهٔ کانال‌های IPTV…"
+
+#: lindvb/ui/epgsettings.py
+msgid "More settings…"
+msgstr "تنظیمات بیشتر…"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Morning"
+msgstr "صبح"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the channel list (Alt+Down)"
+msgstr "جابه‌جایی به پایین در فهرست کانال‌ها (Alt+Down)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move down in the favourites list (Alt+Down)"
+msgstr "جابه‌جایی به پایین در فهرست علاقه‌مندی (Alt+Down)"
+
+#: lindvb/ui/window.py
+msgid "Move to the bottom"
+msgstr "انتقال به پایین‌ترین"
+
+#: lindvb/ui/window.py
+msgid "Move to the top"
+msgstr "انتقال به بالاترین"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the channel list (Alt+Up)"
+msgstr "جابه‌جایی به بالا در فهرست کانال‌ها (Alt+Up)"
+
+#: lindvb/ui/dialogs.py
+msgid "Move up in the favourites list (Alt+Up)"
+msgstr "جابه‌جایی به بالا در فهرست علاقه‌مندی (Alt+Up)"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Movies Tonight"
+msgstr "فیلم‌های امشب"
+
+#: lindvb/ui/epg.py
+msgid "Music"
+msgstr "موسیقی"
+
+#: lindvb/ui/guidebook.py
+msgid "NEWS"
+msgstr "خبر"
+
+#: lindvb/ui/dvbi.py
+msgid "Name in the channel list"
+msgstr "نام در فهرست کانال‌ها"
+
+#: lindvb/ui/favourites.py
+msgid "Name of the favourites list"
+msgstr "نام فهرست علاقه‌مندی"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New Favourites List"
+msgstr "فهرست علاقه‌مندی جدید"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "New RadioDNS servers for the community list: {n} (Preferences, EPG)"
+msgstr "سرورهای RadioDNS جدید برای فهرست جامعه: {n} (تنظیمات، EPG)"
+
+#: lindvb/descriptors/styles.py
+msgid "New episode"
+msgstr "قسمت جدید"
+
+#: lindvb/ui/dialogs.py lindvb/ui/favourites.py lindvb/ui/window.py
+msgid "New list"
+msgstr "فهرست جدید"
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "New list…"
+msgstr "فهرست جدید…"
+
+#: lindvb/descriptors/styles.py
+msgid "New programme"
+msgstr "برنامهٔ جدید"
+
+#: lindvb/ui/dialogs.py
+msgid "No Unicable"
+msgstr "بدون Unicable"
+
+#: lindvb/analysis.py
+msgid "No XMLTV guide channel is matched to this channel (Preferences ▸ EPG ▸ Match IPTV Channels)."
+msgstr "هیچ کانال راهنمای XMLTV با این کانال تطبیق داده نشده است (تنظیمات ▸ EPG ▸ تطبیق کانال‌های IPTV)."
+
+#: lindvb/ui/xmltvmatch.py
+msgid "No XMLTV guide loaded yet. Add an XMLTV source in the EPG settings and download the guide first; matching starts automatically after the download."
+msgstr "هنوز هیچ راهنمای XMLTV بارگیری نشده است. یک منبع XMLTV در تنظیمات EPG اضافه کنید و ابتدا راهنما را دریافت کنید؛ تطبیق پس از دریافت خودکار آغاز می‌شود."
+
+#: lindvb/ui/dialogs.py lindvb/ui/window.py
+msgid "No favourites list yet. Use the star of a channel to make one."
+msgstr "هنوز فهرست علاقه‌مندی وجود ندارد. با ستارهٔ یک کانال یکی بسازید."
+
+#: lindvb/analysis.py
+msgid "No guide source has programmes for this channel."
+msgstr "هیچ منبع راهنمایی برای این کانال برنامه ندارد."
+
+#: lindvb/ui/dialogs.py
+msgid "No hardware tuner found."
+msgstr "هیچ گیرندهٔ سخت‌افزاری پیدا نشد."
+
+#: lindvb/ui/epgsettings.py
+msgid "No new servers"
+msgstr "سرور جدیدی نیست"
+
+#: lindvb/analysis.py
+msgid "No tables received."
+msgstr "هیچ جدولی دریافت نشد."
+
+#: lindvb/ui/epgsettings.py
+msgid "Not loaded yet"
+msgstr "هنوز بارگیری نشده"
+
+#: lindvb/ui/dialogs.py
+msgid "On for tuners that hang on one cable with other tuners (loop-through or a splitter on one LNB output). Without Unicable they then only receive one band and polarisation at a time."
+msgstr "برای گیرنده‌هایی که با گیرنده‌های دیگر روی یک کابل هستند روشن کنید (اتصال عبوری یا تقسیم‌کننده روی یک خروجی LNB). بدون Unicable در آن صورت هر بار فقط یک باند و یک قطبش دریافت می‌کنند."
+
+#: lindvb/ui/epgsettings.py
+msgid "One per line: a server as host:port (port 80 = http), or the name of a RadioDNS provider, whose server is looked up in DNS. Internet streams carry no FM or DAB id to find their station's server by, so these servers are asked as well as the community list and the one the stream's domain names in DNS."
+msgstr "در هر خط یکی: یک سرور به شکل host:port (درگاه 80 = http)، یا نام یک ارائه‌دهندهٔ RadioDNS که سرورش در DNS جست‌وجو می‌شود. جریان‌های اینترنتی شناسهٔ FM یا DAB ندارند که با آن سرور ایستگاهشان پیدا شود، بنابراین علاوه بر فهرست جامعه و سروری که دامنهٔ جریان در DNS نام می‌برد، از این سرورها هم پرسیده می‌شود."
+
+#: lindvb/ui/dialogs.py
+msgid "Only for a protected user band (0-255). Usually empty."
+msgstr "فقط برای یک باند کاربر محافظت‌شده (0-255). معمولاً خالی."
+
+#: lindvb/ui/epg.py lindvb/ui/guidebook.py
+msgid "Only the channels of a favourites list"
+msgstr "فقط کانال‌های یک فهرست علاقه‌مندی"
+
+#: lindvb/app.py
+msgid "Open e-mail"
+msgstr "باز کردن ایمیل"
+
+#: lindvb/ui/window.py
+msgid "Order in this list"
+msgstr "ترتیب در این فهرست"
+
+#: lindvb/ui/analysis.py
+msgid "Origin"
+msgstr "منشأ"
+
+#: lindvb/ui/epgsettings.py
+msgid "Own RadioDNS servers"
+msgstr "سرورهای RadioDNS خودی"
+
+#: lindvb/descriptors/styles.py
+msgid "Parental rating"
+msgstr "رده‌بندی سنی"
+
+#: lindvb/ui/guidebook.py
+msgid "Part of the day"
+msgstr "بخشی از روز"
+
+#: lindvb/ui/dialogs.py
+msgid "Pause live TV, jump back and keep the buffer as a recording. Off: live TV cannot pause or jump back."
+msgstr "مکث تلویزیون زنده، پرش به عقب و نگه داشتن بافر به‌عنوان ضبط. خاموش: تلویزیون زنده قابل مکث یا پرش به عقب نیست."
+
+#: lindvb/ui/epg.py
+msgid "Premiere"
+msgstr "نخستین پخش"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "Presented by {names}"
+msgstr "با اجرای {names}"
+
+#: lindvb/ui/epg.py
+msgid "Presenter"
+msgstr "مجری"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Prime Time"
+msgstr "ساعات پربیننده"
+
+#: lindvb/analysis.py lindvb/ui/dialogs.py
+msgid "Priority"
+msgstr "اولویت"
+
+#: lindvb/ui/epg.py
+msgid "Producer"
+msgstr "تهیه‌کننده"
+
+#: lindvb/ui/epg.py
+msgid "Programme Magazine"
+msgstr "مجلهٔ برنامه‌ها"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme data of broadcasters"
+msgstr "داده‌های برنامهٔ پخش‌کنندگان"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations"
+msgstr "راهنمای برنامهٔ ایستگاه‌های رادیویی"
+
+#: lindvb/ui/epgsettings.py
+msgid "Programme guide of radio stations (RadioDNS)"
+msgstr "راهنمای برنامهٔ ایستگاه‌های رادیویی (RadioDNS)"
+
+#: lindvb/analysis.py
+msgid "Programme guide sources"
+msgstr "منابع راهنمای برنامه"
+
+#: lindvb/analysis.py
+msgid "Programme now from"
+msgstr "برنامهٔ کنونی از"
+
+#: lindvb/ui/dialogs.py
+msgid "Programme symbols"
+msgstr "نمادهای برنامه"
+
+#: lindvb/analysis.py lindvb/ui/epgsettings.py
+msgid "Programmes"
+msgstr "برنامه‌ها"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "Programmes are subject to change"
+msgstr "برنامه‌ها قابل تغییرند"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS"
+msgstr "RadioDNS"
+
+#: lindvb/epgmerge.py
+msgid "RadioDNS (internet radio)"
+msgstr "RadioDNS (رادیوی اینترنتی)"
+
+#: lindvb/ui/epgsettings.py
+msgid "RadioDNS servers and broadcaster data"
+msgstr "سرورهای RadioDNS و داده‌های پخش‌کنندگان"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "RadioDNS: {n} programmes for {m} radio stations"
+msgstr "RadioDNS: {n} برنامه برای {m} ایستگاه رادیویی"
+
+#: lindvb/ui/dialogs.py
+msgid "Reception types unknown"
+msgstr "نوع دریافت نامشخص"
+
+#: lindvb/ui/dialogs.py
+msgid "Remove from the favourites list"
+msgstr "حذف از فهرست علاقه‌مندی"
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "Remove from “{name}”"
+msgstr "حذف از «{name}»"
+
+#: lindvb/ui/epgsettings.py
+msgid "Remove the guide and the programmes only it had"
+msgstr "حذف راهنما و برنامه‌هایی که فقط در آن بودند"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Removing guide {name}…"
+msgstr "در حال حذف راهنمای {name}…"
+
+#: lindvb/ui/epgsettings.py lindvb/ui/favourites.py lindvb/ui/iptv.py
+msgid "Rename"
+msgstr "تغییر نام"
+
+#: lindvb/ui/favourites.py
+msgid "Rename Favourites List"
+msgstr "تغییر نام فهرست علاقه‌مندی"
+
+#: lindvb/analysis.py
+msgid "Renditions"
+msgstr "نسخه‌ها"
+
+#: lindvb/descriptors/styles.py lindvb/ui/epg.py
+msgid "Repeat broadcast"
+msgstr "بازپخش"
+
+#: lindvb/ui/guidebook.py
+msgid "SERIES"
+msgstr "مجموعه"
+
+#: lindvb/ui/guidebook.py
+msgid "SHOW"
+msgstr "سرگرمی"
+
+#: lindvb/ui/guidebook.py
+msgid "SPORT"
+msgstr "ورزش"
+
+#: lindvb/chansort.py
+#, python-brace-format
+msgid "Satellite · DiSEqC port {n}"
+msgstr "ماهواره · درگاه DiSEqC {n}"
+
+#: lindvb/ui/guidebook_us.py
+msgid "Shaded: movies · Red frame: tonight's pick"
+msgstr "سایه‌دار: فیلم‌ها · قاب قرمز: پیشنهاد امشب"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "Share ({n})…"
+msgstr "اشتراک‌گذاری ({n})…"
+
+#: lindvb/ui/epgsettings.py
+msgid "Share with the community"
+msgstr "اشتراک‌گذاری با جامعه"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Share {n} RadioDNS servers with the community"
+msgstr "اشتراک‌گذاری {n} سرور RadioDNS با جامعه"
+
+#: lindvb/ui/dialogs.py
+msgid "Shared antenna cable"
+msgstr "کابل آنتن مشترک"
+
+#: lindvb/ui/dvbi.py
+msgid "Shown as the source in the channel list filter. Empty: the name the list gives itself."
+msgstr "به‌عنوان منبع در پالایهٔ فهرست کانال‌ها نشان داده می‌شود. خالی: نامی که فهرست به خودش می‌دهد."
+
+#: lindvb/ui/dialogs.py
+msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
+msgstr "تصویر را بدون رونوشت از هر فریم نشان می‌دهد که زمان پردازنده کمتری می‌گیرد. اگر ناموفق باشد، تصویر دوباره به روش معمول نشان داده می‌شود. پس از راه‌اندازی دوبارهٔ LinDVB اعمال می‌شود."
+
+#: lindvb/ui/dialogs.py
+msgid "Sort by number to move channels"
+msgstr "برای جابه‌جایی کانال‌ها بر اساس شماره مرتب کنید"
+
+#: lindvb/ui/dialogs.py
+msgid "Sort the channel list"
+msgstr "مرتب‌سازی فهرست کانال‌ها"
+
+#: lindvb/ui/dialogs.py
+msgid "Source or group"
+msgstr "منبع یا گروه"
+
+#: lindvb/ui/guidebook.py
+msgid "Style of the magazine"
+msgstr "سبک مجله"
+
+#: lindvb/ui/dialogs.py
+msgid "Subtitles of HLS/DASH channels in the buffer"
+msgstr "زیرنویس کانال‌های HLS/DASH در بافر"
+
+#: lindvb/ui/guidebook_jp.py
+msgid "TV listings"
+msgstr "جدول پخش تلویزیون"
+
+#: lindvb/analysis.py
+msgid "Tables"
+msgstr "جدول‌ها"
+
+#: lindvb/ui/dialogs.py
+msgid "The Snap package may only use the tuners once its DVB interface is connected: run “sudo snap connect lindvb:dvb” and start LinDVB again."
+msgstr "بستهٔ Snap فقط پس از وصل شدن رابط DVB خود می‌تواند از گیرنده‌ها استفاده کند: «sudo snap connect lindvb:dvb» را اجرا کنید و LinDVB را دوباره راه‌اندازی کنید."
+
+#: lindvb/ui/dialogs.py
+msgid "The WebVTT/TTML subtitles of an HLS/DASH channel go into the timeshift buffer too, so the channel keeps its timeshift with subtitles switched on. Off: the channel plays without timeshift while they are on."
+msgstr "زیرنویس‌های WebVTT/TTML یک کانال HLS/DASH هم وارد بافر جابه‌جایی زمانی می‌شوند، بنابراین کانال با زیرنویس روشن هم جابه‌جایی زمانی را نگه می‌دارد. خاموش: تا وقتی روشن‌اند، کانال بدون جابه‌جایی زمانی پخش می‌شود."
+
+#: lindvb/app.py
+msgid "The XMLTV guide is already being loaded…"
+msgstr "راهنمای XMLTV در حال بارگیری است…"
+
+#: lindvb/ui/epgsettings.py
+msgid "The address of an XMLTV guide (.xml or .xml.gz). It is loaded again with Update or with the menu entry Update Internet EPG (XMLTV)."
+msgstr "نشانی یک راهنمای XMLTV (‎.xml یا ‎.xml.gz). با «به‌روزرسانی» یا گزینهٔ منوی «به‌روزرسانی EPG اینترنتی (XMLTV)» دوباره بارگیری می‌شود."
+
+#: lindvb/ui/favourites.py
+msgid "The channels stay in the channel list."
+msgstr "کانال‌ها در فهرست کانال‌ها می‌مانند."
+
+#: lindvb/ui/epgsettings.py
+msgid "The community list and your own RadioDNS servers, sharing new servers, and the programme data some broadcasters publish themselves."
+msgstr "فهرست جامعه و سرورهای RadioDNS خودتان، اشتراک‌گذاری سرورهای جدید و داده‌های برنامه‌ای که برخی پخش‌کنندگان خودشان منتشر می‌کنند."
+
+#: lindvb/ui/dialogs.py
+msgid "The edits were not applied yet. Without applying they are lost."
+msgstr "ویرایش‌ها هنوز اعمال نشده‌اند. بدون اعمال از دست می‌روند."
+
+#: lindvb/ui/epgsettings.py
+msgid "The file is no longer there."
+msgstr "فایل دیگر وجود ندارد."
+
+#: lindvb/ui/dvbi.py
+msgid "The name the list gives itself"
+msgstr "نامی که فهرست به خودش می‌دهد"
+
+#: lindvb/player.py
+msgid "The subtitles of this stream hold the picture back, so they were switched off."
+msgstr "زیرنویس‌های این جریان تصویر را عقب نگه می‌دارند، بنابراین خاموش شدند."
+
+#: lindvb/compat.py
+#, python-brace-format
+msgid "The {package} should include them. Please report this as a bug."
+msgstr "{package} باید آن‌ها را داشته باشد. لطفاً این را به‌عنوان اشکال گزارش کنید."
+
+#: lindvb/ui/guidebook_us.py
+msgid "Tonight's Pick"
+msgstr "پیشنهاد امشب"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "Tuner {n}: {name}"
+msgstr "گیرندهٔ {n}: {name}"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners"
+msgstr "گیرنده‌ها"
+
+#: lindvb/ui/dialogs.py
+msgid "Tuners with the same name share one cable."
+msgstr "گیرنده‌های هم‌نام یک کابل را به اشتراک می‌گذارند."
+
+#: lindvb/analysis.py
+msgid "Tvheadend guide"
+msgstr "راهنمای Tvheadend"
+
+#: lindvb/ui/guidebook.py
+msgid "US"
+msgstr "آمریکا"
+
+#: lindvb/descriptors/styles.py
+msgid "USA"
+msgstr "آمریکا"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable"
+msgstr "Unicable"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable I (EN 50494)"
+msgstr "Unicable I (EN 50494)"
+
+#: lindvb/ui/dialogs.py
+msgid "Unicable II / JESS (EN 50607)"
+msgstr "Unicable II / JESS (EN 50607)"
+
+#: lindvb/descriptors/styles.py
+msgid "United Kingdom and Ireland"
+msgstr "بریتانیا و ایرلند"
+
+#: lindvb/analysis.py
+msgid "Until"
+msgstr "تا"
+
+#: lindvb/ui/epgsettings.py
+msgid "Update All"
+msgstr "به‌روزرسانی همه"
+
+#: lindvb/ui/epgsettings.py
+msgid "Use the community list of RadioDNS servers"
+msgstr "استفاده از فهرست جامعهٔ سرورهای RadioDNS"
+
+#: lindvb/ui/dialogs.py
+msgid "User band"
+msgstr "باند کاربر"
+
+#: lindvb/ui/dialogs.py
+msgid "User band frequency (MHz)"
+msgstr "فرکانس باند کاربر (MHz)"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "Video output"
+msgstr "خروجی ویدیو"
+
+#: lindvb/ui/dialogs.py
+msgid "Video output through the graphics card (test)"
+msgstr "خروجی ویدیو از طریق کارت گرافیک (آزمایشی)"
+
+#: lindvb/player.py
+msgid "Video output through the graphics card failed; the picture is shown the usual way again."
+msgstr "خروجی ویدیو از طریق کارت گرافیک ناموفق بود؛ تصویر دوباره به روش معمول نشان داده می‌شود."
+
+#: lindvb/ui/epgsettings.py
+msgid "When LinDVB finds a working RadioDNS server that is not on the community list yet, this prepares an e-mail to the LinDVB project (no account needed). After you send it, the server is checked and added to the list for everybody. Nothing is sent by itself."
+msgstr "وقتی LinDVB سرور RadioDNS فعالی پیدا کند که هنوز در فهرست جامعه نیست، این گزینه ایمیلی برای پروژهٔ LinDVB آماده می‌کند (حساب لازم نیست). پس از ارسال، سرور بررسی و برای همه به فهرست افزوده می‌شود. هیچ چیز خودبه‌خود ارسال نمی‌شود."
+
+#: lindvb/analysis.py
+msgid "Window"
+msgstr "پنجره"
+
+#: lindvb/ui/epg.py
+msgid "Writer"
+msgstr "نویسنده"
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV files (.xml or .xml.gz). Several files can be chosen at once."
+msgstr "فایل‌های XMLTV (‎.xml یا ‎.xml.gz). می‌توان چند فایل را هم‌زمان انتخاب کرد."
+
+#: lindvb/ui/epgsettings.py
+msgid "XMLTV guides (.xml, .xml.gz)"
+msgstr "راهنماهای XMLTV (‎.xml، ‎.xml.gz)"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "XMLTV: {n} programmes loaded, {matched} IPTV channels matched"
+msgstr "XMLTV: {n} برنامه بارگیری شد، {matched} کانال IPTV تطبیق یافت"
+
+#: lindvb/app.py
+#, python-brace-format
+msgid "Your e-mail program opens with a prepared message to {address}. When you send it, the servers are checked and added to the community list for everybody. LinDVB sends nothing by itself.\n\nWithout an e-mail program: copy the text and send it to that address with the subject \"{subject}\".\n\n{servers}"
+msgstr "برنامهٔ ایمیل شما با پیامی آماده برای {address} باز می‌شود. وقتی آن را بفرستید، سرورها بررسی و برای همه به فهرست جامعه افزوده می‌شوند. LinDVB خودش چیزی نمی‌فرستد.\n\nبدون برنامهٔ ایمیل: متن را رونوشت کنید و با موضوع «{subject}» به آن نشانی بفرستید.\n\n{servers}"
+
+#: lindvb/ui/epgsettings.py
+msgid "Your guides"
+msgstr "راهنماهای شما"
+
+#: lindvb/analysis.py
+msgid "a background reception"
+msgstr "دریافت در پس‌زمینه"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "auto: {lists}"
+msgstr "خودکار: {lists}"
+
+#: lindvb/analysis.py
+msgid "chosen by hand"
+msgstr "انتخاب دستی"
+
+#: lindvb/analysis.py
+msgid "custom order"
+msgstr "ترتیب سفارشی"
+
+#: lindvb/player.py
+msgid "frame by frame copied"
+msgstr "رونوشت فریم به فریم"
+
+#: lindvb/analysis.py
+msgid "from the Tvheadend stream"
+msgstr "از جریان Tvheadend"
+
+#: lindvb/analysis.py
+msgid "from the stream"
+msgstr "از جریان"
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "guide channel {id}"
+msgstr "کانال راهنما {id}"
+
+#: lindvb/ui/analysis.py
+msgid "margin"
+msgstr "حاشیه"
+
+#: lindvb/analysis.py
+msgid "matched automatically"
+msgstr "تطبیق خودکار"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data arrived within {s} s"
+msgstr "در {s} ثانیه داده‌ای نرسید"
+
+#: lindvb/ipstream.py
+#, python-brace-format
+msgid "no data for {s} s"
+msgstr "{s} ثانیه بدون داده"
+
+#: lindvb/ui/analysis.py
+msgid "no guide data"
+msgstr "بدون دادهٔ راهنما"
+
+#: lindvb/analysis.py
+msgid "no tuner free"
+msgstr "گیرندهٔ آزادی نیست"
+
+#: lindvb/analysis.py
+msgid "no, played directly"
+msgstr "نه، مستقیم پخش شد"
+
+#: lindvb/analysis.py
+msgid "not an imported list"
+msgstr "فهرست واردشده نیست"
+
+#: lindvb/ui/dialogs.py
+msgid "not connected"
+msgstr "وصل نیست"
+
+#: lindvb/analysis.py lindvb/ui/analysis.py
+msgid "pixel"
+msgstr "پیکسل"
+
+#: lindvb/analysis.py
+msgid "playing"
+msgstr "در حال پخش"
+
+#: lindvb/analysis.py
+msgid "reception lost"
+msgstr "دریافت قطع شد"
+
+#: lindvb/player.py
+#, python-brace-format
+msgid "service {n}"
+msgstr "خدمت {n}"
+
+#: lindvb/analysis.py
+msgid "the player's stream"
+msgstr "جریان پخش‌کننده"
+
+#: lindvb/analysis.py
+msgid "the tuner was needed for watching or recording"
+msgstr "گیرنده برای تماشا یا ضبط لازم بود"
+
+#: lindvb/player.py
+msgid "through the graphics card (gtk4paintablesink, OpenGL)"
+msgstr "از طریق کارت گرافیک (gtk4paintablesink، OpenGL)"
+
+#: lindvb/ui/hbbtv.py
+msgid "unknown error"
+msgstr "خطای ناشناخته"
+
+#: lindvb/analysis.py
+msgid "unreadable (the server announces a playlist)"
+msgstr "ناخوانا (سرور یک لیست پخش اعلام می‌کند)"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names}"
+msgstr "با {names}"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "with {names} and others"
+msgstr "با {names} و دیگران"
+
+#: lindvb/analysis.py
+msgid "yes, played from the timeshift buffer"
+msgstr "بله، از بافر جابه‌جایی زمانی پخش شد"
+
+#: lindvb/ui/guidebook.py
+#, python-brace-format
+msgid "{first}–{last} of {n}"
+msgstr "{first}–{last} از {n}"
+
+#: lindvb/ui/epgsettings.py
+#, python-brace-format
+msgid "{matched} IPTV channels matched, {unmatched} without guide"
+msgstr "{matched} کانال IPTV تطبیق یافت، {unmatched} بدون راهنما"
+
+#: lindvb/ui/guidebook_jp.py
+#, python-brace-format
+msgid "{month}/{day}"
+msgstr "{month}/{day}"
+
+#: lindvb/analysis.py lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} (without timeshift)"
+msgstr "{name} (بدون جابه‌جایی زمانی)"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} channels · drag to reorder"
+msgstr "{n} کانال · برای مرتب‌سازی بکشید"
+
+#: lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} hrs"
+msgstr "{n} ساعت"
+
+#: lindvb/ui/guidebook.py lindvb/ui/guidebook_us.py
+#, python-brace-format
+msgid "{n} min."
+msgstr "{n} دقیقه"
+
+#: lindvb/ui/dialogs.py
+#, python-brace-format
+msgid "{n} tuners found in this computer."
+msgstr "{n} گیرنده در این رایانه پیدا شد."
+
+#: lindvb/analysis.py
+#, python-brace-format
+msgid "Ø {avg} % · min {min} %"
+msgstr "Ø {avg} % · کمینه {min} %"
