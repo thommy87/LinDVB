@@ -326,6 +326,8 @@ class ScanEngine:
             def show():
                 self.log_line(text + "\n")
                 self._scan_line(text)
+                if text.startswith("  NIT: "):
+                    self.total += int(text.split()[1])
                 if text.startswith("Scanning frequency"):
                     self.done += 1
                     self.progress.set_fraction(min(1, self.done / self.total))
@@ -344,7 +346,8 @@ class ScanEngine:
                         break
                     log(f"== {job['root']} ==")
                     chans += scscan.scan(tuner, fe.status, uc, lnb, tps, max(job["diseqc"], 0),
-                                         job["root"], log, cancelled=lambda: self._cancel)
+                                         job["root"], log, cancelled=lambda: self._cancel,
+                                         nit=bool(job.get("nit")))
             except OSError as e:
                 log(f"Could not open the tuner: {e.strerror}")
             finally:
