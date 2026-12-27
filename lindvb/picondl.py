@@ -16,6 +16,8 @@ reference for a matched channel, else its SNP name. Channels that already
 have a logo in the folder are left alone.
 """
 import os
+import tempfile
+import threading
 import urllib.error
 import urllib.request
 
@@ -25,6 +27,9 @@ BASE = "https://raw.githubusercontent.com/picons/picons/master/build-source/"
 USER_AGENT = "LinDVB (https://github.com/thommy87/lindvb)"
 # stop the download after this many logos in a row could not be fetched
 MAX_FAILURES_IN_A_ROW = 5
+# one download at a time: a second one (the settings dialog closed and opened
+# again while the first still runs) would write the same files
+_running = threading.Lock()
 
 
 class Error(Exception):
@@ -102,7 +107,16 @@ def download(channels, folder, fetcher=fetch, progress=None, cancelled=None):
 
     *progress(done, total)* is called after every channel. Returns
     (downloaded, already there, not in the picon set). Raises Error when the
-    index files cannot be read."""
+    index files cannot be read, or when another download is still running."""
+    if not _running.acquire(blocking=False):
+        raise Error("another logo download is still running")
+    try:
+        return _download(channels, folder, fetcher, progress, cancelled)
+    finally:
+        _running.release()
+
+
+def _download(channels, folder, fetcher, progress, cancelled):
     os.makedirs(folder, exist_ok=True)
     idx = picons.index(folder)
     todo, have = [], 0
@@ -144,10 +158,7 @@ def download(channels, folder, fetcher=fetch, progress=None, cancelled=None):
             data, ext = got[logo]
             path = os.path.join(folder, stem + ext)
             if not os.path.exists(path):
-                tmp = path + ".part"
-                with open(tmp, "wb") as f:
-                    f.write(data)
-                os.replace(tmp, path)
+                _write(path, data)
             done += 1
         if progress:
             progress(i + 1, len(jobs))
@@ -155,6 +166,22 @@ def download(channels, folder, fetcher=fetch, progress=None, cancelled=None):
         raise Error(f"{failed} logos could not be fetched ({last_error}); {done} downloaded, "
                     "the next run fetches the rest")
     return done, have, len(todo) - done
+
+
+def _write(path, data):
+    """Write *path* through a temporary file of its own in the same folder,
+    so that nothing else writing the folder can take it away mid-write."""
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path) or ".", suffix=".part")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
 
 
 def _fetch_logo(fetcher, logo):
