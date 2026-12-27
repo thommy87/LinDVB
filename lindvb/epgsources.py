@@ -401,8 +401,20 @@ def parse_eit_raw(section, language="", descriptors="dvb"):
         title, sub = pick_language(shorts, language)
         ext = pick_language(list(extended.items()), language) or []
         desc = re.sub(r" {2,}", " ", "".join(t for _n, t in sorted(ext, key=lambda x: x[0]))).strip()
-        if len(sub) > 80 and not desc:
-            sub, desc = "", sub
+        # a title over several lines (local channels): its first line is the
+        # title, the rest belongs to the text below it
+        title, _nl, more = title.strip().partition("\n")
+        title, more = title.strip(), more.strip()
+        if more:
+            sub = (more + "\n" + sub).strip() if sub else more
+        # some broadcasters (RAI, ...) send the synopsis as the short event
+        # text: it is no episode title, keep it with the description
+        if len(sub) > 80 or "\n" in sub:
+            if not desc:
+                desc = sub
+            elif sub not in desc:
+                desc = sub + "\n\n" + desc
+            sub = ""
         if title:
             ev = Event(start, dur, title, sub, desc, genre, event_id, bw=bw,
                        features=ordered(features), ratings=ratings,
