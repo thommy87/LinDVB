@@ -6900,3 +6900,12 @@ msgstr "Պատճենված է"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Տրանսպոնդերներ…"
+
+msgid "New in the last search"
+msgstr "Նոր՝ վերջին որոնման ժամանակ"
+
+msgid "Updated in the last search"
+msgstr "Թարմացված՝ վերջին որոնման ժամանակ"
+
+msgid "Show in the channel editor"
+msgstr "Ցույց տալ ալիքների խմբագրիչում"

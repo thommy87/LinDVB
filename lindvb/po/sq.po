@@ -6905,3 +6905,12 @@ msgstr "U kopjua"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transponderët…"
+
+msgid "New in the last search"
+msgstr "Të reja në kërkimin e fundit"
+
+msgid "Updated in the last search"
+msgstr "Të përditësuara në kërkimin e fundit"
+
+msgid "Show in the channel editor"
+msgstr "Shfaq në redaktuesin e kanaleve"

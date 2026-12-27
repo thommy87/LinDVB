@@ -6541,3 +6541,12 @@ msgstr "Zkopírováno"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transpondéry…"
+
+msgid "New in the last search"
+msgstr "Nové při posledním hledání"
+
+msgid "Updated in the last search"
+msgstr "Aktualizované při posledním hledání"
+
+msgid "Show in the channel editor"
+msgstr "Zobrazit v editoru kanálů"

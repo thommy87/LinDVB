@@ -6932,3 +6932,12 @@ msgstr "已复制"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "转发器…"
+
+msgid "New in the last search"
+msgstr "上次搜索新增"
+
+msgid "Updated in the last search"
+msgstr "上次搜索更新"
+
+msgid "Show in the channel editor"
+msgstr "在频道编辑器中显示"

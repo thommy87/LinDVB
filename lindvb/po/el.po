@@ -6541,3 +6541,12 @@ msgstr "Αντιγράφηκε"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Αναμεταδότες…"
+
+msgid "New in the last search"
+msgstr "Νέα στην τελευταία αναζήτηση"
+
+msgid "Updated in the last search"
+msgstr "Ενημερωμένα στην τελευταία αναζήτηση"
+
+msgid "Show in the channel editor"
+msgstr "Εμφάνιση στον επεξεργαστή καναλιών"

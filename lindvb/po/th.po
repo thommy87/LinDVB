@@ -6905,3 +6905,12 @@ msgstr "คัดลอกแล้ว"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "ทรานสพอนเดอร์…"
+
+msgid "New in the last search"
+msgstr "ใหม่ในการค้นหาล่าสุด"
+
+msgid "Updated in the last search"
+msgstr "อัปเดตในการค้นหาล่าสุด"
+
+msgid "Show in the channel editor"
+msgstr "แสดงในตัวแก้ไขช่อง"

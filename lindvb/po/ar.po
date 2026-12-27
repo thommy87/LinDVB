@@ -6541,3 +6541,12 @@ msgstr "تم النسخ"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "المرسلات المستجيبة…"
+
+msgid "New in the last search"
+msgstr "جديدة في آخر بحث"
+
+msgid "Updated in the last search"
+msgstr "محدّثة في آخر بحث"
+
+msgid "Show in the channel editor"
+msgstr "عرض في محرر القنوات"

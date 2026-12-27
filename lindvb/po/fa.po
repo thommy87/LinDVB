@@ -6584,3 +6584,12 @@ msgstr "کپی شد"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "ترانسپوندرها…"
+
+msgid "New in the last search"
+msgstr "جدید در آخرین جستجو"
+
+msgid "Updated in the last search"
+msgstr "به‌روزشده در آخرین جستجو"
+
+msgid "Show in the channel editor"
+msgstr "نمایش در ویرایشگر کانال‌ها"

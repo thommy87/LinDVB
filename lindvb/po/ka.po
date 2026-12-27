@@ -6932,3 +6932,12 @@ msgstr "დაკოპირდა"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "ტრანსპონდერები…"
+
+msgid "New in the last search"
+msgstr "ახალი ბოლო ძიებისას"
+
+msgid "Updated in the last search"
+msgstr "განახლებული ბოლო ძიებისას"
+
+msgid "Show in the channel editor"
+msgstr "არხების რედაქტორში ჩვენება"

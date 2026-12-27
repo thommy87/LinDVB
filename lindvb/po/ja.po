@@ -7047,3 +7047,12 @@ msgstr "コピーしました"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "トランスポンダー…"
+
+msgid "New in the last search"
+msgstr "前回の検索で新規"
+
+msgid "Updated in the last search"
+msgstr "前回の検索で更新"
+
+msgid "Show in the channel editor"
+msgstr "チャンネルエディターで表示"
