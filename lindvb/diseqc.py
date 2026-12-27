@@ -42,6 +42,8 @@ FE_SET_TONE = unicable.FE_SET_TONE
 FE_SET_VOLTAGE = unicable.FE_SET_VOLTAGE
 SEC_VOLTAGE_13, SEC_VOLTAGE_18 = unicable.SEC_VOLTAGE_13, unicable.SEC_VOLTAGE_18
 SEC_TONE_ON, SEC_TONE_OFF = 0, 1
+FE_DISEQC_SEND_BURST = 0x6F41               # _IO('o', 65)
+SEC_MINI_A, SEC_MINI_B = 0, 1
 
 
 def mode(profile):
@@ -101,7 +103,9 @@ def commands(setup, channel, lnb):
     if setup["switch"] == "1.1u":
         out.append(bytes([0xE0, 0x10, 0x39, 0xF0 | port]))
         return out
-    out.append(bytes([0xE0, 0x10, 0x39, 0xF0 | port // 4]))
+    if setup["switch"] != "1.0":
+        # the uncommitted switch in front of the committed ones (1.1)
+        out.append(bytes([0xE0, 0x10, 0x39, 0xF0 | port // 4]))
     committed = 0xF0 | (port % 4) << 2 | _horizontal(channel) << 1 | high
     out.append(bytes([0xE0, 0x10, 0x38, committed]))
     return out
@@ -119,6 +123,11 @@ def send(fd, setup, channel, lnb, repeats=1, ioctl=fcntl.ioctl, sleep=time.sleep
         for msg in msgs:
             ioctl(fd, FE_DISEQC_SEND_MASTER_CMD, unicable.master_cmd(msg))
             sleep(0.1 if i == 0 else 0.03)
+    if setup["switch"] == "1.0":
+        # tone burst A or B (position A or B) for a mini DiSEqC ("simple
+        # A/B") switch, after the command as dvbsrc and dvbv5-scan send it
+        ioctl(fd, FE_DISEQC_SEND_BURST, SEC_MINI_B if int(channel.diseqc) % 2 else SEC_MINI_A)
+        sleep(0.02)
     sleep(0.02)
     ioctl(fd, FE_SET_TONE, SEC_TONE_ON if high else SEC_TONE_OFF)
 

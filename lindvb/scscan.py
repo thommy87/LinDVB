@@ -15,16 +15,26 @@ from .ca import SectionAssembler, ts_pid
 from .channels import Channel, SAT_SYSTEMS, parse_dvbv5
 from .tsanalysis import parse_pat, parse_pmt_full, parse_sdt, section_header
 
-PAT_PID, SDT_PID = 0x00, 0x11
+PAT_PID, NIT_PID, SDT_PID = 0x00, 0x10, 0x11
 RADIO_TYPES = {0x02, 0x07, 0x0A}
 TS = 188
 
 
 class TransponderScan:
-    """Collects PAT, SDT (actual) and the PMTs of one transponder from TS packets."""
+    """Collects PAT, SDT (actual) and the PMTs of one transponder from TS packets,
+    and with *nit* the satellite transponders of the NIT (actual)."""
 
-    def __init__(self):
+    def __init__(self, nit=False, known_nits=None):
         self.asm = {PAT_PID: SectionAssembler(), SDT_PID: SectionAssembler()}
+        self.nit = nit
+        # (network_id, version) of the NITs read whole on earlier transponders:
+        # the search does not wait for those again
+        self.known_nits = set() if known_nits is None else known_nits
+        self._nit_id = None
+        self.nit_tps = []            # parse_nit_transponders of every section
+        self._nit_sections = set()
+        if nit:
+            self.asm[NIT_PID] = SectionAssembler()
         self.tsid = 0
         self.onid = 0
         self.pat = None              # {sid: pmt_pid}
@@ -35,6 +45,8 @@ class TransponderScan:
 
     def wanted_pids(self):
         pids = {PAT_PID, SDT_PID}
+        if self.nit:
+            pids.add(NIT_PID)
         if self.pat:
             pids |= {p for s, p in self.pat.items() if s}
         return pids
@@ -73,6 +85,16 @@ class TransponderScan:
             self.sdt = {}
             for part in self._sdt_sections.values():
                 self.sdt.update(part)
+        elif pid == NIT_PID and tid == 0x40 and self.nit:
+            _tid, ext, ver, num, last = section_header(sec)
+            if self._nit_id != (ext, ver):
+                self._nit_id = (ext, ver)
+                self._nit_sections = set()
+            if num not in self._nit_sections:
+                self._nit_sections.add(num)
+                self.nit_tps += parse_nit_transponders(sec)
+                if len(self._nit_sections) > last:
+                    self.known_nits.add(self._nit_id)
         elif tid == 0x02 and self.pat:
             pmt = parse_pmt_full(sec)
             if self.pat.get(pmt["sid"]) == pid:
@@ -84,6 +106,9 @@ class TransponderScan:
         if self.pat is None or self._sdt_last is None:
             return False
         if len(self._sdt_sections) <= self._sdt_last:
+            return False
+        if self.nit and not (self._nit_id in self.known_nits or self.known_nits
+                             and self._nit_id is None):
             return False
         return all(sid in self.pmts for sid in self.pat if sid)
 
@@ -125,6 +150,83 @@ class TransponderScan:
         return out
 
 
+def _bcd(data):
+    return int("".join(f"{b:02x}" for b in data))
+
+
+_NIT_FEC = {1: "1/2", 2: "2/3", 3: "3/4", 4: "5/6", 5: "7/8", 6: "8/9", 7: "3/5", 8: "4/5",
+            9: "9/10"}
+
+
+def parse_nit_transponders(sec):
+    """The satellite delivery descriptors (0x43) of a NIT section: a list of
+    dicts with frequency (kHz), polarity, symbol_rate (kBd), delsys,
+    modulation, fec and position (orbital position in 0.1 degrees, west
+    negative)."""
+    out = []
+    try:
+        end = 3 + (((sec[1] & 0x0F) << 8) | sec[2]) - 4      # without the CRC
+        i = 10 + (((sec[8] & 0x0F) << 8) | sec[9])
+        loop_end = min(end, i + 2 + (((sec[i] & 0x0F) << 8) | sec[i + 1]))
+        i += 2
+        while i + 6 <= loop_end:
+            dl = ((sec[i + 4] & 0x0F) << 8) | sec[i + 5]
+            j, dend = i + 6, min(i + 6 + dl, loop_end)
+            while j + 2 <= dend:
+                tag, ln = sec[j], sec[j + 1]
+                body = sec[j + 2:j + 2 + ln]
+                if tag == 0x43 and len(body) >= 11:
+                    s2 = bool(body[6] & 0x04)
+                    pos = _bcd(body[4:6])
+                    out.append({
+                        "frequency": _bcd(body[0:4]) * 10,
+                        "position": pos if body[6] & 0x80 else -pos,
+                        "polarity": "hvlr"[(body[6] >> 5) & 3],
+                        "delsys": "dvb-s2" if s2 else "dvb-s",
+                        "modulation": {1: "qpsk", 2: "8psk", 3: "16apsk"}.get(body[6] & 3,
+                                                                              "auto"),
+                        "symbol_rate": _bcd(body[7:10] + bytes([body[10] & 0xF0])) // 100,
+                        "fec": _NIT_FEC.get(body[10] & 0x0F, "auto"),
+                    })
+                j += 2 + ln
+            i += 6 + dl
+    except (IndexError, ValueError):
+        pass
+    return out
+
+
+def _same_tp(a, freq, pol):
+    return a.polarity[:1] == pol[:1] and abs(a.frequency - freq) <= max(2000, a.symbol_rate // 4)
+
+
+def nit_additions(tps, tuned, nit_tps):
+    """The transponders of *nit_tps* (parse_nit_transponders) that *tps* lacks,
+    as _Tp. Only those of the orbital position of the tuned transponder
+    *tuned* (or of the position most of them have, when *tuned* is not in the
+    NIT), since a NIT may also list transponders of other satellites."""
+    if not nit_tps:
+        return []
+    own = [t["position"] for t in nit_tps if _same_tp(tuned, t["frequency"], t["polarity"])]
+    if own:
+        pos = own[0]
+    else:
+        counts = {}
+        for t in nit_tps:
+            counts[t["position"]] = counts.get(t["position"], 0) + 1
+        pos = max(counts, key=counts.get)
+    new = []
+    for t in nit_tps:
+        if t["position"] != pos or not t["frequency"] or not t["symbol_rate"]:
+            continue
+        # a circular entry on a satellite of linear ones: the LNB takes L as H
+        pol = {"l": "h", "r": "v"}.get(t["polarity"], t["polarity"])
+        if any(_same_tp(x, t["frequency"], pol) for x in [*tps, *new]):
+            continue
+        new.append(_Tp(t["delsys"], t["frequency"], pol, t["symbol_rate"],
+                       t["modulation"], t["fec"]))
+    return new
+
+
 class _Tp:
     """A transponder to search: the tuning fields of a Channel."""
 
@@ -159,27 +261,58 @@ def transponders(tplist):
     return out
 
 
+def _drain(fd):
+    """Throw away what the DVR device still holds of the previous transponder."""
+    blocking = os.get_blocking(fd)
+    os.set_blocking(fd, False)          # poll() reports a DVR without filters readable
+    try:
+        for _ in range(1000):
+            try:
+                if not os.read(fd, TS * 348):
+                    return
+            except OSError as e:
+                if e.errno in (errno.EOVERFLOW, errno.EINTR):
+                    continue
+                return
+    finally:
+        os.set_blocking(fd, blocking)
+
+
 def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
-         cancelled=lambda: False, lock_wait=3.0, read_wait=8.0):
+         cancelled=lambda: False, lock_wait=3.0, read_wait=8.0, nit=False, settle=0.3):
     """Search *tps* on the open lindvb.directtune.DirectTuner *tuner*.
 
     *frontend_status()* gives the frontend status dict (lindvb.festats).
-    Returns the channels found.
+    With *nit* the transponders of the NIT that the list lacks are searched
+    too (the list *tps* grows). Returns the channels found.
     """
     found = []
-    for i, tp in enumerate(tps, 1):
+    known_nits = set()
+    tps = list(tps)
+    i = 0
+    while i < len(tps):
+        tp = tps[i]
+        i += 1
         if cancelled():
             break
         tp.diseqc = diseqc
         log(f"Scanning frequency {i}/{len(tps)}: {tp.frequency // 1000} MHz "
             f"{tp.polarity.upper()} {tp.symbol_rate} kBd")
         locked = False
+        # no PID filter while tuning, and nothing left in the DVR device: else
+        # the PAT of the previous transponder is read and its services are
+        # stored with this frequency
+        tuner.set_pids([])
+        _drain(tuner.dvr)
         for attempt in range(2):
             try:
                 tuner.tune(uc, tp, lnb)
             except (OSError, ValueError) as e:
                 log(f"  tuning failed: {getattr(e, 'strerror', None) or e}")
                 break
+            # the demodulator may report the lock of the previous transponder
+            # for a moment
+            time.sleep(settle)
             end = time.monotonic() + lock_wait
             while time.monotonic() < end and not cancelled():
                 if (frontend_status() or {}).get("lock"):
@@ -191,7 +324,8 @@ def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
         if not locked:
             log("  no signal")
             continue
-        ts = TransponderScan()
+        ts = TransponderScan(nit=nit, known_nits=known_nits)
+        _drain(tuner.dvr)
         tuner.set_pids(sorted(ts.wanted_pids()))
         end = time.monotonic() + read_wait
         while time.monotonic() < end and not ts.complete and not cancelled():
@@ -207,5 +341,10 @@ def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
         chans = ts.channels(tp, root, diseqc)
         log(f"  {len(chans)} services")
         found += chans
+        if nit:
+            new = nit_additions(tps, tp, ts.nit_tps)
+            if new:
+                tps += new
+                log(f"  NIT: {len(new)} more transponders")
     tuner.set_pids([])
     return found
