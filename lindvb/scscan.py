@@ -11,6 +11,7 @@ import os
 import time
 
 from . import fdwait
+from .scanprogress import report_channels
 from .ca import SectionAssembler, ts_pid
 from .channels import Channel, SAT_SYSTEMS, parse_dvbv5
 from .tsanalysis import parse_pat, parse_pmt_full, parse_sdt, section_header
@@ -278,13 +279,32 @@ def _drain(fd):
         os.set_blocking(fd, blocking)
 
 
+def signal_text(stats):
+    """The log line of the signal of a locked transponder, from the statistics
+    of lindvb.festats.Frontend.read."""
+    parts = []
+    if stats.get("signal_dbm") is not None:
+        parts.append(f"signal {stats['signal_dbm']:.1f} dBm")
+    elif stats.get("signal_rel") is not None:
+        parts.append(f"signal {stats['signal_rel'] * 100:.0f}%")
+    if stats.get("cnr_db") is not None:
+        parts.append(f"C/N {stats['cnr_db']:.1f} dB")
+    elif stats.get("cnr_rel") is not None:
+        parts.append(f"quality {stats['cnr_rel'] * 100:.0f}%")
+    return "  Lock" + (": " + ", ".join(parts) if parts else "")
+
+
 def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
-         cancelled=lambda: False, lock_wait=3.0, read_wait=8.0, nit=False, settle=0.3):
+         cancelled=lambda: False, lock_wait=3.0, read_wait=8.0, nit=False, settle=0.3,
+         on_channels=None, frontend_stats=None):
     """Search *tps* on the open lindvb.directtune.DirectTuner *tuner*.
 
-    *frontend_status()* gives the frontend status dict (lindvb.festats).
+    *frontend_status()* gives the frontend status dict (lindvb.festats),
+    *frontend_stats()* (optional) its statistics, for the signal of each
+    transponder in the log.
     With *nit* the transponders of the NIT that the list lacks are searched
-    too (the list *tps* grows). Returns the channels found.
+    too (the list *tps* grows). *on_channels(chans)* gets the channels of
+    each transponder as soon as they are read. Returns the channels found.
     """
     found = []
     known_nits = set()
@@ -324,6 +344,8 @@ def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
         if not locked:
             log("  no signal")
             continue
+        if frontend_stats is not None:
+            log(signal_text(frontend_stats() or {}))
         ts = TransponderScan(nit=nit, known_nits=known_nits)
         _drain(tuner.dvr)
         tuner.set_pids(sorted(ts.wanted_pids()))
@@ -339,6 +361,7 @@ def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
             if data and ts.feed(data):
                 tuner.set_pids(sorted(ts.wanted_pids()))
         chans = ts.channels(tp, root, diseqc)
+        report_channels(chans, log, on_channels)
         log(f"  {len(chans)} services")
         found += chans
         if nit:

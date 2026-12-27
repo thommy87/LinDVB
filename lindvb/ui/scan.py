@@ -347,7 +347,9 @@ class ScanEngine:
                     log(f"== {job['root']} ==")
                     chans += scscan.scan(tuner, fe.status, uc, lnb, tps, max(job["diseqc"], 0),
                                          job["root"], log, cancelled=lambda: self._cancel,
-                                         nit=bool(job.get("nit")))
+                                         nit=bool(job.get("nit")),
+                                         on_channels=self._thread_channels,
+                                         frontend_stats=fe.read)
             except OSError as e:
                 log(f"Could not open the tuner: {e.strerror}")
             finally:
@@ -402,10 +404,12 @@ class ScanEngine:
                 if hdhr:
                     chans += hdhomerun.scan(prof, [t for t in tps if not t.is_sat], job["root"],
                                             log, cancelled=lambda: self._cancel,
-                                            on_status=status)
+                                            on_status=status,
+                                            on_channels=self._thread_channels)
                 else:
                     chans += satip.scan(prof, tps, job["diseqc"], job["root"], log,
-                                        cancelled=lambda: self._cancel, on_status=status)
+                                        cancelled=lambda: self._cancel, on_status=status,
+                                        on_channels=self._thread_channels)
             GLib.idle_add(lambda: (self._single_cable_done(chans), False)[1])
 
         threading.Thread(target=run, daemon=True, name="netscan").start()
@@ -421,6 +425,10 @@ class ScanEngine:
                 self.progress.set_text(f"{self.done} / {self.total}")
             return False
         GLib.idle_add(show)
+
+    def _thread_channels(self, chans):
+        """The channels of one transponder, from a search thread."""
+        GLib.idle_add(lambda: (self._scan_channels(chans), False)[1])
 
     def _meter_start_frontend(self, adapter, frontend):
         """Read the signal of a local tuner; read-only, so the search keeps the frontend."""
@@ -607,6 +615,11 @@ class ScanEngine:
         pass
 
     def _scan_section_done(self, found):
+        pass
+
+    def _scan_channels(self, chans):
+        """The channels of one transponder of LinDVB's own searches, as soon as
+        they are read."""
         pass
 
     def _note_quality(self, line):
@@ -1262,6 +1275,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self._known = {c.key for c in self.app.db.channels}
         self._started = time.monotonic()
         self.found = []
+        self._live = []
         self.view.set_visible_child_name("run")
         self._refresh_run()
 
@@ -1280,11 +1294,19 @@ class ScanWindow(ScanEngine, Gtk.Window):
             self.prog.apply_channels(found)
             self._refresh_run(found_extra=found)
 
+    def _scan_channels(self, chans):
+        if self.prog is not None:
+            self._live = getattr(self, "_live", []) + list(chans)
+            self._refresh_run()
+
     def _refresh_run(self, found_extra=()):
         prog = self.prog
-        found = list(getattr(self, "found", [])) + list(found_extra)
+        live = getattr(self, "_live", [])
+        found = list(getattr(self, "found", [])) + list(found_extra) + live
         tv, radio = count_kinds(found)
-        live_tv, live_radio = prog.live_counts()
+        # LinDVB's own searches hand over their channels as they go (_live);
+        # for dvbv5-scan only the service lines of its log tell them
+        live_tv, live_radio = (0, 0) if live else prog.live_counts()
         new = sum(1 for c in found if c.key not in self._known)
         encrypted = sum(1 for c in found if c.encrypted)
         s = prog.current

@@ -44,6 +44,7 @@ import urllib.request
 import zlib
 
 from . import ipstream
+from .scanprogress import report_channels
 
 ADAPTER_BASE = 5000
 TUNERS_PER_DEVICE = 8            # adapter numbers each device may use
@@ -546,10 +547,11 @@ def _open_free(profile, tp, opener):
 
 
 def scan(profile, tps, root="", log=print, cancelled=lambda: False, read_wait=8.0,
-         opener=None, on_status=None, getter=None):
+         opener=None, on_status=None, getter=None, on_channels=None):
     """Search the cable or terrestrial transponders *tps* (lindvb.satip.ScanTp
     like objects) on an HDHomeRun tuner. The device sends the whole frequency,
-    so no PID filter is needed. Returns the channels found."""
+    so no PID filter is needed. *on_channels(chans)* gets the channels of each
+    transponder as soon as they are read. Returns the channels found."""
     opener = opener or open_stream
     profile = dict(profile)
     found = []
@@ -595,6 +597,7 @@ def scan(profile, tps, root="", log=print, cancelled=lambda: False, read_wait=8.
         chans = ts.channels(tp, root, -1)
         for c in chans:
             c.bandwidth_hz = getattr(tp, "bandwidth_hz", 0) or c.bandwidth_hz
+        report_channels(chans, log, on_channels)
         log(f"  {len(chans)} services")
         found += chans
     return found

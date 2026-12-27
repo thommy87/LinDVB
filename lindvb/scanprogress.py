@@ -37,6 +37,24 @@ def parse_service(line):
     return name.strip(), "radio" in kind.lower()
 
 
+def service_line(c):
+    """The line LinDVB's own searches log for channel *c*, in the form of
+    dvbv5-scan (parse_service reads it)."""
+    kind = "digital radio sound" if c.radio else "digital television"
+    return f"Service {c.name}, provider {c.category or '-'}: {kind}"
+
+
+def report_channels(chans, log, on_channels=None):
+    """What LinDVB's own searches (scscan, satip, hdhomerun) tell about the
+    channels of one transponder while they search: a service line each in the
+    log, and the channels to *on_channels(chans)* (the counts of the channel
+    search window)."""
+    for c in chans:
+        log(service_line(c))
+    if on_channels is not None and chans:
+        on_channels(list(chans))
+
+
 def dvbv5_mhz(value):
     """MHz of a frequency dvbv5-scan prints: Hz for cable and terrestrial (from
     about 45 MHz, VHF band I), kHz for satellite (up to about 22 GHz, Ka band;

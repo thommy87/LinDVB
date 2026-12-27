@@ -83,3 +83,29 @@ def test_service_line_with_commas_in_the_name():
     assert parse_service("Service WDR 2, provider ARD: advanced codec digital radio sound") == \
         ("WDR 2", True)
     assert parse_service("Lock   (0x1f) Signal= -48.00dBm") is None
+
+
+def test_own_searches_report_their_channels_as_they_go():
+    from lindvb.channels import Channel
+    from lindvb.scanprogress import report_channels
+    from lindvb.scscan import signal_text
+    chans = [Channel("ZDF HD", category="ZDFvision", encrypted=False),
+             Channel("Bayern 3", category="ARD", radio=True),
+             Channel("Sky, Cinema", encrypted=True)]
+    lines, handed = [], []
+    report_channels(chans, lines.append, handed.append)
+    assert handed == [chans]
+    prog = ScanProgress([("Hotbird", 2, {})])
+    for line in ["== Hotbird ==", "Scanning frequency 1/2: 10719 MHz V 27500 kBd",
+                 signal_text({"signal_dbm": -41.5, "cnr_db": 12.25}), *lines,
+                 "  3 services", "Scanning frequency 2/2: 10758 MHz V 27500 kBd"]:
+        prog.feed(line)
+    cell = prog.current.cells[0]
+    assert cell.services == [("ZDF HD", False), ("Bayern 3", True), ("Sky, Cinema", False)]
+    assert prog.live_counts() == (2, 1)
+    assert signal_text({"signal_dbm": -41.5, "cnr_db": 12.25}) == \
+        "  Lock: signal -41.5 dBm, C/N 12.2 dB"
+    assert signal_text({"signal_rel": 0.5, "cnr_rel": 0.25}) == "  Lock: signal 50%, quality 25%"
+    assert signal_text({}) == "  Lock"
+    report_channels([], lines.append, handed.append)
+    assert handed == [chans]

@@ -304,13 +304,15 @@ def test_session_errors():
 @pytest.mark.parametrize("transport", ["udp", "tcp"])
 def test_scan_finds_the_services(server, transport):
     prof = {"host": "127.0.0.1", "port": server.port, "transport": transport}
-    lines = []
+    lines, handed = [], []
     chans = satip.scan(prof, [_Tp("dvb-s2", 11494000, "h", 22000)], diseqc=1, root="Astra",
-                       log=lines.append)
+                       log=lines.append, on_channels=handed.append)
     assert [(c.name, c.sid, c.tsid, c.onid, c.video_pid, c.diseqc) for c in chans] == \
         [("Das Erste", 28, 1101, 1, 0x101, 1)]
     assert "src=2" in server.requests[0][1]
-    assert lines[-1] == "  1 services"
+    assert lines[-2:] == ["Service Das Erste, provider " + (chans[0].category or "-")
+                          + ": digital television", "  1 services"]
+    assert handed == [chans]
 
 
 def test_scan_without_signal():
