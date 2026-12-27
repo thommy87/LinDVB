@@ -285,3 +285,33 @@ def test_eit_collector_drops_corrupt_sections():
         col.feed_section(sec)
     assert got == ["10002:10301"]
     assert parse_eit_raw(text) is None
+
+
+def test_synopsis_in_short_text_is_no_subtitle():
+    """RAI sends the synopsis as the short event text, also next to an
+    extended description: it must not end up after the title (OSD)."""
+    synopsis = ("Le avventure di una spugna gialla che vive in un ananas in fondo "
+                "al mare insieme ai suoi amici.")
+    with_ext = _ext("Episodio 12. Una giornata al Krusty Krab.")
+    _key, (a, b, c) = parse_eit_raw(_eit(1, 2, [
+        (1, START, 1800, [_short("ita", "SpongeBob", synopsis), with_ext]),
+        (2, START + 1800, 1800, [_short("ita", "SpongeBob", synopsis)]),
+        (3, START + 3600, 1800, [_short("ita", "Tg", "Edizione delle 13")])]))
+    assert a.title == "SpongeBob" and a.subtitle == ""
+    assert a.description.startswith(synopsis) and "Krusty Krab" in a.description
+    assert b.subtitle == "" and b.description == synopsis
+    assert c.subtitle == "Edizione delle 13"
+
+
+def test_title_over_several_lines():
+    """Local channels (TV Ingolstadt) put the programme text in the event
+    name after a line break (0x8A): only the first line is the title."""
+    long_text = ("Nachrichten aus der Region Ingolstadt mit Berichten aus Politik, "
+                 "Wirtschaft und Sport.\x8aWiederholung jede Stunde.")
+    _key, (a, b) = parse_eit_raw(_eit(1, 2, [
+        (1, START, 1800, [_short("deu", "intv Nachrichten\x8a" + long_text, "")]),
+        (2, START + 1800, 1800, [_short("deu", "Sport\x8aDie Woche", "")])]))
+    assert a.title == "intv Nachrichten" and a.subtitle == ""
+    assert a.description.startswith("Nachrichten aus der Region")
+    assert "Wiederholung" in a.description
+    assert b.title == "Sport" and b.subtitle == "Die Woche"

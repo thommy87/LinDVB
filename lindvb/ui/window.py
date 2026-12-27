@@ -749,8 +749,10 @@ class MainWindow(Gtk.ApplicationWindow):
         self.osd.add_css_class("osd")
         top = Gtk.Box(spacing=10)
         self.osd_num = Gtk.Label(css_classes=["lv-osd-num"], valign=Gtk.Align.CENTER)
+        # max_width_chars: a long text is cut at the OSD's width instead of
+        # widening the OSD (an ellipsized label asks for its whole text)
         self.osd_title = Gtk.Label(xalign=0, css_classes=["title"], hexpand=True,
-                                   ellipsize=Pango.EllipsizeMode.END)
+                                   ellipsize=Pango.EllipsizeMode.END, max_width_chars=1)
         # the lock of an encrypted channel, as in the channel list
         self.osd_lock = Gtk.Image(icon_name="channel-secure-symbolic", pixel_size=18,
                                   css_classes=["lv-osd-icon"], valign=Gtk.Align.CENTER,
@@ -758,7 +760,8 @@ class MainWindow(Gtk.ApplicationWindow):
         self.osd_clock = Gtk.Label(css_classes=["lv-osd-time"])
         for w in (self.osd_num, self.osd_title, self.osd_lock, self.osd_clock):
             top.append(w)
-        self.osd_now = Gtk.Label(xalign=0, css_classes=["lv-osd-now"], ellipsize=Pango.EllipsizeMode.END)
+        self.osd_now = Gtk.Label(xalign=0, css_classes=["lv-osd-now"], ellipsize=Pango.EllipsizeMode.END,
+                                 max_width_chars=1)
         # progress of the programme on air and the minutes it has left
         prog_row = Gtk.Box(spacing=8)
         self.osd_prog = Gtk.ProgressBar(hexpand=True, valign=Gtk.Align.CENTER)
@@ -768,8 +771,9 @@ class MainWindow(Gtk.ApplicationWindow):
         self.osd_prog_row = prog_row
         # genre, country, year of the programme on air
         self.osd_meta = Gtk.Label(xalign=0, css_classes=["lv-osd-meta"],
-                                  ellipsize=Pango.EllipsizeMode.END)
-        self.osd_next = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.END, css_classes=["lv-osd-next"])
+                                  ellipsize=Pango.EllipsizeMode.END, max_width_chars=1)
+        self.osd_next = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.END, css_classes=["lv-osd-next"],
+                                  max_width_chars=1)
         # technical row: where the channel comes from and the picture (left),
         # the sound on offer, languages and subtitles (right)
         self.osd_tech = tech = Gtk.Box(spacing=10, css_classes=["lv-osd-tech"])
@@ -3692,7 +3696,9 @@ class MainWindow(Gtk.ApplicationWindow):
         self._update_quality_bar()
         if now:
             sub = now.subtitle if now.subtitle and not programme_details(now)[3] else ""
-            self.osd_now.set_text(now.title + (f" – {sub}" if sub else ""))
+            # a synopsis sent as the subtitle (XMLTV, older guide data) stays out of the title line
+            sub = sub if len(sub) <= 80 and "\n" not in sub else ""
+            self.osd_now.set_text(" ".join((now.title + (f" – {sub}" if sub else "")).split()))
             self.osd_prog.set_fraction(min(1, max(0, (time.time() - now.start) / max(1, now.duration))))
             left = max(0, int(round((now.end - time.time()) / 60)))
             self.osd_left.set_text(_("{n} min left").format(n=left))
@@ -3700,7 +3706,7 @@ class MainWindow(Gtk.ApplicationWindow):
         else:
             self.osd_now.set_text(_("No programme information"))
             self.osd_prog_row.set_visible(False)
-        self.osd_next.set_text(_("Next: {v0}  {title}").format(v0=hm(nxt.start), title=nxt.title) if nxt else "")
+        self.osd_next.set_text(_("Next: {v0}  {title}").format(v0=hm(nxt.start), title=" ".join(nxt.title.split())) if nxt else "")
         self.osd_next.set_visible(bool(nxt))
         if refresh and self._osd_timeout:
             return
