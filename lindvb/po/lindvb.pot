@@ -8230,3 +8230,12 @@ msgstr ""
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr ""
+
+msgid "New in the last search"
+msgstr ""
+
+msgid "Updated in the last search"
+msgstr ""
+
+msgid "Show in the channel editor"
+msgstr ""

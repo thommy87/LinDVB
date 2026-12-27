@@ -6541,3 +6541,12 @@ msgstr "Ikkupjat"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transponders…"
+
+msgid "New in the last search"
+msgstr "Ġodda fl-aħħar tfittxija"
+
+msgid "Updated in the last search"
+msgstr "Aġġornati fl-aħħar tfittxija"
+
+msgid "Show in the channel editor"
+msgstr "Uri fl-editur tal-kanali"

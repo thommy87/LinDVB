@@ -6541,3 +6541,12 @@ msgstr "Másolva"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transzponderek…"
+
+msgid "New in the last search"
+msgstr "Új a legutóbbi keresésben"
+
+msgid "Updated in the last search"
+msgstr "Frissítve a legutóbbi keresésben"
+
+msgid "Show in the channel editor"
+msgstr "Megjelenítés a csatornaszerkesztőben"

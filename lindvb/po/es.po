@@ -6727,3 +6727,12 @@ msgstr "Copiado"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transpondedores…"
+
+msgid "New in the last search"
+msgstr "Nuevos en la última búsqueda"
+
+msgid "Updated in the last search"
+msgstr "Actualizados en la última búsqueda"
+
+msgid "Show in the channel editor"
+msgstr "Mostrar en el editor de canales"

@@ -1814,9 +1814,11 @@ class EditorWindow(Gtk.Window):
     # the filters of the main window without the favourites lists, plus TV / radio
     FILTERS = (("all", _("All channels")), ("tv", _("TV")), ("radio", _("Radio")),
                ("fta", _("Free to air")), ("enc", _("Encrypted")), ("hd", "HD channels"),
-               ("iptv", _("Internet streams")))
+               ("iptv", _("Internet streams")),
+               ("scan_new", _("New in the last search")),
+               ("scan_updated", _("Updated in the last search")))
 
-    def __init__(self, app, parent, channel=None, fav_list=None):
+    def __init__(self, app, parent, channel=None, fav_list=None, filter_key=None):
         super().__init__(title=_("Channel Editor"), transient_for=parent,
                          default_width=1320, default_height=680)
         self.app = app
@@ -2025,6 +2027,9 @@ class EditorWindow(Gtk.Window):
 
         self._fill_groups()
         self._fill_fav_lists()
+        keys = [k for k, _l in self.FILTERS]
+        if filter_key in keys:
+            self.type_dd.set_selected(keys.index(filter_key))
         self.refresh()
         self._load(channel)
         self._select_row(channel)
@@ -2465,6 +2470,9 @@ class EditorWindow(Gtk.Window):
         g = self.group_dd.get_selected()
         group = self._groups[g] if 0 < g < len(self._groups) else None
         srt = self._sorts[self.sort_dd.get_selected()]
+        # the channels the last channel search added or updated (lindvb.ui.scan)
+        last = self.app.settings.get("last_scan") or {}
+        scanned = set(last.get("new" if f == "scan_new" else "updated", ()))
         out = []
         for c, n in numbered:
             s = self._shown(c)
@@ -2475,6 +2483,8 @@ class EditorWindow(Gtk.Window):
             if f == "hd" and not any(t in s.name for t in ("HD", "HEVC", "UHD")):
                 continue
             if f == "iptv" and not s.is_iptv:
+                continue
+            if f in ("scan_new", "scan_updated") and c.key not in scanned:
                 continue
             if group is not None:
                 if group.startswith(chansort.SOURCE_PREFIX):

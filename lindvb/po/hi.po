@@ -6692,3 +6692,12 @@ msgstr "कॉपी हो गया"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "ट्रांसपोंडर…"
+
+msgid "New in the last search"
+msgstr "पिछली खोज में नए"
+
+msgid "Updated in the last search"
+msgstr "पिछली खोज में अपडेट किए गए"
+
+msgid "Show in the channel editor"
+msgstr "चैनल संपादक में दिखाएँ"

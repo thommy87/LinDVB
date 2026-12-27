@@ -6541,3 +6541,12 @@ msgstr "Nokopēts"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Transponderi…"
+
+msgid "New in the last search"
+msgstr "Jauni pēdējā meklēšanā"
+
+msgid "Updated in the last search"
+msgstr "Atjaunināti pēdējā meklēšanā"
+
+msgid "Show in the channel editor"
+msgstr "Rādīt kanālu redaktorā"

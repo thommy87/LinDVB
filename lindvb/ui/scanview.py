@@ -535,7 +535,7 @@ class SummaryView(Gtk.Box):
         buttons = Gtk.Box(spacing=10, halign=Gtk.Align.CENTER, margin_top=8)
         again = Gtk.Button(label=_("New search"))
         again.connect("clicked", lambda *_a: on_again())
-        to_list = Gtk.Button(label=_("To the channel list"), css_classes=["suggested-action"])
+        to_list = Gtk.Button(label=_("Show in the channel editor"), css_classes=["suggested-action"])
         to_list.connect("clicked", lambda *_a: on_list())
         buttons.append(again)
         buttons.append(to_list)

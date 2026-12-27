@@ -6541,3 +6541,12 @@ msgstr "Nukopijuota"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Retransliatoriai…"
+
+msgid "New in the last search"
+msgstr "Nauji paskutinėje paieškoje"
+
+msgid "Updated in the last search"
+msgstr "Atnaujinti paskutinėje paieškoje"
+
+msgid "Show in the channel editor"
+msgstr "Rodyti kanalų redaktoriuje"

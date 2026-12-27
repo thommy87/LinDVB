@@ -6541,3 +6541,12 @@ msgstr "Cóipeáilte"
 #: lindvb/ui/scan.py
 msgid "Transponders…"
 msgstr "Trasfhreagróirí…"
+
+msgid "New in the last search"
+msgstr "Nua sa chuardach deireanach"
+
+msgid "Updated in the last search"
+msgstr "Nuashonraithe sa chuardach deireanach"
+
+msgid "Show in the channel editor"
+msgstr "Taispeáin san eagarthóir cainéal"
