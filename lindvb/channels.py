@@ -65,6 +65,7 @@ class Channel:
     sid: int = 0
     tsid: int = 0
     onid: int = 0
+    nid: int = 0                     # network id (NIT actual of the transponder)
     pmt_pid: int = 0
     pcr_pid: int = 0
     video_pid: int = 0
@@ -72,6 +73,7 @@ class Channel:
     teletext_pid: int = 0
     subtitle_pids: list = field(default_factory=list)
     ait_pid: int = 0                 # HbbTV application signalling (learnt from the PMT)
+    data_pids: list = field(default_factory=list)  # other streams of the PMT (data services)
     encrypted: bool = False
     radio: bool = False
     service_type: int = 0            # DVB service_type (SDT, or Tvheadend's), 0 = unknown
@@ -220,9 +222,16 @@ class Channel:
             keys.append(self.tvh_eit_key)
         return list(dict.fromkeys(keys))
 
+    def has_stream_pids(self):
+        """The channel list knows the picture or sound PIDs of the channel. A
+        search that gave up before the PMT of a service came (big transponders)
+        stores the PMT PID alone: such a channel needs the whole transponder."""
+        return bool(self.video_pid or self.audio_pids)
+
     def pids(self):
         p = [0, 1, 16, 17, 18, 20, self.pmt_pid, self.pcr_pid, self.video_pid,
-             self.teletext_pid, self.ait_pid, *self.audio_pids, *self.subtitle_pids]
+             self.teletext_pid, self.ait_pid, *self.audio_pids, *self.subtitle_pids,
+             *self.data_pids]
         return sorted({x for x in p if 0 <= x < 8191} | {0})
 
     @classmethod

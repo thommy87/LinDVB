@@ -26,7 +26,8 @@ class TransponderScan:
     and with *nit* the satellite transponders of the NIT (actual)."""
 
     def __init__(self, nit=False, known_nits=None):
-        self.asm = {PAT_PID: SectionAssembler(), SDT_PID: SectionAssembler()}
+        self.asm = {PAT_PID: SectionAssembler(), SDT_PID: SectionAssembler(),
+                    NIT_PID: SectionAssembler()}
         self.nit = nit
         # (network_id, version) of the NITs read whole on earlier transponders:
         # the search does not wait for those again
@@ -34,8 +35,6 @@ class TransponderScan:
         self._nit_id = None
         self.nit_tps = []            # parse_nit_transponders of every section
         self._nit_sections = set()
-        if nit:
-            self.asm[NIT_PID] = SectionAssembler()
         self.tsid = 0
         self.onid = 0
         self.pat = None              # {sid: pmt_pid}
@@ -43,11 +42,12 @@ class TransponderScan:
         self._sdt_sections = {}      # section number -> parsed
         self._sdt_last = None
         self.pmts = {}               # sid -> parse_pmt_full
+        self.nid = 0                 # network id from the NIT actual
 
     def wanted_pids(self):
-        pids = {PAT_PID, SDT_PID}
-        if self.nit:
-            pids.add(NIT_PID)
+        # the NIT always, for the network id of the channels; its transponders
+        # are only followed with *nit*
+        pids = {PAT_PID, SDT_PID, NIT_PID}
         if self.pat:
             pids |= {p for s, p in self.pat.items() if s}
         return pids
@@ -86,8 +86,11 @@ class TransponderScan:
             self.sdt = {}
             for part in self._sdt_sections.values():
                 self.sdt.update(part)
-        elif pid == NIT_PID and tid == 0x40 and self.nit:
+        elif pid == NIT_PID and tid == 0x40:
             _tid, ext, ver, num, last = section_header(sec)
+            self.nid = ext
+            if not self.nit:
+                return False
             if self._nit_id != (ext, ver):
                 self._nit_id = (ext, ver)
                 self._nit_sections = set()
@@ -125,7 +128,7 @@ class TransponderScan:
                         category=info.get("provider", ""), frequency=tp.frequency,
                         polarity=tp.polarity, symbol_rate=tp.symbol_rate,
                         modulation=tp.modulation, fec=tp.fec, stream_id=tp.stream_id,
-                        diseqc=diseqc, sid=sid, tsid=self.tsid, onid=self.onid,
+                        diseqc=diseqc, sid=sid, tsid=self.tsid, onid=self.onid, nid=self.nid,
                         pmt_pid=pmt_pid, encrypted=bool(info.get("scrambled")),
                         service_type=info.get("type", 0))
             if pmt:
@@ -141,6 +144,10 @@ class TransponderScan:
                         c.teletext_pid = pid
                     elif kind == "subtitle":
                         c.subtitle_pids.append(pid)
+                    elif d.get("ait"):
+                        c.ait_pid = c.ait_pid or pid
+                    else:
+                        c.data_pids.append(pid)
                     if d.get("ca"):
                         c.encrypted = True
             c.radio = info.get("type") in RADIO_TYPES or (pmt is not None and not c.video_pid
@@ -306,6 +313,22 @@ def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
     too (the list *tps* grows). *on_channels(chans)* gets the channels of
     each transponder as soon as they are read. Returns the channels found.
     """
+    # read the DVR device without blocking: a blocking read only returns once
+    # the whole chunk is there, and with the few PIDs of a search (PAT, SDT,
+    # NIT, the PMTs: a dozen packets a second) that took longer than
+    # *read_wait*, so the PMTs never came
+    blocking = os.get_blocking(tuner.dvr)
+    os.set_blocking(tuner.dvr, False)
+    try:
+        return _scan(tuner, frontend_status, uc, lnb, tps, diseqc, root, log, cancelled,
+                     lock_wait, read_wait, nit, settle, on_channels, frontend_stats)
+    finally:
+        if tuner.dvr is not None:
+            os.set_blocking(tuner.dvr, blocking)
+
+
+def _scan(tuner, frontend_status, uc, lnb, tps, diseqc, root, log, cancelled, lock_wait,
+          read_wait, nit, settle, on_channels, frontend_stats):
     found = []
     known_nits = set()
     tps = list(tps)

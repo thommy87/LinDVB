@@ -147,9 +147,24 @@ def test_provider_matching_and_pids():
 def test_dvbsrc_pids_include_provider_epg():
     from lindvb.config import DEFAULTS
     from lindvb.tuner import dvbsrc_properties
-    ch = Channel(name="x", delsys="dvb-s2", frequency=10847000, polarity="v", pmt_pid=100, sid=1)
+    ch = Channel(name="x", delsys="dvb-s2", frequency=10847000, polarity="v", pmt_pid=100, sid=1,
+                 video_pid=101)
     pids = dvbsrc_properties(ch, dict(DEFAULTS), 0, 0)["pids"].split(":")
-    assert {"561", "564", "566", "100"} <= set(pids)
+    assert {"561", "564", "566", "100", "101"} <= set(pids)
+
+
+def test_a_channel_without_stream_pids_takes_the_whole_transponder():
+    from lindvb.config import DEFAULTS
+    from lindvb.tuner import dvbsrc_properties
+    # a search that gave up before the PMT came stored the PMT PID alone:
+    # filtering on it would leave out the picture and the sound
+    ch = Channel(name="x", delsys="dvb-s2", frequency=11493750, polarity="h", pmt_pid=5100,
+                 sid=10301)
+    assert not ch.has_stream_pids()
+    assert dvbsrc_properties(ch, dict(DEFAULTS), 0, 0)["pids"] == "8192"
+    ch.audio_pids = [5102]
+    assert ch.has_stream_pids()
+    assert dvbsrc_properties(ch, dict(DEFAULTS), 0, 0)["pids"] != "8192"
 
 
 def test_manual_timezone():

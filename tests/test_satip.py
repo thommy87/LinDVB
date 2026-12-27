@@ -17,7 +17,7 @@ from test_unicable import _packet, _section, _service
 
 def sat(freq=11494000, pol="h", diseqc=-1, delsys="dvb-s2", **kw):
     return Channel("X", delsys=delsys, frequency=freq, polarity=pol, symbol_rate=22000,
-                   diseqc=diseqc, sid=28, pmt_pid=0x100, **kw)
+                   diseqc=diseqc, sid=28, pmt_pid=0x100, video_pid=0x101, **kw)
 
 
 # -- tuning URLs ---------------------------------------------------------------------

@@ -147,6 +147,11 @@ def active_profile(settings, **probe):
     return auto_profile(settings, **probe)[0] if p == "auto" else p
 
 
+def _has_stream_pids(channel):
+    """The channel list knows its picture or sound PIDs (see Channel.has_stream_pids)."""
+    return bool(getattr(channel, "video_pid", 0) or getattr(channel, "audio_pids", None))
+
+
 def reception(channel, settings, tuner=None):
     """How *channel* is received, for the sizes of "auto" (one of
     RECEPTIONS): its delivery family, or "full" when a local DVB adapter
@@ -163,7 +168,7 @@ def reception(channel, settings, tuner=None):
     software_ca = getattr(channel, "encrypted", False) and \
         settings.get("ca_provider", "none") not in ("none", "ci", "")
     if settings.get("full_transponder") or not getattr(channel, "pmt_pid", 0) or \
-            software_ca or info.full_ts:
+            not _has_stream_pids(channel) or software_ca or info.full_ts:
         return "full"
     return info.family if info.family in RECEPTIONS else "sat"
 

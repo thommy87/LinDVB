@@ -651,7 +651,8 @@ class TimerManager(GObject.Object):
             opts = Timer("", "", "", 0, 0, **{**self.defaults(), "name_scheme": opts.name_scheme,
                                               "folder": opts.folder})
         audio = {"audio_mode": opts.audio_mode, "language": s.get("rec_audio_language", "")}
-        full = bool(s.get("full_transponder")) or not channel.pmt_pid
+        full = bool(s.get("full_transponder")) or not channel.pmt_pid \
+            or (not channel.via_url and not channel.has_stream_pids())
         extras = usable_extras(opts.extras, channel.via_url)
         fmt = effective_format(opts.radio_format if channel.radio else opts.tv_format,
                                extras, channel.radio, channel.via_url)

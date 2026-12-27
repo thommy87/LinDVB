@@ -179,7 +179,8 @@ def _capture(tmp_path, monkeypatch, **kw):
     monkeypatch.setattr(timeshift, "_meminfo", lambda: (16000, 15000))
     monkeypatch.setenv("LINDVB_TEST_TS", str(tmp_path / "none.ts"))
     s = dict(DEFAULTS, **settings(tmp_path, **kw))
-    ch = Channel("X", delsys="dvb-t2", frequency=538000, sid=28, pmt_pid=0x100)
+    ch = Channel("X", delsys="dvb-t2", frequency=538000, sid=28, pmt_pid=0x100,
+                 video_pid=0x101)
     return tuner.Capture(ch, 0, 0, s), s
 
 
@@ -407,17 +408,19 @@ def test_the_capture_sets_max_files_from_the_time_limit(monkeypatch):
 def test_reception_of_a_channel():
     from types import SimpleNamespace as Ch
     s = {"full_transponder": False, "ca_provider": "none"}
-    sat = Ch(delsys="dvb-s2", pmt_pid=0x100, encrypted=False)
+    sat = Ch(delsys="dvb-s2", pmt_pid=0x100, video_pid=0x101, encrypted=False)
     assert timeshift.reception(sat, s) == "sat"
-    assert timeshift.reception(Ch(delsys="dvb-c", pmt_pid=0x100), s) == "cab"
-    assert timeshift.reception(Ch(delsys="dvb-t2", pmt_pid=0x100), s) == "ter"
+    assert timeshift.reception(Ch(delsys="dvb-c", pmt_pid=0x100, video_pid=0x101), s) == "cab"
+    assert timeshift.reception(Ch(delsys="dvb-t2", pmt_pid=0x100, audio_pids=[0x102]), s) == "ter"
     assert timeshift.reception(Ch(delsys="iptv", pmt_pid=0), s) == "ip"
     # a local adapter takes the whole transponder: the setting, ATSC, no PMT PID,
     # a softcam that needs the ECM PIDs
     assert timeshift.reception(sat, dict(s, full_transponder=True)) == "full"
     assert timeshift.reception(Ch(delsys="atsc", pmt_pid=0x30), s) == "full"
     assert timeshift.reception(Ch(delsys="dvb-s2", pmt_pid=0), s) == "full"
-    pay = Ch(delsys="dvb-s2", pmt_pid=0x100, encrypted=True)
+    # a PMT PID without picture or sound PIDs (a search that did not wait for the PMT)
+    assert timeshift.reception(Ch(delsys="dvb-s2", pmt_pid=0x100), s) == "full"
+    pay = Ch(delsys="dvb-s2", pmt_pid=0x100, video_pid=0x101, encrypted=True)
     assert timeshift.reception(pay, dict(s, ca_provider="oscam")) == "full"
     assert timeshift.reception(pay, dict(s, ca_provider="ci")) == "sat"
     # network tuners and Tvheadend send one service; a stream profile is internet
@@ -467,7 +470,8 @@ def test_capture_sizes_its_buffer_by_reception(tmp_path, monkeypatch):
         cap.destroy()
     monkeypatch.setattr(timeshift, "_free_mb", lambda _base: 500_000)
     monkeypatch.setattr(timeshift, "_on_mmc", lambda _p: False)
-    ch = Channel("Das Erste HD", delsys="dvb-s2", frequency=11494, sid=10301, pmt_pid=0x1450)
+    ch = Channel("Das Erste HD", delsys="dvb-s2", frequency=11494, sid=10301, pmt_pid=0x1450,
+                 video_pid=0x1451)
     cap = tuner.Capture(ch, 0, 0, s)
     try:
         assert cap.reception == "sat" and cap.plan.size_mb == 6144

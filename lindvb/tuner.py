@@ -93,7 +93,8 @@ def dvbsrc_properties(ch, settings, adapter, frontend, lnb=None):
         p["stream-id"] = ch.stream_id
     software_ca = ch.encrypted and settings.get("ca_provider", "none") not in ("none", "ci", "")
     # ATSC: the PSIP guide PIDs are only known from the MGT, so take the whole stream
-    if settings["full_transponder"] or not ch.pmt_pid or software_ca or delivery.info(ch.delsys).full_ts:
+    if settings["full_transponder"] or not ch.pmt_pid or not ch.has_stream_pids() \
+            or software_ca or delivery.info(ch.delsys).full_ts:
         # whole transponder: also when a softcam descrambles, so that the ECM
         # PIDs (not in the channel list) reach it
         p["pids"] = "8192"

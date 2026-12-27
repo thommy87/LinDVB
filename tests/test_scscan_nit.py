@@ -60,3 +60,27 @@ def test_transponder_scan_waits_for_a_whole_nit_once():
     later.pat, later._sdt_last, later._sdt_sections = {}, 0, {0: {}}
     assert later.complete
     assert not scscan.TransponderScan().nit
+
+
+def test_the_channels_keep_every_id_of_the_transponder_and_the_pmt():
+    from test_unicable import _packet, _section, _service
+    pat = _section(0x00, 1019, bytes([0, 28, 0xE1, 0x00]))
+    sdt = _section(0x42, 1019, _service(28, b"Das Erste HD", b"ARD"), extra=bytes([0, 1, 0xFF]))
+    # video, audio, teletext (0x56), the HbbTV AIT (0x6F) and a DSM-CC carousel
+    pmt = _section(0x02, 28, bytes([0xE1, 0x01, 0xF0, 0x00,
+                                    0x1B, 0xE1, 0x01, 0xF0, 0x00,
+                                    0x03, 0xE1, 0x02, 0xF0, 0x00,
+                                    0x06, 0xE1, 0x04, 0xF0, 0x07,
+                                    0x56, 0x05, 0x64, 0x65, 0x75, 0x09, 0x00,
+                                    0x05, 0xE1, 0x05, 0xF0, 0x03, 0x6F, 0x01, 0x00,
+                                    0x0B, 0xE1, 0x06, 0xF0, 0x00]))
+    ts = scscan.TransponderScan()
+    assert scscan.NIT_PID in ts.wanted_pids()          # for the network id
+    ts.feed(_packet(0, pat))
+    ts.feed(_packet(0x11, sdt) + _packet(0x100, pmt) + _packet(scscan.NIT_PID, _nit([], 1)))
+    assert ts.complete
+    (c,) = ts.channels(scscan._Tp("dvb-s2", 11494000, "h", 22000), "Astra", diseqc=0)
+    assert (c.sid, c.tsid, c.onid, c.nid, c.pmt_pid, c.pcr_pid) == (28, 1019, 1, 1, 0x100, 0x101)
+    assert (c.video_pid, c.audio_pids, c.teletext_pid, c.ait_pid, c.data_pids) == \
+        (0x101, [0x102], 0x104, 0x105, [0x106])
+    assert {0x105, 0x106} <= set(c.pids())
