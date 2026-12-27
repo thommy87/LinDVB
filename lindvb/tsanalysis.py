@@ -122,7 +122,13 @@ def dvb_text(b):
             enc = f"iso8859-{first + 4}"
         elif first == 0x11:
             enc = "utf-16-be"
-    text = bytes(b).decode(enc, "replace")
+    try:
+        text = bytes(b).decode(enc, "replace")
+    except LookupError:
+        # a table the standard reserves (0x08: ISO 8859-12 does not exist), or
+        # a codec Python cannot load just then (the snap's runtime was
+        # refreshed under the running program): one name must not end a search
+        text = bytes(b).decode("latin-1")
     return "".join(ch for ch in text if ch >= " " or ch == "\n").replace("\x86", "").replace("\x87", "")
 
 
