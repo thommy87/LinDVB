@@ -92,6 +92,21 @@ def test_channel_change_ends_service_bound_apps_only():
     assert b.calls[-1] == ("kill",)                      # service bound
 
 
+def test_app_that_waits_for_the_new_ait_ends_when_none_comes():
+    life, b = _life()
+    life.on_ait(_ait(_app(1, bound=False)))
+    life.channel_changed()
+    assert life.active                                   # waits for the new AIT
+    life.ait_missing()                                   # the channel has none
+    assert not life.active and b.calls[-1] == ("kill",)
+    # with an AIT that lists it, it keeps running
+    life.on_ait(_ait(_app(1, bound=False)))
+    life.channel_changed()
+    life.on_ait(_ait(_app(1, bound=False)))
+    life.ait_missing()
+    assert life.active
+
+
 def test_broadcast_independent_app_survives_ait_changes():
     life, b = _life()
     life.on_ait(_ait(_app(1)))
