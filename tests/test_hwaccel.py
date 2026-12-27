@@ -127,5 +127,12 @@ def test_apply_on_the_real_registry():
         deint = hwaccel.make_deinterlacer(None)
         if Gst.ElementFactory.find("deinterlace"):
             assert deint.get_factory().get_name() == "deinterlace"
+        # NVDEC: its CUDA frames go to system memory before the deinterlacer
+        assert hwaccel.make_download("vaapi") is None and hwaccel.make_download(None) is None
+        if Gst.ElementFactory.find("cudadownload"):
+            down = hwaccel.make_download("nvdec")
+            names = [down.get_child_by_index(i).get_factory().get_name()
+                     for i in range(down.get_children_count())]
+            assert sorted(names) == ["capsfilter", "cudadownload"]
     finally:
         hwaccel.apply("auto")

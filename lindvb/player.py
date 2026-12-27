@@ -856,6 +856,11 @@ class Player(GObject.Object):
                 head.append(deint)
             elif deint is not None:
                 middle.append(deint)
+                # the frames of NVDEC stay in CUDA memory, which the software
+                # deinterlacer cannot read: bring them over first
+                down = hwaccel.make_download(gpu)
+                if down is not None:
+                    head.append(down)
         self.vbal = Gst.ElementFactory.make("videobalance")
         middle += [self.vbal, Gst.ElementFactory.make("videoconvert")]
         for effect in self._plugin_effects("video"):
