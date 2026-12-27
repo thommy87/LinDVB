@@ -178,6 +178,20 @@ def make_deinterlacer(backend):
     return None
 
 
+def make_download(backend):
+    """The element that brings the decoder's frames into system memory in
+    front of GStreamer's software deinterlacer, or None when none is needed.
+    NVDEC hands out CUDA memory, which "deinterlace" cannot read: it then
+    passes interlaced frames on untouched ("Passthrough because mode=auto and
+    unsupported interlaced caps"), and text and logos flicker. cudadownload
+    alone keeps the CUDA memory when the next element accepts it, as
+    "deinterlace" claims to: the caps filter after it asks for system memory."""
+    from gi.repository import Gst
+    if backend == "nvdec" and Gst.ElementFactory.find("cudadownload"):
+        return Gst.parse_bin_from_description("cudadownload ! capsfilter caps=video/x-raw", True)
+    return None
+
+
 def _set_best_method(element):
     """vadeinterlace lists only the methods the driver supports."""
     pspec = element.find_property("method")
