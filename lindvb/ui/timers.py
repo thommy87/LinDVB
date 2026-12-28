@@ -112,7 +112,7 @@ class FormatChooser:
 
 class TimersWindow(Gtk.Window):
     def __init__(self, app, parent):
-        super().__init__(title=_("Recording Timers"), transient_for=parent,
+        super().__init__(title=_("Timer Recordings"), transient_for=parent,
                          default_width=1240, default_height=820)
         self.app = app
         self.channel = None

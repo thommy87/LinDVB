@@ -115,6 +115,18 @@ class EPGWindow(Gtk.Window):
             self.app.timers.disconnect(self._timers_hid)
             self._timers_hid = None
 
+    def show_channel(self, channel):
+        """The guide of *channel* on "Per Channel": the guide asked for again
+        from a channel's menu while it is open."""
+        idx = next((i for i, c in enumerate(self.chans) if c.key == channel.key), None)
+        if idx is None:
+            return
+        self.focus_key = channel.key
+        self.nb.set_current_page(1)
+        self._synced_key = channel.key
+        if idx != self.ch_dd.get_selected():
+            self.ch_dd.set_selected(idx)
+
     def _on_close(self, *_):
         self.app.epg.listeners.remove(self.refresh)
         self.magazine.close()

@@ -541,6 +541,10 @@ class PrefsWindow(Gtk.Window):
 
         self._preview_accent()
         self.connect("close-request", self._on_close)
+        self.show_page(page_name)
+
+    def show_page(self, page_name):
+        """Show the page *page_name* ("tuner", "internet", ...), if there is one."""
         if page_name and self.stack.get_child_by_name(page_name) is not None:
             self.stack.set_visible_child_name(page_name)
 
@@ -2034,6 +2038,18 @@ class EditorWindow(Gtk.Window):
         self._load(channel)
         self._select_row(channel)
         self._fill_favs()
+
+    def show_request(self, channel=None, fav_list=None, filter_key=None):
+        """What the editor is asked to show while it is open (lindvb.app
+        show_editor): the filter, the favourites list and the channel; the
+        edits made so far stay."""
+        keys = [k for k, _l in self.FILTERS]
+        if filter_key in keys:
+            self.type_dd.set_selected(keys.index(filter_key))
+        if fav_list is not None and 0 <= fav_list < len(self.fav_keys):
+            self.fav_dd.set_selected(fav_list)
+        if channel is not None:
+            self._show(channel)
 
     # -- building blocks
     def _strip(self, items):

@@ -1166,44 +1166,63 @@ class LinDVBApp(Gtk.Application):
         pop.present()
 
     # -- windows ---------------------------------------------------------------
+    @staticmethod
+    def present_one(cls, make, reuse=None):
+        """Each of these windows is open once: bring the open window of *cls*
+        to the front, else open one with *make()*. *reuse(window)* hands what
+        was asked for (a channel, a page) to the window already open."""
+        for w in Gtk.Window.list_toplevels():
+            if type(w) is cls:
+                if reuse is not None:
+                    reuse(w)
+                w.present()
+                return w
+        w = make()
+        w.present()
+        return w
+
     def show_epg(self, channel=None):
         from .ui.epg import EPGWindow
-        EPGWindow(self, self.window, channel).present()
+        return self.present_one(EPGWindow, lambda: EPGWindow(self, self.window, channel),
+                                lambda w: channel is not None and w.show_channel(channel))
 
     def show_timers(self, timer=None):
         from .ui.timers import TimersWindow
-        win = TimersWindow(self, self.window)
+        win = self.present_one(TimersWindow, lambda: TimersWindow(self, self.window))
         if timer is not None:
             win.select(timer)
-        win.present()
+        return win
 
     def show_scan(self):
         from .ui.scan import ScanWindow
-        ScanWindow(self, self.window).present()
+        return self.present_one(ScanWindow, lambda: ScanWindow(self, self.window))
 
     def show_tune(self):
         from .ui.tune import TuneWindow
-        TuneWindow(self, self.window).present()
+        return self.present_one(TuneWindow, lambda: TuneWindow(self, self.window))
 
     def show_xmltv_match(self):
         from .ui.xmltvmatch import XMLTVMatchWindow
-        XMLTVMatchWindow(self, self.window).present()
+        return self.present_one(XMLTVMatchWindow, lambda: XMLTVMatchWindow(self, self.window))
 
     def show_prefs(self, page=None):
         """Open the preferences, on *page* ("tuner", "internet", "epg", ...) if given."""
         from .ui.dialogs import PrefsWindow
-        PrefsWindow(self, self.window, page).present()
+        return self.present_one(PrefsWindow, lambda: PrefsWindow(self, self.window, page),
+                                lambda w: page and w.show_page(page))
 
     def show_editor(self, channel=None, fav_list=None, filter_key=None):
         """The channel editor; *fav_list* picks the favourites list it shows,
         *filter_key* the filter of its list (EditorWindow.FILTERS)."""
         from .ui.dialogs import EditorWindow
-        EditorWindow(self, self.window, channel, fav_list, filter_key).present()
+        return self.present_one(
+            EditorWindow, lambda: EditorWindow(self, self.window, channel, fav_list, filter_key),
+            lambda w: w.show_request(channel, fav_list, filter_key))
 
     def show_favourites(self):
         """The window to create, rename, delete and reorder favourites lists."""
         from .ui.favourites import FavouritesWindow
-        FavouritesWindow(self, self.window).present()
+        return self.present_one(FavouritesWindow, lambda: FavouritesWindow(self, self.window))
 
     def favourites_changed(self, remap=None, keep_list=False):
         """Save the favourites lists and show the change in the channel list.
@@ -1254,7 +1273,7 @@ class LinDVBApp(Gtk.Application):
 
     def show_stats(self):
         from .ui.dialogs import StatsWindow
-        StatsWindow(self, self.window).present()
+        return self.present_one(StatsWindow, lambda: StatsWindow(self, self.window))
 
     # -- CI module menu ---------------------------------------------------------
     def _watch_cam(self):
@@ -1294,7 +1313,7 @@ class LinDVBApp(Gtk.Application):
 
     def show_plugins(self):
         from .ui.dialogs import PluginsWindow
-        PluginsWindow(self, self.window).present()
+        return self.present_one(PluginsWindow, lambda: PluginsWindow(self, self.window))
 
     def show_teletext(self, capture, channel):
         from .ui.teletext import TeletextWindow
