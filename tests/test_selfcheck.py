@@ -167,3 +167,11 @@ def test_text_subtitles_are_required_where_lindvb_brings_them(monkeypatch, bundl
     selfcheck.check_elements(r)
     line = next(ln for ln in r.out.getvalue().splitlines() if "textoverlay" in ln)
     assert line.startswith("FAIL" if fails else "WARN")
+
+
+def test_a_slow_line_is_told_apart_from_a_broken_package():
+    # 99 frames (4 s) in 20 s: the connection, not the decoder (weak Wi-Fi)
+    note = selfcheck.slow_line(2_337_216, 99, 20, 24)
+    assert note and "slower than the stream" in note and "934 kbit/s" in note
+    assert selfcheck.slow_line(6_385_232, 824, 20, 24) is None      # enough picture
+    assert selfcheck.slow_line(50_000, 5, 20, 24) is None           # hardly any: broken
