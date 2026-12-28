@@ -22,3 +22,24 @@ def test_watchdog_writes_stacks_when_the_main_loop_stalls(tmp_path):
         dog.stop()
         import faulthandler
         faulthandler.disable()
+
+
+def test_watchdog_says_when_the_shutdown_is_slow(tmp_path, capsys):
+    """After closing() the main loop runs no more: a long shutdown is
+    reported as such, not as LinDVB not responding (issue 205)."""
+    from lindvb import watchdog
+    log = tmp_path / "hang.log"
+    dog = Watchdog(log, stall=0.5)
+    assert dog.start()
+    old, watchdog.current = watchdog.current, dog
+    try:
+        watchdog.closing()
+        time.sleep(2.5)
+        text = log.read_text()
+        assert "shutdown taking" in text and "not responding" not in text
+        assert "taking long to shut down" in capsys.readouterr().err
+    finally:
+        watchdog.current = old
+        dog.stop()
+        import faulthandler
+        faulthandler.disable()

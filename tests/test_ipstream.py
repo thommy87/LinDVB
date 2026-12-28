@@ -1013,3 +1013,46 @@ def test_hls_radio_bitrate_is_held(tmp_path, quality, variant):
         srv.close()
     fetched = {p.split("/")[1] for p in srv.requests if "/seg" in p}
     assert data and not errors and fetched == {variant}, srv.requests
+
+
+def test_gst_reader_starts_again_when_time_jumps_back(monkeypatch):
+    """hlsdemux2 losing sync with a live playlist goes back to the live head:
+    the time stamps into the muxer jump back, mpegtsmux holds them at the
+    last DTS and the sound stayed silent after the dropout (issue 205). The
+    reader builds its pipeline anew instead; small steps back are left alone."""
+    GLib, Gst = _gst()
+    r = ipstream.GstReader("http://127.0.0.1:1/live.m3u8", lambda d: None)
+    called = []
+    monkeypatch.setattr(r.GLib, "idle_add", lambda fn, *a: called.append((fn, a)))
+    pad = Gst.Pad.new("src", Gst.PadDirection.SRC)
+    pad.set_active(True)
+    pad.push_event(Gst.Event.new_stream_start("s"))
+    pad.push_event(Gst.Event.new_caps(Gst.Caps.from_string("audio/mpeg")))
+    seg = Gst.Segment.new()
+    seg.init(Gst.Format.TIME)
+    pad.push_event(Gst.Event.new_segment(seg))
+    seen = {"last": None, "gen": r._gen}
+
+    class Info:
+        def __init__(self, t):
+            self.buf = Gst.Buffer.new()
+            self.buf.pts = int(t * Gst.SECOND)
+
+        def get_buffer(self):
+            return self.buf
+
+    for t in (10.0, 10.5, 10.2, 11.0):           # 0.3 s back: no restart
+        r._time_in(pad, Info(t), seen)
+    assert not called
+    r._time_in(pad, Info(4.0), seen)              # 7 s back: start again
+    assert len(called) == 1 and called[0][0] == r._jumped_back
+    gen, name, seconds = called[0][1]
+    assert gen == r._gen and name == "audio/mpeg" and seconds == pytest.approx(7.0)
+
+    broken = []
+    monkeypatch.setattr(r, "_broken", lambda *a: broken.append(a))
+    r._jumped_back(gen, name, seconds)
+    assert broken and broken[0][0] == gen
+    broken.clear()
+    r._jumped_back(gen - 1, name, seconds)        # an old pipeline's: ignored
+    assert not broken

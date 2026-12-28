@@ -27,6 +27,7 @@ from .i18n import _  # noqa: E402
 
 from .guidejobs import GUIDE_INTERVAL  # noqa: E402  (DVB-I content guide refresh)
 PLUGIN_EPG_DELAY = 25             # s after the start: the plugins' guide sources
+SLOW_SHUTDOWN_STEP = 0.5          # s: a shutdown step this slow goes into the debug log
 
 
 def option_path(value):
@@ -295,18 +296,29 @@ class LinDVBApp(Gtk.Application):
     def do_shutdown(self):
         from . import debuglog
         debuglog.log("shutting down")
-        self.plugins.emit("shutdown")
+        from . import watchdog
+        watchdog.closing()
         from . import en50221
-        en50221.close_all()
+
+        def step(what, fn, *args):
+            # the debug log names a slow step: LinDVB took more than 8 s to
+            # close and the watchdog reported a hang (issue 205)
+            t0 = time.monotonic()
+            fn(*args)
+            took = time.monotonic() - t0
+            if took >= SLOW_SHUTDOWN_STEP:
+                debuglog.log(f"shutdown: {what} took {took:.1f} s")
+        step("plugins", self.plugins.emit, "shutdown")
+        step("CI modules", en50221.close_all)
         if self.window:
-            self.window.settings.save()
-        self.timers.stop_all()
+            step("settings", self.window.settings.save)
+        step("timers", self.timers.stop_all)
         for session in list(self.analysis_sessions):
-            session.stop()
-        self.reception.shutdown()
-        self.tuners.shutdown()
-        self.ratings.stop()
-        self.epg.save()
+            step("analysis", session.stop)
+        step("reception log", self.reception.shutdown)
+        step("tuners", self.tuners.shutdown)
+        step("ratings", self.ratings.stop)
+        step("guide", self.epg.save)
         Gtk.Application.do_shutdown(self)
 
     # -- EPG -------------------------------------------------------------------
