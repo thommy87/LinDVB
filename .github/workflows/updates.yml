@@ -1,0 +1,63 @@
+name: Component updates
+
+# Once a month: check the external components LinDVB pins or takes from
+# Ubuntu (Flatpak modules and runtime, dash.js, libaribcaption, WebKitGTK,
+# GStreamer, gtk4paintablesink, dvb-tools) for newer stable releases with
+# tools/check_updates.py. When a pinned component is behind, one open issue
+# labelled "component-updates" lists what is due; it is closed again once
+# everything is current. Nothing is changed or released automatically.
+on:
+  schedule:
+    - cron: "29 5 5 * *"        # the 5th of every month, 05:29 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ubuntu package lists (for the Ubuntu versions)
+        run: sudo apt-get update -qq
+
+      - name: Check for updates
+        run: |
+          set +e
+          python3 tools/check_updates.py > report.md
+          status=$?
+          set -e
+          case $status in
+            0) echo "DUE=no" >> "$GITHUB_ENV" ;;
+            3) echo "DUE=yes" >> "$GITHUB_ENV" ;;
+            *) exit "$status" ;;
+          esac
+
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          label=component-updates
+          gh label create "$label" --color 0E8A16 \
+            --description "Newer stable releases of external components" 2>/dev/null || true
+          issue=$(gh issue list --label "$label" --state open --json number --jq '.[0].number // empty')
+          {
+            echo "Monthly check of $(date -u +%Y-%m-%d) by the Component updates workflow."
+            echo
+            cat report.md
+          } > body.md
+          if [ "$DUE" = yes ]; then
+            if [ -n "$issue" ]; then
+              gh issue edit "$issue" --body-file body.md
+            else
+              gh issue create --title "Component updates available" --label "$label" --body-file body.md
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue comment "$issue" --body-file body.md
+            gh issue close "$issue" --reason completed
+          else
+            echo "All pinned components are current."
+          fi

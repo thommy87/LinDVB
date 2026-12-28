@@ -1,0 +1,12 @@
+# Pull requests for newer versions of the GitHub Actions the workflows use.
+# Only released versions are proposed. The external components of the
+# packages are checked by .github/workflows/updates.yml.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/apt-install"]
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
