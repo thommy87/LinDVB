@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Check the external components LinDVB builds or ships for newer stable releases.
 
-    python3 tools/check_updates.py [--output report.md] [--json]
+    python3 tools/check_updates.py [--json] > report.md
 
 The monthly workflow .github/workflows/updates.yml runs this script and keeps
 one issue up to date with the result. Nothing is changed in the repository:
@@ -281,13 +281,10 @@ def report(pinned, ubuntu):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--output", help="write the Markdown report to this file")
     ap.add_argument("--json", action="store_true", help="print the results as JSON")
     args = ap.parse_args(argv)
     pinned, ubuntu = check(PINNED), check(UBUNTU)
     text = report(pinned, ubuntu)
-    if args.output:
-        Path(args.output).write_text(text, encoding="utf-8")
     if args.json:
         print(json.dumps({"pinned": pinned, "ubuntu": ubuntu}, indent=1))
     else:

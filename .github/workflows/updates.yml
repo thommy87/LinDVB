@@ -27,7 +27,7 @@ jobs:
       - name: Check for updates
         run: |
           set +e
-          python3 tools/check_updates.py --output report.md
+          python3 tools/check_updates.py > report.md
           status=$?
           set -e
           case $status in

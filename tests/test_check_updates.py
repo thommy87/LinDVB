@@ -44,7 +44,7 @@ def test_every_pinned_version_is_found(component):
     assert cu.parse_version(component["current"]()) is not None
 
 
-def test_report_and_exit_status(monkeypatch):
+def test_report_and_exit_status(monkeypatch, capsys):
     pinned = [{"name": "a", "where": "x.yml", "link": "https://a", "current": lambda: "1.0.0",
                "latest": lambda: "1.1.0", "note": "check the runtime"},
               {"name": "b", "link": "https://b", "current": lambda: "2.0.0",
@@ -60,4 +60,5 @@ def test_report_and_exit_status(monkeypatch):
     assert "1 of 2 pinned components" in text
     assert "update available; in `x.yml`; check the runtime" in text
     assert "| [c](https://c) | unknown | 3.0.0 |" in text
-    assert cu.main(["--output", "/dev/null"]) == 3
+    assert cu.main([]) == 3
+    assert "update available" in capsys.readouterr().out
