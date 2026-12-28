@@ -463,6 +463,21 @@ class LinDVBApp(Gtk.Application):
                 self.db.save()
                 break
 
+    def on_stream_pids(self, cap, fields):
+        """Keep the stream PIDs a capture learnt from the PMT of a channel the
+        list knew only by its PMT PID (Capture "stream-pids")."""
+        key = cap.channel.key
+        for c in self.db.channels:
+            if c.key == key:
+                # the capture may hold this very Channel, already filled in
+                for name, value in fields.items():
+                    setattr(c, name, list(value) if isinstance(value, list) else value)
+                self.db.save()
+                from . import debuglog
+                debuglog.write("Channels", f"{c.name}: stream PIDs from the PMT kept "
+                                           f"(video {c.video_pid}, audio {c.audio_pids})")
+                break
+
     def _epg_loaded(self):
         """The stored guide is in the store (and frozen for the garbage
         collector, epg.release_gc): show it."""

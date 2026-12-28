@@ -273,6 +273,29 @@ def parse_pmt_full(sec):
     return out
 
 
+def apply_pmt(channel, pmt):
+    """Fill the stream PIDs of *channel* (a lindvb.channels.Channel) from
+    *pmt* (parse_pmt_full) as the channel search keeps them."""
+    channel.pcr_pid = pmt["pcr_pid"]
+    channel.encrypted = channel.encrypted or bool(pmt["ca"])
+    for pid, d in pmt["streams"]:
+        kind = d.get("kind")
+        if kind == "video" and not channel.video_pid:
+            channel.video_pid = pid
+        elif kind == "audio":
+            channel.audio_pids.append(pid)
+        elif kind == "teletext" and not channel.teletext_pid:
+            channel.teletext_pid = pid
+        elif kind == "subtitle":
+            channel.subtitle_pids.append(pid)
+        elif d.get("ait"):
+            channel.ait_pid = channel.ait_pid or pid
+        else:
+            channel.data_pids.append(pid)
+        if d.get("ca"):
+            channel.encrypted = True
+
+
 def parse_sdt(sec):
     """{sid: {name, provider, type, scrambled}}"""
     end = 3 + (((sec[1] & 0x0F) << 8) | sec[2]) - 4
