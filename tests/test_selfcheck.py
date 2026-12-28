@@ -44,7 +44,8 @@ def test_every_package_runs_it():
 def test_offline_skips_network_checks(monkeypatch):
     calls = []
     for name in ("check_gtk", "check_preferences", "check_elements", "check_playback",
-                 "check_hbbtv", "check_arib", "check_tls", "check_proxy", "check_stream", "check_iptv"):
+                 "check_hbbtv", "check_arib", "check_csa", "check_tls", "check_proxy",
+                 "check_stream", "check_iptv"):
         monkeypatch.setattr(selfcheck, name, lambda r, n=name: calls.append(n))
     out = io.StringIO()
     assert selfcheck.run(["--offline"], out) == 0
@@ -87,7 +88,8 @@ def test_preferences_that_do_not_open_fail_the_check(monkeypatch, tmp_path):
     def broken(self, *a):
         raise NameError("name 'folder' is not defined")
     monkeypatch.setattr(dialogs.PrefsWindow, "__init__", broken)
-    for name in ("check_gtk", "check_elements", "check_playback", "check_hbbtv", "check_arib"):
+    for name in ("check_gtk", "check_elements", "check_playback", "check_hbbtv", "check_arib",
+                 "check_csa"):
         monkeypatch.setattr(selfcheck, name, lambda r: None)
     out = io.StringIO()
     assert selfcheck.run(["--offline"], out) == 1
@@ -167,6 +169,20 @@ def test_text_subtitles_are_required_where_lindvb_brings_them(monkeypatch, bundl
     selfcheck.check_elements(r)
     line = next(ln for ln in r.out.getvalue().splitlines() if "textoverlay" in ln)
     assert line.startswith("FAIL" if fails else "WARN")
+
+
+def test_csa_check_follows_libdvbcsa(monkeypatch):
+    from lindvb import ca, compat
+    r = selfcheck.Report(io.StringIO())
+    selfcheck.check_csa(r)
+    if ca.CSADescrambler().available:
+        assert "OK    DVB-CSA descrambling" in r.out.getvalue()
+    # a package without libdvbcsa (the AppImage up to 0.25.0) fails the check
+    monkeypatch.setattr(ca.CSADescrambler, "_load", lambda self: None)
+    monkeypatch.setattr(compat, "bundled", lambda: "AppImage")
+    r = selfcheck.Report(io.StringIO())
+    selfcheck.check_csa(r)
+    assert r.failed and "libdvbcsa is missing" in r.out.getvalue()
 
 
 def test_a_slow_line_is_told_apart_from_a_broken_package():

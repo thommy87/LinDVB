@@ -429,6 +429,38 @@ def check_arib(report):
         report.fail(f"ARIB captions (ISDB): decoded {text!r}")
 
 
+# DVB-CSA (softcam descrambling, lindvb.ca): a TS packet scrambled with the
+# even control word below by libdvbcsa; its clear payload is bytes 0..183
+CSA_CW = bytes.fromhex("11223366445566FF")
+CSA_PACKET = bytes.fromhex("4700a090") + bytes.fromhex(
+    "985e8b4540247369706acb30a50e6405da8d731d072740e2d6d459a4c004fe3170eec371"
+    "bdce6422c4eeb57c8e9dd240006d390193aec065b09d2d11618c3cc76c815b719f710bd9"
+    "03d5818589c62c7c9ee4d391d8458fa083715da45b04cdd63a612081604353d8773d5e93"
+    "3d7ea9937acdb4286883d8c3d8e05fd1b43f25a8d951cd4d26b1c3b6f8f68ed7d3ec0b2d"
+    "a0b5388ca5f6cfdbdd242170ec8d0a2b276b1e5306912fa38ead2610d59f4b619f87d32e"
+    "6ce30280")
+
+
+def check_csa(report):
+    """libdvbcsa loads and descrambles: without it a softcam (OSCam) hands
+    over its control words and the picture stays scrambled."""
+    from . import ca, compat
+    d = ca.CSADescrambler()
+    if not d.available:
+        what = "libdvbcsa is missing: softcam channels stay scrambled"
+        if compat.bundled():
+            report.fail(f"DVB-CSA descrambling: {what}")
+        else:
+            report.warn(f"DVB-CSA descrambling: {what} (install libdvbcsa1)")
+        return
+    d.set_control_word(0, CSA_CW)
+    packet = bytearray(CSA_PACKET)
+    if d.descramble_packet(packet) and packet[4:] == bytes(range(184)) and not packet[3] & 0xC0:
+        report.ok("DVB-CSA descrambling (libdvbcsa)")
+    else:
+        report.fail("DVB-CSA descrambling: libdvbcsa loads but descrambles wrongly")
+
+
 def check_tls(report):
     """GIO needs a TLS backend (glib-networking) for souphttpsrc and HTTPS."""
     from gi.repository import Gio
@@ -714,7 +746,7 @@ def run(argv=None, out=None):
     where = compat.bundled() or "system packages"
     out.write(f"LinDVB {__version__} self-check ({where}, {Gst.version_string()})\n")
     checks = [check_gtk, check_preferences, check_elements, check_video_output,
-              check_playback, check_hbbtv, check_arib, check_guide_reader]
+              check_playback, check_hbbtv, check_arib, check_csa, check_guide_reader]
     if "--offline" not in argv:
         checks += [check_tls, check_proxy, check_stream, check_iptv, check_widevine]
     else:

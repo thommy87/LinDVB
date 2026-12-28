@@ -241,6 +241,7 @@ class CSADescrambler:
         self._lib = None
         self._key_even = None
         self._key_odd = None
+        self._have = [False, False]     # a control word came for even / odd
         self._lock = threading.Lock()
         self._load()
 
@@ -269,6 +270,7 @@ class CSADescrambler:
         key = self._key_even if parity == 0 else self._key_odd
         with self._lock:
             self._lib.dvbcsa_key_set(bytes(cw), key)
+            self._have[parity & 1] = True
 
     def descramble_packet(self, packet):
         """Descramble one 188-byte TS packet in place (``bytearray``).
@@ -279,7 +281,10 @@ class CSADescrambler:
         scr = (packet[3] >> 6) & 0x03
         if scr < 2:                         # already clear
             return True
-        if not self.available:
+        if not self.available or not self._have[scr & 1]:
+            # no control word for this parity yet: left scrambled (tsparse
+            # drops it) instead of "descrambled" with an empty key into
+            # garbage that went into the buffer as if it were clear
             return False
         key = self._key_even if scr == 2 else self._key_odd
         offset = ts_payload_offset(packet)
@@ -413,6 +418,9 @@ DVBAPI_CA_SET_PID = 0x40086F87
 DVBAPI_DMX_SET_FILTER = 0x403C6F2B
 DVBAPI_DMX_STOP = 0x40046F2A
 DVBAPI_PROTOCOL_VERSION = 2
+# DVBAPI_DMX_SET_FILTER: opcode, adapter, demux, filter number, pid,
+# filter, mask, mode, timeout, flags
+DMX_SET_FILTER_SIZE = 4 + 1 + 1 + 1 + 2 + 16 + 16 + 16 + 4 + 4
 LINDVB_CLIENT_NAME = b"LinDVB"
 
 
@@ -577,8 +585,12 @@ class DvbApiProvider(CAProvider):
         if opcode == DVBAPI_CA_SET_PID:
             return 4 + 1 + 4 + 4 if len(buf) >= 13 else None
         if opcode == DVBAPI_DMX_SET_FILTER:
-            # opcode(4) adapter(1) demux(1) filter_num(1) pid(2) filter(16) mask(16) ...
-            if len(buf) < 4 + 3 + 2 + 32:
+            # opcode(4) adapter(1) demux(1) filter_num(1), then the fields of
+            # dmx_sct_filter_params one by one (README.dvbapi_protocol): pid(2)
+            # filter(16) mask(16) mode(16) timeout(4) flags(4) = 58 bytes. (The
+            # C struct is 60 with its padding; counting that held the filter
+            # back until two more bytes came and misread everything after it.)
+            if len(buf) < DMX_SET_FILTER_SIZE:
                 return None
             demux, filter_num = buf[5], buf[6]
             pid = struct.unpack(">H", buf[7:9])[0]
@@ -587,8 +599,7 @@ class DvbApiProvider(CAProvider):
             with self._lock:
                 self._filters[(demux, filter_num)] = (pid, flt, mask)
                 self._assemblers.setdefault(pid, SectionAssembler())
-            # The whole params block is 0x3c=60 bytes after demux/filter ids.
-            return 4 + 3 + 60
+            return DMX_SET_FILTER_SIZE
         if opcode == DVBAPI_DMX_STOP:
             if len(buf) < 4 + 3 + 2:
                 return None
@@ -597,9 +608,16 @@ class DvbApiProvider(CAProvider):
                 self._filters.pop((demux, filter_num), None)
             return 4 + 3 + 2
         if opcode == DVBAPI_ECM_INFO:
-            # Variable length, terminated by several length-prefixed strings; we
-            # do not need its contents, so resynchronise by dropping one byte.
-            return 1
+            # opcode(4) adapter(1) sid(2) caid(2) pid(2) provid(4) ecm time(4),
+            # four length-prefixed strings (card system, reader, source,
+            # protocol) and hops(1). Not needed, but skipped whole: dropping
+            # byte by byte could take a byte of its strings for an opcode.
+            at = 4 + 1 + 2 + 2 + 2 + 4 + 4
+            for _ in range(4):
+                if len(buf) <= at:
+                    return None
+                at += 1 + buf[at]
+            return at + 1 if len(buf) >= at + 1 else None
         # Unknown opcode: drop one byte to resynchronise.
         return 1
 
