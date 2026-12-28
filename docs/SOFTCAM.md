@@ -33,7 +33,8 @@ A CI or CI+ module in the tuner needs no softcam. Choose "CI module" under
   ```
 
   Without it, LinDVB connects to OSCam but the picture stays scrambled. The
-  status then shows "(libdvbcsa missing)".
+  status then shows "(libdvbcsa missing)". The Flatpak and the Snap bring
+  libdvbcsa with them, so there is nothing to install for those.
 
 ## 2. Configure OSCam
 
@@ -104,6 +105,11 @@ Start OSCam (`sudo systemctl start oscam`, or `oscam -b`). Then open
      `listen_port = 9000`
 4. Close the preferences and tune an encrypted channel.
 
+**Flatpak and Snap:** the app runs in a sandbox with its own `/tmp`, so it
+cannot see OSCam's Unix socket `/tmp/camd.socket`. Use TCP instead: set
+`listen_port = 9000` in OSCam's `[dvbapi]` section and enter `127.0.0.1:9000`
+as the DVBAPI socket. The .deb, AUR and AppImage builds can use either.
+
 LinDVB connects to OSCam when you tune an encrypted channel and sends it the
 channel's CA PMT. It then filters the ECM and EMM sections OSCam asks for and
 applies the control words OSCam returns. The live picture, timeshift and
@@ -129,7 +135,7 @@ PAT.
 
 | What you see | Likely cause |
 | --- | --- |
-| *no softcam: [Errno 2] No such file or directory* | OSCam is not running, `boxtype = pc` is missing, or the socket path differs from `listen_port` / the LinDVB setting |
+| *no softcam: [Errno 2] No such file or directory* | OSCam is not running, `boxtype = pc` is missing, or the socket path differs from `listen_port` / the LinDVB setting. In the Flatpak or Snap, use TCP (`127.0.0.1:9000`), see section 3 |
 | *connected*, but no ECMs in the OSCam log | the channel is not marked encrypted in the channel list (run a new search), or `pmt_mode`/`user` do not match the account |
 | ECMs show `not found` / `rejected` | the card is not entitled to this channel, or the reader is not `CARDOK`; check OSCam's reader page |
 | picture stays scrambled although ECMs are `found` | libdvbcsa is missing (status "(libdvbcsa missing)") |

@@ -79,7 +79,8 @@ Depends: python3 (>= 3.10), python3-gi, python3-gi-cairo, gir1.2-gtk-4.0,
  gstreamer1.0-libav, gstreamer1.0-gl, gstreamer1.0-x, dvb-tools,
  libgstreamer1.0-0 (>= 1.20), libgstreamer-plugins-base1.0-0 (>= 1.20), libstdc++6, libc6
 Recommends: dtv-scan-tables, gstreamer1.0-plugins-ugly, gstreamer1.0-gtk4,
- gstreamer1.0-pipewire | gstreamer1.0-pulseaudio, gir1.2-webkit-6.0, gir1.2-soup-3.0
+ gstreamer1.0-pipewire | gstreamer1.0-pulseaudio, gir1.2-webkit-6.0, gir1.2-soup-3.0,
+ libdvbcsa1
 Description: Watch and record DVB and internet TV
  LinDVB plays and records satellite, cable, terrestrial and internet TV using
  the Linux DVB API and GStreamer. It has timeshift, timer and series
@@ -88,6 +89,8 @@ Description: Watch and record DVB and internet TV
  HbbTV (red button) needs gir1.2-webkit-6.0; gstreamer1.0-gtk4 gives faster
  video output. Widevine-protected channels use the Widevine module of an
  installed Chrome or Firefox, or one LinDVB downloads from Google on request.
+ Encrypted channels of your own subscription are descrambled through an
+ external softcam such as OSCam with libdvbcsa1.
 CTRL
 
 # compile the Python files on install, remove them on removal
