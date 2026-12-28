@@ -4078,7 +4078,7 @@ class MainWindow(Gtk.ApplicationWindow):
 
     def show_shortcuts(self):
         from .shortcuts import ShortcutsWindow
-        ShortcutsWindow(self).present()
+        self.app.present_one(ShortcutsWindow, lambda: ShortcutsWindow(self))
 
     # ------------------------------------------------------------- updates
     def start_update_check(self):
