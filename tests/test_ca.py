@@ -102,17 +102,16 @@ def test_descrambler_passes_clear_packets():
 
 
 def test_descrambler_without_keys():
+    """Before the softcam's first control word a scrambled packet stays as it
+    is (tsparse drops it): no "descrambling" with an empty key into garbage."""
     d = ca.CSADescrambler()
     pkt = bytearray(_ts_packet(0x100, b"abc"))
     pkt[3] |= 0x80                             # mark as scrambled (even key)
-    result = d.descramble_packet(pkt)
-    if d.available:
-        # a key was never set, so libdvbcsa has nothing loaded; our code still
-        # returns True after attempting, but the important invariant is it does
-        # not crash and leaves a 188-byte packet
-        assert len(pkt) == ca.TS_PACKET
-    else:
-        assert result is False                 # cannot descramble without the lib
+    before = bytes(pkt)
+    assert d.descramble_packet(pkt) is False
+    assert bytes(pkt) == before
+    d.set_control_word(1, bytes(8))            # an odd key does not open even packets
+    assert d.descramble_packet(pkt) is False and bytes(pkt) == before
 
 
 def test_builtin_providers():
@@ -132,6 +131,35 @@ def test_dvbapi_message_framing():
         struct.pack(">II", 0, 0) + bytes([1, 2, 3, 4, 5, 6, 7, 8])
     leftover = prov._consume(msg)
     assert leftover == b""                     # fully consumed
+
+
+def test_dvbapi_set_filter_as_oscam_sends_it():
+    """OSCam sends DVBAPI_DMX_SET_FILTER as 65 bytes (README.dvbapi_protocol):
+    taken at once, and the control word right after it is not misread."""
+    import struct
+    prov = ca.DvbApiProvider({"ca_dvbapi_socket": "/tmp/x"})
+    # as captured from OSCam 2.26: adapter 0, demux 0, filter 0, ECM PID 0x500
+    flt = struct.pack(">I", ca.DVBAPI_DMX_SET_FILTER) + bytes([0, 0, 0]) + \
+        struct.pack(">H", 0x500) + bytes([0x80] + [0] * 15) + bytes([0xF0] + [0] * 15) + \
+        bytes(16) + struct.pack(">II", 0, 0)
+    assert len(flt) == 65 == ca.DMX_SET_FILTER_SIZE
+    assert prov._consume(flt) == b""                         # not held back
+    assert (0, 0) in prov._filters and prov._filters[(0, 0)][0] == 0x500
+    cw = struct.pack(">I", ca.DVBAPI_CA_SET_DESCR) + bytes([0]) + \
+        struct.pack(">II", 0, 1) + bytes(range(8))
+    assert prov._consume(flt + cw) == b""
+    assert prov.status.startswith("descrambling")
+
+
+def test_dvbapi_ecm_info_is_skipped_whole():
+    import struct
+    prov = ca.DvbApiProvider({"ca_dvbapi_socket": "/tmp/x"})
+    info = struct.pack(">IBHHHII", ca.DVBAPI_ECM_INFO, 0, 0x749A, 0x0B00, 0x500, 0, 3)
+    for text in (b"constcw", b"constcw", b"constant.cw", b"constcw"):
+        info += bytes([len(text)]) + text
+    info += bytes([0])                                       # hops
+    assert prov._consume(info[:-1]) == info[:-1]             # waits for the rest
+    assert prov._consume(info) == b""
 
 
 def test_pat_pmt_pid():

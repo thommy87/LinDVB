@@ -39,6 +39,7 @@ SEGMENT_BYTES = timeshift.SEGMENT_BYTES
 UNICABLE_LOCK_WAIT = 4
 UNICABLE_TRIES = 3
 TS_PACKET = 188
+TS_BLOCK = TS_PACKET * 348         # bytes per buffer read from LINDVB_TEST_TS
 # seconds between the signal figures passed on from dvbsrc (see Capture._frontend_stats)
 STATS_INTERVAL = 0.5
 
@@ -410,9 +411,18 @@ class Capture(GObject.Object):
         test_ts = os.environ.get("LINDVB_TEST_TS")
         if test_ts:
             # Development aid: replay a recorded transport stream instead of a tuner.
+            # A softcam descrambles in front of this tsparse (it drops the
+            # scrambled packets, as the one after the descrambler would), and
+            # clocksync holds the file back to real time, so that the ECMs
+            # come after the softcam has asked for them. (The queue keeps the
+            # descrambler in push mode: tsparse would pull from the file.)
+            # Whole packets per buffer, as dvbsrc reads them: the descrambler
+            # passes a packet split across two buffers on as it is.
             src = Gst.parse_bin_from_description(
-                f'filesrc location="{test_ts}" ! tsparse set-timestamps=true '
-                '! clocksync sync-to-first=true', True)
+                f'filesrc location="{test_ts}" blocksize={TS_BLOCK} '
+                '! identity name=testdescramble '
+                '! queue ! tsparse set-timestamps=true ! clocksync sync-to-first=true', True)
+            self._test_descr = src.get_by_name("testdescramble")
         else:
             props = dvbsrc_properties(channel, settings, adapter, frontend, self._lnb)
             reconnect = bool(settings.get("stream_reconnect", True))
@@ -475,8 +485,9 @@ class Capture(GObject.Object):
         # an identity element in front of tsparse (see _ca_probe): tsparse drops
         # the scrambled packets of the services in the PMT, so after it there
         # was nothing left to descramble.
+        test_descr = getattr(self, "_test_descr", None)
         descr = Gst.ElementFactory.make("identity", "descramble") \
-            if self.ca is not None or self._filters else None
+            if (self.ca is not None or self._filters) and test_descr is None else None
         # only the tracks that play go into the buffer (lean profile, or extras
         # switched off): a pass-through element whose output leaves the others out
         self._extras = timeshift.extras(settings)
@@ -506,6 +517,8 @@ class Capture(GObject.Object):
             if not self._pmt_pid:
                 self._pat_asm = SectionAssembler()     # find the PMT PID in the PAT
             self.ca.start(channel)
+        if self.ca is not None or self._filters:
+            descr = descr or test_descr
         if descr is not None:
             # the same probe runs the plugin stream filters (also without CA)
             self._ca_pushing = False

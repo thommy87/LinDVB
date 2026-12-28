@@ -170,6 +170,14 @@ for _ in 1 2 3 4; do
         cp -L "$lib" "$APPDIR/usr/lib/$name"
     done
 done
+# libdvbcsa: loaded with ctypes for softcam descrambling (lindvb.ca), so no
+# ldd finds it; without it the picture of a softcam channel stays scrambled.
+if [ -e "$ARCH_LIB/libdvbcsa.so.1" ]; then
+    cp -L "$ARCH_LIB/libdvbcsa.so.1" "$APPDIR/usr/lib/"
+else
+    echo "libdvbcsa.so.1 is missing (apt install libdvbcsa1)" >&2
+    exit 1
+fi
 # Python extension modules and GObject typelibs reference libraries by soname.
 for t in "$ARCH_LIB"/libgtk-4.so.1 "$ARCH_LIB"/libgstmpegts-1.0.so.0 "$ARCH_LIB"/libgstvideo-1.0.so.0 \
          "$ARCH_LIB"/libgstpbutils-1.0.so.0 "$ARCH_LIB"/libgraphene-1.0.so.0 "$ARCH_LIB"/libgirepository-1.0.so.1; do
