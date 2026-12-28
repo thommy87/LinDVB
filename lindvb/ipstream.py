@@ -87,6 +87,12 @@ MUX_RESTART_DELAY_MS = 100
 # GstReader._leave_out_text), waiting this long at most for each other
 GATE_TIMEOUT_MS = 3000
 GATE_QUEUE_NS = 10 * 1000 ** 3       # what a waiting stream's queue holds
+# a stream into the muxer whose time stamps jump back by more than this:
+# hlsdemux2 lost sync with a live playlist (a short dropout) and went back to
+# the live head. mpegtsmux then holds the DTS of every buffer at the last one
+# ("ignoring DTS going backward") and the sound stayed silent for good after
+# the dropout (issue 205), so the pipeline is built anew instead.
+BACKSTEP_NS = 1000 ** 3
 
 # HLS audio renditions (EXT-X-MEDIA TYPE=AUDIO, e.g. ARD's "Klare Sprache")
 # go into the buffer on PIDs from here, worked out from their NAME, so the
@@ -1173,7 +1179,10 @@ class GstReader:
             # the clock of the TTML cues: the running time of the picture
             # against its PTS out of the muxer (cuebuffer.RunningClock)
             out.add_probe(Gst.PadProbeType.BUFFER, self._video_in)
-        if mpad is None or out.link(mpad) != Gst.PadLinkReturn.OK:
+        linked = mpad is not None and out.link(mpad) == Gst.PadLinkReturn.OK
+        if linked:
+            out.add_probe(Gst.PadProbeType.BUFFER, self._time_in, {"last": None, "gen": self._gen})
+        if not linked:
             # a stream mpegtsmux does not take (e.g. TTML subtitles): drop it
             if mpad is not None:
                 self._mux.release_request_pad(mpad)
@@ -1183,6 +1192,41 @@ class GstReader:
             pl.add(fake)
             fake.sync_state_with_parent()
             out.link(fake.get_static_pad("sink"))
+
+    def _time_in(self, pad, info, seen):
+        """Streaming thread: a stream into the muxer whose time stamps jump
+        back (BACKSTEP_NS) has the pipeline built anew on the main loop."""
+        Gst = self.Gst
+        try:
+            buf = info.get_buffer()
+            t = buf.dts if buf is not None and buf.dts != Gst.CLOCK_TIME_NONE else \
+                (buf.pts if buf is not None else Gst.CLOCK_TIME_NONE)
+            ev = pad.get_sticky_event(Gst.EventType.SEGMENT, 0)
+            if t == Gst.CLOCK_TIME_NONE or ev is None:
+                return Gst.PadProbeReturn.OK
+            rt = ev.parse_segment().to_running_time(Gst.Format.TIME, t)
+            if rt == Gst.CLOCK_TIME_NONE:
+                return Gst.PadProbeReturn.OK
+            last = seen["last"]
+            if last is not None and last - rt > BACKSTEP_NS:
+                seen["last"] = None
+                self.GLib.idle_add(self._jumped_back, seen["gen"], self._caps_name(pad),
+                                   (last - rt) / Gst.SECOND)
+                return Gst.PadProbeReturn.OK
+            seen["last"] = rt if last is None else max(last, rt)
+        except Exception:  # noqa: BLE001 - the check must never cost the stream
+            pass
+        return Gst.PadProbeReturn.OK
+
+    def _jumped_back(self, gen, name, seconds):
+        """Main loop: the time stamps of a stream jumped back (see
+        BACKSTEP_NS); a new pipeline gives the muxer a clean start."""
+        if gen == self._gen and not self.closed:
+            from . import debuglog
+            debuglog.write("Stream", f"{self.host}: {name or 'a stream'} jumped back "
+                                     f"{seconds:.1f} s; starting the stream again")
+            self._broken(gen, _("the stream jumped back in time"), sourcestate.NETWORK)
+        return False
 
     def _video_in(self, pad, info):
         Gst = self.Gst

@@ -24,6 +24,7 @@ class Watchdog:
         self.beat = time.monotonic()
         self.reported = False
         self.file = None
+        self.closing = False             # LinDVB is shutting down (closing())
         self._stop = threading.Event()
 
     def start(self):
@@ -63,16 +64,35 @@ class Watchdog:
             stalled = time.monotonic() - self.beat
             if stalled > self.stall and not self.reported:
                 self.reported = True
-                self._write(f"=== LinDVB not responding for {stalled:.0f} s at "
+                what = "shutdown taking" if self.closing else "not responding for"
+                self._write(f"=== LinDVB {what} {stalled:.0f} s at "
                             f"{time.strftime('%Y-%m-%d %H:%M:%S')} ===\n")
                 try:
                     faulthandler.dump_traceback(self.file, all_threads=True)
                 except (OSError, ValueError):
                     pass
                 self._write("\n")
-                print(f"LinDVB is not responding; details in {self.path}", file=sys.stderr)
+                if self.closing:
+                    print(f"LinDVB is taking long to shut down; details in {self.path}",
+                          file=sys.stderr)
+                else:
+                    print(f"LinDVB is not responding; details in {self.path}", file=sys.stderr)
+
+
+current = None                   # the running Watchdog (start())
 
 
 def start(path):
+    global current
     dog = Watchdog(path)
-    return dog if dog.start() else None
+    current = dog if dog.start() else None
+    return current
+
+
+def closing():
+    """LinDVB shuts down: the main loop runs no more from here on, so a later
+    report says that the shutdown takes long (with where it is), not that
+    LinDVB stopped responding (issue 205)."""
+    if current is not None:
+        current.closing = True
+        current.beat = time.monotonic()
