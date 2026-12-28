@@ -113,6 +113,101 @@ _META_HEAD = bytes((TS_SYNC, 0x40 | META_PID >> 8, META_PID & 0xFF))
 # setting stalled once for 2.6 s and went through five picture sizes in 90 s.
 ADAPTIVE_DEMUX_SETTINGS = {"start-bitrate": 5_000_000,              # bit/s
                            "low-watermark-time": 3_000_000_000}     # ns
+# The start-bitrate above suits a fast line only: on a slower one (Wi-Fi
+# with a weak signal, ~4 Mbit/s) the demuxer starts on a variant the line
+# cannot carry and the first seconds arrive slower than real time; in the
+# timeshift buffer they stall. The connection speed
+# (what the reader got when the picture fell behind real time) is kept,
+# also between runs, and the next stream starts below it, never above
+# START_BITRATE_MAX. (adaptivedemux2's current-bandwidth stays 0 in 1.24.)
+START_BITRATE_MAX = ADAPTIVE_DEMUX_SETTINGS["start-bitrate"]
+START_BITRATE_MIN = 300_000
+START_BITRATE_SHARE = 0.75      # of the measured bandwidth: headroom for its swings
+BANDWIDTH_WINDOW = 10           # seconds after the first data: judged then
+BANDWIDTH_KEPT_UP = 0.8         # share of real time the picture has to keep up with
+_bandwidth = None               # bit/s, the last measured; None: not read yet
+
+
+def _bandwidth_file():
+    from .config import CACHE_DIR
+    return CACHE_DIR / "bandwidth"
+
+
+def measured_bandwidth():
+    """The connection speed (bit/s) an adaptive demuxer last measured, or 0."""
+    global _bandwidth
+    if _bandwidth is None:
+        try:
+            _bandwidth = max(0, int(_bandwidth_file().read_text().split()[0]))
+        except (OSError, ValueError, IndexError):
+            _bandwidth = 0
+    return _bandwidth
+
+
+def note_bandwidth(bps):
+    """Keep *bps*, a connection speed an adaptive demuxer measured."""
+    global _bandwidth
+    try:
+        bps = int(bps)
+    except (TypeError, ValueError):
+        return
+    if bps <= 0 or bps == measured_bandwidth():
+        return
+    _bandwidth = bps
+    try:
+        f = _bandwidth_file()
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(f"{bps}\n")
+    except OSError:
+        pass
+
+
+def forget_bandwidth():
+    """A stream kept up with real time: the line is fast enough for the
+    full START_BITRATE_MAX again."""
+    global _bandwidth
+    if measured_bandwidth() == 0:
+        return
+    _bandwidth = 0
+    try:
+        _bandwidth_file().unlink()
+    except OSError:
+        pass
+
+
+def judge_bandwidth(size, seconds, media_seconds):
+    """After *seconds* of an adaptive stream, *size* bytes and
+    *media_seconds* of picture came: less picture than time means the line
+    is slower than the stream, and what came is what it carries. A stream
+    that kept up raises what is kept; one that came faster than the full
+    start-bitrate needs forgets it."""
+    if seconds < BANDWIDTH_WINDOW / 2 or size <= 0:
+        return
+    rate = size * 8 / seconds
+    if media_seconds < seconds * BANDWIDTH_KEPT_UP:
+        note_bandwidth(rate)
+    elif rate * START_BITRATE_SHARE >= START_BITRATE_MAX:
+        forget_bandwidth()
+    elif measured_bandwidth():
+        # it kept up at the lower start: the line carries at least this much,
+        # but forgetting it would start the next stream too high again
+        note_bandwidth(max(rate, measured_bandwidth()))
+
+
+def start_bitrate(measured=None):
+    """The start-bitrate for an adaptive demuxer (bit/s): START_BITRATE_MAX,
+    or below a slower connection speed measured before."""
+    bps = measured_bandwidth() if measured is None else measured
+    if not bps:
+        return START_BITRATE_MAX
+    return int(max(START_BITRATE_MIN, min(START_BITRATE_MAX, bps * START_BITRATE_SHARE)))
+
+
+def adaptive_demux_settings():
+    """ADAPTIVE_DEMUX_SETTINGS with the start-bitrate for this connection."""
+    out = dict(ADAPTIVE_DEMUX_SETTINGS)
+    out["start-bitrate"] = start_bitrate()
+    return out
 ADAPTIVE_DEMUXERS = ("hlsdemux", "dashdemux", "hlsdemux2", "dashdemux2", "mssdemux",
                      "mssdemux2")
 # hlsdemux2 refuses some HLS streams the old hlsdemux reads: "Could not
@@ -759,6 +854,9 @@ class GstReader:
         self.received = 0
         self.reconnects = 0
         self.passthrough = None          # True: TS passed on; False: remuxed
+        self._adaptive = False           # an adaptive demuxer (judge_bandwidth)
+        self._picture = None             # [first, last] PTS of the picture (ns)
+        self._judge = 0                  # the timer of judge_bandwidth
         self.pipeline = None
         self._gen = 0                    # pipeline generation (stale bus messages)
         self._timer = 0
@@ -978,7 +1076,8 @@ class GstReader:
         if f is None or f.get_name() not in ADAPTIVE_DEMUXERS:
             return
         from . import streamquality
-        settings = dict(ADAPTIVE_DEMUX_SETTINGS)
+        self._adaptive = True
+        settings = adaptive_demux_settings()
         if self.variant is not None:
             # a quality profile or a variant chosen for the channel: the
             # demuxer is held on that variant
@@ -1175,6 +1274,8 @@ class GstReader:
             mpad = self._audio_rendition_pad(pad, name, tmpl, first)
             if mpad is None:
                 mpad = self._mux.request_pad_simple("sink_%d")
+        if name.startswith("video/") and mpad is not None:
+            out.add_probe(Gst.PadProbeType.BUFFER, self._picture_in)
         if self.dash_cues and name.startswith("video/") and mpad is not None:
             # the clock of the TTML cues: the running time of the picture
             # against its PTS out of the muxer (cuebuffer.RunningClock)
@@ -1226,6 +1327,32 @@ class GstReader:
             debuglog.write("Stream", f"{self.host}: {name or 'a stream'} jumped back "
                                      f"{seconds:.1f} s; starting the stream again")
             self._broken(gen, _("the stream jumped back in time"), sourcestate.NETWORK)
+        return False
+
+    def _picture_in(self, _pad, info):
+        """Streaming thread: how far the picture has come (judge_bandwidth)."""
+        buf = info.get_buffer()
+        if buf is not None and buf.pts != self.Gst.CLOCK_TIME_NONE:
+            p = self._picture
+            if p is None:
+                self._picture = [buf.pts, buf.pts]
+            elif buf.pts > p[1]:
+                p[1] = buf.pts
+        return self.Gst.PadProbeReturn.OK
+
+    def _judge_bandwidth(self, gen, since, size):
+        """BANDWIDTH_WINDOW after the first data: did the picture keep up?"""
+        self._judge = 0
+        if gen != self._gen or self.closed or not self._adaptive or self._picture is None:
+            return False
+        first, last = self._picture
+        seconds = time.monotonic() - since
+        judge_bandwidth(self.received - size, seconds, (last - first) / self.Gst.SECOND)
+        from . import debuglog
+        debuglog.write("Stream", f"{self.host}: {(last - first) / self.Gst.SECOND:.1f} s of "
+                                 f"picture in {seconds:.1f} s, "
+                                 f"{(self.received - size) * 8 // 1000 // max(1, int(seconds))} "
+                                 f"kbit/s; next start-bitrate {start_bitrate()} bit/s")
         return False
 
     def _video_in(self, pad, info):
@@ -1415,6 +1542,10 @@ class GstReader:
             if self.reconnects:
                 self.GLib.idle_add(self._status, "reconnected",
                                    _("{host}: connected again").format(host=self.host))
+        if not self.received and not self._judge:
+            self._picture = None
+            self._judge = self.GLib.timeout_add_seconds(
+                BANDWIDTH_WINDOW, self._judge_bandwidth, self._gen, time.monotonic(), received)
         self.received += received
         if self.cues is None:
             self.on_data(data)
@@ -1545,6 +1676,9 @@ class GstReader:
         if self._stall_watch:
             self.GLib.source_remove(self._stall_watch)
             self._stall_watch = 0
+        if self._judge:
+            self.GLib.source_remove(self._judge)
+            self._judge = 0
         pl, self.pipeline = self.pipeline, None
         if pl is not None:
             pl.get_bus().remove_signal_watch()

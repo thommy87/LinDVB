@@ -183,3 +183,11 @@ def test_csa_check_follows_libdvbcsa(monkeypatch):
     r = selfcheck.Report(io.StringIO())
     selfcheck.check_csa(r)
     assert r.failed and "libdvbcsa is missing" in r.out.getvalue()
+
+
+def test_a_slow_line_is_told_apart_from_a_broken_package():
+    # 99 frames (4 s) in 20 s: the connection, not the decoder (weak Wi-Fi)
+    note = selfcheck.slow_line(2_337_216, 99, 20, 24)
+    assert note and "slower than the stream" in note and "934 kbit/s" in note
+    assert selfcheck.slow_line(6_385_232, 824, 20, 24) is None      # enough picture
+    assert selfcheck.slow_line(50_000, 5, 20, 24) is None           # hardly any: broken

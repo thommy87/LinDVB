@@ -575,6 +575,22 @@ WIDEVINE_STREAM = "https://storage.googleapis.com/shaka-demo-assets/angel-one-wi
 WIDEVINE_LICENSE = "https://cwip-shaka-proxy.appspot.com/no_auth"
 WIDEVINE_FRAMES = 400            # 16 s at 25 fps: well into the protected part
 WIDEVINE_TIMEOUT = 90
+WIDEVINE_SECONDS = 20           # read into the timeshift buffer
+WIDEVINE_FPS = 24               # of the test stream
+# Less picture than this share of the time read means the connection is
+# slower than the stream: a warning about the line, not a broken package
+SLOW_LINE_SHARE = 0.6
+
+
+def slow_line(size, frames, seconds, fps):
+    """A note on a connection slower than the stream, or None: *frames*
+    decoded (at *fps*) from *size* bytes read in *seconds* are too few, but
+    enough to show the package decodes the stream."""
+    if frames < MIN_VIDEO_FRAMES or frames / fps >= seconds * SLOW_LINE_SHARE:
+        return None
+    kbits = size * 8 // 1000 // max(1, seconds)
+    return (f"the connection is slower than the stream ({kbits} kbit/s: "
+            f"{frames / fps:.1f} s of picture in {seconds} s)")
 
 
 def check_widevine(report, online=True):
@@ -616,7 +632,8 @@ def check_widevine(report, online=True):
             return
         report.ok(f"Widevine stream played with the module {widevine.cdm_version(path) or '?'} "
                   f"from {where}: {_detail(counts, used)}")
-        data, error, _reader = read_stream(WIDEVINE_STREAM, seconds=20, timeout=WIDEVINE_TIMEOUT)
+        data, error, _reader = read_stream(WIDEVINE_STREAM, seconds=WIDEVINE_SECONDS,
+                                           timeout=WIDEVINE_TIMEOUT)
         if error and not data:
             report.fail(f"Widevine stream through the timeshift buffer: {error}")
             return
@@ -626,7 +643,11 @@ def check_widevine(report, online=True):
             error, counts, used = _play(Path(f.name).as_uri())
         if not error and counts["video"] < WIDEVINE_FRAMES:
             error = "too little decoded"
-        if error:
+        slow = slow_line(len(data), counts["video"], WIDEVINE_SECONDS, WIDEVINE_FPS)
+        if error == "too little decoded" and slow:
+            report.warn(f"Widevine stream through the timeshift buffer: {slow}; "
+                        f"{len(data) // 1024} KiB, {_detail(counts, used)}")
+        elif error:
             report.fail(f"Widevine stream through the timeshift buffer: {error}; "
                         f"{_detail(counts, used)}")
         else:
