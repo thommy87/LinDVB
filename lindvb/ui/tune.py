@@ -140,7 +140,7 @@ class TuneWindow(ScanEngine, Gtk.Window):
                   sl.TERR: self._build_terr()}
         g.attach(self.stack, 0, 3, 2, 1)
         self.root = Gtk.Entry()
-        _pair(g, 4, 0, _("Target group"), self.root)
+        _pair(g, 4, 0, _("Group in the channel list"), self.root)
 
         bar = Gtk.Box(spacing=8, margin_start=12, margin_end=12)
         self.start_btn = Gtk.Button(label=_("Tune Channel"), css_classes=["suggested-action"],

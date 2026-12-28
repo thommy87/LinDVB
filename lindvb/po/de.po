@@ -7752,3 +7752,9 @@ msgstr "Aktualisiert beim letzten Suchlauf"
 
 msgid "Show in the channel editor"
 msgstr "Im Sendereditor zeigen"
+
+msgid "Group in the channel list"
+msgstr "Gruppe in der Senderliste"
+
+msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
+msgstr "Die Gruppe, unter der die gefundenen Sender gespeichert werden (Spalte „Gruppe“ im Sendereditor). Leer: der Name des Satelliten oder der Region. Bei mehreren Satelliten steht dieser Text vor dem Namen jedes Satelliten."

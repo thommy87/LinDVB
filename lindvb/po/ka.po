@@ -7690,3 +7690,9 @@ msgstr "განახლებული ბოლო ძიებისას"
 
 msgid "Show in the channel editor"
 msgstr "არხების რედაქტორში ჩვენება"
+
+msgid "Group in the channel list"
+msgstr "ჯგუფი არხების სიაში"
+
+msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
+msgstr "ჯგუფი, რომელშიც ინახება ნაპოვნი არხები (არხების რედაქტორის სვეტი „ჯგუფი“). ცარიელი: თანამგზავრის ან რეგიონის სახელი. რამდენიმე თანამგზავრისას ეს ტექსტი თითოეული თანამგზავრის სახელის წინ დგას."

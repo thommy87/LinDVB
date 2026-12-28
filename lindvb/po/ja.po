@@ -7671,3 +7671,9 @@ msgstr "前回の検索で更新"
 
 msgid "Show in the channel editor"
 msgstr "チャンネルエディターで表示"
+
+msgid "Group in the channel list"
+msgstr "チャンネルリストのグループ"
+
+msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
+msgstr "見つかったチャンネルを保存するグループ（チャンネルエディターの「グループ」列）。空欄: 衛星または地域の名前。複数の衛星では、この文字列が各衛星名の前に付きます。"

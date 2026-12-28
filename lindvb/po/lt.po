@@ -7744,3 +7744,9 @@ msgstr "Atnaujinti paskutinėje paieškoje"
 
 msgid "Show in the channel editor"
 msgstr "Rodyti kanalų redaktoriuje"
+
+msgid "Group in the channel list"
+msgstr "Grupė kanalų sąraše"
+
+msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
+msgstr "Grupė, kurioje išsaugomi rasti kanalai (kanalų redaktoriaus stulpelis „Grupė“). Tuščia: palydovo ar regiono pavadinimas. Esant keliems palydovams, šis tekstas rašomas prieš kiekvieno palydovo pavadinimą."
