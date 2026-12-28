@@ -7744,3 +7744,9 @@ msgstr "Aktualizované pri poslednom vyhľadávaní"
 
 msgid "Show in the channel editor"
 msgstr "Zobraziť v editore kanálov"
+
+msgid "Group in the channel list"
+msgstr "Skupina v zozname kanálov"
+
+msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
+msgstr "Skupina, do ktorej sa uložia nájdené kanály (stĺpec „Skupina“ v editore kanálov). Prázdne: názov satelitu alebo oblasti. Pri viacerých satelitoch je tento text pred názvom každého satelitu."

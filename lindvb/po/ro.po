@@ -7744,3 +7744,9 @@ msgstr "Actualizate la ultima căutare"
 
 msgid "Show in the channel editor"
 msgstr "Arată în editorul de canale"
+
+msgid "Group in the channel list"
+msgstr "Grup în lista de canale"
+
+msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
+msgstr "Grupul în care sunt salvate canalele găsite (coloana „Grup” din editorul de canale). Gol: numele satelitului sau al regiunii. La mai mulți sateliți, acest text stă înaintea numelui fiecărui satelit."

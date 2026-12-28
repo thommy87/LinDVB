@@ -22,6 +22,7 @@ TODO, CURRENT, FOUND, LOCK, NONE = "todo", "current", "found", "lock", "none"
 _DVBV5 = re.compile(r"Scanning frequency #\d+\s+(\d+)")
 _NET = re.compile(r"Scanning frequency \d+/\d+:\s*([\d.]+)\s*MHz\s*([HVLR])?")
 _SERVICES = re.compile(r"^\s+(\d+) services$")
+_NIT = re.compile(r"^\s+NIT: (\d+) more transponders$")   # lindvb.scscan
 _FAILED = ("no signal", "tuning failed")
 LOCK_BIT = 0x10
 
@@ -174,6 +175,12 @@ class ScanProgress:
         m = _NET.search(line)
         if m:
             self._new_cell(float(m.group(1)), m.group(2) or "")
+            return True
+        m = _NIT.match(line)
+        if m and self.current is not None:
+            # the network announced transponders the list lacks: they get
+            # their (grey) cells at the end right away
+            self.current.total = self.current.size + int(m.group(1))
             return True
         cell = self._cell()
         if cell is None:

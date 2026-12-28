@@ -836,7 +836,11 @@ class ScanWindow(ScanEngine, Gtk.Window):
         sv.settings_row(more, _("Search for additional frequencies (NIT)"), self.nit)
         sv.settings_row(more, _("Only update existing channels"), self.upd_only)
         self.root = Gtk.Entry()
-        sv.settings_row(more, _("Target group"), self.root, below=True)
+        row = sv.settings_row(more, _("Group in the channel list"), self.root, below=True)
+        row.set_tooltip_text(_(
+            "The group the channels found are stored under (the column “Group” of the "
+            "channel editor). Empty: the name of the satellite or region. With several "
+            "satellites this text goes in front of each satellite's name."))
         self.group_by = sv.compact_dropdown(dropdown(GROUP_BY), 14)
         sv.settings_row(more, _("Group by"), self.group_by)
         add = Gtk.Button(label=_("Add folder…"),

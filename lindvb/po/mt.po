@@ -7744,3 +7744,9 @@ msgstr "Aġġornati fl-aħħar tfittxija"
 
 msgid "Show in the channel editor"
 msgstr "Uri fl-editur tal-kanali"
+
+msgid "Group in the channel list"
+msgstr "Grupp fil-lista tal-kanali"
+
+msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
+msgstr "Il-grupp fejn jinħażnu l-kanali misjuba (il-kolonna “Grupp” tal-editur tal-kanali). Vojt: l-isem tas-satellita jew tar-reġjun. B'diversi satelliti dan it-test jiġi qabel l-isem ta' kull satellita."

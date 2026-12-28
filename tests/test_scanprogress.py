@@ -109,3 +109,17 @@ def test_own_searches_report_their_channels_as_they_go():
     assert signal_text({}) == "  Lock"
     report_channels([], lines.append, handed.append)
     assert handed == [chans]
+
+
+def test_transponders_the_network_announces_get_their_cells_at_once():
+    prog = ScanProgress([("Hotbird", 3, {})])
+    for line in ["== Hotbird ==", "Scanning frequency 1/3: 10719 MHz V 27500 kBd",
+                 "  2 services", "  NIT: 4 more transponders"]:
+        prog.feed(line)
+    s = prog.current
+    assert (s.total, s.size, prog.total) == (7, 7, 7)
+    assert [c.state for c in s.cells] == [FOUND]
+    for i in range(2, 9):
+        prog.feed(f"Scanning frequency {i}/7: {10719 + i * 19} MHz V 27500 kBd")
+        prog.feed("  no signal")
+    assert s.size == 8                    # one more than announced still fits
