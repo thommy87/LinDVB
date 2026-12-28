@@ -82,4 +82,6 @@ after the release that contained it.
 
 The **Snap** uses packages of the Ubuntu archive, the **Flatpak** the GNOME
 runtime from Flathub plus libzvbi, GStreamer and v4l-utils built from the
-tagged sources in `flatpak/io.github.thommy87.LinDVB.yml`.
+tagged sources and libdvbcsa built from the checksummed release tarball in
+`flatpak/io.github.thommy87.LinDVB.yml`. The Snap includes libdvbcsa1 from the
+Ubuntu archive, with its copyright file in `usr/share/doc/libdvbcsa1/`.
