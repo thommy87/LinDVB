@@ -22,7 +22,7 @@ gi.require_version("Gst", "1.0")
 from gi.repository import GLib, GObject, Gst  # noqa: E402
 
 from .epg import section_bytes  # noqa: E402
-from .tsanalysis import sdt_service_type  # noqa: E402
+from .tsanalysis import apply_pmt, parse_pmt_full, sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
 from . import debuglog, delivery, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, scramblewatch, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
@@ -176,6 +176,28 @@ class SegmentStore:
         shutil.rmtree(self.dir, ignore_errors=True)
 
 
+STREAM_PID_FIELDS = ("pcr_pid", "video_pid", "audio_pids", "teletext_pid",
+                     "subtitle_pids", "ait_pid", "data_pids", "encrypted")
+
+
+def learn_stream_pids(channel, pmt_section):
+    """Fill the stream PIDs of *channel* from its PMT section when the channel
+    list has none. Returns the fields set (STREAM_PID_FIELDS), or None when
+    the channel already has them or the section is not its PMT."""
+    if channel.has_stream_pids() or not channel.sid or not pmt_section:
+        return None
+    try:
+        pmt = parse_pmt_full(pmt_section)
+    except IndexError:
+        return None
+    if pmt["sid"] != channel.sid or not pmt["streams"]:
+        return None
+    apply_pmt(channel, pmt)
+    if not channel.has_stream_pids():
+        return None
+    return {k: getattr(channel, k) for k in STREAM_PID_FIELDS}
+
+
 class SegmentReader:
     """Reads a SegmentStore sequentially, following it while it grows."""
 
@@ -282,6 +304,10 @@ class Capture(GObject.Object):
         "ait": (GObject.SignalFlags.RUN_LAST, None, (object,)),
         # HbbTV: the AIT PID from the PMT, when it is not yet in the channel list
         "ait-pid": (GObject.SignalFlags.RUN_LAST, None, (int,)),
+        # the stream PIDs of the channel from its PMT, when the channel list
+        # knows only its PMT PID (a search that gave up before the PMT came):
+        # a dict of the Channel fields, kept so the next tuning filters them
+        "stream-pids": (GObject.SignalFlags.RUN_LAST, None, (object,)),
         # internet streams and Tvheadend: (kind, message) while the connection
         # is opened again; kind "reconnecting" or "reconnected"
         "connection": (GObject.SignalFlags.RUN_LAST, None, (str, str)),
@@ -1104,6 +1130,14 @@ class Capture(GObject.Object):
             self.channel.service_type = stype
             self.emit("service-type", stype)
 
+    def _learn_stream_pids(self, section):
+        """A channel the list knows only by its PMT PID makes LinDVB take the
+        whole transponder (Channel.has_stream_pids): with its PMT, keep the
+        stream PIDs on the channel, so the next tuning filters only them."""
+        learnt = learn_stream_pids(self.channel, section_bytes(section))
+        if learnt:
+            self.emit("stream-pids", learnt)
+
     def _tvh_eit_key(self, table_id, sid):
         """Tvheadend: the store key of an EIT section of the stream, or None to drop it.
 
@@ -1424,6 +1458,8 @@ class Capture(GObject.Object):
                     elif section.section_type == GstMpegts.SectionType.SDT and \
                             section.table_id == 0x42:
                         self._learn_service_type(section)
+                    elif section.section_type == GstMpegts.SectionType.PMT:
+                        self._learn_stream_pids(section)
                     elif section.table_id in (0x40, 0x41) and self._tvh is None:
                         self.emit("nit", section_bytes(section))
                     if self._atsc is not None:

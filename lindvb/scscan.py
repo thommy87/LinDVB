@@ -14,7 +14,7 @@ from . import fdwait
 from .scanprogress import report_channels
 from .ca import SectionAssembler, ts_pid
 from .channels import Channel, SAT_SYSTEMS, parse_dvbv5
-from .tsanalysis import parse_pat, parse_pmt_full, parse_sdt, section_header
+from .tsanalysis import apply_pmt, parse_pat, parse_pmt_full, parse_sdt, section_header
 
 PAT_PID, NIT_PID, SDT_PID = 0x00, 0x10, 0x11
 RADIO_TYPES = {0x02, 0x07, 0x0A}
@@ -132,24 +132,7 @@ class TransponderScan:
                         pmt_pid=pmt_pid, encrypted=bool(info.get("scrambled")),
                         service_type=info.get("type", 0))
             if pmt:
-                c.pcr_pid = pmt["pcr_pid"]
-                c.encrypted = c.encrypted or bool(pmt["ca"])
-                for pid, d in pmt["streams"]:
-                    kind = d.get("kind")
-                    if kind == "video" and not c.video_pid:
-                        c.video_pid = pid
-                    elif kind == "audio":
-                        c.audio_pids.append(pid)
-                    elif kind == "teletext" and not c.teletext_pid:
-                        c.teletext_pid = pid
-                    elif kind == "subtitle":
-                        c.subtitle_pids.append(pid)
-                    elif d.get("ait"):
-                        c.ait_pid = c.ait_pid or pid
-                    else:
-                        c.data_pids.append(pid)
-                    if d.get("ca"):
-                        c.encrypted = True
+                apply_pmt(c, pmt)
             c.radio = info.get("type") in RADIO_TYPES or (pmt is not None and not c.video_pid
                                                          and bool(c.audio_pids))
             if pmt is None and not info:
