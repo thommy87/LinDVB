@@ -33,7 +33,7 @@ jobs:
       - name: Tools
         run: pacman -Syu --noconfirm --needed git openssh pacman-contrib
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build and install the package
         # makepkg refuses to run as root

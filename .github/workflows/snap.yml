@@ -71,7 +71,7 @@ jobs:
             runner: ubuntu-24.04-arm
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
 
@@ -131,7 +131,7 @@ jobs:
         run: |
           echo "::notice title=Snap Store::SNAPCRAFT_STORE_CREDENTIALS is not set, so the tested ${TAG} was not released to ${CHANNEL} (see docs/STORES.md)."
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.SNAPCRAFT_STORE_CREDENTIALS != ''
         with:
           ref: ${{ env.TAG }}

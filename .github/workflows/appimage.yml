@@ -25,7 +25,7 @@ jobs:
       contents: write
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -133,7 +133,7 @@ jobs:
 
       # CI artifacts only for pushes, kept briefly: the Actions storage quota is small.
       # Release builds upload straight to the release instead.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'push'
         # a full artifact store must not turn the push build red
         continue-on-error: true

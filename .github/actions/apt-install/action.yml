@@ -32,7 +32,7 @@ runs:
         echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
         echo "key=$prefix$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
 
-    - uses: actions/cache/restore@v4
+    - uses: actions/cache/restore@v6
       id: cache
       with:
         path: ~/.cache/apt-debs/*.deb
@@ -54,7 +54,7 @@ runs:
       shell: bash
       run: '"$GITHUB_ACTION_PATH/apt-install.sh" prune ~/.cache/apt-debs'
 
-    - uses: actions/cache/save@v4
+    - uses: actions/cache/save@v6
       if: steps.cache.outputs.cache-matched-key != steps.key.outputs.key
       with:
         path: ~/.cache/apt-debs/*.deb
