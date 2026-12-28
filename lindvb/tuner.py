@@ -212,6 +212,14 @@ class SegmentReader:
             self.offset += len(data)
             return data
         if self.idx + 1 in self.store.indices():
+            # The writer may have appended the tail of this segment between
+            # the empty read above and the appearance of the next segment.
+            # Drain it first, or those bytes are lost and the demuxer sees a
+            # continuity break (blocky picture until the next I-frame).
+            data = self.file.read(n)
+            if data:
+                self.offset += len(data)
+                return data
             self.idx += 1
             self._open()
             return b""
