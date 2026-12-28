@@ -266,6 +266,22 @@ def held_contexts(sink):
     return sorted(types)
 
 
+def source_scan(caps):
+    """{'interlace-mode': ..., 'field-order': ...} of raw video ``caps`` as
+    the decoder hands them on; empty without caps or the fields."""
+    out = {}
+    if caps is None or not caps.get_size():
+        return out
+    s = caps.get_structure(0)
+    if not s.get_name().startswith("video/x-raw"):
+        return out
+    for k in ("interlace-mode", "field-order"):
+        if s.has_field(k):
+            v = s.get_value(k)
+            out[k] = v if isinstance(v, str) else str(v)
+    return out
+
+
 def output_label(kind):
     """How the picture reaches the screen (VideoBin.kind), for the analyser."""
     if kind == "copy":
@@ -682,6 +698,7 @@ class Player(GObject.Object):
         self.apply_decoder_setting()
         self.video_decoder = None       # (factory, backend) decoding the video now
         self.video_deinterlacer = None  # factory name of the deinterlacer in use
+        self._vfilter = None            # the video filter bin (deinterlacer, ...)
         self.video = VideoBin(picture, gtk4_sink_wanted(settings))
         debuglog.write("Player", f"video output: {self.video.kind}")
         self.playbin = None
@@ -895,6 +912,7 @@ class Player(GObject.Object):
         vf.add_pad(Gst.GhostPad.new("sink", first))
         vf.add_pad(Gst.GhostPad.new("src", chain[-1].get_static_pad("src")))
         pb.set_property("video-filter", vf)
+        self._vfilter = vf
         asink = self._passthrough_sink()
         if asink is not None:
             # no audio filter: playsink keeps it in the chain when a track
@@ -3937,6 +3955,10 @@ class Player(GObject.Object):
                 if s.has_field(k):
                     v = s.get_value(k)
                     out[k] = v if isinstance(v, str) else str(v)
+        # the frame at the sink has passed the deinterlacer and is progressive
+        # by then: the scan the broadcaster sends (576i) is read in front of it
+        pad = self._vfilter.get_static_pad("sink") if self._vfilter else None
+        out.update(source_scan(pad.get_current_caps() if pad else None))
         if self.video_decoder:
             out["decoder"] = hwaccel.describe(self.video_decoder)
             out["hardware"] = self.video_decoder[1] not in (None, "", "software")
