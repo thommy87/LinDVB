@@ -312,6 +312,7 @@ class LinDVBApp(Gtk.Application):
         step("CI modules", en50221.close_all)
         if self.window:
             step("settings", self.window.settings.save)
+            step("players", self._stop_players)
         step("timers", self.timers.stop_all)
         for session in list(self.analysis_sessions):
             step("analysis", session.stop)
@@ -320,6 +321,16 @@ class LinDVBApp(Gtk.Application):
         step("ratings", self.ratings.stop)
         step("guide", self.epg.save)
         Gtk.Application.do_shutdown(self)
+
+    def _stop_players(self):
+        """Stop every pipeline that shows a picture. One that still draws while
+        the process exits crashed in the OpenGL driver (gtk4paintablesink)."""
+        from .ui.pip import MosaicWindow
+        for win in self.get_windows():
+            if isinstance(win, MosaicWindow):
+                win.stop()
+        self.window.pip.player.stop()
+        self.window.player.stop()
 
     # -- EPG -------------------------------------------------------------------
     def on_eit(self, _cap, key, events):
