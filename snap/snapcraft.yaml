@@ -127,6 +127,7 @@ parts:
       - gir1.2-webkit-6.0 # HbbTV: WebKitGTK 6 with its JavaScriptCore, see the layout
       - dvb-tools
       - dtv-scan-tables
+      - libdvbcsa1        # softcam descrambling (Preferences > Conditional access)
 
   # The GNOME content snap (gnome-46-2404, mounted at $SNAP/gnome-platform) ships
   # its own, much newer GTK stack: GLib 2.86, Pango 1.56, HarfBuzz 12, GTK 4.20.
