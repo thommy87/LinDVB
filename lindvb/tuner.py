@@ -418,11 +418,13 @@ class Capture(GObject.Object):
             # descrambler in push mode: tsparse would pull from the file.)
             # Whole packets per buffer, as dvbsrc reads them: the descrambler
             # passes a packet split across two buffers on as it is.
+            # Only with a softcam or stream filters; else the file goes straight in.
+            descramble = f"blocksize={TS_BLOCK} ! identity name=descramble ! queue" \
+                if self.ca is not None or self._filters else ""
             src = Gst.parse_bin_from_description(
-                f'filesrc location="{test_ts}" blocksize={TS_BLOCK} '
-                '! identity name=testdescramble '
-                '! queue ! tsparse set-timestamps=true ! clocksync sync-to-first=true', True)
-            self._test_descr = src.get_by_name("testdescramble")
+                f'filesrc location="{test_ts}" {descramble} '
+                '! tsparse set-timestamps=true ! clocksync sync-to-first=true', True)
+            self._test_descr = src.get_by_name("descramble")
         else:
             props = dvbsrc_properties(channel, settings, adapter, frontend, self._lnb)
             reconnect = bool(settings.get("stream_reconnect", True))
@@ -517,8 +519,7 @@ class Capture(GObject.Object):
             if not self._pmt_pid:
                 self._pat_asm = SectionAssembler()     # find the PMT PID in the PAT
             self.ca.start(channel)
-        if self.ca is not None or self._filters:
-            descr = descr or test_descr
+        descr = descr or test_descr
         if descr is not None:
             # the same probe runs the plugin stream filters (also without CA)
             self._ca_pushing = False
