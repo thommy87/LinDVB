@@ -1056,3 +1056,51 @@ def test_gst_reader_starts_again_when_time_jumps_back(monkeypatch):
     broken.clear()
     r._jumped_back(gen - 1, name, seconds)        # an old pipeline's: ignored
     assert not broken
+
+
+# -- the start-bitrate of adaptive streams ------------------------------------------
+
+def test_start_bitrate_follows_a_slow_connection():
+    assert ipstream.start_bitrate(0) == ipstream.START_BITRATE_MAX         # nothing measured
+    assert ipstream.start_bitrate(100_000_000) == ipstream.START_BITRATE_MAX
+    assert ipstream.start_bitrate(4_000_000) == 3_000_000                  # weak Wi-Fi
+    assert ipstream.start_bitrate(100_000) == ipstream.START_BITRATE_MIN
+
+
+def test_measured_bandwidth_is_kept_between_runs(tmp_path, monkeypatch):
+    f = tmp_path / "bandwidth"
+    monkeypatch.setattr(ipstream, "_bandwidth_file", lambda: f)
+    monkeypatch.setattr(ipstream, "_bandwidth", None)
+    assert ipstream.measured_bandwidth() == 0
+    assert ipstream.adaptive_demux_settings()["start-bitrate"] == ipstream.START_BITRATE_MAX
+    ipstream.note_bandwidth(4_000_000)
+    ipstream.note_bandwidth(0)                       # no measurement: kept
+    assert f.read_text().strip() == "4000000"
+    monkeypatch.setattr(ipstream, "_bandwidth", None)               # the next run
+    assert ipstream.adaptive_demux_settings()["start-bitrate"] == 3_000_000
+    assert ipstream.adaptive_demux_settings()["low-watermark-time"] == \
+        ipstream.ADAPTIVE_DEMUX_SETTINGS["low-watermark-time"]
+    f.write_text("garbage\n")
+    monkeypatch.setattr(ipstream, "_bandwidth", None)
+    assert ipstream.measured_bandwidth() == 0
+
+
+def test_a_stream_behind_real_time_lowers_the_next_start(tmp_path, monkeypatch):
+    f = tmp_path / "bandwidth"
+    monkeypatch.setattr(ipstream, "_bandwidth_file", lambda: f)
+    monkeypatch.setattr(ipstream, "_bandwidth", None)
+    # weak Wi-Fi: 2.2 MB and 3.9 s of picture in 24 s (the Widevine test stream)
+    ipstream.judge_bandwidth(2_337_216, 24, 3.9)
+    assert ipstream.measured_bandwidth() == 2_337_216 * 8 // 24
+    assert ipstream.start_bitrate() == 584_304       # 0.75 of 779 kbit/s
+    ipstream.judge_bandwidth(1000, 1, 0)             # too short to tell: kept
+    assert ipstream.measured_bandwidth()
+    # kept up at the lower start, at 1.6 Mbit/s: raised, not forgotten
+    ipstream.judge_bandwidth(4_000_000, 20, 30)
+    assert ipstream.measured_bandwidth() == 1_600_000
+    ipstream.judge_bandwidth(1_000_000, 20, 30)      # kept up, less came: not lowered
+    assert ipstream.measured_bandwidth() == 1_600_000
+    # faster than the full start-bitrate needs: forgotten
+    ipstream.judge_bandwidth(12_000_000, 10, 30)
+    assert ipstream.measured_bandwidth() == 0 and not f.exists()
+    assert ipstream.start_bitrate() == ipstream.START_BITRATE_MAX

@@ -65,7 +65,7 @@ SUBTITLE_OVERLAY_WAIT_S = 1.0
 SPECTRUM_BINS = 256
 SPECTRUM_INTERVAL = 33_333_333      # ns, 30 updates per second
 # hlsdemux2 / dashdemux2: start on a good quality (see lindvb.ipstream)
-from .ipstream import (ADAPTIVE_DEMUX_SETTINGS, META_REPEAT, REFUSED_CODES, Retry,  # noqa: E402
+from .ipstream import (adaptive_demux_settings, META_REPEAT, REFUSED_CODES, Retry,  # noqa: E402
                        fetch_manifest, find_meta, host_addresses, rendition_for_pid,
                        resolve_redirects, setup_http_source)
 from .streaminfo import (handover_master, hls_stream_name, parse_dash_audio, parse_hls,  # noqa: E402
@@ -1362,7 +1362,7 @@ class Player(GObject.Object):
         if f and f.get_name() == "dashdemux":
             self._dash = True
         if f and f.get_name() in ("hlsdemux2", "dashdemux2"):
-            for k, v in ADAPTIVE_DEMUX_SETTINGS.items():
+            for k, v in adaptive_demux_settings().items():
                 if element.find_property(k) is not None:
                     element.set_property(k, v)
         if f and f.get_name() in ("dashdemux", "dashdemux2") and self.uri:
