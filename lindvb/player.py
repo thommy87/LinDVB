@@ -643,7 +643,12 @@ class VideoBin:
         buf = sample.get_buffer()
         ok, mapinfo = buf.map(Gst.MapFlags.READ)
         if ok:
-            data = GLib.Bytes.new(mapinfo.data)
+            # bytes() first: with gst-python installed, mapinfo.data is a
+            # memoryview, which GLib.Bytes.new() reads element by element
+            # (129 ms for one 720p frame instead of 0.5 ms, so the picture
+            # stuttered and one core was busy; without gst-python it is bytes
+            # already and bytes() keeps it as it is)
+            data = GLib.Bytes.new(bytes(mapinfo.data))
             buf.unmap(mapinfo)
             first = self._pending is None
             self._pending = (data, info.width, info.height, info.stride[0])

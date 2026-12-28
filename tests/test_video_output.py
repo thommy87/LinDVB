@@ -81,6 +81,32 @@ def test_switched_off_copies_the_frames():
                if e.get_factory() is not None)
 
 
+def test_copying_a_frame_is_fast_with_gst_python_too(monkeypatch):
+    """With gst-python, a mapped buffer's data is a memoryview, which
+    GLib.Bytes.new() took 129 ms per 720p frame to read."""
+    if not Gtk.init_check():
+        pytest.skip("no display")
+    vb = player_mod.VideoBin(Gtk.Picture(), False)
+    frame = bytes(1280 * 720 * 4)
+    caps = Gst.Caps.from_string("video/x-raw,format=RGBx,width=1280,height=720,framerate=50/1")
+    sample = Gst.Sample.new(Gst.Buffer.new_wrapped(frame), caps, None, None)
+    real_map = Gst.Buffer.map
+
+    def map_as_memoryview(buf, flags):
+        ok, info = real_map(buf, flags)
+        return ok, types.SimpleNamespace(data=memoryview(bytes(info.data)), info=info)
+    monkeypatch.setattr(Gst.Buffer, "map", map_as_memoryview)
+    monkeypatch.setattr(Gst.Buffer, "unmap", lambda buf, mi: None)
+    monkeypatch.setattr(player_mod.GLib, "idle_add", lambda *a: 0)
+    sink = types.SimpleNamespace(emit=lambda sig: sample)
+    t0 = time.perf_counter()
+    for _ in range(10):
+        vb._on_sample(sink)
+    assert (time.perf_counter() - t0) / 10 < 0.02
+    data, w, h, _stride = vb._pending
+    assert (w, h) == (1280, 720) and data.get_size() == len(frame)
+
+
 def _fake_gtk4(monkeypatch, gl_context):
     """gtk4paintablesink stand-in: an identity whose paintable has *gl-context*."""
     paintable = types.SimpleNamespace(

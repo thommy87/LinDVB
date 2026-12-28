@@ -21,6 +21,7 @@ import os
 FE_GET_PROPERTY = 0x80106F53
 FE_READ_STATUS = 0x80046F45
 FE_READ_SIGNAL_STRENGTH = 0x80026F47
+FE_READ_SNR = 0x80026F48
 # "not supported" answers: the kernel's ENOTSUPP (524), EOPNOTSUPP, ENOTTY
 V3_UNSUPPORTED = (524, 95, 25)
 
@@ -209,6 +210,21 @@ class Frontend:
         except OSError as e:
             return e.errno not in V3_UNSUPPORTED
         return True
+
+    def v3_read(self):
+        """{"signal", "snr"} (0..65535) of the old DVB API v3, as dvbsrc reads
+        them; those the driver refuses are left out."""
+        out = {}
+        if self.fd is None:
+            return out
+        for key, req in (("signal", FE_READ_SIGNAL_STRENGTH), ("snr", FE_READ_SNR)):
+            buf = ctypes.c_uint16(0)
+            try:
+                fcntl.ioctl(self.fd, req, buf)
+            except OSError:
+                continue
+            out[key] = buf.value
+        return out
 
     def tuning(self):
         if self.fd is None:
