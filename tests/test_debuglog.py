@@ -108,6 +108,32 @@ def test_gstreamer_warnings_land_in_the_log(log):
     assert "GStreamer" in text and "lindvb-test.ts" in text, text
 
 
+def test_mpegts_section_warnings_stay_out_of_the_log(log):
+    import gi
+    gi.require_version("Gst", "1.0")
+    from gi.repository import Gst
+    Gst.init(None)
+    if Gst.ElementFactory.find("tsparse") is None:
+        pytest.skip("no tsparse (gst-plugins-bad)")
+    debuglog.configure({"debug_mode": True}, log_path=log)
+    Gst.ElementFactory.make("tsparse")          # registers the mpegts categories
+    for name in debuglog._GST_QUIET:
+        cat = _gst_category(Gst, name)
+        assert cat is not None, name
+        assert cat.get_threshold() == Gst.DebugLevel.ERROR, name
+    assert _gst_category(Gst, "GST_ELEMENT_FACTORY").get_threshold() >= Gst.DebugLevel.WARNING
+    debuglog.configure({}, log_path=log)
+    for name in debuglog._GST_QUIET:
+        assert _gst_category(Gst, name).get_threshold() == Gst.debug_get_default_threshold()
+
+
+def _gst_category(Gst, name):
+    for cat in Gst.debug_get_all_categories():
+        if cat.get_name() == name:
+            return cat
+    return None
+
+
 def test_the_same_gstreamer_warning_is_counted(log, monkeypatch):
     """h264parse warned ~300 times at every stream start (log of 01.12.):
     warnings from one place become one line and a count, also with another

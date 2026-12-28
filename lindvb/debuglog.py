@@ -626,6 +626,15 @@ def _uninstall():
 
 _GST_PREV = None
 
+# GStreamer's MPEG-TS section parsers warn about every section they cannot
+# use. With the whole transponder (pids 8192) both the capture's tsparse and
+# the playback's tsdemux parse the sections of every service, and partial
+# sections at the PID filter's edges make them warn without end: about
+# 20 million lines in one day (debug log of 28.12., ARD alpha HD), with
+# GStreamer formatting each one and this log counting it. They say nothing
+# about the watched channel, so only their errors are logged.
+_GST_QUIET = ("mpegts", "mpegtspacketizer")
+
 
 def _gst_log(category, level, file, function, line, obj, message, *_user):
     if not _on:
@@ -652,6 +661,8 @@ def _hook_gstreamer():
         Gst.debug_add_log_function(_gst_log, None)
         if _GST_PREV < Gst.DebugLevel.WARNING:
             Gst.debug_set_default_threshold(Gst.DebugLevel.WARNING)
+        for name in _GST_QUIET:
+            Gst.debug_set_threshold_for_name(name, Gst.DebugLevel.ERROR)
         Gst.debug_set_active(True)
         _gst_hooked = True
     except Exception:  # noqa: BLE001 - a GStreamer without a debug system
@@ -665,6 +676,8 @@ def _unhook_gstreamer():
     try:
         from gi.repository import Gst
         Gst.debug_remove_log_function(_gst_log)
+        for name in _GST_QUIET:
+            Gst.debug_unset_threshold_for_name(name)
         if _GST_PREV is not None:
             Gst.debug_set_default_threshold(_GST_PREV)
     except Exception:  # noqa: BLE001
