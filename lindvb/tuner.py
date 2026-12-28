@@ -24,7 +24,7 @@ from gi.repository import GLib, GObject, Gst  # noqa: E402
 from .epg import section_bytes  # noqa: E402
 from .tsanalysis import apply_pmt, parse_pmt_full, sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
-from . import debuglog, delivery, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, scramblewatch, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
+from . import debuglog, delivery, demuxtap, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, scramblewatch, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
 try:
     gi.require_version("GstMpegts", "1.0")
@@ -41,6 +41,10 @@ UNICABLE_TRIES = 3
 TS_PACKET = 188
 # seconds between the signal figures passed on from dvbsrc (see Capture._frontend_stats)
 STATS_INTERVAL = 0.5
+# With a demux tap (lindvb.demuxtap) dvbsrc only tunes and passes the PAT;
+# LINDVB_CAPTURE_READER=dvbsrc lets dvbsrc read the stream as before
+TAP_DVBSRC_PIDS = "0"
+TAP_ENV = "LINDVB_CAPTURE_READER"
 
 
 def pat_programs(raw):
@@ -354,6 +358,8 @@ class Capture(GObject.Object):
             self._uc = None
         self._lnb = tunerprofiles.tuner_lnb(self.tuner, settings)
         self._direct = None
+        self._tap = None                 # demuxtap.DemuxTap: reads the stream instead of dvbsrc
+        self._tap_src = None             # ... into this appsrc
         self._uc_tries = 0
         # Conditional access for the user's own encrypted channels: a provider
         # supplies control words (from an external softcam or a CI module) and
@@ -457,7 +463,10 @@ class Capture(GObject.Object):
                 src = Gst.ElementFactory.make("dvbsrc", "src")
                 if src is None:
                     raise RuntimeError("GStreamer element 'dvbsrc' is missing (gst-plugins-bad).")
+                self._tap = self._open_tap(adapter, frontend, props.get("pids", ""))
                 for k, v in props.items():
+                    if k == "pids" and self._tap is not None:
+                        v = TAP_DVBSRC_PIDS      # dvbsrc only tunes; the tap reads
                     Gst.util_set_object_arg(src, k, str(v))
             self._src = src
             self._pids = str(props.get("pids", ""))
@@ -483,7 +492,17 @@ class Capture(GObject.Object):
         filt = None
         if self._extras != frozenset(timeshift.EXTRAS):
             filt = Gst.ElementFactory.make("identity", "tracks")
-        chain = [e for e in (src, descr, parse, filt, sink) if e is not None]
+        head = src
+        if self._tap is not None:
+            # dvbsrc tunes and passes the PAT to nowhere; the stream comes from the tap
+            self._tap_src = head = self._appsrc("tap")
+            idle = Gst.ElementFactory.make("fakesink", "tune-only")
+            idle.set_property("sync", False)
+            idle.set_property("async", False)
+            self.pipeline.add(src)
+            self.pipeline.add(idle)
+            src.link(idle)
+        chain = [e for e in (head, descr, parse, filt, sink) if e is not None]
         for e in chain:
             self.pipeline.add(e)
         for a, b in zip(chain, chain[1:]):
@@ -582,9 +601,58 @@ class Capture(GObject.Object):
         self._probes = []
 
     @staticmethod
-    def _appsrc():
+    def _open_tap(adapter, frontend, pids):
+        """A DemuxTap for the capture's PIDs, or None: dvbsrc then reads as
+        before (a kernel or driver without multi-PID demux filters, or
+        LINDVB_CAPTURE_READER=dvbsrc)."""
+        if os.environ.get(TAP_ENV, "").strip().lower() == "dvbsrc" or \
+                not demuxtap.parse_pids(pids):
+            return None
+        tap = demuxtap.DemuxTap(adapter, frontend)
+        try:
+            tap.open(pids)
+        except OSError as e:
+            debuglog.write("Capture", f"adapter{adapter}: reading through dvbsrc "
+                                      f"(own demux filter refused: {e.strerror or e})")
+            return None
+        debuglog.write("Capture", f"adapter{adapter}: reading the stream in large chunks "
+                                  "from a demux filter of its own; dvbsrc tunes")
+        return tap
+
+    def _push_tap(self, data):
+        """Tap thread: hand a chunk of the stream to the pipeline."""
+        if not self.store.finished:
+            self._tap_src.emit("push-buffer", Gst.Buffer.new_wrapped(data))
+
+    def _start_tap(self):
+        threading.Thread(target=self._tap.read_loop, args=(self._push_tap,),
+                         daemon=True, name=f"tap{self.adapter}").start()
+        from .festats import Frontend
+        self._tap_fe = Frontend(self.adapter, self.frontend)
+        GLib.timeout_add(int(STATS_INTERVAL * 1000), self._poll_tap_stats)
+
+    def _poll_tap_stats(self):
+        """The signal figures dvbsrc would post every 100 buffers: it gets
+        only the PAT now, so they are read here."""
+        fe = getattr(self, "_tap_fe", None)
+        if self.store.finished or fe is None:
+            if fe is not None:
+                fe.close()
+                self._tap_fe = None
+            return False
+        st = directtune.dvb_stats(fe.read())
+        if "signal" not in st or "snr" not in st:
+            for k, v in fe.v3_read().items():
+                st.setdefault(k, v)
+        if st != self.stats:
+            self.stats = st
+            self.emit("stats", st)
+        return True
+
+    @staticmethod
+    def _appsrc(name="src"):
         """The source for a stream LinDVB reads itself (single cable, SAT>IP)."""
-        src = Gst.ElementFactory.make("appsrc", "src")
+        src = Gst.ElementFactory.make("appsrc", name)
         src.set_property("caps", Gst.Caps.from_string(
             "video/mpegts,systemstream=true,packetsize=188"))
         Gst.util_set_object_arg(src, "format", "bytes")
@@ -644,11 +712,11 @@ class Capture(GObject.Object):
         if on and self._saved_pids is None and "8192" not in self._pids.split(":"):
             self._saved_pids = self._pids
             self._pids = "8192"
-            self._src.set_property("pids", "8192")
+            self._dvbsrc_pids("8192")
             return True
         if not on and self._saved_pids is not None:
             self._pids, self._saved_pids = self._saved_pids, None
-            self._src.set_property("pids", self._pids)
+            self._dvbsrc_pids(self._pids)
             return True
         return False
 
@@ -817,8 +885,18 @@ class Capture(GObject.Object):
                 except OSError as e:
                     self.emit("error", f"Could not set the PID filter: {e.strerror}")
         else:
-            self._src.set_property("pids", pids)
+            self._dvbsrc_pids(pids)
             dvbfds.protect()                 # the new demux filters (lindvb.dvbfds)
+
+    def _dvbsrc_pids(self, pids):
+        """The PID filter of a local tuner: the tap's, else dvbsrc's."""
+        if self._tap is None:
+            self._src.set_property("pids", pids)
+            return
+        try:
+            self._tap.set_pids(pids)
+        except OSError as e:
+            self.emit("error", f"Could not set the PID filter: {e.strerror}")
 
     def add_channel(self, channel):
         """Carry *channel* too: it is on this transponder (main loop)."""
@@ -950,6 +1028,8 @@ class Capture(GObject.Object):
         if ret == Gst.StateChangeReturn.FAILURE:
             self._log_busy()
             self.emit("error", f"Could not open DVB adapter {self.adapter}.")
+        elif self._tap is not None:
+            self._start_tap()
         self._start_time_limit()
 
     def _log_busy(self):
@@ -1350,6 +1430,8 @@ class Capture(GObject.Object):
             self._v5_fe = False
         if self._direct is not None:
             self._direct.close()
+        if self._tap is not None:
+            self._tap.close()
         if self._satip is not None:
             self._satip.close()
         if self._hdhr is not None:

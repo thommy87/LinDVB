@@ -45,6 +45,9 @@ DMX_PES_OTHER = 20
 DMX_IMMEDIATE_START = 4
 ALL_PIDS = 0x2000
 DVR_BUFFER = 4 * 1024 * 1024
+# the reader waits this long after a read that emptied the buffer: a USB
+# tuner wakes it with every few packets otherwise (lindvb.demuxtap)
+READ_PAUSE = 0.02
 
 
 def tuning_properties(channel, if_khz):
@@ -183,6 +186,8 @@ class DirectTuner:
                 return
             if data:
                 deliver(data)
+            if len(data) < chunk:
+                self._sleep(READ_PAUSE)   # let the next packets gather (lindvb.demuxtap)
 
     def close(self):
         for fd in self.filters.values():

@@ -42,7 +42,10 @@ def test_scan_finds_the_virtual_service(table, tmp_path):
     assert ch.sid and ch.audio_pids and ch.frequency == 474000
 
 
-def test_tune_capture_and_epg(tmp_path, monkeypatch):
+@pytest.mark.parametrize("reader", ["tap", "dvbsrc"])
+def test_tune_capture_and_epg(tmp_path, monkeypatch, reader):
+    """dvbsrc tunes; the stream comes from LinDVB's own demux filter
+    (lindvb.demuxtap), or from dvbsrc with LINDVB_CAPTURE_READER=dvbsrc."""
     gi = pytest.importorskip("gi")
     gi.require_version("Gst", "1.0")
     from gi.repository import GLib, Gst
@@ -50,12 +53,17 @@ def test_tune_capture_and_epg(tmp_path, monkeypatch):
     if Gst.ElementFactory.find("dvbsrc") is None:
         pytest.skip("dvbsrc is missing (gst-plugins-bad)")
     from lindvb.config import DEFAULTS
-    from lindvb.tuner import Capture
+    from lindvb.tuner import TAP_ENV, Capture
 
+    if reader == "dvbsrc":
+        monkeypatch.setenv(TAP_ENV, "dvbsrc")
+    else:
+        monkeypatch.delenv(TAP_ENV, raising=False)
     ch = next(c for c in scan("vidtv-dvbt", tmp_path) if "beethoven" in c.name.lower())
     settings = dict(DEFAULTS, timeshift_dir=str(tmp_path / "ts"), timeshift_max_mb=256)
     adapter, frontend = VIDTV[0]
     cap = Capture(ch, adapter, frontend, settings)
+    assert (cap._tap is not None) == (reader == "tap")
     events, errors = [], []
     cap.connect("eit", lambda _c, key, evs: events.extend(evs))
     cap.connect("error", lambda _c, msg: errors.append(msg))
