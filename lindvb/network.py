@@ -277,7 +277,9 @@ def _socks_connect(proxy, host, port, timeout):
         if scheme in ("socks4", "socks4a"):
             _socks4(sock, host, port, scheme == "socks4a", urllib.parse.unquote(p.username or ""))
         else:
-            _socks5(sock, host, port, scheme == "socks5h",
+            # host names are resolved by the proxy for socks5 too (as GIO does
+            # for GStreamer and WebKit): no DNS query leaves this computer
+            _socks5(sock, host, port, True,
                     urllib.parse.unquote(p.username or ""), urllib.parse.unquote(p.password or ""))
     except Exception:
         sock.close()

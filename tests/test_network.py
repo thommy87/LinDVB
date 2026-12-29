@@ -286,7 +286,7 @@ def test_socks5_proxy(origin, scheme, login):
         purl = f"{scheme}://{auth}127.0.0.1:{lsock.getsockname()[1]}"
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),
                                              network.ProxyHandler(lambda u: purl))
-        host = "origin.test" if scheme == "socks5h" else "127.0.0.1"
+        host = "origin.test"           # resolved by the proxy, never here
         with opener.open(f"http://{host}:{origin}/logo.png", timeout=5) as r:
             assert r.read() == b"origin /logo.png"
         assert log == [(host, origin)]
@@ -308,3 +308,11 @@ def test_install_opener_follows_settings(origin, monkeypatch):
     finally:
         urllib.request.install_opener(None)
     assert asked == [f"http://127.0.0.1:{origin}/x"]
+
+
+def test_proxy_stays_out_of_logs():
+    from lindvb import debuglog
+    before = {"network_proxy": "system", "network_proxy_url": ""}
+    after = {"network_proxy": "manual", "network_proxy_url": "socks5h://proxy.example:1080"}
+    assert "proxy" not in debuglog.settings_changes(before, after)
+    assert "proxy.example" not in debuglog.settings_summary(after)

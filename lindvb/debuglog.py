@@ -60,7 +60,9 @@ def enabled():
 
 # -- privacy -----------------------------------------------------------------
 
-_SECRET_KEY = re.compile(r"pin|pass|secret|token|key|cookie|uuid|auth|salt|session", re.I)
+# "proxy": the proxy address says where and how someone goes online; it stays
+# out of logs and problem reports
+_SECRET_KEY = re.compile(r"pin|pass|secret|token|key|cookie|uuid|auth|salt|session|proxy", re.I)
 _URL_USER = re.compile(r"(\b[a-z][a-z0-9+.-]*://)[^/\s@:]+(?::[^/\s@]*)?@", re.I)
 _URL_SECRET = re.compile(
     r"([?&;](?:[a-z0-9_-]*(?:token|key|pass|pwd|auth|sig|signature|session|sid|secret|"
