@@ -272,6 +272,8 @@ class MainWindow(Gtk.ApplicationWindow):
             "alignment": lambda: self.app.show_alignment(),
             "reception-log": lambda: self.app.show_reception_log(),
             "teletext": self.on_teletext, "record": self.on_record,
+            "teletext-hbbtv": self.on_teletext_hbbtv,
+            "teletext-classic": self.on_teletext_classic,
             "hbbtv": lambda: self.hbbtv.red_button(),
             "record-options": self.on_record_options,
             "fullscreen": self.request_fullscreen_toggle, "toggle-list": self.toggle_list,
@@ -596,8 +598,17 @@ class MainWindow(Gtk.ApplicationWindow):
         hb.pack_end(menu)
         hb.pack_end(Gtk.Button(icon_name="x-office-calendar-symbolic", action_name="win.epg",
                                tooltip_text=_("Programme guide (Ctrl+E)")))
+        self._ttx_menu = None
         self.ttx_btn = Gtk.Button(icon_name="lindvb-teletext-symbolic", action_name="win.teletext",
                                   tooltip_text=_("Teletext (Ctrl+Shift+T)"))
+        # held down (or right click): choose between the HbbTV and the classic teletext
+        hold = Gtk.GestureLongPress(delay_factor=2.0)
+        hold.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)    # before the button's own click
+        hold.connect("pressed", self._teletext_choice)
+        self.ttx_btn.add_controller(hold)
+        right = Gtk.GestureClick(button=3)
+        right.connect("pressed", lambda g, _n, x, y: self._teletext_choice(g, x, y))
+        self.ttx_btn.add_controller(right)
         hb.pack_end(self.ttx_btn)
         # HbbTV: like the red button of a remote control
         # like the TXT button: always there, greyed out when the channel has none
@@ -2875,14 +2886,15 @@ class MainWindow(Gtk.ApplicationWindow):
         """Enable the teletext button/action only when the live channel has teletext."""
         if not hasattr(self, "player"):
             return
-        c = self.current
-        has = bool(self.capture and c and (c.teletext_pid or self.player.has_teletext()))
-        decoder = Gst.ElementFactory.find("teletextdec") is not None
+        has, decoder = self._classic_teletext()
         hbb = getattr(self, "hbbtv", None)
         if hbb is not None and hbb.has_teletext_app:
             # HbbTV's digital teletext takes the TXT key (TS 102 796 7.2.3.2)
             self.lookup_action("teletext").set_enabled(True)
-            self.ttx_btn.set_tooltip_text(_("Teletext of the channel's interactive service (Ctrl+Shift+T)"))
+            tip = _("Teletext of the channel's interactive service (Ctrl+Shift+T)")
+            if has and decoder:
+                tip += "\n" + _("Press and hold to choose the classic teletext")
+            self.ttx_btn.set_tooltip_text(tip)
             return
         self.lookup_action("teletext").set_enabled(has and decoder)
         self.ttx_btn.set_tooltip_text(
@@ -2890,9 +2902,42 @@ class MainWindow(Gtk.ApplicationWindow):
             _("Teletext: decoder missing (gst-plugins-bad with libzvbi)") if has else
             _("Teletext: not available on this channel"))
 
+    def _classic_teletext(self):
+        """(the live channel broadcasts teletext, its decoder is there)"""
+        c = self.current
+        has = bool(self.capture and c and (c.teletext_pid or self.player.has_teletext()))
+        return has, Gst.ElementFactory.find("teletextdec") is not None
+
+    def _teletext_choice(self, gesture, _x, _y):
+        """The teletext button is held down: a menu with the HbbTV and the
+        classic teletext, where the channel has both. Otherwise the gesture is
+        let go, and the button works as for a short click."""
+        if not (self.hbbtv.has_teletext_app and all(self._classic_teletext())):
+            gesture.set_state(Gtk.EventSequenceState.DENIED)
+            return
+        gesture.set_state(Gtk.EventSequenceState.CLAIMED)       # no click on release
+        m = Gio.Menu()
+        m.append(_("Teletext") + " (HbbTV)", "win.teletext-hbbtv")
+        m.append(_("Classic teletext"), "win.teletext-classic")
+        if self._ttx_menu is not None:
+            self._ttx_menu.unparent()
+        self._ttx_menu = Gtk.PopoverMenu.new_from_model(m)
+        self._ttx_menu.set_parent(self.ttx_btn)
+        self._ttx_menu.popup()
+
     def on_teletext(self):
         if self.hbbtv.teletext_button():
             return
+        self._show_classic_teletext()
+
+    def on_teletext_hbbtv(self):
+        self.hbbtv.open_teletext_app()
+
+    def on_teletext_classic(self):
+        self.hbbtv.close_teletext_app()         # not both over each other
+        self._show_classic_teletext()
+
+    def _show_classic_teletext(self):
         if not self.capture:
             self.set_status(_("Teletext needs a DVB channel"))
             return

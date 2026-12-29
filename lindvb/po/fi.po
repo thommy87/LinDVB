@@ -7750,3 +7750,9 @@ msgstr "Ryhmä kanavaluettelossa"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Ryhmä, johon löydetyt kanavat tallennetaan (kanavaeditorin sarake ”Ryhmä”). Tyhjä: satelliitin tai alueen nimi. Useilla satelliiteilla tämä teksti tulee kunkin satelliitin nimen eteen."
+
+msgid "Classic teletext"
+msgstr "Perinteinen teksti-TV"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Valitse perinteinen teksti-TV pitämällä painettuna"

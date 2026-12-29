@@ -7656,3 +7656,9 @@ msgstr "Grupi në listën e kanaleve"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Grupi ku ruhen kanalet e gjetura (kolona “Grupi” e redaktuesit të kanaleve). Bosh: emri i satelitit ose i rajonit. Me disa satelitë ky tekst vendoset para emrit të çdo sateliti."
+
+msgid "Classic teletext"
+msgstr "Teleteksti klasik"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Mbajeni shtypur për të zgjedhur teletekstin klasik"

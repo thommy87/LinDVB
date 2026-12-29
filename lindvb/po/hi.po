@@ -7104,3 +7104,9 @@ msgstr "चैनल सूची में समूह"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "वह समूह जिसमें मिले चैनल सहेजे जाते हैं (चैनल संपादक का “समूह” कॉलम)। खाली: उपग्रह या क्षेत्र का नाम। कई उपग्रहों पर यह पाठ हर उपग्रह के नाम से पहले लगता है।"
+
+msgid "Classic teletext"
+msgstr "पारंपरिक टेलीटेक्स्ट"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "पारंपरिक टेलीटेक्स्ट चुनने के लिए दबाकर रखें"

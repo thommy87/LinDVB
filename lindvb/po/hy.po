@@ -7684,3 +7684,9 @@ msgstr "Խումբ ալիքների ցանկում"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Խումբը, որտեղ պահվում են գտնված ալիքները (ալիքների խմբագրիչի «Խումբ» սյունակը)։ Դատարկ՝ արբանյակի կամ տարածաշրջանի անունը։ Մի քանի արբանյակի դեպքում այս տեքստը դրվում է յուրաքանչյուր արբանյակի անունից առաջ։"
+
+msgid "Classic teletext"
+msgstr "Դասական տելետեքստ"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Սեղմեք և պահեք՝ դասական տելետեքստն ընտրելու համար"

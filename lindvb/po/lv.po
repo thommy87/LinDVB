@@ -7750,3 +7750,9 @@ msgstr "Grupa kanālu sarakstā"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Grupa, kurā tiek saglabāti atrastie kanāli (kanālu redaktora kolonna “Grupa”). Tukšs: satelīta vai reģiona nosaukums. Ja ir vairāki satelīti, šis teksts ir pirms katra satelīta nosaukuma."
+
+msgid "Classic teletext"
+msgstr "Klasiskais teleteksts"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Turiet nospiestu, lai izvēlētos klasisko teletekstu"

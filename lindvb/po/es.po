@@ -7679,3 +7679,9 @@ msgstr "Grupo en la lista de canales"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "El grupo en el que se guardan los canales encontrados (columna «Grupo» del editor de canales). Vacío: el nombre del satélite o de la región. Con varios satélites, este texto va delante del nombre de cada satélite."
+
+msgid "Classic teletext"
+msgstr "Teletexto clásico"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Mantenga pulsado para elegir el teletexto clásico"

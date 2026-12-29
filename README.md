@@ -97,7 +97,8 @@ them.
   captions of ISDB (Japan, South America, Philippines); WebVTT subtitles of HLS
   streams. Subtitles start switched off on every channel
 * Teletext window with page navigation, find, copy and save, opened from the "TXT"
-  button in the header bar (greyed out when the channel carries no teletext)
+  button in the header bar (greyed out when the channel carries no teletext); hold the
+  button down to choose between the HbbTV and the classic teletext
 * Picture in picture and a channel mosaic (nine channels at once) for internet channels
 * Radio visualisations, drawn on the graphics card (OpenGL) at full resolution:
   glow waves, nebula particles, light ribbons (threads of light over a

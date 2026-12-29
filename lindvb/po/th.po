@@ -7656,3 +7656,9 @@ msgstr "กลุ่มในรายการช่อง"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "กลุ่มที่ใช้เก็บช่องที่พบ (คอลัมน์ “กลุ่ม” ในตัวแก้ไขช่อง) ว่าง: ชื่อดาวเทียมหรือภูมิภาค หากมีหลายดาวเทียม ข้อความนี้จะอยู่หน้าชื่อของแต่ละดาวเทียม"
+
+msgid "Classic teletext"
+msgstr "เทเลเท็กซ์แบบดั้งเดิม"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "กดค้างไว้เพื่อเลือกเทเลเท็กซ์แบบดั้งเดิม"

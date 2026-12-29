@@ -7750,3 +7750,9 @@ msgstr "Skupina v seznamu kanálů"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Skupina, do které se uloží nalezené kanály (sloupec „Skupina“ v editoru kanálů). Prázdné: název satelitu nebo oblasti. U více satelitů je tento text před názvem každého satelitu."
+
+msgid "Classic teletext"
+msgstr "Klasický teletext"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Podržením vyberete klasický teletext"

@@ -7750,3 +7750,9 @@ msgstr "Группа в списке каналов"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Группа, в которую сохраняются найденные каналы (столбец «Группа» в редакторе каналов). Пусто: название спутника или региона. При нескольких спутниках этот текст ставится перед названием каждого спутника."
+
+msgid "Classic teletext"
+msgstr "Классический телетекст"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Нажмите и удерживайте, чтобы выбрать классический телетекст"

@@ -7696,3 +7696,9 @@ msgstr "頻道清單中的群組"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "儲存找到之頻道的群組（頻道編輯器的「群組」欄）。留空：衛星或地區的名稱。多個衛星時，此文字放在每個衛星名稱之前。"
+
+msgid "Classic teletext"
+msgstr "傳統圖文電視"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "長按可選擇傳統圖文電視"

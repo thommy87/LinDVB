@@ -7750,3 +7750,9 @@ msgstr "Groep in de zenderlijst"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "De groep waaronder de gevonden zenders worden opgeslagen (kolom „Groep” van de zendereditor). Leeg: de naam van de satelliet of regio. Bij meerdere satellieten staat deze tekst voor de naam van elke satelliet."
+
+msgid "Classic teletext"
+msgstr "Klassieke teletekst"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Houd ingedrukt om de klassieke teletekst te kiezen"
