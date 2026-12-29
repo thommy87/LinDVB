@@ -1062,6 +1062,11 @@ msgid "Search DVB-S2 transponders (HD)"
 msgstr "DVB-S2 ტრანსპონდერების ძებნა (HD)"
 
 msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} DVB-S ტრანსპონდერი ამ პოზიციების სიებიდან, DVB-S2-ის გარეშე."
+
+msgid ""
 "Off: only the DVB-S transponders of the list are searched, without the "
 "frequencies the network announces. For tuners that receive no DVB-S2."
 msgstr "გამორთული: იძებნება მხოლოდ სიის DVB-S ტრანსპონდერები, ქსელის მიერ გამოცხადებული სიხშირეების გარეშე. ტიუნერებისთვის, რომლებიც DVB-S2-ს ვერ იღებენ."

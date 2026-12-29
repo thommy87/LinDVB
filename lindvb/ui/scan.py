@@ -857,6 +857,7 @@ class ScanWindow(ScanEngine, Gtk.Window):
             "Off: only the DVB-S transponders of the list are searched, without the "
             "frequencies the network announces. For tuners that receive no DVB-S2."))
         self.dvbs2_row.set_visible(self.family == sl.SAT)
+        self.dvbs2.connect("notify::active", lambda *_a: self._show_info())
         more = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-set-card"],
                        margin_top=8)
         sv.settings_row(more, _("Search for additional frequencies (NIT)"), self.nit)
@@ -1041,6 +1042,18 @@ class ScanWindow(ScanEngine, Gtk.Window):
         only = entry[5]["only"]
         return satedit.only(tpl, only) if only is not None else tpl
 
+    def _with_dvbs2(self):
+        switch = getattr(self, "dvbs2", None)    # built after the first _show_info
+        return switch is None or switch.get_active()
+
+    def _searched_list(self, entry):
+        """What the row searches: _row_list without the DVB-S2 transponders when the
+        switch "Search DVB-S2 transponders" is off (a hand-ticked one stays)."""
+        tpl = self._row_list(entry)
+        if entry[5]["only"] is None and not self._with_dvbs2():
+            tpl = without_dvbs2(tpl)
+        return tpl
+
     def _open_transponders(self, entry):
         from .transponders import TransponderWindow
         choice = self._row_choice(entry)
@@ -1147,10 +1160,13 @@ class ScanWindow(ScanEngine, Gtk.Window):
             elif not jobs and self.sat_rows:
                 text = _("Tick the satellites to search.")
             elif jobs:
-                n = sum(len(self._row_list(e).transponders) for _c, _p, e in jobs)
+                n = sum(len(self._searched_list(e).transponders) for _c, _p, e in jobs)
                 if any(e[5]["only"] is not None for _c, _p, e in jobs):
                     text = _("{n} transponders; where only some are ticked, just those "
                              "are searched.").format(n=n)
+                elif not self._with_dvbs2():
+                    text = _("{n} DVB-S transponders from the lists of these positions, "
+                             "without DVB-S2.").format(n=n)
                 else:
                     text = _("{n} transponders from the lists of these positions; "
                              "the search adds the ones the network announces (NIT).").format(n=n)
@@ -1244,10 +1260,8 @@ class ScanWindow(ScanEngine, Gtk.Window):
             dvbs2 = self.dvbs2.get_active()
             self.app.settings["scan_dvbs2"] = dvbs2
             for n, (choice, port, entry) in enumerate(sat_jobs):
-                tpl = self._row_list(entry)
+                tpl = self._searched_list(entry)
                 whole = entry[5]["only"] is None
-                if whole and not dvbs2:
-                    tpl = without_dvbs2(tpl)
                 if not tpl.transponders:
                     continue
                 path = tmp / f"initial-{n}.conf"

@@ -1066,6 +1066,11 @@ msgid "Search DVB-S2 transponders (HD)"
 msgstr "Rechercher sur les transpondeurs DVB-S2 (HD)"
 
 msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} transpondeurs DVB-S des listes de ces positions, sans DVB-S2."
+
+msgid ""
 "Off: only the DVB-S transponders of the list are searched, without the "
 "frequencies the network announces. For tuners that receive no DVB-S2."
 msgstr "Désactivé : seuls les transpondeurs DVB-S de la liste sont recherchés, sans les fréquences annoncées par le réseau. Pour les tuners qui ne reçoivent pas le DVB-S2."
