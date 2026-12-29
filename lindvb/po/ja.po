@@ -3173,6 +3173,19 @@ msgstr "追加の周波数を検索する (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "無料放送のチャンネルだけを追加する"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "DVB-S2 トランスポンダーを検索 (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "これらの位置のリストから {n} 個の DVB-S トランスポンダー (DVB-S2 を除く)。"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "オフ: リストの DVB-S トランスポンダーのみを検索し、ネットワークが通知する周波数は検索しません。DVB-S2 を受信できないチューナー向けです。"
+
 msgid "Only update existing channels"
 msgstr "既存のチャンネルだけを更新する"
 

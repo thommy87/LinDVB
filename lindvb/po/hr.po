@@ -1062,6 +1062,19 @@ msgstr "Traži dodatne frekvencije (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Dodaj samo nekodirane kanale"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Pretraži DVB-S2 transpondere (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} DVB-S transpondera s popisa ovih pozicija, bez DVB-S2."
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Isključeno: pretražuju se samo DVB-S transponderi s popisa, bez frekvencija koje mreža najavljuje. Za tunere koji ne primaju DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Samo ažuriraj postojeće kanale"
 

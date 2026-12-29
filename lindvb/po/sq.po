@@ -1058,6 +1058,19 @@ msgstr "Kërko frekuenca shtesë (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Shto vetëm kanalet e lira"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Kërko në transponderët DVB-S2 (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} transponderë DVB-S nga listat e këtyre pozicioneve, pa DVB-S2."
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Joaktiv: kërkohen vetëm transponderët DVB-S të listës, pa frekuencat që njofton rrjeti. Për marrës që nuk marrin DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Përditëso vetëm kanalet ekzistuese"
 

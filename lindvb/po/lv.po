@@ -1062,6 +1062,19 @@ msgstr "Meklēt papildu frekvences (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Pievienot tikai bezmaksas kanālus"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Meklēt DVB-S2 transponderos (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} DVB-S transponderi no šo pozīciju sarakstiem, bez DVB-S2."
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Izslēgts: meklē tikai saraksta DVB-S transponderos, bez tīkla paziņotajām frekvencēm. Uztvērējiem, kas neuztver DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Tikai atjaunināt esošos kanālus"
 

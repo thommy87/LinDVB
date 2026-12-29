@@ -1062,6 +1062,19 @@ msgstr "Hledat další frekvence (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Přidávat jen volně šířené kanály"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Prohledat transpondéry DVB-S2 (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} transpondérů DVB-S ze seznamů těchto pozic, bez DVB-S2."
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Vypnuto: prohledají se jen transpondéry DVB-S ze seznamu, bez frekvencí, které ohlašuje síť. Pro tunery, které nepřijímají DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Jen aktualizovat existující kanály"
 

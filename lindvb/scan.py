@@ -102,6 +102,14 @@ def parse_transponder_ini(path):
     return TransponderList(name, kind, tps, str(path))
 
 
+def without_dvbs2(tplist):
+    """*tplist* without its DVB-S2 transponders: for tuners whose driver locks
+    none, where each of them costs a long wait (issue #378)."""
+    return TransponderList(tplist.name, tplist.kind,
+                           [t for t in tplist.transponders if t.delsys != "dvb-s2"],
+                           tplist.path)
+
+
 def write_scan_file(tplist, diseqc=-1):
     """Write an initial tuning file in dvbv5 format for dvbv5-scan."""
     out = []

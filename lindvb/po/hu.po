@@ -1062,6 +1062,19 @@ msgstr "További frekvenciák keresése (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Csak szabadon fogható csatornák hozzáadása"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "DVB-S2 transzponderek keresése (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} DVB-S transzponder ezen pozíciók listáiból, DVB-S2 nélkül."
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Ki: csak a lista DVB-S transzpondereit keresi, a hálózat által közölt frekvenciák nélkül. Olyan tunerekhez, amelyek nem veszik a DVB-S2-t."
+
 msgid "Only update existing channels"
 msgstr "Csak a meglévő csatornák frissítése"
 

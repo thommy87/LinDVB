@@ -1062,6 +1062,19 @@ msgstr "Fittex frekwenzi addizzjonali (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Żid biss stazzjonijiet b'xejn"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Fittex fit-transponders DVB-S2 (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} transponders DVB-S mil-listi ta' dawn il-pożizzjonijiet, mingħajr DVB-S2."
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Mitfi: jitfittxew biss it-transponders DVB-S tal-lista, mingħajr il-frekwenzi li jħabbar in-netwerk. Għal tuners li ma jirċevux DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Aġġorna biss l-istazzjonijiet eżistenti"
 

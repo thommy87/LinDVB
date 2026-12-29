@@ -1058,6 +1058,19 @@ msgstr "ค้นหาความถี่เพิ่มเติม (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "เพิ่มเฉพาะช่องฟรีทีวี"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "ค้นหาทรานสพอนเดอร์ DVB-S2 (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "ทรานสพอนเดอร์ DVB-S {n} รายการจากรายการของตำแหน่งเหล่านี้ ไม่รวม DVB-S2"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "ปิด: ค้นหาเฉพาะทรานสพอนเดอร์ DVB-S ในรายการ โดยไม่รวมความถี่ที่เครือข่ายประกาศ สำหรับจูนเนอร์ที่รับ DVB-S2 ไม่ได้"
+
 msgid "Only update existing channels"
 msgstr "อัปเดตเฉพาะช่องที่มีอยู่"
 

@@ -7308,6 +7308,22 @@ msgstr ""
 msgid "Only add free-to-air channels"
 msgstr ""
 
+#: lindvb/ui/scan.py
+msgid "Search DVB-S2 transponders (HD)"
+msgstr ""
+
+#: lindvb/ui/scan.py
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr ""
+
+#: lindvb/ui/scan.py
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr ""
+
 #: lindvb/ui/scan.py:833
 msgid "Update channel names"
 msgstr ""

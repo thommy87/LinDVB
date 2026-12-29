@@ -1058,6 +1058,19 @@ msgstr "搜尋其他頻率 (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "僅新增免費頻道"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "搜尋 DVB-S2 轉頻器 (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "來自這些位置清單的 {n} 個 DVB-S 轉頻器，不含 DVB-S2。"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "關閉：僅搜尋清單中的 DVB-S 轉頻器，不包括網路公布的頻率。適用於無法接收 DVB-S2 的調諧器。"
+
 msgid "Only update existing channels"
 msgstr "僅更新現有頻道"
 

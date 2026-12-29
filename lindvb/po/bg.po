@@ -1062,6 +1062,19 @@ msgstr "Търсене на допълнителни честоти (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Добавяне само на некодирани канали"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Търсене в DVB-S2 транспондери (HD)"
+
+msgid ""
+"{n} DVB-S transponders from the lists of these positions, without "
+"DVB-S2."
+msgstr "{n} DVB-S транспондера от списъците на тези позиции, без DVB-S2."
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Изключено: търсят се само DVB-S транспондерите от списъка, без честотите, обявени от мрежата. За тунери, които не приемат DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Само обновяване на съществуващи канали"
 
