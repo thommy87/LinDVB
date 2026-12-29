@@ -7750,3 +7750,57 @@ msgstr "Ομάδα στη λίστα καναλιών"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Η ομάδα στην οποία αποθηκεύονται τα κανάλια που βρέθηκαν (στήλη «Ομάδα» του επεξεργαστή καναλιών). Κενό: το όνομα του δορυφόρου ή της περιοχής. Με πολλούς δορυφόρους το κείμενο μπαίνει πριν από το όνομα κάθε δορυφόρου."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Διακομιστής μεσολάβησης και διασύνδεση δικτύου για ροές, οδηγούς προγράμματος, λογότυπα, ενημερώσεις και το πρόγραμμα περιήγησης HbbTV."
+
+msgid "Proxy server"
+msgstr "Διακομιστής μεσολάβησης"
+
+msgid "Proxy"
+msgstr "Μεσολαβητής"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Οι αλλαγές ισχύουν για νέες συνδέσεις. Η μετάβαση σε ή από «Χωρίς μεσολαβητή» ισχύει πλήρως μόνο μετά την επανεκκίνηση του LinDVB."
+
+msgid "Proxy address"
+msgstr "Διεύθυνση μεσολαβητή"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Για παράδειγμα http://proxy:3128 ή socks5://χρήστης:κωδικός@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Χωρίς μεσολαβητή για"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Ονόματα κεντρικών υπολογιστών, τομείς (.example.com) και δίκτυα (192.168.0.0/16), χωρισμένα με κόμματα. Αυτός ο υπολογιστής προσεγγίζεται πάντα απευθείας."
+
+msgid "Network interface"
+msgstr "Διασύνδεση δικτύου"
+
+msgid "Interface for multicast"
+msgstr "Διασύνδεση για πολυεκπομπή"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Η IPTV πολυεκπομπής (όπως το MagentaTV), η αναζήτηση διακομιστών SAT>IP και οι συνοδευτικές οθόνες HbbTV χρησιμοποιούν αυτή τη διασύνδεση. Το «Αυτόματα» ακολουθεί την προεπιλεγμένη διαδρομή."
+
+msgid "Ports"
+msgstr "Θύρες"
+
+msgid "Port for companion screens"
+msgstr "Θύρα για συνοδευτικές οθόνες"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "Θύρα TCP και UDP στην οποία ακούνε οι υπηρεσίες συνοδευτικών οθονών HbbTV, για κανόνα τείχους προστασίας. Το 0 παίρνει κάθε φορά μια ελεύθερη θύρα."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Μεσολαβητής επιφάνειας εργασίας (ρυθμίσεις συστήματος)"
+
+msgid "No proxy"
+msgstr "Χωρίς μεσολαβητή"
+
+msgid "Manual proxy"
+msgstr "Χειροκίνητος μεσολαβητής"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Εισαγάγετε μια διεύθυνση μεσολαβητή όπως http://proxy:3128 ή socks5://proxy:1080."

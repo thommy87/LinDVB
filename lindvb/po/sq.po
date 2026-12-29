@@ -7656,3 +7656,57 @@ msgstr "Grupi në listën e kanaleve"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Grupi ku ruhen kanalet e gjetura (kolona “Grupi” e redaktuesit të kanaleve). Bosh: emri i satelitit ose i rajonit. Me disa satelitë ky tekst vendoset para emrit të çdo sateliti."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Server ndërmjetës dhe ndërfaqe rrjeti për transmetimet, udhëzuesit e programeve, logot, përditësimet dhe shfletuesin HbbTV."
+
+msgid "Proxy server"
+msgstr "Server ndërmjetës"
+
+msgid "Proxy"
+msgstr "Ndërmjetës"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Ndryshimet vlejnë për lidhjet e reja. Kalimi te ose nga “Pa ndërmjetës” hyn plotësisht në fuqi vetëm pasi LinDVB të rinisë."
+
+msgid "Proxy address"
+msgstr "Adresa e ndërmjetësit"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Për shembull http://proxy:3128 ose socks5://përdorues:fjalëkalim@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Pa ndërmjetës për"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Emra hostesh, domene (.example.com) dhe rrjete (192.168.0.0/16), të ndara me presje. Ky kompjuter arrihet gjithmonë drejtpërdrejt."
+
+msgid "Network interface"
+msgstr "Ndërfaqja e rrjetit"
+
+msgid "Interface for multicast"
+msgstr "Ndërfaqja për multicast"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "IPTV multicast (si MagentaTV), kërkimi i serverëve SAT>IP dhe ekranet shoqëruese HbbTV e përdorin këtë ndërfaqe. Automatike ndjek rrugën e parazgjedhur."
+
+msgid "Ports"
+msgstr "Portat"
+
+msgid "Port for companion screens"
+msgstr "Porta për ekranet shoqëruese"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "Porta TCP dhe UDP ku dëgjojnë shërbimet e ekraneve shoqëruese HbbTV, për një rregull muri mbrojtës. 0 merr çdo herë një portë të lirë."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Ndërmjetësi i desktopit (cilësimet e sistemit)"
+
+msgid "No proxy"
+msgstr "Pa ndërmjetës"
+
+msgid "Manual proxy"
+msgstr "Ndërmjetës manual"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Jepni një adresë ndërmjetësi si http://proxy:3128 ose socks5://proxy:1080."

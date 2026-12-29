@@ -7750,3 +7750,57 @@ msgstr "Grúpa i liosta na gcainéal"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "An grúpa ina stóráiltear na cainéil a aimsíodh (colún “Grúpa” san eagarthóir cainéal). Folamh: ainm an tsatailít nó an réigiúin. Le roinnt satailítí, tagann an téacs seo roimh ainm gach satailíte."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Seachfhreastalaí agus comhéadan líonra do shruthanna, treoracha clár, lógónna, nuashonruithe agus brabhsálaí HbbTV."
+
+msgid "Proxy server"
+msgstr "Seachfhreastalaí"
+
+msgid "Proxy"
+msgstr "Seachfhreastalaí"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Baineann athruithe le naisc nua. Ní bhíonn éifeacht iomlán ag aistriú go “Gan seachfhreastalaí” nó uaidh go dtí go n-atosaítear LinDVB."
+
+msgid "Proxy address"
+msgstr "Seoladh an tseachfhreastalaí"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Mar shampla http://proxy:3128 nó socks5://úsáideoir:pasfhocal@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Gan seachfhreastalaí do"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Ainmneacha óstach, fearainn (.example.com) agus líonraí (192.168.0.0/16), scartha le camóga. Sroichtear an ríomhaire seo féin go díreach i gcónaí."
+
+msgid "Network interface"
+msgstr "Comhéadan líonra"
+
+msgid "Interface for multicast"
+msgstr "Comhéadan don ilchraoladh"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Úsáideann IPTV ilchraolta (mar MagentaTV), cuardach freastalaithe SAT>IP agus scáileáin chompánacha HbbTV an comhéadan seo. Leanann Uathoibríoch an bealach réamhshocraithe."
+
+msgid "Ports"
+msgstr "Calafoirt"
+
+msgid "Port for companion screens"
+msgstr "Calafort do scáileáin chompánacha"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "Calafort TCP agus UDP ar a n-éisteann seirbhísí scáileán compánach HbbTV, do riail balla dóiteáin. Tógann 0 calafort saor gach uair."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Seachfhreastalaí an deisce (socruithe córais)"
+
+msgid "No proxy"
+msgstr "Gan seachfhreastalaí"
+
+msgid "Manual proxy"
+msgstr "Seachfhreastalaí láimhe"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Cuir isteach seoladh seachfhreastalaí mar http://proxy:3128 nó socks5://proxy:1080."

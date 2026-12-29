@@ -251,7 +251,10 @@ def http_headers(extra=None):
 
 def setup_http_source(src):
     """A GStreamer HTTP source (souphttpsrc, curlhttpsrc) for a stream: send
-    our user agent and follow the redirects of a DVB-I gateway."""
+    our user agent and follow the redirects of a DVB-I gateway; the proxy
+    of the network settings."""
+    from . import network
+    network.setup_source(src)
     if src.find_property("user-agent") is not None:
         src.set_property("user-agent", user_agent())
     if src.find_property("automatic-redirect") is not None:
@@ -284,7 +287,8 @@ def resolve_redirects(url, timeout=REDIRECT_TIMEOUT, prefer_https=True, trace=No
     """
     steps = trace if trace is not None else []
     seen = []
-    opener = urllib.request.build_opener(_KeepMethod(seen, steps))
+    from . import network
+    opener = network.build_opener(_KeepMethod(seen, steps))
     req = urllib.request.Request(url, headers=http_headers(), method="GET")
     try:
         with opener.open(req, timeout=timeout) as resp:
@@ -1053,6 +1057,8 @@ class GstReader:
         f = source.get_factory()
         name = f.get_name() if f else ""
         if name == "udpsrc":
+            from . import network
+            network.setup_source(source)
             if ssm and source.find_property("multicast-source"):
                 source.set_property("multicast-source", ssm)
             if rtp:

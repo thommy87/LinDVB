@@ -7696,3 +7696,57 @@ msgstr "ჯგუფი არხების სიაში"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "ჯგუფი, რომელშიც ინახება ნაპოვნი არხები (არხების რედაქტორის სვეტი „ჯგუფი“). ცარიელი: თანამგზავრის ან რეგიონის სახელი. რამდენიმე თანამგზავრისას ეს ტექსტი თითოეული თანამგზავრის სახელის წინ დგას."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "პროქსი სერვერი და ქსელის ინტერფეისი ნაკადების, გადაცემების გზამკვლევების, ლოგოების, განახლებებისა და HbbTV ბრაუზერისთვის."
+
+msgid "Proxy server"
+msgstr "პროქსი სერვერი"
+
+msgid "Proxy"
+msgstr "პროქსი"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "ცვლილებები ვრცელდება ახალ კავშირებზე. „პროქსის გარეშე“-ზე გადასვლა ან მისგან დაბრუნება სრულად მოქმედებს მხოლოდ LinDVB-ის გადატვირთვის შემდეგ."
+
+msgid "Proxy address"
+msgstr "პროქსის მისამართი"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "მაგალითად http://proxy:3128 ან socks5://user:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "პროქსის გარეშე შემდეგისთვის"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "ჰოსტების სახელები, დომენები (.example.com) და ქსელები (192.168.0.0/16), მძიმეებით გამოყოფილი. ეს კომპიუტერი ყოველთვის პირდაპირ მიიღწევა."
+
+msgid "Network interface"
+msgstr "ქსელის ინტერფეისი"
+
+msgid "Interface for multicast"
+msgstr "ინტერფეისი მულტიკასტისთვის"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "მულტიკასტ IPTV (მაგ. MagentaTV), SAT>IP სერვერების ძებნა და HbbTV თანმხლები ეკრანები ამ ინტერფეისს იყენებს. ავტომატური მიჰყვება ნაგულისხმევ მარშრუტს."
+
+msgid "Ports"
+msgstr "პორტები"
+
+msgid "Port for companion screens"
+msgstr "პორტი თანმხლები ეკრანებისთვის"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP და UDP პორტი, რომელზეც HbbTV თანმხლები ეკრანების სერვისები უსმენს, ბრანდმაუერის წესისთვის. 0 ყოველ ჯერზე თავისუფალ პორტს იღებს."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "სამუშაო მაგიდის პროქსი (სისტემის პარამეტრები)"
+
+msgid "No proxy"
+msgstr "პროქსის გარეშე"
+
+msgid "Manual proxy"
+msgstr "ხელით მითითებული პროქსი"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "შეიყვანეთ პროქსის მისამართი, მაგ. http://proxy:3128 ან socks5://proxy:1080."

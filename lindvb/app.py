@@ -79,6 +79,8 @@ class LinDVBApp(Gtk.Application):
         LinDVB does (do_startup)."""
         Gst.init(None)
         self.settings = Settings()
+        from . import network
+        network.apply(self.settings, startup=True)     # before anything goes online
         from . import debuglog
         debuglog.configure(self.settings)
         i18n.setup(self.settings.get("language", ""))

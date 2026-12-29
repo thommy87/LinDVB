@@ -7750,3 +7750,57 @@ msgstr "المجموعة في قائمة القنوات"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "المجموعة التي تُحفظ فيها القنوات التي عُثر عليها (عمود «المجموعة» في محرر القنوات). فارغ: اسم القمر الصناعي أو المنطقة. مع عدة أقمار صناعية يوضع هذا النص قبل اسم كل قمر."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "خادم الوكيل وواجهة الشبكة للبث وأدلة البرامج والشعارات والتحديثات ومتصفح HbbTV."
+
+msgid "Proxy server"
+msgstr "خادم الوكيل"
+
+msgid "Proxy"
+msgstr "الوكيل"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "تسري التغييرات على الاتصالات الجديدة. لا يسري التبديل إلى «بلا وكيل» أو منه بالكامل إلا بعد إعادة تشغيل LinDVB."
+
+msgid "Proxy address"
+msgstr "عنوان الوكيل"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "مثلًا http://proxy:3128 أو socks5://user:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "بلا وكيل لـ"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "أسماء المضيفين والنطاقات (.example.com) والشبكات (192.168.0.0/16) مفصولة بفواصل. يُوصَل إلى هذا الحاسوب نفسه مباشرة دائمًا."
+
+msgid "Network interface"
+msgstr "واجهة الشبكة"
+
+msgid "Interface for multicast"
+msgstr "واجهة البث المتعدد"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "يستخدم IPTV بالبث المتعدد (مثل MagentaTV) والبحث عن خوادم SAT>IP وشاشات HbbTV المرافقة هذه الواجهة. «تلقائي» يتبع المسار الافتراضي."
+
+msgid "Ports"
+msgstr "المنافذ"
+
+msgid "Port for companion screens"
+msgstr "منفذ الشاشات المرافقة"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "منفذ TCP وUDP الذي تستمع عليه خدمات شاشات HbbTV المرافقة، لقاعدة جدار الحماية. القيمة 0 تأخذ منفذًا حرًا في كل مرة."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "وكيل سطح المكتب (إعدادات النظام)"
+
+msgid "No proxy"
+msgstr "بلا وكيل"
+
+msgid "Manual proxy"
+msgstr "وكيل يدوي"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "أدخل عنوان وكيل مثل http://proxy:3128 أو socks5://proxy:1080."

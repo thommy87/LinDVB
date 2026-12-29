@@ -7696,3 +7696,57 @@ msgstr "頻道清單中的群組"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "儲存找到之頻道的群組（頻道編輯器的「群組」欄）。留空：衛星或地區的名稱。多個衛星時，此文字放在每個衛星名稱之前。"
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "用於串流、節目表、台標、更新和 HbbTV 瀏覽器的代理伺服器和網路介面。"
+
+msgid "Proxy server"
+msgstr "代理伺服器"
+
+msgid "Proxy"
+msgstr "代理"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "變更對新連線生效。切換到「不使用代理」或從其切換回來，需重新啟動 LinDVB 後才完全生效。"
+
+msgid "Proxy address"
+msgstr "代理位址"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "例如 http://proxy:3128 或 socks5://user:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "不使用代理的位址"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "主機名稱、網域 (.example.com) 和網路 (192.168.0.0/16)，以逗號分隔。本機一律直接連線。"
+
+msgid "Network interface"
+msgstr "網路介面"
+
+msgid "Interface for multicast"
+msgstr "多播介面"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "多播 IPTV（如 MagentaTV）、SAT>IP 伺服器搜尋和 HbbTV 伴隨螢幕使用此介面。自動則依循預設路由。"
+
+msgid "Ports"
+msgstr "連接埠"
+
+msgid "Port for companion screens"
+msgstr "伴隨螢幕連接埠"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "HbbTV 伴隨螢幕服務監聽的 TCP 和 UDP 連接埠，用於防火牆規則。0 表示每次使用空閒的連接埠。"
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "桌面代理（系統設定）"
+
+msgid "No proxy"
+msgstr "不使用代理"
+
+msgid "Manual proxy"
+msgstr "手動代理"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "請輸入代理位址，例如 http://proxy:3128 或 socks5://proxy:1080。"

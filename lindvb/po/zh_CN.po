@@ -7696,3 +7696,57 @@ msgstr "频道列表中的分组"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "保存找到的频道的分组（频道编辑器的“分组”列）。留空：卫星或地区的名称。多个卫星时，此文本放在每个卫星名称之前。"
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "用于流媒体、节目指南、台标、更新和 HbbTV 浏览器的代理服务器和网络接口。"
+
+msgid "Proxy server"
+msgstr "代理服务器"
+
+msgid "Proxy"
+msgstr "代理"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "更改对新连接生效。切换到“不使用代理”或从其切换回来，需重启 LinDVB 后才完全生效。"
+
+msgid "Proxy address"
+msgstr "代理地址"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "例如 http://proxy:3128 或 socks5://user:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "不使用代理的地址"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "主机名、域名 (.example.com) 和网络 (192.168.0.0/16)，用逗号分隔。本机始终直接连接。"
+
+msgid "Network interface"
+msgstr "网络接口"
+
+msgid "Interface for multicast"
+msgstr "组播接口"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "组播 IPTV（如 MagentaTV）、SAT>IP 服务器搜索和 HbbTV 伴随屏使用此接口。自动则遵循默认路由。"
+
+msgid "Ports"
+msgstr "端口"
+
+msgid "Port for companion screens"
+msgstr "伴随屏端口"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "HbbTV 伴随屏服务监听的 TCP 和 UDP 端口，用于防火墙规则。0 表示每次使用空闲端口。"
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "桌面代理（系统设置）"
+
+msgid "No proxy"
+msgstr "不使用代理"
+
+msgid "Manual proxy"
+msgstr "手动代理"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "请输入代理地址，例如 http://proxy:3128 或 socks5://proxy:1080。"

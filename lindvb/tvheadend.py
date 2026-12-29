@@ -277,7 +277,9 @@ def _request_uri(url):
 def open_url(url, user="", password="", timeout=30, opener=None):
     """GET *url* and return the open response (the caller reads and closes
     it). Answers a 401 with the given login. Raises TvheadendError."""
-    opener = opener or urllib.request.build_opener()
+    if opener is None:
+        from . import network
+        opener = network.build_opener()
     headers = {"User-Agent": USER_AGENT}
     host = urllib.parse.urlsplit(url).netloc or url
     try:

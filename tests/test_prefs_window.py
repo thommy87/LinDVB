@@ -182,3 +182,26 @@ def test_sound_quality_profile_of_radio(prefs):
     assert prefs._rq_drop.get_model().get_n_items() == 4
     assert prefs._rq_profiles[prefs._rq_drop.get_selected()] == \
         streamquality.radio_profile(prefs.app.settings)
+
+
+def test_network_page(prefs):
+    """Preferences ▸ Network: the proxy entries only count for a manual
+    proxy, a wrong address keeps the window open on the page (issue #207)."""
+    assert "network" in [p.get_name() for p in prefs.stack.get_pages()]
+    assert prefs._proxy_drop.get_selected() == 0
+    assert not prefs._proxy_url.get_sensitive()
+    vals = prefs._network_values()
+    assert vals["network_proxy"] == "system" and vals["network_interface"] == ""
+    prefs._proxy_drop.set_selected(2)
+    assert prefs._proxy_url.get_sensitive() and prefs._proxy_ignore.get_sensitive()
+    prefs._proxy_url.set_text("no such thing://x")
+    assert prefs._network_values() is None
+    assert prefs._proxy_error.get_visible()
+    assert prefs.stack.get_visible_child_name() == "network"
+    prefs._proxy_url.set_text("proxy.lan:3128")
+    prefs._proxy_ignore.set_text("tv.lan; 192.168.0.0/16")
+    vals = prefs._network_values()
+    assert vals["network_proxy"] == "manual"
+    assert vals["network_proxy_url"] == "http://proxy.lan:3128"
+    assert vals["network_proxy_ignore"] == "tv.lan, 192.168.0.0/16"
+    assert "hbbtv_companion_port" in prefs.w

@@ -7750,3 +7750,57 @@ msgstr "Rühm kanalite loendis"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Rühm, kuhu leitud kanalid salvestatakse (kanaliredaktori veerg „Rühm”). Tühi: satelliidi või piirkonna nimi. Mitme satelliidi korral on see tekst iga satelliidi nime ees."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Puhverserver ja võrguliides voogude, saatekavade, logode, uuenduste ja HbbTV-brauseri jaoks."
+
+msgid "Proxy server"
+msgstr "Puhverserver"
+
+msgid "Proxy"
+msgstr "Puhverserver"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Muudatused kehtivad uutele ühendustele. Üleminek valikule „Puhverserverit pole“ või sellelt jõustub täielikult alles pärast LinDVB taaskäivitamist."
+
+msgid "Proxy address"
+msgstr "Puhverserveri aadress"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Näiteks http://proxy:3128 või socks5://kasutaja:parool@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Puhverserverita"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Hostinimed, domeenid (.example.com) ja võrgud (192.168.0.0/16) komadega eraldatult. Selle arvutiga ühendutakse alati otse."
+
+msgid "Network interface"
+msgstr "Võrguliides"
+
+msgid "Interface for multicast"
+msgstr "Multiedastuse liides"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Multiedastusega IPTV (nt MagentaTV), SAT>IP-serverite otsing ja HbbTV kaasekraanid kasutavad seda liidest. Automaatne järgib vaikemarsruuti."
+
+msgid "Ports"
+msgstr "Pordid"
+
+msgid "Port for companion screens"
+msgstr "Kaasekraanide port"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP- ja UDP-port, mida HbbTV kaasekraanide teenused kuulavad, tulemüürireegli jaoks. 0 võtab iga kord vaba pordi."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Töölaua puhverserver (süsteemi seaded)"
+
+msgid "No proxy"
+msgstr "Puhverserverit pole"
+
+msgid "Manual proxy"
+msgstr "Käsitsi puhverserver"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Sisesta puhverserveri aadress, nt http://proxy:3128 või socks5://proxy:1080."

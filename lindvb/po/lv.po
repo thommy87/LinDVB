@@ -7750,3 +7750,57 @@ msgstr "Grupa kanālu sarakstā"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Grupa, kurā tiek saglabāti atrastie kanāli (kanālu redaktora kolonna “Grupa”). Tukšs: satelīta vai reģiona nosaukums. Ja ir vairāki satelīti, šis teksts ir pirms katra satelīta nosaukuma."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Starpniekserveris un tīkla saskarne straumēm, programmu ceļvežiem, logotipiem, atjauninājumiem un HbbTV pārlūkam."
+
+msgid "Proxy server"
+msgstr "Starpniekserveris"
+
+msgid "Proxy"
+msgstr "Starpniekserveris"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Izmaiņas attiecas uz jauniem savienojumiem. Pārslēgšanās uz “Bez starpniekservera” vai no tā pilnībā stājas spēkā tikai pēc LinDVB restartēšanas."
+
+msgid "Proxy address"
+msgstr "Starpniekservera adrese"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Piemēram, http://proxy:3128 vai socks5://lietotājs:parole@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Bez starpniekservera šiem"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Resursdatoru nosaukumi, domēni (.example.com) un tīkli (192.168.0.0/16), atdalīti ar komatiem. Šis dators vienmēr tiek sasniegts tieši."
+
+msgid "Network interface"
+msgstr "Tīkla saskarne"
+
+msgid "Interface for multicast"
+msgstr "Saskarne multiraidei"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Multiraides IPTV (piemēram, MagentaTV), SAT>IP serveru meklēšana un HbbTV papildu ekrāni izmanto šo saskarni. Automātiski seko noklusējuma maršrutam."
+
+msgid "Ports"
+msgstr "Porti"
+
+msgid "Port for companion screens"
+msgstr "Ports papildu ekrāniem"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP un UDP ports, kurā klausās HbbTV papildu ekrānu pakalpojumi, ugunsmūra kārtulai. 0 katru reizi ņem brīvu portu."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Darbvirsmas starpniekserveris (sistēmas iestatījumi)"
+
+msgid "No proxy"
+msgstr "Bez starpniekservera"
+
+msgid "Manual proxy"
+msgstr "Manuāls starpniekserveris"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Ievadiet starpniekservera adresi, piemēram, http://proxy:3128 vai socks5://proxy:1080."

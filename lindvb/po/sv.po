@@ -7750,3 +7750,57 @@ msgstr "Grupp i kanallistan"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Gruppen som de hittade kanalerna sparas under (kolumnen ”Grupp” i kanalredigeraren). Tom: namnet på satelliten eller regionen. Med flera satelliter står texten före varje satellits namn."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Proxyserver och nätverksgränssnitt för strömmar, programguider, logotyper, uppdateringar och HbbTV-webbläsaren."
+
+msgid "Proxy server"
+msgstr "Proxyserver"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Ändringar gäller nya anslutningar. Byte till eller från ”Ingen proxy” får full verkan först efter att LinDVB startats om."
+
+msgid "Proxy address"
+msgstr "Proxyadress"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Till exempel http://proxy:3128 eller socks5://användare:lösenord@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Ingen proxy för"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Värdnamn, domäner (.example.com) och nätverk (192.168.0.0/16), åtskilda med kommatecken. Den här datorn nås alltid direkt."
+
+msgid "Network interface"
+msgstr "Nätverksgränssnitt"
+
+msgid "Interface for multicast"
+msgstr "Gränssnitt för multicast"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Multicast-IPTV (som MagentaTV), sökningen efter SAT>IP-servrar och HbbTV:s companion screens använder detta gränssnitt. Automatiskt följer standardvägen."
+
+msgid "Ports"
+msgstr "Portar"
+
+msgid "Port for companion screens"
+msgstr "Port för companion screens"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP- och UDP-port som HbbTV:s companion screen-tjänster lyssnar på, för en brandväggsregel. 0 tar en ledig port varje gång."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Skrivbordets proxy (systeminställningar)"
+
+msgid "No proxy"
+msgstr "Ingen proxy"
+
+msgid "Manual proxy"
+msgstr "Manuell proxy"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Ange en proxyadress som http://proxy:3128 eller socks5://proxy:1080."
