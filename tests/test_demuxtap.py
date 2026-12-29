@@ -125,7 +125,7 @@ def test_capture_lets_dvbsrc_tune_and_reads_through_the_tap(monkeypatch):
             pass
 
     monkeypatch.setattr(tuner.demuxtap, "DemuxTap", Tap)
-    monkeypatch.delenv(tuner.TAP_ENV, raising=False)
+    monkeypatch.setenv(tuner.TAP_ENV, "tap")
     ch = Channel("Das Erste HD", delsys="dvb-s2", frequency=11494000, polarity="h",
                  symbol_rate=22000, sid=10301, pmt_pid=5100, video_pid=5101, audio_pids=[5102])
     cap = tuner.Capture(ch, 0, 0, dict(DEFAULTS), live=True)
@@ -140,7 +140,7 @@ def test_capture_lets_dvbsrc_tune_and_reads_through_the_tap(monkeypatch):
         assert cap._tap_src.get_static_pad("src").get_peer() is not None
     finally:
         cap.destroy()
-    monkeypatch.setenv(tuner.TAP_ENV, "dvbsrc")
+    monkeypatch.delenv(tuner.TAP_ENV)                 # the default: dvbsrc reads
     cap = tuner.Capture(ch, 0, 0, dict(DEFAULTS), live=True)
     try:
         assert cap._tap is None and cap.pipeline.get_by_name("tune-only") is None

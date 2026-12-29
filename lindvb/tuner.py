@@ -42,8 +42,11 @@ TS_PACKET = 188
 TS_BLOCK = TS_PACKET * 348         # bytes per buffer read from LINDVB_TEST_TS
 # seconds between the signal figures passed on from dvbsrc (see Capture._frontend_stats)
 STATS_INTERVAL = 0.5
-# With a demux tap (lindvb.demuxtap) dvbsrc only tunes and passes the PAT;
-# LINDVB_CAPTURE_READER=dvbsrc lets dvbsrc read the stream as before
+# With a demux tap (lindvb.demuxtap) dvbsrc only tunes and passes the PAT.
+# Only with LINDVB_CAPTURE_READER=tap: on Alex's Cinergy S2 it cut the reads
+# from about 1,150 to 86 a second and the capture thread from 22 to 19 % of a
+# core, but LinDVB as a whole used 93-96 % instead of 85 % (29.12.2026), so
+# dvbsrc reads by default until that is understood
 TAP_DVBSRC_PIDS = "0"
 TAP_ENV = "LINDVB_CAPTURE_READER"
 
@@ -616,10 +619,10 @@ class Capture(GObject.Object):
 
     @staticmethod
     def _open_tap(adapter, frontend, pids):
-        """A DemuxTap for the capture's PIDs, or None: dvbsrc then reads as
-        before (a kernel or driver without multi-PID demux filters, or
-        LINDVB_CAPTURE_READER=dvbsrc)."""
-        if os.environ.get(TAP_ENV, "").strip().lower() == "dvbsrc" or \
+        """A DemuxTap for the capture's PIDs with LINDVB_CAPTURE_READER=tap,
+        else None: dvbsrc then reads (also on a kernel or driver without
+        multi-PID demux filters)."""
+        if os.environ.get(TAP_ENV, "").strip().lower() != "tap" or \
                 not demuxtap.parse_pids(pids):
             return None
         tap = demuxtap.DemuxTap(adapter, frontend)
