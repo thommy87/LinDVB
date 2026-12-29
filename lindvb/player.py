@@ -1364,6 +1364,10 @@ class Player(GObject.Object):
         dec = hwaccel.factory_backend(element)
         if dec is not None:
             self.video_decoder = dec
+        if f and f.get_name() == "deinterlace" and element.get_name() == "deinterlace":
+            # playbin's own in front of the video filter: with software
+            # decoding it does the work, and LinDVB's gets progressive frames
+            hwaccel.follow_picture_size(element)
         if f and f.get_name() == "dashdemux":
             self._dash = True
         if f and f.get_name() in ("hlsdemux2", "dashdemux2"):

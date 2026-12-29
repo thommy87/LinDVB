@@ -319,7 +319,7 @@ DEFAULTS = {
     "deinterlace": True,
     # The AppImage (and the Snap) bring gtk4paintablesink, which hands the
     # picture to the graphics card without a copy of each frame. This switches
-    # it off there (Preferences › Debug); the system packages use it whenever
+    # it off there (Preferences › Playback); the system packages use it whenever
     # the system has it (lindvb.player.gtk4_sink_wanted).
     "video_output_gl": True,
     # Keep the screen saver and screen blanking away while TV, radio or a
