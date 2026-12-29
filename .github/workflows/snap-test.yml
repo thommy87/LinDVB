@@ -55,4 +55,10 @@ jobs:
           fi
 
       - name: Self-check (GTK, GStreamer elements, H.264 playback, audible sound, proxy, HTTPS HLS, IPTV path, HbbTV)
-        run: xvfb-run -a lindvb --self-check
+        # the snap brings its own GTK 4.14 and gtk4paintablesink, which must show
+        # pictures with OpenGL (Mesa)
+        shell: bash
+        run: |
+          xvfb-run -a lindvb --self-check | tee selfcheck.log
+          grep -q "^OK    GTK 4\.14\." selfcheck.log
+          grep -q "^OK    video output through the graphics card" selfcheck.log

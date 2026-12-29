@@ -100,6 +100,10 @@ parts:
       # the ARIB caption decoder (native/aribcaption)
       packaging/build-aribcaption.sh $CRAFT_PART_INSTALL/lib/lindvb/lindvb/native \
           $CRAFT_PART_BUILD/aribcaption-build
+      # gtk4paintablesink hands the picture to the graphics card; Ubuntu has
+      # only its sources
+      install -Dm644 "$(packaging/build-gtk4sink.sh $CRAFT_PART_BUILD/gtk4sink-build)" \
+          $CRAFT_PART_INSTALL/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR/gstreamer-1.0/libgstgtk4.so
       install -m755 snap/local/lindvb.sh $CRAFT_PART_INSTALL/bin/lindvb
       sed 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.svg|' data/io.github.thommy87.LinDVB.desktop \
           > $CRAFT_PART_INSTALL/usr/share/applications/io.github.thommy87.LinDVB.desktop
@@ -111,6 +115,8 @@ parts:
       - g++
       - libgstreamer1.0-dev
       - libgstreamer-plugins-base1.0-dev
+      - cargo             # gtk4paintablesink, see packaging/build-gtk4sink.sh
+      - librust-gst-plugin-gtk4-dev
     stage-packages:
       - python3-gi
       - python3-gi-cairo
@@ -122,6 +128,8 @@ parts:
       - gstreamer1.0-plugins-bad
       - gstreamer1.0-libav
       - gstreamer1.0-pulseaudio
+      - gstreamer1.0-gl   # glsinkbin: OpenGL for gtk4paintablesink
+      - libgtk-4-1        # used instead of the content snap's GTK, see "cleanup"
       - gstreamer1.0-x    # textoverlay: text subtitles (WebVTT, TTML, SRT) are drawn
       - glib-networking   # GIO TLS backend for HTTPS streams, see GIO_EXTRA_MODULES
       - gir1.2-webkit-6.0 # HbbTV: WebKitGTK 6 with its JavaScriptCore, see the layout
@@ -145,6 +153,12 @@ parts:
   # not on any search path. Python modules stay too, so the staged PyGObject is
   # complete. The gnome extension does the same for core26 and later
   # ("gnome/cleanup"), but not for core24.
+  #
+  # GTK 4 itself is the exception: with the content snap's 4.20, moving text
+  # (a news ticker) kept stopping for 100 to 280 ms on X11 with an NVIDIA card;
+  # with Ubuntu's 4.14, which the AppImage has too, it runs smoothly.
+  # The staged typelibs are those of 4.14 as well. It goes into a directory of
+  # its own that only bin/lindvb puts first.
   cleanup:
     after: [lindvb]
     plugin: nil
@@ -164,3 +178,11 @@ parts:
           rm -f "$CRAFT_PRIME/$lib"
         fi
       done
+      cd "$CRAFT_PRIME/usr/lib/$arch"
+      gtk="$(find . -maxdepth 1 -type f -name 'libgtk-4.so.1.*' | sort -V | tail -n1)"
+      if [ -z "$gtk" ]; then
+        echo "cleanup: libgtk-4-1 is not staged" >&2
+        exit 1
+      fi
+      mkdir -p lindvb-gtk
+      mv "$gtk" lindvb-gtk/libgtk-4.so.1
