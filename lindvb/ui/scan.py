@@ -37,13 +37,15 @@ def NO_SIGNAL_HINT():       # noqa: N802 - a translated text, looked up when sho
              "firmware”). Install that file into /lib/firmware and plug the tuner in again.")
 
 
+# "Universal" covers today's universal LNB with the whole band of 10.7 to
+# 12.75 GHz (lindvb.scan.scan_command hands dvbv5-scan libdvbv5's "EXTENDED"
+# for it); libdvbv5's own narrower "UNIVERSAL" is not offered, as the LNB is
+# the same and only the software would leave transponders out.
 LNB_TYPES = [(_("Universal (9750/10600, 11700)"), "UNIVERSAL"), (_("Single 10750"), "L10750"),
-             (_("Single 10700"), "L10700"), (_("Single 11300"), "L11300"), ("C-Band", "C-BAND"),
-             (_("Extended"), "EXTENDED")]
+             (_("Single 10700"), "L10700"), (_("Single 11300"), "L11300"), ("C-Band", "C-BAND")]
 # the oscillators (low, high, switch in kHz) of the LNB types, to preselect the tuner's one
 LNB_LOF = {"UNIVERSAL": (9750000, 10600000, 11700000), "L10750": (10750000, 0, 0),
-           "L10700": (10700000, 0, 0), "L11300": (11300000, 0, 0), "C-BAND": (5150000, 0, 0),
-           "EXTENDED": (9750000, 10600000, 11700000)}
+           "L10700": (10700000, 0, 0), "L11300": (11300000, 0, 0), "C-BAND": (5150000, 0, 0)}
 DISEQC = [_("None"), _("Port 1 (A/A)"), _("Port 2 (B/A)"), _("Port 3 (A/B)"), _("Port 4 (B/B)")]
 GROUP_BY = [_("Provider"), _("Frequency"), _("Initial letter")]
 FAMILY_LABELS = {sl.SAT: _("Satellite"), sl.CABLE: _("Cable"), sl.TERR: _("Terrestrial")}

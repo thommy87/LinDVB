@@ -112,3 +112,19 @@ def test_status_stats_from_dvbv5_scan_lines():
     assert status_stats("ERROR    command MODULATION (4) not found during store") is None
     m = signal_meter(status_stats("Lock   (0x1f) Signal= -45.00dBm C/N= 12.30dB"))
     assert m["lock"] is True and m["level"][1] == "-45.0 dBm" and m["quality"][1] == "12.3 dB"
+
+
+def test_lnb_choice_has_one_universal_entry():
+    """Universal already searches the whole band: no second "Extended" entry
+    with the same oscillators, which only confused users (issue #378)."""
+    pytest = __import__("pytest")
+    pytest.importorskip("gi")
+    try:
+        from lindvb.ui import scan as ui_scan
+    except (ImportError, ValueError) as e:
+        pytest.skip(f"GTK not available: {e}")
+    codes = [code for _name, code in ui_scan.LNB_TYPES]
+    assert codes[0] == "UNIVERSAL" and "EXTENDED" not in codes
+    assert set(codes) == set(ui_scan.LNB_LOF)
+    lofs = [ui_scan.LNB_LOF[c] for c in codes]
+    assert len(lofs) == len(set(lofs))           # each tuner setting preselects one entry
