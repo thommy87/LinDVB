@@ -123,6 +123,62 @@ def check_gtk(report):
         report.fail(f"GTK {version}: the window was not laid out")
 
 
+def check_icons(report, names=("media-playback-start-symbolic",
+                                "lindvb-audio-description-symbolic")):
+    """Draw symbolic icons (the theme's and LinDVB's own) with the renderer
+    LinDVB uses: GTK 4.14's new renderer left them out on the graphics cards
+    of virtual machines (lindvb.renderer)."""
+    from pathlib import Path
+    from gi.repository import Gdk, GLib, Gtk
+    from . import renderer
+    if not Gtk.init_check():
+        report.fail("icons: no display")
+        return
+    theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
+    theme.add_search_path(str(Path(__file__).resolve().parent / "icons"))
+    win = Gtk.Window(title="LinDVB self-check")
+    box = Gtk.Box()
+    images = []
+    for name in names:
+        img = Gtk.Image.new_from_icon_name(name)
+        img.set_pixel_size(32)
+        box.append(img)
+        images.append(img)
+    win.set_child(box)
+    win.present()
+    ctx = GLib.MainContext.default()
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline and images[-1].get_allocated_width() <= 0:
+        ctx.iteration(False)
+        time.sleep(0.01)
+    gsk = win.get_renderer()
+    used = gsk.__gtype__.name if gsk else "none"
+    try:
+        empty = []
+        for name, img in zip(names, images):
+            if not theme.has_icon(name):
+                empty.append(f"{name} (not found)")
+                continue
+            snap = Gtk.Snapshot()
+            Gtk.WidgetPaintable.new(img).snapshot(snap, 32, 32)
+            node = snap.to_node()
+            if node is None or gsk is None:
+                empty.append(f"{name} (nothing drawn)")
+                continue
+            down = Gdk.TextureDownloader.new(gsk.render_texture(node, None))
+            down.set_format(Gdk.MemoryFormat.R8G8B8A8)
+            data = down.download_bytes()[0].get_data()
+            if not any(data[i] for i in range(3, len(data), 4)):
+                empty.append(f"{name} (empty)")
+    finally:
+        win.destroy()
+    extra = f", {renderer.describe()}" if renderer.describe() else ""
+    if empty:
+        report.fail(f"icons with {used}{extra}: " + ", ".join(empty))
+    else:
+        report.ok(f"icons drawn with {used}{extra} ({len(names)})")
+
+
 def check_guide_reader(report, timeout=30):
     """The stored guide is read by a second Python process
     (lindvb.epgreader); where it cannot be started, the guide is read in
@@ -741,11 +797,13 @@ def run(argv=None, out=None):
     gi.require_version("Gst", "1.0")
     gi.require_version("Gtk", "4.0")
     from . import __version__, compat
-    from gi.repository import Gst
+    from gi.repository import Gst, Gtk
     Gst.init(None)
+    from . import renderer       # as LinDVB starts, see main()
+    renderer.choose((Gtk.get_major_version(), Gtk.get_minor_version()))
     where = compat.bundled() or "system packages"
     out.write(f"LinDVB {__version__} self-check ({where}, {Gst.version_string()})\n")
-    checks = [check_gtk, check_preferences, check_elements, check_video_output,
+    checks = [check_gtk, check_icons, check_preferences, check_elements, check_video_output,
               check_playback, check_hbbtv, check_arib, check_csa, check_guide_reader]
     if "--offline" not in argv:
         checks += [check_tls, check_proxy, check_stream, check_iptv, check_widevine]

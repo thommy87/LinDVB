@@ -525,6 +525,9 @@ def system_lines(settings=None):
         if Gtk is not None:
             lines.append(f"GTK {Gtk.get_major_version()}.{Gtk.get_minor_version()}."
                          f"{Gtk.get_micro_version()}")
+            from . import renderer
+            if renderer.describe():
+                lines.append("Renderer: " + renderer.describe())
     except Exception:  # noqa: BLE001
         pass
     try:
