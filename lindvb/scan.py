@@ -375,6 +375,45 @@ def status_bits(line):
     return int(m.group(1), 16) if m else None
 
 
+_SIGNAL = re.compile(r"Signal\s*=\s*(-?\d+(?:[.,]\d+)?)\s*(dBm|%)")
+_CNR = re.compile(r"C/N\s*=\s*(-?\d+(?:[.,]\d+)?)\s*(dB|%)")
+FE_HAS_LOCK = 0x10
+
+
+def _number(text):
+    return float(text.replace(",", "."))     # dvbv5-scan prints in the user's locale
+
+
+def status_stats(line):
+    """The signal figures of a status line of dvbv5-scan, in the form of
+    lindvb.festats.Frontend.read() (for :func:`signal_meter`), or None.
+
+    "Lock   (0x1f) Signal= -45.00dBm C/N= 12.30dB postBER= 0" gives
+    {"status": {"lock": True}, "signal_dbm": -45.0, "cnr_db": 12.3}; drivers
+    without a scale give percentages ("Signal= 76,54%": signal_rel 0.7654).
+    The search reads these instead of asking the frontend itself, which
+    would wait for the driver's tuning and slow it down (issue #378)."""
+    bits = status_bits(line)
+    if bits is None or "Signal" not in line:
+        return None
+    out = {"status": {"lock": bool(bits & FE_HAS_LOCK)}}
+    m = _SIGNAL.search(line)
+    if m:
+        v = _number(m.group(1))
+        if m.group(2) == "dBm":
+            out["signal_dbm"] = v
+        else:
+            out["signal_rel"] = v / 100
+    m = _CNR.search(line)
+    if m:
+        v = _number(m.group(1))
+        if m.group(2) == "dB":
+            out["cnr_db"] = v
+        else:
+            out["cnr_rel"] = v / 100
+    return out
+
+
 def find_adapters():
     """List DVB adapters as (adapter, frontend, name) using sysfs/devfs."""
     res = []

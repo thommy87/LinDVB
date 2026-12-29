@@ -20,7 +20,7 @@ from .. import scanlists as sl
 from ..channels import parse_dvbv5
 from ..scan import (EncryptionReader, count_kinds, find_adapters, is_table_line,
                     is_virtual_adapter, repair_sat_channels, scan_command, signal_meter,
-                    status_bits, write_scan_file)
+                    status_bits, status_stats, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from . import scanview
 from .common import dropdown
@@ -28,7 +28,7 @@ from ..i18n import _
 
 # dvbv5-scan's lines: the frequency searched and the C/N it reports
 _SCANNING = re.compile(r"Scanning frequency #\d+\s+(\d{6,})")
-_CN = re.compile(r"C/N\s*=\s*(-?[\d.]+)\s*dB")
+_CN = re.compile(r"C/N\s*=\s*(-?\d+(?:[.,]\d+)?)\s*dB")
 
 def NO_SIGNAL_HINT():       # noqa: N802 - a translated text, looked up when shown
     return _("The tuner did not see a signal on any frequency. Check the antenna and its "
@@ -291,6 +291,13 @@ class ScanEngine:
         self._scan_section(job)
         self.log_line("$ " + " ".join(cmd) + "\n")
         self._debug_start(job, a, f, cmd)
+        # the meter shows the figures dvbv5-scan prints: LinDVB's own reads of
+        # the frontend would wait for the driver's tuning and slow it down
+        # (the STB0899 of the SkyStar USB 2 HD CI, issue #378)
+        if self._meter_fe is not None:
+            self._meter_stop()
+            self._meter_start(lambda: self._log_stats)
+        self._log_stats = {}
         self._encryption = EncryptionReader()
         self.proc = Gio.Subprocess.new(cmd, Gio.SubprocessFlags.STDOUT_PIPE |
                                        Gio.SubprocessFlags.STDERR_MERGE)
@@ -520,6 +527,9 @@ class ScanEngine:
         if bits is not None:
             self._status_seen += 1
             self._status_any |= bits
+            stats = status_stats(line)
+            if stats is not None:
+                self._log_stats = stats
         self._note_quality(line)
         if line.lstrip().startswith(("Scanning frequency", "Scanning")):
             self.done += 1
@@ -639,7 +649,7 @@ class ScanEngine:
             q = getattr(self, "quality", None)
             if q is None:
                 q = self.quality = {}
-            q[khz] = max(q.get(khz, 0.0), float(m.group(1)))
+            q[khz] = max(q.get(khz, 0.0), float(m.group(1).replace(",", ".")))
 
     def _all_done(self):
         self._meter_stop()
