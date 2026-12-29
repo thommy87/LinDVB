@@ -1,0 +1,29 @@
+name: diag-icons
+on:
+  push:
+    branches: [claude/project-thread-ywm8zu]
+    paths: [diag/**, .github/workflows/diag-icons.yml]
+jobs:
+  diag:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo snap install lindvb
+          snap list
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb xauth
+          cp diag/icons.py $HOME/icons.py
+          xvfb-run -a snap run --shell lindvb -c "python3 $HOME/icons.py $HOME/icon.png" 2>&1 | tee out.txt || true
+          ls /snap/lindvb/current/usr/share/icons /snap/gnome-46-2404/current/usr/share/icons || true
+          ls /snap/lindvb/current/usr/lib/*/gdk-pixbuf-2.0/2.10.0/loaders /snap/gnome-46-2404/current/usr/lib/*/gdk-pixbuf-2.0/2.10.0/loaders || true
+          cp $HOME/icon.png . || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diag-${{ matrix.runner }}
+          path: |
+            out.txt
+            icon.png
