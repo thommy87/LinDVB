@@ -1062,6 +1062,14 @@ msgstr "Otsi lisasagedusi (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Lisa ainult vabalt vaadatavad kanalid"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Otsi DVB-S2 transpondereid (HD)"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Väljas: otsitakse ainult loendi DVB-S transpondereid, ilma võrgu teatatud sagedusteta. Tuuneritele, mis DVB-S2 ei võta vastu."
+
 msgid "Only update existing channels"
 msgstr "Uuenda ainult olemasolevaid kanaleid"
 

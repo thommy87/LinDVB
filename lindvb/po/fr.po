@@ -1062,6 +1062,14 @@ msgstr "Chercher des fréquences supplémentaires (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Ajouter uniquement les chaînes en clair"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Rechercher sur les transpondeurs DVB-S2 (HD)"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Désactivé : seuls les transpondeurs DVB-S de la liste sont recherchés, sans les fréquences annoncées par le réseau. Pour les tuners qui ne reçoivent pas le DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Mettre à jour uniquement les chaînes existantes"
 

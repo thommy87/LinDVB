@@ -1062,6 +1062,14 @@ msgstr "Sök efter fler frekvenser (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Lägg bara till okrypterade kanaler"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Sök i DVB-S2-transpondrar (HD)"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Av: endast listans DVB-S-transpondrar genomsöks, utan de frekvenser som nätet meddelar. För mottagare som inte tar emot DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Uppdatera bara befintliga kanaler"
 

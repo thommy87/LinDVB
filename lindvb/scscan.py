@@ -286,14 +286,14 @@ def signal_text(stats):
 
 def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
          cancelled=lambda: False, lock_wait=3.0, read_wait=8.0, nit=False, settle=0.3,
-         on_channels=None, frontend_stats=None):
+         on_channels=None, frontend_stats=None, dvbs2=True):
     """Search *tps* on the open lindvb.directtune.DirectTuner *tuner*.
 
     *frontend_status()* gives the frontend status dict (lindvb.festats),
     *frontend_stats()* (optional) its statistics, for the signal of each
     transponder in the log.
     With *nit* the transponders of the NIT that the list lacks are searched
-    too (the list *tps* grows). *on_channels(chans)* gets the channels of
+    too (the list *tps* grows), without DVB-S2 ones unless *dvbs2*. *on_channels(chans)* gets the channels of
     each transponder as soon as they are read. Returns the channels found.
     """
     # read the DVR device without blocking: a blocking read only returns once
@@ -304,14 +304,14 @@ def scan(tuner, frontend_status, uc, lnb, tps, diseqc=-1, root="", log=print,
     os.set_blocking(tuner.dvr, False)
     try:
         return _scan(tuner, frontend_status, uc, lnb, tps, diseqc, root, log, cancelled,
-                     lock_wait, read_wait, nit, settle, on_channels, frontend_stats)
+                     lock_wait, read_wait, nit, settle, on_channels, frontend_stats, dvbs2)
     finally:
         if tuner.dvr is not None:
             os.set_blocking(tuner.dvr, blocking)
 
 
 def _scan(tuner, frontend_status, uc, lnb, tps, diseqc, root, log, cancelled, lock_wait,
-          read_wait, nit, settle, on_channels, frontend_stats):
+          read_wait, nit, settle, on_channels, frontend_stats, dvbs2=True):
     found = []
     known_nits = set()
     tps = list(tps)
@@ -372,6 +372,8 @@ def _scan(tuner, frontend_status, uc, lnb, tps, diseqc, root, log, cancelled, lo
         found += chans
         if nit:
             new = nit_additions(tps, tp, ts.nit_tps)
+            if not dvbs2:
+                new = [t for t in new if t.delsys != "dvb-s2"]
             if new:
                 tps += new
                 log(f"  NIT: {len(new)} more transponders")

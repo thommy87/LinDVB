@@ -1062,6 +1062,14 @@ msgstr "Etsi lisätaajuuksia (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Lisää vain maksuttomat kanavat"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Hae DVB-S2-transpondereista (HD)"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Pois: haetaan vain luettelon DVB-S-transpondereista ilman verkon ilmoittamia taajuuksia. Virittimille, jotka eivät vastaanota DVB-S2:ta."
+
 msgid "Only update existing channels"
 msgstr "Päivitä vain olemassa olevat kanavat"
 

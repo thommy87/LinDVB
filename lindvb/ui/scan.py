@@ -20,7 +20,8 @@ from .. import scanlists as sl
 from ..channels import parse_dvbv5
 from ..scan import (EncryptionReader, count_kinds, find_adapters, is_table_line,
                     is_virtual_adapter, repair_sat_channels, scan_command, signal_meter,
-                    status_bits, status_stats, write_scan_file)
+                    status_bits, status_stats, without_dvbs2,
+                    write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from . import scanview
 from .common import dropdown
@@ -359,6 +360,7 @@ class ScanEngine:
                     chans += scscan.scan(tuner, fe.status, uc, lnb, tps, max(job["diseqc"], 0),
                                          job["root"], log, cancelled=lambda: self._cancel,
                                          nit=bool(job.get("nit")),
+                                         dvbs2=job.get("dvbs2", True),
                                          on_channels=self._thread_channels,
                                          frontend_stats=fe.read)
             except OSError as e:
@@ -847,6 +849,14 @@ class ScanWindow(ScanEngine, Gtk.Window):
         self.upd_only = Gtk.Switch()
         sv.settings_row(rows, _("Only add free-to-air channels"), self.fta)
         sv.settings_row(rows, _("Update channel names"), self.upd_names)
+        # off for tuners whose driver locks no DVB-S2 (the STB0899 of the SkyStar
+        # USB 2 HD CI, issue #378): each such transponder costs a long wait
+        self.dvbs2 = Gtk.Switch(active=self.app.settings.get("scan_dvbs2", True))
+        self.dvbs2_row = sv.settings_row(rows, _("Search DVB-S2 transponders (HD)"), self.dvbs2)
+        self.dvbs2_row.set_tooltip_text(_(
+            "Off: only the DVB-S transponders of the list are searched, without the "
+            "frequencies the network announces. For tuners that receive no DVB-S2."))
+        self.dvbs2_row.set_visible(self.family == sl.SAT)
         more = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, css_classes=["lv-set-card"],
                        margin_top=8)
         sv.settings_row(more, _("Search for additional frequencies (NIT)"), self.nit)
@@ -931,6 +941,8 @@ class ScanWindow(ScanEngine, Gtk.Window):
             return
         self.family = self.recep_families[min(i, len(self.recep_families) - 1)]
         self.stack.set_visible_child_name(self.family)
+        if getattr(self, "dvbs2_row", None) is not None:
+            self.dvbs2_row.set_visible(self.family == sl.SAT)
         self._update_lnb_rows()
         if self.family == sl.SAT:
             self._fill_positions()
@@ -1229,8 +1241,13 @@ class ScanWindow(ScanEngine, Gtk.Window):
             if not sat_jobs:
                 self.log_line(_("Tick the satellites to search.") + "\n")
                 return
+            dvbs2 = self.dvbs2.get_active()
+            self.app.settings["scan_dvbs2"] = dvbs2
             for n, (choice, port, entry) in enumerate(sat_jobs):
                 tpl = self._row_list(entry)
+                whole = entry[5]["only"] is None
+                if whole and not dvbs2:
+                    tpl = without_dvbs2(tpl)
                 if not tpl.transponders:
                     continue
                 path = tmp / f"initial-{n}.conf"
@@ -1240,8 +1257,10 @@ class ScanWindow(ScanEngine, Gtk.Window):
                 # single transponders: only these, not the ones the network announces
                 jobs.append({"file": path, "total": len(tpl.transponders), "diseqc": port,
                              "root": target, "tpl": tpl, "out": tmp / f"channels-{n}.conf",
-                             "nit": self.nit.get_active() and entry[5]["only"] is None,
-                             "file_only": entry[5]["only"] is not None})
+                             "nit": self.nit.get_active() and whole, "dvbs2": dvbs2,
+                             # dvbv5-scan would add the DVB-S2 transponders the
+                             # network announces: without DVB-S2 it keeps to the file
+                             "file_only": not whole or not dvbs2})
         else:
             choice = self._region_choice()
             entries = sl.scan_entries(choice, self.systems) if choice else []

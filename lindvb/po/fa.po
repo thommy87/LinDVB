@@ -2393,6 +2393,14 @@ msgstr "جست‌وجوی بسامدهای بیشتر (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "فقط افزودن کانال‌های رایگان"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "جستجو در ترانسپوندرهای DVB-S2 (HD)"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "خاموش: فقط ترانسپوندرهای DVB-S فهرست جستجو می‌شوند، بدون فرکانس‌هایی که شبکه اعلام می‌کند. برای تیونرهایی که DVB-S2 دریافت نمی‌کنند."
+
 msgid "Only update existing channels"
 msgstr "فقط به‌روزرسانی کانال‌های موجود"
 

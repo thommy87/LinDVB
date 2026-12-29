@@ -1058,6 +1058,14 @@ msgstr "დამატებითი სიხშირეების ძე�
 msgid "Only add free-to-air channels"
 msgstr "მხოლოდ თავისუფალი არხების დამატება"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "DVB-S2 ტრანსპონდერების ძებნა (HD)"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "გამორთული: იძებნება მხოლოდ სიის DVB-S ტრანსპონდერები, ქსელის მიერ გამოცხადებული სიხშირეების გარეშე. ტიუნერებისთვის, რომლებიც DVB-S2-ს ვერ იღებენ."
+
 msgid "Only update existing channels"
 msgstr "მხოლოდ არსებული არხების განახლება"
 

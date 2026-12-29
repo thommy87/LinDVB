@@ -1062,6 +1062,14 @@ msgstr "Ieškoti papildomų dažnių (NIT)"
 msgid "Only add free-to-air channels"
 msgstr "Pridėti tik nemokamus kanalus"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "Ieškoti DVB-S2 siųstuvuose (HD)"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "Išjungta: ieškoma tik sąrašo DVB-S siųstuvuose, be tinklo skelbiamų dažnių. Imtuvams, kurie nepriima DVB-S2."
+
 msgid "Only update existing channels"
 msgstr "Tik atnaujinti esamus kanalus"
 

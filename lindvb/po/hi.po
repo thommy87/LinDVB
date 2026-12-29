@@ -4223,6 +4223,14 @@ msgstr "अतिरिक्त आवृत्तियाँ खोजें 
 msgid "Only add free-to-air channels"
 msgstr "केवल फ़्री-टू-एयर चैनल जोड़ें"
 
+msgid "Search DVB-S2 transponders (HD)"
+msgstr "DVB-S2 ट्रांसपोंडर खोजें (HD)"
+
+msgid ""
+"Off: only the DVB-S transponders of the list are searched, without the "
+"frequencies the network announces. For tuners that receive no DVB-S2."
+msgstr "बंद: सूची के केवल DVB-S ट्रांसपोंडर खोजे जाते हैं, नेटवर्क द्वारा घोषित आवृत्तियों के बिना। उन ट्यूनरों के लिए जो DVB-S2 प्राप्त नहीं करते।"
+
 msgid "Only update existing channels"
 msgstr "केवल मौजूदा चैनल अपडेट करें"
 
