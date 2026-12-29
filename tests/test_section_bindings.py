@@ -115,8 +115,10 @@ class FakeFrontend:
     def __init__(self, v3=True, available=True):
         self.v3, self.available, self.closed = v3, available, False
 
-    def v3_stats_supported(self):
-        return self.v3
+    def v3_refused(self):
+        if self.v3 is True:
+            return set()
+        return {"signal", "snr", "ber", "unc"} if self.v3 is False else set(self.v3)
 
     def read(self):
         return {"signal_dbm": -37.0, "cnr_db": 38.0, "post_errors": 0, "post_total": 10 ** 6,
@@ -130,7 +132,7 @@ def _capture(monkeypatch, fe, clock):
     monkeypatch.setattr(festats, "Frontend", lambda _a, _f: fe)
     monkeypatch.setattr(tuner.time, "monotonic", lambda: clock[0])
     cap = types.SimpleNamespace(adapter=0, frontend=0, _stats_at=0.0, _stats_lock=None,
-                                _v5_fe=None)
+                                _v5_fe=None, _v3_refused=set())
     cap._v5_frontend = types.MethodType(tuner.Capture._v5_frontend, cap)
     return lambda s: tuner.Capture._frontend_stats(cap, s), cap
 
@@ -146,13 +148,54 @@ def test_stats_without_v3_come_from_the_v5_statistics(monkeypatch):
     assert cap._v5_fe is fe
 
 
-def test_stats_with_v3_stay_as_dvbsrc_reports_them(monkeypatch):
-    fe = FakeFrontend(v3=True)
+def test_stats_with_v3_and_no_frontend_stay_as_dvbsrc_reports_them(monkeypatch):
+    fe = FakeFrontend(v3=True, available=False)
     clock = [100.0]
     stats, cap = _capture(monkeypatch, fe, clock)
     st = stats(_stats(True, signal=40000, snr=30000))
     assert (st["signal"], st["snr"], st["unc"]) == (40000, 30000, 987654)
     assert fe.closed and cap._v5_fe is False
+
+
+def test_signal_and_snr_come_from_v5_where_the_driver_names_the_scale(monkeypatch):
+    """The Cinergy S2 (M88DS3103) answers the v3 SNR in 0.1 dB steps (120 for
+    12 dB: "SNR 0 %") and refuses the uncorrected blocks; its v5 statistics
+    give the CNR in dB and the signal in dBm."""
+    fe = FakeFrontend(v3={"unc"})
+    clock = [100.0]
+    stats, cap = _capture(monkeypatch, fe, clock)
+    st = stats(_stats(True, signal=40000, snr=120))
+    v5 = directtune.dvb_stats(fe.read())
+    assert st["signal"] == v5["signal"] and st["snr"] == v5["snr"] == 65535
+    assert st["unc"] == v5["unc"] == 0                # refused in v3
+    assert st["ber"] == -1                            # v3 answered, v5 has no BER figure
+    assert set(st["scaled"]) == {"signal", "snr"}
+    assert cap._v5_fe is fe and cap._v3_refused == {"unc"}
+
+
+def test_v3_figures_stay_when_v5_has_none(monkeypatch):
+    fe = FakeFrontend(v3=True)
+    fe.read = lambda: {"status": {"lock": True}}      # an old driver: no v5 statistics
+    clock = [100.0]
+    stats, _cap = _capture(monkeypatch, fe, clock)
+    st = stats(_stats(True, signal=40000, snr=120))
+    assert (st["signal"], st["snr"]) == (40000, 120) and not st["scaled"]
+
+
+def test_v3_refused_names_each_figure(monkeypatch):
+    fe = festats.Frontend(0, 0, root="/nonexistent")
+    assert fe.v3_refused() == set()                   # no device: nothing to say
+    fe.fd = 99
+
+    def ioctl(_fd, req, _buf):
+        if req in (festats.FE_READ_SNR, festats.FE_READ_UNCORRECTED_BLOCKS):
+            raise OSError(524, "Unknown error 524")
+        if req == festats.FE_READ_BER:
+            raise OSError(5, "EIO")                   # a passing hiccup
+        return 0
+    monkeypatch.setattr(festats.fcntl, "ioctl", ioctl)
+    assert fe.v3_refused() == {"snr", "unc"}
+    fe.fd = None
 
 
 def test_stats_storm_is_throttled(monkeypatch):

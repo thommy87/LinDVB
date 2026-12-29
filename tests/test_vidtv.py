@@ -44,8 +44,8 @@ def test_scan_finds_the_virtual_service(table, tmp_path):
 
 @pytest.mark.parametrize("reader", ["tap", "dvbsrc"])
 def test_tune_capture_and_epg(tmp_path, monkeypatch, reader):
-    """dvbsrc tunes; the stream comes from LinDVB's own demux filter
-    (lindvb.demuxtap), or from dvbsrc with LINDVB_CAPTURE_READER=dvbsrc."""
+    """dvbsrc tunes and reads (the default), or the stream comes from
+    LinDVB's own demux filter with LINDVB_CAPTURE_READER=tap (lindvb.demuxtap)."""
     gi = pytest.importorskip("gi")
     gi.require_version("Gst", "1.0")
     from gi.repository import GLib, Gst
@@ -55,8 +55,8 @@ def test_tune_capture_and_epg(tmp_path, monkeypatch, reader):
     from lindvb.config import DEFAULTS
     from lindvb.tuner import TAP_ENV, Capture
 
-    if reader == "dvbsrc":
-        monkeypatch.setenv(TAP_ENV, "dvbsrc")
+    if reader == "tap":
+        monkeypatch.setenv(TAP_ENV, "tap")
     else:
         monkeypatch.delenv(TAP_ENV, raising=False)
     ch = next(c for c in scan("vidtv-dvbt", tmp_path) if "beethoven" in c.name.lower())

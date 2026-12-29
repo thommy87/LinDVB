@@ -22,6 +22,13 @@ FE_GET_PROPERTY = 0x80106F53
 FE_READ_STATUS = 0x80046F45
 FE_READ_SIGNAL_STRENGTH = 0x80026F47
 FE_READ_SNR = 0x80026F48
+FE_READ_BER = 0x80046F46
+FE_READ_UNCORRECTED_BLOCKS = 0x80046F49
+# the dvbsrc figures and the v3 ioctls they come from
+V3_IOCTLS = (("signal", FE_READ_SIGNAL_STRENGTH, ctypes.c_uint16),
+             ("snr", FE_READ_SNR, ctypes.c_uint16),
+             ("ber", FE_READ_BER, ctypes.c_uint32),
+             ("unc", FE_READ_UNCORRECTED_BLOCKS, ctypes.c_uint32))
 # "not supported" answers: the kernel's ENOTSUPP (524), EOPNOTSUPP, ENOTTY
 V3_UNSUPPORTED = (524, 95, 25)
 
@@ -197,6 +204,22 @@ class Frontend:
         except OSError:
             return None
         return {name: bool(buf.value & bit) for name, bit in STATUS_BITS}
+
+    def v3_refused(self):
+        """The dvbsrc figures ("signal", "snr", "ber", "unc") whose DVB API v3
+        ioctl the driver refuses with ENOTSUPP & co.: dvbsrc then posts
+        whatever was on its stack for them (a TerraTec Cinergy S2, M88DS3103,
+        refuses the uncorrected blocks: error 524 in every dvbsrc poll)."""
+        refused = set()
+        if self.fd is None:
+            return refused
+        for key, req, ctype in V3_IOCTLS:
+            try:
+                fcntl.ioctl(self.fd, req, ctype(0))
+            except OSError as e:
+                if e.errno in V3_UNSUPPORTED:
+                    refused.add(key)
+        return refused
 
     def v3_stats_supported(self):
         """False if the driver refuses the old DVB API v3 statistics

@@ -93,6 +93,9 @@ def dvb_stats(fe):
         st["post_ber"] = fe["post_ber"]       # a rate (errors per bit), lindvb.signalq
     if "block_errors" in fe:
         st["unc"] = fe["block_errors"]
+    # signal and SNR on the 0..65535 scale for certain: the driver named its
+    # scale (lindvb.signalq.stat_fraction need not guess it)
+    st["scaled"] = tuple(k for k in ("signal", "snr") if k in st)
     return st
 
 
