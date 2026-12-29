@@ -60,6 +60,118 @@
   </branding>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.26.0" date="2026-12-29">
+      <description>
+        <p>Good to know when updating</p>
+        <ul>
+          <li>Only one LinDVB runs at a time: a second start brings the open window to the front and hands over its files, addresses and options, such as --channel and --import</li>
+          <li>The timeshift buffer is now sized by the way of reception, for about an hour on each: 4 GB for internet streams and DVB-T, 6 GB for satellite and cable, 16 GB when a whole transponder is captured, less when the disk is short of space. Preferences &gt; Playback goes back to a fixed size</li>
+          <li>Channels received by antenna take the channel numbers the network sends. This can be switched off for each source under Preferences &gt; Channels</li>
+          <li>Satellite channels stored with a wrong symbol rate or frequency by an earlier channel search need a new search</li>
+        </ul>
+        <p>Channel search</p>
+        <ul>
+          <li>New layout: progress ring, live counters, one coloured cell per transponder, the newest channels and a summary at the end</li>
+          <li>The summary opens the channel editor with the channels that are new or updated</li>
+          <li>Channel numbers from the network (LCN), with a choice of region where the network offers one</li>
+          <li>Satellite: the whole Ku band is searched, with one Universal LNB entry instead of two</li>
+          <li>Satellite: DVB-S2 transponders are found with tuners that need exact parameters, such as the PCTV 460e</li>
+          <li>Satellite: DiSEqC ports 3 and 4 receive every band and polarisation</li>
+          <li>Encrypted channels found by the search show their lock</li>
+          <li>Channels get the ids of their own transponder, so the programme guide and logos match. Existing lists correct themselves while watching</li>
+          <li>The progress moves during the search, and a hint names missing tuner firmware when no signal is seen at all</li>
+          <li>Slow tuners no longer freeze the window during a search</li>
+          <li>A stick that replaces another one is searched with its own reception types</li>
+          <li>"Target group" is now called "Group in the channel list"</li>
+        </ul>
+        <p>Picture</p>
+        <ul>
+          <li>Video output through the graphics card is on by default in the Snap and the AppImage, which makes news tickers run more smoothly. The switch is under Preferences &gt; Playback</li>
+          <li>576i channels: smoother edges on round logos and letters</li>
+          <li>NVIDIA decoders: interlaced channels are deinterlaced, so text and logos no longer flicker</li>
+          <li>No more blocks when the timeshift buffer moves to its next file</li>
+        </ul>
+        <p>Internet TV and radio</p>
+        <ul>
+          <li>Picture quality of HLS and DASH channels: a profile for all channels and a choice per channel</li>
+          <li>Sound quality of internet radio: a profile for all stations and a choice per station</li>
+          <li>Streams start at a bitrate the connection can carry</li>
+          <li>The sound comes back after a dropout in a live stream</li>
+          <li>More HLS channels, HEVC ones among them, can use timeshift</li>
+          <li>A live DASH manifest saved to a file plays from its web address, or LinDVB says why it cannot</li>
+        </ul>
+        <p>Network settings</p>
+        <ul>
+          <li>New page Preferences &gt; Network: the proxy of the desktop, none or one of your own (HTTP and SOCKS, with addresses that go direct), the interface for multicast, and a fixed port for HbbTV companion screens</li>
+          <li>Downloads such as guides and logos now use a proxy set only in the desktop's settings, as streams already did</li>
+        </ul>
+        <p>Teletext, subtitles and sound</p>
+        <ul>
+          <li>Teletext is drawn in colour with block graphics and Level 2.5, with search, clickable page numbers and Fastext buttons</li>
+          <li>Where a channel has both, holding the teletext button down offers the HbbTV and the classic teletext</li>
+          <li>Audio description that is sent as the narration alone can be mixed into the main sound (Preferences &gt; Playback, off by default)</li>
+          <li>ARIB captions for Japan, South America and the Philippines</li>
+          <li>The sound and subtitle menus name the tracks more precisely, also after jumping back in the timeshift buffer and in TS recordings</li>
+        </ul>
+        <p>Recording and timers</p>
+        <ul>
+          <li>Timers can end with the programme when it runs late, using the running status the broadcaster sends (VPS/PDC, off by default)</li>
+          <li>Series recordings follow the broadcaster's series id where there is one, and record each episode once</li>
+        </ul>
+        <p>Programme guide and on-screen display</p>
+        <ul>
+          <li>LinDVB starts faster with a large stored guide, because the guide is read by a separate process</li>
+          <li>UK guidance notes are shown in the programme details and on screen</li>
+          <li>Programme data (XDS) for US channels</li>
+          <li>The on-screen display hides after its time again, names the language of the sound and shows the scan the broadcaster sends, such as 576i</li>
+          <li>Audio description and subtitles are shown on screen as the guide names them for the programme</li>
+          <li>Long programme texts no longer widen the on-screen display</li>
+          <li>Programme magazine: genre labels stay inside their column in every language, and films without a genre in the guide get critics' ratings too</li>
+        </ul>
+        <p>HbbTV</p>
+        <ul>
+          <li>Channels that broadcast only a still picture, such as freenet TV connect, start their internet programme by themselves</li>
+          <li>An application no longer stays on top of the next channel</li>
+        </ul>
+        <p>Radio</p>
+        <ul>
+          <li>Artist and title come from RadioText+ where a DVB station sends it</li>
+        </ul>
+        <p>Encrypted channels</p>
+        <ul>
+          <li>Descrambling through OSCam is fixed, and the AppImage, Flatpak and Snap contain the library it needs</li>
+          <li>Timeshift is switched off, with a message, while a channel cannot be descrambled</li>
+        </ul>
+        <p>Help and problem reports</p>
+        <ul>
+          <li>"Report a Problem" in the main menu collects versions and log lines. You see and edit everything before it is sent</li>
+          <li>Release notes of every version in the About dialog</li>
+          <li>Channel analysis shows the playlist and the source of the guide</li>
+          <li>More details in the debug log for the channel search and online ratings</li>
+        </ul>
+        <p>Fixes</p>
+        <ul>
+          <li>Changing channels no longer freezes LinDVB when a stream hangs or a satellite channel gets no signal</li>
+          <li>No more crash when quitting during playback with video output through the graphics card</li>
+          <li>Leftover timeshift buffers no longer fill up the disk after a logout or restart</li>
+          <li>"Device or resource busy" after an HbbTV application had run</li>
+          <li>Channels stored without video and audio PIDs play</li>
+          <li>The signal bar takes bit errors into account, and "SNR 0 %" is gone with drivers that report dB</li>
+          <li>Searching the channel list finds digits in names, such as "3sat"</li>
+          <li>Teletext and the windows of the main menu open only once</li>
+          <li>Logo downloads no longer stop at the first logo that fails or get in each other's way</li>
+          <li>Channel names with an unknown character table no longer end the search</li>
+        </ul>
+        <p>Languages</p>
+        <ul>
+          <li>Every text is translated into all 35 languages</li>
+        </ul>
+        <p>Packages</p>
+        <ul>
+          <li>Snap: always starts its own LinDVB, whatever folder it is started from, and uses GTK 4.14</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.25.0" date="2026-12-13">
       <description>
         <p>Programme guide</p>
