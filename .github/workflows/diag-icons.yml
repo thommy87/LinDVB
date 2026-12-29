@@ -17,7 +17,7 @@ jobs:
           snap list
           sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb xauth
           cp diag/icons.py $HOME/icons.py
-          xvfb-run -a snap run --shell lindvb -c "python3 $HOME/icons.py $HOME/icon.png" 2>&1 | tee out.txt || true
+          xvfb-run -a snap run --shell lindvb -c "export LD_LIBRARY_PATH=\$(echo \$SNAP/usr/lib/*/lindvb-gtk):\$LD_LIBRARY_PATH; python3 $HOME/icons.py $HOME/icon.png" 2>&1 | tee out.txt || true
           ls /snap/lindvb/current/usr/share/icons /snap/gnome-46-2404/current/usr/share/icons || true
           ls /snap/lindvb/current/usr/lib/*/gdk-pixbuf-2.0/2.10.0/loaders /snap/gnome-46-2404/current/usr/lib/*/gdk-pixbuf-2.0/2.10.0/loaders || true
           cp $HOME/icon.png . || true
