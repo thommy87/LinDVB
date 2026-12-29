@@ -307,7 +307,8 @@ def _inside(el, container):
 
 
 def _sink_candidates(sink):
-    """The video sink and the sinks inside it (glsinkbin's "sink", appsink in a bin)."""
+    """The video sink and the sinks inside it (glsinkbin's "sink", appsink in a
+    bin, glsinkbin in the bin of VideoBin's *system_memory*)."""
     out = [sink]
     if sink.find_property("sink"):
         inner = sink.get_property("sink")
@@ -319,8 +320,20 @@ def _sink_candidates(sink):
             res, el = it.next()
             if res != Gst.IteratorResult.OK:
                 break
-            out.append(el)
+            out += [e for e in _sink_candidates(el) if e not in out]
     return out
+
+
+def _system_memory_bin(sink):
+    """*sink* behind a capsfilter for frames in system memory, in a bin."""
+    bin_ = Gst.Bin.new("videoout")
+    caps = Gst.ElementFactory.make("capsfilter")
+    caps.set_property("caps", Gst.Caps.from_string("video/x-raw"))
+    bin_.add(caps)
+    bin_.add(sink)
+    caps.link(sink)
+    bin_.add_pad(Gst.GhostPad.new("sink", caps.get_static_pad("sink")))
+    return bin_
 
 
 def black_borders(data, w, h, stride, threshold=24):
@@ -570,9 +583,16 @@ class VideoBin:
 
     In SINK_PACKAGES gtk4paintablesink is guarded (``guarded``): it is used only
     with OpenGL (glsinkbin) and goes back to the appsink when GDK has no GL
-    context; Player falls back to the appsink when it fails while playing."""
+    context; Player falls back to the appsink when it fails while playing.
 
-    def __init__(self, picture, gtk4=True):
+    *system_memory*: the sink takes frames in system memory only. The player
+    needs it: its video filter (lindvb.player.Player._build) hands on frames
+    in system memory, but playbin asks the video sink alone which frames it
+    takes while it picks the decoder. glsinkbin takes graphics buffers
+    (DMABuf), so vah264dec chose them, the filter could not pass them on and
+    the picture failed (not-negotiated) on Intel graphics."""
+
+    def __init__(self, picture, gtk4=True, system_memory=False):
         self.picture = picture
         self.guarded = False
         self.kind = "copy"          # how the picture reaches GTK, for the log
@@ -589,6 +609,8 @@ class VideoBin:
                 self.kind += " (OpenGL)"
             else:
                 self.sink = sink
+            if system_memory:
+                self.sink = _system_memory_bin(self.sink)
             return
         bin_ = Gst.Bin.new("videoout")
         conv = Gst.ElementFactory.make("videoconvert")
@@ -704,7 +726,7 @@ class Player(GObject.Object):
         self.video_decoder = None       # (factory, backend) decoding the video now
         self.video_deinterlacer = None  # factory name of the deinterlacer in use
         self._vfilter = None            # the video filter bin (deinterlacer, ...)
-        self.video = VideoBin(picture, gtk4_sink_wanted(settings))
+        self.video = VideoBin(picture, gtk4_sink_wanted(settings), system_memory=True)
         debuglog.write("Player", f"video output: {self.video.kind}")
         self.playbin = None
         self.video_off = False          # "Video Off (audio only)": kept across rebuilds
@@ -1307,7 +1329,8 @@ class Player(GObject.Object):
             pb.get_bus().remove_signal_watch()
             if not stop_pipeline(pb):
                 # the stuck pipeline keeps the video sink: a new one for the next
-                self.video = VideoBin(self.video.picture, gtk4_sink_wanted(self.settings))
+                self.video = VideoBin(self.video.picture, gtk4_sink_wanted(self.settings),
+                                      system_memory=True)
 
     def _apply_settings(self):
         pb = self.playbin
