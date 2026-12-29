@@ -1995,6 +1995,12 @@ msgstr "Denne video er tilladt fra {age} år."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Tekst-tv fra kanalens interaktive tjeneste (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Klassisk tekst-tv"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Tryk og hold for at vælge det klassiske tekst-tv"
+
 msgid "Teletext from the interactive service"
 msgstr "Tekst-tv fra den interaktive tjeneste"
 
@@ -7750,9 +7756,3 @@ msgstr "Gruppe i kanallisten"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Den gruppe, de fundne kanaler gemmes under (kolonnen »Gruppe« i kanaleditoren). Tom: navnet på satellitten eller regionen. Med flere satellitter står denne tekst foran hver satellits navn."
-
-msgid "Classic teletext"
-msgstr "Klassisk tekst-tv"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Tryk og hold for at vælge det klassiske tekst-tv"

@@ -1995,6 +1995,12 @@ msgstr "Tá an físeán seo oiriúnach ó {age} bliain d'aois."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teilitéacs sheirbhís idirghníomhach an chainéil (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Teilithéacs clasaiceach"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Brúigh agus coinnigh chun an teilithéacs clasaiceach a roghnú"
+
 msgid "Teletext from the interactive service"
 msgstr "Teilitéacs ón tseirbhís idirghníomhach"
 
@@ -7750,9 +7756,3 @@ msgstr "Grúpa i liosta na gcainéal"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "An grúpa ina stóráiltear na cainéil a aimsíodh (colún “Grúpa” san eagarthóir cainéal). Folamh: ainm an tsatailít nó an réigiúin. Le roinnt satailítí, tagann an téacs seo roimh ainm gach satailíte."
-
-msgid "Classic teletext"
-msgstr "Teilithéacs clasaiceach"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Brúigh agus coinnigh chun an teilithéacs clasaiceach a roghnú"

@@ -4127,6 +4127,12 @@ msgstr "このチャンネルはすでに録画中です"
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "チャンネルのインタラクティブサービスのテレテキスト (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "従来のテレテキスト"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "長押しすると従来のテレテキストを選べます"
+
 msgid "Teletext: decoder missing (gst-plugins-bad with libzvbi)"
 msgstr "テレテキスト：デコーダーがありません（libzvbi 付きの gst-plugins-bad）"
 
@@ -7677,9 +7683,3 @@ msgstr "チャンネルリストのグループ"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "見つかったチャンネルを保存するグループ（チャンネルエディターの「グループ」列）。空欄: 衛星または地域の名前。複数の衛星では、この文字列が各衛星名の前に付きます。"
-
-msgid "Classic teletext"
-msgstr "従来のテレテキスト"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "長押しすると従来のテレテキストを選べます"

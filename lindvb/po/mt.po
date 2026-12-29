@@ -1995,6 +1995,12 @@ msgstr "Dan il-vidjo huwa adattat minn {age} sena 'l fuq."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teletext tas-servizz interattiv tal-kanal (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Teletext klassiku"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Agħfas u żomm biex tagħżel it-teletext klassiku"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletext mis-servizz interattiv"
 
@@ -7750,9 +7756,3 @@ msgstr "Grupp fil-lista tal-kanali"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Il-grupp fejn jinħażnu l-kanali misjuba (il-kolonna “Grupp” tal-editur tal-kanali). Vojt: l-isem tas-satellita jew tar-reġjun. B'diversi satelliti dan it-test jiġi qabel l-isem ta' kull satellita."
-
-msgid "Classic teletext"
-msgstr "Teletext klassiku"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Agħfas u żomm biex tagħżel it-teletext klassiku"

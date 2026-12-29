@@ -1995,6 +1995,12 @@ msgstr "Αυτό το βίντεο είναι κατάλληλο από {age} ε
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teletext της διαδραστικής υπηρεσίας του καναλιού (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Κλασικό teletext"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Πατήστε παρατεταμένα για να επιλέξετε το κλασικό teletext"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletext από τη διαδραστική υπηρεσία"
 
@@ -7750,9 +7756,3 @@ msgstr "Ομάδα στη λίστα καναλιών"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Η ομάδα στην οποία αποθηκεύονται τα κανάλια που βρέθηκαν (στήλη «Ομάδα» του επεξεργαστή καναλιών). Κενό: το όνομα του δορυφόρου ή της περιοχής. Με πολλούς δορυφόρους το κείμενο μπαίνει πριν από το όνομα κάθε δορυφόρου."
-
-msgid "Classic teletext"
-msgstr "Κλασικό teletext"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Πατήστε παρατεταμένα για να επιλέξετε το κλασικό teletext"

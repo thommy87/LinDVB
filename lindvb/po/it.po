@@ -1995,6 +1995,12 @@ msgstr "Questo video è vietato ai minori di {age} anni."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Televideo del servizio interattivo del canale (Ctrl+Maiusc+T)"
 
+msgid "Classic teletext"
+msgstr "Televideo classico"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Tenere premuto per scegliere il televideo classico"
+
 msgid "Teletext from the interactive service"
 msgstr "Televideo dal servizio interattivo"
 
@@ -7666,9 +7672,3 @@ msgstr "Gruppo nella lista dei canali"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Il gruppo in cui vengono salvati i canali trovati (colonna «Gruppo» dell'editor dei canali). Vuoto: il nome del satellite o della regione. Con più satelliti questo testo precede il nome di ciascun satellite."
-
-msgid "Classic teletext"
-msgstr "Televideo classico"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Tenere premuto per scegliere il televideo classico"

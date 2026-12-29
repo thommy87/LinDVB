@@ -1995,6 +1995,12 @@ msgstr "Ovaj video dopušten je od {age} godina."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teletekst interaktivne usluge kanala (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Klasični teletekst"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Pritisnite i držite za odabir klasičnog teleteksta"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletekst iz interaktivne usluge"
 
@@ -7750,9 +7756,3 @@ msgstr "Grupa u popisu kanala"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Grupa u koju se spremaju pronađeni kanali (stupac „Grupa” u uređivaču kanala). Prazno: naziv satelita ili regije. Kod više satelita ovaj tekst stoji ispred naziva svakog satelita."
-
-msgid "Classic teletext"
-msgstr "Klasični teletekst"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Pritisnite i držite za odabir klasičnog teleteksta"

@@ -9053,6 +9053,12 @@ msgstr ""
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr ""
 
+msgid "Classic teletext"
+msgstr ""
+
+msgid "Press and hold to choose the classic teletext"
+msgstr ""
+
 #: lindvb/ui/window.py:2885
 msgid "Teletext: decoder missing (gst-plugins-bad with libzvbi)"
 msgstr ""
@@ -9405,10 +9411,4 @@ msgid "Group in the channel list"
 msgstr ""
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
-msgstr ""
-
-msgid "Classic teletext"
-msgstr ""
-
-msgid "Press and hold to choose the classic teletext"
 msgstr ""

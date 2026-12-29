@@ -2112,6 +2112,12 @@ msgstr "Dieses Video ist ab {age} Jahren freigegeben."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Videotext des interaktiven Dienstes (Strg+Umschalt+T)"
 
+msgid "Classic teletext"
+msgstr "Klassischer Videotext"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Gedrückt halten, um den klassischen Videotext zu wählen"
+
 msgid "Teletext from the interactive service"
 msgstr "Videotext aus dem interaktiven Dienst"
 
@@ -7758,9 +7764,3 @@ msgstr "Gruppe in der Senderliste"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Die Gruppe, unter der die gefundenen Sender gespeichert werden (Spalte „Gruppe“ im Sendereditor). Leer: der Name des Satelliten oder der Region. Bei mehreren Satelliten steht dieser Text vor dem Namen jedes Satelliten."
-
-msgid "Classic teletext"
-msgstr "Klassischer Videotext"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Gedrückt halten, um den klassischen Videotext zu wählen"

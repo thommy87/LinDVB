@@ -1995,6 +1995,12 @@ msgstr "Це відео призначене для глядачів від {age
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Телетекст інтерактивної послуги каналу (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Класичний телетекст"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Натисніть і утримуйте, щоб вибрати класичний телетекст"
+
 msgid "Teletext from the interactive service"
 msgstr "Телетекст з інтерактивної послуги"
 
@@ -7750,9 +7756,3 @@ msgstr "Група в списку каналів"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Група, до якої зберігаються знайдені канали (стовпець «Група» в редакторі каналів). Порожньо: назва супутника або регіону. Для кількох супутників цей текст стоїть перед назвою кожного супутника."
-
-msgid "Classic teletext"
-msgstr "Класичний телетекст"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Натисніть і утримуйте, щоб вибрати класичний телетекст"

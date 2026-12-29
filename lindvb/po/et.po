@@ -1995,6 +1995,12 @@ msgstr "See video on lubatud alates {age}. eluaastast."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Kanali interaktiivse teenuse teletekst (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Klassikaline teletekst"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Klassikalise teleteksti valimiseks hoidke nuppu all"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletekst interaktiivsest teenusest"
 
@@ -7750,9 +7756,3 @@ msgstr "Rühm kanalite loendis"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Rühm, kuhu leitud kanalid salvestatakse (kanaliredaktori veerg „Rühm”). Tühi: satelliidi või piirkonna nimi. Mitme satelliidi korral on see tekst iga satelliidi nime ees."
-
-msgid "Classic teletext"
-msgstr "Klassikaline teletekst"
-
-msgid "Press and hold to choose the classic teletext"
-msgstr "Klassikalise teleteksti valimiseks hoidke nuppu all"
