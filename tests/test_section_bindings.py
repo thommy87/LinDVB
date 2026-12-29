@@ -115,8 +115,10 @@ class FakeFrontend:
     def __init__(self, v3=True, available=True):
         self.v3, self.available, self.closed = v3, available, False
 
-    def v3_stats_supported(self):
-        return self.v3
+    def v3_refused(self):
+        if self.v3 is True:
+            return set()
+        return {"signal", "snr", "ber", "unc"} if self.v3 is False else set(self.v3)
 
     def read(self):
         return {"signal_dbm": -37.0, "cnr_db": 38.0, "post_errors": 0, "post_total": 10 ** 6,
@@ -130,7 +132,7 @@ def _capture(monkeypatch, fe, clock):
     monkeypatch.setattr(festats, "Frontend", lambda _a, _f: fe)
     monkeypatch.setattr(tuner.time, "monotonic", lambda: clock[0])
     cap = types.SimpleNamespace(adapter=0, frontend=0, _stats_at=0.0, _stats_lock=None,
-                                _v5_fe=None)
+                                _v5_fe=None, _v3_refused=set())
     cap._v5_frontend = types.MethodType(tuner.Capture._v5_frontend, cap)
     return lambda s: tuner.Capture._frontend_stats(cap, s), cap
 
@@ -153,6 +155,36 @@ def test_stats_with_v3_stay_as_dvbsrc_reports_them(monkeypatch):
     st = stats(_stats(True, signal=40000, snr=30000))
     assert (st["signal"], st["snr"], st["unc"]) == (40000, 30000, 987654)
     assert fe.closed and cap._v5_fe is False
+
+
+def test_stats_refused_in_v3_alone_come_from_v5(monkeypatch):
+    """The Cinergy S2 answers the v3 signal strength but not the SNR: dvbsrc's
+    SNR was garbage and showed as "SNR 0 %" with a CNR of 9 to 13 dB."""
+    fe = FakeFrontend(v3={"snr", "unc"})
+    clock = [100.0]
+    stats, cap = _capture(monkeypatch, fe, clock)
+    st = stats(_stats(True, signal=40000, snr=0))
+    v5 = directtune.dvb_stats(fe.read())
+    assert st["signal"] == 40000                      # v3 answered: as dvbsrc reports it
+    assert st["snr"] == v5["snr"] == 65535 and st["unc"] == v5["unc"] == 0
+    assert st["ber"] == -1                            # v3 answered
+    assert cap._v5_fe is fe and cap._v3_refused == {"snr", "unc"}
+
+
+def test_v3_refused_names_each_figure(monkeypatch):
+    fe = festats.Frontend(0, 0, root="/nonexistent")
+    assert fe.v3_refused() == set()                   # no device: nothing to say
+    fe.fd = 99
+
+    def ioctl(_fd, req, _buf):
+        if req in (festats.FE_READ_SNR, festats.FE_READ_UNCORRECTED_BLOCKS):
+            raise OSError(524, "Unknown error 524")
+        if req == festats.FE_READ_BER:
+            raise OSError(5, "EIO")                   # a passing hiccup
+        return 0
+    monkeypatch.setattr(festats.fcntl, "ioctl", ioctl)
+    assert fe.v3_refused() == {"snr", "unc"}
+    fe.fd = None
 
 
 def test_stats_storm_is_throttled(monkeypatch):

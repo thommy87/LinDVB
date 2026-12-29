@@ -35,6 +35,10 @@ BER_BAD = 1e-4
 BER_POOR = 1e-6
 
 
+def _fraction(v):                 # the old name (lindvb.analysis)
+    return fraction(v)
+
+
 def level_for(q):
     """The level of a quality fraction; 0 (or None) is no signal."""
     if q is None or q <= 0:
@@ -48,7 +52,7 @@ def level_for(q):
     return GOOD
 
 
-def _fraction(v):
+def fraction(v):
     """Signal or SNR value as a fraction. Values up to 1000 are taken as 0.1 dB
     steps (drivers that report dB); larger ones as the usual 0..65535 scale."""
     if v is None or v <= 0:
@@ -62,8 +66,8 @@ def dvb_quality(stats):
     """Quality fraction 0..1 from one dvb-frontend-stats dict (no unc history)."""
     if not stats or not stats.get("lock"):
         return 0.0
-    snr = _fraction(stats.get("snr"))
-    sig = _fraction(stats.get("signal"))
+    snr = fraction(stats.get("snr"))
+    sig = fraction(stats.get("signal"))
     if snr and sig:
         q = 0.7 * snr + 0.3 * sig      # SNR says more about the picture than level
     else:
