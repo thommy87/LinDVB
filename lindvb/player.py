@@ -291,10 +291,10 @@ def output_label(kind):
     return kind
 
 
-def trial_output_error(video, msg, dbg):
-    """The error *msg* (debug text *dbg*) is one of the GPU video output on
-    trial in VideoBin *video*: from inside it, or a picture it refused."""
-    return video.trial and (_inside(msg.src, video.sink) or "not-negotiated" in (dbg or ""))
+def gl_output_error(video, msg, dbg):
+    """The error *msg* (debug text *dbg*) is one of the guarded GPU video
+    output in VideoBin *video*: from inside it, or a picture it refused."""
+    return video.guarded and (_inside(msg.src, video.sink) or "not-negotiated" in (dbg or ""))
 
 
 def _inside(el, container):
@@ -525,9 +525,9 @@ def display_size(s):
 
 
 # Packages that bring gtk4paintablesink themselves, built from Ubuntu's Rust
-# sources for them (concept §10). While it is tested there it is used only
-# when switched on; the system packages use it whenever it is installed.
-TRIAL_PACKAGES = ("AppImage", "Snap")
+# sources for them (concept §10). It can be switched off there; the system
+# packages use it whenever it is installed.
+SINK_PACKAGES = ("AppImage", "Snap")
 # LINDVB_VIDEO_OUTPUT=gl or =copy overrides the setting (for tests and bug reports)
 VIDEO_OUTPUT_ENV = "LINDVB_VIDEO_OUTPUT"
 _gl_output_failed = False       # the GPU video output failed in this session
@@ -546,20 +546,20 @@ def stop_pipeline(pipeline, timeout=None, what="pipeline"):
 
 def gtk4_sink_wanted(settings):
     """Whether VideoBin may use gtk4paintablesink: never without it, never after
-    it failed in this session, only when switched on in TRIAL_PACKAGES, else
+    it failed in this session, not when switched off in SINK_PACKAGES, else
     always (as before)."""
     if _gl_output_failed or Gst.ElementFactory.find("gtk4paintablesink") is None:
         return False
     forced = os.environ.get(VIDEO_OUTPUT_ENV, "").strip().lower()
     if forced in ("gl", "copy"):
         return forced == "gl"
-    if compat.bundled() in TRIAL_PACKAGES:
-        return bool(settings.get("video_output_gl", False))
+    if compat.bundled() in SINK_PACKAGES:
+        return bool(settings.get("video_output_gl", True))
     return True
 
 
 def gl_output_failed():
-    """The GPU video output (on trial) failed: the rest of the session copies."""
+    """The GPU video output failed: the rest of the session copies."""
     global _gl_output_failed
     _gl_output_failed = True
 
@@ -568,17 +568,17 @@ class VideoBin:
     """Video sink for GTK 4: gtk4paintablesink if present (and *gtk4*), else
     appsink -> GdkTexture.
 
-    In TRIAL_PACKAGES gtk4paintablesink is on trial (``trial``): it is used only
+    In SINK_PACKAGES gtk4paintablesink is guarded (``guarded``): it is used only
     with OpenGL (glsinkbin) and goes back to the appsink when GDK has no GL
     context; Player falls back to the appsink when it fails while playing."""
 
     def __init__(self, picture, gtk4=True):
         self.picture = picture
-        self.trial = False
+        self.guarded = False
         self.kind = "copy"          # how the picture reaches GTK, for the log
         sink = Gst.ElementFactory.make("gtk4paintablesink") if gtk4 else None
-        if sink is not None and compat.bundled() in TRIAL_PACKAGES:
-            sink = self._trial_sink(sink)
+        if sink is not None and compat.bundled() in SINK_PACKAGES:
+            sink = self._guarded_sink(sink)
         if sink is not None:
             self.kind = "gtk4paintablesink"
             picture.set_paintable(sink.get_property("paintable"))
@@ -620,7 +620,7 @@ class VideoBin:
         self.sink = bin_
         self._pending = None
 
-    def _trial_sink(self, sink):
+    def _guarded_sink(self, sink):
         """*sink* when GDK gave it an OpenGL context (it then gets the frames
         as GL textures, decoded on the GPU without a copy), else None: the
         appsink, which every system has used so far."""
@@ -631,7 +631,7 @@ class VideoBin:
             debuglog.write("Player", "video output through the graphics card: "
                                      "no OpenGL, the frames are copied")
             return None
-        self.trial = True
+        self.guarded = True
         return sink
 
     def _on_sample(self, appsink):
@@ -1364,6 +1364,10 @@ class Player(GObject.Object):
         dec = hwaccel.factory_backend(element)
         if dec is not None:
             self.video_decoder = dec
+        if f and f.get_name() == "deinterlace" and element.get_name() == "deinterlace":
+            # playbin's own in front of the video filter: with software
+            # decoding it does the work, and LinDVB's gets progressive frames
+            hwaccel.follow_picture_size(element)
         if f and f.get_name() == "dashdemux":
             self._dash = True
         if f and f.get_name() in ("hlsdemux2", "dashdemux2"):
@@ -2743,13 +2747,13 @@ class Player(GObject.Object):
         return False
 
     def _video_output_failed(self, msg, err, dbg):
-        """An error of the GPU video output on trial (VideoBin.trial): from
+        """An error of the GPU video output (VideoBin.guarded): from
         inside it, or a picture it refused (not-negotiated). The rest of the
         session shows the picture through the appsink, as before; playback
         goes on. True when the error is handled."""
         if self._video_error_token == self._token:
             return True             # more errors of the pipeline being replaced
-        if not trial_output_error(self.video, msg, dbg):
+        if not gl_output_error(self.video, msg, dbg):
             return False
         self._video_error_token = self._token
         print(f"Video output through the graphics card failed: {err.message} ({dbg}); "

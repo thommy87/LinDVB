@@ -2645,8 +2645,8 @@ msgstr "हटाएँ"
 msgid "Log file"
 msgstr "लॉग फ़ाइल"
 
-msgid "Video output through the graphics card (test)"
-msgstr "ग्राफ़िक्स कार्ड के माध्यम से वीडियो आउटपुट (परीक्षण)"
+msgid "Video output through the graphics card"
+msgstr "ग्राफ़िक्स कार्ड के माध्यम से वीडियो आउटपुट"
 
 msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."
 msgstr "हर फ़्रेम कॉपी किए बिना चित्र दिखाता है, जिसमें प्रोसेसर का कम समय लगता है। विफल होने पर चित्र फिर से सामान्य तरीके से दिखाया जाता है। LinDVB दोबारा शुरू होने पर लागू होगा।"

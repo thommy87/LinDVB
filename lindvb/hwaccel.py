@@ -174,8 +174,36 @@ def make_deinterlacer(backend):
             _set_best_method(e)
             return e
     if Gst.ElementFactory.find("deinterlace"):
-        return Gst.ElementFactory.make("deinterlace")
+        return follow_picture_size(Gst.ElementFactory.make("deinterlace"))
     return None
+
+
+# Pictures up to this height get the better software deinterlacing
+SD_LINES = 576
+
+
+def follow_picture_size(element):
+    """Let GStreamer's software "deinterlace" *element* use YADIF for SD.
+    Its default ("linear") shows only half of the lines at a time, also where
+    nothing moves: round logos and letters get steps, plain to see when 576
+    lines fill a large screen. YADIF keeps all lines of what stands still. In
+    1080i it takes several times the processor time, so HD keeps the default."""
+    from gi.repository import Gst
+    pspec = element.find_property("method")
+    nicks = {v.value_nick: v for v in pspec.enum_class.__enum_values__.values()}
+    if "yadif" not in nicks:
+        return element
+    default = element.get_property("method")
+
+    def on_event(_pad, info):
+        event = info.get_event()
+        if event.type == Gst.EventType.CAPS:
+            ok, height = event.parse_caps().get_structure(0).get_int("height")
+            element.set_property("method", nicks["yadif"] if ok and height <= SD_LINES
+                                 else default)
+        return Gst.PadProbeReturn.OK
+    element.get_static_pad("sink").add_probe(Gst.PadProbeType.EVENT_DOWNSTREAM, on_event)
+    return element
 
 
 def make_download(backend):

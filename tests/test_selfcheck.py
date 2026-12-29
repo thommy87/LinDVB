@@ -153,9 +153,10 @@ def test_missing_optional_elements_only_warn(monkeypatch):
                    for n in selfcheck.OPTIONAL_ELEMENTS)
 
 
+@pytest.mark.parametrize("element", ["textoverlay", "gtk4paintablesink"])
 @pytest.mark.parametrize("bundled,fails", [("Snap", True), ("AppImage", True),
                                            ("Flatpak", False), ("", False)])
-def test_text_subtitles_are_required_where_lindvb_brings_them(monkeypatch, bundled, fails):
+def test_elements_are_required_where_lindvb_brings_them(monkeypatch, bundled, fails, element):
     gi = pytest.importorskip("gi")
     gi.require_version("Gst", "1.0")
     from gi.repository import Gst
@@ -163,11 +164,11 @@ def test_text_subtitles_are_required_where_lindvb_brings_them(monkeypatch, bundl
     Gst.init(None)
     find = Gst.ElementFactory.find
     monkeypatch.setattr(Gst.ElementFactory, "find",
-                        lambda name: None if name == "textoverlay" else find(name))
+                        lambda name: None if name == element else find(name))
     monkeypatch.setattr(compat, "bundled", lambda: bundled)
     r = selfcheck.Report(io.StringIO())
     selfcheck.check_elements(r)
-    line = next(ln for ln in r.out.getvalue().splitlines() if "textoverlay" in ln)
+    line = next(ln for ln in r.out.getvalue().splitlines() if element in ln)
     assert line.startswith("FAIL" if fails else "WARN")
 
 

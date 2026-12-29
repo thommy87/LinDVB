@@ -136,3 +136,35 @@ def test_apply_on_the_real_registry():
             assert sorted(names) == ["capsfilter", "cudadownload"]
     finally:
         hwaccel.apply("auto")
+
+
+@pytest.mark.parametrize("size,method", [((720, 576), "yadif"), ((1920, 1080), "linear")])
+def test_sd_gets_the_better_deinterlacing(size, method):
+    """GStreamer's default shows half of the lines at a time: round logos in
+    576i had steps. In HD YADIF would take much more processor time."""
+    gi = pytest.importorskip("gi")
+    gi.require_version("Gst", "1.0")
+    from gi.repository import Gst
+    Gst.init(None)
+    if not Gst.ElementFactory.find("deinterlace") or not Gst.ElementFactory.find("videotestsrc"):
+        pytest.skip("no deinterlace or videotestsrc")
+    pipe = Gst.Pipeline.new(None)
+    src = Gst.parse_bin_from_description(
+        "videotestsrc num-buffers=10 ! capsfilter caps=\"video/x-raw,format=NV12,"
+        f"framerate=25/1,interlace-mode=interleaved,width={size[0]},height={size[1]}\"", True)
+    deint = hwaccel.make_deinterlacer(None)
+    sink = Gst.ElementFactory.make("fakesink")
+    for e in (src, deint, sink):
+        pipe.add(e)
+    assert src.link(deint) and deint.link(sink)
+    try:
+        pipe.set_state(Gst.State.PLAYING)
+        msg = pipe.get_bus().timed_pop_filtered(
+            10 * Gst.SECOND, Gst.MessageType.EOS | Gst.MessageType.ERROR)
+        assert msg is not None and msg.type == Gst.MessageType.EOS
+        assert deint.get_property("method").value_nick == method
+        caps = deint.get_static_pad("src").get_current_caps()
+        if caps is not None:
+            assert caps.get_structure(0).get_fraction("framerate")[1:] == (50, 1)
+    finally:
+        pipe.set_state(Gst.State.NULL)

@@ -280,6 +280,7 @@ class PrefsWindow(Gtk.Window):
             [DECODER_LABELS[c] for c in self._dec_codes],
             self._dec_codes.index(mode) if mode in self._dec_codes else 0),
             decoder_hint(player))
+        self._build_video_output(g, switch)
         switch(g, "deinterlace", _("Deinterlace video"),
                _("Interlaced TV pictures (most SD and 1080i channels). Done on the graphics "
                  "card when VA-API decodes, else by the processor."))
@@ -556,7 +557,6 @@ class PrefsWindow(Gtk.Window):
                  "messages, GStreamer warnings and errors in a log file. Passwords, PINs, "
                  "your user name and your home folder are left out. Takes effect when you "
                  "save; switch it off again when the problem is solved."))
-        self._build_video_output_trial(g, switch)
         g = group(pg)
         buttons = Gtk.Box(spacing=6)
         folder = Gtk.Button(label=_("Open Folder"))
@@ -573,16 +573,16 @@ class PrefsWindow(Gtk.Window):
         self._update_log_size()
 
     @staticmethod
-    def _build_video_output_trial(g, switch):
-        """The switch for gtk4paintablesink in the packages that bring it on
-        trial (lindvb.player.TRIAL_PACKAGES); elsewhere it is used whenever
+    def _build_video_output(g, switch):
+        """The switch for gtk4paintablesink in the packages that bring it
+        (lindvb.player.SINK_PACKAGES); elsewhere it is used whenever
         it is installed and there is nothing to switch."""
         from .. import compat
-        from ..player import TRIAL_PACKAGES
-        if compat.bundled() not in TRIAL_PACKAGES or \
+        from ..player import SINK_PACKAGES
+        if compat.bundled() not in SINK_PACKAGES or \
                 Gst.ElementFactory.find("gtk4paintablesink") is None:
             return
-        switch(g, "video_output_gl", _("Video output through the graphics card (test)"),
+        switch(g, "video_output_gl", _("Video output through the graphics card"),
                _("Shows the picture without copying each frame, which takes less "
                  "processor time. If it fails, the picture is shown the usual way again. "
                  "Takes effect when LinDVB is started again."))

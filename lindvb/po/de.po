@@ -5694,8 +5694,8 @@ msgid "Video output through the graphics card failed; the picture is shown the u
 msgstr "Die Videoausgabe über die Grafikkarte ist gescheitert; das Bild wird wieder auf dem üblichen Weg gezeigt."
 
 #: lindvb/ui/dialogs.py
-msgid "Video output through the graphics card (test)"
-msgstr "Videoausgabe über die Grafikkarte (Test)"
+msgid "Video output through the graphics card"
+msgstr "Videoausgabe über die Grafikkarte"
 
 #: lindvb/ui/dialogs.py
 msgid "Shows the picture without copying each frame, which takes less processor time. If it fails, the picture is shown the usual way again. Takes effect when LinDVB is started again."

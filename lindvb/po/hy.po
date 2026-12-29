@@ -7478,8 +7478,8 @@ msgid "Video output"
 msgstr "Վիդեոելք"
 
 #: lindvb/ui/dialogs.py
-msgid "Video output through the graphics card (test)"
-msgstr "Վիդեոելք վիդեոքարտի միջոցով (փորձնական)"
+msgid "Video output through the graphics card"
+msgstr "Վիդեոելք վիդեոքարտի միջոցով"
 
 #: lindvb/player.py
 msgid "Video output through the graphics card failed; the picture is shown the usual way again."

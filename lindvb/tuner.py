@@ -42,8 +42,11 @@ TS_PACKET = 188
 TS_BLOCK = TS_PACKET * 348         # bytes per buffer read from LINDVB_TEST_TS
 # seconds between the signal figures passed on from dvbsrc (see Capture._frontend_stats)
 STATS_INTERVAL = 0.5
-# With a demux tap (lindvb.demuxtap) dvbsrc only tunes and passes the PAT;
-# LINDVB_CAPTURE_READER=dvbsrc lets dvbsrc read the stream as before
+# With a demux tap (lindvb.demuxtap) dvbsrc only tunes and passes the PAT.
+# Only with LINDVB_CAPTURE_READER=tap: on Alex's Cinergy S2 it cut the reads
+# from about 1,150 to 86 a second and the capture thread from 22 to 19 % of a
+# core, but LinDVB as a whole used 93-96 % instead of 85 % (29.12.2026), so
+# dvbsrc reads by default until that is understood
 TAP_DVBSRC_PIDS = "0"
 TAP_ENV = "LINDVB_CAPTURE_READER"
 
@@ -406,7 +409,8 @@ class Capture(GObject.Object):
         self.stats = {}
         self._stats_at = 0.0             # when dvbsrc's figures were passed on last
         self._stats_lock = None          # ... and the lock then
-        self._v5_fe = None               # festats.Frontend, False: not needed (see _v5_frontend)
+        self._v5_fe = None               # festats.Frontend, False: not needed (see _v5_stats)
+        self._v3_refused = set()         # dvbsrc figures read from the v5 statistics
 
         self.pipeline = Gst.Pipeline.new(f"capture{adapter}")
         self._probes = []                # (pad, probe id): taken off in stop()
@@ -616,10 +620,10 @@ class Capture(GObject.Object):
 
     @staticmethod
     def _open_tap(adapter, frontend, pids):
-        """A DemuxTap for the capture's PIDs, or None: dvbsrc then reads as
-        before (a kernel or driver without multi-PID demux filters, or
-        LINDVB_CAPTURE_READER=dvbsrc)."""
-        if os.environ.get(TAP_ENV, "").strip().lower() == "dvbsrc" or \
+        """A DemuxTap for the capture's PIDs with LINDVB_CAPTURE_READER=tap,
+        else None: dvbsrc then reads (also on a kernel or driver without
+        multi-PID demux filters)."""
+        if os.environ.get(TAP_ENV, "").strip().lower() != "tap" or \
                 not demuxtap.parse_pids(pids):
             return None
         tap = demuxtap.DemuxTap(adapter, frontend)
@@ -1516,41 +1520,54 @@ class Capture(GObject.Object):
         self._stats_at, self._stats_lock = now, lock
         v5 = self._v5_stats()
         if v5 is not None:
-            for k in ("signal", "snr", "ber", "unc"):
+            refused = self._v3_refused
+            for k in refused:
                 st.pop(k, None)
-            st.update((k, v5[k]) for k in ("signal", "snr", "ber", "unc", "post_ber")
-                      if k in v5)
+            # signal and SNR from v5 whenever the driver gives them there: it
+            # names their scale (dB or relative), where dvbsrc's v3 values come
+            # in steps of the driver's choosing (0.1 dB on the M88DS3103)
+            take = set(refused) | set(v5.get("scaled", ())) | {"post_ber"}
+            st.update((k, v5[k]) for k in take if k in v5)
+            st["scaled"] = v5.get("scaled", ())
         return st
 
     def _v5_stats(self):
-        """The DVB API v5 statistics when the frontend's driver refuses the old
-        v3 ones, else None (checked once per capture).
+        """The frontend's DVB API v5 statistics (lindvb.directtune.dvb_stats),
+        None until they are read or when the frontend cannot be opened.
 
-        A thread checks and reads the frontend (lindvb.feasync.Poller): this
-        runs in the main loop, and a frontend ioctl can wait up to a minute
-        while the driver tunes (issue #378). Until the check is done, and
-        until the first figures are read, dvbsrc's own figures are used."""
+        Signal and SNR come from them when the driver gives them there, and so
+        do the figures whose old v3 ioctl it refuses (self._v3_refused, checked
+        once per capture). A thread checks and reads the frontend
+        (lindvb.feasync.Poller): this runs in the main loop, and a frontend
+        ioctl can wait up to a minute while the driver tunes (issue #378).
+        Until the first figures are read, dvbsrc's own are used."""
         if self._v5_fe is None:
             from .festats import Frontend
             fe = Frontend(self.adapter, self.frontend)
             if not fe.available:
+                fe.close()
                 self._v5_fe = False
                 return None
             checked = []
 
             def read():
                 if not checked:
-                    checked.append(True)
-                    if fe.v3_stats_supported():
-                        return None             # dvbsrc's figures are fine: stop
-                    debuglog.write("Capture", f"adapter{self.adapter}/frontend{self.frontend}: "
-                                              "no DVB API v3 statistics, reading the v5 ones")
-                return directtune.dvb_stats(fe.read())
+                    refused = fe.v3_refused()
+                    checked.append(refused)
+                    if refused:
+                        debuglog.write("Capture", f"adapter{self.adapter}/frontend{self.frontend}: "
+                                                  f"no DVB API v3 {', '.join(sorted(refused))}, "
+                                                  "reading the v5 statistics for them")
+                return {"refused": checked[0], "v5": directtune.dvb_stats(fe.read())}
             self._v5_fe = fe.poller(STATS_INTERVAL, read)
         poller = self._v5_fe
         if not poller or poller.updated is None:
             return None
-        return poller.latest()
+        got = poller.latest()
+        if not got:
+            return None
+        self._v3_refused = got["refused"]
+        return got["v5"]
 
     def _on_message(self, bus, msg):
         t = msg.type
