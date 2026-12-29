@@ -4397,7 +4397,7 @@ msgid "Log file"
 msgstr ""
 
 #: lindvb/ui/dialogs.py:581
-msgid "Video output through the graphics card (test)"
+msgid "Video output through the graphics card"
 msgstr ""
 
 #: lindvb/ui/dialogs.py:582

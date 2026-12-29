@@ -1,7 +1,7 @@
-"""gtk4paintablesink on trial in the AppImage and the Snap (concept §10).
+"""gtk4paintablesink in the AppImage and the Snap (concept §10).
 
-The packages that bring the element themselves use it only when switched on;
-the system packages use it whenever it is installed, as before. On trial it
+The packages that bring the element themselves use it unless switched off;
+the system packages use it whenever it is installed. In those packages it
 needs OpenGL, and when it fails while playing the rest of the session copies
 the frames again (the appsink path every package has used so far).
 """
@@ -52,10 +52,10 @@ def test_system_packages_use_the_element_as_before(monkeypatch, package):
 
 
 @pytest.mark.parametrize("env, var", [("APPIMAGE", "/x.AppImage"), ("SNAP", "/snap/lindvb/1")])
-def test_appimage_and_snap_only_when_switched_on(monkeypatch, env, var):
+def test_appimage_and_snap_unless_switched_off(monkeypatch, env, var):
     _with_element(monkeypatch)
     monkeypatch.setenv(env, var)
-    assert player_mod.gtk4_sink_wanted({}) is False                     # the default
+    assert player_mod.gtk4_sink_wanted({}) is True                      # the default
     assert player_mod.gtk4_sink_wanted({"video_output_gl": False}) is False
     assert player_mod.gtk4_sink_wanted({"video_output_gl": True}) is True
     monkeypatch.setenv(player_mod.VIDEO_OUTPUT_ENV, "gl")
@@ -76,7 +76,7 @@ def test_switched_off_copies_the_frames():
     if not Gtk.init_check():
         pytest.skip("no display")
     vb = player_mod.VideoBin(Gtk.Picture(), False)
-    assert vb.kind == "copy" and not vb.trial
+    assert vb.kind == "copy" and not vb.guarded
     assert any(e.get_factory().get_name() == "appsink" for e in player_mod._sink_candidates(vb.sink)
                if e.get_factory() is not None)
 
@@ -123,16 +123,16 @@ def _fake_gtk4(monkeypatch, gl_context):
     monkeypatch.setattr(player_mod.Gst.ElementFactory, "make", make)
 
 
-def test_on_trial_without_opengl_copies_the_frames(monkeypatch):
+def test_without_opengl_copies_the_frames(monkeypatch):
     if not Gtk.init_check():
         pytest.skip("no display")
     monkeypatch.setenv("APPIMAGE", "/x.AppImage")
     _fake_gtk4(monkeypatch, None)
     vb = player_mod.VideoBin(Gtk.Picture(), True)
-    assert vb.kind == "copy" and not vb.trial
+    assert vb.kind == "copy" and not vb.guarded
 
 
-def test_the_trial_sink_needs_a_gl_context(monkeypatch):
+def test_the_guarded_sink_needs_a_gl_context(monkeypatch):
     if not Gtk.init_check():
         pytest.skip("no display")
     if Gst.ElementFactory.find("glsinkbin") is None:
@@ -140,33 +140,33 @@ def test_the_trial_sink_needs_a_gl_context(monkeypatch):
     monkeypatch.setenv("APPIMAGE", "/x.AppImage")
     _fake_gtk4(monkeypatch, object())
     vb = player_mod.VideoBin.__new__(player_mod.VideoBin)
-    vb.trial = False
+    vb.guarded = False
     sink = Gst.ElementFactory.make("gtk4paintablesink")
-    assert vb._trial_sink(sink) is sink and vb.trial
+    assert vb._guarded_sink(sink) is sink and vb.guarded
 
 
 def _error_from(el, dbg="some error"):
     return Gst.Message.new_error(el, GLib.Error("failed"), dbg)
 
 
-def _video(trial):
+def _video(guarded):
     sink = Gst.Bin.new("glsinkbin-like")
     inner = Gst.ElementFactory.make("fakesink", "inner")
     sink.add(inner)
-    return types.SimpleNamespace(trial=trial, sink=sink, picture=None), inner
+    return types.SimpleNamespace(guarded=guarded, sink=sink, picture=None), inner
 
 
-def test_errors_of_the_trial_output_are_recognised():
+def test_errors_of_the_gl_output_are_recognised():
     video, inner = _video(True)
     other = Gst.ElementFactory.make("identity", "decoder")
-    assert player_mod.trial_output_error(video, _error_from(inner), "x")
-    assert player_mod.trial_output_error(video, _error_from(video.sink), "x")
+    assert player_mod.gl_output_error(video, _error_from(inner), "x")
+    assert player_mod.gl_output_error(video, _error_from(video.sink), "x")
     # a picture it refused shows as not-negotiated from upstream
-    assert player_mod.trial_output_error(
+    assert player_mod.gl_output_error(
         video, _error_from(other), "streaming stopped, reason not-negotiated (-4)")
-    assert not player_mod.trial_output_error(video, _error_from(other), "x")
-    video.trial = False                  # the output every package had: unchanged
-    assert not player_mod.trial_output_error(video, _error_from(inner), "x")
+    assert not player_mod.gl_output_error(video, _error_from(other), "x")
+    video.guarded = False                  # the output every package had: unchanged
+    assert not player_mod.gl_output_error(video, _error_from(inner), "x")
 
 
 def test_player_falls_back_to_copying_once(monkeypatch):
@@ -175,7 +175,7 @@ def test_player_falls_back_to_copying_once(monkeypatch):
     monkeypatch.setattr(player_mod.GLib, "idle_add", lambda *a: later.append(a))
     made = []
     monkeypatch.setattr(player_mod, "VideoBin", lambda pic, gtk4: made.append(gtk4) or
-                        types.SimpleNamespace(trial=False, sink=None, picture=pic))
+                        types.SimpleNamespace(guarded=False, sink=None, picture=pic))
     stub = types.SimpleNamespace(video=video, _token=3, _video_error_token=-1,
                                  _video_fallback=lambda token: None)
     msg = _error_from(inner)
@@ -204,7 +204,7 @@ def test_the_fallback_plays_on_and_says_so():
 
 def test_the_real_element_shows_pictures_with_opengl(monkeypatch):
     """With the element built (packaging/build-gtk4sink.sh) and OpenGL: the
-    trial path is glsinkbin and the paintable gets the frames' size."""
+    guarded path is glsinkbin and the paintable gets the frames' size."""
     if Gst.ElementFactory.find("gtk4paintablesink") is None:
         pytest.skip("gtk4paintablesink is not installed")
     if not Gtk.init_check():
@@ -212,7 +212,7 @@ def test_the_real_element_shows_pictures_with_opengl(monkeypatch):
     monkeypatch.setenv("APPIMAGE", "/x.AppImage")
     picture = Gtk.Picture()
     vb = player_mod.VideoBin(picture, True)
-    if not vb.trial:
+    if not vb.guarded:
         pytest.skip("no OpenGL here")
     assert vb.kind == "gtk4paintablesink (OpenGL)"
     pipe = Gst.parse_launch("videotestsrc num-buffers=3 ! video/x-raw,width=160,height=120 "

@@ -62,3 +62,10 @@ jobs:
           xvfb-run -a lindvb --self-check | tee selfcheck.log
           grep -q "^OK    GTK 4\.14\." selfcheck.log
           grep -q "^OK    video output through the graphics card" selfcheck.log
+
+      - name: Keep the snap for a test on a real machine
+        uses: actions/upload-artifact@v7
+        with:
+          name: snap-${{ matrix.arch }}
+          path: "*.snap"
+          retention-days: 7
