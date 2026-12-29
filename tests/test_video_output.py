@@ -256,3 +256,22 @@ def test_the_analyser_names_the_video_output():
     assert player_mod.output_label("gtk4paintablesink (OpenGL)") == \
         "through the graphics card (gtk4paintablesink, OpenGL)"
     assert player_mod.output_label("gtk4paintablesink") == "gtk4paintablesink"
+
+
+def test_the_player_sink_takes_frames_in_system_memory_only():
+    """playbin asks the video sink alone which frames it takes while it picks
+    the decoder. glsinkbin takes DMABuf, so vah264dec chose it on Intel, and
+    the player's video filter, which hands on system memory, failed with
+    not-negotiated. The player's sink takes system memory only."""
+    if Gst.ElementFactory.find("glsinkbin") is None:
+        pytest.skip("glsinkbin missing")
+    glsink = Gst.ElementFactory.make("glsinkbin")
+    glsink.set_property("sink", Gst.ElementFactory.make("fakesink"))
+    wrapped = player_mod._system_memory_bin(glsink)
+    caps = wrapped.get_static_pad("sink").query_caps(None)
+    assert not caps.is_empty()
+    for i in range(caps.get_size()):
+        feats = caps.get_features(i)
+        assert feats.is_any() is False and feats.contains("memory:SystemMemory"), caps.to_string()
+    assert glsink in player_mod._sink_candidates(wrapped)
+
