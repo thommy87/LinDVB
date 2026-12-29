@@ -1380,8 +1380,10 @@ def main():
     if "--va-test" in sys.argv[1:]:      # graphics buffers without LinDVB, see vatest.py
         from . import vatest
         return vatest.run()
-    from . import fdlimit, fonts, watchdog
+    from . import fdlimit, fonts, renderer, watchdog
     from .config import CACHE_DIR
+    # before the first window: GTK 4.14 draws no icons in virtual machines
+    renderer.choose((Gtk.get_major_version(), Gtk.get_minor_version()))
     fonts.register()                # Jost and Josefin Sans for the visualisations
     fdlimit.raise_limit()           # safety net for buffers held below LinDVB, see fdlimit
     watchdog.start(CACHE_DIR / "hang.log")
