@@ -234,6 +234,15 @@ class Frontend:
             return e.errno not in V3_UNSUPPORTED
         return True
 
+    def poller(self, interval, read=None):
+        """A lindvb.feasync.Poller that calls *read* (default :meth:`read`) in a
+        thread of its own and closes this handle when it is stopped. Use it
+        from the GTK main loop: a frontend ioctl can wait up to a minute while
+        the driver tunes."""
+        from .feasync import Poller
+        return Poller(read or self.read, interval, close=self.close,
+                      name=self.path.rsplit("/", 2)[-2] + "-stats")
+
     def v3_read(self):
         """{"signal", "snr"} (0..65535) of the old DVB API v3, as dvbsrc reads
         them; those the driver refuses are left out."""

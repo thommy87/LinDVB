@@ -409,7 +409,7 @@ class Capture(GObject.Object):
         self.stats = {}
         self._stats_at = 0.0             # when dvbsrc's figures were passed on last
         self._stats_lock = None          # ... and the lock then
-        self._v5_fe = None               # festats.Frontend, False: not needed (see _v5_frontend)
+        self._v5_fe = None               # festats.Frontend, False: not needed (see _v5_stats)
         self._v3_refused = set()         # dvbsrc figures read from the v5 statistics
 
         self.pipeline = Gst.Pipeline.new(f"capture{adapter}")
@@ -646,22 +646,31 @@ class Capture(GObject.Object):
         threading.Thread(target=self._tap.read_loop, args=(self._push_tap,),
                          daemon=True, name=f"tap{self.adapter}").start()
         from .festats import Frontend
-        self._tap_fe = Frontend(self.adapter, self.frontend)
+        fe = Frontend(self.adapter, self.frontend)
+
+        def read():
+            st = directtune.dvb_stats(fe.read())
+            if "signal" not in st or "snr" not in st:
+                for k, v in fe.v3_read().items():
+                    st.setdefault(k, v)
+            return st
+        # read in a thread: a frontend ioctl can wait up to a minute while the
+        # driver tunes, which would freeze the window (issue #378)
+        self._tap_fe = fe.poller(STATS_INTERVAL, read)
         GLib.timeout_add(int(STATS_INTERVAL * 1000), self._poll_tap_stats)
 
     def _poll_tap_stats(self):
         """The signal figures dvbsrc would post every 100 buffers: it gets
-        only the PAT now, so they are read here."""
-        fe = getattr(self, "_tap_fe", None)
-        if self.store.finished or fe is None:
-            if fe is not None:
-                fe.close()
+        only the PAT now, so they are read here (in a thread, see _start_tap)."""
+        poller = getattr(self, "_tap_fe", None)
+        if self.store.finished or poller is None:
+            if poller is not None:
+                poller.stop()
                 self._tap_fe = None
             return False
-        st = directtune.dvb_stats(fe.read())
-        if "signal" not in st or "snr" not in st:
-            for k, v in fe.v3_read().items():
-                st.setdefault(k, v)
+        if poller.updated is None:
+            return True
+        st = poller.latest()
         if st != self.stats:
             self.stats = st
             self.emit("stats", st)
@@ -1106,7 +1115,8 @@ class Capture(GObject.Object):
         threading.Thread(target=self._direct.read_loop, args=(self._push_direct,),
                          daemon=True, name=f"dvr{self.adapter}").start()
         from .festats import Frontend
-        self._fe_stats = Frontend(self.adapter, self.frontend)
+        # read in a thread: a frontend ioctl can wait while the driver tunes
+        self._fe_stats = Frontend(self.adapter, self.frontend).poller(1.0)
         GLib.timeout_add_seconds(1, self._poll_direct)
         return True
 
@@ -1261,9 +1271,9 @@ class Capture(GObject.Object):
         and the command again without a lock: another receiver on the cable may
         have sent at the same moment and the command got lost."""
         if self.store.finished:
-            self._fe_stats.close()
+            self._fe_stats.stop()
             return False
-        st = directtune.dvb_stats(self._fe_stats.read())
+        st = directtune.dvb_stats(self._fe_stats.latest())
         self.stats = st
         self.emit("stats", st)
         waited = time.time() - self.started_at
@@ -1444,7 +1454,7 @@ class Capture(GObject.Object):
         self._observers, self._filters = [], []
         self.store.finished = True
         if self._v5_fe:
-            self._v5_fe.close()
+            self._v5_fe.stop()
             self._v5_fe = False
         if self._direct is not None:
             self._direct.close()
@@ -1508,12 +1518,11 @@ class Capture(GObject.Object):
         if lock == self._stats_lock and now - self._stats_at < STATS_INTERVAL:
             return None
         self._stats_at, self._stats_lock = now, lock
-        fe = self._v5_frontend()
-        if fe is not None:
+        v5 = self._v5_stats()
+        if v5 is not None:
             refused = self._v3_refused
             for k in refused:
                 st.pop(k, None)
-            v5 = directtune.dvb_stats(fe.read())
             # signal and SNR from v5 whenever the driver gives them there: it
             # names their scale (dB or relative), where dvbsrc's v3 values come
             # in steps of the driver's choosing (0.1 dB on the M88DS3103)
@@ -1522,26 +1531,43 @@ class Capture(GObject.Object):
             st["scaled"] = v5.get("scaled", ())
         return st
 
-    def _v5_frontend(self):
-        """A read-only handle of the frontend for its DVB API v5 statistics:
-        signal and SNR come from them when the driver gives them there, and
-        so do the figures whose old v3 ioctl it refuses (self._v3_refused).
-        None when the frontend cannot be opened (checked once per capture)."""
+    def _v5_stats(self):
+        """The frontend's DVB API v5 statistics (lindvb.directtune.dvb_stats),
+        None until they are read or when the frontend cannot be opened.
+
+        Signal and SNR come from them when the driver gives them there, and so
+        do the figures whose old v3 ioctl it refuses (self._v3_refused, checked
+        once per capture). A thread checks and reads the frontend
+        (lindvb.feasync.Poller): this runs in the main loop, and a frontend
+        ioctl can wait up to a minute while the driver tunes (issue #378).
+        Until the first figures are read, dvbsrc's own are used."""
         if self._v5_fe is None:
             from .festats import Frontend
             fe = Frontend(self.adapter, self.frontend)
-            if fe.available:
-                refused = fe.v3_refused()
-                self._v3_refused = refused
-                if refused:
-                    debuglog.write("Capture", f"adapter{self.adapter}/frontend{self.frontend}: "
-                                              f"no DVB API v3 {', '.join(sorted(refused))}, "
-                                              "reading the v5 statistics for them")
-                self._v5_fe = fe
-            else:
+            if not fe.available:
                 fe.close()
                 self._v5_fe = False
-        return self._v5_fe or None
+                return None
+            checked = []
+
+            def read():
+                if not checked:
+                    refused = fe.v3_refused()
+                    checked.append(refused)
+                    if refused:
+                        debuglog.write("Capture", f"adapter{self.adapter}/frontend{self.frontend}: "
+                                                  f"no DVB API v3 {', '.join(sorted(refused))}, "
+                                                  "reading the v5 statistics for them")
+                return {"refused": checked[0], "v5": directtune.dvb_stats(fe.read())}
+            self._v5_fe = fe.poller(STATS_INTERVAL, read)
+        poller = self._v5_fe
+        if not poller or poller.updated is None:
+            return None
+        got = poller.latest()
+        if not got:
+            return None
+        self._v3_refused = got["refused"]
+        return got["v5"]
 
     def _on_message(self, bus, msg):
         t = msg.type

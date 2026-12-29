@@ -20,7 +20,7 @@ from .. import scanlists as sl
 from ..channels import parse_dvbv5
 from ..scan import (EncryptionReader, count_kinds, find_adapters, is_table_line,
                     is_virtual_adapter, repair_sat_channels, scan_command, signal_meter,
-                    status_bits, write_scan_file)
+                    status_bits, status_stats, write_scan_file)
 from .charts import BAD, GOOD, OTHER, Bar, level_colour
 from . import scanview
 from .common import dropdown
@@ -28,7 +28,7 @@ from ..i18n import _
 
 # dvbv5-scan's lines: the frequency searched and the C/N it reports
 _SCANNING = re.compile(r"Scanning frequency #\d+\s+(\d{6,})")
-_CN = re.compile(r"C/N\s*=\s*(-?[\d.]+)\s*dB")
+_CN = re.compile(r"C/N\s*=\s*(-?\d+(?:[.,]\d+)?)\s*dB")
 
 def NO_SIGNAL_HINT():       # noqa: N802 - a translated text, looked up when shown
     return _("The tuner did not see a signal on any frequency. Check the antenna and its "
@@ -50,6 +50,8 @@ FAMILY_LABELS = {sl.SAT: _("Satellite"), sl.CABLE: _("Cable"), sl.TERR: _("Terre
 DEFAULT_POSITION = 192          # 19.2°E
 # a new satellite row starts at the next of the common European positions
 NEXT_POSITIONS = (192, 130, 282, 235, 50, 160, 70, 90, 360, 420)
+# the signal meter of a local tuner: how often it is read (seconds)
+METER_INTERVAL = 0.25
 
 
 def _search_dropdown(strings):
@@ -289,6 +291,13 @@ class ScanEngine:
         self._scan_section(job)
         self.log_line("$ " + " ".join(cmd) + "\n")
         self._debug_start(job, a, f, cmd)
+        # the meter shows the figures dvbv5-scan prints: LinDVB's own reads of
+        # the frontend would wait for the driver's tuning and slow it down
+        # (the STB0899 of the SkyStar USB 2 HD CI, issue #378)
+        if self._meter_fe is not None:
+            self._meter_stop()
+            self._meter_start(lambda: self._log_stats)
+        self._log_stats = {}
         self._encryption = EncryptionReader()
         self.proc = Gio.Subprocess.new(cmd, Gio.SubprocessFlags.STDOUT_PIPE |
                                        Gio.SubprocessFlags.STDERR_MERGE)
@@ -437,8 +446,10 @@ class ScanEngine:
         fe = Frontend(adapter, frontend)
         if not fe.available:
             return
-        self._meter_fe = fe
-        self._meter_start(fe.read)
+        # the frontend is read in a thread: while the search tunes, a driver
+        # can hold every ioctl for up to a minute (issue #378)
+        self._meter_fe = fe.poller(METER_INTERVAL)
+        self._meter_start(self._meter_fe.latest)
 
     def _meter_start(self, source):
         if self._meter_timer:
@@ -446,7 +457,7 @@ class ScanEngine:
         self._meter_source = source
         self._meter_show({})
         self.meter.set_visible(True)
-        self._meter_timer = GLib.timeout_add(250, self._meter_tick)
+        self._meter_timer = GLib.timeout_add(int(METER_INTERVAL * 1000), self._meter_tick)
 
     def _meter_tick(self):
         if self._meter_source is None:
@@ -487,7 +498,7 @@ class ScanEngine:
             GLib.source_remove(self._meter_timer)
             self._meter_timer = 0
         if self._meter_fe is not None:
-            self._meter_fe.close()
+            self._meter_fe.stop()         # the poller closes the frontend
             self._meter_fe = None
 
     def _single_cable_done(self, chans):
@@ -516,6 +527,9 @@ class ScanEngine:
         if bits is not None:
             self._status_seen += 1
             self._status_any |= bits
+            stats = status_stats(line)
+            if stats is not None:
+                self._log_stats = stats
         self._note_quality(line)
         if line.lstrip().startswith(("Scanning frequency", "Scanning")):
             self.done += 1
@@ -635,7 +649,7 @@ class ScanEngine:
             q = getattr(self, "quality", None)
             if q is None:
                 q = self.quality = {}
-            q[khz] = max(q.get(khz, 0.0), float(m.group(1)))
+            q[khz] = max(q.get(khz, 0.0), float(m.group(1).replace(",", ".")))
 
     def _all_done(self):
         self._meter_stop()

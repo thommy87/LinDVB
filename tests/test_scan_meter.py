@@ -95,3 +95,20 @@ def test_dvbsrc_and_direct_tuning_of_dvb_s2_never_send_rolloff_auto():
     props = dict(directtune.tuning_properties(s2, 1186000))
     assert props[festats.DTV_ROLLOFF] == directtune.ROLLOFF_35
     assert props[festats.DTV_MODULATION] == festats.MODULATIONS.index("8psk")
+
+
+def test_status_stats_from_dvbv5_scan_lines():
+    """The search meter reads what dvbv5-scan prints (issue #378)."""
+    from lindvb.scan import status_stats
+    st = status_stats("Lock   (0x1f) Signal= -45.00dBm C/N= 12.30dB postBER= 0")
+    assert st == {"status": {"lock": True}, "signal_dbm": -45.0, "cnr_db": 12.3}
+    # the reporter's Dutch locale: comma, and percentages without a scale
+    st = status_stats("       (0x00) Signal= 0,00% C/N= 0,00% postBER= 0")
+    assert st == {"status": {"lock": False}, "signal_rel": 0.0, "cnr_rel": 0.0}
+    st = status_stats("Carrier(0x03) Signal= 76,54% C/N= 8,5dB")
+    assert st["status"] == {"lock": False} and abs(st["signal_rel"] - 0.7654) < 1e-9
+    assert st["cnr_db"] == 8.5
+    assert status_stats("Scanning frequency #1 11494000") is None
+    assert status_stats("ERROR    command MODULATION (4) not found during store") is None
+    m = signal_meter(status_stats("Lock   (0x1f) Signal= -45.00dBm C/N= 12.30dB"))
+    assert m["lock"] is True and m["level"][1] == "-45.0 dBm" and m["quality"][1] == "12.3 dB"

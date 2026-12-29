@@ -111,7 +111,19 @@ def probe_delivery_systems(adapter, frontend=0):
     """The delivery systems (dvbsrc nicks) the frontend supports, [] if unknown.
 
     Opens the frontend read-only, which works while another program tunes it.
+    The ioctl waits while the driver tunes, with some drivers for up to a
+    minute, so it runs in a thread and the caller waits at most a moment
+    (lindvb.feasync.bounded); the answer is kept for this device node.
     """
+    from . import feasync
+    key = feasync.device_key(adapter, frontend)
+    if key is None:
+        return []
+    return list(feasync.bounded(("delsys", adapter, frontend, key),
+                                lambda: _probe_delivery_systems(adapter, frontend), []))
+
+
+def _probe_delivery_systems(adapter, frontend=0):
     prop = _Property(cmd=DTV_ENUM_DELSYS)
     props = _Properties(num=1, props=ctypes.pointer(prop))
     try:
