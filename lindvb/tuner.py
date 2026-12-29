@@ -410,6 +410,7 @@ class Capture(GObject.Object):
         self._stats_at = 0.0             # when dvbsrc's figures were passed on last
         self._stats_lock = None          # ... and the lock then
         self._v5_fe = None               # festats.Frontend, False: not needed (see _v5_frontend)
+        self._v3_refused = set()         # dvbsrc figures read from the v5 statistics
 
         self.pipeline = Gst.Pipeline.new(f"capture{adapter}")
         self._probes = []                # (pad, probe id): taken off in stop()
@@ -1509,22 +1510,33 @@ class Capture(GObject.Object):
         self._stats_at, self._stats_lock = now, lock
         fe = self._v5_frontend()
         if fe is not None:
-            for k in ("signal", "snr", "ber", "unc"):
+            refused = self._v3_refused
+            for k in refused:
                 st.pop(k, None)
             v5 = directtune.dvb_stats(fe.read())
-            st.update((k, v5[k]) for k in ("signal", "snr", "ber", "unc", "post_ber")
-                      if k in v5)
+            # signal and SNR from v5 whenever the driver gives them there: it
+            # names their scale (dB or relative), where dvbsrc's v3 values come
+            # in steps of the driver's choosing (0.1 dB on the M88DS3103)
+            take = set(refused) | set(v5.get("scaled", ())) | {"post_ber"}
+            st.update((k, v5[k]) for k in take if k in v5)
+            st["scaled"] = v5.get("scaled", ())
         return st
 
     def _v5_frontend(self):
-        """A read-only handle of the frontend when its driver refuses the old
-        DVB API v3 statistics, else None (checked once per capture)."""
+        """A read-only handle of the frontend for its DVB API v5 statistics:
+        signal and SNR come from them when the driver gives them there, and
+        so do the figures whose old v3 ioctl it refuses (self._v3_refused).
+        None when the frontend cannot be opened (checked once per capture)."""
         if self._v5_fe is None:
             from .festats import Frontend
             fe = Frontend(self.adapter, self.frontend)
-            if fe.available and not fe.v3_stats_supported():
-                debuglog.write("Capture", f"adapter{self.adapter}/frontend{self.frontend}: "
-                                          "no DVB API v3 statistics, reading the v5 ones")
+            if fe.available:
+                refused = fe.v3_refused()
+                self._v3_refused = refused
+                if refused:
+                    debuglog.write("Capture", f"adapter{self.adapter}/frontend{self.frontend}: "
+                                              f"no DVB API v3 {', '.join(sorted(refused))}, "
+                                              "reading the v5 statistics for them")
                 self._v5_fe = fe
             else:
                 fe.close()
