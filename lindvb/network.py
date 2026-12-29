@@ -62,8 +62,10 @@ def normalise_proxy(text):
     if not text:
         return ""
     if "://" not in text:
-        text = "http://" + text
-    parts = urllib.parse.urlsplit(text)
+        # "host:port" is an HTTP proxy, the usual kind
+        parts = urllib.parse.urlsplit("//" + text)._replace(scheme="http")
+    else:
+        parts = urllib.parse.urlsplit(text)
     if parts.scheme.lower() not in PROXY_SCHEMES:
         raise ValueError(f"unknown proxy type {parts.scheme!r}")
     try:
@@ -349,7 +351,10 @@ class _SocksHTTPSConnection(http_client.HTTPSConnection):
 
     def connect(self):
         sock = _socks_connect(self.proxy, self.host, self.port, self.timeout)
-        ctx = getattr(self, "_context", None) or ssl.create_default_context()
+        # the server's certificate is checked as for a direct connection
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = True
+        ctx.verify_mode = ssl.CERT_REQUIRED
         self.sock = ctx.wrap_socket(sock, server_hostname=self.host)
 
 
@@ -374,7 +379,7 @@ class ProxyHandler(urllib.request.AbstractHTTPHandler):
         if scheme.startswith("socks"):
             if req.type == "https":
                 cls = type("SocksHTTPS", (_SocksHTTPSConnection,), {"proxy": proxy})
-                return self.do_open(cls, req, context=ssl.create_default_context())
+                return self.do_open(cls, req)
             cls = type("SocksHTTP", (_SocksHTTPConnection,), {"proxy": proxy})
             return self.do_open(cls, req)
         # an HTTP proxy: urllib's own handler sets it (with its login)

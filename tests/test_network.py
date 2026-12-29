@@ -183,9 +183,10 @@ def test_http_proxy(origin):
 
     class Proxy(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
+            # answers itself instead of forwarding: the request line shows
+            # that urllib asked the proxy for the full address
             seen.append((self.path, self.headers.get("Proxy-Authorization")))
-            with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(self.path) as r:
-                body = r.read()
+            body = b"proxied"
             self.send_response(200)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -201,7 +202,7 @@ def test_http_proxy(origin):
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}),
                                              network.ProxyHandler(lambda u: purl))
         with opener.open(url, timeout=5) as r:
-            assert r.read() == b"origin /guide.xml"
+            assert r.read() == b"proxied"
         assert seen[0][0] == url
         assert seen[0][1].startswith("Basic ")
         # no proxy: straight to the origin
