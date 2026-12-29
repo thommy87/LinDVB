@@ -208,9 +208,8 @@ class Frontend:
     def v3_refused(self):
         """The dvbsrc figures ("signal", "snr", "ber", "unc") whose DVB API v3
         ioctl the driver refuses with ENOTSUPP & co.: dvbsrc then posts
-        whatever was on its stack for them. A TerraTec Cinergy S2 (M88DS3103)
-        answers the signal strength but not the SNR, which showed as
-        "SNR 0 %" with a CNR of 9 to 13 dB (Alex, 29.12.2026)."""
+        whatever was on its stack for them (a TerraTec Cinergy S2, M88DS3103,
+        refuses the uncorrected blocks: error 524 in every dvbsrc poll)."""
         refused = set()
         if self.fd is None:
             return refused

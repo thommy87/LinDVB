@@ -148,8 +148,8 @@ def test_stats_without_v3_come_from_the_v5_statistics(monkeypatch):
     assert cap._v5_fe is fe
 
 
-def test_stats_with_v3_stay_as_dvbsrc_reports_them(monkeypatch):
-    fe = FakeFrontend(v3=True)
+def test_stats_with_v3_and_no_frontend_stay_as_dvbsrc_reports_them(monkeypatch):
+    fe = FakeFrontend(v3=True, available=False)
     clock = [100.0]
     stats, cap = _capture(monkeypatch, fe, clock)
     st = stats(_stats(True, signal=40000, snr=30000))
@@ -157,18 +157,29 @@ def test_stats_with_v3_stay_as_dvbsrc_reports_them(monkeypatch):
     assert fe.closed and cap._v5_fe is False
 
 
-def test_stats_refused_in_v3_alone_come_from_v5(monkeypatch):
-    """The Cinergy S2 answers the v3 signal strength but not the SNR: dvbsrc's
-    SNR was garbage and showed as "SNR 0 %" with a CNR of 9 to 13 dB."""
-    fe = FakeFrontend(v3={"snr", "unc"})
+def test_signal_and_snr_come_from_v5_where_the_driver_names_the_scale(monkeypatch):
+    """The Cinergy S2 (M88DS3103) answers the v3 SNR in 0.1 dB steps (120 for
+    12 dB: "SNR 0 %") and refuses the uncorrected blocks; its v5 statistics
+    give the CNR in dB and the signal in dBm."""
+    fe = FakeFrontend(v3={"unc"})
     clock = [100.0]
     stats, cap = _capture(monkeypatch, fe, clock)
-    st = stats(_stats(True, signal=40000, snr=0))
+    st = stats(_stats(True, signal=40000, snr=120))
     v5 = directtune.dvb_stats(fe.read())
-    assert st["signal"] == 40000                      # v3 answered: as dvbsrc reports it
-    assert st["snr"] == v5["snr"] == 65535 and st["unc"] == v5["unc"] == 0
-    assert st["ber"] == -1                            # v3 answered
-    assert cap._v5_fe is fe and cap._v3_refused == {"snr", "unc"}
+    assert st["signal"] == v5["signal"] and st["snr"] == v5["snr"] == 65535
+    assert st["unc"] == v5["unc"] == 0                # refused in v3
+    assert st["ber"] == -1                            # v3 answered, v5 has no BER figure
+    assert set(st["scaled"]) == {"signal", "snr"}
+    assert cap._v5_fe is fe and cap._v3_refused == {"unc"}
+
+
+def test_v3_figures_stay_when_v5_has_none(monkeypatch):
+    fe = FakeFrontend(v3=True)
+    fe.read = lambda: {"status": {"lock": True}}      # an old driver: no v5 statistics
+    clock = [100.0]
+    stats, _cap = _capture(monkeypatch, fe, clock)
+    st = stats(_stats(True, signal=40000, snr=120))
+    assert (st["signal"], st["snr"]) == (40000, 120) and not st["scaled"]
 
 
 def test_v3_refused_names_each_figure(monkeypatch):

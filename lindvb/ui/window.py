@@ -23,7 +23,7 @@ from ..media_info import (aspect_label, audio_badges, audio_summary, is_audio_de
 from ..player import EQ_BANDS, Player
 from ..library import Positions, delete_info
 from ..recordings import find_recordings, sort_recordings
-from ..signalq import Meter as QualityMeter, NONE as Q_NONE, fraction as signal_fraction
+from ..signalq import Meter as QualityMeter, NONE as Q_NONE, stat_fraction
 from ..visuals import DEFAULT_STYLE, STYLES
 from .common import Row, feature_sign, hm, message, rating_label
 from .stepmenu import Section, StepMenu
@@ -3844,13 +3844,13 @@ class MainWindow(Gtk.ApplicationWindow):
                 GLib.idle_add(lambda: self._try_failover("no signal") and False)
         if "lock" in st:
             parts.append("LOCK" if st["lock"] else "no lock")
-        # as the quality meter reads them (lindvb.signalq): drivers that give
-        # dvbsrc the SNR in 0.1 dB steps (M88DS3103, TerraTec Cinergy S2)
-        # showed "SNR 0 %" with 12 dB (120 of 65535; Alex, 29.12.2026)
+        # as the quality meter reads them (lindvb.signalq.stat_fraction): drivers
+        # that give dvbsrc the SNR in 0.1 dB steps (M88DS3103, TerraTec Cinergy
+        # S2) showed "SNR 0 %" with 12 dB (120 of 65535; Alex, 29.12.2026)
         if "signal" in st:
-            parts.append(_("Signal {v0}%").format(v0=round(signal_fraction(st["signal"]) * 100)))
+            parts.append(_("Signal {v0}%").format(v0=round(stat_fraction(st, "signal") * 100)))
         if "snr" in st:
-            parts.append(f"SNR {round(signal_fraction(st['snr']) * 100)}%")
+            parts.append(f"SNR {round(stat_fraction(st, 'snr') * 100)}%")
         if st.get("unc"):
             parts.append(f"UNC {st['unc']}")
         self.signal_label.set_text("  ".join(parts))

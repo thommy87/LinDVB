@@ -62,12 +62,25 @@ def fraction(v):
     return min(1.0, v / 65535.0)
 
 
+def stat_fraction(stats, key):
+    """stats[key] ("signal" or "snr") as a fraction. From the DVB API v5
+    statistics (key in stats["scaled"]) the driver named its scale, dB or
+    relative, and lindvb.directtune.dvb_stats put it on 0..65535; dvbsrc's
+    v3 SNR comes in whatever steps the driver uses, so fraction() guesses it."""
+    v = stats.get(key)
+    if key in (stats.get("scaled") or ()) or key != "snr":
+        # the guess is for the SNR alone: a weak signal on the usual scale
+        # (up to 1000 of 65535) would pass for a strong one in 0.1 dB
+        return min(1.0, max(0.0, (v or 0) / 65535.0))
+    return fraction(v)
+
+
 def dvb_quality(stats):
     """Quality fraction 0..1 from one dvb-frontend-stats dict (no unc history)."""
     if not stats or not stats.get("lock"):
         return 0.0
-    snr = fraction(stats.get("snr"))
-    sig = fraction(stats.get("signal"))
+    snr = stat_fraction(stats, "snr")
+    sig = stat_fraction(stats, "signal")
     if snr and sig:
         q = 0.7 * snr + 0.3 * sig      # SNR says more about the picture than level
     else:
