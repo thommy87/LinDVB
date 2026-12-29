@@ -7471,8 +7471,8 @@ msgid "Video output"
 msgstr "خروجی ویدیو"
 
 #: lindvb/ui/dialogs.py
-msgid "Video output through the graphics card (test)"
-msgstr "خروجی ویدیو از طریق کارت گرافیک (آزمایشی)"
+msgid "Video output through the graphics card"
+msgstr "خروجی ویدیو از طریق کارت گرافیک"
 
 #: lindvb/player.py
 msgid "Video output through the graphics card failed; the picture is shown the usual way again."

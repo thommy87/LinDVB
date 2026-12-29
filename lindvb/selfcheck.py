@@ -57,13 +57,13 @@ OPTIONAL_ELEMENTS = {
     # the picture goes to GTK without a copy of each frame in Python
     # (gst-plugins-rs "gtk4", package gstreamer1.0-gtk4 / gst-plugin-gtk4;
     # Ubuntu 24.04, which the Snap and the AppImage are built from, has only
-    # its sources: the AppImage builds it, packaging/build-gtk4sink.sh)
+    # its sources: both build it, packaging/build-gtk4sink.sh)
     "gtk4paintablesink": "each video frame is copied on its way to the screen (more CPU)",
 }
 # ... except in the packages that bring these themselves: there a missing one
 # is a packaging mistake and fails the check
 REQUIRED_WHEN_BUNDLED = {"textoverlay": ("Snap", "AppImage"),
-                         "gtk4paintablesink": ("AppImage",)}
+                         "gtk4paintablesink": ("Snap", "AppImage")}
 # check_video_output: seconds to wait for a picture
 GL_TIMEOUT = 15
 # Audio output: one of these must exist; it only plays when a sound server runs

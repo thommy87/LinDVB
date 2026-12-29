@@ -15,7 +15,7 @@ from gi.repository import GLib, Gst, Gtk, Pango  # noqa: E402
 
 from ..i18n import _  # noqa: E402
 from ..player import (VideoBin, gl_output_failed, gtk4_sink_wanted, stop_pipeline,  # noqa: E402
-                      trial_output_error)
+                      gl_output_error)
 
 MOSAIC_TILES = 9
 
@@ -59,8 +59,8 @@ class MiniPlayer:
 
     def _on_error(self, _bus, msg):
         err, _dbg = msg.parse_error()
-        if self.video is not None and trial_output_error(self.video, msg, _dbg):
-            # the GPU video output on trial failed: copy the frames, as before
+        if self.video is not None and gl_output_error(self.video, msg, _dbg):
+            # the GPU video output failed: copy the frames, as before
             gl_output_failed()
             self.stop()             # no more errors of this pipeline
             channel = self.channel

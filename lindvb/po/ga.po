@@ -7509,8 +7509,8 @@ msgid "Video output"
 msgstr "Aschur físe"
 
 #: lindvb/ui/dialogs.py
-msgid "Video output through the graphics card (test)"
-msgstr "Aschur físe tríd an gcárta grafaice (tástáil)"
+msgid "Video output through the graphics card"
+msgstr "Aschur físe tríd an gcárta grafaice"
 
 #: lindvb/player.py
 msgid "Video output through the graphics card failed; the picture is shown the usual way again."
