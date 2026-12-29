@@ -280,6 +280,7 @@ class PrefsWindow(Gtk.Window):
             [DECODER_LABELS[c] for c in self._dec_codes],
             self._dec_codes.index(mode) if mode in self._dec_codes else 0),
             decoder_hint(player))
+        self._build_video_output(g, switch)
         switch(g, "deinterlace", _("Deinterlace video"),
                _("Interlaced TV pictures (most SD and 1080i channels). Done on the graphics "
                  "card when VA-API decodes, else by the processor."))
@@ -556,7 +557,6 @@ class PrefsWindow(Gtk.Window):
                  "messages, GStreamer warnings and errors in a log file. Passwords, PINs, "
                  "your user name and your home folder are left out. Takes effect when you "
                  "save; switch it off again when the problem is solved."))
-        self._build_video_output(g, switch)
         g = group(pg)
         buttons = Gtk.Box(spacing=6)
         folder = Gtk.Button(label=_("Open Folder"))
