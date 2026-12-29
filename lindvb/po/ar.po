@@ -1995,6 +1995,12 @@ msgstr "هذا الفيديو مصنّف لمن هم فوق {age} سنة."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "نصوص تلفزيونية من الخدمة التفاعلية للقناة (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "التيليتكست التقليدي"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "اضغط مطولاً لاختيار التيليتكست التقليدي"
+
 msgid "Teletext from the interactive service"
 msgstr "النصوص التلفزيونية من الخدمة التفاعلية"
 

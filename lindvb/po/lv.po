@@ -1995,6 +1995,12 @@ msgstr "Šis video ir atļauts no {age} gadu vecuma."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Kanāla interaktīvā pakalpojuma teleteksts (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Klasiskais teleteksts"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Turiet nospiestu, lai izvēlētos klasisko teletekstu"
+
 msgid "Teletext from the interactive service"
 msgstr "Teleteksts no interaktīvā pakalpojuma"
 

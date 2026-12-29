@@ -5208,6 +5208,12 @@ msgstr "{name} एन्क्रिप्टेड है और डिक्�
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "चैनल की इंटरैक्टिव सेवा का टेलीटेक्स्ट (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "पारंपरिक टेलीटेक्स्ट"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "पारंपरिक टेलीटेक्स्ट चुनने के लिए दबाकर रखें"
+
 msgid "Teletext: decoder missing (gst-plugins-bad with libzvbi)"
 msgstr "टेलीटेक्स्ट: डिकोडर गायब (libzvbi के साथ gst-plugins-bad)"
 

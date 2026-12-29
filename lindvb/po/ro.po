@@ -1995,6 +1995,12 @@ msgstr "Acest videoclip este interzis sub {age} ani."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teletextul serviciului interactiv al canalului (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Teletext clasic"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Țineți apăsat pentru a alege teletextul clasic"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletext din serviciul interactiv"
 

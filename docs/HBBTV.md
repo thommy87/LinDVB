@@ -21,7 +21,9 @@ over the live picture, and talks to LinDVB through the OIPF objects in
   press red again or change the channel.
 * **TXT** (Ctrl+Shift+T, the TXT button) opens the channel's digital teletext
   application where the AIT signals one, instead of the classic teletext.
-  TXT again goes back to TV.
+  TXT again goes back to TV. Holding the TXT button down for a second (or a
+  right click) opens a menu with both, where the channel also broadcasts the
+  classic teletext.
 
 Preferences ▸ Tuner and Channels ▸ HbbTV:
 

@@ -2100,6 +2100,12 @@ msgstr "วิดีโอนี้จัดเรตไว้ที่ {age}+"
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "เทเลเท็กซ์ของบริการแบบโต้ตอบของช่อง (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "เทเลเท็กซ์แบบดั้งเดิม"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "กดค้างไว้เพื่อเลือกเทเลเท็กซ์แบบดั้งเดิม"
+
 msgid "Teletext from the interactive service"
 msgstr "เทเลเท็กซ์จากบริการแบบโต้ตอบ"
 

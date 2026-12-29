@@ -3053,6 +3053,12 @@ msgstr "این کانال هم‌اکنون در حال ضبط است"
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "تله‌تکست خدمت تعاملی کانال (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "تله‌تکست کلاسیک"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "برای انتخاب تله‌تکست کلاسیک نگه دارید"
+
 msgid "Teletext: decoder missing (gst-plugins-bad with libzvbi)"
 msgstr "تله‌تکست: رمزگشا وجود ندارد (gst-plugins-bad با libzvbi)"
 

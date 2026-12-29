@@ -1995,6 +1995,12 @@ msgstr "See video on lubatud alates {age}. eluaastast."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Kanali interaktiivse teenuse teletekst (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Klassikaline teletekst"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Klassikalise teleteksti valimiseks hoidke nuppu all"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletekst interaktiivsest teenusest"
 

@@ -1995,6 +1995,12 @@ msgstr "Це відео призначене для глядачів від {age
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Телетекст інтерактивної послуги каналу (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Класичний телетекст"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Натисніть і утримуйте, щоб вибрати класичний телетекст"
+
 msgid "Teletext from the interactive service"
 msgstr "Телетекст з інтерактивної послуги"
 

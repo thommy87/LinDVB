@@ -1995,6 +1995,12 @@ msgstr "Deze video is geschikt vanaf {age} jaar."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teletekst van de interactieve dienst van de zender (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Klassieke teletekst"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Houd ingedrukt om de klassieke teletekst te kiezen"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletekst van de interactieve dienst"
 

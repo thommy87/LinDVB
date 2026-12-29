@@ -1995,6 +1995,12 @@ msgstr "Это видео предназначено для зрителей с�
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Телетекст интерактивной услуги канала (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Классический телетекст"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Нажмите и удерживайте, чтобы выбрать классический телетекст"
+
 msgid "Teletext from the interactive service"
 msgstr "Телетекст из интерактивной услуги"
 

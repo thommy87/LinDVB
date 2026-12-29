@@ -2100,6 +2100,12 @@ msgstr "Այս տեսանյութը նախատեսված է {age}+ տարիքի 
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Ալիքի ինտերակտիվ ծառայության տելետեքստ (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Դասական տելետեքստ"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Սեղմեք և պահեք՝ դասական տելետեքստն ընտրելու համար"
+
 msgid "Teletext from the interactive service"
 msgstr "Տելետեքստ ինտերակտիվ ծառայությունից"
 

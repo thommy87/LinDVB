@@ -1995,6 +1995,12 @@ msgstr "Ez a videó {age} éven felülieknek szól."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "A csatorna interaktív szolgáltatásának teletextje (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Hagyományos teletext"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Tartsa lenyomva a hagyományos teletext választásához"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletext az interaktív szolgáltatásból"
 

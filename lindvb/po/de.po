@@ -2112,6 +2112,12 @@ msgstr "Dieses Video ist ab {age} Jahren freigegeben."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Videotext des interaktiven Dienstes (Strg+Umschalt+T)"
 
+msgid "Classic teletext"
+msgstr "Klassischer Videotext"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Gedrückt halten, um den klassischen Videotext zu wählen"
+
 msgid "Teletext from the interactive service"
 msgstr "Videotext aus dem interaktiven Dienst"
 

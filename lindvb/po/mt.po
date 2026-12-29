@@ -1995,6 +1995,12 @@ msgstr "Dan il-vidjo huwa adattat minn {age} sena 'l fuq."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teletext tas-servizz interattiv tal-kanal (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Teletext klassiku"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Agħfas u żomm biex tagħżel it-teletext klassiku"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletext mis-servizz interattiv"
 

@@ -726,13 +726,30 @@ class HbbTV:
             if hb.wanted(hb.VK["TELETEXT"], self.keyset, self.other_keys):
                 self._js("key", hb.VK["TELETEXT"])
                 return True
-            tt = self.life.ait.teletext() if self.life.ait else None
-            if tt is not None and self.life.running is not None and self.life.running.key == tt.key:
-                self.life.stop(by_user=True)              # TXT again: back to TV
-                self._notify()
+            if self.close_teletext_app():                 # TXT again: back to TV
                 return True
+        return self.open_teletext_app()
+
+    def _teletext_app_runs(self):
+        tt = self.life.ait.teletext() if self.life.ait else None
+        return bool(tt is not None and self.life.active and self.life.running is not None
+                    and self.life.running.key == tt.key)
+
+    def close_teletext_app(self):
+        """End the digital teletext application. False: it does not run."""
+        if not self._teletext_app_runs():
+            return False
+        self.life.stop(by_user=True)
+        self._notify()
+        return True
+
+    def open_teletext_app(self):
+        """Start the digital teletext application, or keep it when it runs.
+        False: the channel has none."""
         if not self.has_teletext_app:
             return False
+        if self._teletext_app_runs():
+            return True
         started = self.life.teletext_button()
         self._notify()
         return started

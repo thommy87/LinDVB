@@ -2100,6 +2100,12 @@ msgstr "Kjo video është e klasifikuar {age}+."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teleteksti i shërbimit interaktiv të kanalit (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Teleteksti klasik"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Mbajeni shtypur për të zgjedhur teletekstin klasik"
+
 msgid "Teletext from the interactive service"
 msgstr "Teleteksti nga shërbimi interaktiv"
 

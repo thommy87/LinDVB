@@ -2100,6 +2100,12 @@ msgstr "ეს ვიდეო შეფასებულია {age}+."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "არხის ინტერაქტიული სერვისის ტელეტექსტი (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "კლასიკური ტელეტექსტი"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "დააჭირეთ და არ აუშვათ კლასიკური ტელეტექსტის ასარჩევად"
+
 msgid "Teletext from the interactive service"
 msgstr "ტელეტექსტი ინტერაქტიული სერვისიდან"
 

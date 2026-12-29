@@ -2100,6 +2100,12 @@ msgstr "此视频分级为 {age}+。"
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "频道互动服务的图文电视 (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "传统图文电视"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "长按可选择传统图文电视"
+
 msgid "Teletext from the interactive service"
 msgstr "来自互动服务的图文电视"
 

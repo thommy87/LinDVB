@@ -1995,6 +1995,12 @@ msgstr "Este vídeo é para maiores de {age} anos."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teletexto do serviço interativo do canal (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Teletexto clássico"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Manter premido para escolher o teletexto clássico"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletexto do serviço interativo"
 

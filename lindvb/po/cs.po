@@ -1995,6 +1995,12 @@ msgstr "Toto video je přístupné od {age} let."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teletext interaktivní služby kanálu (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Klasický teletext"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Podržením vyberete klasický teletext"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletext z interaktivní služby"
 

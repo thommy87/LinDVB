@@ -4127,6 +4127,12 @@ msgstr "このチャンネルはすでに録画中です"
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "チャンネルのインタラクティブサービスのテレテキスト (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "従来のテレテキスト"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "長押しすると従来のテレテキストを選べます"
+
 msgid "Teletext: decoder missing (gst-plugins-bad with libzvbi)"
 msgstr "テレテキスト：デコーダーがありません（libzvbi 付きの gst-plugins-bad）"
 

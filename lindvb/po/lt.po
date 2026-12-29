@@ -1995,6 +1995,12 @@ msgstr "Šis vaizdo įrašas leidžiamas nuo {age} metų."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Kanalo interaktyvios paslaugos teletekstas (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Klasikinis teletekstas"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Palaikykite nuspaudę, kad pasirinktumėte klasikinį teletekstą"
+
 msgid "Teletext from the interactive service"
 msgstr "Teletekstas iš interaktyvios paslaugos"
 

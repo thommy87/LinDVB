@@ -1995,6 +1995,12 @@ msgstr "Cette vidéo est déconseillée aux moins de {age} ans."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Télétexte du service interactif de la chaîne (Ctrl+Maj+T)"
 
+msgid "Classic teletext"
+msgstr "Télétexte classique"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Maintenir appuyé pour choisir le télétexte classique"
+
 msgid "Teletext from the interactive service"
 msgstr "Télétexte du service interactif"
 

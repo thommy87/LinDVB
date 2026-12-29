@@ -1995,6 +1995,12 @@ msgstr "Tá an físeán seo oiriúnach ó {age} bliain d'aois."
 msgid "Teletext of the channel's interactive service (Ctrl+Shift+T)"
 msgstr "Teilitéacs sheirbhís idirghníomhach an chainéil (Ctrl+Shift+T)"
 
+msgid "Classic teletext"
+msgstr "Teilithéacs clasaiceach"
+
+msgid "Press and hold to choose the classic teletext"
+msgstr "Brúigh agus coinnigh chun an teilithéacs clasaiceach a roghnú"
+
 msgid "Teletext from the interactive service"
 msgstr "Teilitéacs ón tseirbhís idirghníomhach"
 
