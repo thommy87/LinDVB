@@ -482,6 +482,11 @@ class PrefsWindow(Gtk.Window):
         pg.append(self._dvbi)
         self.stack.connect("notify::visible-child-name", lambda *_: self._page_shown())
 
+        # -- Network: proxy, interface, ports
+        self._build_network(page("network", _("Network"),
+                                 _("Proxy server and network interface for streams, programme "
+                                   "guides, logos, updates and the HbbTV browser.")), group, s)
+
         # -- Recording
         pg = page("recording", C_("preferences page", "Recording"))
         g = group(pg)
@@ -550,6 +555,82 @@ class PrefsWindow(Gtk.Window):
             self.stack.set_visible_child_name(page_name)
 
     # debug mode ---------------------------------------------------------------
+    PROXY_MODES = ("system", "none", "manual")
+
+    def _build_network(self, pg, group, s):
+        from .. import network
+        g = group(pg, _("Proxy server"))
+        mode = s.get("network_proxy", "system")
+        self._proxy_drop = _row(g, _("Proxy"), dropdown(
+            [_("Proxy of the desktop (system settings)"), _("No proxy"), _("Manual proxy")],
+            self.PROXY_MODES.index(mode) if mode in self.PROXY_MODES else 0),
+            _("Changes apply to new connections. Switching to or from “No proxy” takes "
+              "full effect after LinDVB restarts."))
+        self._proxy_url = _row(g, _("Proxy address"),
+                               Gtk.Entry(text=s.get("network_proxy_url", ""), hexpand=True,
+                                         placeholder_text="http://proxy:3128"),
+                               _("For example http://proxy:3128 or "
+                                 "socks5://user:password@proxy:1080"), stacked=True)
+        self._proxy_error = Gtk.Label(xalign=0, wrap=True, css_classes=["error"], visible=False)
+        g.append(self._proxy_error)
+        self._proxy_ignore = _row(g, _("No proxy for"),
+                                  Gtk.Entry(text=s.get("network_proxy_ignore",
+                                                       network.DEFAULT_IGNORE), hexpand=True),
+                                  _("Host names, domains (.example.com) and networks "
+                                    "(192.168.0.0/16), separated by commas. This computer "
+                                    "itself is always reached directly."), stacked=True)
+
+        def manual(*_a):
+            on = self._proxy_drop.get_selected() == 2
+            self._proxy_url.set_sensitive(on)
+            self._proxy_ignore.set_sensitive(on)
+            if not on:
+                self._proxy_error.set_visible(False)
+        self._proxy_drop.connect("notify::selected", manual)
+        manual()
+
+        g = group(pg, _("Network interface"))
+        cur = (s.get("network_interface") or "").strip()
+        self._ifaces = [""] + network.interfaces()
+        if cur and cur not in self._ifaces:
+            self._ifaces.append(cur)
+        self._iface_drop = _row(g, _("Interface for multicast"), dropdown(
+            [_("Automatic")] + [n if network.interface_address(n) is None else
+                                f"{n} ({network.interface_address(n)})" for n in self._ifaces[1:]],
+            self._ifaces.index(cur)),
+            _("Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV "
+              "companion screens use this interface. Automatic follows the default route."))
+
+        g = group(pg, _("Ports"))
+        sp = _row(g, _("Port for companion screens"), Gtk.SpinButton.new_with_range(0, 65535, 1),
+                  _("TCP and UDP port the HbbTV companion screen services listen on, for a "
+                    "firewall rule. 0 takes a free port each time."))
+        sp.set_value(int(s.get("hbbtv_companion_port", 0) or 0))
+        self.w["hbbtv_companion_port"] = (sp, int)
+
+    def _network_values(self):
+        """The network settings of the page, or None (with the error shown)
+        when the proxy address is not valid."""
+        from .. import network
+        mode = self.PROXY_MODES[self._proxy_drop.get_selected()]
+        text = self._proxy_url.get_text().strip()
+        try:
+            url = network.normalise_proxy(text)
+            if mode == "manual" and not url:
+                raise ValueError("empty")
+        except ValueError:
+            if mode == "manual":
+                self._proxy_error.set_label(
+                    _("Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."))
+                self._proxy_error.set_visible(True)
+                self.stack.set_visible_child_name("network")
+                return None
+            url = text
+        return {"network_proxy": mode, "network_proxy_url": url,
+                "network_proxy_ignore": ", ".join(network.parse_ignore(
+                    self._proxy_ignore.get_text())),
+                "network_interface": self._ifaces[self._iface_drop.get_selected()]}
+
     def _build_debug(self, pg, group, switch):
         g = group(pg)
         switch(g, "debug_mode", _("Debug mode"),
@@ -1725,7 +1806,11 @@ class PrefsWindow(Gtk.Window):
 
     def on_save(self):
         s = self.app.settings
+        net = self._network_values()
+        if net is None:
+            return                      # the proxy address needs fixing first
         settings_before = copy.deepcopy(dict(s))
+        s.update(net)
         s["timeshift_mode"] = self._timeshift_mode()
         s["timeshift_store"] = self._ts_modes[self._ts_mode_drop.get_selected()]
         s["ca_provider"] = self._ca_names[self._ca_drop.get_selected()]
@@ -1770,6 +1855,8 @@ class PrefsWindow(Gtk.Window):
         self._remote.save(s)
         s.save()
         self._saved = True
+        from .. import network
+        network.apply(s)
         from .. import debuglog
         debuglog.configure(s)
         debuglog.log_settings_changes(settings_before, s)

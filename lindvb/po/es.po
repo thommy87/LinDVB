@@ -7679,3 +7679,57 @@ msgstr "Grupo en la lista de canales"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "El grupo en el que se guardan los canales encontrados (columna «Grupo» del editor de canales). Vacío: el nombre del satélite o de la región. Con varios satélites, este texto va delante del nombre de cada satélite."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Servidor proxy e interfaz de red para las emisiones, las guías de programación, los logotipos, las actualizaciones y el navegador HbbTV."
+
+msgid "Proxy server"
+msgstr "Servidor proxy"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Los cambios se aplican a las conexiones nuevas. Cambiar a «Sin proxy» o desde él solo tiene pleno efecto tras reiniciar LinDVB."
+
+msgid "Proxy address"
+msgstr "Dirección del proxy"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Por ejemplo http://proxy:3128 o socks5://usuario:contraseña@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Sin proxy para"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Nombres de host, dominios (.example.com) y redes (192.168.0.0/16), separados por comas. Este ordenador siempre se alcanza directamente."
+
+msgid "Network interface"
+msgstr "Interfaz de red"
+
+msgid "Interface for multicast"
+msgstr "Interfaz para multidifusión"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "El IPTV multidifusión (como MagentaTV), la búsqueda de servidores SAT>IP y las pantallas complementarias HbbTV usan esta interfaz. Automático sigue la ruta predeterminada."
+
+msgid "Ports"
+msgstr "Puertos"
+
+msgid "Port for companion screens"
+msgstr "Puerto para pantallas complementarias"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "Puerto TCP y UDP en el que escuchan los servicios de pantallas complementarias HbbTV, para una regla del cortafuegos. 0 toma un puerto libre cada vez."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Proxy del escritorio (ajustes del sistema)"
+
+msgid "No proxy"
+msgstr "Sin proxy"
+
+msgid "Manual proxy"
+msgstr "Proxy manual"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Introduzca una dirección de proxy como http://proxy:3128 o socks5://proxy:1080."

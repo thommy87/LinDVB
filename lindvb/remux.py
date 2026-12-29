@@ -107,7 +107,8 @@ class Remuxer:
             src.set_property("uri", dashlive.known(url) or url)
             # a Tvheadend stream needs the server's login
             from .tvheadend import set_login
-            src.connect("source-setup", lambda _b, el: set_login(el, url))
+            from . import network
+            src.connect("source-setup", lambda _b, el: (network.setup_source(el), set_login(el, url)))
             self.pipeline.add(src)
             src.connect("pad-added", self._source_pad)
         else:

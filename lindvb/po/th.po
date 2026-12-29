@@ -7656,3 +7656,57 @@ msgstr "กลุ่มในรายการช่อง"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "กลุ่มที่ใช้เก็บช่องที่พบ (คอลัมน์ “กลุ่ม” ในตัวแก้ไขช่อง) ว่าง: ชื่อดาวเทียมหรือภูมิภาค หากมีหลายดาวเทียม ข้อความนี้จะอยู่หน้าชื่อของแต่ละดาวเทียม"
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "พร็อกซีเซิร์ฟเวอร์และอินเทอร์เฟซเครือข่ายสำหรับสตรีม คู่มือรายการ โลโก้ การอัปเดต และเบราว์เซอร์ HbbTV"
+
+msgid "Proxy server"
+msgstr "พร็อกซีเซิร์ฟเวอร์"
+
+msgid "Proxy"
+msgstr "พร็อกซี"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "การเปลี่ยนแปลงมีผลกับการเชื่อมต่อใหม่ การสลับไปหรือกลับจาก “ไม่ใช้พร็อกซี” จะมีผลเต็มที่หลังจากเริ่ม LinDVB ใหม่เท่านั้น"
+
+msgid "Proxy address"
+msgstr "ที่อยู่พร็อกซี"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "ตัวอย่างเช่น http://proxy:3128 หรือ socks5://user:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "ไม่ใช้พร็อกซีสำหรับ"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "ชื่อโฮสต์ โดเมน (.example.com) และเครือข่าย (192.168.0.0/16) คั่นด้วยจุลภาค คอมพิวเตอร์เครื่องนี้เชื่อมต่อโดยตรงเสมอ"
+
+msgid "Network interface"
+msgstr "อินเทอร์เฟซเครือข่าย"
+
+msgid "Interface for multicast"
+msgstr "อินเทอร์เฟซสำหรับมัลติแคสต์"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "IPTV แบบมัลติแคสต์ (เช่น MagentaTV) การค้นหาเซิร์ฟเวอร์ SAT>IP และหน้าจอคู่หู HbbTV ใช้อินเทอร์เฟซนี้ อัตโนมัติจะใช้เส้นทางเริ่มต้น"
+
+msgid "Ports"
+msgstr "พอร์ต"
+
+msgid "Port for companion screens"
+msgstr "พอร์ตสำหรับหน้าจอคู่หู"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "พอร์ต TCP และ UDP ที่บริการหน้าจอคู่หู HbbTV รอรับ สำหรับกฎไฟร์วอลล์ 0 จะใช้พอร์ตว่างทุกครั้ง"
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "พร็อกซีของเดสก์ท็อป (การตั้งค่าระบบ)"
+
+msgid "No proxy"
+msgstr "ไม่ใช้พร็อกซี"
+
+msgid "Manual proxy"
+msgstr "พร็อกซีแบบกำหนดเอง"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "ป้อนที่อยู่พร็อกซี เช่น http://proxy:3128 หรือ socks5://proxy:1080"

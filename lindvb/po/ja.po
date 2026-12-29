@@ -7677,3 +7677,57 @@ msgstr "チャンネルリストのグループ"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "見つかったチャンネルを保存するグループ（チャンネルエディターの「グループ」列）。空欄: 衛星または地域の名前。複数の衛星では、この文字列が各衛星名の前に付きます。"
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "ストリーム、番組表、ロゴ、アップデート、HbbTV ブラウザーで使うプロキシサーバーとネットワークインターフェース。"
+
+msgid "Proxy server"
+msgstr "プロキシサーバー"
+
+msgid "Proxy"
+msgstr "プロキシ"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "変更は新しい接続から適用されます。「プロキシなし」への切り替えまたはその解除は、LinDVB の再起動後に完全に有効になります。"
+
+msgid "Proxy address"
+msgstr "プロキシのアドレス"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "例: http://proxy:3128 または socks5://user:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "プロキシを使わない宛先"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "ホスト名、ドメイン (.example.com)、ネットワーク (192.168.0.0/16) をカンマで区切って指定します。このコンピューター自体には常に直接接続します。"
+
+msgid "Network interface"
+msgstr "ネットワークインターフェース"
+
+msgid "Interface for multicast"
+msgstr "マルチキャスト用インターフェース"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "マルチキャスト IPTV (MagentaTV など)、SAT>IP サーバーの検索、HbbTV コンパニオンスクリーンはこのインターフェースを使います。自動ではデフォルトルートに従います。"
+
+msgid "Ports"
+msgstr "ポート"
+
+msgid "Port for companion screens"
+msgstr "コンパニオンスクリーンのポート"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "HbbTV コンパニオンスクリーンのサービスが待ち受ける TCP/UDP ポート (ファイアウォールのルール用)。0 では毎回空いているポートを使います。"
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "デスクトップのプロキシ (システム設定)"
+
+msgid "No proxy"
+msgstr "プロキシなし"
+
+msgid "Manual proxy"
+msgstr "手動プロキシ"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "http://proxy:3128 や socks5://proxy:1080 のようなプロキシのアドレスを入力してください。"

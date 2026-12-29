@@ -7750,3 +7750,57 @@ msgstr "Grupp fil-lista tal-kanali"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Il-grupp fejn jinħażnu l-kanali misjuba (il-kolonna “Grupp” tal-editur tal-kanali). Vojt: l-isem tas-satellita jew tar-reġjun. B'diversi satelliti dan it-test jiġi qabel l-isem ta' kull satellita."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Server proxy u interfaċċa tan-netwerk għall-istreams, il-gwidi tal-programmi, il-logos, l-aġġornamenti u l-browser HbbTV."
+
+msgid "Proxy server"
+msgstr "Server proxy"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Il-bidliet japplikaw għal konnessjonijiet ġodda. Il-qlib għal jew minn “Ebda proxy” jidħol għal kollox fis-seħħ biss wara li LinDVB jerġa' jinbeda."
+
+msgid "Proxy address"
+msgstr "Indirizz tal-proxy"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Pereżempju http://proxy:3128 jew socks5://utent:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Ebda proxy għal"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Ismijiet ta' hosts, dominji (.example.com) u netwerks (192.168.0.0/16), separati b'virgoli. Dan il-kompjuter innifsu dejjem jintlaħaq direttament."
+
+msgid "Network interface"
+msgstr "Interfaċċa tan-netwerk"
+
+msgid "Interface for multicast"
+msgstr "Interfaċċa għall-multicast"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "L-IPTV multicast (bħal MagentaTV), it-tfittxija għal servers SAT>IP u l-iskrins ta' akkumpanjament HbbTV jużaw din l-interfaċċa. Awtomatiku jsegwi r-rotta awtomatika."
+
+msgid "Ports"
+msgstr "Portijiet"
+
+msgid "Port for companion screens"
+msgstr "Port għall-iskrins ta' akkumpanjament"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "Il-port TCP u UDP li fuqu jisimgħu s-servizzi tal-iskrins ta' akkumpanjament HbbTV, għal regola tal-firewall. 0 jieħu port ħieles kull darba."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Il-proxy tad-desktop (settings tas-sistema)"
+
+msgid "No proxy"
+msgstr "Ebda proxy"
+
+msgid "Manual proxy"
+msgstr "Proxy manwali"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Daħħal indirizz tal-proxy bħal http://proxy:3128 jew socks5://proxy:1080."

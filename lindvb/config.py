@@ -136,6 +136,15 @@ DEFAULTS = {
     "hbbtv_pin_salt": "",
     "hbbtv_companion": False,           # DIAL, app to app and sync on the network (off: local only)
     "hbbtv_device_uuid": "",            # DIAL/UPnP device id, made on first use
+    "hbbtv_companion_port": 0,          # TCP (DIAL, app to app, sync) and UDP (wall clock); 0 = any free
+    # Preferences ▸ Network (lindvb.network): the proxy for all downloads and
+    # streams ("system", "none" or "manual" with the address below) and the
+    # interface multicast IPTV and the SAT>IP search use ("" = automatic)
+    "network_proxy": "system",
+    "network_proxy_url": "",            # http://host:3128, socks5://user:pass@host:1080
+    "network_proxy_ignore": "localhost, 127.0.0.0/8, ::1, 10.0.0.0/8, 172.16.0.0/12, "
+                            "192.168.0.0/16, fe80::/10, .local",
+    "network_interface": "",
     # Preferences ▸ Debug: write ~/.cache/lindvb/debug.log (lindvb.debuglog, for bug reports)
     "debug_mode": False,
     # ☰ ▸ Report a Problem: the GitHub user name given last (lindvb.problemreport)

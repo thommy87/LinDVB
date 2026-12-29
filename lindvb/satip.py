@@ -590,6 +590,11 @@ def discover(timeout=2.5, fetch=None):
     found = {}
     try:
         sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, 2)
+        from . import network
+        iface = network.multicast_address()
+        if iface:
+            # the interface of Preferences ▸ Network, not the default route's
+            sock.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(iface))
         sock.settimeout(0.3)
         for _ in range(2):
             sock.sendto(msg, SSDP_ADDR)

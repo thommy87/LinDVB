@@ -7750,3 +7750,57 @@ msgstr "Csoport a csatornalistában"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "A csoport, amelybe a talált csatornák kerülnek (a csatornaszerkesztő „Csoport” oszlopa). Üres: a műhold vagy a régió neve. Több műhold esetén ez a szöveg minden műhold neve elé kerül."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Proxyszerver és hálózati csatoló az adásokhoz, műsorújságokhoz, logókhoz, frissítésekhez és a HbbTV-böngészőhöz."
+
+msgid "Proxy server"
+msgstr "Proxyszerver"
+
+msgid "Proxy"
+msgstr "Proxy"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "A módosítások az új kapcsolatokra érvényesek. A „Nincs proxy” beállításra vagy arról váltás csak a LinDVB újraindítása után lép teljesen életbe."
+
+msgid "Proxy address"
+msgstr "Proxycím"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Például http://proxy:3128 vagy socks5://felhasználó:jelszó@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Nincs proxy ezekhez"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Gépnevek, tartományok (.example.com) és hálózatok (192.168.0.0/16) vesszővel elválasztva. Ezt a számítógépet mindig közvetlenül éri el."
+
+msgid "Network interface"
+msgstr "Hálózati csatoló"
+
+msgid "Interface for multicast"
+msgstr "Csatoló a multicasthoz"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "A multicast IPTV (például MagentaTV), a SAT>IP-szerverek keresése és a HbbTV kísérőképernyők ezt a csatolót használják. Az Automatikus az alapértelmezett útvonalat követi."
+
+msgid "Ports"
+msgstr "Portok"
+
+msgid "Port for companion screens"
+msgstr "Port a kísérőképernyőkhöz"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP- és UDP-port, amelyen a HbbTV kísérőképernyő-szolgáltatások figyelnek, tűzfalszabályhoz. A 0 minden alkalommal szabad portot választ."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Az asztali környezet proxyja (rendszerbeállítások)"
+
+msgid "No proxy"
+msgstr "Nincs proxy"
+
+msgid "Manual proxy"
+msgstr "Kézi proxy"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Adjon meg egy proxycímet, például http://proxy:3128 vagy socks5://proxy:1080."

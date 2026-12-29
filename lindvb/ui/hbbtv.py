@@ -186,12 +186,31 @@ def _request_error(request, message):
                                                 int(Gio.IOErrorEnum.NOT_FOUND)))
 
 
+def _apply_proxy(session):
+    """The proxy of Preferences ▸ Network for the HbbTV browser (WebKit
+    follows the desktop's on its own, the "system" mode)."""
+    from .. import network
+    mode, url, ignore = network.proxy_settings()
+    try:
+        if mode == "none":
+            session.set_proxy_settings(WebKit.NetworkProxyMode.NO_PROXY, None)
+        elif mode == "manual":
+            session.set_proxy_settings(WebKit.NetworkProxyMode.CUSTOM,
+                                       WebKit.NetworkProxySettings.new(url, ignore))
+    except (AttributeError, TypeError, GLib.Error):     # pragma: no cover - older WebKit
+        pass
+
+
 def companion(settings):
     """The companion screen services, started on first use; restarted when
     the network setting changed."""
     global _companion
     network = bool(settings.get("hbbtv_companion", False))
-    if _companion is not None and _companion.network != network:
+    from .. import network as net
+    port = int(settings.get("hbbtv_companion_port", 0) or 0)
+    address = net.interface_address(settings.get("network_interface") or "")
+    if _companion is not None and (_companion.network != network or _companion.port != port
+                                   or _companion.address != address):
         _companion.stop()
         _companion = None
     if _companion is None:
@@ -208,7 +227,8 @@ def companion(settings):
         import socket
         _companion = hbbtvcs.CompanionService(
             user_agent=hb.user_agent(hb.terminal_version()),
-            friendly_name=f"LinDVB ({socket.gethostname()})", call_soon=_idle, device_uuid=uid)
+            friendly_name=f"LinDVB ({socket.gethostname()})", call_soon=_idle, device_uuid=uid,
+            port=port, address=address)
         _companion.start(network=network)
     return _companion
 
@@ -774,6 +794,7 @@ class HbbTV:
         data.mkdir(parents=True, exist_ok=True)
         cache.mkdir(parents=True, exist_ok=True)
         session = WebKit.NetworkSession.new(str(data), str(cache))
+        _apply_proxy(session)
         cookies = session.get_cookie_manager()
         cookies.set_persistent_storage(str(data / "cookies.sqlite"),
                                        WebKit.CookiePersistentStorage.SQLITE)

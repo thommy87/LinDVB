@@ -7684,3 +7684,57 @@ msgstr "Խումբ ալիքների ցանկում"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Խումբը, որտեղ պահվում են գտնված ալիքները (ալիքների խմբագրիչի «Խումբ» սյունակը)։ Դատարկ՝ արբանյակի կամ տարածաշրջանի անունը։ Մի քանի արբանյակի դեպքում այս տեքստը դրվում է յուրաքանչյուր արբանյակի անունից առաջ։"
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Միջնորդ սերվեր և ցանցային միջերես հոսքերի, հաղորդումների ուղեցույցների, լոգոների, թարմացումների և HbbTV դիտարկիչի համար։"
+
+msgid "Proxy server"
+msgstr "Միջնորդ սերվեր"
+
+msgid "Proxy"
+msgstr "Միջնորդ"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Փոփոխությունները կիրառվում են նոր կապերի համար։ «Առանց միջնորդի»-ին կամ դրանից անցումը լիովին ուժի մեջ է մտնում միայն LinDVB-ի վերագործարկումից հետո։"
+
+msgid "Proxy address"
+msgstr "Միջնորդի հասցե"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Օրինակ՝ http://proxy:3128 կամ socks5://user:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Առանց միջնորդի հետևյալների համար"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Հոսթերի անուններ, տիրույթներ (.example.com) և ցանցեր (192.168.0.0/16)՝ ստորակետերով բաժանված։ Այս համակարգիչը միշտ հասանելի է ուղղակիորեն։"
+
+msgid "Network interface"
+msgstr "Ցանցային միջերես"
+
+msgid "Interface for multicast"
+msgstr "Միջերես բազմահասցե հեռարձակման համար"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Բազմահասցե IPTV-ն (օրինակ՝ MagentaTV), SAT>IP սերվերների որոնումը և HbbTV ուղեկցող էկրանները օգտագործում են այս միջերեսը։ Ավտոմատը հետևում է լռելյայն երթուղուն։"
+
+msgid "Ports"
+msgstr "Պորտեր"
+
+msgid "Port for companion screens"
+msgstr "Ուղեկցող էկրանների պորտ"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP և UDP պորտ, որի վրա լսում են HbbTV ուղեկցող էկրանների ծառայությունները, firewall-ի կանոնի համար։ 0-ն ամեն անգամ վերցնում է ազատ պորտ։"
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Աշխատասեղանի միջնորդ (համակարգի կարգավորումներ)"
+
+msgid "No proxy"
+msgstr "Առանց միջնորդի"
+
+msgid "Manual proxy"
+msgstr "Ձեռքով միջնորդ"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Մուտքագրեք միջնորդի հասցե, օրինակ՝ http://proxy:3128 կամ socks5://proxy:1080։"

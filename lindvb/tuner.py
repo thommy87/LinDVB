@@ -1617,7 +1617,8 @@ class IPTVRecorder:
         self.src = Gst.ElementFactory.make("urisourcebin")
         self.src.set_property("uri", url)
         from .tvheadend import set_login
-        self.src.connect("source-setup", lambda _b, el: set_login(el, url))
+        from . import network
+        self.src.connect("source-setup", lambda _b, el: (network.setup_source(el), set_login(el, url)))
         self.parse = Gst.ElementFactory.make("parsebin")
         self.mux = Gst.ElementFactory.make("mpegtsmux")
         sink = Gst.ElementFactory.make("filesink")

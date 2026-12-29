@@ -7694,3 +7694,57 @@ msgstr "گروه در فهرست کانال‌ها"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "گروهی که کانال‌های پیداشده در آن ذخیره می‌شوند (ستون «گروه» در ویرایشگر کانال‌ها). خالی: نام ماهواره یا منطقه. با چند ماهواره این متن پیش از نام هر ماهواره می‌آید."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "سرور پراکسی و رابط شبکه برای پخش‌ها، راهنمای برنامه‌ها، لوگوها، به‌روزرسانی‌ها و مرورگر HbbTV."
+
+msgid "Proxy server"
+msgstr "سرور پراکسی"
+
+msgid "Proxy"
+msgstr "پراکسی"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "تغییرات برای اتصال‌های جدید اعمال می‌شوند. رفتن به «بدون پراکسی» یا برگشتن از آن تنها پس از راه‌اندازی دوبارهٔ LinDVB کاملاً اثر می‌کند."
+
+msgid "Proxy address"
+msgstr "نشانی پراکسی"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "برای نمونه http://proxy:3128 یا socks5://user:password@proxy:1080"
+
+msgid "No proxy for"
+msgstr "بدون پراکسی برای"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "نام میزبان‌ها، دامنه‌ها (.example.com) و شبکه‌ها (192.168.0.0/16)، جداشده با ویرگول. خود این رایانه همیشه مستقیم در دسترس است."
+
+msgid "Network interface"
+msgstr "رابط شبکه"
+
+msgid "Interface for multicast"
+msgstr "رابط چندپخشی"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "IPTV چندپخشی (مانند MagentaTV)، جست‌وجوی سرورهای SAT>IP و صفحه‌های همراه HbbTV از این رابط استفاده می‌کنند. «خودکار» از مسیر پیش‌فرض پیروی می‌کند."
+
+msgid "Ports"
+msgstr "درگاه‌ها"
+
+msgid "Port for companion screens"
+msgstr "درگاه صفحه‌های همراه"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "درگاه TCP و UDP که سرویس‌های صفحهٔ همراه HbbTV روی آن گوش می‌دهند، برای یک قاعدهٔ دیوار آتش. ۰ هر بار یک درگاه آزاد برمی‌دارد."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "پراکسی میزکار (تنظیمات سیستم)"
+
+msgid "No proxy"
+msgstr "بدون پراکسی"
+
+msgid "Manual proxy"
+msgstr "پراکسی دستی"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "یک نشانی پراکسی مانند http://proxy:3128 یا socks5://proxy:1080 وارد کنید."

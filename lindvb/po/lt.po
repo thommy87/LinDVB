@@ -7750,3 +7750,57 @@ msgstr "Grupė kanalų sąraše"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Grupė, kurioje išsaugomi rasti kanalai (kanalų redaktoriaus stulpelis „Grupė“). Tuščia: palydovo ar regiono pavadinimas. Esant keliems palydovams, šis tekstas rašomas prieš kiekvieno palydovo pavadinimą."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Tarpinis serveris ir tinklo sąsaja srautams, programų gidams, logotipams, atnaujinimams ir HbbTV naršyklei."
+
+msgid "Proxy server"
+msgstr "Tarpinis serveris"
+
+msgid "Proxy"
+msgstr "Tarpinis serveris"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Pakeitimai taikomi naujiems ryšiams. Perjungimas į „Be tarpinio serverio“ arba iš jo visiškai įsigalioja tik iš naujo paleidus LinDVB."
+
+msgid "Proxy address"
+msgstr "Tarpinio serverio adresas"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Pavyzdžiui, http://proxy:3128 arba socks5://naudotojas:slaptažodis@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Be tarpinio serverio šiems"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Mazgų vardai, domenai (.example.com) ir tinklai (192.168.0.0/16), atskirti kableliais. Šis kompiuteris visada pasiekiamas tiesiogiai."
+
+msgid "Network interface"
+msgstr "Tinklo sąsaja"
+
+msgid "Interface for multicast"
+msgstr "Daugiaadresio siuntimo sąsaja"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Daugiaadresė IPTV (pvz., MagentaTV), SAT>IP serverių paieška ir HbbTV papildomi ekranai naudoja šią sąsają. Automatinis seka numatytąjį maršrutą."
+
+msgid "Ports"
+msgstr "Prievadai"
+
+msgid "Port for companion screens"
+msgstr "Papildomų ekranų prievadas"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP ir UDP prievadas, kurio klauso HbbTV papildomų ekranų paslaugos, ugniasienės taisyklei. 0 kaskart paima laisvą prievadą."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Darbalaukio tarpinis serveris (sistemos nuostatos)"
+
+msgid "No proxy"
+msgstr "Be tarpinio serverio"
+
+msgid "Manual proxy"
+msgstr "Rankinis tarpinis serveris"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Įveskite tarpinio serverio adresą, pvz., http://proxy:3128 arba socks5://proxy:1080."

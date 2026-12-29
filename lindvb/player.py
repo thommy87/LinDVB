@@ -1347,7 +1347,11 @@ class Player(GObject.Object):
                                  on_meta, on_cue, before,
                                  lambda crc, tracks: self._buffer_catalog_came(crc, tracks, token))
             self.feeder.start()
-        elif name == "udpsrc" and self._ssm_source:
+        elif name == "udpsrc":
+            from . import network
+            network.setup_source(src)
+            if not self._ssm_source:
+                return
             if src.find_property("multicast-source"):
                 src.set_property("multicast-source", self._ssm_source)
             src.set_property("caps", Gst.Caps.from_string(

@@ -7750,3 +7750,57 @@ msgstr "Група в списъка с канали"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Групата, в която се записват намерените канали (колоната „Група“ в редактора на канали). Празно: името на сателита или региона. При няколко сателита този текст стои пред името на всеки сателит."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Прокси сървър и мрежов интерфейс за потоци, програмни справочници, лога, обновления и браузъра HbbTV."
+
+msgid "Proxy server"
+msgstr "Прокси сървър"
+
+msgid "Proxy"
+msgstr "Прокси"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Промените важат за новите връзки. Превключването към или от „Без прокси“ влиза напълно в сила едва след рестартиране на LinDVB."
+
+msgid "Proxy address"
+msgstr "Адрес на проксито"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Например http://proxy:3128 или socks5://потребител:парола@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Без прокси за"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Имена на хостове, домейни (.example.com) и мрежи (192.168.0.0/16), разделени със запетаи. Този компютър винаги се достига директно."
+
+msgid "Network interface"
+msgstr "Мрежов интерфейс"
+
+msgid "Interface for multicast"
+msgstr "Интерфейс за мултикаст"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Мултикаст IPTV (например MagentaTV), търсенето на SAT>IP сървъри и придружаващите екрани на HbbTV използват този интерфейс. „Автоматично“ следва маршрута по подразбиране."
+
+msgid "Ports"
+msgstr "Портове"
+
+msgid "Port for companion screens"
+msgstr "Порт за придружаващи екрани"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP и UDP порт, на който слушат услугите за придружаващи екрани на HbbTV, за правило на защитната стена. 0 всеки път взема свободен порт."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Прокси на работния плот (системни настройки)"
+
+msgid "No proxy"
+msgstr "Без прокси"
+
+msgid "Manual proxy"
+msgstr "Ръчно прокси"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Въведете адрес на прокси, например http://proxy:3128 или socks5://proxy:1080."

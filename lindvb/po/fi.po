@@ -7750,3 +7750,57 @@ msgstr "Ryhmä kanavaluettelossa"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Ryhmä, johon löydetyt kanavat tallennetaan (kanavaeditorin sarake ”Ryhmä”). Tyhjä: satelliitin tai alueen nimi. Useilla satelliiteilla tämä teksti tulee kunkin satelliitin nimen eteen."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Välityspalvelin ja verkkoliitäntä lähetyksille, ohjelmaoppaille, logoille, päivityksille ja HbbTV-selaimelle."
+
+msgid "Proxy server"
+msgstr "Välityspalvelin"
+
+msgid "Proxy"
+msgstr "Välityspalvelin"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Muutokset koskevat uusia yhteyksiä. Vaihto asetukseen ”Ei välityspalvelinta” tai siitä pois tulee täysin voimaan vasta, kun LinDVB käynnistetään uudelleen."
+
+msgid "Proxy address"
+msgstr "Välityspalvelimen osoite"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Esimerkiksi http://proxy:3128 tai socks5://käyttäjä:salasana@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Ei välityspalvelinta kohteille"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Isäntänimet, verkkotunnukset (.example.com) ja verkot (192.168.0.0/16) pilkuilla erotettuina. Tähän tietokoneeseen yhdistetään aina suoraan."
+
+msgid "Network interface"
+msgstr "Verkkoliitäntä"
+
+msgid "Interface for multicast"
+msgstr "Multicast-liitäntä"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Multicast-IPTV (kuten MagentaTV), SAT>IP-palvelinten haku ja HbbTV-kumppaninäytöt käyttävät tätä liitäntää. Automaattinen seuraa oletusreittiä."
+
+msgid "Ports"
+msgstr "Portit"
+
+msgid "Port for companion screens"
+msgstr "Kumppaninäyttöjen portti"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "TCP- ja UDP-portti, jota HbbTV-kumppaninäyttöjen palvelut kuuntelevat, palomuurisääntöä varten. 0 ottaa joka kerta vapaan portin."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Työpöydän välityspalvelin (järjestelmäasetukset)"
+
+msgid "No proxy"
+msgstr "Ei välityspalvelinta"
+
+msgid "Manual proxy"
+msgstr "Manuaalinen välityspalvelin"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Anna välityspalvelimen osoite, kuten http://proxy:3128 tai socks5://proxy:1080."

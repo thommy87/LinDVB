@@ -7750,3 +7750,57 @@ msgstr "Skupina na seznamu kanalov"
 
 msgid "The group the channels found are stored under (the column “Group” of the channel editor). Empty: the name of the satellite or region. With several satellites this text goes in front of each satellite's name."
 msgstr "Skupina, v katero se shranijo najdeni kanali (stolpec »Skupina« v urejevalniku kanalov). Prazno: ime satelita ali regije. Pri več satelitih je to besedilo pred imenom vsakega satelita."
+
+msgid "Proxy server and network interface for streams, programme guides, logos, updates and the HbbTV browser."
+msgstr "Posredniški strežnik in omrežni vmesnik za tokove, programske vodnike, logotipe, posodobitve in brskalnik HbbTV."
+
+msgid "Proxy server"
+msgstr "Posredniški strežnik"
+
+msgid "Proxy"
+msgstr "Posrednik"
+
+msgid "Changes apply to new connections. Switching to or from “No proxy” takes full effect after LinDVB restarts."
+msgstr "Spremembe veljajo za nove povezave. Preklop na »Brez posrednika« ali z njega v celoti učinkuje šele po ponovnem zagonu LinDVB."
+
+msgid "Proxy address"
+msgstr "Naslov posrednika"
+
+msgid "For example http://proxy:3128 or socks5://user:password@proxy:1080"
+msgstr "Na primer http://proxy:3128 ali socks5://uporabnik:geslo@proxy:1080"
+
+msgid "No proxy for"
+msgstr "Brez posrednika za"
+
+msgid "Host names, domains (.example.com) and networks (192.168.0.0/16), separated by commas. This computer itself is always reached directly."
+msgstr "Imena gostiteljev, domene (.example.com) in omrežja (192.168.0.0/16), ločeni z vejicami. Ta računalnik je vedno dosežen neposredno."
+
+msgid "Network interface"
+msgstr "Omrežni vmesnik"
+
+msgid "Interface for multicast"
+msgstr "Vmesnik za večsmerno oddajanje"
+
+msgid "Multicast IPTV (such as MagentaTV), the SAT>IP server search and the HbbTV companion screens use this interface. Automatic follows the default route."
+msgstr "Večsmerni IPTV (npr. MagentaTV), iskanje strežnikov SAT>IP in spremljevalni zasloni HbbTV uporabljajo ta vmesnik. Samodejno sledi privzeti poti."
+
+msgid "Ports"
+msgstr "Vrata"
+
+msgid "Port for companion screens"
+msgstr "Vrata za spremljevalne zaslone"
+
+msgid "TCP and UDP port the HbbTV companion screen services listen on, for a firewall rule. 0 takes a free port each time."
+msgstr "Vrata TCP in UDP, na katerih poslušajo storitve spremljevalnih zaslonov HbbTV, za pravilo požarnega zidu. 0 vsakič vzame prosta vrata."
+
+msgid "Proxy of the desktop (system settings)"
+msgstr "Posrednik namizja (sistemske nastavitve)"
+
+msgid "No proxy"
+msgstr "Brez posrednika"
+
+msgid "Manual proxy"
+msgstr "Ročni posrednik"
+
+msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
+msgstr "Vnesite naslov posrednika, npr. http://proxy:3128 ali socks5://proxy:1080."

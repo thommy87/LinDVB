@@ -344,7 +344,7 @@ class CompanionService:
     companion launches an application: reply(True) starts it."""
 
     def __init__(self, user_agent="", friendly_name="LinDVB", on_launch=None, call_soon=None,
-                 device_uuid=None, ssdp_port=SSDP_PORT):
+                 device_uuid=None, ssdp_port=SSDP_PORT, port=0, address=None):
         self.user_agent = user_agent
         self.friendly_name = friendly_name
         self.on_launch = on_launch
@@ -352,6 +352,8 @@ class CompanionService:
         self.call_soon = call_soon or (lambda fn: fn())
         self.uuid = device_uuid or str(uuid.uuid4())
         self.ssdp_port = ssdp_port
+        self.port = int(port or 0)      # the LAN endpoint's TCP and wall clock UDP port, 0 = any
+        self.address = address          # the interface address to announce, None = default route
         self.app2app = App2App()
         self.loop = None
         self.thread = None
@@ -392,12 +394,21 @@ class CompanionService:
         self.local_port = local.sockets[0].getsockname()[1]
         if not self.network:
             return
-        self.host = lan_address()
-        lan = await asyncio.start_server(lambda r, w: self._client(r, w, "lan"), "0.0.0.0", 0)
+        self.host = self.address or lan_address()
+        try:
+            lan = await asyncio.start_server(lambda r, w: self._client(r, w, "lan"), "0.0.0.0",
+                                             self.port)
+        except OSError:
+            # the chosen port is taken: any free one, so companions still find us
+            lan = await asyncio.start_server(lambda r, w: self._client(r, w, "lan"), "0.0.0.0", 0)
         self._servers.append(lan)
         self.lan_port = lan.sockets[0].getsockname()[1]
-        wc, _ = await self.loop.create_datagram_endpoint(lambda: WallClockProtocol(),
-                                                         local_addr=("0.0.0.0", 0))
+        try:
+            wc, _ = await self.loop.create_datagram_endpoint(
+                lambda: WallClockProtocol(), local_addr=("0.0.0.0", self.port))
+        except OSError:
+            wc, _ = await self.loop.create_datagram_endpoint(lambda: WallClockProtocol(),
+                                                             local_addr=("0.0.0.0", 0))
         self._servers.append(wc)
         self.wc_port = wc.get_extra_info("sockname")[1]
         self.cii["wcUrl"] = f"udp://{self.host}:{self.wc_port}"
@@ -408,7 +419,7 @@ class CompanionService:
             if hasattr(socket, "SO_REUSEPORT"):
                 sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
             sock.bind(("", self.ssdp_port))
-            mreq = socket.inet_aton(SSDP_ADDR) + socket.inet_aton("0.0.0.0")
+            mreq = socket.inet_aton(SSDP_ADDR) + socket.inet_aton(self.address or "0.0.0.0")
             sock.setsockopt(socket.IPPROTO_IP, socket.IP_ADD_MEMBERSHIP, mreq)
             ssdp, _ = await self.loop.create_datagram_endpoint(lambda: SsdpProtocol(self), sock=sock)
             self._servers.append(ssdp)
