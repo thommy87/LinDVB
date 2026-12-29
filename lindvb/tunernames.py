@@ -240,7 +240,23 @@ def frontend_info(adapter, frontend=0):
 
 
 def card_name(adapter, frontend=0, info=None, **kw):
-    """The name to show for a tuner: the card, else the chip, else ""."""
+    """The name to show for a tuner: the card, else the chip, else "".
+
+    The sysfs files of a USB device and FE_GET_INFO can wait while the driver
+    is busy (tuning), so for a real device node the lookup runs in a thread
+    and the caller waits at most a moment; the name is kept for that node
+    (lindvb.feasync.bounded)."""
+    if kw or info is not None:
+        return _card_name(adapter, frontend, info, **kw)
+    from . import feasync
+    key = feasync.device_key(adapter, frontend)
+    if key is None:
+        return _card_name(adapter, frontend)
+    return feasync.bounded(("name", adapter, frontend, key),
+                           lambda: _card_name(adapter, frontend), "")
+
+
+def _card_name(adapter, frontend=0, info=None, **kw):
     name = sysfs_name(adapter, frontend, **kw)
     if name:
         return name

@@ -10,12 +10,13 @@ import os
 import subprocess
 import sys
 import textwrap
+import time
 import types
 from pathlib import Path
 
 import pytest
 
-from lindvb import directtune, festats
+from lindvb import directtune, feasync, festats
 from lindvb.epg import parse_eit_section
 from lindvb.epgsources import mpeg_crc
 from tests.test_epgsources import START, _eit, _short
@@ -125,14 +126,23 @@ class FakeFrontend:
     def close(self):
         self.closed = True
 
+    def poller(self, interval, read=None):
+        return feasync.Poller(read or self.read, interval, close=self.close)
+
 
 def _capture(monkeypatch, fe, clock):
     monkeypatch.setattr(festats, "Frontend", lambda _a, _f: fe)
     monkeypatch.setattr(tuner.time, "monotonic", lambda: clock[0])
     cap = types.SimpleNamespace(adapter=0, frontend=0, _stats_at=0.0, _stats_lock=None,
                                 _v5_fe=None)
-    cap._v5_frontend = types.MethodType(tuner.Capture._v5_frontend, cap)
+    cap._v5_stats = types.MethodType(tuner.Capture._v5_stats, cap)
     return lambda s: tuner.Capture._frontend_stats(cap, s), cap
+
+
+def _wait_first_read(poller):
+    deadline = time.time() + 5
+    while poller.updated is None and poller.active and time.time() < deadline:
+        time.sleep(0.01)
 
 
 def test_stats_without_v3_come_from_the_v5_statistics(monkeypatch):
@@ -140,10 +150,16 @@ def test_stats_without_v3_come_from_the_v5_statistics(monkeypatch):
     clock = [100.0]
     stats, cap = _capture(monkeypatch, fe, clock)
     st = stats(_stats(True))
+    assert st["lock"] is True                  # the thread has no figures yet: dvbsrc's
+    _wait_first_read(cap._v5_fe)
+    clock[0] += tuner.STATS_INTERVAL
+    st = stats(_stats(True))
     assert st["lock"] is True and st["status"] == 0x1F
     assert st == dict(st, **directtune.dvb_stats(fe.read()), status=0x1F)
     assert st["unc"] == 0 and 0 < st["signal"] <= 65535 and st["snr"] == 65535
-    assert cap._v5_fe is fe
+    assert cap._v5_fe.active
+    cap._v5_fe.stop()
+    assert cap._v5_fe.ended.wait(5) and fe.closed
 
 
 def test_stats_with_v3_stay_as_dvbsrc_reports_them(monkeypatch):
@@ -152,7 +168,10 @@ def test_stats_with_v3_stay_as_dvbsrc_reports_them(monkeypatch):
     stats, cap = _capture(monkeypatch, fe, clock)
     st = stats(_stats(True, signal=40000, snr=30000))
     assert (st["signal"], st["snr"], st["unc"]) == (40000, 30000, 987654)
-    assert fe.closed and cap._v5_fe is False
+    assert cap._v5_fe.ended.wait(5) and fe.closed     # checked once, then closed
+    clock[0] += tuner.STATS_INTERVAL
+    st = stats(_stats(True, signal=40000, snr=30000))
+    assert (st["signal"], st["snr"], st["unc"]) == (40000, 30000, 987654)
 
 
 def test_stats_storm_is_throttled(monkeypatch):

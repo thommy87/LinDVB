@@ -50,6 +50,8 @@ FAMILY_LABELS = {sl.SAT: _("Satellite"), sl.CABLE: _("Cable"), sl.TERR: _("Terre
 DEFAULT_POSITION = 192          # 19.2°E
 # a new satellite row starts at the next of the common European positions
 NEXT_POSITIONS = (192, 130, 282, 235, 50, 160, 70, 90, 360, 420)
+# the signal meter of a local tuner: how often it is read (seconds)
+METER_INTERVAL = 0.25
 
 
 def _search_dropdown(strings):
@@ -437,8 +439,10 @@ class ScanEngine:
         fe = Frontend(adapter, frontend)
         if not fe.available:
             return
-        self._meter_fe = fe
-        self._meter_start(fe.read)
+        # the frontend is read in a thread: while the search tunes, a driver
+        # can hold every ioctl for up to a minute (issue #378)
+        self._meter_fe = fe.poller(METER_INTERVAL)
+        self._meter_start(self._meter_fe.latest)
 
     def _meter_start(self, source):
         if self._meter_timer:
@@ -446,7 +450,7 @@ class ScanEngine:
         self._meter_source = source
         self._meter_show({})
         self.meter.set_visible(True)
-        self._meter_timer = GLib.timeout_add(250, self._meter_tick)
+        self._meter_timer = GLib.timeout_add(int(METER_INTERVAL * 1000), self._meter_tick)
 
     def _meter_tick(self):
         if self._meter_source is None:
@@ -487,7 +491,7 @@ class ScanEngine:
             GLib.source_remove(self._meter_timer)
             self._meter_timer = 0
         if self._meter_fe is not None:
-            self._meter_fe.close()
+            self._meter_fe.stop()         # the poller closes the frontend
             self._meter_fe = None
 
     def _single_cable_done(self, chans):
