@@ -3071,6 +3071,15 @@ msgstr "नया चैनल"
 msgid "Delete channel"
 msgstr "चैनल हटाएँ"
 
+msgid "Delete {n} channels"
+msgstr "{n} चैनल हटाएँ"
+
+msgid "Delete {n} channels?"
+msgstr "{n} चैनल हटाएँ?"
+
+msgid "This cannot be undone."
+msgstr "इसे पूर्ववत नहीं किया जा सकता।"
+
 msgid "Move up in the channel list (Alt+Up)"
 msgstr "चैनल सूची में ऊपर ले जाएँ (Alt+Up)"
 

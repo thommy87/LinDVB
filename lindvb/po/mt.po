@@ -545,6 +545,15 @@ msgstr "Stazzjon ġdid"
 msgid "Delete channel"
 msgstr "Ħassar l-istazzjon"
 
+msgid "Delete {n} channels"
+msgstr "Ħassar {n} stazzjonijiet"
+
+msgid "Delete {n} channels?"
+msgstr "Tħassar {n} stazzjonijiet?"
+
+msgid "This cannot be undone."
+msgstr "Dan ma jistax jitreġġa' lura."
+
 msgid "Move up"
 msgstr "Ċaqlaq 'il fuq"
 

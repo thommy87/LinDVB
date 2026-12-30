@@ -2324,6 +2324,15 @@ msgstr "新しいチャンネル"
 msgid "Delete channel"
 msgstr "チャンネルを削除"
 
+msgid "Delete {n} channels"
+msgstr "{n} 個のチャンネルを削除"
+
+msgid "Delete {n} channels?"
+msgstr "{n} 個のチャンネルを削除しますか?"
+
+msgid "This cannot be undone."
+msgstr "この操作は元に戻せません。"
+
 msgid "Move up"
 msgstr "上へ移動"
 

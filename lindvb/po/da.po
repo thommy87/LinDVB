@@ -545,6 +545,15 @@ msgstr "Ny kanal"
 msgid "Delete channel"
 msgstr "Slet kanal"
 
+msgid "Delete {n} channels"
+msgstr "Slet {n} kanaler"
+
+msgid "Delete {n} channels?"
+msgstr "Slet {n} kanaler?"
+
+msgid "This cannot be undone."
+msgstr "Dette kan ikke fortrydes."
+
 msgid "Move up"
 msgstr "Flyt op"
 

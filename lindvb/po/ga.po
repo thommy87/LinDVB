@@ -545,6 +545,15 @@ msgstr "Stáisiún nua"
 msgid "Delete channel"
 msgstr "Scrios an stáisiún"
 
+msgid "Delete {n} channels"
+msgstr "Scrios {n} cainéal"
+
+msgid "Delete {n} channels?"
+msgstr "An scriosfar {n} cainéal?"
+
+msgid "This cannot be undone."
+msgstr "Ní féidir é seo a chealú."
+
 msgid "Move up"
 msgstr "Bog suas"
 

@@ -545,6 +545,15 @@ msgstr "Kanal i ri"
 msgid "Delete channel"
 msgstr "Fshi kanalin"
 
+msgid "Delete {n} channels"
+msgstr "Fshi {n} kanale"
+
+msgid "Delete {n} channels?"
+msgstr "Të fshihen {n} kanale?"
+
+msgid "This cannot be undone."
+msgstr "Ky veprim nuk mund të zhbëhet."
+
 msgid "Move up"
 msgstr "Lëviz lart"
 

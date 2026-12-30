@@ -121,12 +121,40 @@ def rebind(store, i, sel=None):
     """Show row *i* of *store* again after its object changed. A new wrapper
     for the same object: GTK 4.12 and later do not bind a row again on
     items_changed() when the item stays the same, so the cells kept the old
-    text until the row was scrolled or clicked. *sel*: a SingleSelection
-    whose selected row *i* stays selected."""
-    was = sel is not None and sel.get_selected() == i
+    text until the row was scrolled or clicked. *sel*: a selection model
+    whose selected row *i* stays selected (the other selected rows too)."""
+    was = sel is not None and sel.is_selected(i)
     store.splice(i, 1, [Row(store.get_item(i).data)])
     if was:
-        sel.set_selected(i)
+        sel.select_item(i, False)
+
+
+class RowsSelection(Gtk.MultiSelection):
+    """A MultiSelection (Ctrl / Shift + click, Ctrl+A) that also answers like
+    a SingleSelection: get_selected() and get_selected_item() give the first
+    selected row, set_selected() selects one row alone."""
+
+    def get_selected(self):
+        sel = self.get_selection()
+        return sel.get_minimum() if not sel.is_empty() else Gtk.INVALID_LIST_POSITION
+
+    def get_selected_item(self):
+        pos = self.get_selected()
+        return self.get_item(pos) if pos != Gtk.INVALID_LIST_POSITION else None
+
+    def set_selected(self, pos):
+        if pos == Gtk.INVALID_LIST_POSITION:
+            self.unselect_all()
+        else:
+            self.select_item(pos, True)
+
+    def positions(self):
+        sel, out = self.get_selection(), []
+        ok, it, pos = Gtk.BitsetIter.init_first(sel)
+        while ok:
+            out.append(pos)
+            ok, pos = it.next()
+        return out
 
 
 def fill(store, items):

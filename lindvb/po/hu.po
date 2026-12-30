@@ -545,6 +545,15 @@ msgstr "Új csatorna"
 msgid "Delete channel"
 msgstr "Csatorna törlése"
 
+msgid "Delete {n} channels"
+msgstr "{n} csatorna törlése"
+
+msgid "Delete {n} channels?"
+msgstr "Törli a(z) {n} csatornát?"
+
+msgid "This cannot be undone."
+msgstr "Ez nem vonható vissza."
+
 msgid "Move up"
 msgstr "Feljebb"
 

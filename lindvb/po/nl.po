@@ -545,6 +545,15 @@ msgstr "Nieuwe zender"
 msgid "Delete channel"
 msgstr "Zender verwijderen"
 
+msgid "Delete {n} channels"
+msgstr "{n} zenders verwijderen"
+
+msgid "Delete {n} channels?"
+msgstr "{n} zenders verwijderen?"
+
+msgid "This cannot be undone."
+msgstr "Dit kan niet ongedaan worden gemaakt."
+
 msgid "Move up"
 msgstr "Omhoog"
 

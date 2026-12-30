@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Deleting a channel in the channel editor selects the next one, so the list
-stays where it was instead of jumping back to the top (issue #378)."""
+"""Deleting channels in the channel editor: the next one gets selected, so the
+list stays where it was instead of jumping back to the top, and several rows
+(Ctrl / Shift + click, Ctrl+A) go at once (issue #378)."""
 
 import os
 import subprocess
@@ -44,13 +45,34 @@ SCRIPT = textwrap.dedent("""
     ed.on_delete()
     assert shown() == "Channel 3", shown()
     assert names() == ["Channel 0", "Channel 3"], names()
+    # several rows: Ctrl / Shift + click, then Delete asks first
+    app.db.channels[:] = [Channel(f"More {i}", delsys="dvb-s", frequency=12187500,
+                                  polarity="h", sid=10 + i) for i in range(6)]
+    ed.order = list(app.db.channels)
+    ed.refresh()
+    ed.sel.set_selected(1)
+    ed.sel.select_item(2, False)
+    ed.sel.select_item(4, False)
+    assert shown() == "More 1", shown()            # the form stays on the first one
+    assert [c.name for c in ed._marked()] == ["More 1", "More 2", "More 4"]
+    asked = []
+    Gtk.AlertDialog.choose = lambda dlg, parent, cancel, cb: asked.append(dlg.props.message)
+    ed.on_delete()
+    assert asked == ["Delete 3 channels?"] and len(names()) == 6, (asked, names())
+    ed._delete(ed._marked())
+    assert names() == ["More 0", "More 3", "More 5"], names()
+    assert shown() == "More 3", shown()
+    assert [c.name for c in app.db.channels] == names()
+    ed.sel.select_all()                            # Ctrl+A: the whole list
+    ed._delete(ed._marked())
+    assert names() == [] and app.db.channels == [] and shown() is None
     ed._close_ok = True
     ed.destroy()
     print("OK")
 """)
 
 
-def test_delete_selects_the_next_channel(tmp_path):
+def test_delete_keeps_the_place_and_takes_several(tmp_path):
     env = {k: v for k, v in os.environ.items() if not k.startswith("SNAP")}
     env.update(HOME=str(tmp_path), XDG_CONFIG_HOME=str(tmp_path / ".config"),
                XDG_DATA_HOME=str(tmp_path / ".local/share"),

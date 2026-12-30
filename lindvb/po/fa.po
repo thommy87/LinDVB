@@ -1799,6 +1799,15 @@ msgstr "کانال جدید"
 msgid "Delete channel"
 msgstr "حذف کانال"
 
+msgid "Delete {n} channels"
+msgstr "حذف {n} کانال"
+
+msgid "Delete {n} channels?"
+msgstr "{n} کانال حذف شود؟"
+
+msgid "This cannot be undone."
+msgstr "این کار قابل بازگشت نیست."
+
 msgid "Move up"
 msgstr "بالا بردن"
 

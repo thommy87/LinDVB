@@ -545,6 +545,15 @@ msgstr "新建频道"
 msgid "Delete channel"
 msgstr "删除频道"
 
+msgid "Delete {n} channels"
+msgstr "删除 {n} 个频道"
+
+msgid "Delete {n} channels?"
+msgstr "删除 {n} 个频道？"
+
+msgid "This cannot be undone."
+msgstr "此操作无法撤销。"
+
 msgid "Move up"
 msgstr "上移"
 

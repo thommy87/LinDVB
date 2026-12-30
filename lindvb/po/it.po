@@ -545,6 +545,15 @@ msgstr "Nuovo canale"
 msgid "Delete channel"
 msgstr "Elimina canale"
 
+msgid "Delete {n} channels"
+msgstr "Elimina {n} canali"
+
+msgid "Delete {n} channels?"
+msgstr "Eliminare {n} canali?"
+
+msgid "This cannot be undone."
+msgstr "Questa operazione non può essere annullata."
+
 msgid "Move up"
 msgstr "Sposta su"
 

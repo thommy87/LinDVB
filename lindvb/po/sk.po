@@ -545,6 +545,15 @@ msgstr "Nový kanál"
 msgid "Delete channel"
 msgstr "Odstrániť kanál"
 
+msgid "Delete {n} channels"
+msgstr "Odstrániť {n} kanálov"
+
+msgid "Delete {n} channels?"
+msgstr "Odstrániť {n} kanálov?"
+
+msgid "This cannot be undone."
+msgstr "Túto akciu nie je možné vrátiť späť."
+
 msgid "Move up"
 msgstr "Posunúť nahor"
 

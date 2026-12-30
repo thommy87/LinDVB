@@ -545,6 +545,15 @@ msgstr "Нов канал"
 msgid "Delete channel"
 msgstr "Изтриване на канал"
 
+msgid "Delete {n} channels"
+msgstr "Изтриване на {n} канала"
+
+msgid "Delete {n} channels?"
+msgstr "Да се изтрият ли {n} канала?"
+
+msgid "This cannot be undone."
+msgstr "Това не може да бъде отменено."
+
 msgid "Move up"
 msgstr "Нагоре"
 
