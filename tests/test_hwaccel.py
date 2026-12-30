@@ -168,3 +168,62 @@ def test_sd_gets_the_better_deinterlacing(size, method):
             assert caps.get_structure(0).get_fraction("framerate")[1:] == (50, 1)
     finally:
         pipe.set_state(Gst.State.NULL)
+
+
+# The stream of HotBird 4K1: HEVC 10 bit in 2160p, which NVDEC hands out as
+# P010. "deinterlace" lets it pass untouched, but none of its methods can
+# work on it, and setting "method" then aborts the whole program.
+_TEN_BIT_SCRIPT = r"""
+import sys
+import gi
+gi.require_version("Gst", "1.0")
+from gi.repository import Gst
+from lindvb import hwaccel
+Gst.init(None)
+if not all(Gst.ElementFactory.find(f) for f in ("deinterlace", "appsrc", "fakesink")):
+    print("SKIP")
+    sys.exit(0)
+pipe = Gst.Pipeline.new(None)
+src = Gst.ElementFactory.make("appsrc")
+src.set_property("format", Gst.Format.TIME)
+deint = hwaccel.follow_picture_size(Gst.ElementFactory.make("deinterlace"))
+sink = Gst.ElementFactory.make("fakesink")
+for e in (src, deint, sink):
+    pipe.add(e)
+assert src.link(deint) and deint.link(sink)
+pipe.set_state(Gst.State.PLAYING)
+w, h = int(sys.argv[1]), int(sys.argv[2])
+size = w * h * 3              # P010: 2 bytes a pixel, chroma half of that
+for i, rate in enumerate((25, 50, 25)):   # each new caps is a new caps event
+    src.set_property("caps", Gst.Caps.from_string(
+        f"video/x-raw,format=P010_10LE,width={w},height={h},"
+        f"framerate={rate}/1,interlace-mode=progressive"))
+    buf = Gst.Buffer.new_allocate(None, size, None)
+    buf.pts = i * Gst.SECOND // 25
+    buf.duration = Gst.SECOND // 25
+    assert src.emit("push-buffer", buf) == Gst.FlowReturn.OK
+src.emit("end-of-stream")
+msg = pipe.get_bus().timed_pop_filtered(
+    10 * Gst.SECOND, Gst.MessageType.EOS | Gst.MessageType.ERROR)
+pipe.set_state(Gst.State.NULL)
+print("EOS" if msg is not None and msg.type == Gst.MessageType.EOS else "NO EOS")
+"""
+
+
+@pytest.mark.parametrize("size", [(3840, 2160), (720, 576)])
+def test_ten_bit_video_does_not_abort(size):
+    """Each new caps of a format no deinterlace method handles (P010 from
+    NVDEC) must not make GStreamer's deinterlacer assert and abort LinDVB."""
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    pytest.importorskip("gi")
+    root = Path(__file__).resolve().parent.parent
+    env = dict(os.environ, PYTHONPATH=str(root))
+    run = subprocess.run([sys.executable, "-c", _TEN_BIT_SCRIPT, str(size[0]), str(size[1])],
+                         env=env, capture_output=True, text=True, timeout=60)
+    if run.stdout.strip() == "SKIP":
+        pytest.skip("no deinterlace, appsrc or fakesink")
+    assert run.returncode == 0, run.stderr[-2000:]
+    assert run.stdout.strip() == "EOS", run.stderr[-2000:]
