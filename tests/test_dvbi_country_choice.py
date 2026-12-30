@@ -9,7 +9,7 @@ import types
 
 import pytest
 
-from lindvb import config, dvbi, hbbtv, i18n
+from lindvb import config, dvbi, dvbi_lists, hbbtv, i18n
 from lindvb import dvbi_countries as countries
 from lindvb.channels import Channel
 
@@ -33,7 +33,7 @@ def test_the_list_has_every_dvb_country_once():
     assert all(re.fullmatch(r"[A-Z]{3}", c) for c in codes)
     assert codes[-1] == countries.OTHER.code               # own registry or list, last
     ok = {c for c, _n, avail in rows if avail}
-    assert ok == {"DEU", "ITA", "NZL", "ZZZ"}               # the countries with a profile
+    assert ok == {"DEU", "ITA", "GRC", "CYP", "NZL", "ZZZ"}  # the countries with a profile
     for code in ("AUT", "CHE", "FRA", "GBR", "AUS", "ESP", "POL"):
         assert code in codes and code not in ok
     a2 = [a for a, _b, _n in countries.DVB_COUNTRIES]
@@ -375,3 +375,32 @@ def test_prefs_choose_the_hbbtv_country(tmp_path, monkeypatch):
         assert json.loads((tmp_path / "settings.json").read_text())["hbbtv_country"] == "AUT"
     finally:
         win.destroy()
+
+
+def test_greece_can_be_chosen_and_shows_the_known_lists(panel_for):
+    p = panel_for("DEU")
+    _choose(p, "GRC")
+    assert p.s["dvbi_country"] == "GRC" and p.country.code == "GRC"
+    # the registry cannot be reached: the lists LinDVB knows are offered all the same
+    p._registry_done("GRC", [], "", "csr.dtv.fi: unreachable")
+    assert [o.url for o in p.offers] == [k.url for k in countries.known_lists("GRC")]
+    assert p.lists.get_row_at_index(0) is not None
+    assert "could not be reached" in p.status.get_text()
+    assert "2 more lists that LinDVB knows" in p.status.get_text()
+
+
+def test_restricted_list_shows_why(panel_for):
+    p = panel_for("DEU")
+    bmt = dvbi.ListOffering("The Service List",
+                            "https://bmt-servicelist.akamaized.net/service-list/v6", default=True)
+    p._registry_done("DEU", [bmt], "https://csr.dvb-i-slr.de/query", "")
+    assert p.offers[0].note == dvbi_lists.NOTES["bmt_restricted"]
+    row = p.lists.get_row_at_index(0).get_child()
+    texts = []
+    child = row.get_first_child()
+    while child is not None:
+        if isinstance(child, Gtk.Label):
+            texts.append(child.get_label())
+        child = child.get_next_sibling()
+    assert any(t.startswith("⚠") and "403" in t for t in texts)
+    assert "1 service lists from csr.dvb-i-slr.de" in p.status.get_text()

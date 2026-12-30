@@ -7832,3 +7832,21 @@ msgstr "Käsitsi puhverserver"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "Sisesta puhverserveri aadress, nt http://proxy:3128 või socks5://proxy:1080."
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "Alates 11. novembrist 2026 vastab BMT loend ainult BMT-s registreeritud vastuvõtjatele (isesertifitseeritud seadmed); teised saavad HTTP 403."
+
+msgid "Test list."
+msgstr "Testloend."
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "BMT testloend kanalitega Das Erste, 3sat, KiKA, piirkondlike ja Baieri kohalike kanalite ning testjuhtumitega."
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "Veel {n} loendit, mida LinDVB tunneb."
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "Teenuseloendi server keelab juurdepääsu (HTTP 403)."
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "See teenindab ainult vastuvõtjaid, keda tunneb. Senine kanaliloend jääb kasutusse; vali teine loend."

@@ -9,7 +9,7 @@ import urllib.parse
 
 from gi.repository import GLib, Gtk
 
-from .. import channels, dvbi, listfilter
+from .. import channels, dvbi, dvbi_lists, listfilter
 from .. import dvbi_countries as countries
 from .common import message
 from ..i18n import _
@@ -539,9 +539,9 @@ class DVBIPanel(Gtk.Box):
             self.hint(self.notes_box, _(note))
 
         self.prefer.set_active(bool(s.get("dvbi_prefer_broadcast", c.prefer_broadcast)))
-        self.registry_entry.set_text(" ".join(s.get("dvbi_registries") or c.registries))
+        self.registry_entry.set_text(" ".join(countries.registries_for(c, s)))
         self.list_entry.set_text("")
-        if not c.registries:
+        if not countries.registries_for(c, s):
             self.registry_exp.set_expanded(True)
         self._clear_lists()
         current = s.get("dvbi_list_name") or s.get("dvbi_list_url")
@@ -745,9 +745,11 @@ class DVBIPanel(Gtk.Box):
     def _registry_edited(self):
         urls = [u for u in self.registry_entry.get_text().split()
                 if u.startswith(("http://", "https://"))]
-        self.s["dvbi_registries"] = urls or list(self.country.registries)
+        defaults = countries.registries_for(self.country)
+        self.s["dvbi_registries"] = list(self.country.registries) \
+            if not urls or urls == defaults else urls
         self.s.save()
-        self.registry_entry.set_text(" ".join(self.s["dvbi_registries"]))
+        self.registry_entry.set_text(" ".join(countries.registries_for(self.country, self.s)))
         if self._ack_ok():
             self._load_registry()
 
@@ -845,16 +847,23 @@ class DVBIPanel(Gtk.Box):
         self.s["dvbi_privacy_ack"] = True
         self.load_btn.set_sensitive(False)
         self._busy(True, _("Asking the service list registry…"))
-        registries = self.s.get("dvbi_registries") or list(self.country.registries)
         code = self.country.code
+
+        def work_registries():
+            dvbi_lists.refresh()               # dvbi-lists.json, at most once a day
+            return countries.registries_for(self.country, self.s)
+        registries = countries.registries_for(self.country, self.s)
         if not registries:                     # "Other": nothing entered yet
             self.registry_exp.set_expanded(True)
             self._busy(False, _("Enter the address of a registry or of a service list."))
+            if dvbi.known_offerings(code):     # the test lists LinDVB knows
+                self._registry_done(code, [], "", "")
+                self.status.set_text(_("Enter the address of a registry or of a service list."))
             return
 
         def work():
             try:
-                offers, used = dvbi.query_registry(registries, country=code)
+                offers, used = dvbi.query_registry(work_registries(), country=code)
                 GLib.idle_add(self._registry_done, code, offers, used, "")
             except dvbi.DVBIError as e:
                 GLib.idle_add(self._registry_done, code, [], "", str(e))
@@ -865,9 +874,13 @@ class DVBIPanel(Gtk.Box):
         if code != self.country.code:          # the country changed meanwhile
             return False
         self.load_btn.set_sensitive(self._ack_ok())
-        if error:
+        known = dvbi.known_offerings(code)
+        if error and not known:
             self.status.set_text(_("The registry could not be reached: {error}").format(error=error))
             return False
+        # the lists LinDVB knows come after the registry's (or alone when
+        # the registry could not be reached)
+        offers = dvbi.merge_offerings(offers, known)
         self._clear_lists()
         self.offers = offers
         current = self.s.get("dvbi_list_url")
@@ -891,16 +904,27 @@ class DVBIPanel(Gtk.Box):
                 sub += (" — " if sub else "") + ", ".join(d.upper() for d in o.delivery)
             if sub:
                 r.append(Gtk.Label(label=sub, xalign=0, css_classes=["lv-hint"]))
+            if o.note:
+                warn = o.note == countries.access_note(o.url)
+                r.append(Gtk.Label(label=("⚠ " if warn else "") + _(o.note), xalign=0,
+                                   wrap=True, css_classes=["lv-hint"]))
             self.lists.append(r)
             if o.url == current or (select is None and not current and i == 0):
                 select = i
         if select is not None:
             self.lists.select_row(self.lists.get_row_at_index(select))
-        self.status.set_text(
-            _("{v0} service lists from {netloc}").format(
-                v0=len(offers), netloc=urllib.parse.urlsplit(used).netloc) if offers else
-            _("The registry offers no service list for {country}.").format(
-                country=_(self.country.name)))
+        n_known = sum(1 for o in offers if o.known)
+        if error:
+            text = _("The registry could not be reached: {error}").format(error=error)
+        elif len(offers) > n_known:
+            text = _("{v0} service lists from {netloc}").format(
+                v0=len(offers) - n_known, netloc=urllib.parse.urlsplit(used).netloc)
+        else:
+            text = _("The registry offers no service list for {country}.").format(
+                country=_(self.country.name))
+        if n_known:
+            text += "\n" + _("{n} more lists that LinDVB knows.").format(n=n_known)
+        self.status.set_text(text)
         self._sensitive()
         return False
 
@@ -963,6 +987,13 @@ class DVBIPanel(Gtk.Box):
 
     def _ask_after_error(self, code):
         """IT-5: tell the user and offer to try again or the nationwide list."""
+        if code == dvbi.ACCESS_REFUSED:
+            note = countries.access_note(self.s.get("dvbi_list_url", ""))
+            message(self.get_root(), _("The server of the service list refuses access (HTTP 403)."),
+                    (_(note) + "\n\n" if note else "") +
+                    _("It only serves receivers it knows. The last channel list stays in use; "
+                      "choose another list."))
+            return
         if code == "ERROR_INVALID_POSTCODE":
             text, first = _("The service list does not know this postcode."), _("Enter Again")
         else:

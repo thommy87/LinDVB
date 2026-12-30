@@ -18,10 +18,18 @@ before it goes online, the preferred languages and the youth protection steps.
   list (regione, with the autonomous provinces of Trento and Bolzano on their
   own) and the optional CAP select the TargetRegion. The UHD Book asks for no
   privacy notice or consent, so none is shown.
+* Greece and Cyprus have no national receiver profile; their lists (ANiXE,
+  public and private channels by antenna, satellite and internet) are listed
+  in the DVB test registry csr.dtv.fi.
 * New Zealand follows Freeview NextGen (DVB-I with HbbTV linked applications,
   broadcast and internet channels merged into one line-up): the Freeview
   region and an optional four-digit postcode. No notice or consent is
   specified.
+
+The addresses that change (more registries, known service lists, notes on
+servers that refuse unknown receivers) are not here but in dvbi-lists.json
+(lindvb.dvbi_lists), which LinDVB updates daily from the repository. A DVB
+country without a profile that has lists there gets the general profile.
 
 The module has no GTK; the settings panel is lindvb.ui.dvbi.
 """
@@ -29,8 +37,9 @@ The module has no GTK; the settings panel is lindvb.ui.dvbi.
 import os
 import re
 import unicodedata
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
+from . import dvbi_lists
 from .i18n import N_, _
 
 
@@ -76,6 +85,12 @@ class Country:
     age_limits: tuple = (0, 6, 12, 16)
     overflow: tuple = None            # (first, last) numbers for services without an LCN
     notes: tuple = field(default=())  # short hints shown with the settings
+
+
+# The DVB reference registry run by Sofia Digital for tests (DVB-I-Reference-CSR).
+# It lists the Greek and Cypriot lists and German test lists; dvbi-lists.json
+# adds it after the national registries (see registries_for).
+DVB_TEST_CSR = "https://csr.dtv.fi/api/query"
 
 
 # ---------------------------------------------------------------- Germany
@@ -196,6 +211,39 @@ NEW_ZEALAND = Country(
 )
 
 
+# ---------------------------------------------------------------- Greece, Cyprus
+
+# The general privacy notice (also that of "Other"), translated in the catalogues
+_OWN_NOTICE = (
+    "DVB-I loads the channel list from the internet. To do so, LinDVB contacts the "
+    "registry or service list server whose address you enter, the servers that host "
+    "the channel logos and, when the programme guide is switched on, the broadcasters' "
+    "programme guide servers. These servers see your IP address and the time of the "
+    "request. If you enter a postcode, it is sent to the service list server.")
+
+GREECE = Country(
+    code="GRC", name="Greece",
+    profile="DVB-I (ETSI TS 103 770) without a national profile",
+    registries=(),                  # from dvbi-lists.json (the DVB test registry)
+    languages=("el", "ell", "gre", "en", "eng"),
+    privacy_notice=_OWN_NOTICE,
+    consents=(Consent("privacy", "I have read the privacy notice", "", required=True),),
+    postcode_digits=5, postcode_example="10557",
+    age_limits=(0, 8, 12, 15),      # ESR: K, 8, 12, 15, 18
+)
+
+CYPRUS = Country(
+    code="CYP", name="Cyprus",
+    profile="DVB-I (ETSI TS 103 770) without a national profile",
+    registries=(),                  # from dvbi-lists.json (the DVB test registry)
+    languages=("el", "ell", "gre", "tr", "tur", "en", "eng"),
+    privacy_notice=_OWN_NOTICE,
+    consents=(Consent("privacy", "I have read the privacy notice", "", required=True),),
+    postcode_digits=4, postcode_example="1010",
+    age_limits=(0, 8, 12, 15),
+)
+
+
 # ---------------------------------------------------------------- any other country
 
 # No national profile: the viewer enters a registry (CSR) or the address of a
@@ -206,26 +254,22 @@ OTHER = Country(
     profile="DVB-I (ETSI TS 103 770) without a national profile",
     registries=(),
     languages=("en", "eng"),
-    privacy_notice=(
-        "DVB-I loads the channel list from the internet. To do so, LinDVB contacts the "
-        "registry or service list server whose address you enter, the servers that host "
-        "the channel logos and, when the programme guide is switched on, the broadcasters' "
-        "programme guide servers. These servers see your IP address and the time of the "
-        "request. If you enter a postcode, it is sent to the service list server."),
+    privacy_notice=_OWN_NOTICE,
     consents=(Consent("privacy", "I have read the privacy notice", "", required=True),),
     postcode_digits=10, postcode_example="",
     notes=("Enter the address of a service list registry, or of a service list directly, "
            "below.",),
 )
 
-COUNTRIES = (GERMANY, ITALY, NEW_ZEALAND, OTHER)
+COUNTRIES = (GERMANY, ITALY, GREECE, CYPRUS, NEW_ZEALAND, OTHER)
 DEFAULT = GERMANY.code
 
 # The countries with DVB as their terrestrial television standard (the DVB
 # Project's DVB-T/T2 deployment list), offered in the DVB-I country list and
 # for the HbbTV country: (ISO 3166-1 alpha-2, alpha-3, English common name).
-# Only those in COUNTRIES have a DVB-I profile; the others are shown greyed
-# out. The names are translated through the catalogues (ISO 3166 names).
+# Those in COUNTRIES have a DVB-I profile, those with lists or registries in
+# dvbi-lists.json get the general one; the others are shown greyed out. The
+# names are translated through the catalogues (ISO 3166 names).
 DVB_COUNTRIES = (
     ("AL", "ALB", N_("Albania")), ("AD", "AND", N_("Andorra")), ("AM", "ARM", N_("Armenia")),
     ("AT", "AUT", N_("Austria")), ("AZ", "AZE", N_("Azerbaijan")), ("BY", "BLR", N_("Belarus")),
@@ -288,14 +332,55 @@ _NAMES = {a3: n for _a2, a3, n in DVB_COUNTRIES}
 
 
 def get(code):
-    """The profile for *code* (alpha-3), Germany when unknown."""
+    """The profile for *code* (alpha-3). A DVB country without a profile that
+    has lists or registries in dvbi-lists.json gets the general one under
+    its own code; Germany when unknown."""
     code = (code or "").upper()
-    return next((c for c in COUNTRIES if c.code == code), GERMANY)
+    found = next((c for c in COUNTRIES if c.code == code), None)
+    if found is not None:
+        return found
+    if code in _NAMES and code in dvbi_lists.current().codes():
+        return _general(code)
+    return GERMANY
+
+
+_general_memo = {}
+
+
+def _general(code):
+    if code not in _general_memo:
+        _general_memo[code] = replace(OTHER, code=code, name=_NAMES[code], registries=(),
+                                      notes=())
+    return _general_memo[code]
 
 
 def available(code):
-    """Whether LinDVB has a DVB-I profile for *code* ("ZZZ": own registry)."""
-    return any(c.code == (code or "").upper() for c in COUNTRIES)
+    """Whether *code* can be chosen: LinDVB has a DVB-I profile for it ("ZZZ":
+    own registry), or dvbi-lists.json has lists or registries for it."""
+    code = (code or "").upper()
+    return any(c.code == code for c in COUNTRIES) or \
+        (code in _NAMES and code in dvbi_lists.current().codes())
+
+
+def registries_for(country, settings=None):
+    """The registries to ask: the viewer's own (setting dvbi_registries), else
+    the country's, then those dvbi-lists.json adds for it."""
+    own = list((settings or {}).get("dvbi_registries") or ())
+    out = list(country.registries)
+    if own and own != out:           # the saved defaults are no choice of the viewer
+        return own
+    out += [r for r in dvbi_lists.extra_registries(country.code) if r not in out]
+    return out
+
+
+def known_lists(code):
+    """The service lists dvbi-lists.json has for the country *code*."""
+    return dvbi_lists.known_lists(code)
+
+
+def access_note(url):
+    """Why the server of *url* may refuse access, or "" (dvbi-lists.json)."""
+    return dvbi_lists.access_note(url)
 
 
 def country_name(code):

@@ -7778,3 +7778,21 @@ msgstr "手動代理"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "請輸入代理位址，例如 http://proxy:3128 或 socks5://proxy:1080。"
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "自 2026 年 11 月 11 日起，BMT 清單僅回應在 BMT 註冊的接收機（自我認證裝置）；其他接收機會收到 HTTP 403。"
+
+msgid "Test list."
+msgstr "測試清單。"
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "BMT 測試清單，含 Das Erste、3sat、KiKA、地區台與巴伐利亞地方台以及測試案例。"
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "LinDVB 已知的另外 {n} 個清單。"
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "服務清單伺服器拒絕存取（HTTP 403）。"
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "它只為已知的接收機提供服務。目前的頻道清單繼續使用；請選擇其他清單。"

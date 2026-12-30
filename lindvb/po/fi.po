@@ -7832,3 +7832,21 @@ msgstr "Manuaalinen välityspalvelin"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "Anna välityspalvelimen osoite, kuten http://proxy:3128 tai socks5://proxy:1080."
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "11.11.2026 alkaen BMT-lista vastaa vain BMT:lle rekisteröityneille vastaanottimille (itse sertifioidut laitteet); muut saavat HTTP 403 -vastauksen."
+
+msgid "Test list."
+msgstr "Testilista."
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "BMT:n testilista, jossa on Das Erste, 3sat, KiKA, alueellisia ja baijerilaisia paikalliskanavia sekä testitapauksia."
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "{n} muuta listaa, jotka LinDVB tuntee."
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "Palvelulistan palvelin estää pääsyn (HTTP 403)."
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "Se palvelee vain tuntemiaan vastaanottimia. Nykyinen kanavalista pysyy käytössä; valitse toinen lista."

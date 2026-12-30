@@ -7832,3 +7832,21 @@ msgstr "Seachfhreastalaí láimhe"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "Cuir isteach seoladh seachfhreastalaí mar http://proxy:3128 nó socks5://proxy:1080."
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "Ón 11 Samhain 2026 ní fhreagraíonn liosta BMT ach glacadóirí atá cláraithe le BMT (gléasanna féindeimhnithe); faigheann glacadóirí eile HTTP 403."
+
+msgid "Test list."
+msgstr "Liosta tástála."
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "Liosta tástála BMT le Das Erste, 3sat, KiKA, cainéil réigiúnacha agus áitiúla Bhaváracha agus cásanna tástála."
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "{n} liosta eile atá ar eolas ag LinDVB."
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "Diúltaíonn freastalaí an liosta seirbhísí rochtain (HTTP 403)."
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "Ní fhreastalaíonn sé ach ar ghlacadóirí atá ar eolas aige. Fanann an liosta cainéal reatha in úsáid; roghnaigh liosta eile."

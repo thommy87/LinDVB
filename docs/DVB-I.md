@@ -39,8 +39,45 @@ and New Zealand addresses follow the pattern of the German one and are not
 confirmed; they can be changed under **Registry address** in the settings
 (Enter keeps the change, empty brings back the country's defaults).
 
+Greece and Cyprus have no national receiver profile. They use the general
+settings (privacy notice, optional postcode, Greek names first, youth
+protection 8, 12, 15) and the DVB test registry `csr.dtv.fi`, which lists the
+ANiXE lists of both countries.
+
 Other countries with DVB-I trials (France, Ireland, Spain, Australia) have no
-published receiver profile yet.
+published receiver profile and no public service list yet.
+
+## Lists and registries outside the code (`dvbi-lists.json`)
+
+Service list and registry addresses change more often than LinDVB is
+released, so they are kept in `lindvb/dvbi-lists.json`, not in the code. A
+copy ships with LinDVB; when the registry is asked, LinDVB downloads the file
+from the main branch of the repository, at most once a day, into
+`~/.cache/lindvb/dvbi/`. Offline, the last download or the shipped copy is
+used. A changed address only needs a commit to that file, no release.
+
+The file has, per country (ISO 3166-1 alpha-3, `ZZZ` for lists without a
+country):
+
+* `lists`: service lists offered after the registry's lists, marked with
+  their note (for example "Test list."). They are also offered when no
+  registry answers;
+* `registries`: registries asked after the country's own (today the DVB test
+  registry `csr.dtv.fi` for Germany, Italy, New Zealand, Greece and Cyprus;
+  it ignores `TargetCountry`, so LinDVB keeps only the lists made for the
+  country);
+* `access_notes`: why a server may refuse unknown receivers.
+
+A DVB country without its own profile that has lists or registries in the
+file can be chosen in the country list and uses the general settings.
+
+A server that answers HTTP 401, 403 or 451 refuses receivers it does not
+know. LinDVB then keeps the last channel list and says so, with the note of
+the server. The German BMT list (`bmt-servicelist.akamaized.net`) has done
+this since 11 November 2026 for receivers that are not registered with BMT
+(self-certified devices); its list stays in the registry and is marked with
+⚠. The BMT test case list (`dvb-i-testcases.bmt-technik.de`) is still
+public.
 
 The rest of this page describes the German profile; requirement numbers
 (IT-n) refer to it.
@@ -50,8 +87,8 @@ The rest of this page describes the German profile; requirement numbers
 1. LinDVB shows the privacy notice. Nothing is loaded before you confirm it.
 2. It asks the service list registry for Germany (`TargetCountry=DEU`). The
    DVB subdomain `deu.csr.dvbservices.org` is tried first, then
-   `csr.dvb-i-slr.de`. The registries can be changed under **Registry
-   address** (`dvbi_registries`).
+   `csr.dvb-i-slr.de`, then the registries of `dvbi-lists.json`. The
+   registries can be changed under **Registry address** (`dvbi_registries`).
 3. You pick a service list. The regulator's default list comes first and is
    selected; lists flagged by the regulator are marked "official"; the other
    lists keep the registry's order.

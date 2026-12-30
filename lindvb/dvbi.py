@@ -86,6 +86,12 @@ def use_country(code):
     return c
 
 
+# The server refused us (HTTP 401, 403 or 451): it only serves receivers it
+# knows (registered user agent, self-certified device).
+ACCESS_REFUSED = "ACCESS_REFUSED"
+REFUSED_HTTP = (401, 403, 451)
+
+
 class DVBIError(Exception):
     """A registry or service list request failed. ``code`` is the DVB-I status
     (e.g. ERROR_INVALID_POSTCODE) when the server sent one, else ""."""
@@ -202,6 +208,8 @@ class ListOffering:
     list_id: str = ""
     logo: str = ""
     countries: list = field(default_factory=list)   # TargetCountry values (alpha-3)
+    note: str = ""               # shown with the list (test list, access limits)
+    known: bool = False          # from dvbi-lists.json, not from a registry
 
 
 def registry_query_url(base, country=TARGET_COUNTRY, delivery=DELIVERY):
@@ -1088,6 +1096,11 @@ def fetch(url, if_modified_since="", etag="", timeout=20):
             return Response(304)
         body = e.read().decode("utf-8", "replace") if e.fp else ""
         code = error_code(body)
+        if e.code in REFUSED_HTTP and not code:
+            note = countries.access_note(url)
+            raise DVBIError(f"HTTP {e.code} from {urllib.parse.urlsplit(url).netloc}: access "
+                            "refused, the server only serves receivers it knows"
+                            + (f". {note}" if note else ""), ACCESS_REFUSED) from None
         raise DVBIError(f"HTTP {e.code} from {urllib.parse.urlsplit(url).netloc}"
                         + (f" ({code})" if code else ""), code) from None
     except (urllib.error.URLError, OSError, ValueError) as e:
@@ -1102,13 +1115,36 @@ def decode_data_uri(uri):
     return urllib.parse.unquote_to_bytes(payload)
 
 
+def known_offerings(code):
+    """The lists dvbi-lists.json has for the country *code* as ListOfferings."""
+    return [ListOffering(name=k.name, url=k.url, provider=k.provider, delivery=list(k.delivery),
+                         note=k.note, known=True, countries=[(code or "").upper()])
+            for k in countries.known_lists(code)]
+
+
+def merge_offerings(offers, known=()):
+    """The registry's lists, then the known lists the registry did not offer
+    (same address). Every list gets the access note of its server."""
+    seen = {o.url.rstrip("/") for o in offers}
+    out = list(offers) + [k for k in known if k.url.rstrip("/") not in seen]
+    for o in out:
+        if not o.note:
+            o.note = countries.access_note(o.url)
+    return out
+
+
 def query_registry(registries=REGISTRIES, fetcher=fetch, country=TARGET_COUNTRY):
     """Ask the registries in order; the first that answers wins (IT-7)."""
     errors = []
     for base in registries:
         try:
             resp = fetcher(registry_query_url(base, country))
-            return parse_registry(resp.data), base
+            offers = parse_registry(resp.data)
+            if base == countries.DVB_TEST_CSR and country and country != countries.OTHER.code:
+                # the test registry ignores TargetCountry and returns every
+                # test entry: keep the lists made for the country
+                offers = [o for o in offers if country.upper() in o.countries]
+            return offers, base
         except DVBIError as e:
             errors.append(str(e))
     raise DVBIError("No service list registry could be reached: " + "; ".join(errors))
@@ -1456,6 +1492,9 @@ class Updater:
             s["dvbi_last_check"] = now or time.time()   # retry at the next interval
             if res.error_code == "ERROR_INVALID_POSTCODE":
                 return "DVB-I: the postcode was rejected, check it in the DVB-I setup"
+            if res.error_code == ACCESS_REFUSED:
+                return ("DVB-I: the server of the service list refuses access, the last channel "
+                        f"list stays in use; choose another list in the DVB-I setup ({res.error})")
             return f"DVB-I update failed, the last channel list stays in use ({res.error})"
         s["dvbi_last_check"] = now or time.time()
         if res.last_modified:

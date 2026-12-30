@@ -7766,3 +7766,21 @@ msgstr "Ձեռքով միջնորդ"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "Մուտքագրեք միջնորդի հասցե, օրինակ՝ http://proxy:3128 կամ socks5://proxy:1080։"
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "2026 թ. նոյեմբերի 11-ից BMT ցանկը պատասխանում է միայն BMT-ում գրանցված ընդունիչներին (ինքնահավաստագրված սարքեր). մյուսները ստանում են HTTP 403։"
+
+msgid "Test list."
+msgstr "Փորձնական ցանկ։"
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "BMT-ի փորձնական ցանկ՝ Das Erste, 3sat, KiKA, տարածաշրջանային և բավարական տեղական ալիքներով և փորձնական դեպքերով։"
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "Եվս {n} ցանկ, որ LinDVB-ն գիտի։"
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "Ծառայությունների ցանկի սերվերը մերժում է մուտքը (HTTP 403)։"
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "Այն սպասարկում է միայն իրեն հայտնի ընդունիչներին։ Ընթացիկ ալիքների ցանկը մնում է օգտագործման մեջ. ընտրեք այլ ցանկ։"

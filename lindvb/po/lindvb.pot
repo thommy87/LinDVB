@@ -9494,3 +9494,21 @@ msgstr ""
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr ""
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr ""
+
+msgid "Test list."
+msgstr ""
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr ""
+
+msgid "{n} more lists that LinDVB knows."
+msgstr ""
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr ""
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr ""

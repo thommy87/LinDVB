@@ -1,0 +1,51 @@
+{
+ "_comment": "DVB-I service lists and registries for LinDVB that change more often than the program: the lists of each country (ISO 3166-1 alpha-3, ZZZ = without a country), registries asked after the country's own, and notes for servers that refuse unknown receivers. LinDVB downloads this file once a day from the main branch; a copy ships with the app. A country that has lists or registries here can be chosen in the DVB-I settings even without its own profile. note: one of the keys bmt_restricted, test, bmt_testcases (translated by LinDVB) or an English text. Checked 2026-12-30.",
+ "version": 1,
+ "registries": {
+  "DEU": ["https://csr.dtv.fi/api/query"],
+  "ITA": ["https://csr.dtv.fi/api/query"],
+  "NZL": ["https://csr.dtv.fi/api/query"],
+  "GRC": ["https://csr.dtv.fi/api/query"],
+  "CYP": ["https://csr.dtv.fi/api/query"]
+ },
+ "access_notes": [
+  {"prefix": "https://bmt-servicelist.akamaized.net/", "note": "bmt_restricted"}
+ ],
+ "lists": {
+  "DEU": [
+   {"name": "The Service List", "url": "https://bmt-servicelist.akamaized.net/service-list/v6",
+    "provider": "Bayerische Medientechnik GmbH", "delivery": ["dvb-dash", "dvb-t", "dvb-c", "dvb-s"],
+    "note": "bmt_restricted"},
+   {"name": "BMT test cases", "url": "https://dvb-i-testcases.bmt-technik.de/service-list",
+    "provider": "Bayerische Medientechnik GmbH", "delivery": ["dvb-dash", "dvb-s"], "note": "bmt_testcases"},
+   {"name": "Mediabroadcast", "url": "https://dvbi.media-broadcast.com/api/services/MBroadcast",
+    "provider": "Media Broadcast GmbH", "delivery": ["dvb-dash"]},
+   {"name": "AnixeNet GER", "url": "https://dvb-i.gr/services/Anixe-Ger",
+    "provider": "ANiXE", "delivery": ["dvb-dash", "dvb-s"]}
+  ],
+  "ITA": [
+   {"name": "VPoC2 SL", "url": "https://kinedev.it/dvbi/icsr/sl/VPoC2_SL.xml",
+    "provider": "Provider1", "delivery": ["dvb-dash"], "note": "test"}
+  ],
+  "GRC": [
+   {"name": "AnixeNet GR", "url": "https://dvb-i.gr/services/AnixeTV",
+    "provider": "ANiXE", "delivery": ["dvb-dash", "dvb-t", "dvb-s"]},
+   {"name": "AnixeNet GR (2026)",
+    "url": "https://dvb-i.dtv.fi/dvbi/public/Anixe/bf38c61717286b76b281c659061a3eab/tagdvbigr2026anixetv.xml",
+    "provider": "ANiXE", "delivery": ["dvb-dash", "dvb-t", "dvb-s"]}
+  ],
+  "CYP": [
+   {"name": "AnixeNet CY", "url": "https://dvb-i.gr/services/AnixeCY",
+    "provider": "ANiXE", "delivery": ["dvb-dash", "dvb-t"]}
+  ],
+  "ZZZ": [
+   {"name": "DVB-DASH reference streams",
+    "url": "https://dvb-i-reference.dvb.org/client/backend/servicelists/TM-STREAM0075r1%20DVB-DASH_Reference_Streams.xml",
+    "provider": "DVB Project", "delivery": ["dvb-dash"], "note": "test"},
+   {"name": "Test List", "url": "https://dvbi-rest.dtv.fi/services_r4/DVBI(epg)",
+    "provider": "Sofia Digital", "delivery": ["dvb-dash", "dvb-t"], "note": "test"},
+   {"name": "Rotana", "url": "https://csr.anixa.tv/DVB-i/backend/servicelist.php?list=drm.xml",
+    "provider": "ANiXE", "delivery": ["dvb-dash"], "note": "test"}
+  ]
+ }
+}
