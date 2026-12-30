@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Follow a service whose PMT moves its streams to other PIDs, before the buffer.
 
 Some broadcasters switch a service to other elementary streams for a while
