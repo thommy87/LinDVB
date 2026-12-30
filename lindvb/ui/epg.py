@@ -507,8 +507,8 @@ class EPGWindow(Gtk.Window):
         new = state["rows"][state["shown"]:]
         details = self.selected_event
         self.now_store.splice(self.now_store.get_n_items(), 0, [Row(r) for r in new])
-        if details is not None and self.selected_event is not details:
-            self._select(details)            # the first row chose itself
+        if details is not None:              # the first row may have chosen itself
+            self._select(details)
         state["shown"] += len(new)
         state["drawn"] = time.monotonic()
 

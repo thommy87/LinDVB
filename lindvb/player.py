@@ -2814,10 +2814,9 @@ class Player(GObject.Object):
     def _video_fallback(self, token, tell=True):
         if token == self._token and (self.capture or self.uri):
             self.restart()
-            if not tell:
-                return False
-            self.emit("notice", _("Video output through the graphics card failed; "
-                                  "the picture is shown the usual way again."))
+            if tell:
+                self.emit("notice", _("Video output through the graphics card failed; "
+                                      "the picture is shown the usual way again."))
         return False
 
     def _hw_fallback(self, token, gpu):
