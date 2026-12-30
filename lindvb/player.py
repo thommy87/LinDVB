@@ -526,6 +526,31 @@ def capture_buffer(end, read_offset, level, limit, byte_rate):
     return out
 
 
+# An internet channel played from its capture (lindvb.ipstream) whose stream
+# comes in slower than it plays (issue 205: a 1080p stream over a slow line,
+# 8.7 s of picture in 10.7 s) ran dry while the pipeline clock went on: the
+# sound came late and was dropped, and it stayed silent. The player now
+# waits, paused, once the buffer ahead is empty and goes on when it holds
+# DRY_RESUME_SECONDS again, as a player of a plain HLS address does.
+DRY_LOOK_MS = 200
+DRY_EMPTY_BYTES = TS_PACKET * 64         # about 12 KB: nothing left ahead
+DRY_RESUME_SECONDS = 3.0
+
+
+def dry_step(holding, ahead, byte_rate, empty=DRY_EMPTY_BYTES, resume=DRY_RESUME_SECONDS):
+    """One look at the buffer of an internet channel played from its capture.
+    *holding*: playback waits for data; *ahead*: the bytes ready ahead of it
+    (capture_buffer); *byte_rate*: the stream's bytes per second. Returns
+    (holding, percent): whether to wait (now), and how full the reserve to
+    go on with is (100 when playing)."""
+    target = max(1.0, resume * max(1.0, byte_rate or 0))
+    if not holding and ahead > empty:
+        return False, 100
+    if ahead >= target:
+        return False, 100
+    return True, min(99, int(ahead * 100 / target))
+
+
 def display_size(s):
     """(width, height) of a video caps structure as it is shown: the width
     stretched by the pixel aspect ratio, so 720x576 at 64/45 (SD 16:9) is
@@ -849,6 +874,9 @@ class Player(GObject.Object):
         self._meta_queue = []
         self._meta_lock = threading.Lock()
         self._meta_timer = 0
+        # waiting for an internet stream that came in too slowly (dry_step)
+        self._dry_timer = 0
+        self._dry_since = None           # time.time() since playback waits
         self._bcues = None              # the subtitle cues in the buffer (vttdraw.BufferCues)
         self._arib_tracks = []          # ARIB captions: [(PID, language number, code)]
         self._arib = None               # and their renderer (subrender.AribRenderer)
@@ -1302,7 +1330,56 @@ class Player(GObject.Object):
             self.play_uri(self.uri)
             self._pending_seek = pos[0] if pos else None
 
+    def _look_dry(self, token):
+        """Every DRY_LOOK_MS while an internet channel plays from its capture:
+        wait for data when its buffer ran dry (dry_step)."""
+        if token != self._token or not self.playbin or not self.capture:
+            self._dry_timer = 0
+            return False
+        if self.paused or not self._played or not self.plays_stream_capture():
+            return True
+        f = self.feeder
+        try:
+            _start, end = self.capture.store.bounds()
+            level = f.appsrc.get_property("current-level-bytes") if f else 0
+        except (AttributeError, TypeError):
+            return True
+        if f is None:
+            return True
+        ahead = capture_buffer(end, f.reader.offset, level, None, None)["ahead_bytes"]
+        holding = self._dry_since is not None
+        now_holding, pct = dry_step(holding, ahead, self.capture.byte_rate() if end else 0)
+        if now_holding != holding:
+            self._hold_for_data(now_holding, ahead)
+        if now_holding or holding:
+            self.emit("buffering", pct)
+        return True
+
+    def _hold_for_data(self, hold, ahead=0):
+        """Pause playback until the stream brought enough again, or go on."""
+        if hold:
+            self._dry_since = time.time()
+            self.rebuffers += 1
+            debuglog.write("Player", f"the stream ran dry ({ahead} bytes ahead); "
+                                     f"waiting for {DRY_RESUME_SECONDS:.0f} s of it")
+            self.playbin.set_state(Gst.State.PAUSED)
+            if self._admix is not None:
+                self._admix.pause()
+            return
+        waited = time.time() - self._dry_since
+        self._dry_since = None
+        self._delay += waited            # that far further behind live now
+        debuglog.write("Player", f"going on after waiting {waited:.1f} s for the stream")
+        self.playbin.set_state(Gst.State.PLAYING)
+        if self._admix is not None:
+            GLib.timeout_add(50, lambda: (self._admix is not None
+                                          and self._admix.resume(), False)[1])
+
     def _teardown(self):
+        if self._dry_timer:
+            GLib.source_remove(self._dry_timer)
+            self._dry_timer = 0
+        self._dry_since = None
         self._end_ttx_shadow()
         self._end_cue_shadow()
         self._end_cc_shadow()
@@ -2517,6 +2594,7 @@ class Player(GObject.Object):
         pb.set_property("uri", "appsrc://")
         self.paused = False
         pb.set_state(Gst.State.PLAYING)
+        self._dry_timer = GLib.timeout_add(DRY_LOOK_MS, self._look_dry, self._token)
 
     def play_uri(self, uri, live=False, rendition=None):
         """Play a file or an address; *live*: a channel's stream, opened again
@@ -2872,6 +2950,10 @@ class Player(GObject.Object):
     def toggle_pause(self):
         if not self.playbin or not self.can_timeshift():
             return
+        if self._dry_since is not None:
+            # waiting for the stream (_look_dry): the user's pause takes over
+            self._delay += time.time() - self._dry_since
+            self._dry_since = None
         self.paused = not self.paused
         if self.paused:
             self._paused_at = time.time()
@@ -2895,6 +2977,8 @@ class Player(GObject.Object):
         d = self._delay
         if self._paused_at:
             d += time.time() - self._paused_at
+        if self._dry_since is not None:
+            d += time.time() - self._dry_since
         return d
 
     def played_offset(self):
