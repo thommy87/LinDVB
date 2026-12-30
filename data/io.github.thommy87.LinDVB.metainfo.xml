@@ -71,6 +71,10 @@
         <ul>
           <li>Satellite: the new option "Search DVB-S2 transponders (HD)" can be switched off for tuners that cannot receive DVB-S2, which makes their search much faster</li>
         </ul>
+        <p>Channel editor</p>
+        <ul>
+          <li>After a channel is deleted, the next one is selected and the list stays where it was</li>
+        </ul>
       </description>
     </release>
     <release version="0.26.0" date="2026-12-29">
