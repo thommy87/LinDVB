@@ -5,35 +5,38 @@ logins are stored as repository secrets, to the Snap Store and the AUR. All
 three accounts are free. Each secret is set once under
 **Settings → Secrets and variables → Actions → New repository secret**.
 
-The snap is built by Canonical rather than by GitHub Actions, so the GitHub
-release no longer carries a `.snap` file; it comes from the store instead.
+The GitHub release carries no `.snap` file; the snap comes from the store.
 
 ## Snap Store
 
-The snap is **built by Canonical**, not by GitHub Actions: snapcraft.io is
-connected to this repository, so every push to `main` is built on Canonical's
-build farm for the architectures under `platforms` in `snap/snapcraft.yaml`
-(amd64 and arm64) and released to the `edge` channel. The builds are listed
-under <https://snapcraft.io/lindvb/builds>.
+There are two kinds of builds in the store:
 
-That connection was made once at <https://snapcraft.io/lindvb/builds> ("Set up
+- **Releases** (`candidate`, `stable`) are built from the release tag by GitHub
+  Actions, tested there and uploaded by the **Snap Store** workflow.
+- **`edge`** is built by Canonical: snapcraft.io is connected to this
+  repository, so every push to `main` is built on Canonical's build farm for
+  the architectures under `platforms` in `snap/snapcraft.yaml` (amd64 and
+  arm64). The builds are listed under <https://snapcraft.io/lindvb/builds>.
+  Never release one of these by hand: pushes after a release carry the same
+  version number but different code.
+
+The connection to Canonical was made once at <https://snapcraft.io/lindvb/builds> ("Set up
 build"), after registering the name at <https://snapcraft.io/register-snap>
 with a free Ubuntu One account.
 
 ### Moving a release into `stable` (`SNAPCRAFT_STORE_CREDENTIALS`)
 
 `edge` is the development channel; `snap install lindvb` installs from
-`stable`. The **Snap Store** workflow first tests Canonical's build: on an amd64
-and an arm64 runner it installs the released version from `edge` and runs
-`lindvb --self-check` (GTK, GStreamer elements, H.264 playback). Only then does
-it move the tested revisions on, which takes seconds because nothing is built.
-The Release workflow calls it after publishing the release with the channel
-`candidate`, so a slow store cannot hold the release back. After trying the
-candidate (`sudo snap refresh lindvb --candidate`), run **Actions → Snap Store →
-Run workflow** with the tag and the channel `stable`; that tests the snap again
-and puts it into `stable`.
+`stable`. After publishing a release, the Release workflow calls the **Snap
+Store** workflow: it builds the snap from the tag on an amd64 and an arm64
+runner, installs it, runs `lindvb --self-check` (GTK, GStreamer elements, H.264
+playback) and uploads the two tested files into `candidate`. A slow store
+cannot hold the release back. After trying the candidate (`sudo snap refresh
+lindvb --candidate`), run **Actions → Snap Store → Run workflow** with the tag
+and the channel `stable`; that moves the same two revisions into `stable` and
+refuses to if `candidate` serves another version.
 
-The store login is needed for that one step:
+The store login is needed for the upload and for `stable`:
 
 1. On a Linux computer, create a login that may only release LinDVB:
 
