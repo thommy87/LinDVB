@@ -2602,6 +2602,9 @@ class EditorWindow(Gtk.Window):
             out.sort(key=lambda c: chansort.sort_key(self._shown(c), srt), reverse=srt == "za")
         return out
 
+    def _rows(self):
+        return [self.store.get_item(i).data for i in range(self.store.get_n_items())]
+
     def _visible_ids(self):
         return [id(self.store.get_item(i).data) for i in range(self.store.get_n_items())]
 
@@ -2751,6 +2754,12 @@ class EditorWindow(Gtk.Window):
         c = self.current
         if c is None or not self._in_db(c):
             return
+        # the row below takes its place (the one above at the end of the list),
+        # so the list stays where it was and the next one can go at once
+        rows = [self.store.get_item(i).data for i in range(self.store.get_n_items())]
+        p = next((i for i, r in enumerate(rows) if r is c), None)
+        rest = [r for r in rows if r is not c]
+        after = rest[min(p, len(rest) - 1)] if p is not None and rest else None
         self.drafts.pop(id(c), None)
         self.touched.discard(id(c))
         self.app.db.channels.remove(c)
@@ -2758,6 +2767,8 @@ class EditorWindow(Gtk.Window):
         self.current = None
         self._update_title()
         self._commit()
+        if after is not None and any(r is after for r in self._rows()):
+            self._select_row(after)
         self._load(selected(self.sel))
 
     def _own_order(self):
