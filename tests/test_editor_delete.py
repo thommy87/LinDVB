@@ -3,26 +3,15 @@
 list stays where it was instead of jumping back to the top, and several rows
 (Ctrl / Shift + click, Ctrl+A) go at once (issue #378)."""
 
-import os
-import subprocess
-import sys
 import textwrap
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-
 pytest.importorskip("gi")
 
+import windowsmoke  # noqa: E402  (needs gi)
+
 SCRIPT = textwrap.dedent("""
-    import sys, types
-    from gi.repository import Gst, Gtk
-    Gst.init(None)
-    if not Gtk.init_check():
-        print("SKIP no display")
-        sys.exit(0)
-    import windowsmoke
     from lindvb.channels import Channel
     from lindvb.ui.dialogs import EditorWindow
     app = windowsmoke.headless_app()
@@ -73,13 +62,4 @@ SCRIPT = textwrap.dedent("""
 
 
 def test_delete_keeps_the_place_and_takes_several(tmp_path):
-    env = {k: v for k, v in os.environ.items() if not k.startswith("SNAP")}
-    env.update(HOME=str(tmp_path), XDG_CONFIG_HOME=str(tmp_path / ".config"),
-               XDG_DATA_HOME=str(tmp_path / ".local/share"),
-               XDG_CACHE_HOME=str(tmp_path / ".cache"),
-               PYTHONPATH=os.pathsep.join((str(ROOT), str(ROOT / "tests"))))
-    out = subprocess.run([sys.executable, "-c", SCRIPT], env=env, cwd=tmp_path,
-                         capture_output=True, text=True, timeout=120)
-    if out.stdout.startswith("SKIP"):
-        pytest.skip(out.stdout.strip())
-    assert out.returncode == 0 and "OK" in out.stdout, out.stdout + out.stderr
+    windowsmoke.run_script(SCRIPT, tmp_path)
