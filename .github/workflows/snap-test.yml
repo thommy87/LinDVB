@@ -5,10 +5,16 @@ name: Snap build test
 # Canonical's build farm only builds main, so this is how a change to
 # snap/snapcraft.yaml is tested before it is merged. Started by hand only
 # (Actions -> Snap build test -> Run workflow, pick the branch); the snap that
-# users get is tested again by the Snap Store workflow before it is released.
+# users get is built and tested by this workflow too: the Snap Store workflow
+# calls it with the release tag.
 on:
   workflow_dispatch:
   workflow_call:
+    inputs:
+      ref:
+        description: "Tag or commit to build, by default the one the caller runs on"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -26,6 +32,8 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Build the snap
         run: |
