@@ -80,16 +80,20 @@ def main():
 
 # -- in LinDVB -------------------------------------------------------------------
 
-def _command():
-    """The reader process: this Python with this lindvb (also from a source
-    folder), or None where no Python program can be started."""
+def command(module):
+    """The process running *module*: this Python with this lindvb (also from a
+    source folder), or None where no Python program can be started."""
     exe = sys.executable
     if not exe or not os.access(exe, os.X_OK):
         return None, None
     root = str(Path(__file__).resolve().parent.parent)
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(p for p in (root, env.get("PYTHONPATH")) if p)
-    return [exe, "-m", "lindvb.epgreader"], env
+    return [exe, "-m", module], env
+
+
+def _command():
+    return command("lindvb.epgreader")
 
 
 def _read_exact(f, n):

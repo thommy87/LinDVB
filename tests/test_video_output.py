@@ -177,6 +177,7 @@ def test_player_falls_back_to_copying_once(monkeypatch):
     monkeypatch.setattr(player_mod, "VideoBin", lambda pic, gtk4: made.append(gtk4) or
                         types.SimpleNamespace(guarded=False, sink=None, picture=pic))
     stub = types.SimpleNamespace(video=video, _token=3, _video_error_token=-1,
+                                 video_decoder=None,
                                  _video_fallback=lambda token: None)
     msg = _error_from(inner)
     assert player_mod.Player._video_output_failed(stub, msg, GLib.Error("x"), "x")
@@ -275,3 +276,34 @@ def test_the_player_sink_takes_frames_in_system_memory_only():
         assert feats.is_any() is False and feats.contains("memory:SystemMemory"), caps.to_string()
     assert glsink in player_mod._sink_candidates(wrapped)
 
+
+
+def test_a_damaged_picture_does_not_switch_the_output_off(monkeypatch):
+    """A picture the graphics card could not decode (bad reception) cannot be
+    uploaded: the frames are copied until the next channel only (log of
+    30.12.: "vaSyncSurface: internal decoding error", then "Failed to upload
+    buffer", and the output stayed off until the restart)."""
+    if Gst.ElementFactory.find("gluploadelement") is None:
+        pytest.skip("gluploadelement missing")
+    monkeypatch.setattr(player_mod, "_gl_output_failed", False)
+    monkeypatch.setattr(player_mod.GLib, "idle_add", lambda *a: later.append(a))
+    monkeypatch.setattr(player_mod, "gtk4_sink_wanted", lambda _s: True)
+    later, made = [], []
+    monkeypatch.setattr(player_mod, "VideoBin", lambda pic, gtk4, **_k: made.append(gtk4) or
+                        types.SimpleNamespace(guarded=gtk4, sink=None, picture=pic))
+    upload = Gst.ElementFactory.make("gluploadelement")
+    dbg = "gstgluploadelement.c(313): gst_gl_upload_element_prepare_output_buffer ():"
+    video = types.SimpleNamespace(guarded=True, sink=upload, picture=None)
+    stub = types.SimpleNamespace(
+        video=video, _token=3, _video_error_token=-1, video_decoder=("vah265dec", "vaapi"),
+        settings={}, _video_fallback=None, _teardown=lambda: None, emit=lambda *_a: None,
+        _cancel_reconnect=lambda: None, _reset_metadata=lambda: None, _copy_until_stop=False)
+    fail = player_mod.Player._video_output_failed
+    assert fail(stub, _error_from(upload, dbg), GLib.Error("x"), dbg)
+    assert made == [False] and not player_mod._gl_output_failed and len(later) == 1
+    player_mod.Player.stop(stub)                       # the next channel
+    assert made == [False, True] and stub.video.guarded and not stub._copy_until_stop
+    # decoded by the processor: the graphics card's output itself failed
+    stub.video, stub._video_error_token, stub.video_decoder = video, -1, ("avdec_h265", "software")
+    assert fail(stub, _error_from(upload, dbg), GLib.Error("x"), dbg)
+    assert player_mod._gl_output_failed

@@ -136,3 +136,19 @@ def test_own_guide_first_and_looser():
     # letters compared as a whole within the own guide only
     m = Matcher({"x": ["Rotana Cinemaa"]}, {"L": {"x"}})
     assert m.match("Rotana Cinema KSA", root="L")[0] == "x"
+
+
+def test_matching_in_its_own_process(tmp_path, monkeypatch):
+    """match_apart() gives what match_all() gives, and falls back to it."""
+    from lindvb import epgreader, xmltvmatch
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path))
+    monkeypatch.setattr(xmltvmatch, "NOMATCH_CACHE", tmp_path / "none.json")
+    infos = [("a", "Das Erste HD", "", "", "", ""), ("b", "Nowhere TV", "", "", "", "")]
+    guide = {"DasErste.de": ["Das Erste"], "zdf.de": ["ZDF"]}
+    want = xmltvmatch.match_all(infos, guide)
+    assert want[0]["a"] == "DasErste.de" and want[1:] == (1, 1)
+    calls = []
+    monkeypatch.setattr(xmltvmatch, "match_all", lambda *a, **k: calls.append(1) or want)
+    assert xmltvmatch.match_apart(infos, guide) == want and not calls
+    monkeypatch.setattr(epgreader, "command", lambda _m: (["/bin/false"], {"PYTHONPATH": "/"}))
+    assert xmltvmatch.match_apart(infos, guide) == want and calls

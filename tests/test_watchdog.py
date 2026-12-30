@@ -43,3 +43,24 @@ def test_watchdog_says_when_the_shutdown_is_slow(tmp_path, capsys):
         dog.stop()
         import faulthandler
         faulthandler.disable()
+
+
+def test_the_report_names_the_native_functions(tmp_path):
+    """A freeze inside a library: the Python stacks only show the call."""
+    import threading
+    from lindvb import watchdog
+    if not os.path.exists("/proc/self/task"):
+        return
+    ready = threading.Event()
+    tid = []
+
+    def wait():
+        tid.append(threading.get_native_id())
+        ready.set()
+        time.sleep(3)
+    threading.Thread(target=wait, daemon=True).start()
+    ready.wait()
+    time.sleep(0.1)
+    text = watchdog.native(tid[0])
+    assert "waiting" in text and "state S" in text
+    assert "libc.so" in text, text

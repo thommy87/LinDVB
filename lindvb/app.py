@@ -300,7 +300,15 @@ class LinDVBApp(Gtk.Application):
         debuglog.log("shutting down")
         from . import watchdog
         watchdog.closing()
+        from gi.repository import Gdk
         from . import en50221
+        # writing a big guide takes seconds: without its windows the desktop
+        # does not say meanwhile that LinDVB stopped responding
+        for win in self.get_windows():
+            win.set_visible(False)
+        display = Gdk.Display.get_default()
+        if display is not None:
+            display.flush()
 
         def step(what, fn, *args):
             # the debug log names a slow step: LinDVB took more than 8 s to
@@ -571,7 +579,7 @@ class LinDVBApp(Gtk.Application):
                     by_source[loc] = channels
                     guide = xmltvsources.all_channels(by_source, sources)
                     own = xmltvsources.own_guides(by_source, sources, iptv)
-                    matches = xmltvmatch.match_all(infos, guide, own=own)
+                    matches = xmltvmatch.match_apart(infos, guide, own=own)
                     res = (channels, grouped, len(items), by_source, guide, matches, "")
                 except Exception as e:  # network, file and XML errors are reported to the user
                     res = ({}, {}, 0, None, None, None, str(e) or type(e).__name__)
@@ -1386,6 +1394,9 @@ def main():
     renderer.choose((Gtk.get_major_version(), Gtk.get_minor_version()))
     fonts.register()                # Jost and Josefin Sans for the visualisations
     fdlimit.raise_limit()           # safety net for buffers held below LinDVB, see fdlimit
+    # a busy background thread gives the interpreter lock back after 1 ms, not
+    # 5: each call of the main loop into GTK or GStreamer waits that long
+    sys.setswitchinterval(0.001)
     watchdog.start(CACHE_DIR / "hang.log")
     app = LinDVBApp()
     quit_on_signals(app)

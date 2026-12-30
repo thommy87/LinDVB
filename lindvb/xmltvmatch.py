@@ -22,7 +22,11 @@ automatic matcher never overrides it.
 import difflib
 import json
 import os
+import pickle
 import re
+import subprocess
+import sys
+import threading
 import time
 import unicodedata
 
@@ -400,9 +404,9 @@ def _links_signature(own):
     return h.hexdigest()
 
 
-def match_all(infos, xmltv_channels, overwrite=False, cache_path=None, own=None):
+def match_all(infos, xmltv_channels, overwrite=False, cache_path=None, own=None, pause=True):
     """auto_match() for a background thread: *infos* from channel_infos(),
-    *own* see Matcher. Returns ({channel key: xmltv id or ""}, matched,
+    *own* see Matcher, *pause*: see _breathe. Returns ({channel key: xmltv id or ""}, matched,
     unmatched).
 
     Channels that found no guide channel are remembered together with the
@@ -442,7 +446,8 @@ def match_all(infos, xmltv_channels, overwrite=False, cache_path=None, own=None)
             cid = added.match(name, tvg_id, tvg_name, root)[0] if added.channels else None
         else:
             cid = m.match(name, tvg_id, tvg_name, root)[0]
-        _breathe(pace)
+        if pause:
+            _breathe(pace)
         if cid:
             matched += 1
         else:
@@ -459,3 +464,48 @@ def match_all(infos, xmltv_channels, overwrite=False, cache_path=None, own=None)
     except OSError:
         pass
     return out, matched, unmatched
+
+
+def match_apart(infos, xmltv_channels, own=None):
+    """match_all() in a separate Python process, for a background thread:
+    comparing 12,000 channels with a big guide takes minutes of pure Python.
+    In a thread of LinDVB every call of the main loop into GTK waited for that
+    thread to let go of the interpreter lock, so the window hardly answered as
+    long as it ran. Falls back to match_all() where no process can be started
+    or when it fails."""
+    from .epgreader import command
+    cmd, env = command("lindvb.xmltvmatch")
+    if cmd is not None:
+        try:
+            out = subprocess.run(cmd, input=pickle.dumps((infos, xmltv_channels, own)),
+                                 stdout=subprocess.PIPE, env=env, check=True,
+                                 cwd=env["PYTHONPATH"].split(os.pathsep)[0]).stdout
+            return pickle.loads(out)
+        except (OSError, ValueError, EOFError, subprocess.SubprocessError,
+                pickle.UnpicklingError) as e:
+            from . import debuglog
+            debuglog.write("EPG", f"matching process failed ({e}); matching in LinDVB")
+    return match_all(infos, xmltv_channels, own=own)
+
+
+def main():
+    """The process of match_apart(): the arguments come in as a pickle, the
+    result goes out as one."""
+    from .epg import lower_priority
+    lower_priority()
+    parent = os.getppid()
+
+    def follow():                       # LinDVB ended: nobody wants the result
+        while os.getppid() == parent:
+            time.sleep(1)
+        os._exit(0)
+    args = pickle.load(sys.stdin.buffer)
+    threading.Thread(target=follow, daemon=True).start()
+    infos, guide, own = args
+    sys.stdout.buffer.write(pickle.dumps(match_all(infos, guide, own=own, pause=False)))
+    sys.stdout.buffer.flush()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

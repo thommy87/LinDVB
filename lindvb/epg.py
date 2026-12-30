@@ -104,6 +104,10 @@ class Event:
 
 # the guide file: 3 = like 2 (by source), with the XMLTV texts stored clean
 FILE_VERSION = 3
+# merged guides kept (EPGStore.merged): more than a big channel list has. With
+# 13,000 IPTV channels and 5,000 kept ones, every look at the whole list
+# merged all of them again.
+CACHE_KEYS = 50_000
 
 
 class EPGStore:
@@ -404,12 +408,16 @@ class EPGStore:
     def merged(self, key):
         order = self.order_for(key)
         keys = [key] + list(self.links().get(key, ()))
-        stamp = (self._version, int(time.time()) // 60, tuple(keys), tuple(order or ()),
+        # the time only matters where sources are merged in the automatic
+        # order (what is on air now, how far ahead each source reaches)
+        many = len({src for k in keys for src in self.events.get(k, ())}) > 1
+        minute = int(time.time()) // 60 if many and not order else 0
+        stamp = (self._version, minute, tuple(keys), tuple(order or ()),
                  tuple(self._key_versions.get(k, 0) for k in keys))
         hit = self._cache.get(key)
         if hit and hit[0] == stamp:
             return hit[1]
-        if len(self._cache) > 5000:
+        if len(self._cache) > CACHE_KEYS:
             self._cache.clear()
         evs = merge(self.buckets(key), order)
         self._cache[key] = (stamp, evs)
