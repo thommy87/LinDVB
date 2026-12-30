@@ -60,6 +60,19 @@
   </branding>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.26.1" date="2026-12-30">
+      <description>
+        <p>Fixes</p>
+        <ul>
+          <li>Intel graphics: video output through the graphics card works with the hardware decoder. In 0.26.0 it failed and LinDVB went back to copying every picture</li>
+          <li>Virtual machines: the icons on the buttons are shown again in the Snap and the AppImage</li>
+        </ul>
+        <p>Channel search</p>
+        <ul>
+          <li>Satellite: the new option "Search DVB-S2 transponders (HD)" can be switched off for tuners that cannot receive DVB-S2, which makes their search much faster</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.26.0" date="2026-12-29">
       <description>
         <p>Good to know when updating</p>
