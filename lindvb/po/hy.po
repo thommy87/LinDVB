@@ -545,6 +545,15 @@ msgstr "Նոր ալիք"
 msgid "Delete channel"
 msgstr "Ջնջել ալիքը"
 
+msgid "Delete {n} channels"
+msgstr "Ջնջել {n} ալիք"
+
+msgid "Delete {n} channels?"
+msgstr "Ջնջե՞լ {n} ալիք։"
+
+msgid "This cannot be undone."
+msgstr "Սա հնարավոր չէ հետարկել։"
+
 msgid "Move up"
 msgstr "Տեղափոխել վեր"
 

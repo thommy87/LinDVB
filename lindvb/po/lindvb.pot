@@ -5028,6 +5028,18 @@ msgstr ""
 msgid "Delete channel"
 msgstr ""
 
+#: lindvb/ui/dialogs.py
+msgid "Delete {n} channels"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "Delete {n} channels?"
+msgstr ""
+
+#: lindvb/ui/dialogs.py
+msgid "This cannot be undone."
+msgstr ""
+
 #: lindvb/ui/dialogs.py:1891
 msgid "Move up in the channel list (Alt+Up)"
 msgstr ""

@@ -545,6 +545,15 @@ msgstr "Canal nou"
 msgid "Delete channel"
 msgstr "Șterge canalul"
 
+msgid "Delete {n} channels"
+msgstr "Șterge {n} canale"
+
+msgid "Delete {n} channels?"
+msgstr "Ștergeți {n} canale?"
+
+msgid "This cannot be undone."
+msgstr "Acest lucru nu poate fi anulat."
+
 msgid "Move up"
 msgstr "Mută în sus"
 

@@ -545,6 +545,15 @@ msgstr "ახალი არხი"
 msgid "Delete channel"
 msgstr "არხის წაშლა"
 
+msgid "Delete {n} channels"
+msgstr "{n} არხის წაშლა"
+
+msgid "Delete {n} channels?"
+msgstr "წაიშალოს {n} არხი?"
+
+msgid "This cannot be undone."
+msgstr "ამის გაუქმება შეუძლებელია."
+
 msgid "Move up"
 msgstr "ზემოთ გადატანა"
 

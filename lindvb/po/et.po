@@ -545,6 +545,15 @@ msgstr "Uus kanal"
 msgid "Delete channel"
 msgstr "Kustuta kanal"
 
+msgid "Delete {n} channels"
+msgstr "Kustuta {n} kanalit"
+
+msgid "Delete {n} channels?"
+msgstr "Kas kustutada {n} kanalit?"
+
+msgid "This cannot be undone."
+msgstr "Seda ei saa tagasi võtta."
+
 msgid "Move up"
 msgstr "Liiguta üles"
 

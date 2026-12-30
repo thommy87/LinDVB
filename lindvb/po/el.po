@@ -545,6 +545,15 @@ msgstr "Νέο κανάλι"
 msgid "Delete channel"
 msgstr "Διαγραφή καναλιού"
 
+msgid "Delete {n} channels"
+msgstr "Διαγραφή {n} καναλιών"
+
+msgid "Delete {n} channels?"
+msgstr "Διαγραφή {n} καναλιών;"
+
+msgid "This cannot be undone."
+msgstr "Αυτό δεν μπορεί να αναιρεθεί."
+
 msgid "Move up"
 msgstr "Μετακίνηση πάνω"
 

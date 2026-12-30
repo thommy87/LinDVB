@@ -545,6 +545,15 @@ msgstr "Jauns kanāls"
 msgid "Delete channel"
 msgstr "Dzēst kanālu"
 
+msgid "Delete {n} channels"
+msgstr "Dzēst {n} kanālus"
+
+msgid "Delete {n} channels?"
+msgstr "Dzēst {n} kanālus?"
+
+msgid "This cannot be undone."
+msgstr "To nevar atsaukt."
+
 msgid "Move up"
 msgstr "Pārvietot uz augšu"
 

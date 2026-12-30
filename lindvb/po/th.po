@@ -545,6 +545,15 @@ msgstr "ช่องใหม่"
 msgid "Delete channel"
 msgstr "ลบช่อง"
 
+msgid "Delete {n} channels"
+msgstr "ลบ {n} ช่อง"
+
+msgid "Delete {n} channels?"
+msgstr "ลบ {n} ช่องหรือไม่?"
+
+msgid "This cannot be undone."
+msgstr "ไม่สามารถเลิกทำได้"
+
 msgid "Move up"
 msgstr "เลื่อนขึ้น"
 

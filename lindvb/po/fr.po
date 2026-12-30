@@ -545,6 +545,15 @@ msgstr "Nouvelle chaîne"
 msgid "Delete channel"
 msgstr "Supprimer la chaîne"
 
+msgid "Delete {n} channels"
+msgstr "Supprimer {n} chaînes"
+
+msgid "Delete {n} channels?"
+msgstr "Supprimer {n} chaînes ?"
+
+msgid "This cannot be undone."
+msgstr "Cette action est irréversible."
+
 msgid "Move up"
 msgstr "Monter"
 

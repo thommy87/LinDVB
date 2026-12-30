@@ -545,6 +545,15 @@ msgstr "Nov kanal"
 msgid "Delete channel"
 msgstr "Izbriši kanal"
 
+msgid "Delete {n} channels"
+msgstr "Izbriši {n} kanalov"
+
+msgid "Delete {n} channels?"
+msgstr "Želite izbrisati {n} kanalov?"
+
+msgid "This cannot be undone."
+msgstr "Tega ni mogoče razveljaviti."
+
 msgid "Move up"
 msgstr "Premakni gor"
 

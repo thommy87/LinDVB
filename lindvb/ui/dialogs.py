@@ -15,7 +15,7 @@ from ..config import DATA_DIR
 from ..epgsources import LANGUAGES
 from ..recformat import (AUDIO_MODE_LABELS, AUDIO_MODES, EXTRA_LABELS, FORMAT_LABELS,
                          RADIO_FORMATS, TV_FORMATS, audio_note, effective_format)
-from .common import Row, dropdown, fill, rebind, scrolled, selected
+from .common import Row, RowsSelection, dropdown, fill, rebind, scrolled, selected
 from .theme import ACCENT, ACCENT_MODES, OSD_SCHEMES, SCHEMES, apply_accent, apply_theme, system_accent, to_hex
 from ..i18n import LANGUAGES as LANGUAGES_UI, C_, N_, _, strftime as ui_strftime
 
@@ -1943,7 +1943,8 @@ class EditorWindow(Gtk.Window):
             d.connect("notify::selected", lambda *_: self.refresh())
 
         self.store = Gio.ListStore(item_type=Row)
-        self.sel = Gtk.SingleSelection(model=self.store, autoselect=False)
+        # several rows at once (Ctrl / Shift + click, Ctrl+A) for Delete
+        self.sel = RowsSelection(model=self.store)
         self.view = Gtk.ColumnView(model=self.sel, show_column_separators=True)
         sh = self._shown
 
@@ -1956,7 +1957,7 @@ class EditorWindow(Gtk.Window):
                                    (_("Type"), lambda c: sh(c).delsys, False))):
             self.view.append_column(self._text_column(title, fn, expand))
         self.view.insert_column(4, self._fav_column())
-        self.sel.connect("notify::selected-item", lambda *_: self._on_select())
+        self.sel.connect("selection-changed", lambda *_: self._on_select())
         self.count = Gtk.Label(xalign=0, css_classes=["lv-hint"])
         self.sort_hint = Gtk.Label(xalign=1, hexpand=True, css_classes=["lv-hint"])
 
@@ -2477,6 +2478,10 @@ class EditorWindow(Gtk.Window):
         if self._filling:
             return
         self._last_pane = "all"
+        marked = self._marked()
+        if len(marked) > 1 and any(c is self.current for c in marked):
+            self._update_buttons()       # more rows added: the form stays
+            return
         self._stash()
         self._load(selected(self.sel))
         self._fill_favs()
@@ -2507,7 +2512,10 @@ class EditorWindow(Gtk.Window):
         self.btn["up"].set_sensitive(movable and p > 0)
         self.btn["down"].set_sensitive(movable and 0 <= p < len(vis) - 1)
         self.sort_hint.set_text("" if movable else _("Sort by number to move channels"))
-        self.btn["delete"].set_sensitive(c is not None)
+        n = len(self.sel.positions())
+        self.btn["delete"].set_sensitive(c is not None or n > 0)
+        self.btn["delete"].set_tooltip_text(
+            _("Delete {n} channels").format(n=n) if n > 1 else _("Delete channel"))
         inlist = c is not None and self.fav_index >= 0 and c.key in self.fav_keys[self.fav_index]
         self.btn["fav_add"].set_sensitive(c is not None and self.fav_index >= 0 and not inlist)
         self.btn["fav_remove"].set_sensitive(inlist)
@@ -2750,20 +2758,49 @@ class EditorWindow(Gtk.Window):
         self._load(c)
         self._commit()
 
+    def _marked(self):
+        """The channels to delete: the rows selected (Ctrl / Shift + click,
+        Ctrl+A), else the channel shown."""
+        rows = self._rows()
+        out = [rows[i] for i in self.sel.positions() if i < len(rows)]
+        if not out and self.current is not None:
+            out = [self.current]
+        have = {id(x) for x in self.app.db.channels}
+        return [c for c in out if id(c) in have]
+
     def on_delete(self):
-        c = self.current
-        if c is None or not self._in_db(c):
+        gone = self._marked()
+        if len(gone) <= 1:
+            self._delete(gone)
             return
-        # the row below takes its place (the one above at the end of the list),
+        dlg = Gtk.AlertDialog(
+            message=_("Delete {n} channels?").format(n=len(gone)),
+            detail=_("This cannot be undone."),
+            buttons=[_("Cancel"), _("Delete")], cancel_button=0, default_button=0)
+
+        def done(d, res):
+            try:
+                if d.choose_finish(res) == 1:
+                    self._delete(gone)
+            except GLib.Error:
+                pass
+        dlg.choose(self, None, done)
+
+    def _delete(self, gone):
+        if not gone:
+            return
+        # the row below takes their place (the one above at the end of the list),
         # so the list stays where it was and the next one can go at once
-        rows = [self.store.get_item(i).data for i in range(self.store.get_n_items())]
-        p = next((i for i, r in enumerate(rows) if r is c), None)
-        rest = [r for r in rows if r is not c]
-        after = rest[min(p, len(rest) - 1)] if p is not None and rest else None
-        self.drafts.pop(id(c), None)
-        self.touched.discard(id(c))
-        self.app.db.channels.remove(c)
-        self.order = [x for x in self.order if x is not c]
+        rows = self._rows()
+        ids = {id(c) for c in gone}
+        pos = [i for i, r in enumerate(rows) if id(r) in ids]
+        rest = [r for r in rows if id(r) not in ids]
+        after = rest[min(pos[0], len(rest) - 1)] if pos and rest else None
+        for c in gone:
+            self.drafts.pop(id(c), None)
+            self.touched.discard(id(c))
+        self.app.db.channels[:] = [x for x in self.app.db.channels if id(x) not in ids]
+        self.order = [x for x in self.order if id(x) not in ids]
         self.current = None
         self._update_title()
         self._commit()

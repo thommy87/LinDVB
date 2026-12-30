@@ -548,6 +548,15 @@ msgstr "Neuer Sender"
 msgid "Delete channel"
 msgstr "Sender löschen"
 
+msgid "Delete {n} channels"
+msgstr "{n} Sender löschen"
+
+msgid "Delete {n} channels?"
+msgstr "{n} Sender löschen?"
+
+msgid "This cannot be undone."
+msgstr "Das kann nicht rückgängig gemacht werden."
+
 msgid "Move up"
 msgstr "Nach oben"
 
