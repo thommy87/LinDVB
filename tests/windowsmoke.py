@@ -82,3 +82,37 @@ def main(names):
             print("FAIL", name)
             traceback.print_exc()
     return 1 if failed else 0
+
+
+# the start of a script for run_script(): GTK up, or SKIP without a display
+SCRIPT_HEAD = """
+import sys, types
+from gi.repository import Gst, Gtk
+Gst.init(None)
+if not Gtk.init_check():
+    print("SKIP no display")
+    sys.exit(0)
+import windowsmoke
+"""
+
+
+def run_script(script, tmp_path):
+    """Run *script* (SCRIPT_HEAD + a test that prints OK) in a subprocess with
+    its own HOME and XDG folders, like tests/test_windows_open.py."""
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    import pytest
+    root = Path(__file__).resolve().parent.parent
+    env = {k: v for k, v in os.environ.items() if not k.startswith("SNAP")}
+    env.update(HOME=str(tmp_path), XDG_CONFIG_HOME=str(tmp_path / ".config"),
+               XDG_DATA_HOME=str(tmp_path / ".local/share"),
+               XDG_CACHE_HOME=str(tmp_path / ".cache"),
+               PYTHONPATH=os.pathsep.join((str(root), str(root / "tests"))))
+    out = subprocess.run([sys.executable, "-c", SCRIPT_HEAD + script], env=env, cwd=tmp_path,
+                         capture_output=True, text=True, timeout=120)
+    if out.stdout.startswith("SKIP"):
+        pytest.skip(out.stdout.strip())
+    assert out.returncode == 0 and "OK" in out.stdout, out.stdout + out.stderr
