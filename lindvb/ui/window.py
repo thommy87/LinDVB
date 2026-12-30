@@ -2174,6 +2174,7 @@ class MainWindow(Gtk.ApplicationWindow):
             self.capture.connect("nit", self.app.on_nit)
             self.capture.connect("ait-pid", self.app.on_ait_pid)
             self.capture.connect("stream-pids", self.app.on_stream_pids)
+            self.capture.connect("alt-pids", self.app.on_alt_pids)
             self.capture.connect("scrambled", self._on_scrambled)
             # HbbTV follows the AIT of the channel the tuner was tuned for; a
             # channel that only shares its transponder starts without signalling.

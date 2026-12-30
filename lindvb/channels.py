@@ -74,6 +74,9 @@ class Channel:
     subtitle_pids: list = field(default_factory=list)
     ait_pid: int = 0                 # HbbTV application signalling (learnt from the PMT)
     data_pids: list = field(default_factory=list)  # other streams of the PMT (data services)
+    # PIDs another PMT of the service moved its streams to (the regional windows
+    # of SAT.1): filtered too, the capture puts them on the PIDs above (pmtfollow)
+    alt_pids: list = field(default_factory=list)
     encrypted: bool = False
     radio: bool = False
     service_type: int = 0            # DVB service_type (SDT, or Tvheadend's), 0 = unknown
@@ -231,7 +234,7 @@ class Channel:
     def pids(self):
         p = [0, 1, 16, 17, 18, 20, self.pmt_pid, self.pcr_pid, self.video_pid,
              self.teletext_pid, self.ait_pid, *self.audio_pids, *self.subtitle_pids,
-             *self.data_pids]
+             *self.data_pids, *self.alt_pids]
         return sorted({x for x in p if 0 <= x < 8191} | {0})
 
     @classmethod
