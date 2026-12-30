@@ -131,10 +131,10 @@ jobs:
             timeout 300 xvfb-run -a /lindvb/AppRun --self-check | tee /tmp/selfcheck.log
             grep -q "^OK    video output through the graphics card" /tmp/selfcheck.log'
 
-      # CI artifacts only for pushes, kept briefly: the Actions storage quota is small.
+      # CI artifacts only for pushes and manual runs (a PR build to try), kept briefly: the Actions storage quota is small.
       # Release builds upload straight to the release instead.
       - uses: actions/upload-artifact@v7
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         # a full artifact store must not turn the push build red
         continue-on-error: true
         with:
