@@ -7865,3 +7865,9 @@ msgstr "Odaberi sve kanale na popisu (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Očisti filtre stupaca"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} se sada ne može primati: svi su prijamnici zauzeti na drugoj frekvenciji"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} se sada ne može primati: nije priključen odgovarajući prijamnik"

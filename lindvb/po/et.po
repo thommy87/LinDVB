@@ -7865,3 +7865,9 @@ msgstr "Vali loendist kõik kanalid (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Tühjenda veerufiltrid"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "Kanalit {name} ei saa praegu vastu võtta: kõik tuunerid on hõivatud teisel sagedusel"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "Kanalit {name} ei saa praegu vastu võtta: sobivat tuunerit pole ühendatud"

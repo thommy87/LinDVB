@@ -7865,3 +7865,9 @@ msgstr "Выделить все каналы в списке (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Сбросить фильтры столбцов"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} сейчас нельзя принять: все тюнеры заняты на другой частоте"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} сейчас нельзя принять: подходящий тюнер не подключён"

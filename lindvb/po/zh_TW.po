@@ -7811,3 +7811,9 @@ msgstr "選取清單中的所有頻道 (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "清除欄位篩選"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "目前無法接收 {name}：所有調諧器都在其他頻率上使用中"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "目前無法接收 {name}：未連接合適的調諧器"

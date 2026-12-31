@@ -204,9 +204,10 @@ class MainWindow(Gtk.ApplicationWindow):
         self._row_badges = {}        # star / lock image of each row on screen -> channel
         self._logo_paths = {}
         self._off_air = set()
-        # ids of the channels on other transponders while recordings hold
-        # every tuner (lindvb.tuner.TunerManager.recording_locks)
-        self._locked = set()
+        # id(channel) -> why no tuner can receive it now
+        # (lindvb.tuner.TunerManager.why_unreachable)
+        self._locked = {}
+        self._reach_state = None     # what _locked was worked out from
         self._live_from = None       # (capture, byte) the live view starts at on a shared capture
         self._fstate = None
         self._build_actions()
@@ -259,6 +260,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.app.epg.listeners.append(self._on_epg)
         self.reload_channels()
         GLib.timeout_add(1000, self._tick)
+        GLib.timeout_add_seconds(3, self._locks_tick)    # a tuner plugged in or out
         self.connect("close-request", self._on_close)
         self.connect("notify::fullscreened", self._on_fullscreened)
 
@@ -1056,28 +1058,67 @@ class MainWindow(Gtk.ApplicationWindow):
             extra.remove_css_class("lv-fav")
 
     def _set_row_locked(self, box, c):
-        """A channel the recordings keep out of reach is shown dimmed."""
+        """A channel no tuner can receive now is shown dimmed."""
         if id(c) in self._locked:
             box.add_css_class("lv-locked")
         else:
             box.remove_css_class("lv-locked")
 
-    def _update_locks(self):
-        """While recordings hold the tuners, only the channels of their
-        transponders (and internet channels, and channels a free tuner can
-        receive) stay reachable: dim the others in the list."""
+    @staticmethod
+    def _unreachable_text(c, why):
+        if why == "busy":
+            return _("{name} cannot be received now: every tuner is busy on another "
+                     "frequency").format(name=c.name)
+        return _("{name} cannot be received now: no suitable tuner is connected").format(
+            name=c.name)
+
+    def _why_unreachable(self, c, profiles=None, scanned=None):
+        """TunerManager.why_unreachable, but a DVB-I channel is within reach
+        when one of its other instances is (_try_failover switches to it).
+        *scanned*: the channels to look for these in (default all)."""
+        tuners = self.app.tuners
+        why = tuners.why_unreachable(c, profiles)
+        if why and c.dvbi_id and self.settings.get("dvbi_failover", True) and \
+                any(not tuners.why_unreachable(alt, profiles)
+                    for alt in self._instances_of(c, scanned)):
+            return ""
+        return why
+
+    def _update_locks(self, force=False):
+        """Dim the channels no tuner can receive now: none is connected for
+        them, or recordings keep them busy on other transponders. *force*: the
+        channels changed; else nothing is done while the tuners' state stays."""
         try:
-            locked = self.app.tuners.recording_locks(self.app.db.channels)
+            profiles = self.app.tuners.connected_profiles()
+            state = self.app.tuners.reach_state(profiles)
+            if state == self._reach_state and not force:
+                return
+            chans = self.app.db.channels
+            locked = {}
+            for c in chans:
+                why = self.app.tuners.why_unreachable(c, profiles)
+                if why:
+                    locked[id(c)] = why
+            # DVB-I: another instance may be in reach; looking for it only
+            # among the channels in reach keeps this fast with a long list
+            near = [c for c in chans if id(c) not in locked]
+            for c in chans:
+                if c.dvbi_id and id(c) in locked and \
+                        not self._why_unreachable(c, profiles, near):
+                    del locked[id(c)]
         except Exception as e:      # noqa: BLE001 - never in the way of the list
-            debuglog.write("Tuner", f"locked channels not known: {e}")
-            locked = set()
-        if locked == self._locked:
+            debuglog.write("Tuner", f"unreachable channels not known: {e}")
             return
+        self._reach_state = state
         self._locked = locked
         for lbl, c in list(self._row_labels.items()):
             box = lbl.get_parent()
             if box is not None:
                 self._set_row_locked(box, c)
+
+    def _locks_tick(self):
+        self._update_locks()
+        return True
 
     def _set_row_icon(self, icon, c, logo):
         if logo is not None:
@@ -1100,8 +1141,8 @@ class MainWindow(Gtk.ApplicationWindow):
         now, _unused = self.app.epg.now_next(c.epg_key)
         tooltip.set_text(f"{c.root} / {c.category}" +
                          (_("\nNow: {title}").format(title=now.title) if now else "") +
-                         ("\n" + _("Not available during the recording: all tuners are busy "
-                                   "on other frequencies") if id(c) in self._locked else ""))
+                         ("\n" + self._unreachable_text(c, self._locked[id(c)])
+                          if id(c) in self._locked else ""))
         return True
 
     def _list_logo(self, c):
@@ -1169,6 +1210,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self._infos.clear()
         self._catalogues.clear()
         self._lstate = listfilter.load(self.settings, self.mode)   # (a group renamed)
+        self._update_locks(force=True)
         self._fill_store()
         self._show_filters()
         self._apply_sort()
@@ -1904,7 +1946,7 @@ class MainWindow(Gtk.ApplicationWindow):
     def zap(self, c):
         if c is None:
             return
-        if self._recording_blocks(c):
+        if self._out_of_reach(c):
             return
         if self.current and self.current.key != c.key:
             self.previous = self.current
@@ -1950,21 +1992,22 @@ class MainWindow(Gtk.ApplicationWindow):
         self._update_transport()
         self._update_visualizer()
 
-    def _recording_blocks(self, c):
-        """True (with a note) when the recordings hold every tuner that could
-        receive *c*: the live view stays where it is instead of going dark."""
-        if self.current is not None and c.key == self.current.key and self.stopped is None:
+    def _out_of_reach(self, c):
+        """True (with a note) when no tuner can receive *c* now: the picture on
+        screen stays instead of going dark. With nothing on screen the channel
+        is tried as usual, which selects it and shows the error."""
+        if self.current is None or self.stopped is not None or c.key == self.current.key:
             return False
+        if c.dvbi_periods and not dvbi.available(c.dvbi_periods):
+            return False                     # off air: its banner needs no tuner
         try:
-            free = self.app.tuners.live_reachable(c)
+            why = self._why_unreachable(c)
         except Exception as e:      # noqa: BLE001 - the tuner choice says it then
             debuglog.write("Tuner", f"reachable not known for {c.name}: {e}")
             return False
-        if free:
+        if not why:
             return False
-        self.set_status(_("{name} cannot be received during the recording: all tuners are "
-                          "busy on other frequencies. Channels on the same transponder "
-                          "and internet channels are available.").format(name=c.name))
+        self.set_status(self._unreachable_text(c, why))
         self._update_locks()
         return True
 
@@ -2359,7 +2402,11 @@ class MainWindow(Gtk.ApplicationWindow):
         if c is None or not c.dvbi_id or not self.settings.get("dvbi_failover", True) or \
                 self.stopped is not None:
             return []
-        return dvbi.alternatives(c, self.app.db.channels,
+        return self._instances_of(c)
+
+    def _instances_of(self, c, scanned=None):
+        """The other instances of DVB-I channel *c*, in priority order."""
+        return dvbi.alternatives(c, self.app.db.channels if scanned is None else scanned,
                                  sat_direct=self.settings.get("dvbi_sat_direct", True),
                                  prefer_broadcast=self.settings.get("dvbi_prefer_broadcast", False))
 

@@ -7799,3 +7799,9 @@ msgstr "Ընտրել ցանկի բոլոր ալիքները (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Մաքրել սյունակների զտիչները"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name}-ը հիմա հնարավոր չէ ընդունել. բոլոր թյուներները զբաղված են այլ հաճախականությամբ"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name}-ը հիմա հնարավոր չէ ընդունել. հարմար թյուներ միացված չէ"

@@ -7865,3 +7865,9 @@ msgstr "Valitse kaikki luettelon kanavat (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Tyhjennä sarakesuodattimet"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "Kanavaa {name} ei voi nyt vastaanottaa: kaikki virittimet ovat varattuina toisella taajuudella"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "Kanavaa {name} ei voi nyt vastaanottaa: sopivaa viritintä ei ole kytketty"

@@ -7865,3 +7865,9 @@ msgstr "Alle zenders in de lijst selecteren (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Kolomfilters wissen"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} kan nu niet worden ontvangen: alle tuners zijn bezet op een andere frequentie"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} kan nu niet worden ontvangen: er is geen geschikte tuner aangesloten"

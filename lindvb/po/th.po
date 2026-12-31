@@ -7771,3 +7771,9 @@ msgstr "เลือกช่องทั้งหมดในรายการ
 
 msgid "Clear the column filters"
 msgstr "ล้างตัวกรองคอลัมน์"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "ขณะนี้รับ {name} ไม่ได้: จูนเนอร์ทุกตัวกำลังใช้งานความถี่อื่น"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "ขณะนี้รับ {name} ไม่ได้: ไม่มีจูนเนอร์ที่เหมาะสมเชื่อมต่ออยู่"
