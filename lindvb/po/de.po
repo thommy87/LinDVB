@@ -7873,3 +7873,9 @@ msgstr "Alle Sender der Liste auswählen (Strg+A)"
 
 msgid "Clear the column filters"
 msgstr "Spaltenfilter leeren"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} ist gerade nicht empfangbar: Alle Tuner sind auf einer anderen Frequenz belegt"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} ist gerade nicht empfangbar: Kein passender Tuner ist angeschlossen"

@@ -7865,3 +7865,9 @@ msgstr "Selectează toate canalele din listă (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Golește filtrele de coloană"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} nu poate fi recepționat acum: toate tunerele sunt ocupate pe altă frecvență"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} nu poate fi recepționat acum: nu este conectat niciun tuner potrivit"

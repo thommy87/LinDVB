@@ -7771,3 +7771,9 @@ msgstr "Përzgjidh të gjitha kanalet në listë (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Pastro filtrat e kolonave"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} nuk mund të merret tani: të gjithë sintonizuesit janë të zënë në një frekuencë tjetër"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} nuk mund të merret tani: nuk është lidhur asnjë sintonizues i përshtatshëm"

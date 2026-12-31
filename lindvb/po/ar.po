@@ -7865,3 +7865,9 @@ msgstr "تحديد كل القنوات في القائمة (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "مسح عوامل تصفية الأعمدة"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "لا يمكن استقبال {name} الآن: كل الموالفات مشغولة على تردد آخر"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "لا يمكن استقبال {name} الآن: لا يوجد موالف مناسب متصل"

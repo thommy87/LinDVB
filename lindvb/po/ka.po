@@ -7811,3 +7811,9 @@ msgstr "სიის ყველა არხის მონიშვნა (C
 
 msgid "Clear the column filters"
 msgstr "სვეტების ფილტრების გასუფთავება"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} ახლა ვერ მიიღება: ყველა ტიუნერი სხვა სიხშირეზეა დაკავებული"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} ახლა ვერ მიიღება: შესაფერისი ტიუნერი არ არის მიერთებული"

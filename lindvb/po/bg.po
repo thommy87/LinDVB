@@ -7865,3 +7865,9 @@ msgstr "Избиране на всички канали в списъка (Ctrl+
 
 msgid "Clear the column filters"
 msgstr "Изчистване на филтрите на колоните"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} не може да се приема сега: всички тунери са заети на друга честота"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} не може да се приема сега: не е свързан подходящ тунер"

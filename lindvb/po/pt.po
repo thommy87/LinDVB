@@ -7794,3 +7794,9 @@ msgstr "Selecionar todos os canais da lista (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Limpar os filtros de coluna"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "Não é possível receber {name} agora: todos os sintonizadores estão ocupados noutra frequência"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "Não é possível receber {name} agora: nenhum sintonizador adequado está ligado"

@@ -7865,3 +7865,9 @@ msgstr "Zaznacz wszystkie kanały na liście (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Wyczyść filtry kolumn"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "Nie można teraz odbierać {name}: wszystkie tunery są zajęte na innej częstotliwości"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "Nie można teraz odbierać {name}: nie podłączono odpowiedniego tunera"

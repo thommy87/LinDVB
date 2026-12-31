@@ -204,6 +204,11 @@ class MainWindow(Gtk.ApplicationWindow):
         self._row_badges = {}        # star / lock image of each row on screen -> channel
         self._logo_paths = {}
         self._off_air = set()
+        # id(channel) -> why no tuner can receive it now
+        # (lindvb.tuner.TunerManager.why_unreachable)
+        self._locked = {}
+        self._reach_state = None     # what _locked was worked out from
+        self._live_from = None       # (capture, byte) the live view starts at on a shared capture
         self._fstate = None
         self._build_actions()
         self._build_ui()
@@ -251,9 +256,11 @@ class MainWindow(Gtk.ApplicationWindow):
         self.app.tuners.connect("preempt-live", self._on_preempt)
         self.app.timers.connect("message", lambda _t, m: self.set_status(m))
         self.app.timers.connect("changed", lambda _t: self._update_transport())
+        self.app.timers.connect("changed", lambda _t: self._update_locks())
         self.app.epg.listeners.append(self._on_epg)
         self.reload_channels()
         GLib.timeout_add(1000, self._tick)
+        GLib.timeout_add_seconds(3, self._locks_tick)    # a tuner plugged in or out
         self.connect("close-request", self._on_close)
         self.connect("notify::fullscreened", self._on_fullscreened)
 
@@ -1031,6 +1038,7 @@ class MainWindow(Gtk.ApplicationWindow):
         lbl.set_text(c.name)
         self._row_badges[extra] = c
         self._set_row_badge(extra, c)
+        self._set_row_locked(li.get_child(), c)
 
     def _row_unbind(self, _f, li):
         li.get_child().chan = None
@@ -1048,6 +1056,69 @@ class MainWindow(Gtk.ApplicationWindow):
             extra.add_css_class("lv-fav")
         else:
             extra.remove_css_class("lv-fav")
+
+    def _set_row_locked(self, box, c):
+        """A channel no tuner can receive now is shown dimmed."""
+        if id(c) in self._locked:
+            box.add_css_class("lv-locked")
+        else:
+            box.remove_css_class("lv-locked")
+
+    @staticmethod
+    def _unreachable_text(c, why):
+        if why == "busy":
+            return _("{name} cannot be received now: every tuner is busy on another "
+                     "frequency").format(name=c.name)
+        return _("{name} cannot be received now: no suitable tuner is connected").format(
+            name=c.name)
+
+    def _why_unreachable(self, c, profiles=None, scanned=None):
+        """TunerManager.why_unreachable, but a DVB-I channel is within reach
+        when one of its other instances is (_try_failover switches to it).
+        *scanned*: the channels to look for these in (default all)."""
+        tuners = self.app.tuners
+        why = tuners.why_unreachable(c, profiles)
+        if why and c.dvbi_id and self.settings.get("dvbi_failover", True) and \
+                any(not tuners.why_unreachable(alt, profiles)
+                    for alt in self._instances_of(c, scanned)):
+            return ""
+        return why
+
+    def _update_locks(self, force=False):
+        """Dim the channels no tuner can receive now: none is connected for
+        them, or recordings keep them busy on other transponders. *force*: the
+        channels changed; else nothing is done while the tuners' state stays."""
+        try:
+            profiles = self.app.tuners.connected_profiles()
+            state = self.app.tuners.reach_state(profiles)
+            if state == self._reach_state and not force:
+                return
+            chans = self.app.db.channels
+            locked = {}
+            for c in chans:
+                why = self.app.tuners.why_unreachable(c, profiles)
+                if why:
+                    locked[id(c)] = why
+            # DVB-I: another instance may be in reach; looking for it only
+            # among the channels in reach keeps this fast with a long list
+            near = [c for c in chans if id(c) not in locked]
+            for c in chans:
+                if c.dvbi_id and id(c) in locked and \
+                        not self._why_unreachable(c, profiles, near):
+                    del locked[id(c)]
+        except Exception as e:      # noqa: BLE001 - never in the way of the list
+            debuglog.write("Tuner", f"unreachable channels not known: {e}")
+            return
+        self._reach_state = state
+        self._locked = locked
+        for lbl, c in list(self._row_labels.items()):
+            box = lbl.get_parent()
+            if box is not None:
+                self._set_row_locked(box, c)
+
+    def _locks_tick(self):
+        self._update_locks()
+        return True
 
     def _set_row_icon(self, icon, c, logo):
         if logo is not None:
@@ -1069,7 +1140,9 @@ class MainWindow(Gtk.ApplicationWindow):
             return False
         now, _unused = self.app.epg.now_next(c.epg_key)
         tooltip.set_text(f"{c.root} / {c.category}" +
-                         (_("\nNow: {title}").format(title=now.title) if now else ""))
+                         (_("\nNow: {title}").format(title=now.title) if now else "") +
+                         ("\n" + self._unreachable_text(c, self._locked[id(c)])
+                          if id(c) in self._locked else ""))
         return True
 
     def _list_logo(self, c):
@@ -1137,6 +1210,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self._infos.clear()
         self._catalogues.clear()
         self._lstate = listfilter.load(self.settings, self.mode)   # (a group renamed)
+        self._update_locks(force=True)
         self._fill_store()
         self._show_filters()
         self._apply_sort()
@@ -1872,6 +1946,8 @@ class MainWindow(Gtk.ApplicationWindow):
     def zap(self, c):
         if c is None:
             return
+        if self._out_of_reach(c):
+            return
         if self.current and self.current.key != c.key:
             self.previous = self.current
         if self._switch_on_transponder(c):
@@ -1915,6 +1991,25 @@ class MainWindow(Gtk.ApplicationWindow):
             self.show_osd(secs)
         self._update_transport()
         self._update_visualizer()
+
+    def _out_of_reach(self, c):
+        """True (with a note) when no tuner can receive *c* now: the picture on
+        screen stays instead of going dark. With nothing on screen the channel
+        is tried as usual, which selects it and shows the error."""
+        if self.current is None or self.stopped is not None or c.key == self.current.key:
+            return False
+        if c.dvbi_periods and not dvbi.available(c.dvbi_periods):
+            return False                     # off air: its banner needs no tuner
+        try:
+            why = self._why_unreachable(c)
+        except Exception as e:      # noqa: BLE001 - the tuner choice says it then
+            debuglog.write("Tuner", f"reachable not known for {c.name}: {e}")
+            return False
+        if not why:
+            return False
+        self.set_status(self._unreachable_text(c, why))
+        self._update_locks()
+        return True
 
     def _switch_on_transponder(self, c):
         """Zap within the transponder of the live tuner without retuning:
@@ -2164,6 +2259,7 @@ class MainWindow(Gtk.ApplicationWindow):
             if c.buffered:
                 self._probe_renditions(c)
             self.capture = self.app.tuners.acquire(c, "live")
+            self._live_from = self._live_start(self.capture)
             self.capture.connect("stats", self._on_stats)
             self.capture.connect("error", self._on_capture_error)
             self.capture.connect("connection", self._on_connection)
@@ -2306,7 +2402,11 @@ class MainWindow(Gtk.ApplicationWindow):
         if c is None or not c.dvbi_id or not self.settings.get("dvbi_failover", True) or \
                 self.stopped is not None:
             return []
-        return dvbi.alternatives(c, self.app.db.channels,
+        return self._instances_of(c)
+
+    def _instances_of(self, c, scanned=None):
+        """The other instances of DVB-I channel *c*, in priority order."""
+        return dvbi.alternatives(c, self.app.db.channels if scanned is None else scanned,
                                  sat_direct=self.settings.get("dvbi_sat_direct", True),
                                  prefer_broadcast=self.settings.get("dvbi_prefer_broadcast", False))
 
@@ -2391,11 +2491,28 @@ class MainWindow(Gtk.ApplicationWindow):
         if cap is self.capture and cap is not self._failed_capture:
             # Tvheadend sends one service: let the demuxer take it, whatever its id
             sid = 0 if self._tuned.tvh_server or self._tuned.buffered else self._tuned.sid
-            self.player.play_capture(cap, sid, offset=0)
+            start = getattr(self, "_live_from", None)
+            self.player.play_capture(cap, sid, offset=start[1] if start and start[0] is cap
+                                     else 0)
             note = getattr(getattr(cap, "plan", None), "note", "")
             if note and self.current:
                 self.set_status(f"{self.current.name}: {note}")
         return False
+
+    @staticmethod
+    def _live_start(cap):
+        """(capture, byte) where the live view starts on *cap*: a capture that
+        already ran for a recording (or another user) holds the buffer from
+        the start of that recording, so live TV starts at its end, not at
+        its beginning; a new capture from its first byte."""
+        store = getattr(cap, "store", None)
+        if store is None or not (set(cap.users) - {"live"}):
+            return None
+        try:
+            _start, end = store.bounds()
+        except (OSError, AttributeError, TypeError, ValueError):
+            return None
+        return (cap, end)
 
     def _release_capture(self):
         self.player.stop()

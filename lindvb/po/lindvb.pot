@@ -9532,3 +9532,13 @@ msgstr ""
 #: lindvb/ui/dialogs.py
 msgid "Clear the column filters"
 msgstr ""
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr ""
+
+#: lindvb/ui/window.py
+#, python-brace-format
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr ""

@@ -7219,3 +7219,9 @@ msgstr "सूची के सभी चैनल चुनें (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "कॉलम फ़िल्टर साफ़ करें"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} अभी प्राप्त नहीं हो सकता: सभी ट्यूनर दूसरी आवृत्ति पर व्यस्त हैं"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} अभी प्राप्त नहीं हो सकता: कोई उपयुक्त ट्यूनर जुड़ा नहीं है"

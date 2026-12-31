@@ -7809,3 +7809,9 @@ msgstr "انتخاب همه کانال‌های فهرست (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "پاک کردن پالایه‌های ستون"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} اکنون قابل دریافت نیست: همهٔ تیونرها روی فرکانس دیگری مشغول‌اند"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} اکنون قابل دریافت نیست: تیونر مناسبی وصل نیست"

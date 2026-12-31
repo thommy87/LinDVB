@@ -7865,3 +7865,9 @@ msgstr "Επιλογή όλων των καναλιών της λίστας (Ctr
 
 msgid "Clear the column filters"
 msgstr "Καθαρισμός φίλτρων στηλών"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "Δεν είναι δυνατή η λήψη του {name} τώρα: όλοι οι δέκτες είναι απασχολημένοι σε άλλη συχνότητα"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "Δεν είναι δυνατή η λήψη του {name} τώρα: δεν είναι συνδεδεμένος κατάλληλος δέκτης"

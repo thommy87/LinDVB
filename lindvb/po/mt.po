@@ -7865,3 +7865,9 @@ msgstr "Agħżel l-istazzjonijiet kollha fil-lista (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Neħħi l-filtri tal-kolonni"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} ma jistax jintlaqa' issa: it-tuners kollha huma okkupati fuq frekwenza oħra"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} ma jistax jintlaqa' issa: m'hemm l-ebda tuner adattat imqabbad"

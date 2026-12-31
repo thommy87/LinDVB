@@ -479,3 +479,69 @@ def test_identical_names_fall_back_to_the_number():
     out = tp.follow_ports(saved, {(0, 0): A, (1, 0): B}, names={(0, 0): "Stick",
                                                                 (1, 0): "Stick"})
     assert [(p["adapter"], p["port"], p["priority"]) for p in out] == [(0, A, 0), (1, B, 5)]
+
+
+def _manager(monkeypatch, tuners, there=None):
+    """A TunerManager; *there*: the adapters plugged in (a set, default all)."""
+    try:
+        from lindvb import tuner
+    except (ImportError, ValueError):
+        pytest.skip("GStreamer is missing")
+    tm = tuner.TunerManager(dict(SETTINGS, tuners=tuners), probe=lambda a, f: [])
+    there = {p["adapter"] for p in tuners} if there is None else there
+    monkeypatch.setattr(tm, "_connected", lambda p: p["adapter"] in there)
+    return tm
+
+
+def test_unreachable_while_recording(monkeypatch):
+    """A recording on the only tuner leaves its transponder and every
+    internet channel to the live view."""
+    tm = _manager(monkeypatch, [prof(0)])
+    a, b, x = sat("A", 11494000), sat("B", 11494000, sid=2), sat("X", 12187000)
+    web = Channel("Web", delsys="iptv", url="https://example.invalid/live.m3u8")
+    idle = tm.reach_state(tm.connected_profiles())
+    assert [tm.why_unreachable(c) for c in (a, b, x, web)] == ["", "", "", ""]
+    tm.captures[0] = Cap(a, prof(0), {"rec"})
+    assert tm.reach_state(tm.connected_profiles()) != idle
+    assert [tm.why_unreachable(c) for c in (a, b, x, web)] == ["", "", "busy", ""]
+    assert tm.why_unreachable(cable("K", 330000)) == "missing"
+    # the live view alone on the tuner gives it up when it switches
+    tm.captures[0] = Cap(a, prof(0), {"live"})
+    assert tm.why_unreachable(x) == ""
+    assert tm.reach_state(tm.connected_profiles()) == idle      # zapping changes nothing
+    # a second tuner takes the other transponder, while it is plugged in
+    for there, why in (({0, 1}, ""), ({0}, "busy")):
+        tm = _manager(monkeypatch, [prof(0), prof(1)], there)
+        tm.captures[0] = Cap(a, prof(0), {"rec"})
+        assert tm.why_unreachable(x) == why
+
+
+@pytest.mark.parametrize("system", ["dvb-t", "dvb-t2", "dvb-c-a", "atsc", "isdb-t", "dtmb"])
+def test_unreachable_on_other_frequencies(monkeypatch, system):
+    t = prof(0, (system,))
+    tm = _manager(monkeypatch, [t])
+    one, two, other = (Channel(n, delsys=system, frequency=f, sid=sid, pmt_pid=100 + sid)
+                       for n, f, sid in (("1", 506000000, 1), ("2", 506000000, 2),
+                                         ("3", 538000000, 3)))
+    tm.captures[0] = Cap(one, t, {"rec", "live"})
+    assert [tm.why_unreachable(c) for c in (one, two, other)] == ["", "", "busy"]
+
+
+def test_unreachable_without_a_connected_tuner(monkeypatch):
+    there = set()
+    tm = _manager(monkeypatch, [prof(0)], there)
+    a = sat("A", 11494000)
+    before = tm.reach_state(tm.connected_profiles())
+    assert tm.why_unreachable(a) == "missing"
+    there.add(0)                                    # plugged in
+    assert tm.why_unreachable(a) == ""
+    assert tm.reach_state(tm.connected_profiles()) != before
+
+
+def test_the_connected_tuner_is_chosen(monkeypatch):
+    first, second = prof(0, priority=5), prof(1)
+    tm = _manager(monkeypatch, [first, second], {1})
+    a = sat("A", 11494000)
+    assert [p["adapter"] for p in tm._choice_profiles(a)] == [1]
+    tm = _manager(monkeypatch, [first, second], set())      # none: the error comes from tuning
+    assert [p["adapter"] for p in tm._choice_profiles(a)] == [0, 1]

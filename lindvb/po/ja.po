@@ -7792,3 +7792,9 @@ msgstr "リストのすべてのチャンネルを選択 (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "列フィルターをクリア"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} は現在受信できません: すべてのチューナーが別の周波数で使用中です"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} は現在受信できません: 対応するチューナーが接続されていません"

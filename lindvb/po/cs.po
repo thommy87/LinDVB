@@ -7865,3 +7865,9 @@ msgstr "Vybrat všechny kanály v seznamu (Ctrl+A)"
 
 msgid "Clear the column filters"
 msgstr "Vymazat filtry sloupců"
+
+msgid "{name} cannot be received now: every tuner is busy on another frequency"
+msgstr "{name} teď nelze přijímat: všechny tunery jsou obsazené na jiné frekvenci"
+
+msgid "{name} cannot be received now: no suitable tuner is connected"
+msgstr "{name} teď nelze přijímat: není připojen žádný vhodný tuner"

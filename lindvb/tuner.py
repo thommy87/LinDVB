@@ -1821,6 +1821,57 @@ class TunerManager(GObject.Object):
         return (channel.encrypted and self.ca_factory is not None and
                 self.settings.get("ca_provider", "none") not in ("none", ""))
 
+    @staticmethod
+    def _connected(profile):
+        """True if the tuner is there now. Network tuners count as connected:
+        only tuning them shows whether the server answers."""
+        return tunerprofiles.is_network(profile) or bool(os.environ.get("LINDVB_TEST_TS")) or \
+            os.path.exists(f"/dev/dvb/adapter{profile['adapter']}/"
+                           f"frontend{int(profile.get('frontend', 0) or 0)}")
+
+    def connected_profiles(self):
+        """profiles() without the tuners that are not plugged in or that
+        Linux has not recognised."""
+        return [p for p in self.profiles() if self._connected(p)]
+
+    def why_unreachable(self, channel, profiles=None):
+        """Why the live view cannot switch to *channel* now: "" (it can),
+        "missing" (no connected tuner receives its kind of channel) or "busy"
+        (recordings hold the tuners that do, on other transponders).
+
+        Internet and Tvheadend channels need no tuner here. The live view and
+        a channel analysis give their tuner up, so they keep nothing busy.
+        *profiles*: connected_profiles(), when it is known already."""
+        if delivery.family(channel.delsys) == "ip" or channel.tvh_server:
+            return ""
+        profiles = self.connected_profiles() if profiles is None else profiles
+        try:
+            tunerprofiles.choose(channel, "live", profiles, self.captures, self.settings,
+                                 can_share=not self._needs_own_descrambler(channel))
+        except tunerprofiles.NoTuner:
+            return "busy" if any(tunerprofiles.supports(p, channel.delsys)
+                                 for p in profiles) else "missing"
+        return ""
+
+    def reach_state(self, profiles):
+        """What why_unreachable() depends on besides the channel, to compare:
+        while it stays the same, so do the answers."""
+        return (repr(profiles), self.settings.get("ca_provider", "none"),
+                tuple(self.settings.get(k) for k in ("lnb_lof1", "lnb_lof2", "lnb_slof")),
+                # a tuner only the live view or an analysis uses is given up
+                # for another channel, so zapping alone changes nothing
+                tuple((a, tuple(sorted(getattr(cap, "channels", None) or (cap.channel.key,))))
+                      for a, cap in sorted(self.captures.items())
+                      if set(cap.users) - {"live", ANALYSIS}))
+
+    def _choice_profiles(self, channel):
+        """The tuners to choose from for *channel*: the connected ones, or all
+        when none of these receives it (tuning then reports the error)."""
+        profiles = self.profiles()
+        there = [p for p in profiles if self._connected(p)]
+        return there if any(tunerprofiles.supports(p, channel.delsys) for p in there) \
+            else profiles
+
     def acquire(self, channel, user):
         debuglog.write("Tuner", f"acquire for {user}: {debuglog.describe_channel(channel)}")
         try:
@@ -1845,7 +1896,8 @@ class TunerManager(GObject.Object):
         if channel.is_iptv:
             return self._acquire_stream(channel, user)
         try:
-            how = tunerprofiles.choose(channel, user, self.profiles(), self.captures,
+            how = tunerprofiles.choose(channel, user, self._choice_profiles(channel),
+                                       self.captures,
                                        self.settings,
                                        can_share=not self._needs_own_descrambler(channel))
         except tunerprofiles.NoTuner as e:
