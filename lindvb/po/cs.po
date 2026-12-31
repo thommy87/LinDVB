@@ -7850,3 +7850,18 @@ msgstr "Server seznamu služeb odmítá přístup (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Obsluhuje jen přijímače, které zná. Dosavadní seznam kanálů zůstává v použití; vyberte jiný seznam."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Zobrazí řádky, které obsahují tento text. | odděluje alternativy, = na začátku vyžaduje celou hodnotu, ! na začátku zobrazí ostatní."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Čísla kanálů: 5, 100-199, >850 nebo <10, více oddělených čárkami; ! na začátku zobrazí ostatní."
+
+msgid "Filter {column}"
+msgstr "Filtrovat {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Vybrat všechny kanály v seznamu (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Vymazat filtry sloupců"

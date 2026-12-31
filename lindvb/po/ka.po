@@ -7796,3 +7796,18 @@ msgstr "სერვისების სიის სერვერი უა
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "ის მხოლოდ ნაცნობ მიმღებებს ემსახურება. მიმდინარე არხების სია რჩება გამოყენებაში; აირჩიეთ სხვა სია."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "აჩვენებს რიგებს, რომლებიც შეიცავს ამ ტექსტს. | ყოფს ალტერნატივებს, = წინ მოითხოვს მთელ მნიშვნელობას, ! წინ აჩვენებს დანარჩენს."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "არხების ნომრები: 5, 100-199, >850 ან <10, რამდენიმე მძიმით გამოყოფილი; ! წინ აჩვენებს დანარჩენს."
+
+msgid "Filter {column}"
+msgstr "ფილტრი: {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "სიის ყველა არხის მონიშვნა (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "სვეტების ფილტრების გასუფთავება"

@@ -7204,3 +7204,18 @@ msgstr "सेवा सूची का सर्वर पहुँच से 
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "यह केवल उन्हीं रिसीवरों को सेवा देता है जिन्हें यह जानता है। मौजूदा चैनल सूची उपयोग में रहती है; कोई दूसरी सूची चुनें।"
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "वे पंक्तियाँ दिखाता है जिनमें यह पाठ है। | विकल्पों को अलग करता है, आगे = पूरा मान माँगता है, आगे ! बाकी दिखाता है।"
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "चैनल नंबर: 5, 100-199, >850 या <10, कई को अल्पविराम से अलग करें; आगे ! बाकी दिखाता है।"
+
+msgid "Filter {column}"
+msgstr "{column} फ़िल्टर करें"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "सूची के सभी चैनल चुनें (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "कॉलम फ़िल्टर साफ़ करें"

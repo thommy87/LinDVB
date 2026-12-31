@@ -7779,3 +7779,18 @@ msgstr "El servidor de la lista de servicios deniega el acceso (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Solo atiende a los receptores que conoce. La lista de canales actual sigue en uso; elige otra lista."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Muestra las filas que contienen este texto. | separa alternativas, = delante exige el valor completo, ! delante muestra las demás."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Números de canal: 5, 100-199, >850 o <10, varios separados por comas; ! delante muestra los demás."
+
+msgid "Filter {column}"
+msgstr "Filtrar {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Seleccionar todos los canales de la lista (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Borrar los filtros de columna"

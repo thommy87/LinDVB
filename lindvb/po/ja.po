@@ -7777,3 +7777,18 @@ msgstr "サービスリストのサーバーがアクセスを拒否していま
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "このサーバーは既知の受信機にのみ応答します。現在のチャンネルリストはそのまま使用されます。別のリストを選んでください。"
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "このテキストを含む行を表示します。| で候補を区切り、先頭の = は値全体の一致、先頭の ! はそれ以外を表示します。"
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "チャンネル番号: 5、100-199、>850、<10 など。複数はカンマで区切ります。先頭の ! はそれ以外を表示します。"
+
+msgid "Filter {column}"
+msgstr "{column} で絞り込み"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "リストのすべてのチャンネルを選択 (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "列フィルターをクリア"

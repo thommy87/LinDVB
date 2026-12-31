@@ -7850,3 +7850,18 @@ msgstr "De server van de servicelijst weigert de toegang (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Hij bedient alleen ontvangers die hij kent. De huidige zenderlijst blijft in gebruik; kies een andere lijst."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Toont de rijen die deze tekst bevatten. | scheidt alternatieven, = ervoor vereist de hele waarde, ! ervoor toont de andere."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Zendernummers: 5, 100-199, >850 of <10, meerdere gescheiden door komma's; ! ervoor toont de andere."
+
+msgid "Filter {column}"
+msgstr "Filter {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Alle zenders in de lijst selecteren (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Kolomfilters wissen"

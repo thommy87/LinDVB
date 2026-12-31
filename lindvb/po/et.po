@@ -7850,3 +7850,18 @@ msgstr "Teenuseloendi server keelab juurdepääsu (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "See teenindab ainult vastuvõtjaid, keda tunneb. Senine kanaliloend jääb kasutusse; vali teine loend."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Näitab ridu, mis sisaldavad seda teksti. | eraldab alternatiive, = ees nõuab kogu väärtust, ! ees näitab ülejäänuid."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Kanalinumbrid: 5, 100-199, >850 või <10, mitu komadega eraldatult; ! ees näitab ülejäänuid."
+
+msgid "Filter {column}"
+msgstr "Filtreeri {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Vali loendist kõik kanalid (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Tühjenda veerufiltrid"

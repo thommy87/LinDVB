@@ -8,7 +8,7 @@ from pathlib import Path
 
 from gi.repository import Gdk, Gio, GLib, GObject, Gst, Gtk, Pango
 
-from .. import chansort, listfilter
+from .. import chansort, colfilter, listfilter
 from ..channels import Channel, number_order
 from .. import hwaccel, updatecheck
 from ..config import DATA_DIR
@@ -1950,14 +1950,53 @@ class EditorWindow(Gtk.Window):
 
         def name(c):
             return sh(c).name + ("  ✎" if self._pending(c) else "")
-        for title, fn, expand in ((("#", lambda c: str(self._num.get(id(c), "")), False),
-                                   (_("Name"), name, True),
-                                   (_("Group"), lambda c: sh(c).root, False),
-                                   (_("Category"), lambda c: sh(c).category, False),
-                                   (_("Type"), lambda c: sh(c).delsys, False))):
-            self.view.append_column(self._text_column(title, fn, expand))
+        self._cf_cols = {}           # column -> its key in self.colfilter
+        for key, title, fn, width in (("#", "#", lambda c: str(self._num.get(id(c), "")), 52),
+                                      ("name", _("Name"), name, 0),
+                                      ("root", _("Group"), lambda c: sh(c).root, 110),
+                                      ("category", _("Category"), lambda c: sh(c).category, 90),
+                                      ("delsys", _("Type"), lambda c: sh(c).delsys, 70)):
+            col = self._text_column(title, fn, not width)
+            if width:
+                col.set_fixed_width(width)
+            col.connect("notify::fixed-width", self._sync_colfilters)
+            self._cf_cols[col] = key
+            self.view.append_column(col)
         self.view.insert_column(4, self._fav_column())
         self.sel.connect("selection-changed", lambda *_: self._on_select())
+
+        # a filter field above each column; "select all" then takes every row
+        # they let through, for Delete (lindvb.colfilter)
+        self.colfilter = {}
+        self._cf_fixed = Gtk.Fixed()
+        text_tip = _("Shows the rows that contain this text. | separates alternatives, "
+                     "= in front matches the whole value, ! in front shows the others.")
+        num_tip = _("Channel numbers: 5, 100-199, >850 or <10, several separated by "
+                    "commas; ! in front shows the others.")
+        for col, key in self._cf_cols.items():
+            title = col.get_title()
+            e = Gtk.Entry(placeholder_text=title, width_chars=1,
+                          tooltip_text=num_tip if key == "#" else text_tip)
+            e.update_property([Gtk.AccessibleProperty.LABEL],
+                              [_("Filter {column}").format(column=title)])
+            e.connect("changed", lambda *_: self._colfilter_changed())
+            self.colfilter[key] = e
+            self._cf_fixed.put(e, 0, 0)
+        # the fields follow the columns; wider than the list they are cut off
+        cf_row = Gtk.ScrolledWindow(child=self._cf_fixed, propagate_natural_height=True,
+                                    hscrollbar_policy=Gtk.PolicyType.EXTERNAL,
+                                    vscrollbar_policy=Gtk.PolicyType.NEVER)
+        self._cf_idle = 0
+        sel_all = Gtk.Button(icon_name="edit-select-all-symbolic",
+                             tooltip_text=_("Select all channels in the list (Ctrl+A)"))
+        sel_all.update_property([Gtk.AccessibleProperty.LABEL],
+                                [_("Select all channels in the list (Ctrl+A)")])
+        sel_all.connect("clicked", lambda *_: self.select_all_rows())
+        clear = Gtk.Button(icon_name="edit-clear-all-symbolic",
+                           tooltip_text=_("Clear the column filters"))
+        clear.update_property([Gtk.AccessibleProperty.LABEL], [_("Clear the column filters")])
+        clear.connect("clicked", lambda *_: self.clear_colfilters())
+        self._colfilter_timer = 0
         self.count = Gtk.Label(xalign=0, css_classes=["lv-hint"])
         self.sort_hint = Gtk.Label(xalign=1, hexpand=True, css_classes=["lv-hint"])
 
@@ -1967,8 +2006,15 @@ class EditorWindow(Gtk.Window):
         frow = Gtk.Box(spacing=6)
         for d in (self.type_dd, self.group_dd, self.sort_dd):
             frow.append(d)
+        frow.append(sel_all)
+        frow.append(clear)
         left.append(frow)
-        left.append(Gtk.Frame(child=scrolled(self.view)))
+        table = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        table.append(cf_row)
+        list_sw = scrolled(self.view)
+        list_sw.get_hadjustment().connect("value-changed", self._sync_colfilters)
+        table.append(Gtk.Frame(child=list_sw))
+        left.append(table)
         crow = Gtk.Box(spacing=6)
         crow.append(self.count)
         crow.append(self.sort_hint)
@@ -2116,6 +2162,14 @@ class EditorWindow(Gtk.Window):
                 action=Gtk.CallbackAction.new(lambda *_a, fn=fn: (fn(), True)[1])))
         self.add_controller(keys)
         self.connect("close-request", self._on_close_request)
+        self.connect("destroy", lambda *_: [GLib.source_remove(t) for t in
+                                            (self._colfilter_timer, self._cf_idle) if t])
+        # the filter fields follow the columns: after a resize of the window,
+        # the divider or a column
+        for obj, prop in ((self, "default-width"), (self, "maximized"),
+                          (self, "fullscreened"), (paned, "position")):
+            obj.connect(f"notify::{prop}", self._sync_colfilters)
+        self.view.connect("map", self._sync_colfilters)
 
         self._fill_groups()
         self._fill_fav_lists()
@@ -2584,6 +2638,8 @@ class EditorWindow(Gtk.Window):
         # the channels the last channel search added or updated (lindvb.ui.scan)
         last = self.app.settings.get("last_scan") or {}
         scanned = set(last.get("new" if f == "scan_new" else "updated", ()))
+        cf = {k: e.get_text() for k, e in getattr(self, "colfilter", {}).items()
+              if e.get_text().strip()}
         out = []
         for c, n in numbered:
             s = self._shown(c)
@@ -2605,10 +2661,78 @@ class EditorWindow(Gtk.Window):
                     continue
             if q and not listfilter.search_matches(q, n, s.name):
                 continue
+            if cf and not colfilter.row_matches(cf, {"#": n, "name": s.name, "root": s.root,
+                                                     "category": s.category,
+                                                     "delsys": s.delsys}):
+                continue
             out.append(c)
         if srt != "number":
             out.sort(key=lambda c: chansort.sort_key(self._shown(c), srt), reverse=srt == "za")
         return out
+
+    def _colfilter_changed(self):
+        # typing: one rebuild once the typing pauses, not one per key
+        if self._colfilter_timer:
+            GLib.source_remove(self._colfilter_timer)
+
+        def run():
+            self._colfilter_timer = 0
+            self.refresh()
+            return False
+        self._colfilter_timer = GLib.timeout_add(200, run)
+
+    def _sync_colfilters(self, *_a):
+        """Place the filter fields over their columns, once the columns have
+        their new widths."""
+        if self._cf_idle:
+            return
+
+        def run():
+            self._cf_idle = 0
+            self._place_colfilters()
+            return False
+        # an idle after GTK's layout pass (which runs at a higher priority)
+        self._cf_idle = GLib.idle_add(run, priority=GLib.PRIORITY_LOW)
+
+    def _place_colfilters(self):
+        header = self.view.get_first_child()
+        if header is None:
+            return
+        # where each column title starts; a column reaches to the next one
+        starts = []
+        w = header.get_first_child()
+        while w is not None:
+            ok, b = w.compute_bounds(self._cf_fixed)
+            if ok and w.get_visible():
+                starts.append(b.get_x())
+            w = w.get_next_sibling()
+        ok, hb = header.compute_bounds(self._cf_fixed)
+        cols = [c for c in self.view.get_columns() if c.get_visible()]
+        if not ok or not starts or len(starts) != len(cols):
+            return
+        starts.sort()
+        ends = starts[1:] + [hb.get_x() + hb.get_width()]
+        for col, x, end in zip(cols, starts, ends):
+            width = end - x
+            key = self._cf_cols.get(col)
+            if key is None:
+                continue
+            e = self.colfilter[key]
+            e.set_size_request(max(int(width) - 4, 24), -1)
+            self._cf_fixed.move(e, x + 1, 0)
+
+    def clear_colfilters(self):
+        for e in self.colfilter.values():
+            e.set_text("")
+
+    def select_all_rows(self):
+        """Select every row the filters let through (as Ctrl+A), for Delete."""
+        if self._colfilter_timer:              # a filter still being typed first
+            GLib.source_remove(self._colfilter_timer)
+            self._colfilter_timer = 0
+            self.refresh()
+        self.view.grab_focus()
+        self.sel.select_all()
 
     def _rows(self):
         return [self.store.get_item(i).data for i in range(self.store.get_n_items())]
@@ -2628,6 +2752,7 @@ class EditorWindow(Gtk.Window):
         self.count.set_text(_("{n} of {total}").format(n=len(items), total=len(self.order)))
         self._select_row(self.current)
         self._update_buttons()
+        self._sync_colfilters()           # the # column can change width
 
     def _select_row(self, c):
         """Select the row of ``c`` without loading it again."""

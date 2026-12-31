@@ -7850,3 +7850,18 @@ msgstr "Serverul listei de servicii refuză accesul (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Deservește doar receptoarele pe care le cunoaște. Lista de canale actuală rămâne în uz; alegeți altă listă."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Afișează rândurile care conțin acest text. | separă alternativele, = în față cere valoarea întreagă, ! în față le afișează pe celelalte."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Numere de canal: 5, 100-199, >850 sau <10, mai multe separate prin virgule; ! în față le afișează pe celelalte."
+
+msgid "Filter {column}"
+msgstr "Filtrează {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Selectează toate canalele din listă (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Golește filtrele de coloană"
