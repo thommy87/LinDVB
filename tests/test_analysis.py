@@ -606,6 +606,7 @@ def test_look_dry_pauses_and_goes_on(monkeypatch):
         _token=1, playbin=types.SimpleNamespace(set_state=states.append), capture=capture,
         paused=False, _played=True, plays_stream_capture=lambda: True, feeder=feeder,
         _dry_since=None, rebuffers=0, _delay=0.0, _admix=None,
+        _dry_reserve=player_mod.DRY_RESUME_SECONDS, _dry_went_on=None, _dry_capture=None,
         emit=lambda *a: emitted.append(a))
     p._hold_for_data = lambda hold, ahead=0: player_mod.Player._hold_for_data(p, hold, ahead)
     look = lambda: player_mod.Player._look_dry(p, 1)  # noqa: E731
@@ -616,4 +617,26 @@ def test_look_dry_pauses_and_goes_on(monkeypatch):
     bounds[1] += 150_000
     assert look() and p._dry_since is None and states[-1] == player_mod.Gst.State.PLAYING
     assert emitted[-1] == ("buffering", 100) and p._delay >= 0.0
+    # dry again right away: now it waits for 6 s
+    p.feeder.reader.offset = bounds[1]
+    assert look() and p._dry_since is not None and p._dry_reserve == 6.0
+    bounds[1] += 300_000                              # 3 s: not enough now
+    assert look() and p._dry_since is not None and emitted[-1] == ("buffering", 50)
+    bounds[1] += 300_000
+    assert look() and p._dry_since is None
     assert not player_mod.Player._look_dry(p, 2)      # another channel: the timer ends
+
+
+def test_dry_reserve_grows_on_a_line_too_slow_and_shrinks_again():
+    """Issue 205: Home 4K ran dry every 15 s and waited 3 s each time; the
+    reserve doubles while it keeps running dry, and is back to 3 s once the
+    stream kept up for a while."""
+    from lindvb.player import DRY_RESUME_MAX, DRY_RESUME_SECONDS, dry_reserve
+    r = dry_reserve(DRY_RESUME_SECONDS, None)
+    assert r == DRY_RESUME_SECONDS
+    for want in (6, 12, 24, 24):
+        r = dry_reserve(r, 15.0)
+        assert r == want
+    assert r == DRY_RESUME_MAX
+    assert dry_reserve(r, 90.0) == r                  # in between: kept
+    assert dry_reserve(r, 300.0) == DRY_RESUME_SECONDS
