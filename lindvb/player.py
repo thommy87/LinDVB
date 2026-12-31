@@ -547,6 +547,24 @@ def capture_buffer(end, read_offset, level, limit, byte_rate):
 DRY_LOOK_MS = 200
 DRY_EMPTY_BYTES = TS_PACKET * 64         # about 12 KB: nothing left ahead
 DRY_RESUME_SECONDS = 3.0
+# A line that cannot carry the stream runs dry again and again (every 15 s
+# with 3 s waits). Each time it runs dry within DRY_AGAIN_SECONDS of going
+# on, the reserve to wait for doubles, up to DRY_RESUME_MAX: fewer, longer
+# waits. After DRY_CALM_SECONDS without running dry it is back to the start.
+DRY_RESUME_MAX = 24.0
+DRY_AGAIN_SECONDS = 60.0
+DRY_CALM_SECONDS = 120.0
+
+
+def dry_reserve(reserve, since_going_on, start=DRY_RESUME_SECONDS, most=DRY_RESUME_MAX,
+                again=DRY_AGAIN_SECONDS, calm=DRY_CALM_SECONDS):
+    """The reserve (s) to wait for when the stream ran dry once more,
+    *since_going_on* s after playback last went on (None: the first time)."""
+    if since_going_on is None or since_going_on >= calm:
+        return start
+    if since_going_on < again:
+        return min(most, reserve * 2)
+    return reserve
 
 
 def dry_step(holding, ahead, byte_rate, empty=DRY_EMPTY_BYTES, resume=DRY_RESUME_SECONDS):
@@ -891,6 +909,9 @@ class Player(GObject.Object):
         # waiting for an internet stream that came in too slowly (dry_step)
         self._dry_timer = 0
         self._dry_since = None           # time.time() since playback waits
+        self._dry_reserve = DRY_RESUME_SECONDS   # s to wait for (dry_reserve)
+        self._dry_went_on = None         # time.time() playback last went on
+        self._dry_capture = None         # the capture these belong to
         self._bcues = None              # the subtitle cues in the buffer (vttdraw.BufferCues)
         self._arib_tracks = []          # ARIB captions: [(PID, language number, code)]
         self._arib = None               # and their renderer (subrender.AribRenderer)
@@ -1368,7 +1389,8 @@ class Player(GObject.Object):
             return True
         ahead = capture_buffer(end, f.reader.offset, level, None, None)["ahead_bytes"]
         holding = self._dry_since is not None
-        now_holding, pct = dry_step(holding, ahead, self.capture.byte_rate() if end else 0)
+        now_holding, pct = dry_step(holding, ahead, self.capture.byte_rate() if end else 0,
+                                    resume=self._dry_reserve if holding else DRY_RESUME_SECONDS)
         if now_holding != holding:
             self._hold_for_data(now_holding, ahead)
         if now_holding or holding:
@@ -1379,15 +1401,20 @@ class Player(GObject.Object):
         """Pause playback until the stream brought enough again, or go on."""
         if hold:
             self._dry_since = time.time()
+            if self._dry_capture is not self.capture:
+                self._dry_capture, self._dry_went_on = self.capture, None
+            since = None if self._dry_went_on is None else self._dry_since - self._dry_went_on
+            self._dry_reserve = dry_reserve(self._dry_reserve, since)
             self.rebuffers += 1
             debuglog.write("Player", f"the stream ran dry ({ahead} bytes ahead); "
-                                     f"waiting for {DRY_RESUME_SECONDS:.0f} s of it")
+                                     f"waiting for {self._dry_reserve:.0f} s of it")
             self.playbin.set_state(Gst.State.PAUSED)
             if self._admix is not None:
                 self._admix.pause()
             return
         waited = time.time() - self._dry_since
         self._dry_since = None
+        self._dry_went_on = time.time()
         self._delay += waited            # that far further behind live now
         debuglog.write("Player", f"going on after waiting {waited:.1f} s for the stream")
         self.playbin.set_state(Gst.State.PLAYING)
