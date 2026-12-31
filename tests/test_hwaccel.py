@@ -170,6 +170,70 @@ def test_sd_gets_the_better_deinterlacing(size, method):
         pipe.set_state(Gst.State.NULL)
 
 
+def _through_edge_trim(mode, height):
+    """Twelve times the same picture with a black line at both edges, through the
+    deinterlacer and EdgeTrim: (rows of each picture, caps, trim)."""
+    gi = pytest.importorskip("gi")
+    gi.require_version("Gst", "1.0")
+    from gi.repository import Gst
+    Gst.init(None)
+    if not all(Gst.ElementFactory.find(f) for f in
+               ("deinterlace", "videocrop", "capssetter", "appsrc", "appsink")):
+        pytest.skip("GStreamer elements missing")
+    width = 64
+    pipe = Gst.Pipeline.new(None)
+    src, sink = Gst.ElementFactory.make("appsrc"), Gst.ElementFactory.make("appsink")
+    src.set_property("format", Gst.Format.TIME)
+    src.set_property("caps", Gst.Caps.from_string(
+        f"video/x-raw,format=I420,width={width},height={height},framerate=25/1,"
+        f"pixel-aspect-ratio=64/45,interlace-mode={mode}"
+        + (",field-order=top-field-first" if mode == "interleaved" else "")))
+    sink.set_property("sync", False)
+    deint, trim = hwaccel.make_deinterlacer(None), hwaccel.EdgeTrim()
+    trim.watch(deint)
+    for e in (src, deint, trim.element, sink):
+        pipe.add(e)
+    assert src.link(deint) and deint.link(trim.element) and trim.element.link(sink)
+    picture = (bytes(width) + bytes([200]) * width * (height - 2) + bytes(width)
+               + bytes([128]) * (width * height // 2))
+    pictures, caps = [], None
+    try:
+        pipe.set_state(Gst.State.PLAYING)
+        for i in range(12):
+            buf = Gst.Buffer.new_wrapped(picture)
+            buf.pts, buf.duration = i * 40 * Gst.MSECOND, 40 * Gst.MSECOND
+            src.emit("push-buffer", buf)
+        src.emit("end-of-stream")
+        while (sample := sink.emit("try-pull-sample", 5 * Gst.SECOND)) is not None:
+            caps = sample.get_caps().get_structure(0)
+            data = sample.get_buffer().extract_dup(0, sample.get_buffer().get_size())
+            rows = caps.get_int("height")[1]            # the brightness only
+            pictures.append([data[i * width:(i + 1) * width] for i in range(rows)])
+    finally:
+        pipe.set_state(Gst.State.NULL)
+    assert len(pictures) >= 12
+    return pictures, caps, trim
+
+
+@pytest.mark.parametrize("height", [576, 1080])
+def test_edges_of_a_deinterlaced_picture_stand_still(height):
+    """The outermost lines jumped up and down with every field."""
+    pictures, caps, trim = _through_edge_trim("interleaved", height)
+    assert caps.get_int("height")[1] == height - 4 and trim.height == height
+    for rows in pictures[4:-4]:
+        assert rows[0] == rows[1] == rows[-1] == rows[height // 2]
+    # the picture keeps its shape: height times 45/64 before and after
+    _ok, n, d = caps.get_fraction("pixel-aspect-ratio")
+    assert n * height * 45 == d * (height - 4) * 64
+
+
+def test_progressive_pictures_keep_all_lines():
+    pictures, caps, trim = _through_edge_trim("progressive", 576)
+    assert caps.get_int("height")[1] == 576 and trim.height is None
+    assert caps.get_fraction("pixel-aspect-ratio")[1:] == (64, 45)
+    assert not any(pictures[5][0]) and not any(pictures[5][-1])
+
+
 # The stream of HotBird 4K1: HEVC 10 bit in 2160p, which NVDEC hands out as
 # P010. "deinterlace" lets it pass untouched, but none of its methods can
 # work on it, and setting "method" then aborts the whole program.

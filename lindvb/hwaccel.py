@@ -200,6 +200,80 @@ def deinterlaceable(fmt):
     return fmt in DEINTERLACE_FORMATS
 
 
+# Lines left out at the top and at the bottom of a deinterlaced picture
+EDGE_LINES = 2
+
+
+class EdgeTrim:
+    """Leaves out the outermost lines of a deinterlaced picture.
+
+    Each picture is made from one field, which has only every other line. The
+    first and the last line have a neighbour on one side only, so GStreamer's
+    "deinterlace" fills them with a copy of the next line in every second
+    picture: they jump up and down 50 times a second even when nothing moves
+    (most visible where the channel sends a black line at the edge).
+
+    *element* goes behind the deinterlacer. It takes EDGE_LINES lines off at
+    the top and the bottom and corrects the pixel aspect ratio, so the picture
+    keeps its shape. Progressive video passes untouched. :meth:`watch` tells
+    it which deinterlacers work in front of it.
+    """
+
+    def __init__(self):
+        from gi.repository import Gst
+        self.height = None              # the full height while lines are left out
+        self._interlaced = {}
+        self._crop = Gst.ElementFactory.make("videocrop")
+        self._par = Gst.ElementFactory.make("capssetter")
+        self.element = None
+        if self._crop is None or self._par is None:
+            return
+        self.element = Gst.Bin.new("edgetrim")
+        self.element.add(self._crop)
+        self.element.add(self._par)
+        self._crop.link(self._par)
+        pad = self._crop.get_static_pad("sink")
+        self.element.add_pad(Gst.GhostPad.new("sink", pad))
+        self.element.add_pad(Gst.GhostPad.new("src", self._par.get_static_pad("src")))
+        pad.add_probe(Gst.PadProbeType.EVENT_DOWNSTREAM, self._on_event)
+
+    def watch(self, deinterlacer):
+        """Note whether *deinterlacer* gets interlaced video."""
+        from gi.repository import Gst
+        if self.element is not None:
+            deinterlacer.get_static_pad("sink").add_probe(
+                Gst.PadProbeType.EVENT_DOWNSTREAM, self._on_source_event, id(deinterlacer))
+
+    def _on_source_event(self, _pad, info, key):
+        from gi.repository import Gst
+        event = info.get_event()
+        if event.type == Gst.EventType.CAPS:
+            st = event.parse_caps().get_structure(0)
+            self._interlaced[key] = (
+                (st.get_string("interlace-mode") or "progressive") != "progressive"
+                and deinterlaceable(st.get_string("format")))
+        return Gst.PadProbeReturn.OK
+
+    def _on_event(self, _pad, info):
+        from gi.repository import Gst
+        event = info.get_event()
+        if event.type == Gst.EventType.CAPS:
+            st = event.parse_caps().get_structure(0)
+            ok, height = st.get_int("height")
+            trim = ok and height > 8 * EDGE_LINES and any(self._interlaced.values())
+            caps = "video/x-raw"
+            if trim:
+                ok, n, d = st.get_fraction("pixel-aspect-ratio")
+                if not ok or not n or not d:
+                    n = d = 1
+                caps += f",pixel-aspect-ratio={n * (height - 2 * EDGE_LINES)}/{d * height}"
+            self.height = height if trim else None
+            self._par.set_property("caps", Gst.Caps.from_string(caps))
+            for side in ("top", "bottom"):
+                self._crop.set_property(side, EDGE_LINES if trim else 0)
+        return Gst.PadProbeReturn.OK
+
+
 def follow_picture_size(element):
     """Let GStreamer's software "deinterlace" *element* use YADIF for SD.
     Its default ("linear") shows only half of the lines at a time, also where
