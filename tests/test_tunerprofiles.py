@@ -428,3 +428,54 @@ def test_usb_bus_numbers_do_not_count(tmp_path):
     on = [p for p in s["tuners"] if p["enabled"]]
     assert [(p["adapter"], p["port"]) for p in on] == \
         [(0, "pci0000:00/0000:00:1c.5/0000:06:00.1/usb/1#0")]
+
+
+P1 = "pci0000:00/0000:00:1c.5/0000:06:00.1/usb/1#0"
+P2 = "pci0000:00/0000:00:1c.5/0000:06:00.3/usb/1#0"
+TODAY = {(0, 0): P1, (1, 0): P2}          # Dual Port 1 (the antenna) is adapter 0 today
+
+
+def _cinergy_saved():
+    """The settings saved on a boot where Port 2 was adapter 0."""
+    return dict(SETTINGS, adapters=[1], tuners=[
+        dict(prof(0), name="TerraTec Cinergy S2 PCIe Dual Port 2", enabled=False),
+        dict(prof(1), name="TerraTec Cinergy S2 PCIe Dual Port 1")])
+
+
+def _cinergy_now():
+    return [dict(prof(0), name="TerraTec Cinergy S2 PCIe Dual Port 1"),
+            dict(prof(1), name="TerraTec Cinergy S2 PCIe Dual Port 2")]
+
+
+def test_older_profiles_found_by_name_on_a_swapped_boot():
+    """The first start with ports is on a boot with the numbers swapped: the
+    tuner switched on is found by its name, not taken at its old number."""
+    s = _cinergy_saved()
+    assert tp.remember_ports(s, ports=TODAY, detect=_cinergy_now)
+    by = {p["name"][-6:]: p for p in s["tuners"]}
+    assert (by["Port 1"]["adapter"], by["Port 1"]["port"], by["Port 1"]["enabled"]) == \
+        (0, P1, True)
+    assert (by["Port 2"]["adapter"], by["Port 2"]["port"]) == (1, P2)
+    assert s["adapters"] == [0]
+    assert [p["port"] for p in tp.active_profiles(s, ports=lambda: TODAY)] == [P1]
+
+
+def test_tuner_without_port_does_not_take_another_tuners_port():
+    """One tuner has its port, the other none and its old number is the first
+    one's now: it gets no port, and the tuner switched on stays in use."""
+    s = _cinergy_saved()
+    s["tuners"][1]["port"] = P1                    # saved yesterday at adapter 1
+    for t in s["tuners"]:
+        t["name"] = "Same card"                    # no help from the names
+    assert tp.remember_ports(s, ports=TODAY)
+    ports = [p.get("port") for p in s["tuners"]]
+    assert ports.count(P1) == 1
+    active = tp.active_profiles(s, ports=lambda: TODAY)
+    assert [(p["adapter"], p["port"]) for p in active] == [(0, P1)]
+
+
+def test_identical_names_fall_back_to_the_number():
+    saved = [dict(prof(0), name="Stick"), dict(prof(1), name="Stick", priority=5)]
+    out = tp.follow_ports(saved, {(0, 0): A, (1, 0): B}, names={(0, 0): "Stick",
+                                                                (1, 0): "Stick"})
+    assert [(p["adapter"], p["port"], p["priority"]) for p in out] == [(0, A, 0), (1, B, 5)]

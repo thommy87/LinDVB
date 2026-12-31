@@ -236,9 +236,12 @@ def _pair(saved, detected):
     """{index in *saved*: detected profile} for the local tuners.
 
     A saved tuner with a port finds the frontend at that port first, whatever
-    its adapter number is now. The others (saved before the port was kept,
-    or a stick moved to another USB port) take the frontend at their adapter
-    number, if no saved tuner found it by its port.
+    its adapter number is now. A tuner saved before the port was kept finds
+    the frontend with its device name, when exactly one saved tuner and one
+    frontend have that name (the two halves of a dual card often have names
+    of their own: "Dual Port 1", "Dual Port 2"). The rest (identical tuners
+    saved without a port, a stick moved to another USB port) take the
+    frontend at their adapter number, if no saved tuner found it before.
     """
     pairs = {}
     free = list(detected)
@@ -250,6 +253,17 @@ def _pair(saved, detected):
                 pairs[i] = d
                 free.remove(d)
                 break
+    unported = [i for i, p in enumerate(saved)
+                if not is_network(p) and not p.get("port") and i not in pairs]
+    for i in unported:
+        name = (saved[i].get("name") or "").strip()
+        if not name or name == f"Adapter {saved[i].get('adapter', 0)}":
+            continue
+        same = [d for d in free if (d.get("name") or "").strip() == name]
+        if len(same) == 1 and sum((saved[j].get("name") or "").strip() == name
+                                  for j in unported) == 1:
+            pairs[i] = same[0]
+            free.remove(same[0])
     for i, p in enumerate(saved):
         if is_network(p) or i in pairs:
             continue
@@ -304,26 +318,29 @@ def merge_profiles(saved, detected, legacy_adapters=None):
     return out
 
 
-def follow_ports(saved, ports, drop_missing=True):
+def follow_ports(saved, ports, drop_missing=True, names=None):
     """The local tuners of *saved* at the adapter numbers they have now.
 
-    *ports* is :func:`frontend_ports`. A tuner whose port is known but not
-    connected now is left out when another tuner has its adapter number now,
-    so it does not tune that one (kept as it is with *drop_missing* False).
-    Without ports (no sysfs) nothing changes.
+    *ports* is :func:`frontend_ports`, *names* {(adapter, frontend): device
+    name} helps to find tuners saved without a port (see :func:`_pair`). A
+    tuner that is not found is left out when another tuner has its adapter
+    number now, so it does not tune that one (kept as it is with
+    *drop_missing* False). Without ports (no sysfs) nothing changes.
     """
     if not ports:
         return [dict(p) for p in saved]
-    detected = [{"adapter": a, "frontend": f, "port": port} for (a, f), port in ports.items()]
+    names = names or {}
+    detected = [{"adapter": a, "frontend": f, "port": port, "name": names.get((a, f), "")}
+                for (a, f), port in sorted(ports.items())]
     pairs = _pair(saved, detected)
     out = []
     for i, p in enumerate(saved):
         q = dict(p)
         if i in pairs:
             _take(q, pairs[i])
-        elif drop_missing and not is_network(q) and q.get("port") and \
+        elif drop_missing and not is_network(q) and \
                 (q["adapter"], q.get("frontend", 0)) in ports:
-            continue                         # missing; the number is another tuner's now
+            continue                         # not found; the number is another tuner's now
         out.append(q)
     return out
 
@@ -333,7 +350,9 @@ def remember_ports(settings, ports=None, detect=None):
     survives a restart that numbers the adapters in another order.
 
     Saved tuner profiles take the port of the frontend they use now (those
-    saved before the port was kept) and their current adapter number; the
+    saved before the port was kept, found by their device name or else by
+    their adapter number, see :func:`_pair`; *detect()* gives the names) and
+    their current adapter number; the
     older adapter list (only numbers) becomes tuner profiles as long as it
     still names the tuners the user chose. Returns True if *settings* changed.
     """
@@ -353,15 +372,12 @@ def remember_ports(settings, ports=None, detect=None):
             p.pop("present", None)
         settings["tuners"] = new
         return True
-    moved = follow_ports(tuners, ports, drop_missing=False)
-    new = []
-    for p in moved:
-        p = dict(p)
-        if not is_network(p) and not p.get("port"):
-            port = ports.get((p["adapter"], p.get("frontend", 0)))
-            if port:
-                p["port"] = port
-        new.append(p)
+    names = {}
+    if detect is not None and any(not is_network(p) and not p.get("port") for p in tuners):
+        names = {(d["adapter"], d.get("frontend", 0)): d.get("name", "") for d in detect()}
+    # a tuner found now takes its port; one not found keeps none, so that it
+    # cannot claim the port of another tuner
+    new = follow_ports(tuners, ports, drop_missing=False, names=names)
     if new == list(tuners):
         return False
     settings["tuners"] = new
