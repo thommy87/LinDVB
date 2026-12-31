@@ -11,6 +11,7 @@ import re
 import threading
 import time
 import urllib.parse
+from fractions import Fraction
 
 import gi
 
@@ -762,6 +763,7 @@ class Player(GObject.Object):
         self.video_decoder = None       # (factory, backend) decoding the video now
         self.video_deinterlacer = None  # factory name of the deinterlacer in use
         self._vfilter = None            # the video filter bin (deinterlacer, ...)
+        self._edge_trim = None          # hwaccel.EdgeTrim behind the software deinterlacer
         self.video = VideoBin(picture, gtk4_sink_wanted(settings), system_memory=True)
         debuglog.write("Player", f"video output: {self.video.kind}")
         self.playbin = None
@@ -928,6 +930,7 @@ class Player(GObject.Object):
         vf = Gst.Bin.new("vfilter")
         head, middle = [], [Gst.ElementFactory.make("videoconvert")]
         self.video_deinterlacer = None
+        self._edge_trim = None
         if self.settings["deinterlace"]:
             gpu = hwaccel.preferred(self._decoder_mode(), hwaccel.available())
             deint = hwaccel.make_deinterlacer(gpu)
@@ -940,6 +943,11 @@ class Player(GObject.Object):
                 head.append(deint)
             elif deint is not None:
                 middle.append(deint)
+                trim = hwaccel.EdgeTrim()
+                if trim.element is not None:
+                    trim.watch(deint)
+                    middle.append(trim.element)
+                    self._edge_trim = trim
                 # the frames of NVDEC stay in CUDA memory, which the software
                 # deinterlacer cannot read: bring them over first
                 down = hwaccel.make_download(gpu)
@@ -1484,6 +1492,8 @@ class Player(GObject.Object):
             # playbin's own in front of the video filter: with software
             # decoding it does the work, and LinDVB's gets progressive frames
             hwaccel.follow_picture_size(element)
+            if self._edge_trim is not None:
+                self._edge_trim.watch(element)
         if f and f.get_name() == "dashdemux":
             self._dash = True
         if f and f.get_name() in ("hlsdemux2", "dashdemux2"):
@@ -4094,6 +4104,15 @@ class Player(GObject.Object):
             ok, n, d = s.get_fraction("pixel-aspect-ratio")
             if ok and d:
                 out["par"] = (n, d)
+            full = self._edge_trim.height if self._edge_trim is not None else None
+            if full and ok and d and ok2 and h:
+                # what the channel sends, not what is left after hwaccel.EdgeTrim
+                out["height"] = full
+                if n == d:                      # already scaled to square pixels
+                    out["width"] = round(w * full / h)
+                else:
+                    par = Fraction(n * full, d * h)
+                    out["par"] = (par.numerator, par.denominator)
             for k in ("interlace-mode", "field-order", "colorimetry", "format", "chroma-site",
                       "mastering-display-info", "content-light-level", "multiview-mode"):
                 if s.has_field(k):

@@ -73,7 +73,7 @@ mkdir -p "$APPDIR/usr/lib/gstreamer-$GSTVER"
 # ccextractor (closed captions; cc708overlay only with LINDVB_CC708OVERLAY=1).
 # lindvb --self-check fails when one is missing.
 PLUGINS="coreelements playback typefindfunctions app autodetect audioconvert audioresample
-  volume audiorate videoconvertscale videoconvert videoscale videorate videofilter deinterlace
+  volume audiorate videoconvertscale videoconvert videoscale videorate videofilter deinterlace videocrop
   equalizer spectrum level debug closedcaption pbtypes gio subparse subenc audiofx audiomixer interleave pango overlaycomposition dvb mpegtsdemux mpegtsmux teletext
   dvbsuboverlay dvdspu libav audioparsers videoparsersbad mpegpsdemux mpeg2dec mpg123 a52dec
   dtsdec faad opus vorbis ogg flac isomp4 matroska id3demux icydemux soup hls dash

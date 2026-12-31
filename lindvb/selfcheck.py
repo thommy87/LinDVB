@@ -39,7 +39,8 @@ TIMEOUT = 60
 ELEMENTS = ["h264parse", "mpegaudioparse", "aacparse", "videoconvert", "audioconvert",
             "decodebin3",
             "level",           # loudness meter (gst-plugins-good)
-            "capssetter"]      # AAC and subtitles in MP4/MKV recordings (good)
+            "capssetter",      # AAC and subtitles in MP4/MKV recordings (good)
+            "videocrop"]       # the edges of deinterlaced pictures (good)
 # Closed captions (CEA-608/708, gst-plugins-bad "closedcaption"): ccextractor
 # takes them off the frames and LinDVB's renderer draws them (lindvb.captions).
 # The packages that bring their own GStreamer must have them; elsewhere a
