@@ -181,6 +181,24 @@ def make_deinterlacer(backend):
 # Pictures up to this height get the better software deinterlacing
 SD_LINES = 576
 
+# The formats GStreamer's software "deinterlace" can work on (its
+# DEINTERLACE_VIDEO_FORMATS). It takes any other format too, but only to pass
+# it on untouched, and none of its methods can be set while it holds one.
+DEINTERLACE_FORMATS = frozenset((
+    "AYUV", "ARGB", "ABGR", "RGBA", "BGRA", "Y444", "xRGB", "xBGR", "RGBx",
+    "BGRx", "RGB", "BGR", "YUY2", "YVYU", "UYVY", "Y42B", "I420", "YV12",
+    "Y41B", "NV12", "NV21",
+    "Y444_16LE", "Y444_12LE", "Y444_10LE", "I422_12LE", "I422_10LE",
+    "I420_12LE", "I420_10LE",
+    "Y444_16BE", "Y444_12BE", "Y444_10BE", "I422_12BE", "I422_10BE",
+    "I420_12BE", "I420_10BE"))
+
+
+def deinterlaceable(fmt):
+    """Whether GStreamer's software deinterlacer can work on video format *fmt*
+    (a caps format string such as "NV12"; None for caps without one)."""
+    return fmt in DEINTERLACE_FORMATS
+
 
 def follow_picture_size(element):
     """Let GStreamer's software "deinterlace" *element* use YADIF for SD.
@@ -195,12 +213,26 @@ def follow_picture_size(element):
         return element
     default = element.get_property("method")
 
-    def on_event(_pad, info):
+    def on_event(pad, info):
         event = info.get_event()
-        if event.type == Gst.EventType.CAPS:
-            ok, height = event.parse_caps().get_structure(0).get_int("height")
-            element.set_property("method", nicks["yadif"] if ok and height <= SD_LINES
-                                 else default)
+        if event.type != Gst.EventType.CAPS:
+            return Gst.PadProbeReturn.OK
+        st = event.parse_caps().get_structure(0)
+        ok, height = st.get_int("height")
+        want = nicks["yadif"] if ok and height <= SD_LINES else default
+        if element.get_property("method") == want:
+            return Gst.PadProbeReturn.OK
+        # Setting "method" checks it against the format the element holds
+        # now (the caps before this event): when no method can work on that
+        # format, GStreamer asserts and the whole program aborts. That is
+        # the case with P010 (10 bit HEVC from NVDEC, e.g. HotBird 4K1),
+        # which "deinterlace" lets pass untouched.
+        old = pad.get_current_caps()
+        if not deinterlaceable(st.get_string("format")) or (
+                old is not None and not deinterlaceable(
+                    old.get_structure(0).get_string("format"))):
+            return Gst.PadProbeReturn.OK
+        element.set_property("method", want)
         return Gst.PadProbeReturn.OK
     element.get_static_pad("sink").add_probe(Gst.PadProbeType.EVENT_DOWNSTREAM, on_event)
     return element
