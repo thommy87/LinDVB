@@ -202,12 +202,31 @@ def test_reconnect_keeps_the_subtitles_at_their_time(channel):
     reader = cap._net.reader
     GLib.idle_add(lambda: reader._broken(reader._gen, "test", sourcestate.NETWORK))
     k = len(shown)
-    _run(30, lambda: len(_cues(shown[k:])) >= 6)
+
+    def epochs():
+        """Cue number -> the stretch of the buffer it came from."""
+        found = {}
+        for keep in player._bcues.recent.values():
+            for text, _start, _end, epoch in keep:
+                if text.startswith("Live "):
+                    found[int(text.split()[1])] = epoch
+        return found
+
+    def new_ones():
+        e = epochs()
+        return [n for n, _at in _cues(shown[k:]) if e.get(n, 0) >= 1]
+    # the player may wait for the stream while it connects again (issue
+    # 205): the cues before the gap are then all drawn first; those of the
+    # new stretch (the reader's new clock) are checked
+    _run(40, lambda: len(_cues(shown[k:])) >= 6 and len(new_ones()) >= 3)
     after = _cues(shown[k:])
     clock = player._video_clock()
     assert clock is not None and clock.epoch >= 1, clock.summary()
-    _check_times(player, cap, shown[k:], clock.epoch, last=4)
-    assert len(after) >= 6, (after, clock.summary(), reader.cues.report())
+    new = set(new_ones())
+    _check_times(player, cap, [(t, pos) for t, pos in shown[k:] if not t.startswith("Live ")
+                               or int(t.split()[1]) in new], clock.epoch)
+    assert len(after) >= 6 and len(new_ones()) >= 3, (after, clock.summary(),
+                                                      reader.cues.report())
 
 
 def test_off_by_default_the_buffer_has_no_subtitles(channel):

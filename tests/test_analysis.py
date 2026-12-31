@@ -573,3 +573,47 @@ def test_report_names_the_playlist_and_the_guide_sources():
     text = s.report_text()
     assert "IPTV list: Free TV (M3U file)" in text and "List address: /home/me/free.m3u" in text
     assert "\nProgramme guide sources\n" in text and "No XMLTV guide channel" in text
+
+
+def test_dry_step_waits_for_a_reserve():
+    """Issue 205: an internet stream that comes in slower than it plays ran
+    dry and the sound was lost; playback waits until DRY_RESUME_SECONDS of
+    the stream lie ready again."""
+    from lindvb.player import DRY_EMPTY_BYTES, dry_step
+    rate = 500_000                                   # 4 Mbit/s
+    assert dry_step(False, 2 * rate, rate) == (False, 100)
+    assert dry_step(False, DRY_EMPTY_BYTES + 1, rate) == (False, 100)
+    holding, pct = dry_step(False, 0, rate)          # ran dry: wait
+    assert holding and pct == 0
+    holding, pct = dry_step(True, rate, rate)        # 1 s of 3 s there
+    assert holding and pct == 33
+    assert dry_step(True, 3 * rate, rate) == (False, 100)
+    assert dry_step(True, 10, 0) == (False, 100)     # no rate known: no waiting
+
+
+def test_look_dry_pauses_and_goes_on(monkeypatch):
+    import types
+    pytest.importorskip("gi")
+    from lindvb import player as player_mod
+    states, emitted = [], []
+    bounds = [0, 1_000_000]
+    feeder = types.SimpleNamespace(
+        reader=types.SimpleNamespace(offset=1_000_000),
+        appsrc=types.SimpleNamespace(get_property=lambda _n: 0))
+    capture = types.SimpleNamespace(store=types.SimpleNamespace(bounds=lambda: tuple(bounds)),
+                                    byte_rate=lambda: 100_000)
+    p = types.SimpleNamespace(
+        _token=1, playbin=types.SimpleNamespace(set_state=states.append), capture=capture,
+        paused=False, _played=True, plays_stream_capture=lambda: True, feeder=feeder,
+        _dry_since=None, rebuffers=0, _delay=0.0, _admix=None,
+        emit=lambda *a: emitted.append(a))
+    p._hold_for_data = lambda hold, ahead=0: player_mod.Player._hold_for_data(p, hold, ahead)
+    look = lambda: player_mod.Player._look_dry(p, 1)  # noqa: E731
+    assert look() and p._dry_since is not None and p.rebuffers == 1
+    assert states[-1] == player_mod.Gst.State.PAUSED
+    bounds[1] += 150_000                              # 1.5 s of 3 s came
+    assert look() and p._dry_since is not None and emitted[-1] == ("buffering", 50)
+    bounds[1] += 150_000
+    assert look() and p._dry_since is None and states[-1] == player_mod.Gst.State.PLAYING
+    assert emitted[-1] == ("buffering", 100) and p._delay >= 0.0
+    assert not player_mod.Player._look_dry(p, 2)      # another channel: the timer ends
