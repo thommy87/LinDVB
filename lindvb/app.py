@@ -503,6 +503,19 @@ class LinDVBApp(Gtk.Application):
                                            f"(video {c.video_pid}, audio {c.audio_pids})")
                 break
 
+    def on_alt_pids(self, cap, pids):
+        """Keep the PIDs a PMT of the channel moved its streams to (Capture
+        "alt-pids"), so the next tuning filters them from the start."""
+        key = cap.channel.key
+        for c in self.db.channels:
+            if c.key == key:
+                c.alt_pids = list(pids)
+                self.db.save()
+                from . import debuglog
+                debuglog.write("Channels", f"{c.name}: also filters {pids} "
+                                           "(its PMT moves its streams there)")
+                break
+
     def _epg_loaded(self):
         """The stored guide is in the store (and frozen for the garbage
         collector, epg.release_gc): show it."""

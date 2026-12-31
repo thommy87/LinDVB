@@ -24,7 +24,7 @@ from gi.repository import GLib, GObject, Gst  # noqa: E402
 from .epg import section_bytes  # noqa: E402
 from .tsanalysis import apply_pmt, parse_pmt_full, sdt_service_type  # noqa: E402
 from .epgsources import EITCollector, ProviderEPG, provider_pids, provider_types_for  # noqa: E402
-from . import debuglog, delivery, demuxtap, diseqc, directtune, dvbfds, hdhomerun, ipstream, satip, scramblewatch, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
+from . import debuglog, delivery, demuxtap, diseqc, directtune, dvbfds, hdhomerun, ipstream, pmtfollow, satip, scramblewatch, streamquality, timeshift, tunerprofiles, tvheadend, unicable  # noqa: E402
 
 try:
     gi.require_version("GstMpegts", "1.0")
@@ -316,6 +316,10 @@ class Capture(GObject.Object):
         # knows only its PMT PID (a search that gave up before the PMT came):
         # a dict of the Channel fields, kept so the next tuning filters them
         "stream-pids": (GObject.SignalFlags.RUN_LAST, None, (object,)),
+        # the PIDs a PMT of the channel moved its streams to (regional windows,
+        # lindvb.pmtfollow), when they are new to the channel list: a sorted
+        # list, kept so the next tuning filters them from the start
+        "alt-pids": (GObject.SignalFlags.RUN_LAST, None, (object,)),
         # internet streams and Tvheadend: (kind, message) while the connection
         # is opened again; kind "reconnecting" or "reconnected"
         "connection": (GObject.SignalFlags.RUN_LAST, None, (str, str)),
@@ -519,11 +523,22 @@ class Capture(GObject.Object):
             self.pipeline.add(src)
             self.pipeline.add(idle)
             src.link(idle)
-        chain = [e for e in (head, descr, parse, filt, sink) if e is not None]
+        # a service whose PMT moves its streams to other PIDs (the regional
+        # windows of SAT.1): the buffer keeps the PIDs of its first PMT
+        # (lindvb.pmtfollow), so the player never sees the program change
+        self._follow = None
+        self._following = False
+        follow = None
+        if self._net is None and channel.sid and channel.pmt_pid:
+            self._follow = self._new_follower(channel)
+            follow = Gst.ElementFactory.make("identity", "follow")
+        chain = [e for e in (head, descr, parse, follow, filt, sink) if e is not None]
         for e in chain:
             self.pipeline.add(e)
         for a, b in zip(chain, chain[1:]):
             a.link(b)
+        if follow is not None:
+            self._probe(follow.get_static_pad("src"), self._follow_probe)
         if filt is not None:
             self._probe(filt.get_static_pad("src"), self._drop_probe)
         # scrambled tracks after the descrambler (lindvb.scramblewatch): the
@@ -810,6 +825,67 @@ class Capture(GObject.Object):
             pad.push(out)
         return Gst.PadProbeReturn.DROP
 
+    # -- services that move their streams (lindvb.pmtfollow) --------------------------
+    def _new_follower(self, channel):
+        sid = channel.sid
+        return pmtfollow.PmtFollower(
+            sid, channel.pmt_pid,
+            on_layout=lambda pids: GLib.idle_add(self._learn_layout, sid, pids))
+
+    def _follow_enabled(self):
+        """A recording of another service on this transponder needs the stream
+        as it is broadcast: the follower would take PIDs that service shares
+        (the national picture of all regional SAT.1 variants)."""
+        sids = {c.sid for c in self.channels.values()}
+        return len(sids) <= 1 or self.users <= {"live"}
+
+    def _follow_probe(self, pad, info):
+        """Streaming thread, on the src pad of the "follow" element: the
+        stream of the service on the PIDs of its first PMT. A changed buffer
+        goes on as a new one (see _ca_probe), which comes through here again."""
+        follow = self._follow
+        if follow is None or self._following:
+            return Gst.PadProbeReturn.OK
+        follow.enabled = self._follow_enabled()
+        buf = info.get_buffer()
+        if buf is None:
+            return Gst.PadProbeReturn.OK
+        out = follow.process(buf.extract_dup(0, buf.get_size()))
+        if out is None:
+            return Gst.PadProbeReturn.OK
+        if not out:
+            return Gst.PadProbeReturn.DROP
+        new = Gst.Buffer.new_wrapped(out)
+        new.pts, new.dts, new.duration = buf.pts, buf.dts, buf.duration
+        self._following = True
+        try:
+            pad.push(new)
+        finally:
+            self._following = False
+        return Gst.PadProbeReturn.DROP
+
+    def _learn_layout(self, sid, pids):
+        """Main loop: a PMT of the service named *pids*. The new ones join the
+        PID filter at once; the channel keeps them (alt_pids) for the next
+        tuning, so the next switch finds them already coming."""
+        follow = self._follow
+        if follow is None or follow.sid != sid or self.store.finished:
+            return False
+        for pid in pids:
+            self.add_pid(pid)
+        if not follow.switches or follow.canonical is None:
+            return False                 # the first PMT: the channel's own streams
+        ch = self.channel
+        canon = follow.canonical.pids
+        new = sorted(set(pids) - canon - set(ch.pids()))
+        debuglog.write("Channel", f"{ch.name}: the PMT moved its streams to "
+                                  f"{', '.join(map(str, sorted(pids)))}; the buffer keeps "
+                                  f"them on {', '.join(map(str, sorted(canon)))}")
+        if new:
+            ch.alt_pids = sorted(set(ch.alt_pids) | set(new))
+            self.emit("alt-pids", list(ch.alt_pids))
+        return False
+
     def _epg_probe(self, pad, info):
         buf = info.get_buffer()
         if buf is not None and self.provider_epg is not None:
@@ -967,6 +1043,9 @@ class Capture(GObject.Object):
         self.add_channel(channel)
         self.channel = channel
         self._pmt_pid = channel.pmt_pid
+        if self._follow is not None:
+            self._follow = self._new_follower(channel) if channel.sid and channel.pmt_pid \
+                else None
         self.ait = None
         self._views = {}
         if self.ait_monitor is not None and channel.sid:
