@@ -897,6 +897,8 @@ class GstReader:
         # the track catalog into the stream (HLS: its renditions, stage D)
         self.catalog = None
         hls = stream_kind(url) == "adaptive" and ".m3u8" in url.lower()
+        self._hls = hls
+        self._guarded = False            # noted in lindvb.hlsguard as read by hlsdemux2
         if hls:
             from .catalogbuffer import CatalogWriter
             self.catalog = CatalogWriter(held=lambda: tuple(self.cue_pids))
@@ -943,6 +945,7 @@ class GstReader:
         gen = self._gen
         self.passthrough = None
         pl = Gst.Pipeline.new(f"ipstream{gen}")
+        self._guard_hls()
         if self.legacy_hls:
             self._build_legacy_hls(pl, gen)
             return
@@ -963,6 +966,30 @@ class GstReader:
         # its sockets) never freed
         src.connect("pad-added", self._on_source_pad)
         self._start(pl, gen)
+
+    def _guard_hls(self):
+        """An HLS address: the old hlsdemux when this one crashed hlsdemux2
+        before; else it is noted while hlsdemux2 reads it (lindvb.hlsguard)."""
+        if not self._hls:
+            return
+        from . import debuglog, hlsguard
+        if not self.legacy_hls and \
+                self.Gst.ElementFactory.find(LEGACY_HLS_DEMUXER) is not None and \
+                hlsguard.wants_legacy(self.url, log=lambda t: debuglog.write("Stream", t)):
+            self.legacy_hls = True
+            debuglog.write("Stream", f"{self.host}: read with the old {LEGACY_HLS_DEMUXER} "
+                                     f"(hlsdemux2 crashed on it before)")
+        if self.legacy_hls:
+            self._unguard_hls()
+        elif not self._guarded:
+            self._guarded = True
+            hlsguard.opened(self.url)
+
+    def _unguard_hls(self):
+        if self._guarded:
+            from . import hlsguard
+            self._guarded = False
+            hlsguard.closed(self.url)
 
     def _add_sink(self, pl, gen):
         """The appsink the transport stream comes out of, and a clean start
@@ -1879,6 +1906,7 @@ class GstReader:
             self.GLib.source_remove(self._timer)
             self._timer = 0
         self._teardown()
+        self._unguard_hls()
         for loader in loaders:
             loader.stop()
         if self.cues is not None:

@@ -300,6 +300,8 @@ class LinDVBApp(Gtk.Application):
         debuglog.log("shutting down")
         from . import watchdog
         watchdog.closing()
+        from . import hlsguard
+        hlsguard.closing()               # a hang from here on is no hlsdemux2 crash
         from gi.repository import Gdk
         from . import en50221
         # writing a big guide takes seconds: without its windows the desktop
