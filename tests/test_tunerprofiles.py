@@ -479,3 +479,45 @@ def test_identical_names_fall_back_to_the_number():
     out = tp.follow_ports(saved, {(0, 0): A, (1, 0): B}, names={(0, 0): "Stick",
                                                                 (1, 0): "Stick"})
     assert [(p["adapter"], p["port"], p["priority"]) for p in out] == [(0, A, 0), (1, B, 5)]
+
+
+def test_live_reachable_while_recording(monkeypatch):
+    """A recording on the only tuner leaves its transponder and every
+    internet channel to the live view; other transponders are locked."""
+    try:
+        from lindvb import tuner
+    except (ImportError, ValueError):
+        pytest.skip("GStreamer is missing")
+    s = dict(SETTINGS, tuners=[prof(0)])
+    tm = tuner.TunerManager(s, probe=lambda a, f: [])
+    a, b, x = sat("A", 11494000), sat("B", 11494000, sid=2), sat("X", 12187000)
+    web = Channel("Web", delsys="iptv", url="https://example.invalid/live.m3u8")
+    cable_only = cable("K", 330000)
+    assert tm.recording_locks([a, b, x, web]) == set()      # nothing records
+    tm.captures[0] = Cap(a, s["tuners"][0], {"rec"})
+    assert tm.live_reachable(a) and tm.live_reachable(b) and tm.live_reachable(web)
+    assert not tm.live_reachable(x)
+    assert tm.live_reachable(cable_only)    # no tuner at all for it: trying it says why
+    assert tm.recording_locks([a, b, x, web]) == {id(x)}
+    # a second tuner takes the other transponder
+    s["tuners"] = [prof(0), prof(1)]
+    assert tm.recording_locks([a, b, x, web]) == set()
+    # a live view alone on the second tuner gives it up when it switches
+    s["tuners"] = [prof(0), prof(1)]
+    tm.captures[1] = Cap(sat("Y", 12500000), s["tuners"][1], {"live"})
+    assert tm.live_reachable(x)
+
+
+def test_live_reachable_dvbt_multiplex():
+    try:
+        from lindvb import tuner
+    except (ImportError, ValueError):
+        pytest.skip("GStreamer is missing")
+    t = prof(0, ("dvb-t", "dvb-t2"))
+    tm = tuner.TunerManager(dict(SETTINGS, tuners=[t]), probe=lambda a, f: [])
+    ard = Channel("Das Erste", delsys="dvb-t2", frequency=506000000, sid=1, pmt_pid=101)
+    one = Channel("ONE", delsys="dvb-t2", frequency=506000000, sid=2, pmt_pid=102)
+    zdf = Channel("ZDF", delsys="dvb-t2", frequency=538000000, sid=3, pmt_pid=103)
+    tm.captures[0] = Cap(ard, t, {"rec", "live"})
+    assert tm.live_reachable(one)
+    assert not tm.live_reachable(zdf)

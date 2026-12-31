@@ -204,6 +204,10 @@ class MainWindow(Gtk.ApplicationWindow):
         self._row_badges = {}        # star / lock image of each row on screen -> channel
         self._logo_paths = {}
         self._off_air = set()
+        # ids of the channels on other transponders while recordings hold
+        # every tuner (lindvb.tuner.TunerManager.recording_locks)
+        self._locked = set()
+        self._live_from = None       # (capture, byte) the live view starts at on a shared capture
         self._fstate = None
         self._build_actions()
         self._build_ui()
@@ -251,6 +255,7 @@ class MainWindow(Gtk.ApplicationWindow):
         self.app.tuners.connect("preempt-live", self._on_preempt)
         self.app.timers.connect("message", lambda _t, m: self.set_status(m))
         self.app.timers.connect("changed", lambda _t: self._update_transport())
+        self.app.timers.connect("changed", lambda _t: self._update_locks())
         self.app.epg.listeners.append(self._on_epg)
         self.reload_channels()
         GLib.timeout_add(1000, self._tick)
@@ -1031,6 +1036,7 @@ class MainWindow(Gtk.ApplicationWindow):
         lbl.set_text(c.name)
         self._row_badges[extra] = c
         self._set_row_badge(extra, c)
+        self._set_row_locked(li.get_child(), c)
 
     def _row_unbind(self, _f, li):
         li.get_child().chan = None
@@ -1048,6 +1054,30 @@ class MainWindow(Gtk.ApplicationWindow):
             extra.add_css_class("lv-fav")
         else:
             extra.remove_css_class("lv-fav")
+
+    def _set_row_locked(self, box, c):
+        """A channel the recordings keep out of reach is shown dimmed."""
+        if id(c) in self._locked:
+            box.add_css_class("lv-locked")
+        else:
+            box.remove_css_class("lv-locked")
+
+    def _update_locks(self):
+        """While recordings hold the tuners, only the channels of their
+        transponders (and internet channels, and channels a free tuner can
+        receive) stay reachable: dim the others in the list."""
+        try:
+            locked = self.app.tuners.recording_locks(self.app.db.channels)
+        except Exception as e:      # noqa: BLE001 - never in the way of the list
+            debuglog.write("Tuner", f"locked channels not known: {e}")
+            locked = set()
+        if locked == self._locked:
+            return
+        self._locked = locked
+        for lbl, c in list(self._row_labels.items()):
+            box = lbl.get_parent()
+            if box is not None:
+                self._set_row_locked(box, c)
 
     def _set_row_icon(self, icon, c, logo):
         if logo is not None:
@@ -1069,7 +1099,9 @@ class MainWindow(Gtk.ApplicationWindow):
             return False
         now, _unused = self.app.epg.now_next(c.epg_key)
         tooltip.set_text(f"{c.root} / {c.category}" +
-                         (_("\nNow: {title}").format(title=now.title) if now else ""))
+                         (_("\nNow: {title}").format(title=now.title) if now else "") +
+                         ("\n" + _("Not available during the recording: all tuners are busy "
+                                   "on other frequencies") if id(c) in self._locked else ""))
         return True
 
     def _list_logo(self, c):
@@ -1872,6 +1904,8 @@ class MainWindow(Gtk.ApplicationWindow):
     def zap(self, c):
         if c is None:
             return
+        if self._recording_blocks(c):
+            return
         if self.current and self.current.key != c.key:
             self.previous = self.current
         if self._switch_on_transponder(c):
@@ -1915,6 +1949,24 @@ class MainWindow(Gtk.ApplicationWindow):
             self.show_osd(secs)
         self._update_transport()
         self._update_visualizer()
+
+    def _recording_blocks(self, c):
+        """True (with a note) when the recordings hold every tuner that could
+        receive *c*: the live view stays where it is instead of going dark."""
+        if self.current is not None and c.key == self.current.key and self.stopped is None:
+            return False
+        try:
+            free = self.app.tuners.live_reachable(c)
+        except Exception as e:      # noqa: BLE001 - the tuner choice says it then
+            debuglog.write("Tuner", f"reachable not known for {c.name}: {e}")
+            return False
+        if free:
+            return False
+        self.set_status(_("{name} cannot be received during the recording: all tuners are "
+                          "busy on other frequencies. Channels on the same transponder "
+                          "and internet channels are available.").format(name=c.name))
+        self._update_locks()
+        return True
 
     def _switch_on_transponder(self, c):
         """Zap within the transponder of the live tuner without retuning:
@@ -2164,6 +2216,7 @@ class MainWindow(Gtk.ApplicationWindow):
             if c.buffered:
                 self._probe_renditions(c)
             self.capture = self.app.tuners.acquire(c, "live")
+            self._live_from = self._live_start(self.capture)
             self.capture.connect("stats", self._on_stats)
             self.capture.connect("error", self._on_capture_error)
             self.capture.connect("connection", self._on_connection)
@@ -2391,11 +2444,28 @@ class MainWindow(Gtk.ApplicationWindow):
         if cap is self.capture and cap is not self._failed_capture:
             # Tvheadend sends one service: let the demuxer take it, whatever its id
             sid = 0 if self._tuned.tvh_server or self._tuned.buffered else self._tuned.sid
-            self.player.play_capture(cap, sid, offset=0)
+            start = getattr(self, "_live_from", None)
+            self.player.play_capture(cap, sid, offset=start[1] if start and start[0] is cap
+                                     else 0)
             note = getattr(getattr(cap, "plan", None), "note", "")
             if note and self.current:
                 self.set_status(f"{self.current.name}: {note}")
         return False
+
+    @staticmethod
+    def _live_start(cap):
+        """(capture, byte) where the live view starts on *cap*: a capture that
+        already ran for a recording (or another user) holds the buffer from
+        the start of that recording, so live TV starts at its end, not at
+        its beginning; a new capture from its first byte."""
+        store = getattr(cap, "store", None)
+        if store is None or not (set(cap.users) - {"live"}):
+            return None
+        try:
+            _start, end = store.bounds()
+        except (OSError, AttributeError, TypeError, ValueError):
+            return None
+        return (cap, end)
 
     def _release_capture(self):
         self.player.stop()

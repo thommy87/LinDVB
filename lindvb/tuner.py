@@ -1821,6 +1821,40 @@ class TunerManager(GObject.Object):
         return (channel.encrypted and self.ca_factory is not None and
                 self.settings.get("ca_provider", "none") not in ("none", ""))
 
+    def live_reachable(self, channel, profiles=None):
+        """True if the live view can switch to *channel* without stopping a
+        recording: an internet or Tvheadend channel always (a stream of its
+        own), a tuner channel when a running capture is on its transponder
+        (frequency, multiplex) or a tuner is free, or only in use by the live
+        view or a channel analysis. A channel no tuner can receive at all
+        counts as reachable: trying it says why."""
+        if delivery.family(channel.delsys) == "ip" or channel.tvh_server:
+            return True
+        profiles = self.profiles() if profiles is None else profiles
+        if not any(tunerprofiles.supports(p, channel.delsys) for p in profiles):
+            return True
+        try:
+            tunerprofiles.choose(channel, "live", profiles, self.captures, self.settings,
+                                 can_share=not self._needs_own_descrambler(channel))
+        except tunerprofiles.NoTuner:
+            return False
+        return True
+
+    def recording_locks(self, channels):
+        """ids of the *channels* the live view cannot reach because the
+        recordings hold the tuners; empty while nothing records on a tuner."""
+        recording = any(cap.users - {"live", tunerprofiles.ANALYSIS}
+                        for cap in self.captures.values()
+                        if not ipstream.is_stream(cap.tuner) and
+                        not tvheadend.is_tvheadend(cap.tuner))
+        if not recording:
+            return set()
+        try:
+            profiles = self.profiles()
+        except OSError:
+            return set()
+        return {id(c) for c in channels if not self.live_reachable(c, profiles)}
+
     def acquire(self, channel, user):
         debuglog.write("Tuner", f"acquire for {user}: {debuglog.describe_channel(channel)}")
         try:

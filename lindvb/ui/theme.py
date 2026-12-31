@@ -88,6 +88,7 @@ progressbar.lv-rec-progress { min-width: 0; }
 progressbar.lv-rec-progress progress { background: @lv_accent; }
 .lv-badge { color: @lv_text_dim; }
 .lv-fav { color: #FFC83D; }
+.lv-locked { opacity: 0.4; }
 /* TV / Radio switch */
 .lv-mode { background: @lv_surface_2; border-radius: 10px; padding: 3px;
            border: 1px solid alpha(@lv_line, 0.06); }
