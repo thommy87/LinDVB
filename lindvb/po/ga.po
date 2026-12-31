@@ -7850,3 +7850,18 @@ msgstr "Diúltaíonn freastalaí an liosta seirbhísí rochtain (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Ní fhreastalaíonn sé ach ar ghlacadóirí atá ar eolas aige. Fanann an liosta cainéal reatha in úsáid; roghnaigh liosta eile."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Taispeánann sé na sraitheanna ina bhfuil an téacs seo. Scarann | roghanna, éilíonn = chun tosaigh an luach iomlán, taispeánann ! chun tosaigh na cinn eile."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Uimhreacha cainéil: 5, 100-199, >850 nó <10, roinnt scartha le camóga; taispeánann ! chun tosaigh na cinn eile."
+
+msgid "Filter {column}"
+msgstr "Scag {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Roghnaigh gach cainéal sa liosta (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Glan na scagairí colúin"

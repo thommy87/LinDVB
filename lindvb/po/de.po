@@ -7858,3 +7858,18 @@ msgstr "Der Server der Senderliste verweigert den Zugriff (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Er bedient nur Empfänger, die er kennt. Die bisherige Senderliste bleibt in Gebrauch; wähle eine andere Liste."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Zeigt die Zeilen, die diesen Text enthalten. | trennt Alternativen, = davor verlangt den ganzen Wert, ! davor zeigt die übrigen."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Sendernummern: 5, 100-199, >850 oder <10, mehrere durch Kommas getrennt; ! davor zeigt die übrigen."
+
+msgid "Filter {column}"
+msgstr "Filter {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Alle Sender der Liste auswählen (Strg+A)"
+
+msgid "Clear the column filters"
+msgstr "Spaltenfilter leeren"

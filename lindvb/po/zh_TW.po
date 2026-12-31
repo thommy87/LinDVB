@@ -7796,3 +7796,18 @@ msgstr "服務清單伺服器拒絕存取（HTTP 403）。"
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "它只為已知的接收機提供服務。目前的頻道清單繼續使用；請選擇其他清單。"
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "顯示包含此文字的列。| 分隔多個選項，前面加 = 表示完全符合，前面加 ! 顯示其餘列。"
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "頻道號碼：5、100-199、>850 或 <10，多個以逗號分隔；前面加 ! 顯示其餘頻道。"
+
+msgid "Filter {column}"
+msgstr "篩選{column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "選取清單中的所有頻道 (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "清除欄位篩選"

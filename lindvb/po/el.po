@@ -7850,3 +7850,18 @@ msgstr "Ο διακομιστής της λίστας υπηρεσιών αρν�
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Εξυπηρετεί μόνο δέκτες που γνωρίζει. Η τρέχουσα λίστα καναλιών παραμένει σε χρήση· επιλέξτε άλλη λίστα."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Εμφανίζει τις γραμμές που περιέχουν αυτό το κείμενο. Το | χωρίζει εναλλακτικές, το = μπροστά απαιτεί ολόκληρη την τιμή, το ! μπροστά εμφανίζει τις υπόλοιπες."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Αριθμοί καναλιών: 5, 100-199, >850 ή <10, πολλοί χωρισμένοι με κόμμα· το ! μπροστά εμφανίζει τους υπόλοιπους."
+
+msgid "Filter {column}"
+msgstr "Φίλτρο {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Επιλογή όλων των καναλιών της λίστας (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Καθαρισμός φίλτρων στηλών"

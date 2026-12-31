@@ -7850,3 +7850,18 @@ msgstr "Palvelulistan palvelin estää pääsyn (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Se palvelee vain tuntemiaan vastaanottimia. Nykyinen kanavalista pysyy käytössä; valitse toinen lista."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Näyttää rivit, jotka sisältävät tämän tekstin. | erottaa vaihtoehdot, = edessä vaatii koko arvon, ! edessä näyttää muut."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Kanavanumerot: 5, 100-199, >850 tai <10, useita pilkuilla erotettuina; ! edessä näyttää muut."
+
+msgid "Filter {column}"
+msgstr "Suodata {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Valitse kaikki luettelon kanavat (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Tyhjennä sarakesuodattimet"

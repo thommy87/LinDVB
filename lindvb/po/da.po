@@ -7850,3 +7850,18 @@ msgstr "Serveren for tjenestelisten nægter adgang (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Den betjener kun modtagere, den kender. Den nuværende kanalliste bruges fortsat; vælg en anden liste."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Viser rækkerne, der indeholder denne tekst. | adskiller alternativer, = foran kræver hele værdien, ! foran viser de øvrige."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Kanalnumre: 5, 100-199, >850 eller <10, flere adskilt med kommaer; ! foran viser de øvrige."
+
+msgid "Filter {column}"
+msgstr "Filtrér {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Vælg alle kanaler i listen (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Ryd kolonnefiltrene"

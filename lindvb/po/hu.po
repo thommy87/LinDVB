@@ -7850,3 +7850,18 @@ msgstr "A szolgáltatáslista szervere megtagadja a hozzáférést (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Csak az általa ismert vevőket szolgálja ki. Az eddigi csatornalista használatban marad; válasszon másik listát."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Azokat a sorokat mutatja, amelyek tartalmazzák ezt a szöveget. A | elválasztja a változatokat, az = előtag a teljes értéket kéri, a ! előtag a többit mutatja."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Csatornaszámok: 5, 100-199, >850 vagy <10, több vesszővel elválasztva; a ! előtag a többit mutatja."
+
+msgid "Filter {column}"
+msgstr "{column} szűrése"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "A lista összes csatornájának kijelölése (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Oszlopszűrők törlése"

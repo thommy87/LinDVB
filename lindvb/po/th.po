@@ -7756,3 +7756,18 @@ msgstr "เซิร์ฟเวอร์ของรายการบริก
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "เซิร์ฟเวอร์ให้บริการเฉพาะเครื่องรับที่รู้จัก รายการช่องปัจจุบันยังใช้งานต่อ โปรดเลือกรายการอื่น"
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "แสดงแถวที่มีข้อความนี้ | ใช้คั่นตัวเลือก = ด้านหน้าต้องตรงทั้งค่า ! ด้านหน้าแสดงแถวที่เหลือ"
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "หมายเลขช่อง: 5, 100-199, >850 หรือ <10 หลายค่าคั่นด้วยจุลภาค ! ด้านหน้าแสดงช่องที่เหลือ"
+
+msgid "Filter {column}"
+msgstr "กรอง {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "เลือกช่องทั้งหมดในรายการ (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "ล้างตัวกรองคอลัมน์"

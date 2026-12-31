@@ -7756,3 +7756,18 @@ msgstr "Serveri i listës së shërbimeve refuzon hyrjen (HTTP 403)."
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "Ai u shërben vetëm marrësve që i njeh. Lista aktuale e kanaleve mbetet në përdorim; zgjidhni një listë tjetër."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "Shfaq rreshtat që përmbajnë këtë tekst. | ndan alternativat, = përpara kërkon vlerën e plotë, ! përpara shfaq të tjerat."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "Numrat e kanaleve: 5, 100-199, >850 ose <10, disa të ndarë me presje; ! përpara shfaq të tjerët."
+
+msgid "Filter {column}"
+msgstr "Filtro {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "Përzgjidh të gjitha kanalet në listë (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "Pastro filtrat e kolonave"

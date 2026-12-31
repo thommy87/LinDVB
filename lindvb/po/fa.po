@@ -7794,3 +7794,18 @@ msgstr "سرور فهرست سرویس‌ها دسترسی را رد می‌کن
 
 msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
 msgstr "فقط به گیرنده‌هایی که می‌شناسد خدمت می‌دهد. فهرست کانال‌های فعلی در استفاده می‌ماند؛ فهرست دیگری انتخاب کنید."
+
+msgid "Shows the rows that contain this text. | separates alternatives, = in front matches the whole value, ! in front shows the others."
+msgstr "ردیف‌هایی را نشان می‌دهد که این متن را دارند. | گزینه‌ها را جدا می‌کند، = در ابتدا کل مقدار را می‌خواهد، ! در ابتدا بقیه را نشان می‌دهد."
+
+msgid "Channel numbers: 5, 100-199, >850 or <10, several separated by commas; ! in front shows the others."
+msgstr "شماره کانال‌ها: 5، 100-199، >850 یا <10، چند مورد جداشده با ویرگول؛ ! در ابتدا بقیه را نشان می‌دهد."
+
+msgid "Filter {column}"
+msgstr "پالایش {column}"
+
+msgid "Select all channels in the list (Ctrl+A)"
+msgstr "انتخاب همه کانال‌های فهرست (Ctrl+A)"
+
+msgid "Clear the column filters"
+msgstr "پاک کردن پالایه‌های ستون"
