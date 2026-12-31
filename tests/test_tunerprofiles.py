@@ -331,3 +331,84 @@ def test_disabled_frontends_for_the_channel_search():
                            tp.new_profile(2, 1, enabled=False)]}
     assert tp.disabled_frontends(settings) == {(1, 0), (2, 1)}
     assert tp.disabled_frontends({"tuners": [tp.new_profile(0)]}) == set()
+
+
+# -- tuners kept by where they are connected ---------------------------------------
+
+def _dvb(root, adapter, device, frontend=0):
+    """/sys/class/dvb/dvbA.frontendF/device -> /sys/devices/<device>."""
+    dev = root / "devices" / device
+    dev.mkdir(parents=True, exist_ok=True)
+    node = root / "class" / "dvb" / f"dvb{adapter}.frontend{frontend}"
+    node.mkdir(parents=True)
+    (node / "device").symlink_to(dev)
+
+
+def test_frontend_ports_from_sysfs(tmp_path):
+    _dvb(tmp_path, 0, "pci0000:00/0000:00:1c.0/0000:03:00.0")
+    _dvb(tmp_path, 1, "pci0000:00/0000:00:1c.0/0000:03:00.0")      # the card's 2nd tuner
+    _dvb(tmp_path, 2, "pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0")
+    (tmp_path / "class" / "dvb" / "dvb0.demux0").mkdir()             # not a frontend
+    assert tp.frontend_ports(str(tmp_path)) == {
+        (0, 0): "pci0000:00/0000:00:1c.0/0000:03:00.0#0",
+        (1, 0): "pci0000:00/0000:00:1c.0/0000:03:00.0#1",
+        (2, 0): "pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0#0"}
+    assert tp.frontend_ports(str(tmp_path / "none")) == {}
+
+
+A, B = "usb1/1-1/1-1:1.0#0", "usb1/1-2/1-2:1.0#0"
+
+
+def test_saved_tuner_follows_its_port_after_a_restart():
+    """Two tuners swapped their numbers: the one switched on stays the one
+    with the antenna, at its new number."""
+    saved = [dict(prof(0), port=A, enabled=False), dict(prof(1), port=B, priority=2)]
+    swapped = {(0, 0): B, (1, 0): A}
+    s = dict(SETTINGS, tuners=saved)
+    active = tp.active_profiles(s, ports=lambda: swapped)
+    assert [(p["adapter"], p["port"], p["priority"]) for p in active] == [(0, B, 2)]
+    detected = [dict(prof(0), port=B, name="Stick B"), dict(prof(1), port=A, name="Stick A")]
+    by = {p["port"]: p for p in tp.merge_profiles(saved, detected)}
+    assert by[B]["adapter"] == 0 and by[B]["priority"] == 2 and by[B]["name"] == "Stick B"
+    assert by[A]["adapter"] == 1 and not by[A]["enabled"]
+
+
+def test_missing_tuner_does_not_take_anothers_number():
+    saved = [dict(prof(0), port=A), dict(prof(1), port=B)]
+    only_b = {(0, 0): B}
+    out = tp.follow_ports(saved, only_b)
+    assert [(p["adapter"], p["port"]) for p in out] == [(0, B)]
+    kept = tp.follow_ports(saved, only_b, drop_missing=False)
+    assert [(p["adapter"], p["port"]) for p in kept] == [(0, A), (0, B)]
+    assert tp.follow_ports(saved, {}) == saved                  # no sysfs: as saved
+
+
+def test_moved_stick_found_by_its_number():
+    saved = [dict(prof(0), port=A, label="Mine")]
+    out = tp.merge_profiles(saved, [dict(prof(0), port=B)])
+    assert out[0]["present"] and out[0]["port"] == B and out[0]["label"] == "Mine"
+
+
+def test_remember_ports_adds_ports_to_older_profiles():
+    s = dict(SETTINGS, tuners=[dict(prof(0), enabled=False), prof(1),
+                               {"type": "satip", "adapter": 1000, "frontend": 0}])
+    assert tp.remember_ports(s, ports={(0, 0): A, (1, 0): B})
+    assert [p.get("port") for p in s["tuners"]] == [A, B, None]
+    assert s["adapters"] == [1]
+    # the next start with the numbers swapped
+    assert tp.remember_ports(s, ports={(0, 0): B, (1, 0): A})
+    assert [(p["adapter"], p["enabled"]) for p in s["tuners"][:2]] == [(1, False), (0, True)]
+    assert s["adapters"] == [0]
+    assert not tp.remember_ports(s, ports={(0, 0): B, (1, 0): A})   # nothing new
+    assert not tp.remember_ports(s, ports={})
+
+
+def test_remember_ports_turns_the_older_adapter_list_into_profiles():
+    found = [dict(prof(0), port=A), dict(prof(1), port=B)]
+    s = dict(SETTINGS, adapters=[1])
+    assert tp.remember_ports(s, ports={(0, 0): A, (1, 0): B}, detect=lambda: found)
+    assert [(p["port"], p["enabled"]) for p in s["tuners"]] == [(A, False), (B, True)]
+    assert all("present" not in p for p in s["tuners"])
+    untouched = dict(SETTINGS)
+    assert not tp.remember_ports(untouched, ports={(0, 0): A}, detect=lambda: found)
+    assert "tuners" not in untouched

@@ -1771,6 +1771,17 @@ class TunerManager(GObject.Object):
         self.captures = {}           # adapter -> Capture
         self._probe = probe or tunerprofiles.probe_delivery_systems
         self._systems = {}           # (adapter, frontend, device node) -> delivery systems
+        # the tuners chosen in the preferences are kept by where they are
+        # connected: Linux may number the adapters in another order after a restart
+        try:
+            if tunerprofiles.remember_ports(settings, detect=self._detect):
+                debuglog.write("Tuner", "tuner ports: " + ", ".join(
+                    f"adapter {p['adapter']}.{p.get('frontend', 0)} at {p['port']}"
+                    for p in settings.get("tuners") or [] if p.get("port")))
+                if hasattr(settings, "save"):
+                    settings.save()
+        except OSError:
+            pass
         # buffers a crashed or killed LinDVB left (on the disk gigabytes, in
         # RAM they would stay until a reboot)
         for folder, size in timeshift.cleanup_stale(settings):
