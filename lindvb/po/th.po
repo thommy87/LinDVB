@@ -7738,3 +7738,21 @@ msgstr "พร็อกซีแบบกำหนดเอง"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "ป้อนที่อยู่พร็อกซี เช่น http://proxy:3128 หรือ socks5://proxy:1080"
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "ตั้งแต่วันที่ 11 พฤศจิกายน 2026 รายการของ BMT ตอบเฉพาะเครื่องรับที่ลงทะเบียนกับ BMT (อุปกรณ์ที่รับรองตนเอง) เครื่องรับอื่นจะได้รับ HTTP 403"
+
+msgid "Test list."
+msgstr "รายการทดสอบ"
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "รายการทดสอบของ BMT ที่มี Das Erste, 3sat, KiKA ช่องระดับภูมิภาคและช่องท้องถิ่นบาวาเรีย และกรณีทดสอบ"
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "อีก {n} รายการที่ LinDVB รู้จัก"
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "เซิร์ฟเวอร์ของรายการบริการปฏิเสธการเข้าถึง (HTTP 403)"
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "เซิร์ฟเวอร์ให้บริการเฉพาะเครื่องรับที่รู้จัก รายการช่องปัจจุบันยังใช้งานต่อ โปรดเลือกรายการอื่น"

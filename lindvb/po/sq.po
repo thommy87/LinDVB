@@ -7738,3 +7738,21 @@ msgstr "Ndërmjetës manual"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "Jepni një adresë ndërmjetësi si http://proxy:3128 ose socks5://proxy:1080."
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "Që nga 11 nëntori 2026 lista e BMT u përgjigjet vetëm marrësve të regjistruar te BMT (pajisje të vetëçertifikuara); marrësit e tjerë marrin HTTP 403."
+
+msgid "Test list."
+msgstr "Listë prove."
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "Listë prove e BMT me Das Erste, 3sat, KiKA, kanale rajonale dhe lokale bavareze dhe raste prove."
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "Edhe {n} lista që i njeh LinDVB."
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "Serveri i listës së shërbimeve refuzon hyrjen (HTTP 403)."
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "Ai u shërben vetëm marrësve që i njeh. Lista aktuale e kanaleve mbetet në përdorim; zgjidhni një listë tjetër."

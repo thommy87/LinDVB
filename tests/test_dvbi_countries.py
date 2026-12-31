@@ -1,7 +1,10 @@
 """DVB-I country profiles: Germany, Italy (UHD Book 2.2), New Zealand (Freeview NextGen)."""
 
+import pytest
+
 from lindvb import dvbi
 from lindvb import dvbi_countries as countries
+from lindvb import dvbi_lists
 from lindvb.channels import Channel
 
 from test_dvbi import FakeNet
@@ -70,7 +73,7 @@ C5_DTT = Channel(name="Canale 5 HD", delsys="dvb-t2", frequency=546000, sid=2, t
 
 
 def test_profiles():
-    assert [c.code for c in countries.COUNTRIES] == ["DEU", "ITA", "NZL", "ZZZ"]
+    assert [c.code for c in countries.COUNTRIES] == ["DEU", "ITA", "GRC", "CYP", "NZL", "ZZZ"]
     assert countries.get("ita").name == "Italy" and countries.get("xx") is countries.GERMANY
     it, nz = countries.ITALY, countries.NEW_ZEALAND
     # 21 Italian areas: 19 regions and the autonomous provinces of Trento and Bolzano
@@ -103,11 +106,52 @@ def test_every_italian_cap_prefix_has_one_region():
 def test_registry_query_for_the_country():
     net = FakeNet({"https://ita.": dvbi.DVBIError("unreachable"), "https://csr.": b"x"})
     try:
-        dvbi.query_registry(countries.ITALY.registries, fetcher=net, country="ITA")
+        dvbi.query_registry(countries.registries_for(countries.ITALY), fetcher=net, country="ITA")
     except dvbi.DVBIError:
         pass
     assert all("TargetCountry=ITA" in url for url, _ in net.calls)
-    assert len(net.calls) == 2
+    # the national registries, then the DVB test registry
+    assert len(net.calls) == 3 and net.calls[-1][0].startswith(countries.DVB_TEST_CSR)
+
+
+def test_greece_and_cyprus_have_profiles():
+    gr, cy = countries.get("GRC"), countries.get("CYP")
+    assert gr is countries.GREECE and cy is countries.CYPRUS
+    assert countries.registries_for(gr) == [countries.DVB_TEST_CSR] == countries.registries_for(cy)
+    assert gr.languages[0] == "el" and countries.needs_ack(gr)
+    assert dvbi.valid_postcode("10557", gr) and dvbi.valid_postcode("1010", cy)
+    assert countries.known_lists("GRC") and countries.known_lists("cyp")
+
+
+def test_known_lists_are_merged_after_the_registry():
+    reg = [dvbi.ListOffering("The Service List",
+                             "https://bmt-servicelist.akamaized.net/service-list/v6",
+                             default=True)]
+    merged = dvbi.merge_offerings(reg, dvbi.known_offerings("DEU"))
+    urls = [o.url for o in merged]
+    assert urls[0] == reg[0].url and len(urls) == len(set(urls))     # no list twice
+    assert not merged[0].known and all(o.known for o in merged[1:])
+    assert "dvb-i-testcases.bmt-technik.de" in " ".join(urls)
+    # the BMT list says why it may answer 403
+    assert merged[0].note == dvbi_lists.NOTES["bmt_restricted"]
+    assert dvbi.merge_offerings([], dvbi.known_offerings("NZL")) == []
+
+
+def test_refused_access_is_reported(monkeypatch):
+    import io
+    import urllib.error
+
+    def refuse(req, timeout=0):
+        raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {},
+                                     io.BytesIO(b"<html><h1>No Access</h1></html>"))
+    monkeypatch.setattr(dvbi.urllib.request, "urlopen", refuse)
+    with pytest.raises(dvbi.DVBIError) as e:
+        dvbi.fetch("https://bmt-servicelist.akamaized.net/service-list/v6")
+    assert e.value.code == dvbi.ACCESS_REFUSED
+    assert "403" in str(e.value) and "11 November 2026" in str(e.value)
+    with pytest.raises(dvbi.DVBIError) as e:
+        dvbi.fetch("https://lists.example.org/sl.xml")
+    assert e.value.code == dvbi.ACCESS_REFUSED and "November" not in str(e.value)
 
 
 def test_switch_country_keeps_each_countrys_settings():
@@ -230,3 +274,31 @@ def test_other_country_uses_the_viewers_registry_or_list():
     s = {"dvbi_country": "DEU", "hbbtv_country": "DEU"}
     assert countries.switch_country(s, "ZZZ") is other
     assert s["dvbi_country"] == "ZZZ" and s["hbbtv_country"] == "DEU" and s["dvbi_registries"] == []
+
+
+TEST_CSR_ANSWER = b"""<?xml version="1.0"?>
+<ServiceListEntryPoints xmlns="urn:dvb:metadata:servicelistdiscovery:2024"
+    xmlns:dvbi-types="urn:dvb:metadata:servicediscovery-types:2023">
+ <ProviderOffering><Provider><Name>ANiXE</Name></Provider>
+  <ServiceListOffering><dvbi-types:ServiceListName>AnixeNet GR</dvbi-types:ServiceListName>
+   <dvbi-types:ServiceListURI><dvbi-types:URI>https://gr.example/sl</dvbi-types:URI></dvbi-types:ServiceListURI>
+   <dvbi-types:TargetCountry>GRC</dvbi-types:TargetCountry></ServiceListOffering>
+  <ServiceListOffering><dvbi-types:ServiceListName>no country</dvbi-types:ServiceListName>
+   <dvbi-types:ServiceListURI><dvbi-types:URI>http://localhost:8060/example.xml</dvbi-types:URI></dvbi-types:ServiceListURI>
+  </ServiceListOffering>
+  <ServiceListOffering><dvbi-types:ServiceListName>German</dvbi-types:ServiceListName>
+   <dvbi-types:ServiceListURI><dvbi-types:URI>https://de.example/sl</dvbi-types:URI></dvbi-types:ServiceListURI>
+   <dvbi-types:TargetCountry>DEU</dvbi-types:TargetCountry></ServiceListOffering>
+ </ProviderOffering>
+</ServiceListEntryPoints>"""
+
+
+def test_the_test_registry_answer_is_narrowed_to_the_country():
+    net = FakeNet({countries.DVB_TEST_CSR: TEST_CSR_ANSWER})
+    offers, used = dvbi.query_registry((countries.DVB_TEST_CSR,), fetcher=net, country="GRC")
+    assert used == countries.DVB_TEST_CSR and [o.name for o in offers] == ["AnixeNet GR"]
+    offers, _ = dvbi.query_registry((countries.DVB_TEST_CSR,), fetcher=net, country="CYP")
+    assert offers == []
+    # a registry of the viewer's own choice ("Other") is not narrowed
+    offers, _ = dvbi.query_registry((countries.DVB_TEST_CSR,), fetcher=net, country="ZZZ")
+    assert len(offers) == 3

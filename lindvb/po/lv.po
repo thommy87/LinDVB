@@ -7832,3 +7832,21 @@ msgstr "Manuāls starpniekserveris"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "Ievadiet starpniekservera adresi, piemēram, http://proxy:3128 vai socks5://proxy:1080."
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "Kopš 2026. gada 11. novembra BMT saraksts atbild tikai BMT reģistrētiem uztvērējiem (pašsertificētām ierīcēm); citi saņem HTTP 403."
+
+msgid "Test list."
+msgstr "Testa saraksts."
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "BMT testa saraksts ar Das Erste, 3sat, KiKA, reģionālajiem un Bavārijas vietējiem kanāliem un testa gadījumiem."
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "Vēl {n} saraksti, ko LinDVB zina."
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "Pakalpojumu saraksta serveris liedz piekļuvi (HTTP 403)."
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "Tas apkalpo tikai sev zināmus uztvērējus. Pašreizējais kanālu saraksts paliek lietošanā; izvēlieties citu sarakstu."

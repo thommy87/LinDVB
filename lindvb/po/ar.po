@@ -7832,3 +7832,21 @@ msgstr "وكيل يدوي"
 
 msgid "Enter a proxy address such as http://proxy:3128 or socks5://proxy:1080."
 msgstr "أدخل عنوان وكيل مثل http://proxy:3128 أو socks5://proxy:1080."
+
+msgid "Since 11 November 2026 the BMT list only answers receivers registered with BMT (self-certified devices); other receivers get HTTP 403."
+msgstr "منذ 11 نوفمبر 2026 لا تستجيب قائمة BMT إلا لأجهزة الاستقبال المسجلة لدى BMT (أجهزة معتمدة ذاتيًا)؛ وتتلقى الأجهزة الأخرى HTTP 403."
+
+msgid "Test list."
+msgstr "قائمة تجريبية."
+
+msgid "Test list of BMT with Das Erste, 3sat, KiKA, regional and Bavarian local channels and test cases."
+msgstr "قائمة BMT التجريبية مع Das Erste و3sat وKiKA وقنوات إقليمية ومحلية بافارية وحالات اختبار."
+
+msgid "{n} more lists that LinDVB knows."
+msgstr "{n} قوائم أخرى يعرفها LinDVB."
+
+msgid "The server of the service list refuses access (HTTP 403)."
+msgstr "يرفض خادم قائمة الخدمات الوصول (HTTP 403)."
+
+msgid "It only serves receivers it knows. The last channel list stays in use; choose another list."
+msgstr "لا يخدم إلا أجهزة الاستقبال التي يعرفها. تبقى قائمة القنوات الحالية قيد الاستخدام؛ اختر قائمة أخرى."
