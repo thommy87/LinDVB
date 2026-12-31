@@ -297,6 +297,17 @@ def gl_output_error(video, msg, dbg):
     return video.guarded and (_inside(msg.src, video.sink) or "not-negotiated" in (dbg or ""))
 
 
+def damaged_picture_error(msg, dbg, decoder):
+    """The error *msg* of the GPU video output is a picture it could not read
+    because the graphics card had failed to decode it (bad reception:
+    "vaSyncSurface: internal decoding error"). *decoder*: Player.video_decoder.
+    The output itself works; copying skips such a picture."""
+    f = msg.src.get_factory() if isinstance(msg.src, Gst.Element) else None
+    return f is not None and f.get_name() == "gluploadelement" and \
+        "prepare_output_buffer" in (dbg or "") and \
+        decoder is not None and decoder[1] not in (None, "", "software")
+
+
 def _inside(el, container):
     """*el* is *container* or one of the elements in it (at any depth)."""
     while el is not None:
@@ -813,6 +824,7 @@ class Player(GObject.Object):
         self._refused_token = -1        # playback whose refusal was reported
         self._hw_error_token = -1       # playback whose GPU decoder failed
         self._video_error_token = -1    # playback whose GPU video output failed
+        self._copy_until_stop = False   # copy the frames of this channel (damaged picture)
         self._empty_start_capture = None  # capture started again after an empty start
         self._tracks_pending = False
         self.audio_delay_ms = 0         # + = audio later, - = audio earlier
@@ -2783,6 +2795,13 @@ class Player(GObject.Object):
         if not gl_output_error(self.video, msg, dbg):
             return False
         self._video_error_token = self._token
+        if damaged_picture_error(msg, dbg, self.video_decoder):
+            debuglog.write("Player", "the graphics card could not decode a damaged picture; "
+                                     "copying the frames until the next channel")
+            self._copy_until_stop = True
+            self.video = VideoBin(self.video.picture, False)
+            GLib.idle_add(self._video_fallback, self._token, False)
+            return True
         print(f"Video output through the graphics card failed: {err.message} ({dbg}); "
               f"copying the frames again")
         debuglog.write("Player", "video output through the graphics card failed, "
@@ -2792,11 +2811,12 @@ class Player(GObject.Object):
         GLib.idle_add(self._video_fallback, self._token)
         return True
 
-    def _video_fallback(self, token):
+    def _video_fallback(self, token, tell=True):
         if token == self._token and (self.capture or self.uri):
             self.restart()
-            self.emit("notice", _("Video output through the graphics card failed; "
-                                  "the picture is shown the usual way again."))
+            if tell:
+                self.emit("notice", _("Video output through the graphics card failed; "
+                                      "the picture is shown the usual way again."))
         return False
 
     def _hw_fallback(self, token, gpu):
@@ -2859,6 +2879,10 @@ class Player(GObject.Object):
         self._cancel_reconnect()
         self._token += 1
         self._teardown()
+        if self._copy_until_stop:       # a damaged picture: see _video_output_failed
+            self._copy_until_stop = False
+            self.video = VideoBin(self.video.picture, gtk4_sink_wanted(self.settings),
+                                  system_memory=True)
         self.capture = None
         self._reset_metadata()
         self.emit("state", "stopped")

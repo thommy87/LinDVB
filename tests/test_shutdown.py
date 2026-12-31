@@ -22,12 +22,13 @@ def test_shutdown_stops_every_player(monkeypatch):
 
     class Mosaic:
         stop = staticmethod(note("mosaic"))
+        set_visible = staticmethod(note("hidden"))
 
     monkeypatch.setattr("lindvb.ui.pip.MosaicWindow", Mosaic)
     window = SimpleNamespace(
         settings=SimpleNamespace(save=note("settings")),
         pip=SimpleNamespace(player=SimpleNamespace(stop=note("pip"))),
-        player=SimpleNamespace(stop=note("player")))
+        player=SimpleNamespace(stop=note("player")), set_visible=note("hidden"))
     fake = SimpleNamespace(
         window=window, get_windows=lambda: [window, Mosaic()], analysis_sessions=[],
         plugins=SimpleNamespace(emit=note("plugins")),
@@ -39,5 +40,7 @@ def test_shutdown_stops_every_player(monkeypatch):
     fake._stop_players = lambda: app_mod.LinDVBApp._stop_players(fake)
     app_mod.LinDVBApp.do_shutdown(fake)
     assert {"mosaic", "pip", "player"} <= set(calls)
+    # the windows go first: writing a big guide takes seconds
+    assert calls[:2] == ["hidden", "hidden"]
     # before the tuners close the captures the player reads from
     assert calls.index("player") < calls.index("tuners") < calls.index("gtk")

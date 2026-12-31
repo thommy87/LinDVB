@@ -13,12 +13,16 @@ from ..config import CACHE_DIR
 from ..descriptors import features, ratings, styles
 from ..hbbtv import country_for
 from ..contentguide import AUDIO_DESCRIPTION, SIGN_LANGUAGE, SUBTITLES, access_icons, badges, image_url
-from .common import (day, dropdown, feature_sign, fill, hm, make_column_view, rating_label,
+from ..guidejobs import run_slices
+from .common import (Row, day, dropdown, feature_sign, fill, hm, make_column_view, rating_label,
                      scrolled, selected)
 from . import guidebook
 from ..i18n import _, strftime as ui_strftime
 
 ROW_H = 34
+FIRST_SLICE = 0.1       # seconds a refresh may take at once ...
+SLICE = 0.015           # ... and the slices it goes on in on the main loop
+PASS_PAUSE = 4          # new guide data: rest this many times as long as it took
 IMAGE_DIR = CACHE_DIR / "dvbi" / "images"
 # Now/next filter (DTVP IT-16: let viewers find programmes with these features)
 ACCESS_FILTERS = [(_("All programmes"), None), (_("With audio description"), AUDIO_DESCRIPTION),
@@ -59,6 +63,13 @@ class EPGWindow(Gtk.Window):
         focus = channel or getattr(app.window, "current", None)
         self.focus_key = focus.key if focus else None
         self._initial = True
+        self._pass = 0                  # refresh() goes on in this main loop source
+        self._pass_wait = 0             # the next refresh() waits for its time
+        self._pass_took = 0.0
+        self._pass_end = 0.0
+        self._again = False             # the guide changed while refresh() ran
+        self._timeline_rows = []
+        self._t0 = (int(time.time()) // 1800) * 1800
         self._normal_size = None        # the size before the magazine made it bigger
         self._big_size = None
 
@@ -103,7 +114,7 @@ class EPGWindow(Gtk.Window):
         self.refresh()
         self._initial = False
         self._select(selected(self.ch_sel if channel else self.now_sel))
-        app.epg.listeners.append(self.refresh)
+        app.epg.listeners.append(self._guide_changed)
         timers = getattr(app, "timers", None)
         self._timers_hid = timers.connect("changed", self._on_timers_changed) \
             if isinstance(timers, GObject.Object) else None
@@ -128,7 +139,8 @@ class EPGWindow(Gtk.Window):
             self.ch_dd.set_selected(idx)
 
     def _on_close(self, *_):
-        self.app.epg.listeners.remove(self.refresh)
+        self.app.epg.listeners.remove(self._guide_changed)
+        self._pass_stop()
         self.magazine.close()
         self._unwatch_timers()
         self._save_widths()
@@ -386,15 +398,26 @@ class EPGWindow(Gtk.Window):
         return box
 
     def _timeline_page(self):
+        # self.tl has the size of the whole guide, takes the clicks and draws
+        # nothing; self.tl_draw behind it is as big as the window's part of it
+        # and draws just that. One area for all channels gave GTK a picture
+        # 100,000 pixels high: a second for each redraw, gigabytes of memory
+        # or an abort in its OpenGL renderer.
         self.tl = Gtk.DrawingArea()
-        self.tl.set_draw_func(self._draw_timeline)
+        self.tl_draw = Gtk.DrawingArea(vexpand=True, hexpand=True)
+        self.tl_draw.set_draw_func(self._draw_timeline)
         click = Gtk.GestureClick()
         click.connect("pressed", self._timeline_click)
         self.tl.add_controller(click)
         sw = Gtk.ScrolledWindow(vexpand=True, hexpand=True)
         sw.set_child(self.tl)
         self.tl_sw = sw
-        return sw
+        for adj in (sw.get_hadjustment(), sw.get_vadjustment()):
+            adj.connect("value-changed", lambda *_: self.tl_draw.queue_draw())
+        page = Gtk.Overlay(vexpand=True, hexpand=True)
+        page.set_child(self.tl_draw)
+        page.add_overlay(sw)
+        return page
 
     def _search_page(self):
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
@@ -426,48 +449,143 @@ class EPGWindow(Gtk.Window):
         return self.chans
 
     def refresh(self):
+        """Fill every page again. The page of one channel comes at once; the
+        whole channel list (Now / Next, the TV guide) is worked through in
+        slices on the main loop: merging the guide of 13,000 channels took 7
+        to 9 s, and the window did not answer meanwhile (hang.log of 30.12.).
+        A small list is done before this returns."""
+        self._fill_channel()
+        self.magazine.refresh()
+        self._pass_stop()
+        self._again = False
+        first = self._initial and not self._timeline_rows
+        if first:
+            self.now_store.remove_all()
+        state = {"rows": [], "timeline": [], "first": first, "shown": 0,
+                 "start": time.monotonic(), "drawn": time.monotonic()}
+        steps = self._collect(state["rows"], state["timeline"])
+        if not run_slices(steps, FIRST_SLICE, time.monotonic):
+            self._pass_done(state)
+            return
+        self._pass = GLib.idle_add(self._pass_step, steps, state)
+
+    def _collect(self, rows, timeline):
+        """One channel per step: its programme for Now / Next goes into
+        *rows*, its guide into *timeline*."""
         epg = self.app.epg
-        # Keep the user's choice across EPG updates; on first fill use the focus channel.
-        keep_now = None if self._initial else selected(self.now_sel)
-        keep_ch = None if self._initial else selected(self.ch_sel)
         sel = self.at_dd.get_selected()
+        want = ACCESS_FILTERS[self.access_dd.get_selected()][1]
         now = time.time()
-        rows = []
+        t = None
+        if sel > 1:
+            hh, mm = (20, 15) if sel == 2 else (22, 0)
+            lt = time.localtime(now)
+            t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, hh, mm, 0, 0, 0, -1))
         for c in self._visible_channels():
-            if sel == 0:
-                ev = epg.now_next(c.epg_key)[0]
-            elif sel == 1:
-                ev = epg.now_next(c.epg_key)[1]
+            if t is None:
+                ev = epg.now_next(c.epg_key)[sel]
             else:
-                hh, mm = (20, 15) if sel == 2 else (22, 0)
-                lt = time.localtime(now)
-                t = time.mktime((lt.tm_year, lt.tm_mon, lt.tm_mday, hh, mm, 0, 0, 0, -1))
                 ev = epg.at(c.epg_key, t)
-            want = ACCESS_FILTERS[self.access_dd.get_selected()][1]
             if ev and (want is None or want in (ev.access or [])):
                 rows.append((c, ev))
-        fill(self.now_store, rows)
-        now_key = keep_now[0].key if keep_now else self.focus_key
-        self._focus_row(self.now_view, self.now_sel, rows,
-                        lambda r: r[0].key == now_key)
-        if self.chans:
-            c = self.chans[self.ch_dd.get_selected()]
-            evs = [(c, e) for e in epg.for_key(c.epg_key)]
-            fill(self.ch_store, evs)
-            if keep_ch and keep_ch[0].key == c.key:
-                match = lambda r: r[1].start == keep_ch[1].start
-            else:
-                match = lambda r: r[1].end > now
-            self._focus_row(self.ch_view, self.ch_sel, evs, match)
-        self._timeline_rows = [(c, epg.for_key(c.epg_key)) for c in self._visible_channels()]
-        self._timeline_rows = [r for r in self._timeline_rows if r[1]]
-        self._t0 = (int(now) // 1800) * 1800
+            evs = epg.for_key(c.epg_key)
+            if evs:
+                timeline.append((c, evs))
+            yield
+
+    def _pass_step(self, steps, state):
+        more = run_slices(steps, SLICE, time.monotonic)
+        if not more:
+            self._pass = 0
+            self._pass_done(state)
+            return False
+        if state["first"] and time.monotonic() - state["drawn"] > 0.3:
+            self._show_more(state)           # an empty window fills as it goes
+        return True
+
+    def _show_more(self, state):
+        new = state["rows"][state["shown"]:]
+        details = self.selected_event
+        self.now_store.splice(self.now_store.get_n_items(), 0, [Row(r) for r in new])
+        if details is not None:              # the first row may have chosen itself
+            self._select(details)
+        state["shown"] += len(new)
+        state["drawn"] = time.monotonic()
+
+    def _pass_done(self, state):
+        self._pass_took = time.monotonic() - state["start"]
+        self._pass_end = time.monotonic()
+        rows, first = state["rows"], state["first"]
+        details = self.selected_event
+        if first and rows and details is rows[0]:
+            details = None                   # nobody chose it: it came first
+        if state["shown"]:
+            self._show_more(state)
+            chosen = self.now_sel.get_selected() not in (0, Gtk.INVALID_LIST_POSITION)
+        else:
+            keep = None if first else selected(self.now_sel)
+            now_key = keep[0].key if keep else self.focus_key
+            fill(self.now_store, rows)
+            chosen = False
+        if not chosen:                       # else the user picked a row meanwhile
+            if state["shown"]:
+                now_key = self.focus_key
+            self._focus_row(self.now_view, self.now_sel, rows,
+                            lambda r: r[0].key == now_key)
+        if details is not None:              # filling the list chose another row
+            self._select(details)
+        self._timeline_rows = state["timeline"]
+        self._t0 = (int(time.time()) // 1800) * 1800
         self.tl.set_content_width(NAME_W + 24 * 60 * PX_PER_MIN)
         self.tl.set_content_height(max(1, len(self._timeline_rows)) * ROW_H + 24)
-        self.tl.queue_draw()
-        self.magazine.refresh()
-        if self._initial:
+        self.tl_draw.queue_draw()
+        if first:
             self._focus_timeline()
+        if self._again:                      # the guide changed meanwhile
+            self._again = False
+            self._guide_changed()
+
+    def _pass_stop(self):
+        if self._pass:
+            GLib.source_remove(self._pass)
+            self._pass = 0
+        if self._pass_wait:
+            GLib.source_remove(self._pass_wait)
+            self._pass_wait = 0
+
+    def _guide_changed(self):
+        """New guide data (the DVB guide comes in every few seconds): fill the
+        pages again, but with a big channel list only now and then."""
+        if self._pass:
+            self._again = True
+            return
+        if self._pass_wait:
+            return
+        rest = self._pass_end + PASS_PAUSE * self._pass_took - time.monotonic()
+        if rest <= 0.1:
+            self.refresh()
+            return
+
+        def later():
+            self._pass_wait = 0
+            self.refresh()
+            return False
+        self._pass_wait = GLib.timeout_add(int(rest * 1000), later)
+
+    def _fill_channel(self):
+        """The page "Per Channel"."""
+        if not self.chans:
+            return
+        keep = None if self._initial else selected(self.ch_sel)
+        now = time.time()
+        c = self.chans[self.ch_dd.get_selected()]
+        evs = [(c, e) for e in self.app.epg.for_key(c.epg_key)]
+        fill(self.ch_store, evs)
+        if keep and keep[0].key == c.key:
+            match = lambda r: r[1].start == keep[1].start
+        else:
+            match = lambda r: r[1].end > now
+        self._focus_row(self.ch_view, self.ch_sel, evs, match)
 
     def _focus_row(self, view, sel, rows, match):
         """Select and scroll to the first row matching, else the first row."""
@@ -615,6 +733,14 @@ class EPGWindow(Gtk.Window):
     # -- timeline drawing -------------------------------------------------------
     def _draw_timeline(self, _area, cr, w, h):
         fg = self.get_color()
+        left = self.tl_sw.get_hadjustment().get_value()
+        top = self.tl_sw.get_vadjustment().get_value()
+        cr.rectangle(0, 0, w, h)
+        cr.clip()
+        cr.translate(-left, -top)
+        h = min(h + top, 24 + len(self._timeline_rows) * ROW_H)
+        r0 = max(0, int((top - 24) // ROW_H))
+        rows = self._timeline_rows[r0:int((h - 24) // ROW_H) + 1]
         cr.set_font_size(12)
         cr.set_source_rgba(fg.red, fg.green, fg.blue, 0.8)
         for i in range(0, 24 * 2):
@@ -626,7 +752,7 @@ class EPGWindow(Gtk.Window):
             cr.fill()
             cr.set_source_rgba(fg.red, fg.green, fg.blue, 0.8)
         nowx = NAME_W + (time.time() - self._t0) / 60 * PX_PER_MIN
-        for r, (c, evs) in enumerate(self._timeline_rows):
+        for r, (c, evs) in enumerate(rows, r0):
             y = 24 + r * ROW_H
             cr.set_source_rgba(fg.red, fg.green, fg.blue, 0.9)
             cr.move_to(4, y + 21)
@@ -634,8 +760,10 @@ class EPGWindow(Gtk.Window):
             for e in evs:
                 x0 = NAME_W + (e.start - self._t0) / 60 * PX_PER_MIN
                 x1 = NAME_W + (e.end - self._t0) / 60 * PX_PER_MIN
-                if x1 < NAME_W:
+                if x1 < max(NAME_W, left):
                     continue
+                if x0 > left + w:
+                    break
                 x0 = max(x0, NAME_W)
                 sel = self.selected_event and self.selected_event[1] is e
                 cr.set_source_rgba(0.21, 0.52, 0.89, 0.85 if sel else 0.35 if e.is_now() else 0.18)
@@ -661,7 +789,7 @@ class EPGWindow(Gtk.Window):
         ev = next((e for e in evs if e.start <= t < e.end), None)
         if ev:
             self._select((c, ev))
-            self.tl.queue_draw()
+            self.tl_draw.queue_draw()
             if n == 2:
                 self.on_record()
 
