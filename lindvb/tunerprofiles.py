@@ -18,6 +18,11 @@ A profile describes one DVB frontend LinDVB may use::
   missing for DiSEqC 1.0 (up to 4 satellites).
 * ``lnb``: the tuner's own LNB oscillators (low, high, switch frequency in kHz),
   or missing for the global LNB settings.
+* ``port``: where the tuner is connected (:func:`frontend_ports`), such as
+  ``"pci0000:00/0000:00:1c.0/0000:03:00.0#0"``. Linux numbers the adapters in
+  the order the drivers start, which can change from one start to the next;
+  the profile follows its port to the adapter number it has now. Missing in
+  profiles saved by older versions and where sysfs cannot be read.
 * ``type``: ``"satip"`` for a tuner of a SAT>IP server on the network
   (lindvb.satip), with ``host``, ``port`` and ``transport``; ``"hdhomerun"``
   for a tuner of an HDHomeRun (lindvb.hdhomerun), with ``host`` and ``tuner``;
@@ -30,6 +35,7 @@ without hardware. :class:`lindvb.tuner.TunerManager` applies it.
 import ctypes
 import fcntl
 import os
+import re
 
 from .channels import SAT_SYSTEMS
 
@@ -158,31 +164,147 @@ def legacy_profiles(settings):
     return [new_profile(a, fe) for a in (settings.get("adapters") or [0])]
 
 
-def detect_tuners(probe=probe_delivery_systems):
+# -- where a tuner is connected -----------------------------------------------------
+
+def frontend_ports(root="/sys"):
+    """{(adapter, frontend): port} for the DVB frontends present now.
+
+    The port is the frontend's device below /sys/devices (the PCI slot, the
+    USB port, without the USB bus number: :func:`_without_usb_bus`), which stays the same when Linux numbers the adapters in another
+    order after a restart. A card with several adapters on one device (one PCI
+    chip for two tuners) gets "#0", "#1" ... in the order of its adapter
+    numbers: the driver registers its own tuners in a fixed order, only the
+    order between the devices changes. {} where sysfs cannot be read.
+    """
+    base = os.path.join(root, "class", "dvb")
+    devices = os.path.realpath(os.path.join(root, "devices"))
+    by_device = {}
+    try:
+        names = os.listdir(base)
+    except OSError:
+        return {}
+    for name in names:
+        if not name.startswith("dvb") or ".frontend" not in name:
+            continue
+        a, _, f = name[3:].partition(".frontend")
+        if not (a.isdigit() and f.isdigit()):
+            continue
+        dev = os.path.realpath(os.path.join(base, name, "device"))
+        if not os.path.isdir(dev):
+            continue
+        rel = os.path.relpath(dev, devices) if dev.startswith(devices + os.sep) else dev
+        rel = _without_usb_bus(rel)
+        by_device.setdefault((rel, int(f)), []).append(int(a))
+    out = {}
+    for (rel, f), adapters in by_device.items():
+        for rank, a in enumerate(sorted(adapters)):
+            out[(a, f)] = f"{rel}#{rank}"
+    return out
+
+
+def _without_usb_bus(path):
+    """*path* without the USB bus numbers, which the kernel hands out anew at
+    every start: "pci0000:00/0000:00:1c.5/0000:06:00.1/usb2/2-1/2-1:1.0" ->
+    "pci0000:00/0000:00:1c.5/0000:06:00.1/usb/1/1:1.0". The USB controller
+    (its PCI address) and the chain of ports below it stay."""
+    parts = []
+    for part in path.split("/"):
+        if re.fullmatch(r"usb\d+", part):
+            part = "usb"
+        else:
+            m = re.fullmatch(r"\d+-([\d.]+(?::[\d.]+)?)", part)
+            if m:
+                part = m.group(1)
+        parts.append(part)
+    return "/".join(parts)
+
+
+def detect_tuners(probe=probe_delivery_systems, ports=frontend_ports):
     """Profiles for the frontends present now (disabled flags left to the caller)."""
     from .scan import find_adapters
-    return [new_profile(a, f, name, probe(a, f)) for a, f, name in find_adapters()]
+    where = ports()
+    out = []
+    for a, f, name in find_adapters():
+        p = new_profile(a, f, name, probe(a, f))
+        if where.get((a, f)):
+            p["port"] = where[(a, f)]
+        out.append(p)
+    return out
+
+
+def _pair(saved, detected):
+    """{index in *saved*: detected profile} for the local tuners.
+
+    A saved tuner with a port finds the frontend at that port first, whatever
+    its adapter number is now. A tuner saved before the port was kept finds
+    the frontend with its device name, when exactly one saved tuner and one
+    frontend have that name (the two halves of a dual card often have names
+    of their own: "Dual Port 1", "Dual Port 2"). The rest (identical tuners
+    saved without a port, a stick moved to another USB port) take the
+    frontend at their adapter number, if no saved tuner found it before.
+    """
+    pairs = {}
+    free = list(detected)
+    for i, p in enumerate(saved):
+        if is_network(p) or not p.get("port"):
+            continue
+        for d in free:
+            if d.get("port") == p["port"]:
+                pairs[i] = d
+                free.remove(d)
+                break
+    unported = [i for i, p in enumerate(saved)
+                if not is_network(p) and not p.get("port") and i not in pairs]
+    for i in unported:
+        name = (saved[i].get("name") or "").strip()
+        if not name or name == f"Adapter {saved[i].get('adapter', 0)}":
+            continue
+        same = [d for d in free if (d.get("name") or "").strip() == name]
+        if len(same) == 1 and sum((saved[j].get("name") or "").strip() == name
+                                  for j in unported) == 1:
+            pairs[i] = same[0]
+            free.remove(same[0])
+    for i, p in enumerate(saved):
+        if is_network(p) or i in pairs:
+            continue
+        for d in free:
+            if (d["adapter"], d.get("frontend", 0)) == (p["adapter"], p.get("frontend", 0)):
+                pairs[i] = d
+                free.remove(d)
+                break
+    return pairs
+
+
+def _take(profile, found):
+    """*profile* moved to where *found* (a detected frontend) is now."""
+    profile["adapter"], profile["frontend"] = found["adapter"], found.get("frontend", 0)
+    if found.get("port"):
+        profile["port"] = found["port"]
 
 
 def merge_profiles(saved, detected, legacy_adapters=None):
     """The saved profiles, completed with the frontends found now.
 
-    Saved profiles keep the user's choices and take the detected name and
-    systems; a frontend seen for the first time is added, enabled when it is
-    in *legacy_adapters* (or when there is no such list). Saved profiles of
+    Saved profiles keep the user's choices and take the detected adapter
+    number, name and systems (see :func:`_pair` for how they are found); a
+    frontend seen for the first time is added, enabled when it is in
+    *legacy_adapters* (or when there is no such list). Saved profiles of
     hardware that is missing now are kept, with ``present`` False.
     """
     out = []
-    found = {(p["adapter"], p["frontend"]): p for p in detected}
-    for p in saved:
+    pairs = _pair(saved, detected)
+    found = {(p["adapter"], p["frontend"]): p for p in detected
+             if not any(p is d for d in pairs.values())}
+    for i, p in enumerate(saved):
         q = dict(p)
         if is_network(q):                    # a network tuner (SAT>IP, HDHomeRun)
             q["present"] = True
             out.append(q)
             continue
-        d = found.pop((q["adapter"], q["frontend"]), None)
+        d = pairs.get(i)
         q["present"] = d is not None
         if d is not None:
+            _take(q, d)
             q["name"] = d["name"]
             q["systems"] = d["systems"] or q.get("systems", [])
         out.append(q)
@@ -194,6 +316,74 @@ def merge_profiles(saved, detected, legacy_adapters=None):
         out.append(q)
     out.sort(key=lambda p: (p["adapter"], p["frontend"]))
     return out
+
+
+def follow_ports(saved, ports, drop_missing=True, names=None):
+    """The local tuners of *saved* at the adapter numbers they have now.
+
+    *ports* is :func:`frontend_ports`, *names* {(adapter, frontend): device
+    name} helps to find tuners saved without a port (see :func:`_pair`). A
+    tuner that is not found is left out when another tuner has its adapter
+    number now, so it does not tune that one (kept as it is with
+    *drop_missing* False). Without ports (no sysfs) nothing changes.
+    """
+    if not ports:
+        return [dict(p) for p in saved]
+    names = names or {}
+    detected = [{"adapter": a, "frontend": f, "port": port, "name": names.get((a, f), "")}
+                for (a, f), port in sorted(ports.items())]
+    pairs = _pair(saved, detected)
+    out = []
+    for i, p in enumerate(saved):
+        q = dict(p)
+        if i in pairs:
+            _take(q, pairs[i])
+        elif drop_missing and not is_network(q) and \
+                (q["adapter"], q.get("frontend", 0)) in ports:
+            continue                         # not found; the number is another tuner's now
+        out.append(q)
+    return out
+
+
+def remember_ports(settings, ports=None, detect=None):
+    """Keep where the tuners are connected, so that the choice of a tuner
+    survives a restart that numbers the adapters in another order.
+
+    Saved tuner profiles take the port of the frontend they use now (those
+    saved before the port was kept, found by their device name or else by
+    their adapter number, see :func:`_pair`; *detect()* gives the names) and
+    their current adapter number; the
+    older adapter list (only numbers) becomes tuner profiles as long as it
+    still names the tuners the user chose. Returns True if *settings* changed.
+    """
+    ports = frontend_ports() if ports is None else ports
+    if not ports:
+        return False
+    tuners = settings.get("tuners") or []
+    if not tuners:
+        adapters = settings.get("adapters")
+        if uses_default_adapters(adapters):
+            return False                     # every tuner is used: nothing to keep
+        found = (detect or detect_tuners)()
+        if not found:
+            return False
+        new = merge_profiles([], found, list(adapters))
+        for p in new:
+            p.pop("present", None)
+        settings["tuners"] = new
+        return True
+    names = {}
+    if detect is not None and any(not is_network(p) and not p.get("port") for p in tuners):
+        names = {(d["adapter"], d.get("frontend", 0)): d.get("name", "") for d in detect()}
+    # a tuner found now takes its port; one not found keeps none, so that it
+    # cannot claim the port of another tuner
+    new = follow_ports(tuners, ports, drop_missing=False, names=names)
+    if new == list(tuners):
+        return False
+    settings["tuners"] = new
+    on = [p for p in new if p.get("enabled", True) and not is_network(p)]
+    settings["adapters"] = sorted({p["adapter"] for p in on}) or [0]
+    return True
 
 
 def is_placeholder(profile):
@@ -239,16 +429,19 @@ def uses_default_adapters(adapters):
     return list(adapters or []) in ([], [0])
 
 
-def configured_profiles(settings, detect=None):
+def configured_profiles(settings, detect=None, ports=frontend_ports):
     """The profiles in the settings, else ones made from the older adapter list.
 
     With the untouched older setting, *detect()* (the tuners present) is used
     when it finds any, so a second tuner works without setting anything up.
     The tuners of the SAT>IP servers (lindvb.satip) and of the HDHomeRun
-    devices (lindvb.hdhomerun) are always included.
+    devices (lindvb.hdhomerun) are always included. Saved tuners with a port
+    take the adapter number they have now (*ports()*, see :func:`follow_ports`).
     """
     tuners = settings.get("tuners") or []
     if tuners:
+        if any(p.get("port") for p in tuners):
+            tuners = follow_ports(tuners, ports() if ports else {})
         return network_profiles([dict(p) for p in tuners], settings)
     if detect is not None and uses_default_adapters(settings.get("adapters")):
         found = detect()
@@ -292,14 +485,14 @@ def current_systems(profile, probe=probe_delivery_systems):
     return list(found) if found else stored
 
 
-def active_profiles(settings, systems_for=None, detect=None):
+def active_profiles(settings, systems_for=None, detect=None, ports=frontend_ports):
     """Enabled profiles, highest priority first (then by adapter).
 
     *systems_for(adapter, frontend)* gives the delivery systems a local tuner
     reports now; they replace the stored ones (see :func:`current_systems`).
     """
     out = []
-    for i, p in enumerate(configured_profiles(settings, detect)):
+    for i, p in enumerate(configured_profiles(settings, detect, ports)):
         if not p.get("enabled", True):
             continue
         if systems_for is not None:

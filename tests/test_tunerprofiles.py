@@ -331,3 +331,151 @@ def test_disabled_frontends_for_the_channel_search():
                            tp.new_profile(2, 1, enabled=False)]}
     assert tp.disabled_frontends(settings) == {(1, 0), (2, 1)}
     assert tp.disabled_frontends({"tuners": [tp.new_profile(0)]}) == set()
+
+
+# -- tuners kept by where they are connected ---------------------------------------
+
+def _dvb(root, adapter, device, frontend=0):
+    """/sys/class/dvb/dvbA.frontendF/device -> /sys/devices/<device>."""
+    dev = root / "devices" / device
+    dev.mkdir(parents=True, exist_ok=True)
+    node = root / "class" / "dvb" / f"dvb{adapter}.frontend{frontend}"
+    node.mkdir(parents=True)
+    (node / "device").symlink_to(dev)
+
+
+def test_frontend_ports_from_sysfs(tmp_path):
+    _dvb(tmp_path, 0, "pci0000:00/0000:00:1c.0/0000:03:00.0")
+    _dvb(tmp_path, 1, "pci0000:00/0000:00:1c.0/0000:03:00.0")      # the card's 2nd tuner
+    _dvb(tmp_path, 2, "pci0000:00/0000:00:14.0/usb1/1-2/1-2.4:1.0")
+    (tmp_path / "class" / "dvb" / "dvb0.demux0").mkdir()             # not a frontend
+    assert tp.frontend_ports(str(tmp_path)) == {
+        (0, 0): "pci0000:00/0000:00:1c.0/0000:03:00.0#0",
+        (1, 0): "pci0000:00/0000:00:1c.0/0000:03:00.0#1",
+        (2, 0): "pci0000:00/0000:00:14.0/usb/2/2.4:1.0#0"}
+    assert tp.frontend_ports(str(tmp_path / "none")) == {}
+
+
+A, B = "usb1/1-1/1-1:1.0#0", "usb1/1-2/1-2:1.0#0"
+
+
+def test_saved_tuner_follows_its_port_after_a_restart():
+    """Two tuners swapped their numbers: the one switched on stays the one
+    with the antenna, at its new number."""
+    saved = [dict(prof(0), port=A, enabled=False), dict(prof(1), port=B, priority=2)]
+    swapped = {(0, 0): B, (1, 0): A}
+    s = dict(SETTINGS, tuners=saved)
+    active = tp.active_profiles(s, ports=lambda: swapped)
+    assert [(p["adapter"], p["port"], p["priority"]) for p in active] == [(0, B, 2)]
+    detected = [dict(prof(0), port=B, name="Stick B"), dict(prof(1), port=A, name="Stick A")]
+    by = {p["port"]: p for p in tp.merge_profiles(saved, detected)}
+    assert by[B]["adapter"] == 0 and by[B]["priority"] == 2 and by[B]["name"] == "Stick B"
+    assert by[A]["adapter"] == 1 and not by[A]["enabled"]
+
+
+def test_missing_tuner_does_not_take_anothers_number():
+    saved = [dict(prof(0), port=A), dict(prof(1), port=B)]
+    only_b = {(0, 0): B}
+    out = tp.follow_ports(saved, only_b)
+    assert [(p["adapter"], p["port"]) for p in out] == [(0, B)]
+    kept = tp.follow_ports(saved, only_b, drop_missing=False)
+    assert [(p["adapter"], p["port"]) for p in kept] == [(0, A), (0, B)]
+    assert tp.follow_ports(saved, {}) == saved                  # no sysfs: as saved
+
+
+def test_moved_stick_found_by_its_number():
+    saved = [dict(prof(0), port=A, label="Mine")]
+    out = tp.merge_profiles(saved, [dict(prof(0), port=B)])
+    assert out[0]["present"] and out[0]["port"] == B and out[0]["label"] == "Mine"
+
+
+def test_remember_ports_adds_ports_to_older_profiles():
+    s = dict(SETTINGS, tuners=[dict(prof(0), enabled=False), prof(1),
+                               {"type": "satip", "adapter": 1000, "frontend": 0}])
+    assert tp.remember_ports(s, ports={(0, 0): A, (1, 0): B})
+    assert [p.get("port") for p in s["tuners"]] == [A, B, None]
+    assert s["adapters"] == [1]
+    # the next start with the numbers swapped
+    assert tp.remember_ports(s, ports={(0, 0): B, (1, 0): A})
+    assert [(p["adapter"], p["enabled"]) for p in s["tuners"][:2]] == [(1, False), (0, True)]
+    assert s["adapters"] == [0]
+    assert not tp.remember_ports(s, ports={(0, 0): B, (1, 0): A})   # nothing new
+    assert not tp.remember_ports(s, ports={})
+
+
+def test_remember_ports_turns_the_older_adapter_list_into_profiles():
+    found = [dict(prof(0), port=A), dict(prof(1), port=B)]
+    s = dict(SETTINGS, adapters=[1])
+    assert tp.remember_ports(s, ports={(0, 0): A, (1, 0): B}, detect=lambda: found)
+    assert [(p["port"], p["enabled"]) for p in s["tuners"]] == [(A, False), (B, True)]
+    assert all("present" not in p for p in s["tuners"])
+    untouched = dict(SETTINGS)
+    assert not tp.remember_ports(untouched, ports={(0, 0): A}, detect=lambda: found)
+    assert "tuners" not in untouched
+
+
+def test_usb_bus_numbers_do_not_count(tmp_path):
+    """A dual card with a USB controller per tuner (Cinergy S2 PCIe Dual): the
+    kernel numbered the USB buses anew at the restart, its ports stay."""
+    before, after = tmp_path / "before", tmp_path / "after"
+    _dvb(before, 0, "pci0000:00/0000:00:1c.5/0000:06:00.3/usb3/3-1")      # Port 2
+    _dvb(before, 1, "pci0000:00/0000:00:1c.5/0000:06:00.1/usb7/7-1")      # Port 1
+    _dvb(after, 0, "pci0000:00/0000:00:1c.5/0000:06:00.1/usb2/2-1")       # Port 1
+    _dvb(after, 1, "pci0000:00/0000:00:1c.5/0000:06:00.3/usb3/3-1")       # Port 2
+    s = dict(SETTINGS, tuners=[dict(prof(0), enabled=False), prof(1)])
+    assert tp.remember_ports(s, ports=tp.frontend_ports(str(before)))
+    assert tp.remember_ports(s, ports=tp.frontend_ports(str(after)))
+    on = [p for p in s["tuners"] if p["enabled"]]
+    assert [(p["adapter"], p["port"]) for p in on] == \
+        [(0, "pci0000:00/0000:00:1c.5/0000:06:00.1/usb/1#0")]
+
+
+P1 = "pci0000:00/0000:00:1c.5/0000:06:00.1/usb/1#0"
+P2 = "pci0000:00/0000:00:1c.5/0000:06:00.3/usb/1#0"
+TODAY = {(0, 0): P1, (1, 0): P2}          # Dual Port 1 (the antenna) is adapter 0 today
+
+
+def _cinergy_saved():
+    """The settings saved on a boot where Port 2 was adapter 0."""
+    return dict(SETTINGS, adapters=[1], tuners=[
+        dict(prof(0), name="TerraTec Cinergy S2 PCIe Dual Port 2", enabled=False),
+        dict(prof(1), name="TerraTec Cinergy S2 PCIe Dual Port 1")])
+
+
+def _cinergy_now():
+    return [dict(prof(0), name="TerraTec Cinergy S2 PCIe Dual Port 1"),
+            dict(prof(1), name="TerraTec Cinergy S2 PCIe Dual Port 2")]
+
+
+def test_older_profiles_found_by_name_on_a_swapped_boot():
+    """The first start with ports is on a boot with the numbers swapped: the
+    tuner switched on is found by its name, not taken at its old number."""
+    s = _cinergy_saved()
+    assert tp.remember_ports(s, ports=TODAY, detect=_cinergy_now)
+    by = {p["name"][-6:]: p for p in s["tuners"]}
+    assert (by["Port 1"]["adapter"], by["Port 1"]["port"], by["Port 1"]["enabled"]) == \
+        (0, P1, True)
+    assert (by["Port 2"]["adapter"], by["Port 2"]["port"]) == (1, P2)
+    assert s["adapters"] == [0]
+    assert [p["port"] for p in tp.active_profiles(s, ports=lambda: TODAY)] == [P1]
+
+
+def test_tuner_without_port_does_not_take_another_tuners_port():
+    """One tuner has its port, the other none and its old number is the first
+    one's now: it gets no port, and the tuner switched on stays in use."""
+    s = _cinergy_saved()
+    s["tuners"][1]["port"] = P1                    # saved yesterday at adapter 1
+    for t in s["tuners"]:
+        t["name"] = "Same card"                    # no help from the names
+    assert tp.remember_ports(s, ports=TODAY)
+    ports = [p.get("port") for p in s["tuners"]]
+    assert ports.count(P1) == 1
+    active = tp.active_profiles(s, ports=lambda: TODAY)
+    assert [(p["adapter"], p["port"]) for p in active] == [(0, P1)]
+
+
+def test_identical_names_fall_back_to_the_number():
+    saved = [dict(prof(0), name="Stick"), dict(prof(1), name="Stick", priority=5)]
+    out = tp.follow_ports(saved, {(0, 0): A, (1, 0): B}, names={(0, 0): "Stick",
+                                                                (1, 0): "Stick"})
+    assert [(p["adapter"], p["port"], p["priority"]) for p in out] == [(0, A, 0), (1, B, 5)]
