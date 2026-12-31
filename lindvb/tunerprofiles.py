@@ -35,6 +35,7 @@ without hardware. :class:`lindvb.tuner.TunerManager` applies it.
 import ctypes
 import fcntl
 import os
+import re
 
 from .channels import SAT_SYSTEMS
 
@@ -169,7 +170,7 @@ def frontend_ports(root="/sys"):
     """{(adapter, frontend): port} for the DVB frontends present now.
 
     The port is the frontend's device below /sys/devices (the PCI slot, the
-    USB port), which stays the same when Linux numbers the adapters in another
+    USB port, without the USB bus number: :func:`_without_usb_bus`), which stays the same when Linux numbers the adapters in another
     order after a restart. A card with several adapters on one device (one PCI
     chip for two tuners) gets "#0", "#1" ... in the order of its adapter
     numbers: the driver registers its own tuners in a fixed order, only the
@@ -192,12 +193,30 @@ def frontend_ports(root="/sys"):
         if not os.path.isdir(dev):
             continue
         rel = os.path.relpath(dev, devices) if dev.startswith(devices + os.sep) else dev
+        rel = _without_usb_bus(rel)
         by_device.setdefault((rel, int(f)), []).append(int(a))
     out = {}
     for (rel, f), adapters in by_device.items():
         for rank, a in enumerate(sorted(adapters)):
             out[(a, f)] = f"{rel}#{rank}"
     return out
+
+
+def _without_usb_bus(path):
+    """*path* without the USB bus numbers, which the kernel hands out anew at
+    every start: "pci0000:00/0000:00:1c.5/0000:06:00.1/usb2/2-1/2-1:1.0" ->
+    "pci0000:00/0000:00:1c.5/0000:06:00.1/usb/1/1:1.0". The USB controller
+    (its PCI address) and the chain of ports below it stay."""
+    parts = []
+    for part in path.split("/"):
+        if re.fullmatch(r"usb\d+", part):
+            part = "usb"
+        else:
+            m = re.fullmatch(r"\d+-([\d.]+(?::[\d.]+)?)", part)
+            if m:
+                part = m.group(1)
+        parts.append(part)
+    return "/".join(parts)
 
 
 def detect_tuners(probe=probe_delivery_systems, ports=frontend_ports):

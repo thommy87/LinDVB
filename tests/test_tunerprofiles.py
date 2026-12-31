@@ -347,12 +347,12 @@ def _dvb(root, adapter, device, frontend=0):
 def test_frontend_ports_from_sysfs(tmp_path):
     _dvb(tmp_path, 0, "pci0000:00/0000:00:1c.0/0000:03:00.0")
     _dvb(tmp_path, 1, "pci0000:00/0000:00:1c.0/0000:03:00.0")      # the card's 2nd tuner
-    _dvb(tmp_path, 2, "pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0")
+    _dvb(tmp_path, 2, "pci0000:00/0000:00:14.0/usb1/1-2/1-2.4:1.0")
     (tmp_path / "class" / "dvb" / "dvb0.demux0").mkdir()             # not a frontend
     assert tp.frontend_ports(str(tmp_path)) == {
         (0, 0): "pci0000:00/0000:00:1c.0/0000:03:00.0#0",
         (1, 0): "pci0000:00/0000:00:1c.0/0000:03:00.0#1",
-        (2, 0): "pci0000:00/0000:00:14.0/usb1/1-2/1-2:1.0#0"}
+        (2, 0): "pci0000:00/0000:00:14.0/usb/2/2.4:1.0#0"}
     assert tp.frontend_ports(str(tmp_path / "none")) == {}
 
 
@@ -412,3 +412,19 @@ def test_remember_ports_turns_the_older_adapter_list_into_profiles():
     untouched = dict(SETTINGS)
     assert not tp.remember_ports(untouched, ports={(0, 0): A}, detect=lambda: found)
     assert "tuners" not in untouched
+
+
+def test_usb_bus_numbers_do_not_count(tmp_path):
+    """A dual card with a USB controller per tuner (Cinergy S2 PCIe Dual): the
+    kernel numbered the USB buses anew at the restart, its ports stay."""
+    before, after = tmp_path / "before", tmp_path / "after"
+    _dvb(before, 0, "pci0000:00/0000:00:1c.5/0000:06:00.3/usb3/3-1")      # Port 2
+    _dvb(before, 1, "pci0000:00/0000:00:1c.5/0000:06:00.1/usb7/7-1")      # Port 1
+    _dvb(after, 0, "pci0000:00/0000:00:1c.5/0000:06:00.1/usb2/2-1")       # Port 1
+    _dvb(after, 1, "pci0000:00/0000:00:1c.5/0000:06:00.3/usb3/3-1")       # Port 2
+    s = dict(SETTINGS, tuners=[dict(prof(0), enabled=False), prof(1)])
+    assert tp.remember_ports(s, ports=tp.frontend_ports(str(before)))
+    assert tp.remember_ports(s, ports=tp.frontend_ports(str(after)))
+    on = [p for p in s["tuners"] if p["enabled"]]
+    assert [(p["adapter"], p["port"]) for p in on] == \
+        [(0, "pci0000:00/0000:00:1c.5/0000:06:00.1/usb/1#0")]
