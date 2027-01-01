@@ -7815,3 +7815,6 @@ msgstr "{name} اکنون قابل دریافت نیست: همهٔ تیونره�
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} اکنون قابل دریافت نیست: تیونر مناسبی وصل نیست"
+
+msgid "Recording TV or radio"
+msgstr "در حال ضبط تلویزیون یا رادیو"

@@ -249,9 +249,14 @@ class MainWindow(Gtk.ApplicationWindow):
         self.player.connect("state", self._on_stream_state)
         self.player.connect("state", self._on_playing_video)
         # no screen saver while something plays (Preferences › Playback)
-        self._inhibit_cookie = 0
+        from ..powerinhibit import PowerGuard
+        self._inhibit = PowerGuard(self.app, _("Playing TV or radio"), screen=True, window=self)
         self.player.connect("state", lambda _p, st: self.update_inhibit(st == "playing"))
-        self.player.connect("error", lambda _p, _m: self.update_inhibit(False))
+        # many messages on "error" leave the picture running (a reception
+        # hiccup, a plugin's visualiser): ask the pipeline a moment later
+        # instead of dropping the lock for good
+        self.player.connect("error", lambda _p, _m: GLib.timeout_add(
+            1500, lambda: (self.update_inhibit(), False)[1]))
         self.player.connect("error", lambda _p, _m: self._on_stream_failed())
         self.app.tuners.connect("preempt-live", self._on_preempt)
         self.app.timers.connect("message", lambda _t, m: self.set_status(m))
@@ -2580,16 +2585,13 @@ class MainWindow(Gtk.ApplicationWindow):
         self.player.apply_subtitle_font()
 
     def update_inhibit(self, playing=None):
-        """Keep the screen saver off while playing, if the preferences say so."""
+        """Keep the screen saver and standby off while playing, if the
+        preferences say so (lindvb.powerinhibit)."""
         if playing is None:
-            playing = bool(self.player.playbin) and not self.player.paused
-        want = playing and bool(self.settings.get("inhibit_screensaver", True))
-        if want and not self._inhibit_cookie:
-            self._inhibit_cookie = self.app.inhibit(
-                self, Gtk.ApplicationInhibitFlags.IDLE, _("Playing TV or radio")) or 0
-        elif not want and self._inhibit_cookie:
-            self.app.uninhibit(self._inhibit_cookie)
-            self._inhibit_cookie = 0
+            pb = self.player.playbin
+            playing = pb is not None and not self.player.paused and \
+                pb.get_state(0)[1] == Gst.State.PLAYING
+        self._inhibit.set(playing and bool(self.settings.get("inhibit_screensaver", True)))
 
     def stop_playback(self):
         """Switch the channel (or file) off completely; Play brings it back."""

@@ -9,7 +9,8 @@ description: |
   channel editor.
 
   The dvb interface for the tuners connects automatically. For standby or
-  power-off after recordings, connect the shutdown interface:
+  power-off after recordings, and so that a timer recording keeps the computer
+  from going to standby, connect the shutdown interface:
     sudo snap connect lindvb:shutdown
 license: GPL-2.0-or-later
 icon: data/lindvb.svg
@@ -35,8 +36,10 @@ apps:
       - audio-playback
       - home             # recordings in ~/Videos
       - removable-media  # recordings on external drives
-      - shutdown         # standby/power off after recordings; the store allows it,
-                         # but only connected by hand (see docs/STORES.md)
+      - shutdown         # standby/power off after recordings and no standby while
+                         # recording; the store allows it, but only connected by
+                         # hand (see docs/STORES.md)
+      - screen-inhibit-control  # no screen saver during playback (auto-connected)
       - raw-input        # remote control receivers (/dev/input/event*), connected by hand
     environment:
       # HbbTV: WebKitGTK 6 is staged below (the GNOME content snap only has

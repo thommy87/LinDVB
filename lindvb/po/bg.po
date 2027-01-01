@@ -7871,3 +7871,6 @@ msgstr "{name} не може да се приема сега: всички ту�
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} не може да се приема сега: не е свързан подходящ тунер"
+
+msgid "Recording TV or radio"
+msgstr "Запис на ТВ или радио"

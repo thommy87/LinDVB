@@ -7871,3 +7871,6 @@ msgstr "Δεν είναι δυνατή η λήψη του {name} τώρα: όλ�
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "Δεν είναι δυνατή η λήψη του {name} τώρα: δεν είναι συνδεδεμένος κατάλληλος δέκτης"
+
+msgid "Recording TV or radio"
+msgstr "Εγγραφή TV ή ραδιοφώνου"

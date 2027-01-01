@@ -49,7 +49,11 @@ Open before a submission:
   - `--device=all`: DVB tuners are `/dev/dvb/adapter*`, which no narrower
     permission covers (the GPU alone would be `--device=dri`).
   - `--system-talk-name=org.freedesktop.login1`: optional standby or power-off
-    after a timer recording; there is no portal for it.
+    after a timer recording, and a logind sleep inhibitor while a recording
+    runs; there is no portal for either.
+  - `--talk-name=org.freedesktop.ScreenSaver`: no screen saver during
+    playback on desktops that do not act on the portal's idle inhibitor
+    (KDE Plasma, Xfce and others).
   - `--filesystem=xdg-videos` / `xdg-pictures`: recordings and screenshots.
   - `--filesystem=/run/lirc`: the lircd socket for remote controls.
 - **Update check**: a Flathub build must write

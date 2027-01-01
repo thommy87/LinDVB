@@ -14,7 +14,7 @@ system.
 
 ```sh
 sudo snap install lindvb
-sudo snap connect lindvb:shutdown     # optional: standby/power off after recordings
+sudo snap connect lindvb:shutdown     # optional: standby/power off after recordings, no standby while recording
 ```
 
 The `dvb` interface for the tuners connects automatically.

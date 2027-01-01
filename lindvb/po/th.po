@@ -7777,3 +7777,6 @@ msgstr "ขณะนี้รับ {name} ไม่ได้: จูนเน�
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "ขณะนี้รับ {name} ไม่ได้: ไม่มีจูนเนอร์ที่เหมาะสมเชื่อมต่ออยู่"
+
+msgid "Recording TV or radio"
+msgstr "กำลังบันทึกทีวีหรือวิทยุ"

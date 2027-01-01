@@ -9542,3 +9542,7 @@ msgstr ""
 #, python-brace-format
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr ""
+
+#: lindvb/recorder.py
+msgid "Recording TV or radio"
+msgstr ""

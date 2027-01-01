@@ -63,7 +63,11 @@ keeps the public page hidden. The store has granted LinDVB:
 - `shutdown`: allowed, but only connected by hand
   (`sudo snap connect lindvb:shutdown`). Without it, standby or power-off after
   a recording does nothing in the snap (recorder.power_action logs the refused
-  D-Bus call).
+  D-Bus call), and a running recording cannot block standby through logind
+  (lindvb.powerinhibit then only asks the desktop session).
+- `screen-inhibit-control`: connects automatically, not super-privileged. It
+  lets playback keep the screen saver off (GNOME session manager and
+  org.freedesktop.ScreenSaver).
 
 - `raw-input`: only connected by hand (`sudo snap connect lindvb:raw-input`),
   it is not super-privileged. It gives the remote control receivers' event

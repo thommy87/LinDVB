@@ -7798,3 +7798,6 @@ msgstr "{name} は現在受信できません: すべてのチューナーが別
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} は現在受信できません: 対応するチューナーが接続されていません"
+
+msgid "Recording TV or radio"
+msgstr "TV またはラジオを録画中"

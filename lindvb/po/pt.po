@@ -7800,3 +7800,6 @@ msgstr "Não é possível receber {name} agora: todos os sintonizadores estão o
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "Não é possível receber {name} agora: nenhum sintonizador adequado está ligado"
+
+msgid "Recording TV or radio"
+msgstr "A gravar TV ou rádio"

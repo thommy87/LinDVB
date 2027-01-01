@@ -7871,3 +7871,6 @@ msgstr "{name} ma jistax jintlaqa' issa: it-tuners kollha huma okkupati fuq frek
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} ma jistax jintlaqa' issa: m'hemm l-ebda tuner adattat imqabbad"
+
+msgid "Recording TV or radio"
+msgstr "Qed jiġi rrekordjat it-TV jew ir-radju"

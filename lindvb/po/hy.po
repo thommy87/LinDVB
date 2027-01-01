@@ -7805,3 +7805,6 @@ msgstr "{name}-ը հիմա հնարավոր չէ ընդունել. բոլոր թ
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name}-ը հիմա հնարավոր չէ ընդունել. հարմար թյուներ միացված չէ"
+
+msgid "Recording TV or radio"
+msgstr "Ձայնագրվում է TV կամ ռադիո"
