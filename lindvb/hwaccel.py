@@ -101,6 +101,7 @@ def _decoder_factories():
 def apply(mode):
     """Rank the installed video decoders after the setting (see :func:`ranks`).
     Takes effect for pipelines built from now on. Returns the order used."""
+    available()                         # switches off interfaces that do not load
     facs = list(_decoder_factories())
     for f, _b in facs:
         _original.setdefault(f.get_name(), f.get_rank())
@@ -115,15 +116,46 @@ def apply(mode):
 _available = None
 
 
+def _loads(factory):
+    """Whether the plugin of *factory* still loads and brings the element."""
+    try:
+        return factory.load() is not None
+    except Exception:       # noqa: BLE001 - a broken plugin must not stop playback
+        return False
+
+
+def usable(found, loads):
+    """The GPU interfaces that work, e.g. ["vaapi"], and those that do not.
+
+    found: iterable of (factory, backend) of the video decoders in the
+    registry; loads(factory) tells whether the element can be made. An
+    interface works when one of its decoders loads. Returns (working, broken),
+    both in the order of BACKENDS."""
+    seen, ok = set(), set()
+    for f, b in found:
+        if b in ("software", "legacy"):
+            continue
+        seen.add(b)
+        if b not in ok and loads(f):
+            ok.add(b)
+    names = ("vaapi", "nvdec", "vulkan", "v4l2")
+    return [b for b in names if b in ok], [b for b in names if b in seen - ok]
+
+
 def available():
-    """The GPU interfaces that have at least one decoder here, e.g. ["vaapi"].
+    """The GPU interfaces that have at least one working decoder here, e.g. ["vaapi"].
 
     GStreamer registers the VA-API, NVDEC and V4L2 decoders only when a
-    device and driver for them is found, so this is what the machine can do."""
+    device and driver for them is found, so this is what the machine can do.
+    The registry is a cache, though: after a driver update without a restart
+    (NVIDIA's libraries newer than the loaded kernel module) it still lists
+    nvh264dec, but the plugin no longer makes it. Such an interface is
+    switched off for the session like one that failed while playing, so the
+    picture comes from the next decoder and finally from software."""
     global _available
     if _available is None:
-        found = {b for _f, b in _decoder_factories() if b not in ("software", "legacy")}
-        _available = [b for b in ("vaapi", "nvdec", "vulkan", "v4l2") if b in found]
+        _available, broken = usable(_decoder_factories(), _loads)
+        _disabled.update(broken)
     return list(_available)
 
 
@@ -320,9 +352,14 @@ def make_download(backend):
     unsupported interlaced caps"), and text and logos flicker. cudadownload
     alone keeps the CUDA memory when the next element accepts it, as
     "deinterlace" claims to: the caps filter after it asks for system memory."""
-    from gi.repository import Gst
+    from gi.repository import GLib, Gst
     if backend == "nvdec" and Gst.ElementFactory.find("cudadownload"):
-        return Gst.parse_bin_from_description("cudadownload ! capsfilter caps=video/x-raw", True)
+        # the registry may list it while the CUDA driver no longer loads:
+        # playing without it beats building no pipeline at all
+        try:
+            return Gst.parse_bin_from_description("cudadownload ! capsfilter caps=video/x-raw", True)
+        except GLib.Error:
+            return None
     return None
 
 
