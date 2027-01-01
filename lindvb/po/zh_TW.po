@@ -7817,3 +7817,6 @@ msgstr "目前無法接收 {name}：所有調諧器都在其他頻率上使用�
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "目前無法接收 {name}：未連接合適的調諧器"
+
+msgid "Recording TV or radio"
+msgstr "正在錄製電視或廣播"

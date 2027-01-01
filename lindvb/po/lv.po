@@ -7871,3 +7871,6 @@ msgstr "{name} pašlaik nevar uztvert: visi uztvērēji ir aizņemti citā frekv
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} pašlaik nevar uztvert: nav pievienots piemērots uztvērējs"
+
+msgid "Recording TV or radio"
+msgstr "Ieraksta TV vai radio"

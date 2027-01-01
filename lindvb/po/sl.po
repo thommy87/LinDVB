@@ -7871,3 +7871,6 @@ msgstr "{name} zdaj ni mogoče sprejemati: vsi sprejemniki so zasedeni na drugi 
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} zdaj ni mogoče sprejemati: ustrezen sprejemnik ni priključen"
+
+msgid "Recording TV or radio"
+msgstr "Snemanje TV ali radia"

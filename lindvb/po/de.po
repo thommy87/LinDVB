@@ -7879,3 +7879,6 @@ msgstr "{name} ist gerade nicht empfangbar: Alle Tuner sind auf einer anderen Fr
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} ist gerade nicht empfangbar: Kein passender Tuner ist angeschlossen"
+
+msgid "Recording TV or radio"
+msgstr "TV- oder Radioaufnahme"

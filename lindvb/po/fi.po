@@ -7871,3 +7871,6 @@ msgstr "Kanavaa {name} ei voi nyt vastaanottaa: kaikki virittimet ovat varattuin
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "Kanavaa {name} ei voi nyt vastaanottaa: sopivaa viritintä ei ole kytketty"
+
+msgid "Recording TV or radio"
+msgstr "TV:n tai radion tallennus"

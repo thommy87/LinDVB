@@ -7871,3 +7871,6 @@ msgstr "Kanalit {name} ei saa praegu vastu võtta: kõik tuunerid on hõivatud t
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "Kanalit {name} ei saa praegu vastu võtta: sobivat tuunerit pole ühendatud"
+
+msgid "Recording TV or radio"
+msgstr "TV või raadio salvestamine"

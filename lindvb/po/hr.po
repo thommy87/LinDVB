@@ -7871,3 +7871,6 @@ msgstr "{name} se sada ne može primati: svi su prijamnici zauzeti na drugoj fre
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} se sada ne može primati: nije priključen odgovarajući prijamnik"
+
+msgid "Recording TV or radio"
+msgstr "Snimanje TV-a ili radija"

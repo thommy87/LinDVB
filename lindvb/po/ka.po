@@ -7817,3 +7817,6 @@ msgstr "{name} ახლა ვერ მიიღება: ყველა ტ
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} ახლა ვერ მიიღება: შესაფერისი ტიუნერი არ არის მიერთებული"
+
+msgid "Recording TV or radio"
+msgstr "იწერება TV ან რადიო"

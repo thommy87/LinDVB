@@ -7225,3 +7225,6 @@ msgstr "{name} अभी प्राप्त नहीं हो सकता:
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} अभी प्राप्त नहीं हो सकता: कोई उपयुक्त ट्यूनर जुड़ा नहीं है"
+
+msgid "Recording TV or radio"
+msgstr "टीवी या रेडियो रिकॉर्ड हो रहा है"

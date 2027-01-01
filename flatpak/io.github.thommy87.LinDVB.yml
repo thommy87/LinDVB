@@ -13,7 +13,8 @@ finish-args:
   - --device=all               # /dev/dvb tuners and GPU
   - --filesystem=xdg-videos    # recordings (~/Videos/LinDVB)
   - --filesystem=xdg-pictures  # screenshots
-  - --system-talk-name=org.freedesktop.login1   # standby/power off after recording
+  - --system-talk-name=org.freedesktop.login1   # standby/power off after recording, no standby while recording
+  - --talk-name=org.freedesktop.ScreenSaver     # no screen saver during playback (KDE, Xfce and others)
   - --filesystem=/run/lirc     # lircd socket for remote controls (optional, Preferences)
   # The runtime's codecs-extra extension (installed with it) brings the full
   # FFmpeg for MPEG-2, H.264, HEVC, AC-3 and AAC broadcast decoding.

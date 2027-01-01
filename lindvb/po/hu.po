@@ -7871,3 +7871,6 @@ msgstr "{name} most nem fogható: minden tuner más frekvencián foglalt"
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} most nem fogható: nincs megfelelő tuner csatlakoztatva"
+
+msgid "Recording TV or radio"
+msgstr "TV vagy rádió felvétele"

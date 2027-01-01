@@ -7871,3 +7871,6 @@ msgstr "{name} nu poate fi recepționat acum: toate tunerele sunt ocupate pe alt
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} nu poate fi recepționat acum: nu este conectat niciun tuner potrivit"
+
+msgid "Recording TV or radio"
+msgstr "Înregistrare TV sau radio"

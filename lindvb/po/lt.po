@@ -7871,3 +7871,6 @@ msgstr "{name} dabar negalima priimti: visi imtuvai užimti kitame dažnyje"
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} dabar negalima priimti: neprijungtas tinkamas imtuvas"
+
+msgid "Recording TV or radio"
+msgstr "Įrašoma TV arba radijas"

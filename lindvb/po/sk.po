@@ -7871,3 +7871,6 @@ msgstr "{name} teraz nemožno prijímať: všetky tunery sú obsadené na inej f
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} teraz nemožno prijímať: nie je pripojený žiadny vhodný tuner"
+
+msgid "Recording TV or radio"
+msgstr "Nahrávanie TV alebo rádia"

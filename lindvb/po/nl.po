@@ -7871,3 +7871,6 @@ msgstr "{name} kan nu niet worden ontvangen: alle tuners zijn bezet op een ander
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} kan nu niet worden ontvangen: er is geen geschikte tuner aangesloten"
+
+msgid "Recording TV or radio"
+msgstr "Tv of radio wordt opgenomen"

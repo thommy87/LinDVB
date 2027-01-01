@@ -7800,3 +7800,6 @@ msgstr "{name} ne peut pas être reçue maintenant : tous les tuners sont occup�
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "{name} ne peut pas être reçue maintenant : aucun tuner adapté n’est connecté"
+
+msgid "Recording TV or radio"
+msgstr "Enregistrement TV ou radio"

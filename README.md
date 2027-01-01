@@ -359,7 +359,7 @@ decoding comes from the runtime's codecs extension, which Flatpak installs with 
 
 ```sh
 sudo snap install lindvb
-sudo snap connect lindvb:shutdown     # optional: standby/power off after recordings
+sudo snap connect lindvb:shutdown     # optional: standby/power off after recordings, no standby while recording
 lindvb
 ```
 

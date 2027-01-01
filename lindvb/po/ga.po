@@ -7871,3 +7871,6 @@ msgstr "Ní féidir {name} a ghlacadh anois: tá gach tiúnóir gnóthach ar mhi
 
 msgid "{name} cannot be received now: no suitable tuner is connected"
 msgstr "Ní féidir {name} a ghlacadh anois: níl aon tiúnóir oiriúnach ceangailte"
+
+msgid "Recording TV or radio"
+msgstr "Teilifís nó raidió á taifeadadh"

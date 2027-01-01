@@ -411,6 +411,9 @@ class TimerManager(GObject.Object):
         self.timers: list[Timer] = []
         self.rules: list[SeriesRule] = []
         self.active = {}           # timer id or "manual:<key>" -> (Recording, capture)
+        # no standby while something records (lindvb.powerinhibit)
+        from .powerinhibit import PowerGuard
+        self._sleep_guard = PowerGuard(app, _("Recording TV or radio"))
         self._vps = {}             # timer id -> lindvb.vps.VpsTracker of its recording
         self.load()
         GLib.timeout_add_seconds(5, self._tick)
@@ -682,6 +685,7 @@ class TimerManager(GObject.Object):
             self.emit("message", f"Recording failed: {e}")
             return None
         self.active[key] = (rec, cap)
+        self._sleep_guard.set(True)
         self._write_info(rec, channel, title, start, fmt, timer=timer)
         rec.channel, rec.title = channel, title
         self._plugin_event("recording-started", rec)
@@ -716,6 +720,7 @@ class TimerManager(GObject.Object):
     def _stop(self, key):
         self._vps.pop(key, None)
         rec, cap = self.active.pop(key, (None, None))
+        self._sleep_guard.set(bool(self.active))
         if rec:
             rec.stop()
             from .library import write_info
