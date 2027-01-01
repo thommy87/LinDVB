@@ -306,3 +306,112 @@ def test_avoid_latm():
     only = _pmt([(0x24, 5101, b""), (0x11, 5102, _lang("deu"))])
     assert avoid_latm(only, base | {5102}) == base | {5102}
     assert avoid_latm(LATM_PMT, None) is None
+
+
+# -- EIT of the recorded channel only ---------------------------------------------
+
+def _eit_section(table_id, sid, n_events=1, filler=0):
+    from lindvb.epgsources import mpeg_crc
+    events = b""
+    for i in range(n_events):
+        desc = bytes([0x4D, 5 + filler]) + b"deu" + bytes([filler]) + b"x" * filler + b"\x00"
+        events += bytes([0, i, 0xE0, 0, 0, 0, 0, 0, 0, 0, 0x80 | (len(desc) >> 8), len(desc) & 0xFF]) + desc
+    body = bytes([sid >> 8, sid & 0xFF, 0xC1, 0, 0, 0x04, 0x01, 0x00, 0x01, 0x00, 0x01,
+                  0, table_id]) + events
+    length = len(body) + 4
+    sec = bytes([table_id, 0xF0 | (length >> 8), length & 0xFF]) + body
+    return sec + mpeg_crc(sec).to_bytes(4, "big")
+
+
+def _packetize(sections, pid=0x12, pack=True):
+    """TS packets of *sections*, several in one packet when *pack*."""
+    pkts, cc = [], 0
+    stream = b"".join(sections) if pack else None
+    chunks = []
+    if pack:
+        data, starts, pos = stream, set(), 0
+        for s in sections:
+            starts.add(pos)
+            pos += len(s)
+        i = 0
+        while i < len(data):
+            nxt = min((x for x in starts if x >= i), default=None)
+            room = 184
+            if nxt is not None and nxt - i < room - 1:
+                ptr = nxt - i
+                chunk = bytes([ptr]) + data[i:i + room - 1]
+                chunks.append((True, chunk))
+                i += room - 1
+            else:
+                chunks.append((False, data[i:i + room]))
+                i += room
+    else:
+        for s in sections:
+            d = b"\x00" + s
+            first = True
+            while d:
+                chunks.append((first, d[:184]))
+                d, first = d[184:], False
+    for start, chunk in chunks:
+        pkts.append(bytes([0x47, (0x40 if start else 0) | (pid >> 8), pid & 0xFF, 0x10 | cc])
+                    + chunk + b"\xff" * (184 - len(chunk)))
+        cc = (cc + 1) & 0x0F
+    return b"".join(pkts)
+
+
+def _sections_of(ts):
+    from lindvb.recformat import EitCleaner
+    got = []
+    class Grab(EitCleaner):
+        def _section(self, sec, out):
+            got.append(sec)
+    g = Grab(0)
+    for i in range(0, len(ts), 188):
+        if ((ts[i + 1] & 0x1F) << 8 | ts[i + 2]) == 0x12:
+            g.packets(ts[i:i + 188])
+    return got
+
+
+def test_eit_keeps_only_the_recorded_channel():
+    from lindvb.recformat import EitCleaner
+    mine = [_eit_section(0x4E, 11130), _eit_section(0x50, 11130, n_events=30, filler=40),
+            _eit_section(0x51, 11130, n_events=3)]
+    other = [_eit_section(0x4E, 11110), _eit_section(0x50, 11110, n_events=20, filler=30),
+             _eit_section(0x4F, 11130),            # same service id, other transport stream
+             _eit_section(0x60, 28006, n_events=2)]
+    order = [other[0], mine[0], other[1], mine[1], other[2], mine[2], other[3]]
+    for pack in (True, False):
+        ts = _packetize(order, pack=pack)
+        c = EitCleaner(11130)
+        out = b"".join(c.packets(ts[i:i + 188]) for i in range(0, len(ts), 188))
+        assert len(out) % 188 == 0 and out
+        assert all(out[i] == 0x47 and ((out[i + 1] & 0x1F) << 8 | out[i + 2]) == 0x12
+                   for i in range(0, len(out), 188))
+        ccs = [out[i + 3] & 0x0F for i in range(0, len(out), 188)]
+        assert ccs == [n & 0x0F for n in range(len(ccs))]
+        assert _sections_of(out) == mine
+        assert (c.kept, c.dropped) == (3, 4)
+        assert len(out) < len(ts)
+
+
+def test_eit_section_broken_by_a_lost_packet_is_dropped():
+    from lindvb.recformat import EitCleaner
+    big = _eit_section(0x50, 11130, n_events=30, filler=40)      # several packets
+    ts = _packetize([big, _eit_section(0x4E, 11130)], pack=False)
+    pkts = [ts[i:i + 188] for i in range(0, len(ts), 188)]
+    c = EitCleaner(11130)
+    out = b"".join(c.packets(p) for i, p in enumerate(pkts) if i != 1)
+    assert _sections_of(out) == [_eit_section(0x4E, 11130)]
+
+
+def test_pid_filter_cleans_the_eit():
+    from lindvb.recformat import EitCleaner
+    mine, other = _eit_section(0x4E, 7), _eit_section(0x4E, 8)
+    eit = _packetize([other, mine], pack=False)
+    video = bytes([0x47, 0x01, 0x00, 0x10]) + b"\x00" * 184
+    f = PidFilter({0x12, 0x100}, eit=EitCleaner(7))
+    out = f.feed(video + eit + video)
+    assert _sections_of(out) == [mine]
+    assert out.startswith(video) and out.endswith(video)
+    # without the option the EIT passes untouched
+    assert PidFilter({0x12, 0x100}).feed(eit) == eit
