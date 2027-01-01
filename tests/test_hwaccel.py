@@ -68,6 +68,7 @@ def test_interface_whose_plugin_no_longer_loads_is_broken():
 def test_broken_interface_is_switched_off(monkeypatch):
     monkeypatch.setattr(hwaccel, "_available", None)
     monkeypatch.setattr(hwaccel, "_disabled", set())
+    monkeypatch.setattr(hwaccel, "_broken", set())
     monkeypatch.setattr(hwaccel, "_decoder_factories",
                         lambda: iter([("nvh264dec", "nvdec"), ("avdec_h264", "software")]))
     monkeypatch.setattr(hwaccel, "_loads", lambda f: False)
@@ -75,6 +76,20 @@ def test_broken_interface_is_switched_off(monkeypatch):
     assert hwaccel.disabled() == {"nvdec"}
     assert hwaccel.preferred("nvdec", hwaccel.available()) is None
     assert hwaccel.preferred("auto", ["nvdec"]) is None
+    assert hwaccel.broken() == {"nvdec"}
+
+
+def test_preferences_show_software_while_no_gpu_works(monkeypatch):
+    monkeypatch.setattr(hwaccel, "_available", ["vaapi"])
+    monkeypatch.setattr(hwaccel, "_broken", {"nvdec"})
+    monkeypatch.setattr(hwaccel, "_disabled", {"nvdec"})
+    assert hwaccel.shown_mode("nvdec") == "software"
+    assert hwaccel.shown_mode("auto") == "auto"            # VA-API still decodes
+    assert hwaccel.shown_mode("vaapi") == "vaapi"
+    assert hwaccel.shown_mode("vulkan") == "vulkan"        # not on this machine: untouched
+    assert hwaccel.shown_mode("software") == "software"
+    monkeypatch.setattr(hwaccel, "_available", [])
+    assert hwaccel.shown_mode("auto") == "software"
 
 
 def test_manual_choice_and_software():

@@ -43,6 +43,7 @@ RANK_PRIMARY = 256
 RANK_HW_TOP = RANK_PRIMARY + 100     # above every software decoder (avdec_* are PRIMARY)
 
 _disabled = set()                    # interfaces that failed in this session
+_broken = set()                      # listed in the registry, but their plugin no longer loads
 _original = {}                       # factory name -> rank before we touched it
 
 
@@ -155,8 +156,27 @@ def available():
     global _available
     if _available is None:
         _available, broken = usable(_decoder_factories(), _loads)
+        _broken.update(broken)
         _disabled.update(broken)
     return list(_available)
+
+
+def broken():
+    """The GPU interfaces whose plugin did not load (see :func:`available`)."""
+    return set(_broken)
+
+
+def shown_mode(mode):
+    """The "video_decoder" choice to show for the setting *mode*: "software"
+    when every GPU interface the setting could use here is switched off for
+    this session (e.g. "nvdec" after an NVIDIA driver update without a
+    restart), else *mode* itself. The setting is not changed by this: after a
+    restart the graphics card decodes again."""
+    have = set(available()) | _broken
+    could = [b for b in order(mode) if b in have]
+    if could and all(b in _disabled for b in could):
+        return "software"
+    return mode
 
 
 def disable(backend, mode):

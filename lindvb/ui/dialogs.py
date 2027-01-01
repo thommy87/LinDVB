@@ -276,9 +276,13 @@ class PrefsWindow(Gtk.Window):
         player = getattr(win, "player", None)
         self._dec_codes = list(hwaccel.BACKENDS)
         mode = s.get("video_decoder", "auto")
+        # a GPU that does not work in this session shows "Software", the
+        # decoding in use; saving keeps the setting unless it is changed here
+        self._dec_mode = mode if mode in self._dec_codes else "auto"
+        self._dec_shown = hwaccel.shown_mode(self._dec_mode)
         self._dec_drop = _row(g, _("Video decoding"), dropdown(
             [DECODER_LABELS[c] for c in self._dec_codes],
-            self._dec_codes.index(mode) if mode in self._dec_codes else 0),
+            self._dec_codes.index(self._dec_shown)),
             decoder_hint(player))
         self._build_video_output(g, switch)
         switch(g, "deinterlace", _("Deinterlace video"),
@@ -1819,7 +1823,8 @@ class PrefsWindow(Gtk.Window):
         video_before = (s.get("video_decoder", "auto"), bool(s.get("deinterlace")))
         audio_before = (list(s.get("audio_passthrough") or []),
                         s.get("audio_passthrough_device", ""))
-        s["video_decoder"] = self._dec_codes[self._dec_drop.get_selected()]
+        chosen = self._dec_codes[self._dec_drop.get_selected()]
+        s["video_decoder"] = self._dec_mode if chosen == self._dec_shown else chosen
         self._save_youth_protection(s)
         hcode = self._hbbtv_countries[self._hbbtv_country_drop.get_selected()][0]
         if hcode != s.get("hbbtv_country"):

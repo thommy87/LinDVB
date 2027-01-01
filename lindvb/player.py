@@ -780,6 +780,7 @@ class Player(GObject.Object):
         self.apply_decoder_setting()
         self.video_decoder = None       # (factory, backend) decoding the video now
         self.video_deinterlacer = None  # factory name of the deinterlacer in use
+        self._broken_told = set()       # GPU interfaces already reported as not loading
         self._vfilter = None            # the video filter bin (deinterlacer, ...)
         self._edge_trim = None          # hwaccel.EdgeTrim behind the software deinterlacer
         self.video = VideoBin(picture, gtk4_sink_wanted(settings), system_memory=True)
@@ -922,8 +923,22 @@ class Player(GObject.Object):
 
     # -- pipeline -----------------------------------------------------------
 
+    def _tell_broken_decoders(self):
+        """Report once in the status bar a GPU interface the setting would use
+        whose plugin no longer loads (hwaccel.available): the video is then
+        decoded by the next decoder, finally in software."""
+        hwaccel.available()
+        use = hwaccel.order(self._decoder_mode())
+        for b in sorted(hwaccel.broken() - self._broken_told):
+            self._broken_told.add(b)
+            if b in use:
+                debuglog.write("Player", f"{hwaccel.NAMES.get(b, b)} decoders are listed "
+                                         "but do not load; using the next decoder")
+                self.emit("hw-fallback", hwaccel.NAMES.get(b, b))
+
     def _build(self, pb3=False):
         self._teardown()
+        self._tell_broken_decoders()
         self.video_decoder = None
         self._pb3 = bool(pb3)
         self._dash = False              # dashdemux plays (classic playbin)
