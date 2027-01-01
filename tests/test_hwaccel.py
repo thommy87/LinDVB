@@ -52,6 +52,31 @@ def test_failed_interface_drops_out():
     assert r["nvh264sldec"] > RANK_PRIMARY
 
 
+def test_interface_whose_plugin_no_longer_loads_is_broken():
+    # after an NVIDIA driver update without a restart the registry still
+    # lists nvh264dec, but the plugin no longer makes it
+    found = [(n, b) for n, b, _r in DECODERS]
+    working, broken = hwaccel.usable(found, lambda f: not f.startswith("nv"))
+    assert working == ["vaapi", "vulkan", "v4l2"] and broken == ["nvdec"]
+    # one decoder of the interface that loads is enough
+    working, broken = hwaccel.usable(found, lambda f: f != "nvh264sldec")
+    assert "nvdec" in working and broken == []
+    assert hwaccel.usable([("avdec_h264", "software"), ("vaapih264dec", "legacy")],
+                          lambda f: False) == ([], [])
+
+
+def test_broken_interface_is_switched_off(monkeypatch):
+    monkeypatch.setattr(hwaccel, "_available", None)
+    monkeypatch.setattr(hwaccel, "_disabled", set())
+    monkeypatch.setattr(hwaccel, "_decoder_factories",
+                        lambda: iter([("nvh264dec", "nvdec"), ("avdec_h264", "software")]))
+    monkeypatch.setattr(hwaccel, "_loads", lambda f: False)
+    assert hwaccel.available() == []
+    assert hwaccel.disabled() == {"nvdec"}
+    assert hwaccel.preferred("nvdec", hwaccel.available()) is None
+    assert hwaccel.preferred("auto", ["nvdec"]) is None
+
+
 def test_manual_choice_and_software():
     r = hwaccel.ranks(DECODERS, "vulkan")
     assert r["vulkanh264dec"] > RANK_PRIMARY
