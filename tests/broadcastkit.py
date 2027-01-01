@@ -17,6 +17,9 @@ W, H = 352, 288
 
 VIDEO = {
     "h264": ("x264enc key-int-max=50 bframes=2 speed-preset=ultrafast ! h264parse", 0x1B),
+    # broadcasters repeat VPS/SPS/PPS at every key frame; x265 sends them once
+    "hevc": ("x265enc key-int-max=50 speed-preset=ultrafast tune=zerolatency ! "
+             "h265parse config-interval=-1", 0x24),
     "mpeg2": ("avenc_mpeg2video gop-size=12 max-bframes=2 bitrate=1500000 ! mpegvideoparse", 0x02),
 }
 AUDIO = {
@@ -30,6 +33,7 @@ AUDIO = {
 # the delivery systems: video, sounds, subtitle streams, captions in the video
 SYSTEMS = {
     "dvb-hd": dict(video="h264", audio=["mp2", "ac3-dvb"], teletext=True, dvbsub=True),
+    "dvb-hevc": dict(video="hevc", audio=["mp2", "ac3-dvb"], teletext=True, dvbsub=True),
     "dvb-sd": dict(video="mpeg2", audio=["mp2"], teletext=True),
     "atsc": dict(video="mpeg2", audio=["ac3-atsc"], captions=True),
     "atsc-h264": dict(video="h264", audio=["ac3-atsc", "ac3-atsc"], captions=True),
@@ -81,9 +85,10 @@ def make(path, system, seconds=24):
     """The TS of *system* (SYSTEMS) in *path*; returns the channel list
     entry for it (lindvb.channels.Channel)."""
     from lindvb.channels import Channel
-    _GLib, Gst = sk.gst("appsrc", "mpegtsmux", "videoconvert", "audioconvert", "x264enc",
-                        "avenc_mpeg2video", "avenc_mp2", "avenc_ac3", "avenc_aac")
     spec = SYSTEMS[system]
+    _GLib, Gst = sk.gst("appsrc", "mpegtsmux", "videoconvert", "audioconvert", "x264enc",
+                        "avenc_mpeg2video", "avenc_mp2", "avenc_ac3", "avenc_aac",
+                        *(["x265enc"] if spec["video"] == "hevc" else []))
     venc, vtype = VIDEO[spec["video"]]
     cc = ""
     if spec.get("captions"):
@@ -177,7 +182,7 @@ def make(path, system, seconds=24):
     pmt_pid = _pmt_pid(data)
     _set_pmt(data, pmt_pid, streams)
     path.write_bytes(bytes(data))
-    delsys = {"dvb-hd": "dvb-t2", "dvb-sd": "dvb-s", "atsc": "atsc", "atsc-h264": "atsc",
+    delsys = {"dvb-hd": "dvb-t2", "dvb-hevc": "dvb-t2", "dvb-sd": "dvb-s", "atsc": "atsc", "atsc-h264": "atsc",
               "isdb": "isdb-t", "dtmb": "dtmb"}[system]
     return Channel(name=f"Test {system}", delsys=delsys, sid=1, pmt_pid=pmt_pid,
                    pcr_pid=VIDEO_PID, video_pid=VIDEO_PID,
