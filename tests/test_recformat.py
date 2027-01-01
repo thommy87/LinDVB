@@ -281,3 +281,28 @@ def test_pmt_described_pids():
                 (0x06, 5109, bytes([0x6A, 1, 0]) + clean), (0x03, 5110, _lang("deu", 2))])
     assert pmt_described_pids(pmt) == {5103, 5108}
     assert pmt_described_pids(PMT) == {5103}
+
+
+# DVB-T2 with HEVC: AAC in LATM (stream type 0x11) first, then E-AC-3
+LATM_PMT = _pmt([(0x24, 5101, b""),
+                 (0x11, 5102, _lang("deu")),
+                 (0x06, 5103, bytes([0x7A, 1, 0]) + _lang("deu")),
+                 (0x06, 5104, bytes([0x6A, 1, 0]) + _lang("eng"))])
+
+
+def test_avoid_latm():
+    from lindvb.recformat import avoid_latm, pmt_latm_pids
+    assert pmt_latm_pids(LATM_PMT) == {5102}
+    assert pmt_latm_pids(PMT) == set()
+    base = {0, 0x11, 5101}
+    # the one track is LATM: the next one takes its place
+    assert avoid_latm(LATM_PMT, base | {5102}, single=True) == base | {5103}
+    # other tracks are kept: LATM is only left out
+    assert avoid_latm(LATM_PMT, base | {5102, 5104}) == base | {5104}
+    # no LATM chosen, or no LATM in the PMT: unchanged
+    assert avoid_latm(LATM_PMT, base | {5104}) == base | {5104}
+    assert avoid_latm(PMT, base | {5102}) == base | {5102}
+    # LATM is the only sound: nothing to swap it for
+    only = _pmt([(0x24, 5101, b""), (0x11, 5102, _lang("deu"))])
+    assert avoid_latm(only, base | {5102}) == base | {5102}
+    assert avoid_latm(LATM_PMT, None) is None

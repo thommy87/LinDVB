@@ -60,13 +60,13 @@ def channels(tmp_path_factory):
     return get
 
 
-def _record(ch, data, fmt, folder, subtitles):
+def _record(ch, data, fmt, folder, subtitles, **kw):
     from lindvb.recorder import Recording
     cap = _Capture(folder / "buffer", data)
     start = int(len(data) * CUT) // 188 * 188
     extras = ("teletext", "subtitles") if subtitles else ()
     rec = Recording(folder / "rec", capture=cap, start_offset=start, fmt=fmt, channel=ch,
-                    extras=extras)
+                    extras=extras, **kw)
     loop = GLib.MainLoop()
     end = time.monotonic() + 90
 
@@ -266,3 +266,46 @@ def test_recording(channels, tmp_path, system, fmt, subtitles):
         assert _captions(path) > 100, what
     if spec["video"] == "mpeg2" and fmt == "MP4":
         assert path.suffix == ".mkv", what         # MP4 holds no MPEG-2 video
+
+
+def test_hevc_mpg_becomes_mkv(channels, tmp_path):
+    """MPG holds no HEVC: the recording becomes MKV, with every sound."""
+    ch, data, source = channels("dvb-hevc")
+    rec = _record(ch, data, "MPG", tmp_path, False)
+    path = type(rec.path)(rec.remux.path)
+    assert path.suffix == ".mkv", path
+    flashes, beeps, _texts = _decode(path)
+    _check_sync(flashes, beeps, source, ("dvb-hevc", "MPG"))
+    assert len(beeps) == 2, list(beeps)
+
+
+@pytest.mark.parametrize("fmt", ["MP4", "MKV"])
+@pytest.mark.parametrize("system", ["dvb-hd", "dvb-hevc"])
+def test_preferred_language_not_first(channels, tmp_path, system, fmt):
+    """The preferred language is the second track (AC-3, "eng"): the track
+    the filter left out is still named in the PMT and must not take its
+    place (MP4 came out without sound)."""
+    ch, data, source = channels(system)
+    rec = _record(ch, data, fmt, tmp_path, False, audio_mode="language", language="eng")
+    path = type(rec.path)(rec.remux.path)
+    flashes, beeps, _texts = _decode(path)
+    _check_sync(flashes, beeps, source, (system, fmt, "eng"))
+    assert len(beeps) == 1, list(beeps)
+    caps = _audio_caps(path)
+    assert caps == ["audio/x-ac3"], caps
+
+
+def _audio_caps(path):
+    pipe = Gst.parse_launch(f'filesrc location="{path}" ! parsebin name=p')
+    names = []
+
+    def on_pad(_p, pad):
+        name = pad.query_caps(None).get_structure(0).get_name()
+        if name.startswith("audio/"):
+            names.append(name)
+        pad.link(_sink(pipe).get_static_pad("sink"))
+    pipe.get_by_name("p").connect("pad-added", on_pad)
+    pipe.set_state(Gst.State.PLAYING)
+    pipe.get_bus().timed_pop_filtered(30 * Gst.SECOND, Gst.MessageType.EOS | Gst.MessageType.ERROR)
+    pipe.set_state(Gst.State.NULL)
+    return names

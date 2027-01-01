@@ -63,8 +63,15 @@ class Remuxer:
     for "Audio" (the extension follows the stream), with extension otherwise."""
 
     def __init__(self, fmt, path, url=None, program=0, all_audio=True,
-                 subtitle_page=0, on_done=None, audio_mode=None, language=""):
+                 subtitle_page=0, on_done=None, audio_mode=None, language="",
+                 kept_pids=None, latm_pids=None):
         self.fmt = fmt
+        # DVB source: kept_pids() gives the PIDs the recording's filter lets
+        # through (None: all). The PMT still names the tracks it left out, so
+        # their (empty) streams are announced too and must not take the place
+        # of a kept track: a single-track MP4 would get no sound otherwise.
+        self.kept_pids = kept_pids
+        self.latm_pids = latm_pids     # DVB source: PIDs of AAC in LATM (PMT)
         self.path = str(path)
         self.all_audio = all_audio
         self.subtitle_page = subtitle_page
@@ -358,6 +365,13 @@ class Remuxer:
         muxer cannot hold the stream (it is dropped then)."""
         caps = pad.get_current_caps() or pad.query_caps(None)
         name = caps.get_structure(0).get_name() if caps and caps.get_size() else ""
+        if not elements and self._latm(pad, caps):
+            # AAC in LATM/LOAS (DVB stream type 0x11, used on DVB-T2): no
+            # GStreamer parser turns it into the raw AAC that MKV and MP4
+            # hold, and linking it anyway stops the whole file. It is left
+            # out here (TS recordings keep it as it is).
+            self._drop(pad, "audio/mpeg (AAC LATM)")
+            return None
         if not elements and name in REPARSE:
             if name == "audio/mpeg" and not self._is_aac(caps):
                 pass
@@ -397,6 +411,25 @@ class Remuxer:
         sink.sync_state_with_parent()
         out.link(sink.get_static_pad("sink"))
         return None
+
+    def _latm(self, pad, caps):
+        """AAC in LATM/LOAS, which only a TS can hold without re-encoding.
+        At pad-added the caps are not fixed yet, so the PMT's stream type
+        (by the stream's PID) tells it for a DVB source."""
+        if self.mux is None or self.fmt == "TS":
+            return False
+        if caps and caps.get_size():
+            st = caps.get_structure(0)
+            if st.get_name() == "audio/mpeg" and st.get_string("stream-format") == "loas":
+                return True
+        pid = self._pid(pad)
+        return pid is not None and self.latm_pids is not None and pid in self.latm_pids()
+
+    @staticmethod
+    def _pid(pad):
+        """The PID of a stream of the DVB source (the end of its stream id)."""
+        m = re.search(r"/([0-9a-fA-F]{8})$", pad.get_stream_id() or "")
+        return int(m.group(1), 16) if m else None
 
     @staticmethod
     def _mpeg2_aac(caps):
@@ -471,10 +504,18 @@ class Remuxer:
         with self._lock:
             self._add_stream(pad)
 
+    def _left_out(self, pad):
+        """True for a stream of a PID the recording's filter does not keep."""
+        kept = self.kept_pids() if self.kept_pids is not None else None
+        pid = self._pid(pad) if kept is not None else None
+        return pid is not None and pid not in kept
+
     def _add_stream(self, pad):
         caps = pad.get_current_caps() or pad.query_caps(None)
         s = caps.get_structure(0) if caps and caps.get_size() else None
         name = s.get_name() if s else ""
+        if self._left_out(pad):
+            return self._fakesink(pad)
         if name.startswith("video/") and name != "video/mpegts" and self.mux is not None:
             if self.have_video:
                 return self._drop(pad, name)

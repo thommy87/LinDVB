@@ -17,8 +17,8 @@ from .i18n import N_, WEEKDAYS_SHORT, _
 from .recformat import (AFTER_ACTIONS, AUDIO_MODES, EXTENSIONS, EXTRA_DEFAULTS,  # noqa: F401
                         EXTRAS, SINGLE_AUDIO, TIMER_ACTIONS, PatCleaner, PidFilter,
                         SettledStart,
-                        audio_mode_from_legacy, pmt_all_pids,
-                        choose_from_pmt, effective_format, expand_scheme, keep_pids, needs_pmt,
+                        audio_mode_from_legacy, pmt_all_pids, pmt_latm_pids,
+                        avoid_latm, choose_from_pmt, effective_format, expand_scheme, keep_pids, needs_pmt,
                         usable_extras)
 from .cuebuffer import strip_cue_packets
 from .tuner import SegmentReader
@@ -211,6 +211,12 @@ class Recording:
                 base = set(pids)
                 choose = (lambda pmt: base | pmt_all_pids(pmt))
                 pat = PatCleaner(channel.sid, channel.pmt_pid) if channel.sid else None
+            if pids is not None and fmt in ("MP4", "MKV", "MPG"):
+                # AAC in LATM: these containers cannot hold it (see avoid_latm)
+                inner = choose
+                single = fmt in SINGLE_AUDIO
+                choose = (lambda pmt: avoid_latm(pmt, inner(pmt) if inner else set(pids),
+                                                 single))
             want_pmt = self.want_sub_page or choose is not None
             self.filter = PidFilter(pids, channel.pmt_pid if want_pmt and channel else 0, choose,
                                     pat=pat)
@@ -218,7 +224,10 @@ class Recording:
             if fmt != "TS":
                 # The PID filter has already picked the audio tracks.
                 self.remux = self._remuxer(program=channel.sid if channel else 0,
-                                           all_audio=fmt not in SINGLE_AUDIO)
+                                           all_audio=fmt not in SINGLE_AUDIO,
+                                           kept_pids=lambda: self.filter.pids,
+                                           latm_pids=lambda: pmt_latm_pids(self.filter.pmt)
+                                           if self.filter.pmt else set())
                 self.remux.start()
                 # the muxer takes the streams of the first PMT only
                 self.settle = SettledStart()

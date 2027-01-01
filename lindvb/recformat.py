@@ -339,6 +339,40 @@ def choose_from_pmt(section, pids, channel_audio, mode, language="", single=Fals
     return (set(pids) - set(channel_audio)) | set(audio)
 
 
+LATM_AAC = 0x11            # stream_type of AAC in LATM/LOAS (DVB-T2 in several countries)
+
+
+def pmt_latm_pids(section):
+    """PIDs of the PMT's AAC tracks in LATM/LOAS. GStreamer has no parser that
+    turns them into the raw AAC MP4 and MKV hold, so only TS keeps them."""
+    try:
+        return {pid for stream_type, pid, _ca, _info in parse_pmt(section).streams
+                if stream_type == LATM_AAC}
+    except (ValueError, IndexError):
+        return set()
+
+
+def avoid_latm(section, pids, single=False):
+    """*pids* for an MP4 / MKV recording: LATM tracks, which these containers
+    cannot hold, are swapped for the first other audio track of the PMT, so
+    the recording keeps a sound. Without another track the PIDs stay as they
+    are (the recording then has no sound, see lindvb.remux)."""
+    latm = pmt_latm_pids(section)
+    if not latm or pids is None or not (set(pids) & latm):
+        return pids
+    try:
+        tracks = [pid for pid, _lang, _special in pmt_audio_tracks(section)]
+    except ValueError:
+        return pids
+    kept = set(pids) - latm
+    if not set(tracks) & kept:
+        other = [pid for pid in tracks if pid not in latm]
+        if not other:
+            return pids
+        kept.add(other[0])
+    return kept
+
+
 def choose_streams(streams, mode, language="", single=False):
     """Streams to record from an internet stream's collection (HLS / DASH).
 
