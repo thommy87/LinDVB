@@ -241,6 +241,90 @@ class PatCleaner:
         return head + payload + b"\xff" * (TS_PACKET - 4 - len(payload))
 
 
+EIT_PID = 0x12
+# EIT tables of the transport stream being recorded: present/following
+# (0x4E) and schedule (0x50-0x5F). Those of other transport streams (0x4F,
+# 0x60-0x6F) name other channels only.
+EIT_ACTUAL = frozenset([0x4E] + list(range(0x50, 0x60)))
+
+
+class EitCleaner:
+    """Keeps the EIT sections (PID 0x12) of one service.
+
+    PID 0x12 carries the guide of every channel of the transponder and often
+    of other transponders too (about 0.7 Mbit/s on ZDF's): a recording of one
+    channel needs only its own events. The sections are put together from
+    the packets, those of *service_id* in the actual transport stream are
+    packed into new packets (with their own continuity counter), the rest is
+    left out. A section broken by a lost packet is dropped."""
+
+    def __init__(self, service_id):
+        self.service_id = service_id
+        self._buf = None             # bytes of the section being put together
+        self._last_cc = None
+        self._cc = 0
+        self.kept = self.dropped = 0  # sections, for the log
+
+    def packets(self, pkt):
+        """The new packets (bytes, a multiple of 188) for EIT packet *pkt*."""
+        cc = pkt[3] & 0x0F
+        lost = self._last_cc is not None and cc != (self._last_cc + 1) & 0x0F
+        if self._last_cc is not None and cc == self._last_cc:
+            return b""               # a duplicate packet
+        self._last_cc = cc
+        if lost:
+            self._buf = None
+        off = ts_payload_offset(pkt)
+        if off is None or off >= TS_PACKET:
+            return b""
+        payload = bytes(pkt[off:])
+        out = []
+        if pkt[1] & 0x40:
+            ptr = payload[0]
+            if self._buf is not None:
+                self._collect(payload[1:1 + ptr], out)
+            self._buf = b""
+            self._collect(payload[1 + ptr:], out)
+        elif self._buf is not None:
+            self._collect(payload, out)
+        return b"".join(out)
+
+    def _collect(self, data, out):
+        """Add *data* to the section being put together, and pass on every
+        section it completes (more than one may start in a packet)."""
+        buf = self._buf + data
+        while len(buf) >= 3:
+            if buf[0] == 0xFF:       # stuffing: no further section in this packet
+                buf = None
+                break
+            end = 3 + (((buf[1] & 0x0F) << 8) | buf[2])
+            if len(buf) < end:
+                break
+            self._section(buf[:end], out)
+            buf = buf[end:]
+        self._buf = buf if buf else (b"" if buf is not None else None)
+
+    def _section(self, sec, out):
+        from .epgsources import mpeg_crc
+        if len(sec) < 18 or sec[0] not in EIT_ACTUAL or \
+                ((sec[3] << 8) | sec[4]) != self.service_id:
+            self.dropped += 1
+            return
+        if mpeg_crc(sec[:-4]) != int.from_bytes(sec[-4:], "big"):
+            self.dropped += 1
+            return
+        self.kept += 1
+        data = b"\x00" + sec            # pointer_field: the section starts right away
+        first = True
+        while data:
+            chunk, data = data[:TS_PACKET - 4], data[TS_PACKET - 4:]
+            head = bytes([TS_SYNC, (0x40 if first else 0x00) | (EIT_PID >> 8), EIT_PID & 0xFF,
+                          0x10 | self._cc])
+            self._cc = (self._cc + 1) & 0x0F
+            out.append(head + chunk + b"\xff" * (TS_PACKET - 4 - len(chunk)))
+            first = False
+
+
 def pmt_audio_tracks(section):
     """Audio tracks of a PMT section as (pid, language, special) in PMT order.
 
@@ -433,8 +517,10 @@ class PidFilter:
     are held (at most *hold_limit* bytes, then the given *pids* are used).
     """
 
-    def __init__(self, pids=None, pmt_pid=0, choose=None, hold_limit=4 << 20, pat=None):
+    def __init__(self, pids=None, pmt_pid=0, choose=None, hold_limit=4 << 20, pat=None,
+                 eit=None):
         self.pat = pat               # a PatCleaner, or None to keep the PAT as it is
+        self.eit = eit               # an EitCleaner, or None to keep the EIT as it is
         self.pids = pids
         self.pmt_pid = pmt_pid
         self.pmt = None              # first complete PMT section seen
@@ -457,7 +543,7 @@ class PidFilter:
 
     def feed(self, data):
         data = self._rest + data
-        if self.pat is None and self.choose is None and self.pids is None and \
+        if self.pat is None and self.eit is None and self.choose is None and self.pids is None and \
                 (self.pmt is not None or not self.pmt_pid):
             n = len(data) - len(data) % TS_PACKET
             self._rest = data[n:]
@@ -482,9 +568,13 @@ class PidFilter:
                 pkt = self.pat.packet(pkt)
                 if pkt is None:
                     continue
+            if pid == EIT_PID and self.eit is not None and (self.pids is None or pid in self.pids):
+                pkt = self.eit.packets(pkt)       # none, one or more packets
+                if not pkt:
+                    continue
             if self.choose is not None:
                 self._held.append(bytes(pkt))
-                self._held_bytes += TS_PACKET
+                self._held_bytes += len(pkt)
                 if self.pmt is not None or self._held_bytes >= self.hold_limit:
                     out.extend(self._settle())
                 continue

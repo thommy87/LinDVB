@@ -15,7 +15,7 @@ from gi.repository import Gio, GLib, GObject
 from .config import CONFIG_DIR
 from .i18n import N_, WEEKDAYS_SHORT, _
 from .recformat import (AFTER_ACTIONS, AUDIO_MODES, EXTENSIONS, EXTRA_DEFAULTS,  # noqa: F401
-                        EXTRAS, SINGLE_AUDIO, TIMER_ACTIONS, PatCleaner, PidFilter,
+                        EXTRAS, SINGLE_AUDIO, TIMER_ACTIONS, EitCleaner, PatCleaner, PidFilter,
                         SettledStart,
                         audio_mode_from_legacy, pmt_all_pids, pmt_latm_pids,
                         avoid_latm, choose_from_pmt, effective_format, expand_scheme, keep_pids, needs_pmt,
@@ -218,8 +218,11 @@ class Recording:
                 choose = (lambda pmt: avoid_latm(pmt, inner(pmt) if inner else set(pids),
                                                  single))
             want_pmt = self.want_sub_page or choose is not None
+            # the guide of this channel only, not of the whole transponder
+            eit = EitCleaner(channel.sid) if pids is not None and fmt == "TS" and \
+                "epg_data" in self.extras and channel.sid else None
             self.filter = PidFilter(pids, channel.pmt_pid if want_pmt and channel else 0, choose,
-                                    pat=pat)
+                                    pat=pat, eit=eit)
             self.settle = None
             if fmt != "TS":
                 # The PID filter has already picked the audio tracks.
@@ -360,6 +363,11 @@ class Recording:
             if self.settle is not None and not self.settle.done:
                 held.insert(0, self.settle.release())
             rest = self.filter.flush()
+            eit = getattr(self.filter, "eit", None)
+            if eit is not None:
+                from . import debuglog
+                debuglog.write("Recording", f"guide data: {eit.kept} sections of this channel "
+                                            f"kept, {eit.dropped} of other channels left out")
             if rest and out is not None:
                 out.write(rest)
                 self._bytes += len(rest)
